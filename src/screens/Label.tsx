@@ -99,7 +99,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
           </span>
         )}
         {tap && numbers && !picked && spots.map((s, i) => (
-          <button key={s.id} type="button" class="number" style={{ left: `${s.at[0] * 100}%`, top: `${s.at[1] * 100}%` }} onClick={number(i)} aria-label={`Spot ${i + 1}`}>
+          <button key={s.id} type="button" class="number" style={{ left: `clamp(33.5px, ${s.at[0] * 100}%, 100% - 33.5px)`, top: `${s.at[1] * 100}%` }} onClick={number(i)} aria-label={`Spot ${i + 1}`}>
             {i + 1}
           </button>
         ))}

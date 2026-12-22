@@ -160,6 +160,11 @@ test("tapping the named part on the picture is right, and tapping another says w
     "msk:iliopsoas": ["s:iliacus", "s:psoas-major"],
   };
   const plates = JSON.parse(readFileSync("src/plates.json", "utf8")) as Record<string, { targets?: Record<string, [number, number]> }>;
+  // The same shuffle every time, so the round always has several questions answered by tapping.
+  await page.addInitScript(() => {
+    let n = 7;
+    Math.random = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  });
   await page.goto("./#/guide/hip");
   await expect(h1(page)).toHaveText("Hip and thigh");
   await page.keyboard.press("l");
@@ -185,15 +190,18 @@ test("tapping the named part on the picture is right, and tapping another says w
       const here = step.id in targets ? step.id : GROUPS[step.id]!.find((part) => part in targets)!;
       const other = others.find((id) => id !== here && !GROUPS[step.id]?.includes(id))!;
       const [x, y] = targets[miss ? other : here]!;
+      // Until the picture has been painted there's nothing to tap.
+      await expect(page.locator(".label-it .painted[data-painted]")).toBeVisible();
       const box = (await page.locator(".label-it .canvas").boundingBox())!;
       const [px, py] = [box.x + x * box.width, box.y + y * box.height];
       await (hasTouch ? page.touchscreen.tap(px, py) : page.mouse.click(px, py));
-      await expect(page.locator(".verdict h2")).toHaveText(miss ? /^(That's the|Correct)/ : "Correct");
+      await expect(page.locator(".verdict h2"), `${step.scene} ${step.id}, tapped ${miss ? other : here}`).toHaveText(miss ? /^(That's the|Correct)/ : "Correct");
       miss ? wrong++ : right++;
     } else await page.keyboard.press("1");
     await page.keyboard.press("Enter");
   }
   expect(right).toBeGreaterThan(1);
+  expect(wrong).toBe(1);
 });
 
 test("Label it joins the daily session once some of its parts have been met", async ({ page }) => {
@@ -204,4 +212,20 @@ test("Label it joins the daily session once some of its parts have been met", as
   await expect(page.locator(".list")).toContainText("4 to label");
   await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
   await expect(page.locator(".list")).not.toContainText("to label");
+});
+
+test("every label in the atlas shows the dot it points with", async ({ page }) => {
+  for (const place of ["shoulder", "hand"]) {
+    await page.goto(`./#/atlas/${place}`);
+    await ready(page);
+    const hidden = await page.evaluate(() => {
+      const box = document.querySelector(".tags svg")!.getBoundingClientRect();
+      const labels = [...document.querySelectorAll(".tag")].map((e) => ({ name: e.textContent, r: e.getBoundingClientRect() }));
+      return [...document.querySelectorAll(".tags circle")].flatMap((c, i) => {
+        const [x, y] = [box.x + Number(c.getAttribute("cx")), box.y + Number(c.getAttribute("cy"))];
+        return labels.filter(({ r }) => x > r.left && x < r.right && y > r.top && y < r.bottom).map((l) => `${labels[i]?.name} under ${l.name}`);
+      });
+    });
+    expect(hidden, place).toEqual([]);
+  }
 });

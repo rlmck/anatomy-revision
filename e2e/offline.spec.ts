@@ -3,7 +3,7 @@ import { answer, BODY_WAIT, cards, colourIn, DAY, EVENING, importOld, oldProgres
 
 test("works with the network off after one visit", async ({ page, context }) => {
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
   await context.setOffline(true);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
@@ -34,7 +34,7 @@ test("works with the network off after one visit", async ({ page, context }) => 
 /** Installed and running from the stored copy, as on every visit after the first. */
 async function installed(page: Page) {
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
@@ -71,7 +71,7 @@ test("the 3D body works offline once it has been opened", async ({ page, context
 
 test("old progress comes in, and an app update keeps it", async ({ page, context, baseURL }) => {
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
   await page.reload(); // from here the installed version is running, as it is on every visit after the first
   const ids = cards.slice(0, 60).map((c) => c.id);
   await importOld(page, oldProgress(ids, EVENING + 2 * DAY));

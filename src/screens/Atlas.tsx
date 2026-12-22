@@ -29,24 +29,60 @@ interface Tag {
 const SHORT: Record<string, string> = { "neuro:primary-somatosensory-cortex": "Sensory cortex", "neuro:primary-motor-cortex": "Motor cortex" };
 const short = (s: string, id = "") => SHORT[id] ?? s.replace(/ \(.*\)$/, "").replace(/^(Upper|Lower) and .*? (?=\w+$)/, "");
 
-/** Shares the labels out down both sides of the picture, level with what they point at where there's room. */
-function arrange(list: { id: string; name: string; x: number; y: number; side?: "left" | "right" }[], width: number, top: number, bottom: number, inset: number, step = 42): Tag[] {
-  const out: Tag[] = [];
-  const room = Math.floor((bottom - top) / step);
-  for (const side of ["left", "right"] as const) {
-    const mine = list.filter((l) => (l.side ?? (l.x < width / 2 ? "left" : "right")) === side).slice(0, room);
-    mine.sort((a, b) => a.y - b.y);
-    let y = top;
-    const ys = mine.map((l) => (y = Math.max(y, l.y)) && (y += step) - step);
-    // Anything pushed off the bottom moves everything above it up just enough.
-    let limit = bottom - step / 2;
-    for (let i = ys.length - 1; i >= 0; i--) {
-      ys[i] = Math.min(ys[i]!, limit);
-      limit = ys[i]! - step;
+interface Label { id: string; name: string; x: number; y: number; side?: "left" | "right" }
+
+/**
+ * Shares the labels out down both sides of the picture, as level with what they point at as they can be without covering
+ * any dot. In a crowd, a label whose dot can't be seen is left out: the part can still be tapped, and found by searching.
+ */
+function arrange(list: Label[], width: number, top: number, bottom: number, wide: boolean): Tag[] {
+  const inset = wide ? 28 : 12;
+  const most = wide ? 210 : 142;
+  const long = (l: Label) => l.name.length * (wide ? 8.8 : 8) + 24;
+  const across = (l: Label) => Math.min(most, long(l));
+  const tall = (l: Label) => (long(l) > most ? (wide ? 46 : 42) : 34);
+  const apart = (a: Label, b: Label) => (tall(a) + tall(b)) / 2 + (wide ? 4 : 8);
+  const fixed = (l: Label) => /^(place|pin)-/.test(l.id) || list.length <= 4;
+  const over = (l: Label, side: string, at: number, q: Label) => !l.id.startsWith("place-") && Math.abs(q.y - at) < tall(l) / 2 + 6 && (side === "left" ? q.x < inset + across(l) + 5 : q.x > width - inset - across(l) - 5);
+
+  const lay = (shown: Label[]) => {
+    const out: Tag[] = [];
+    for (const side of ["left", "right"] as const) {
+      const mine = shown.filter((l) => (l.side ?? (l.x < width / 2 ? "left" : "right")) === side).slice(0, Math.floor((bottom - top) / (wide ? 38 : 42)));
+      mine.sort((a, b) => a.y - b.y);
+      const ys: number[] = [];
+      mine.forEach((l, i) => {
+        const least = i ? ys[i - 1]! + apart(mine[i - 1]!, l) : top;
+        const from = Math.max(least, l.y);
+        const clear = (at: number) => at >= least && !shown.some((q) => over(l, side, at, q));
+        let at = from;
+        for (let d = 0; d <= 72; d += 4) {
+          const found = [from - d, from + d].find(clear);
+          if (found !== undefined) {
+            at = found;
+            break;
+          }
+        }
+        ys.push(at);
+      });
+      // Anything pushed off the bottom moves everything above it up just enough.
+      for (let i = ys.length - 1, limit = bottom - 20; i >= 0; i--) {
+        ys[i] = Math.min(ys[i]!, limit);
+        if (i) limit = ys[i]! - apart(mine[i - 1]!, mine[i]!);
+      }
+      mine.forEach((l, i) => out.push({ ...l, side, tx: side === "left" ? inset : width - inset, ty: ys[i]! }));
     }
-    mine.forEach((l, i) => out.push({ ...l, side, tx: side === "left" ? inset : width - inset, ty: ys[i]! }));
+    return out;
+  };
+
+  let shown = list;
+  for (;;) {
+    const out = lay(shown);
+    // The least important of the hidden ones goes first, then everything is laid out again.
+    const hidden = shown.filter((q) => !fixed(q) && out.some((l) => over(l, l.side, l.ty, q) && Math.abs(q.y - l.ty) < tall(l) / 2 + 3));
+    if (!hidden.length) return out;
+    shown = shown.filter((l) => l !== hidden.at(-1));
   }
-  return out;
 }
 
 const away = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
@@ -242,7 +278,7 @@ export function Atlas({ app }: { app: App }) {
             ...list,
           ].slice(0, wide ? 14 : 9);
       }
-      setTags(arrange(list, right, top, bottom, wide ? 28 : 12, wide ? 38 : 42));
+      setTags(arrange(list, right, top, bottom, wide));
       tagsRef.current?.classList.remove("moving");
     };
     const follow = () => {

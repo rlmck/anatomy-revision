@@ -147,6 +147,7 @@ for (const theme of ["light", "dark"] as const)
     });
 
     test("guides, a card, search and Label it", async ({ page }, info) => {
+      test.slow(); // many screens, each checked for accessibility
       const shot = (name: string) => look(page, name, info.project.name, theme);
       await seedStage1(page);
       await open(page, STAGE_1_LATER);

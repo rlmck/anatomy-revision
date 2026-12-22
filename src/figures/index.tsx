@@ -1,0 +1,628 @@
+import type { ComponentChildren, ComponentType } from "preact";
+import { useState } from "preact/hooks";
+import { cardById } from "../content";
+import { Mover } from "../Mover";
+import { pictures, Plate, plateUrl } from "../Plate";
+
+/** `at` is the step being explained. Without one, the drawing shows everything and can be explored by itself. */
+type Drawing = ComponentType<{ at?: number }>;
+const on = (yes: boolean) => (yes ? "on" : "off");
+const Words = ({ x, y, children, end, mid, strong }: { x: number; y: number; children: ComponentChildren; end?: boolean; mid?: boolean; strong?: boolean }) => (
+  <text x={x} y={y} text-anchor={end ? "end" : mid ? "middle" : undefined} class={strong ? "strong" : undefined}>
+    {children}
+  </text>
+);
+/** A line that a signal, or blood, runs along. */
+const Flow = ({ d, kind, live, show = true }: { d: string; kind: string; live: boolean; show?: boolean }) => (
+  <g class={`flow ${kind} ${on(show)}`}>
+    <path d={d} />
+    {live && <path class="pulse" pathLength={100} d={d} />}
+  </g>
+);
+function Chips<T extends string>({ label, all, value, pick }: { label: string; all: readonly (readonly [T, string])[]; value: T; pick: (v: T) => void }) {
+  return (
+    <div class="picks-row" role="group" aria-label={label}>
+      {all.map(([id, name]) => (
+        <button type="button" key={id} aria-pressed={id === value} onClick={() => pick(id)}>
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- foundations ---------- */
+
+const PAIRS = [
+  ["flexion", "Flexion, extension"],
+  ["abduction", "Abduction, adduction"],
+  ["rotation", "Rotation"],
+  ["lateral-flexion", "Lateral flexion"],
+  ["circumduction", "Circumduction"],
+  ["pronation", "Pronation, supination"],
+  ["opposition", "Opposition"],
+  ["dorsiflexion", "Dorsiflexion, plantarflexion"],
+  ["inversion", "Inversion, eversion"],
+  ["elevation", "Elevation, depression"],
+  ["protraction", "Protraction, retraction"],
+] as const;
+function Movements() {
+  const [id, setId] = useState<(typeof PAIRS)[number][0]>("flexion");
+  return (
+    <>
+      <h2>Every movement, moving</h2>
+      <Mover key={id} id={id} label={PAIRS.find((p) => p[0] === id)![1]} />
+      <Chips label="Movement" all={PAIRS} value={id} pick={setId} />
+    </>
+  );
+}
+
+const RANGES = {
+  active: { card: "found:active-range-of-motion", to: 62, t: "They move it. This stiff joint stops early." },
+  passive: { card: "found:passive-range-of-motion", to: 104, t: "You move the same joint, and it goes further. That points to a muscle or tendon problem, not the joint itself." },
+  hyper: { card: "found:hypermobility", to: 142, t: "The joint goes past the normal range." },
+  contracture: { card: "found:contracture", to: 40, t: "Tightened tissue stops it, whoever does the moving." },
+} as const;
+type Range = keyof typeof RANGES;
+function RangeDial() {
+  const [which, setWhich] = useState<Range>("active");
+  const { to, t } = RANGES[which];
+  const at = (deg: number, r: number) => [70 + r * Math.cos((deg * Math.PI) / 180), 214 - r * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(1)).join(" ");
+  const wedge = (from: number, until: number, r: number) => `M70 214 L${at(from, r)} A${r} ${r} 0 0 0 ${at(until, r)} Z`;
+  return (
+    <>
+      <h2>How far does it go?</h2>
+      <svg viewBox="-60 -10 360 262" role="img" aria-label={`A joint bending. ${t}`}>
+        <path class="band" d={wedge(0, 120, 190)} />
+        <Words x={203} y={62} strong>
+          Normal
+        </Words>
+        <Words x={203} y={80}>range</Words>
+        <g class="swept" key={which}>
+          <path d={wedge(0, to, 150)} />
+        </g>
+        <path class="bone" d="M-50 214 H70" />
+        <g class="lever" style={{ transform: `rotate(${-to}deg)` }}>
+          <path class="bone" d="M70 214 H214" />
+        </g>
+        <circle class="hub" cx="70" cy="214" r="13" />
+      </svg>
+      <p class="says" aria-live="polite">
+        {t}
+      </p>
+      <Chips label="Kind of range" all={(Object.keys(RANGES) as Range[]).map((k) => [k, k === "active" ? "Active" : k === "passive" ? "Passive" : cardById.get(RANGES[k].card)!.term] as const)} value={which} pick={setWhich} />
+    </>
+  );
+}
+
+/* ---------- joints and muscle ---------- */
+
+const TISSUES = ["msk:hyaline-cartilage", "msk:synovial-fluid", "msk:joint-capsule", "msk:ligament", "msk:tendon", "msk:bursa"] as const;
+function JointSection() {
+  const [id, setId] = useState<(typeof TISSUES)[number]>("msk:hyaline-cartilage");
+  const c = (x: (typeof TISSUES)[number]) => on(x === id);
+  const upper = "M142 -6 V84 C140 106 122 120 122 142 C122 160 150 168 180 168 C210 168 238 160 238 142 C238 120 220 106 218 84 V-6 Z";
+  const lower = "M144 336 V256 C142 236 124 226 124 206 C124 191 150 186 180 187 C210 186 236 191 236 206 C236 226 220 236 218 256 V336 Z";
+  return (
+    <>
+      <h2>Inside a synovial joint</h2>
+      <svg viewBox="0 0 360 330" role="img" aria-label="A joint cut in half: two bone ends capped with cartilage, inside a capsule filled with fluid. A ligament runs outside it on one side, and a tendon with a bursa beneath it on the other.">
+        <g class={`muscle ${c("msk:tendon")}`}>
+          <path class="belly" d="M52 -6 C44 24 54 58 74 82 L88 80 C102 56 106 22 100 -6 Z" />
+          <path class="tendon" d="M80 76 C62 130 60 196 84 230 C98 250 120 262 146 272" />
+        </g>
+        <path class={`fluid ${c("msk:synovial-fluid")}`} d="M126 112 C98 140 98 210 128 240 H232 C262 210 262 140 234 112 Z" />
+        <path class="bony" d={upper} />
+        <path class="bony" d={lower} />
+        <g class={`gristle ${c("msk:hyaline-cartilage")}`}>
+          <path d="M124 147 C128 162 152 168 180 168 C208 168 232 162 236 147" />
+          <path d="M126 203 C130 191 152 186 180 187 C208 186 230 191 234 203" />
+        </g>
+        <g class={`capsule ${c("msk:joint-capsule")}`}>
+          <path d="M136 102 C94 136 94 214 136 250" />
+          <path d="M224 102 C266 136 266 214 224 250" />
+        </g>
+        <path class={`band-l ${c("msk:ligament")}`} d="M222 82 C290 122 290 230 222 270" />
+        <ellipse class={`sac ${c("msk:bursa")}`} cx="84" cy="164" rx="8" ry="36" />
+      </svg>
+      <p class="says" aria-live="polite">
+        <b>{cardById.get(id)!.term}.</b> {cardById.get(id)!.definition}.
+      </p>
+      <Chips label="Part of the joint" all={TISSUES.map((x) => [x, cardById.get(x)!.term] as const)} value={id} pick={setId} />
+    </>
+  );
+}
+
+function Fibres() {
+  const [k, setK] = useState(0);
+  const z = 150 - k * 36;
+  const rows = [30, 62, 94, 126];
+  return (
+    <>
+      <h2>What shortens inside a muscle</h2>
+      <svg viewBox="0 0 360 214" role="img" aria-label="One sarcomere: thin actin filaments reaching in from each end, and thick myosin filaments in the middle, sliding past each other.">
+        {rows.map((y) => (
+          <g class="actin" key={y}>
+            <path d={`M${180 - z} ${y} h110`} />
+            <path d={`M${180 + z} ${y} h-110`} />
+          </g>
+        ))}
+        {[46, 78, 110].map((y) => (
+          <g class="myosin" key={y}>
+            <path d={`M105 ${y} H255`} />
+            {[-1, 1].map((s) => [28, 42, 56, 70].map((x) => <path class="head" key={s * x} d={`M${180 + s * x} ${y} l${s * 5} -8 m${s * -5} 8 l${s * 5} 8`} />))}
+          </g>
+        ))}
+        <path class="disc" d={`M${180 - z} 16 V140`} />
+        <path class="disc" d={`M${180 + z} 16 V140`} />
+        <path class="rule" d={`M${180 - z} 158 v10 H${180 + z} v-10`} />
+        <Words x={180} y={186} mid strong>
+          One sarcomere
+        </Words>
+        <Words x={4} y={208}>
+          <tspan class="actin-t">Thin: actin</tspan>
+        </Words>
+        <Words x={356} y={208} end>
+          <tspan class="myosin-t">Thick: myosin</tspan>
+        </Words>
+      </svg>
+      <label class="slide">
+        <span>The filaments slide past each other, and the unit gets shorter.</span>
+        <input type="range" min="0" max="100" value={k * 100} onInput={(e) => setK(Number(e.currentTarget.value) / 100)} aria-label="Shorten the sarcomere" />
+        <span class="ends" aria-hidden="true">
+          <span>Relaxed</span>
+          <span>Shortened</span>
+        </span>
+      </label>
+    </>
+  );
+}
+
+/* ---------- nerves ---------- */
+
+function Neuron({ at }: { at?: number }) {
+  const axon = "M98 92 C150 112 196 52 252 66 C318 82 334 140 292 186";
+  return (
+    <svg viewBox="0 0 360 300" role="img" aria-label="A motor neuron: dendrites, a cell body, a long axon wrapped in myelin, and its end on a muscle fibre.">
+      <g class={`cell ${on(at === undefined || at === 0)}`}>
+        <path class="branches" d="M66 78 C52 58 44 44 26 38 M52 62 C54 44 58 32 52 14 M56 92 C36 94 24 88 8 94 M36 93 C28 104 20 110 12 124 M66 106 C58 126 46 134 40 152 M56 124 C62 138 66 146 64 162 M82 74 C90 54 98 44 112 34 M94 50 C92 38 92 28 98 16" />
+        <path class="soma" d="M56 90 C56 72 72 66 84 70 C98 74 104 84 104 92 C102 108 90 118 76 114 C62 112 56 104 56 90 Z" />
+        <circle class="nucleus" cx="79" cy="92" r="9" />
+      </g>
+      <g class={`axon ${on(at === undefined || at === 1 || at === 2)}`}>
+        <path d={axon} />
+      </g>
+      <path class={`myelin ${on(at === undefined || at === 2)}`} d={axon} />
+      {(at === 1 || at === 2) && <Flow d={axon} kind="fire" live />}
+      {at === 0 && <Flow d="M26 38 C44 44 52 58 66 78 L79 92" kind="fire" live />}
+      <g class={`fibre ${on(at === undefined || at === 3)}`}>
+        <path d="M176 214 H372 V276 H176 C166 262 166 228 176 214 Z" />
+        <path class="stripes" d="M194 214 v62 M212 214 v62 M230 214 v62 M248 214 v62 M266 214 v62 M284 214 v62 M302 214 v62 M320 214 v62 M338 214 v62" />
+      </g>
+      <path class={`ending ${on(at === undefined || at === 3)}`} d="M292 184 C286 192 276 194 270 200 M292 184 C292 192 292 194 292 200 M292 184 C300 192 308 194 314 200" />
+      {at === 3 && (
+        <g class="drops">
+          {[264, 270, 276, 287, 293, 299, 308, 314, 320].map((x, i) => (
+            <circle key={x} cx={x} cy={204} r="2.6" style={{ animationDelay: `${(i % 3) * 0.25}s` }} />
+          ))}
+        </g>
+      )}
+      <Words x={116} y={28} strong={at === 0}>
+        Dendrites
+      </Words>
+      <Words x={104} y={128}>Cell body</Words>
+      <Words x={190} y={44} strong={at === 1}>
+        Axon
+      </Words>
+      {at !== 1 && (
+        <Words x={262} y={54} strong={at === 2}>
+          Myelin
+        </Words>
+      )}
+      <Words x={356} y={295} end strong={at === 3}>
+        {at === 3 ? "Acetylcholine reaches the muscle" : "Muscle fibre"}
+      </Words>
+    </svg>
+  );
+}
+
+const Branch = ({ id, children }: { id: string; children?: ComponentChildren }) => {
+  const c = cardById.get(id)!;
+  return (
+    <li>
+      <span class="node">
+        <b>{c.term}</b>
+        <span>{c.definition}</span>
+      </span>
+      {children && <ul>{children}</ul>}
+    </li>
+  );
+};
+const SystemTree = () => (
+  <>
+    <h2>One system, divided</h2>
+    <ul class="tree">
+      <Branch id="neuro:central-nervous-system" />
+      <Branch id="neuro:peripheral-nervous-system">
+        <Branch id="neuro:somatic-nervous-system" />
+        <Branch id="neuro:autonomic-nervous-system">
+          <Branch id="neuro:sympathetic-nervous-system" />
+          <Branch id="neuro:parasympathetic-nervous-system" />
+        </Branch>
+      </Branch>
+    </ul>
+  </>
+);
+
+/** The cord cut across, back uppermost. Drawn at the origin so the reflex can use it too. */
+const Section = () => (
+  <g class="cord">
+    <path class="white" d="M0 -58 C-8 -66 -30 -68 -52 -60 C-84 -48 -94 -20 -90 6 C-86 38 -58 62 -14 64 C-6 64 -3 58 -3 50 V22 H3 V50 C3 58 6 64 14 64 C58 62 86 38 90 6 C94 -20 84 -48 52 -60 C30 -68 8 -66 0 -58 Z" />
+    <path class="grey" d="M0 -8 C-14 -8 -22 -20 -34 -44 C-40 -54 -52 -50 -50 -38 C-46 -20 -42 -8 -48 6 C-58 24 -52 42 -36 42 C-20 42 -16 22 -8 10 C-4 6 4 6 8 10 C16 22 20 42 36 42 C52 42 58 24 48 6 C42 -8 46 -20 50 -38 C52 -50 40 -54 34 -44 C22 -20 14 -8 0 -8 Z" />
+    <path class="groove" d="M0 -58 V-10" />
+  </g>
+);
+
+function Cord({ at }: { at?: number }) {
+  const sensory = "M360 152 C330 150 312 144 296 130 C278 112 262 96 240 94 C222 92 206 92 184 104";
+  const motor = "M176 172 C200 184 224 194 246 188 C272 180 286 158 306 152 C322 148 340 154 360 156";
+  return (
+    <svg viewBox="0 0 360 280" role="img" aria-label="The spinal cord cut across. The dorsal root enters at the back with a swelling on it, the ventral root leaves at the front, and they join into a spinal nerve.">
+      <g transform="translate(142 140)">
+        <Section />
+      </g>
+      <g class="sheath">
+        <path class={on(at !== 1)} d="M214 96 C232 88 250 92 262 98 C280 106 290 134 312 146" />
+        <path class={on(at !== 0)} d="M206 182 C232 198 256 188 270 176 C284 162 294 152 312 150" />
+        <path class={on(true)} d="M312 148 C330 154 344 154 366 154" />
+      </g>
+      <ellipse class={`ganglion ${on(at !== 1)}`} cx="254" cy="97" rx="19" ry="13" transform="rotate(14 254 97)" />
+      <Flow d={sensory} kind="sense" live={at === 0 || at === 2} show={at !== 1} />
+      <circle class={`body sense ${on(at !== 1)}`} cx="254" cy="97" r="5" />
+      <Flow d={motor} kind="motor" live={at === 1 || at === 2} show={at !== 0} />
+      <circle class={`body motor ${on(at !== 0)}`} cx="176" cy="172" r="5" />
+      <Words x={142} y={62} mid>
+        Back
+      </Words>
+      <Words x={142} y={228} mid>
+        Front
+      </Words>
+      <Words x={262} y={70} mid strong={at === 0}>
+        Dorsal root
+      </Words>
+      <Words x={246} y={218} mid strong={at === 1}>
+        Ventral root
+      </Words>
+      <Words x={356} y={186} end strong={at === 2}>
+        Spinal nerve
+      </Words>
+    </svg>
+  );
+}
+
+function Reflex({ at }: { at?: number }) {
+  const s = at ?? 9;
+  const sensory = "M196 226 C214 190 232 160 236 128 C238 98 222 76 196 66 C174 58 152 62 128 74";
+  const motor = "M126 118 C148 140 180 146 206 130 C234 112 262 130 262 168 C262 196 240 208 226 226";
+  return (
+    <svg viewBox="0 0 360 380" role="img" aria-label="The knee jerk: a tap below the kneecap stretches the quadriceps, a sensory neuron runs to the spinal cord, a motor neuron runs back, and the leg kicks.">
+      <g transform="translate(97 96)">
+        <Section />
+      </g>
+      <ellipse class={`ganglion ${on(s >= 2)}`} cx="196" cy="66" rx="17" ry="12" transform="rotate(20 196 66)" />
+      <path class="bone thigh" d="M96 262 H286" />
+      <g class={`shin ${s === 4 ? "kick" : ""}`}>
+        <path class="bone" d="M290 268 V368" />
+        <path class="tendon" d="M288 238 C304 246 308 262 300 292" />
+        <circle class="cap" cx="302" cy="252" r="11" />
+      </g>
+      <path class={`belly ${s === 4 ? "short" : ""} ${on(s < 2 || s >= 4)}`} d="M106 246 C140 214 230 212 290 240 C240 254 160 256 106 246 Z" />
+      <path class={`spindle ${on(s === 1 || s === 2 || at === undefined)}`} d="M180 234 c4 -8 28 -8 32 0 c-4 8 -28 8 -32 0 Z" />
+      <Flow d={sensory} kind="sense" live={s === 2} show={s >= 2} />
+      <circle class={`body sense ${on(s >= 2)}`} cx="196" cy="66" r="5" />
+      <Flow d={motor} kind="motor" live={s === 3} show={s >= 3} />
+      <circle class={`body motor ${on(s >= 3)}`} cx="126" cy="118" r="5" />
+      <g class={`hammer ${s === 0 ? "tap" : ""} ${on(s === 0 || at === undefined)}`}>
+        <path d="M356 306 L322 280" />
+        <path class="rubber" d="M312 284 L324 268" />
+      </g>
+      <Words x={97} y={22} mid>
+        Spinal cord
+      </Words>
+      <Words x={222} y={56} strong={s === 2}>
+        Sensory neuron
+      </Words>
+      <Words x={270} y={150} strong={s === 3}>
+        Motor
+      </Words>
+      <Words x={270} y={167} strong={s === 3}>
+        neuron
+      </Words>
+      <Words x={100} y={290} strong={s === 0 || s === 4}>
+        Quadriceps
+      </Words>
+      <Words x={150} y={206} end strong={s === 1}>
+        Muscle spindle
+      </Words>
+    </svg>
+  );
+}
+
+/* ---------- heart and blood ---------- */
+
+function Beat({ at }: { at?: number }) {
+  const s = at ?? 9;
+  return (
+    <svg viewBox="0 0 360 372" role="img" aria-label="The heart's signal starting in the right atrium, pausing between the chambers, and running down and out through the ventricles, above the matching part of an ECG trace.">
+      <g class="chambers">
+        <path class={`low ${on(s === 0)}`} d="M176 48 C150 22 84 26 68 78 C62 98 64 112 70 124 H172 Z" />
+        <path class={`rich ${on(false)}`} d="M182 48 C214 24 276 34 292 82 C297 98 296 112 294 124 H178 Z" />
+        <path class={`low ${on(s === 3)}`} d="M72 130 H172 L188 244 C130 226 84 184 72 130 Z" />
+        <path class={`rich ${on(s === 3)}`} d="M178 130 H293 C288 184 250 232 200 250 L194 246 Z" />
+      </g>
+      <g class={`wires ${on(true)}`}>
+        <path class={on(s === 0 || s === 9)} d="M98 62 C112 84 130 104 164 118 M98 62 C110 60 124 76 164 118 M98 62 C92 88 112 118 164 118 M98 62 C140 42 200 44 240 66" />
+        <path class={on(s === 2 || s === 9)} d="M168 122 L180 164" />
+        <path class={on(s === 3 || s === 9)} d="M180 164 C180 190 184 214 190 234 C160 226 122 200 104 164 M150 216 C150 200 146 190 138 182 M124 194 C126 180 122 168 118 158 M180 164 C192 190 200 214 202 238 C238 220 266 190 274 158 M230 218 C230 204 236 192 242 184 M256 194 C252 180 256 168 260 158" />
+      </g>
+      {s === 0 && <Flow d="M98 62 C112 84 130 104 164 118" kind="fire" live />}
+      {s === 2 && <Flow d="M168 122 L180 164" kind="fire" live />}
+      {s === 3 && (
+        <>
+          <Flow d="M180 164 C180 190 184 214 190 234 C160 226 122 200 104 164" kind="fire" live />
+          <Flow d="M180 164 C192 190 200 214 202 238 C238 220 266 190 274 158" kind="fire" live />
+        </>
+      )}
+      <ellipse class={`nodes ${on(s === 0 || s === 9)} ${s === 0 ? "beating" : ""}`} cx="98" cy="62" rx="9" ry="13" />
+      <circle class={`nodes ${on(s === 1 || s === 9)} ${s === 1 ? "beating" : ""}`} cx="166" cy="119" r="9" />
+      <Words x={62} y={40} end strong={s === 0}>
+        SA node
+      </Words>
+      <Words x={60} y={122} end strong={s === 1}>
+        AV node
+      </Words>
+      <path class="lead" d="M66 118 H154" />
+      <Words x={302} y={150} strong={s === 2}>
+        Bundle
+      </Words>
+      <Words x={302} y={167} strong={s === 2}>
+        of His
+      </Words>
+      <path class="lead" d="M298 148 H180" />
+      <Words x={252} y={240} strong={s === 3}>
+        Purkinje fibres
+      </Words>
+      <g class="trace">
+        <path class={on(false)} d="M16 336 H70" />
+        <path class={on(s === 0 || s === 9)} d="M70 336 C80 336 82 320 94 320 C106 320 108 336 118 336" />
+        <path class={on(s === 1 || s === 2 || s === 9)} d="M118 336 H152" />
+        <path class={on(s === 3 || s === 9)} d="M152 336 L158 344 L170 282 L182 354 L190 336" />
+        <path class={on(false)} d="M190 336 H232 C250 336 254 314 270 314 C286 314 288 336 304 336 H344" />
+      </g>
+      <Words x={16} y={368}>On the ECG</Words>
+    </svg>
+  );
+}
+
+function Output() {
+  const [rate, setRate] = useState(70);
+  const [stroke, setStroke] = useState(70);
+  const litres = (rate * stroke) / 1000;
+  return (
+    <>
+      <h2>How much blood in a minute?</h2>
+      <div class="sum">
+        <Plate id="topic-heart" alt="" />
+        <output>
+          <b>{litres.toFixed(1)}</b> litres a minute
+          <small>Cardiac output</small>
+        </output>
+        <style>{`.sum .pic { animation-duration: ${(60 / rate).toFixed(2)}s }`}</style>
+        <div class="litres" aria-hidden="true">
+          {Array.from({ length: 20 }, (_, i) => (
+            <i key={i} style={{ "--full": Math.max(0, Math.min(1, litres - i)) }} />
+          ))}
+        </div>
+      </div>
+      <label class="slide">
+        <span>
+          <b>Heart rate</b> {rate} beats a minute
+        </span>
+        <input type="range" min="40" max="180" value={rate} onInput={(e) => setRate(Number(e.currentTarget.value))} />
+      </label>
+      <label class="slide">
+        <span>
+          <b>Stroke volume</b> {stroke} mL a beat
+        </span>
+        <input type="range" min="40" max="110" value={stroke} onInput={(e) => setStroke(Number(e.currentTarget.value))} />
+      </label>
+    </>
+  );
+}
+
+function Pressure({ at }: { at?: number }) {
+  const s = at ?? 2;
+  const beat = (x: number) => [`M${x} 190 C${x + 14} 190 ${x + 18} 78 ${x + 42} 66 C${x + 60} 58 ${x + 70} 96 ${x + 76} 108`, `M${x + 76} 108 C${x + 82} 100 ${x + 88} 104 ${x + 94} 112 C${x + 112} 140 ${x + 130} 176 ${x + 148} 190`];
+  return (
+    <svg viewBox="0 0 360 260" role="img" aria-label="Pressure in an artery over two beats, climbing to 120 as the ventricles squeeze and falling to 80 as they rest.">
+      <path class="grid" d="M44 64 H352 M44 190 H352" />
+      <Words x={38} y={69} end strong={s === 0}>
+        120
+      </Words>
+      <Words x={38} y={195} end strong={s === 1}>
+        80
+      </Words>
+      {[48, 196].map((x) => (
+        <g class="wave" key={x}>
+          <path class={on(s !== 1)} d={beat(x)[0]!} />
+          <path class={on(s !== 0)} d={beat(x)[1]!} />
+        </g>
+      ))}
+      {[48, 196].map((x) => (
+        <g class="spans" key={x}>
+          <path class={on(s !== 1)} d={`M${x + 2} 214 H${x + 72}`} />
+          <path class={on(s !== 0)} d={`M${x + 80} 214 H${x + 146}`} />
+        </g>
+      ))}
+      <Words x={86} y={236} mid strong={s === 0}>
+        Systole
+      </Words>
+      <Words x={160} y={236} mid strong={s === 1}>
+        Diastole
+      </Words>
+      <Words x={234} y={236} mid strong={s === 0}>
+        Systole
+      </Words>
+      <Words x={308} y={236} mid strong={s === 1}>
+        Diastole
+      </Words>
+      {s === 2 && (
+        <text x="198" y="42" text-anchor="middle" class="huge">
+          120/80
+        </text>
+      )}
+    </svg>
+  );
+}
+
+const Shot = ({ id, x, y, w, h }: { id: string; x: number; y: number; w: number; h: number }) => (pictures[id] ? <image href={plateUrl(pictures[id]!.f)} x={x} y={y} width={w} height={h} /> : null);
+function Circuit({ at }: { at?: number }) {
+  const s = at ?? 9;
+  const all = s === 9;
+  return (
+    <svg viewBox="0 0 360 420" role="img" aria-label="Two loops. From the left side of the heart round the body and back to the right side, then from the right side through the lungs and back to the left side.">
+      <Flow d="M208 206 C262 196 316 220 316 276 C316 330 276 352 232 354" kind="rich" live={s === 0} show={all || s === 0} />
+      <Flow d="M128 354 C84 352 44 330 44 276 C44 224 98 214 152 214" kind="low" live={s === 2} show={all || s === 2} />
+      <Flow d="M150 196 C84 196 44 172 44 124 C44 84 76 66 122 62" kind="low" live={s === 3} show={all || s === 3} />
+      <Flow d="M238 62 C284 66 316 84 316 124 C316 168 262 184 208 188" kind="rich" live={s === 3} show={all || s === 3} />
+      <g class={`mesh ${on(all || s === 1)}`}>
+        <path class="rich" d="M232 354 C216 330 200 334 180 340 M232 354 C214 350 200 352 180 354 M232 354 C216 378 200 376 180 370" />
+        <path class="low" d="M128 354 C144 330 160 334 180 340 M128 354 C146 350 160 352 180 354 M128 354 C144 378 160 376 180 370" />
+      </g>
+      <Shot id="topic-lung" x={116} y={4} w={128} h={120} />
+      <Shot id="topic-heart" x={132} y={146} w={96} h={96} />
+      <Words x={180} y={140} mid strong={s === 3}>
+        Lungs
+      </Words>
+      <Words x={180} y={404} mid strong={s === 1}>
+        Capillaries in the body
+      </Words>
+      <Words x={300} y={278} end strong={s === 0}>
+        Arteries out
+      </Words>
+      <Words x={60} y={278} strong={s === 2}>
+        Veins back
+      </Words>
+    </svg>
+  );
+}
+
+/* ---------- breathing ---------- */
+
+const PIECES = [
+  ["cardio:tidal-volume", 154.5, 177, ["Tidal"]],
+  ["cardio:inspiratory-reserve-volume", 15, 154.5, ["Inspiratory", "reserve"]],
+  ["cardio:expiratory-reserve-volume", 177, 231, ["Expiratory", "reserve"]],
+  ["cardio:residual-volume", 231, 285, ["Residual"]],
+] as const;
+const SUMS = [
+  ["cardio:vital-capacity", 15, 231, "Vital capacity", 276],
+  ["cardio:total-lung-capacity", 15, 285, "Total lung capacity", 318],
+] as const;
+const Trace = ({ lit }: { lit: (id: string) => boolean }) => (
+  <svg viewBox="0 0 360 300" role="img" aria-label="Air in the lungs over time: three normal breaths, a full breath in, a full breath out, then normal breathing. Beside it, each volume as a block.">
+    {PIECES.map(([id, top, bottom, name], i) => (
+      <g class={`block b${i} ${on(lit(id))}`} key={id}>
+        <rect x="6" y={top} width="180" height={bottom - top} />
+        <rect x="190" y={top + 1} width="80" height={bottom - top - 2} rx="5" />
+        {name.map((w, k) => (
+          <Words key={w} x={230} y={(top + bottom) / 2 + 5 + (k - (name.length - 1) / 2) * 16} mid>
+            {w}
+          </Words>
+        ))}
+      </g>
+    ))}
+    {SUMS.map(([id, top, bottom, name, x]) => (
+      <g class={`block sum-of ${on(lit(id))}`} key={id}>
+        <rect x={x} y={top + 1} width="36" height={bottom - top - 2} rx="5" />
+        <text transform={`translate(${x + 23} ${(top + bottom) / 2}) rotate(-90)`} text-anchor="middle">
+          {name}
+        </text>
+      </g>
+    ))}
+    <path class="breath" d="M6 177 C12 177 14 154 20 154 S28 177 34 177 S42 154 48 154 S56 177 62 177 S70 154 76 154 S84 177 90 177 C102 177 100 15 112 15 C126 15 124 231 140 231 C150 231 148 177 154 177 C160 177 162 154 168 154 S180 177 186 177" />
+  </svg>
+);
+function Volumes({ at }: { at?: number }) {
+  const [id, setId] = useState<string>("cardio:tidal-volume");
+  if (at !== undefined) return <Trace lit={(x) => PIECES.findIndex((p) => p[0] === x) === at} />;
+  const c = cardById.get(id)!;
+  const adds: Record<string, number> = { "cardio:vital-capacity": 3, "cardio:total-lung-capacity": 4 };
+  return (
+    <>
+      <h2>All the air in your chest</h2>
+      <Trace lit={(x) => x === id || (id in adds && PIECES.slice(0, adds[id]).some((p) => p[0] === x))} />
+      <p class="says" aria-live="polite">
+        <b>{c.term}.</b> {c.definition}.
+      </p>
+      <Chips label="Volume" all={[...PIECES, ...SUMS].map((p) => [p[0] as string, cardById.get(p[0])!.term.replace(" volume", "")] as const)} value={id} pick={setId} />
+    </>
+  );
+}
+
+const DOTS = (list: string, kind: string) => list.split(" ").map((p) => <circle key={p} class={kind} cx={p.split(",")[0]} cy={p.split(",")[1]} r="5" />);
+function Gas({ at }: { at?: number }) {
+  const s = at ?? 2;
+  return (
+    <svg viewBox="0 0 360 310" role="img" aria-label="An air sac with a capillary wrapped round it. Oxygen crosses into the blood, and carbon dioxide crosses out into the air.">
+      <defs>
+        <linearGradient id="gas-blood">
+          <stop offset="0.25" class="low-stop" />
+          <stop offset="0.75" class="rich-stop" />
+        </linearGradient>
+      </defs>
+      <path class="capillary" stroke="url(#gas-blood)" d="M-10 112 C44 112 44 252 180 252 C316 252 316 112 370 112.1" />
+      <path class="alveolus" d="M158 -8 V22 C106 32 74 72 74 118 C74 176 120 214 180 214 C240 214 286 176 286 118 C286 72 254 32 202 22 V-8" />
+      <g class={on(s !== 1)}>
+        {DOTS("132,84 160,66 196,72 226,92 112,120 148,116 184,104 214,130 246,122 134,152 170,146 204,166", "o2")}
+        {DOTS("246,240 276,222 296,196 312,164", "o2")}
+        <path class="cross rich" d="M206 188 V238 m-9 -10 l9 11 l9 -11" />
+      </g>
+      <g class={on(s !== 0)}>
+        {DOTS("40,146 54,182 76,214 104,236 24,122", "co2")}
+        {DOTS("158,176 180,178", "co2")}
+        <path class="cross low" d="M144 244 V194 m-9 10 l9 -11 l9 11" />
+      </g>
+      <Words x={180} y={50} mid>
+        Air
+      </Words>
+      <Words x={8} y={90}>Blood in</Words>
+      <Words x={352} y={90} end>
+        Blood out
+      </Words>
+      <g class="key">
+        <circle class={`o2 ${on(s !== 1)}`} cx="82" cy="298" r="5" />
+        <Words x={93} y={303} strong={s === 0}>
+          Oxygen
+        </Words>
+        <circle class={`co2 ${on(s !== 0)}`} cx="176" cy="298" r="5" />
+        <Words x={187} y={303} strong={s === 1}>
+          Carbon dioxide
+        </Words>
+      </g>
+    </svg>
+  );
+}
+
+const FIGURES: Record<string, Drawing> = { movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+export const figureNames = Object.keys(FIGURES);
+/** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
+export function Figure({ name }: { name: string }) {
+  const [id, at] = name.split(":");
+  const Drawing = FIGURES[id!];
+  return Drawing ? (
+    <div class={`drawing ${id}`}>
+      <Drawing {...(at === undefined ? {} : { at: Number(at) })} />
+    </div>
+  ) : null;
+}

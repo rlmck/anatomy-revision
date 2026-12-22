@@ -1,0 +1,963 @@
+{
+"position": {
+  "big": [
+    {"t":"Every description in anatomy starts from one agreed way of standing.","from":["found:anatomical-position"]},
+    {"t":"Learn that stance first, because words like front, back and side are always measured from it, even when someone is lying down. The other five are the ways you'll place a person on a couch.","from":["found:anatomical-position","found:supine","found:prone","found:side-lying","found:long-sitting","found:crook-lying"]}
+  ],
+  "groups": [
+    {"name":"The starting point","t":"Upright, arms by the sides. Face, toes and palms all point forwards.","from":["found:anatomical-position"],"cards":["found:anatomical-position"]},
+    {"name":"Lying down","t":"Four ways to lie. Look at which way the face and the knees point.","from":["found:supine","found:crook-lying","found:prone","found:side-lying"],"cards":["found:supine","found:crook-lying","found:prone","found:side-lying"]},
+    {"name":"Sitting up","t":"Legs straight out in front, on a bed or the floor.","from":["found:long-sitting"],"cards":["found:long-sitting"]}
+  ],
+  "together": { "name": "Moving round the couch", "steps": [
+    {"h":"On the back","t":"Supine: face up. Think of lying on your spine.","from":["found:supine"],"pic":"found:supine"},
+    {"h":"Knees up","t":"Crook lying: still on the back, but the hips and knees are bent and both feet are flat.","from":["found:crook-lying"],"pic":"found:crook-lying"},
+    {"h":"On one side","t":"Side lying: resting on one hip and one shoulder.","from":["found:side-lying"],"pic":"found:side-lying"},
+    {"h":"On the front","t":"Prone: face down.","from":["found:prone"],"pic":"found:prone"}
+  ] },
+  "physio": [
+    {"h":"Core and pelvic floor work","t":"Exercises for the abdominals and the pelvic floor often start in crook lying.","from":["found:crook-lying"]},
+    {"h":"Testing hip abduction","t":"In side lying, the person lifts the top leg.","from":["found:side-lying"]},
+    {"h":"Testing hamstrings and calves","t":"Their strength can be tested in prone.","from":["found:prone"]},
+    {"h":"Checking hamstring flexibility","t":"The sit and reach test is done in long sitting.","from":["found:long-sitting"]}
+  ],
+  "mix": [
+    {"a":"found:supine","b":"found:prone","t":"Supine is face up, on the spine. Prone is face down."},
+    {"a":"found:supine","b":"found:crook-lying","t":"Both are on the back. Crook adds the bend at the hips and knees."}
+  ]
+},
+"plane": {
+  "big": [
+    {"t":"Three flat planes slice the body, and every movement can be described by the one it follows.","from":["found:sagittal-plane","found:frontal-plane","found:transverse-plane"]},
+    {"t":"Each plane has a partner: an axis, the line a movement turns around, like the hinge pins of a door. The axis always runs straight through its plane.","from":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"]}
+  ],
+  "groups": [
+    {"name":"The planes","t":"Sagittal gives left and right, frontal gives front and back, transverse gives top and bottom. Midsagittal is the one sagittal plane that's exactly central.","from":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane"],"cards":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane"]},
+    {"name":"The axes","t":"Named for the way they run: side to side, front to back, or top to bottom.","from":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"],"cards":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"]}
+  ],
+  "together": { "name": "A plane, an axis and a movement", "steps": [
+    {"h":"Bending and straightening","t":"Flexion and extension mostly happen in the sagittal plane, around the frontal axis.","from":["found:sagittal-plane","found:frontal-axis"],"move":"flexion"},
+    {"h":"Out to the side and back","t":"Abduction and adduction happen in the frontal plane, around the sagittal axis.","from":["found:frontal-plane","found:sagittal-axis"],"move":"abduction"},
+    {"h":"Turning","t":"Rotation happens in the transverse plane, around the vertical axis.","from":["found:transverse-plane","found:vertical-axis"],"move":"rotation"}
+  ] },
+  "physio": [
+    {"h":"Describing what you see","t":"Naming the plane says exactly which movement you mean: lifting the arm out to the side is a frontal plane movement.","from":["found:frontal-plane"]},
+    {"h":"Spot the exception","t":"The thumb doesn't follow the usual rule that flexion and extension are sagittal.","from":["found:sagittal-plane"]},
+    {"h":"Same plane, other names","t":"You'll also hear coronal for frontal, median for midsagittal, and axial or horizontal for transverse.","from":["found:frontal-plane","found:midsagittal-plane","found:transverse-plane"]}
+  ],
+  "mix": [
+    {"a":"found:sagittal-plane","b":"found:midsagittal-plane","t":"Any slice into left and right is sagittal. Only the one down the exact middle is midsagittal."},
+    {"a":"found:sagittal-plane","b":"found:sagittal-axis","t":"The sagittal plane holds flexion and extension. The sagittal axis is what abduction turns around."},
+    {"a":"found:frontal-plane","b":"found:transverse-plane","t":"Frontal is upright, splitting front from back. Transverse is level, splitting top from bottom."}
+  ]
+},
+"direction": {
+  "big": [
+    {"t":"Direction words come in opposite pairs, so each pair is really one thing to learn.","from":["found:medial","found:lateral","found:proximal","found:distal"]},
+    {"t":"They're always relative. The elbow isn't simply proximal: it's proximal to the wrist. Say what you're comparing it with, and the word does the rest.","from":["found:proximal"]}
+  ],
+  "groups": [
+    {"name":"Across and along","t":"Medial and lateral are about the midline. Proximal and distal are for limbs, and are about the trunk.","from":["found:medial","found:lateral","found:proximal","found:distal"],"cards":["found:medial","found:lateral","found:proximal","found:distal"]},
+    {"name":"Front, back, up and down","t":"Four directions measured from anatomical position.","from":["found:anterior","found:posterior","found:superior","found:inferior"],"cards":["found:anterior","found:posterior","found:superior","found:inferior"]},
+    {"name":"Depth","t":"How far in from the skin something lies.","from":["found:superficial","found:deep"],"cards":["found:superficial","found:deep"]},
+    {"name":"Which side","t":"Same side or opposite side, compared with something else.","from":["found:ipsilateral","found:contralateral"],"cards":["found:ipsilateral","found:contralateral"]},
+    {"name":"Palm and sole","t":"Hands and feet get words of their own. The other surface of each is called dorsal.","from":["found:palmar","found:plantar"],"cards":["found:palmar","found:plantar"]}
+  ],
+  "together": { "name": "Describing one arm", "steps": [
+    {"h":"How far along?","t":"The elbow is proximal to the wrist, and the fingers are distal to it.","from":["found:proximal","found:distal"],"pic":"found:distal"},
+    {"h":"Which side of it?","t":"In anatomical position the thumb is lateral to the little finger.","from":["found:lateral"],"pic":"found:lateral"},
+    {"h":"Which surface?","t":"The gripping side of the hand is palmar. The back of it is dorsal.","from":["found:palmar"],"pic":"found:palmar"}
+  ] },
+  "physio": [
+    {"h":"After a stroke","t":"A stroke on the left side of the brain often weakens the contralateral, right side of the body.","from":["found:contralateral"]},
+    {"h":"The cerebellum is different","t":"A problem in one side of it mainly affects the ipsilateral arm and leg.","from":["found:ipsilateral"]},
+    {"h":"Other names in notes","t":"You may read ventral for anterior, dorsal for posterior, cranial for superior and caudal for inferior.","from":["found:anterior","found:posterior","found:superior","found:inferior"]}
+  ],
+  "mix": [
+    {"a":"found:medial","b":"found:lateral","t":"Medial is towards the midline. Lateral is away from it."},
+    {"a":"found:proximal","b":"found:superior","t":"Proximal is nearer the trunk along a limb. Superior is nearer the head."},
+    {"a":"found:ipsilateral","b":"found:contralateral","t":"Ipsilateral is the same side. Contralateral is the opposite side."},
+    {"a":"found:palmar","b":"found:plantar","t":"Palmar is the palm. Plantar is the sole: you plant your feet."}
+  ]
+},
+"movement": {
+  "big": [
+    {"t":"Most movements are one half of a pair, and the other half undoes it.","from":["found:flexion","found:extension","found:abduction","found:adduction"]},
+    {"t":"The same few words cover most of the body. The forearm, the foot, the shoulder blade and the thumb move in ways of their own, so they have their own words.","from":["found:supination","found:pronation","found:dorsiflexion","found:inversion","found:protraction","found:opposition"]}
+  ],
+  "figure": "movements",
+  "groups": [
+    {"name":"Bending and straightening","t":"The angle between the bones gets smaller, then bigger again. The trunk and neck can bend sideways too.","from":["found:flexion","found:extension","found:lateral-flexion"],"cards":["found:flexion","found:extension","found:lateral-flexion"]},
+    {"name":"Away and back","t":"Measured from the midline of the body.","from":["found:abduction","found:adduction"],"cards":["found:abduction","found:adduction"]},
+    {"name":"Turning and circling","t":"A limb can turn around its own length, or sweep round in a circle.","from":["found:medial-rotation","found:lateral-rotation","found:circumduction"],"cards":["found:medial-rotation","found:lateral-rotation","found:circumduction"]},
+    {"name":"The forearm and thumb","t":"Turning the palm over, and bringing the thumb across to meet a finger.","from":["found:supination","found:pronation","found:opposition"],"cards":["found:supination","found:pronation","found:opposition"]},
+    {"name":"The ankle and foot","t":"The first pair tips the foot up and down. The second turns the sole in and out.","from":["found:dorsiflexion","found:plantarflexion","found:inversion","found:eversion"],"cards":["found:dorsiflexion","found:plantarflexion","found:inversion","found:eversion"]},
+    {"name":"The shoulder blade","t":"Up, down, forwards and back. The jaw can slide forwards and back too.","from":["found:elevation","found:depression","found:protraction","found:retraction"],"cards":["found:elevation","found:depression","found:protraction","found:retraction"]}
+  ],
+  "together": { "name": "Joints with words of their own", "steps": [
+    {"h":"The forearm","t":"In pronation the radius crosses over the ulna. In supination it uncrosses.","from":["found:pronation","found:supination"],"move":"pronation"},
+    {"h":"The foot","t":"Dorsiflexion brings the top of the foot up to the shin. Plantarflexion points it away.","from":["found:dorsiflexion","found:plantarflexion"],"move":"dorsiflexion"},
+    {"h":"The shoulder blade","t":"It slides forwards round the chest wall in protraction, and back towards the spine in retraction.","from":["found:protraction","found:retraction"],"move":"protraction"}
+  ] },
+  "physio": [
+    {"h":"Ankle sprains","t":"Most happen when the foot rolls into inversion.","from":["found:inversion"]},
+    {"h":"Heel walking and tiptoes","t":"Walking on the heels shows dorsiflexion. Standing on tiptoes shows plantarflexion.","from":["found:dorsiflexion","found:plantarflexion"]},
+    {"h":"Pincer grip","t":"It depends on opposition, at the joint at the base of the thumb.","from":["found:opposition"]},
+    {"h":"Names in notes","t":"Medial and lateral rotation are also called internal and external rotation.","from":["found:medial-rotation","found:lateral-rotation"]}
+  ],
+  "mix": [
+    {"a":"found:abduction","b":"found:adduction","t":"Abduction takes the limb away. Adduction adds it back."},
+    {"a":"found:supination","b":"found:pronation","t":"You hold soup in supination. Pronation turns the palm down."},
+    {"a":"found:dorsiflexion","b":"found:plantarflexion","t":"Dorsiflexion lifts the toes to the shin. Plantarflexion pushes down on the sole."},
+    {"a":"found:inversion","b":"found:eversion","t":"Inversion turns the soles in to face each other. Eversion turns them out."},
+    {"a":"found:circumduction","b":"found:lateral-rotation","t":"Circumduction draws a circle with the far end. Rotation spins the limb on the spot."}
+  ]
+},
+"region": {
+  "big": [
+    {"t":"Region words tell you where you are, and turn up inside the names of nerves, arteries and muscles.","from":["found:brachial","found:femoral","found:popliteal","found:axillary"]},
+    {"t":"Learn these eight and many longer names explain themselves. The femoral nerve, the brachial artery and the lumbar vertebrae all say where to find them.","from":["found:femoral","found:brachial","found:lumbar"]}
+  ],
+  "groups": [
+    {"name":"Down the spine","t":"From the neck to between the hip bones, in order.","from":["found:cervical","found:thoracic","found:lumbar","found:sacral"],"cards":["found:cervical","found:thoracic","found:lumbar","found:sacral"]},
+    {"name":"The arm","t":"One is the armpit, the other the upper arm.","from":["found:axillary","found:brachial"],"cards":["found:axillary","found:brachial"]},
+    {"name":"The leg","t":"One is the thigh, the other the hollow behind the knee.","from":["found:femoral","found:popliteal"],"cards":["found:femoral","found:popliteal"]}
+  ],
+  "together": { "name": "Down the spine", "steps": [
+    {"h":"Neck","t":"Cervical: seven vertebrae.","from":["found:cervical"],"pic":"found:cervical"},
+    {"h":"Chest","t":"Thoracic: twelve vertebrae, the ones that join with the ribs.","from":["found:thoracic"],"pic":"found:thoracic"},
+    {"h":"Lower back","t":"Lumbar: five large vertebrae that help carry most of the body's weight.","from":["found:lumbar"],"pic":"found:lumbar"},
+    {"h":"Base","t":"Sacral: five vertebrae fused into one bone, the sacrum.","from":["found:sacral"],"pic":"found:sacral"}
+  ] },
+  "physio": [
+    {"h":"Reading a nerve's name","t":"The axillary nerve passes near the armpit, wrapping around the neck of the humerus.","from":["found:axillary"]},
+    {"h":"Reading an artery's name","t":"The brachial artery supplies the upper arm. The popliteal artery runs behind the knee.","from":["found:brachial","found:popliteal"]},
+    {"h":"Front of the thigh","t":"The femoral nerve supplies it.","from":["found:femoral"]}
+  ],
+  "mix": [
+    {"a":"found:brachial","b":"found:axillary","t":"Axillary is the armpit. Brachial is the upper arm below it."},
+    {"a":"found:lumbar","b":"found:sacral","t":"Lumbar is the lower back. Sacral is below it, between the hip bones."},
+    {"a":"found:femoral","b":"found:popliteal","t":"Femoral is the thigh. Popliteal is behind the knee."}
+  ]
+},
+"alignment": {
+  "big": [
+    {"t":"Two questions about any joint: does it line up, and how far does it go?","from":["found:valgus","found:varus","found:active-range-of-motion","found:passive-range-of-motion"]},
+    {"t":"Alignment words describe which way the far part leans. Range words describe how far a joint moves, and who's doing the moving.","from":["found:valgus","found:varus","found:active-range-of-motion","found:passive-range-of-motion"]}
+  ],
+  "figure": "range",
+  "groups": [
+    {"name":"Which way it leans","t":"Always look at the part further from the trunk.","from":["found:valgus","found:varus"],"cards":["found:valgus","found:varus"]},
+    {"name":"How far it moves","t":"The same joint, moved by the person or by you.","from":["found:active-range-of-motion","found:passive-range-of-motion"],"cards":["found:active-range-of-motion","found:passive-range-of-motion"]},
+    {"name":"Too much or too little","t":"One goes past the normal range. The other can't reach it.","from":["found:hypermobility","found:contracture"],"cards":["found:hypermobility","found:contracture"]}
+  ],
+  "together": { "name": "The knee, seen from the front", "steps": [
+    {"h":"Which way does it lean?","t":"In valgus the shin angles away from the midline: knock knees. In varus it angles in: bow legs.","from":["found:valgus","found:varus"],"move":"knee-line"},
+    {"h":"What resists valgus","t":"The ligament on the inner side, the MCL.","from":["found:valgus","msk:mcl"],"pic":"msk:mcl"},
+    {"h":"What resists varus","t":"The ligament on the outer side, the LCL.","from":["found:varus","msk:lcl"],"pic":"msk:lcl"}
+  ] },
+  "physio": [
+    {"h":"Compare active with passive","t":"In a stiff hand, more passive than active range suggests a muscle or tendon problem, not the joint itself.","from":["found:passive-range-of-motion"]},
+    {"h":"Treating hypermobility","t":"The focus is on building muscle strength to protect the joints.","from":["found:hypermobility"]},
+    {"h":"What leads to a contracture","t":"Scarring, nerve damage or a long time without using the muscles.","from":["found:contracture"]}
+  ],
+  "mix": [
+    {"a":"found:valgus","b":"found:varus","t":"Valgus has an L for lateral: the far part goes out. Varus goes in."},
+    {"a":"found:active-range-of-motion","b":"found:passive-range-of-motion","t":"Active: they move it. Passive: you move it."},
+    {"a":"found:hypermobility","b":"found:contracture","t":"Hypermobility is more movement than normal. A contracture stops normal movement."}
+  ]
+},
+"tissue": {
+  "big": [
+    {"t":"Bones need something to pull them, something to hold them together and something to stop them grinding.","from":["msk:tendon","msk:ligament","msk:hyaline-cartilage"]},
+    {"t":"Each tissue here does one of those jobs. Tendons and ligaments are tough cords and bands, cartilage covers and cushions, and fluid keeps everything sliding.","from":["msk:tendon","msk:ligament","msk:hyaline-cartilage","msk:fibrocartilage","msk:synovial-fluid","msk:bursa"]}
+  ],
+  "figure": "joint",
+  "groups": [
+    {"name":"Pulling","t":"A muscle has two ends, and a tendon carries its pull to the bone. Fascia wraps the muscles and helps pass force on.","from":["msk:tendon","msk:origin","msk:insertion","msk:fascia"],"cards":["msk:tendon","msk:origin","msk:insertion","msk:fascia"]},
+    {"name":"Holding together","t":"Ligaments run from bone to bone. The capsule is a sleeve round the whole joint.","from":["msk:ligament","msk:joint-capsule"],"cards":["msk:ligament","msk:joint-capsule"]},
+    {"name":"Cushioning and gliding","t":"Two kinds of cartilage, and two uses for fluid.","from":["msk:hyaline-cartilage","msk:fibrocartilage","msk:synovial-fluid","msk:bursa"],"cards":["msk:hyaline-cartilage","msk:fibrocartilage","msk:synovial-fluid","msk:bursa"]}
+  ],
+  "together": { "name": "How a pull becomes a movement", "steps": [
+    {"h":"One end stays still","t":"The origin is usually fixed. For pectoralis major, that's the chest.","from":["msk:origin"],"pic":"msk:origin"},
+    {"h":"The pull is passed on","t":"A tendon joins muscle to bone, like the Achilles between the calf and the heel.","from":["msk:tendon"],"pic":"msk:tendon"},
+    {"h":"The other end moves","t":"The insertion is usually the part that moves. Pectoralis major pulls on the humerus.","from":["msk:insertion"],"pic":"msk:insertion"}
+  ] },
+  "physio": [
+    {"h":"The ends can swap","t":"When you climb, the arm is fixed, so the body moves towards it instead.","from":["msk:origin","msk:insertion"]},
+    {"h":"Osteoarthritis","t":"It wears thin the hyaline cartilage on the joint surfaces.","from":["msk:hyaline-cartilage"]},
+    {"h":"Bursitis","t":"An inflamed bursa, for example at the shoulder or the greater trochanter.","from":["msk:bursa"]},
+    {"h":"Joint cartilage has no blood supply","t":"On joint surfaces it's fed by the synovial fluid.","from":["msk:synovial-fluid"]}
+  ],
+  "mix": [
+    {"a":"msk:tendon","b":"msk:ligament","t":"Tendon joins muscle to bone. Ligament joins bone to bone."},
+    {"a":"msk:hyaline-cartilage","b":"msk:fibrocartilage","t":"Hyaline is smooth and covers bone ends. Fibrocartilage is tough and makes the menisci and discs."},
+    {"a":"msk:origin","b":"msk:insertion","t":"The origin usually stays put. The insertion usually moves."},
+    {"a":"msk:synovial-fluid","b":"msk:bursa","t":"Synovial fluid is the liquid in a joint. A bursa is a small sac of fluid between moving structures."}
+  ]
+},
+"musclefunc": {
+  "big": [
+    {"t":"Muscles can only pull, so every movement is a team job.","from":["msk:agonist","msk:antagonist","msk:synergist"]},
+    {"t":"One muscle leads, one opposes and others help. The lead muscle can shorten, lengthen or hold still, and it's working hard in all three.","from":["msk:agonist","msk:antagonist","msk:synergist","msk:concentric-contraction","msk:eccentric-contraction","msk:isometric-contraction"]}
+  ],
+  "figure": "fibres",
+  "groups": [
+    {"name":"Who does what","t":"These are jobs, not fixed titles. Quadriceps leads when the knee straightens and hamstrings oppose it.","from":["msk:agonist","msk:antagonist","msk:synergist"],"cards":["msk:agonist","msk:antagonist","msk:synergist"]},
+    {"name":"Three ways to work","t":"What changes is the length of the muscle while it produces force.","from":["msk:concentric-contraction","msk:eccentric-contraction","msk:isometric-contraction"],"cards":["msk:concentric-contraction","msk:eccentric-contraction","msk:isometric-contraction"]},
+    {"name":"What it's made of","t":"From one nerve cell and its fibres, down to the unit that shortens.","from":["msk:motor-unit","msk:sarcomere"],"cards":["msk:motor-unit","msk:sarcomere"]},
+    {"name":"Two kinds of fibre","t":"One lasts, the other is powerful.","from":["msk:type-i-muscle-fibres","msk:type-ii-muscle-fibres"],"cards":["msk:type-i-muscle-fibres","msk:type-ii-muscle-fibres"]}
+  ],
+  "together": { "name": "One muscle, three ways to work", "steps": [
+    {"h":"It shortens","t":"Concentric: biceps lifts a cup towards the mouth.","from":["msk:concentric-contraction"],"move":"curl"},
+    {"h":"It lengthens","t":"Eccentric: quadriceps works as you lower into a squat.","from":["msk:eccentric-contraction"],"pic":"msk:eccentric-contraction"},
+    {"h":"It holds","t":"Isometric: force without any movement at the joint.","from":["msk:isometric-contraction"],"pic":"msk:isometric-contraction"}
+  ] },
+  "physio": [
+    {"h":"Tendon rehab","t":"Eccentric loading is used for patellar tendinopathy.","from":["msk:eccentric-contraction"]},
+    {"h":"Working without movement","t":"A plank, or pushing against a wall, is isometric.","from":["msk:isometric-contraction"]},
+    {"h":"Training for the task","t":"Slow-twitch fibres suit endurance and posture. Fast-twitch fibres suit sprints and heavy lifts.","from":["msk:type-i-muscle-fibres","msk:type-ii-muscle-fibres"]},
+    {"h":"Fine control","t":"Small motor units, as in the eye and hand, allow precise movement.","from":["msk:motor-unit"]}
+  ],
+  "mix": [
+    {"a":"msk:agonist","b":"msk:antagonist","t":"The agonist makes the movement. The antagonist opposes it."},
+    {"a":"msk:concentric-contraction","b":"msk:eccentric-contraction","t":"Concentric shortens. Eccentric lengthens, still under load."},
+    {"a":"msk:type-i-muscle-fibres","b":"msk:type-ii-muscle-fibres","t":"Type I is slow and steady. Type II is fast and tires sooner."},
+    {"a":"msk:motor-unit","b":"msk:sarcomere","t":"A motor unit is a nerve cell and all its fibres. A sarcomere is the tiny unit inside one fibre."}
+  ]
+},
+"jointclass": {
+  "big": [
+    {"t":"The shape of a joint decides what it can do.","from":["msk:hinge-joint","msk:ball-and-socket-joint"]},
+    {"t":"First ask what joins the bones: dense tissue, cartilage or a fluid-filled capsule. Only the last moves freely, and those joints are then sorted by shape.","from":["msk:fibrous-joint","msk:cartilaginous-joint","msk:synovial-joint"]}
+  ],
+  "groups": [
+    {"name":"What joins the bones","t":"In order, from hardly moving to moving freely.","from":["msk:fibrous-joint","msk:cartilaginous-joint","msk:synovial-joint"],"cards":["msk:fibrous-joint","msk:cartilaginous-joint","msk:synovial-joint"]},
+    {"name":"Turning one way","t":"One bends like a hinge. The other only spins.","from":["msk:hinge-joint","msk:pivot-joint"],"cards":["msk:hinge-joint","msk:pivot-joint"]},
+    {"name":"Moving two ways","t":"Both bend and move from side to side.","from":["msk:condyloid-joint","msk:saddle-joint"],"cards":["msk:condyloid-joint","msk:saddle-joint"]},
+    {"name":"Moving every way, or just sliding","t":"The ball and socket has the most freedom. Flat surfaces simply slide over each other.","from":["msk:ball-and-socket-joint","msk:plane-joint"],"cards":["msk:ball-and-socket-joint","msk:plane-joint"]}
+  ],
+  "together": { "name": "Shape in action", "steps": [
+    {"h":"Hinge","t":"The elbow moves in one plane, bending and straightening.","from":["msk:hinge-joint"],"move":"flexion"},
+    {"h":"Pivot","t":"At the top of the forearm, the radius can only rotate.","from":["msk:pivot-joint"],"move":"pronation"},
+    {"h":"Ball and socket","t":"The shoulder moves in all planes.","from":["msk:ball-and-socket-joint"],"move":"circumduction"},
+    {"h":"Saddle","t":"At the base of the thumb, it helps the thumb reach across to the fingers.","from":["msk:saddle-joint"],"move":"opposition"}
+  ] },
+  "physio": [
+    {"h":"The knee isn't a pure hinge","t":"It also rotates a little, so it's called a modified hinge.","from":["msk:hinge-joint"]},
+    {"h":"Shaking your head","t":"The atlas turning on the axis is a pivot joint.","from":["msk:pivot-joint"]},
+    {"h":"Growing children","t":"Their growth plates are cartilaginous joints.","from":["msk:cartilaginous-joint"]},
+    {"h":"Facet joints","t":"These small joints of the spine are plane joints, so they glide.","from":["msk:plane-joint"]}
+  ],
+  "mix": [
+    {"a":"msk:hinge-joint","b":"msk:pivot-joint","t":"A hinge bends. A pivot turns."},
+    {"a":"msk:condyloid-joint","b":"msk:saddle-joint","t":"The wrist is condyloid. The base of the thumb is a saddle."},
+    {"a":"msk:fibrous-joint","b":"msk:cartilaginous-joint","t":"Fibrous is dense connective tissue. Cartilaginous is cartilage, and gives slightly."}
+  ]
+},
+"axial": {
+  "big": [
+    {"t":"The axial skeleton is the body's central column: skull, spine, ribs and sternum.","from":["msk:axial-skeleton"]},
+    {"t":"The spine changes as it goes down. The neck is built to turn, the chest to carry ribs and the lower back to carry weight. Pads of cartilage between the bones let it move and absorb shock.","from":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:intervertebral-disc"]}
+  ],
+  "groups": [
+    {"name":"Two skeletons","t":"The centre has 80 bones and the limbs with their girdles have 126, which makes 206.","from":["msk:axial-skeleton","msk:appendicular-skeleton"],"cards":["msk:axial-skeleton","msk:appendicular-skeleton"]},
+    {"name":"The spine, top to bottom","t":"Seven, twelve, five, then five fused into one.","from":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"],"cards":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"]},
+    {"name":"The two that turn the head","t":"C1 carries the skull. C2 has the peg it turns on.","from":["msk:atlas","msk:axis"],"cards":["msk:atlas","msk:axis"]},
+    {"name":"Between and around the bones","t":"A pad to cushion, a gap for the nerve, and handles for muscles and ligaments.","from":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"],"cards":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"]},
+    {"name":"The ribcage","t":"Ribs are sorted by how they reach the sternum.","from":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"],"cards":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"]},
+    {"name":"Curves","t":"Two are normal from the side. A sideways curve isn't.","from":["msk:lordosis","msk:kyphosis","msk:scoliosis"],"cards":["msk:lordosis","msk:kyphosis","msk:scoliosis"]}
+  ],
+  "together": { "name": "Nod, shake and carry", "steps": [
+    {"h":"Nod yes","t":"The joint between the skull and the atlas gives about half of the neck's nodding.","from":["msk:atlas"],"pic":"msk:atlas"},
+    {"h":"Shake no","t":"The atlas pivots around the dens, the peg of the axis.","from":["msk:axis"],"pic":"msk:axis"},
+    {"h":"Carry the load","t":"The lumbar vertebrae are the largest because they carry the most weight.","from":["msk:lumbar-vertebrae"],"pic":"msk:lumbar-vertebrae"},
+    {"h":"Soften it","t":"Discs have a tough outer ring and a soft centre.","from":["msk:intervertebral-disc"],"pic":"msk:intervertebral-disc"}
+  ] },
+  "physio": [
+    {"h":"Feeling for a level","t":"The bumps down the middle of the back are spinous processes.","from":["msk:spinous-process"]},
+    {"h":"A trapped nerve root","t":"If the foramen narrows, the nerve root leaving through it can be compressed.","from":["msk:intervertebral-foramen"]},
+    {"h":"Spotting scoliosis","t":"Look for uneven shoulders, one hip sticking out, and ribs that stick out on one side.","from":["msk:scoliosis"]},
+    {"h":"A hunched upper back","t":"That's an exaggerated thoracic kyphosis.","from":["msk:kyphosis"]}
+  ],
+  "mix": [
+    {"a":"msk:atlas","b":"msk:axis","t":"Atlas is C1 and holds up the skull. Axis is C2 and has the peg."},
+    {"a":"msk:lordosis","b":"msk:kyphosis","t":"Lordosis curves in, at the neck and lower back. Kyphosis curves out, at the chest and sacrum."},
+    {"a":"msk:true-ribs","b":"msk:false-ribs","t":"True ribs reach the sternum by their own cartilage. False ribs borrow the one above."},
+    {"a":"msk:spinous-process","b":"msk:transverse-process","t":"Spinous points backwards. Transverse points out to the side."}
+  ]
+},
+"upperbone": {
+  "big": [
+    {"t":"The arm hangs from the trunk by a single strut, the collarbone.","from":["msk:clavicle"]},
+    {"t":"It links the sternum to a shoulder blade that glides over the ribs. From there the pattern is simple: one bone, then two side by side, then the small bones of the wrist and five in the palm.","from":["msk:clavicle","msk:scapula","msk:humerus","msk:radius","msk:ulna","msk:metacarpals"]}
+  ],
+  "groups": [
+    {"name":"The shoulder girdle","t":"Two bones, and the parts of the scapula you'll be asked to find.","from":["msk:clavicle","msk:scapula","msk:acromion","msk:coracoid-process","msk:glenoid-fossa"],"cards":["msk:clavicle","msk:scapula","msk:acromion","msk:coracoid-process","msk:glenoid-fossa"]},
+    {"name":"The upper arm","t":"One long bone, with a big bump at the top for three of the cuff muscles.","from":["msk:humerus","msk:greater-tubercle"],"cards":["msk:humerus","msk:greater-tubercle"]},
+    {"name":"The elbow","t":"Three bumps you can feel: one at the back and one on each side.","from":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"],"cards":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"]},
+    {"name":"The forearm","t":"Radius on the thumb side, ulna on the little finger side.","from":["msk:radius","msk:ulna"],"cards":["msk:radius","msk:ulna"]},
+    {"name":"The wrist and hand","t":"The carpal bone most worth knowing, and the bones of the palm.","from":["msk:scaphoid","msk:metacarpals"],"cards":["msk:scaphoid","msk:metacarpals"]}
+  ],
+  "together": { "name": "From the chest to the hand", "steps": [
+    {"h":"A strut","t":"The clavicle links the sternum to the scapula.","from":["msk:clavicle"],"pic":"msk:clavicle"},
+    {"h":"A shallow socket","t":"The head of the humerus sits against the glenoid fossa.","from":["msk:glenoid-fossa","msk:humerus"],"pic":"msk:glenoid-fossa"},
+    {"h":"A lever","t":"Triceps pulls on the olecranon, the point of the elbow.","from":["msk:olecranon"],"pic":"msk:olecranon"},
+    {"h":"A turning bone","t":"The head of the radius rotates in pronation and supination.","from":["msk:radius"],"move":"pronation"}
+  ] },
+  "physio": [
+    {"h":"A fall on an outstretched hand","t":"Think of the scaphoid and the far end of the radius.","from":["msk:scaphoid","msk:radius"]},
+    {"h":"Snuffbox tenderness","t":"It suggests a scaphoid fracture, which can heal badly because its blood supply is poor.","from":["msk:scaphoid"]},
+    {"h":"Broken humerus","t":"The radial nerve runs in a groove round the shaft, so test it.","from":["msk:humerus"]},
+    {"h":"The funny bone","t":"It's the ulnar nerve, behind the medial epicondyle.","from":["msk:medial-epicondyle"]},
+    {"h":"Boxer's fracture","t":"A break in the neck of the 5th metacarpal, from punching something hard.","from":["msk:metacarpals"]}
+  ],
+  "mix": [
+    {"a":"msk:radius","b":"msk:ulna","t":"Radius is on the thumb side and rotates. Ulna is on the little finger side and makes the point of the elbow."},
+    {"a":"msk:medial-epicondyle","b":"msk:lateral-epicondyle","t":"Flexors start on the medial side. Extensors start on the lateral side."},
+    {"a":"msk:acromion","b":"msk:coracoid-process","t":"The acromion is the tip of the shoulder. The coracoid is the hook at the front."}
+  ]
+},
+"lowerbone": {
+  "big": [
+    {"t":"From the waist down, the bones are built to carry you.","from":["msk:femur","msk:tibia"]},
+    {"t":"Weight passes from the pelvis into the longest, strongest bone in the body, down the thick shin bone, and through the ankle into the foot.","from":["msk:femur","msk:tibia","msk:talus"]}
+  ],
+  "groups": [
+    {"name":"The hip bone","t":"Three bones fused into one: ilium above, ischium below and behind, pubis in front.","from":["msk:hip-bone","msk:ilium","msk:ischium","msk:pubis"],"cards":["msk:hip-bone","msk:ilium","msk:ischium","msk:pubis"]},
+    {"name":"Landmarks on the pelvis","t":"The socket, a point you can feel in front, and the lump you sit on.","from":["msk:acetabulum","msk:asis","msk:ischial-tuberosity"],"cards":["msk:acetabulum","msk:asis","msk:ischial-tuberosity"]},
+    {"name":"The thigh and kneecap","t":"The femur, the bump at the side of the hip, and the bone inside the quadriceps tendon.","from":["msk:femur","msk:greater-trochanter","msk:patella"],"cards":["msk:femur","msk:greater-trochanter","msk:patella"]},
+    {"name":"The lower leg","t":"A thick bone and a fine one, with a bump at the top of the shin and one on each side of the ankle.","from":["msk:tibia","msk:fibula","msk:tibial-tuberosity","msk:medial-malleolus","msk:lateral-malleolus"],"cards":["msk:tibia","msk:tibial-tuberosity","msk:fibula","msk:medial-malleolus","msk:lateral-malleolus"]},
+    {"name":"The foot","t":"Ankle bone, heel bone, then five long bones.","from":["msk:talus","msk:calcaneus","msk:metatarsals"],"cards":["msk:talus","msk:calcaneus","msk:metatarsals"]}
+  ],
+  "together": { "name": "How your weight reaches the ground", "steps": [
+    {"h":"Into the leg","t":"The head of the femur sits in the acetabulum, the deep socket of the hip bone.","from":["msk:femur","msk:acetabulum"],"pic":"msk:acetabulum"},
+    {"h":"Down the shin","t":"The tibia bears the weight. The fibula carries little.","from":["msk:tibia","msk:fibula"],"pic":"msk:tibia"},
+    {"h":"Into the foot","t":"The talus passes it from the leg to the foot.","from":["msk:talus"],"pic":"msk:talus"},
+    {"h":"On to the heel","t":"Beneath the talus is the calcaneus, the heel bone.","from":["msk:calcaneus","msk:talus"],"pic":"msk:calcaneus"}
+  ] },
+  "physio": [
+    {"h":"Measuring leg length","t":"The ASIS is a key landmark.","from":["msk:asis"]},
+    {"h":"Falls in older people","t":"Fractures of the neck of the femur are common.","from":["msk:femur"]},
+    {"h":"A sore bump below the knee","t":"In a teenager, think of Osgood–Schlatter disease at the tibial tuberosity.","from":["msk:tibial-tuberosity"]},
+    {"h":"Runners' feet","t":"Stress fractures of the metatarsals are common.","from":["msk:metatarsals"]},
+    {"h":"Why the patella matters","t":"It improves the leverage of the quadriceps.","from":["msk:patella"]}
+  ],
+  "mix": [
+    {"a":"msk:tibia","b":"msk:fibula","t":"Tibia is the thick one. Fibula is the fine one, on the outside."},
+    {"a":"msk:medial-malleolus","b":"msk:lateral-malleolus","t":"Medial is the tibia. Lateral is the fibula, and sits lower."},
+    {"a":"msk:ilium","b":"msk:ischium","t":"Ilium is the wing you feel at your waist. Ischium is the part you sit on."},
+    {"a":"msk:talus","b":"msk:calcaneus","t":"Talus is under the shin. Calcaneus is the heel below it."}
+  ]
+},
+"shoulder": {
+  "big": [
+    {"t":"The shoulder trades stability for reach. It's the most mobile joint in the body, and the one most often dislocated.","from":["msk:glenohumeral-joint"]},
+    {"t":"A big ball sits against a shallow socket, so muscles have to do the holding. Four small ones, the rotator cuff, keep the ball centred while large ones swing the arm. The shoulder blade moves too, gliding over the ribs.","from":["msk:glenohumeral-joint","msk:glenoid-fossa","msk:rotator-cuff","msk:deltoid","msk:scapula"]}
+  ],
+  "groups": [
+    {"name":"The joints","t":"One gives the shoulder its range. The other links the collarbone to the tip of the shoulder blade.","from":["msk:glenohumeral-joint","msk:acromioclavicular-joint"],"cards":["msk:glenohumeral-joint","msk:acromioclavicular-joint"]},
+    {"name":"The rotator cuff","t":"Three on the back of the shoulder blade and one on the front. Remember them as SITS.","from":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"],"cards":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"]},
+    {"name":"Muscles that swing the arm","t":"These all pull on the humerus. Deltoid lifts it, and the other three can bring it back in and turn it inwards.","from":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"],"cards":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"]},
+    {"name":"Muscles that move the shoulder blade","t":"They hold and steer the scapula, the base the arm works from.","from":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"],"cards":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"]}
+  ],
+  "together": { "name": "Lifting your arm out to the side", "steps": [
+    {"h":"Deltoid lifts","t":"Its middle part abducts the arm, helped by supraspinatus. Both switch on together from the start.","from":["msk:deltoid","msk:supraspinatus"],"move":"raise-1"},
+    {"h":"The cuff holds","t":"The rotator cuff steadies the head of the humerus in its socket.","from":["msk:rotator-cuff"],"move":"raise-2"},
+    {"h":"The shoulder blade turns","t":"Trapezius and serratus anterior rotate the scapula upwards.","from":["msk:trapezius","msk:serratus-anterior"],"move":"raise-3"}
+  ] },
+  "physio": [
+    {"h":"Cuff tears","t":"The supraspinatus tendon is the cuff tendon most often torn.","from":["msk:supraspinatus"]},
+    {"h":"Dislocation","t":"The joint usually comes out forwards. The axillary nerve can be hurt with it, so think of deltoid.","from":["msk:glenohumeral-joint","neuro:axillary-nerve"]},
+    {"h":"A winged shoulder blade","t":"If the scapula lifts off the ribs, suspect serratus anterior or its nerve, the long thoracic.","from":["msk:serratus-anterior"]},
+    {"h":"Testing trapezius","t":"Ask for a shrug against resistance. You're testing the accessory nerve as well.","from":["msk:trapezius","neuro:accessory-nerve"]},
+    {"h":"A fall on the point of the shoulder","t":"That's the usual way the acromioclavicular joint gets injured.","from":["msk:acromioclavicular-joint"]}
+  ],
+  "mix": [
+    {"a":"msk:teres-major","b":"msk:teres-minor","t":"Minor is in the cuff and turns the arm out. Major isn't, and turns it in."},
+    {"a":"msk:infraspinatus","b":"msk:subscapularis","t":"Back of the shoulder blade turns the arm out. Front turns it in."},
+    {"a":"msk:supraspinatus","b":"msk:infraspinatus","t":"Above the ridge of the shoulder blade lifts the arm. Below it turns the arm out."}
+  ]
+},
+"arm": {
+  "big": [
+    {"t":"The elbow bends and straightens. The forearm turns the palm over. The wrist sets the hand.","from":["msk:brachialis","msk:triceps-brachii","msk:supinator","msk:wrist-flexors"]},
+    {"t":"Look for pairs that work against each other: benders in front of the upper arm and a straightener behind, a muscle to turn the palm up and one to turn it down, flexors from the inner elbow and extensors from the outer.","from":["msk:biceps-brachii","msk:triceps-brachii","msk:supinator","msk:pronator-teres","msk:wrist-flexors","msk:wrist-extensors"]}
+  ],
+  "groups": [
+    {"name":"Bending and straightening the elbow","t":"Three bend it and one straightens it.","from":["msk:brachialis","msk:biceps-brachii","msk:brachioradialis","msk:triceps-brachii"],"cards":["msk:biceps-brachii","msk:brachialis","msk:brachioradialis","msk:triceps-brachii"]},
+    {"name":"Turning the palm","t":"Biceps is the stronger helper for turning it up.","from":["msk:supinator","msk:biceps-brachii","msk:pronator-teres"],"cards":["msk:supinator","msk:pronator-teres"]},
+    {"name":"Moving the wrist","t":"Two groups, named by what they do, starting on opposite sides of the elbow.","from":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"],"cards":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"]},
+    {"name":"The wrist and thumb","t":"A narrow channel, and the muscles its nerve supplies beyond it.","from":["msk:carpal-tunnel","msk:thenar-muscles"],"cards":["msk:carpal-tunnel","msk:thenar-muscles"]}
+  ],
+  "together": { "name": "Bending, turning, straightening", "steps": [
+    {"h":"Bend","t":"Brachialis is the main flexor, whichever way the palm faces. Biceps helps.","from":["msk:brachialis","msk:biceps-brachii","msk:synergist"],"move":"curl"},
+    {"h":"Turn the palm up","t":"Supinator works with biceps, which is the stronger when the elbow is bent.","from":["msk:supinator","msk:biceps-brachii"],"move":"turn-palm"},
+    {"h":"Straighten","t":"Triceps pulls on the olecranon.","from":["msk:triceps-brachii"],"pic":"msk:triceps-brachii"}
+  ] },
+  "physio": [
+    {"h":"Tennis elbow","t":"Pain at the lateral epicondyle from overloaded wrist extensors. Even lifting a cup can hurt.","from":["msk:tennis-elbow"]},
+    {"h":"Carpal tunnel syndrome","t":"The median nerve is squeezed at the wrist, giving numbness and tingling from the thumb to half of the ring finger.","from":["msk:carpal-tunnel"]},
+    {"h":"Look at the thumb pad","t":"The thenar muscles can waste in severe carpal tunnel syndrome.","from":["msk:thenar-muscles"]},
+    {"h":"Wrist drop","t":"Radial nerve damage stops the wrist extensors working.","from":["msk:wrist-extensors"]}
+  ],
+  "mix": [
+    {"a":"msk:biceps-brachii","b":"msk:brachialis","t":"Biceps bends the elbow and turns the palm up. Brachialis only bends, and is the main one."},
+    {"a":"msk:supinator","b":"msk:pronator-teres","t":"Supinator turns the palm up. Pronator teres turns it down."},
+    {"a":"msk:wrist-flexors","b":"msk:wrist-extensors","t":"Flexors start on the medial side of the elbow. Extensors start on or near the lateral side."},
+    {"a":"msk:brachioradialis","b":"msk:wrist-extensors","t":"They share the radial nerve, but brachioradialis bends the elbow and doesn't cross the wrist."}
+  ]
+},
+"hip": {
+  "big": [
+    {"t":"The hip gives up some reach for strength: its deep socket holds almost the whole ball.","from":["msk:hip-joint"]},
+    {"t":"Think in four directions. Muscles in front bend it, the big one behind extends it, those at the side hold the pelvis level, and those on the inside bring the leg back in.","from":["msk:iliopsoas","msk:gluteus-maximus","msk:gluteus-medius","msk:hip-adductors"]}
+  ],
+  "groups": [
+    {"name":"The joint","t":"A ball and socket, like the shoulder but much deeper.","from":["msk:hip-joint"],"cards":["msk:hip-joint"]},
+    {"name":"The buttock","t":"Three gluteals, large to small and outside to in, with piriformis deep among them.","from":["msk:gluteus-maximus","msk:gluteus-medius","msk:gluteus-minimus","msk:piriformis"],"cards":["msk:gluteus-maximus","msk:gluteus-medius","msk:gluteus-minimus","msk:piriformis","msk:trendelenburg-sign"]},
+    {"name":"The front","t":"Muscles that bend the hip, and the four-part group that straightens the knee.","from":["msk:iliopsoas","msk:sartorius","msk:rectus-femoris","msk:quadriceps"],"cards":["msk:iliopsoas","msk:sartorius","msk:rectus-femoris","msk:quadriceps"]},
+    {"name":"The side and inner thigh","t":"A small muscle that tightens a long band, and the group that brings the leg in.","from":["msk:tensor-fasciae-latae","msk:iliotibial-band","msk:hip-adductors"],"cards":["msk:tensor-fasciae-latae","msk:iliotibial-band","msk:hip-adductors"]},
+    {"name":"The back","t":"Three muscles that bend the knee. Most of the group also extends the hip.","from":["msk:hamstrings"],"cards":["msk:hamstrings"]}
+  ],
+  "together": { "name": "Standing on one leg", "steps": [
+    {"h":"The side muscles pull","t":"Gluteus medius and minimus move the leg out to the side.","from":["msk:gluteus-medius","msk:gluteus-minimus"],"move":"hip-lift"},
+    {"h":"They keep the pelvis level","t":"With the foot on the ground, the same muscles stop the other side dropping.","from":["msk:gluteus-medius","msk:gluteus-minimus"],"pic":"msk:gluteus-medius"},
+    {"h":"If they're weak","t":"The pelvis drops on the side of the lifted leg: Trendelenburg sign.","from":["msk:trendelenburg-sign"],"pic":"msk:gluteus-minimus"}
+  ] },
+  "physio": [
+    {"h":"Trendelenburg sign","t":"It points to weak abductors on the standing leg, not on the side that drops.","from":["msk:trendelenburg-sign"]},
+    {"h":"Getting out of a chair","t":"Gluteus maximus powers standing up, stairs and running.","from":["msk:gluteus-maximus"]},
+    {"h":"Buttock pain with sciatica","t":"The sciatic nerve usually passes just below piriformis, which may irritate it.","from":["msk:piriformis"]},
+    {"h":"Two-joint muscles","t":"Rectus femoris crosses the hip and the knee, so it bends one and straightens the other.","from":["msk:rectus-femoris"]}
+  ],
+  "mix": [
+    {"a":"msk:gluteus-medius","b":"msk:gluteus-maximus","t":"Medius lifts the leg out and levels the pelvis. Maximus pushes the hip straight."},
+    {"a":"msk:quadriceps","b":"msk:hamstrings","t":"Quadriceps straightens the knee from the front. Hamstrings bend it from the back."},
+    {"a":"msk:iliopsoas","b":"msk:rectus-femoris","t":"Both bend the hip. Only rectus femoris also straightens the knee."},
+    {"a":"msk:tensor-fasciae-latae","b":"msk:sartorius","t":"TFL turns the thigh in. Sartorius turns it out."}
+  ]
+},
+"knee": {
+  "big": [
+    {"t":"Two long bones meet end to end here, so ligaments, pads and muscles do the holding.","from":["msk:knee-joint","msk:acl","msk:pcl","msk:mcl","msk:lcl"]},
+    {"t":"Learn it from the inside out. Two ligaments cross in the middle, two cartilage pads sit between the bones, a ligament guards each side, and the muscles run past them all.","from":["msk:acl","msk:pcl","msk:medial-meniscus","msk:lateral-meniscus","msk:mcl","msk:lcl"]}
+  ],
+  "groups": [
+    {"name":"The joint","t":"Three joints working together, one of them behind the kneecap.","from":["msk:knee-joint","msk:patellofemoral-joint"],"cards":["msk:knee-joint","msk:patellofemoral-joint"]},
+    {"name":"The pads","t":"One on each side. The inner one is tied to the MCL, so it moves less and tears more.","from":["msk:medial-meniscus","msk:lateral-meniscus"],"cards":["msk:medial-meniscus","msk:lateral-meniscus"]},
+    {"name":"The ligaments","t":"Two stop the shin sliding, forwards or back. Two resist it being pushed sideways.","from":["msk:acl","msk:pcl","msk:mcl","msk:lcl"],"cards":["msk:acl","msk:pcl","msk:mcl","msk:lcl"]},
+    {"name":"The hamstrings","t":"One on the outer side and two on the inner, one on top of the other.","from":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"],"cards":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"]}
+  ],
+  "together": { "name": "Bending, straightening and staying put", "steps": [
+    {"h":"Straighten","t":"Quadriceps does it, with the patella improving its leverage.","from":["msk:quadriceps","msk:patella"],"move":"straighten"},
+    {"h":"Bend","t":"The hamstrings do it.","from":["msk:hamstrings"],"move":"bend-knee"},
+    {"h":"No sliding forwards","t":"The ACL stops the tibia moving forwards on the femur.","from":["msk:acl"],"pic":"msk:acl"},
+    {"h":"No sliding back","t":"The PCL stops it moving backwards.","from":["msk:pcl"],"pic":"msk:pcl"}
+  ] },
+  "physio": [
+    {"h":"Twisting on a planted foot","t":"A common way to tear the ACL.","from":["msk:acl"]},
+    {"h":"Knee against the dashboard","t":"A bent knee hitting it often injures the PCL.","from":["msk:pcl"]},
+    {"h":"A blow to the outside","t":"It's the MCL, on the inside, that gets injured.","from":["msk:mcl"]},
+    {"h":"Pain on stairs and squats","t":"At the front of the knee, think of the patellofemoral joint.","from":["msk:patellofemoral-joint"]},
+    {"h":"Rebuilding an ACL","t":"The long tendon of semitendinosus is often used.","from":["msk:semitendinosus"]}
+  ],
+  "mix": [
+    {"a":"msk:acl","b":"msk:pcl","t":"The ACL stops the shin sliding forwards. The PCL stops it sliding back."},
+    {"a":"msk:mcl","b":"msk:lcl","t":"The MCL is on the inside and resists valgus. The LCL is on the outside and resists varus."},
+    {"a":"msk:medial-meniscus","b":"msk:lateral-meniscus","t":"Medial is C-shaped and less mobile. Lateral is rounder and more mobile."},
+    {"a":"msk:semitendinosus","b":"msk:semimembranosus","t":"Semitendinosus lies on top, with a long lower tendon. Semimembranosus is deeper, with a sheet-like upper tendon."}
+  ]
+},
+"ankle": {
+  "big": [
+    {"t":"Two joints share the work: one tips the foot up and down, the other turns the sole in and out.","from":["msk:talocrural-joint","msk:subtalar-joint"]},
+    {"t":"Place each muscle by where it runs. The front of the shin lifts the foot, the calf points it, and the outer side turns the sole out.","from":["msk:tibialis-anterior","msk:gastrocnemius","msk:soleus","msk:fibularis-longus"]}
+  ],
+  "groups": [
+    {"name":"The joints and a ligament","t":"The ligament is the one most often sprained.","from":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"],"cards":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"]},
+    {"name":"The calf","t":"Two big muscles, one tendon, and a deep one that holds up the arch.","from":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"],"cards":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"]},
+    {"name":"The front and outer side","t":"One lifts and turns in. The other turns out.","from":["msk:tibialis-anterior","msk:fibularis-longus"],"cards":["msk:tibialis-anterior","msk:fibularis-longus"]},
+    {"name":"Under the foot","t":"A thick band that supports the arch.","from":["msk:plantar-fascia"],"cards":["msk:plantar-fascia"]}
+  ],
+  "together": { "name": "Up, down and side to side", "steps": [
+    {"h":"Lift","t":"Tibialis anterior brings the foot up at the ankle.","from":["msk:tibialis-anterior","msk:talocrural-joint"],"move":"lift-foot"},
+    {"h":"Point","t":"Gastrocnemius and soleus pull on the heel through the Achilles tendon.","from":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon"],"move":"tiptoe"},
+    {"h":"Turn","t":"Inversion and eversion happen below, between the talus and the heel.","from":["msk:subtalar-joint"],"move":"inversion"}
+  ] },
+  "physio": [
+    {"h":"The classic sprain","t":"The ankle rolls into inversion and the ATFL is hurt.","from":["msk:atfl"]},
+    {"h":"Foot drop","t":"If tibialis anterior is paralysed, the front of the foot can't be lifted.","from":["msk:tibialis-anterior"]},
+    {"h":"An adult flat foot","t":"The arch can collapse when the tibialis posterior tendon fails.","from":["msk:tibialis-posterior"]},
+    {"h":"Heel pain","t":"Wear in the plantar fascia is one cause.","from":["msk:plantar-fascia"]},
+    {"h":"Knee straight or bent?","t":"Gastrocnemius crosses the knee and soleus doesn't, so the position of the knee changes only one of them.","from":["msk:gastrocnemius","msk:soleus"]}
+  ],
+  "mix": [
+    {"a":"msk:gastrocnemius","b":"msk:soleus","t":"Gastrocnemius has two heads and crosses the knee. Soleus lies under it and doesn't."},
+    {"a":"msk:tibialis-anterior","b":"msk:tibialis-posterior","t":"Both turn the sole in. Anterior lifts the foot, posterior helps point it."},
+    {"a":"msk:talocrural-joint","b":"msk:subtalar-joint","t":"The talocrural joint tips the foot up and down. The subtalar joint turns it in and out."},
+    {"a":"msk:tibialis-posterior","b":"msk:fibularis-longus","t":"Tibialis posterior turns the sole in. Fibularis longus turns it out. Both support the arch."}
+  ]
+},
+"trunk": {
+  "big": [
+    {"t":"The trunk is a barrel of muscle: a wall in front and at the sides, a column behind, a floor below.","from":["msk:transversus-abdominis","msk:erector-spinae","msk:pelvic-floor"]},
+    {"t":"At the side of the belly, three flat sheets lie on top of each other with their fibres running in different directions.","from":["msk:external-oblique","msk:internal-oblique","msk:transversus-abdominis"]}
+  ],
+  "groups": [
+    {"name":"The front wall","t":"Straight up and down, from pubis to ribs.","from":["msk:rectus-abdominis"],"cards":["msk:rectus-abdominis"]},
+    {"name":"The side wall, outside to in","t":"Down and in, then up and in, then straight round.","from":["msk:external-oblique","msk:internal-oblique","msk:transversus-abdominis"],"cards":["msk:external-oblique","msk:internal-oblique","msk:transversus-abdominis"]},
+    {"name":"The back","t":"Long muscles on the surface, short ones deep down, and one between the pelvis and lowest rib.","from":["msk:erector-spinae","msk:multifidus","msk:quadratus-lumborum"],"cards":["msk:erector-spinae","msk:multifidus","msk:quadratus-lumborum"]},
+    {"name":"The floor","t":"A sling across the bottom of the pelvis.","from":["msk:pelvic-floor"],"cards":["msk:pelvic-floor"]}
+  ],
+  "together": { "name": "Bend, straighten, turn and brace", "steps": [
+    {"h":"Straighten up","t":"Erector spinae extends the back and holds posture.","from":["msk:erector-spinae"],"move":"stand-tall"},
+    {"h":"Bend forwards","t":"Rectus abdominis does it, from pubis to sternum.","from":["msk:rectus-abdominis"],"pic":"msk:rectus-abdominis"},
+    {"h":"Turn","t":"External oblique turns the trunk to the opposite side, internal oblique to the same side.","from":["msk:external-oblique","msk:internal-oblique"],"pic":"msk:external-oblique"},
+    {"h":"Brace","t":"Transversus wraps round like a corset and raises the pressure inside.","from":["msk:transversus-abdominis"],"pic":"msk:transversus-abdominis"}
+  ] },
+  "physio": [
+    {"h":"Long-term low back pain","t":"On scans, multifidus tends to be smaller and fattier.","from":["msk:multifidus"]},
+    {"h":"Leaking urine","t":"A weak pelvic floor can cause it.","from":["msk:pelvic-floor"]},
+    {"h":"Turning to the right","t":"It takes the left external oblique and the right internal oblique.","from":["msk:external-oblique","msk:internal-oblique"]},
+    {"h":"Hitching the hip","t":"Quadratus lumborum helps lift one side of the pelvis.","from":["msk:quadratus-lumborum"]}
+  ],
+  "mix": [
+    {"a":"msk:external-oblique","b":"msk:internal-oblique","t":"External fibres run down and in, turning you the other way. Internal fibres run up and in, turning you the same way."},
+    {"a":"msk:rectus-abdominis","b":"msk:transversus-abdominis","t":"Rectus runs up and down and bends you. Transversus runs round and braces you."},
+    {"a":"msk:erector-spinae","b":"msk:multifidus","t":"Erector spinae is long and straightens the back. Multifidus is short and steadies it."}
+  ]
+},
+"system": {
+  "big": [
+    {"t":"One system, sorted twice: first by where it is, then by what it does.","from":["neuro:central-nervous-system","neuro:peripheral-nervous-system","neuro:somatic-nervous-system","neuro:autonomic-nervous-system"]},
+    {"t":"The brain and spinal cord are the centre. Everything outside them is peripheral, and that splits into a part you control and a part that runs itself.","from":["neuro:central-nervous-system","neuro:peripheral-nervous-system","neuro:somatic-nervous-system","neuro:autonomic-nervous-system"]}
+  ],
+  "figure": "system",
+  "groups": [
+    {"name":"Where it is","t":"The centre, and all the nerves outside it.","from":["neuro:central-nervous-system","neuro:peripheral-nervous-system"],"cards":["neuro:central-nervous-system","neuro:peripheral-nervous-system"]},
+    {"name":"What it does","t":"Both of these are parts of the peripheral system.","from":["neuro:somatic-nervous-system","neuro:autonomic-nervous-system"],"cards":["neuro:somatic-nervous-system","neuro:autonomic-nervous-system"]},
+    {"name":"Two settings for the automatic part","t":"One speeds the heart up, the other slows it down.","from":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"],"cards":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"]},
+    {"name":"Which way the signal goes","t":"Named from the point of view of the brain and cord.","from":["neuro:afferent","neuro:efferent"],"cards":["neuro:afferent","neuro:efferent"]},
+    {"name":"What it looks like inside","t":"Cell bodies look grey. Myelin makes axons look white.","from":["neuro:grey-matter","neuro:white-matter"],"cards":["neuro:grey-matter","neuro:white-matter"]}
+  ],
+  "together": { "name": "A signal in, a signal out", "steps": [
+    {"h":"In","t":"Afferent nerves carry sensation towards the centre.","from":["neuro:afferent"],"pic":"neuro:afferent"},
+    {"h":"Centre","t":"The brain and spinal cord, protected by the skull, the vertebrae and the meninges.","from":["neuro:central-nervous-system"],"pic":"neuro:central-nervous-system"},
+    {"h":"Out","t":"Efferent nerves carry instructions away, for example to muscle.","from":["neuro:efferent","neuro:somatic-nervous-system"],"pic":"neuro:efferent"}
+  ] },
+  "physio": [
+    {"h":"Counting nerves","t":"There are 12 pairs of cranial nerves and 31 pairs of spinal nerves.","from":["neuro:peripheral-nervous-system"]},
+    {"h":"Fight or flight","t":"A faster heart, wider airways and wider pupils are sympathetic effects.","from":["neuro:sympathetic-nervous-system"]},
+    {"h":"Rest and digest","t":"The vagus nerve carries most of the parasympathetic supply.","from":["neuro:parasympathetic-nervous-system"]},
+    {"h":"Where the two leave","t":"Sympathetic from T1 to L2. Parasympathetic from the brainstem nerves III, VII, IX and X, and from S2 to S4.","from":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"]}
+  ],
+  "mix": [
+    {"a":"neuro:afferent","b":"neuro:efferent","t":"Afferent arrives. Efferent exits."},
+    {"a":"neuro:sympathetic-nervous-system","b":"neuro:parasympathetic-nervous-system","t":"Sympathetic is fight or flight. Parasympathetic is rest and digest."},
+    {"a":"neuro:somatic-nervous-system","b":"neuro:autonomic-nervous-system","t":"Somatic is voluntary, and what you feel. Autonomic runs by itself."},
+    {"a":"neuro:grey-matter","b":"neuro:white-matter","t":"Grey is mainly cell bodies. White is mainly myelinated axons."}
+  ]
+},
+"cell": {
+  "big": [
+    {"t":"A nerve cell is a one-way wire: signals come in at the branches and leave down one long fibre.","from":["neuro:dendrite","neuro:axon"]},
+    {"t":"The signal is an electrical impulse that either fires fully or not at all. At the end of the fibre it has to be handed on, to another nerve cell or to a muscle.","from":["neuro:action-potential","neuro:synapse","neuro:neuromuscular-junction"]}
+  ],
+  "groups": [
+    {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin"],"cards":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin"]},
+    {"name":"The signal","t":"Brief and all or nothing.","from":["neuro:action-potential"],"cards":["neuro:action-potential"]},
+    {"name":"Handing it on","t":"A synapse passes the signal to the next cell. When that cell is a muscle fibre, it has its own name.","from":["neuro:synapse","neuro:neuromuscular-junction"],"cards":["neuro:synapse","neuro:neuromuscular-junction"]}
+  ],
+  "together": { "name": "Following one signal", "steps": [
+    {"h":"It comes in","t":"Dendrites receive signals and pass them to the cell body.","from":["neuro:dendrite","neuro:neuron"],"fig":"neuron:0"},
+    {"h":"It fires","t":"Once threshold is reached, an action potential sets off along the axon.","from":["neuro:action-potential","neuro:axon"],"fig":"neuron:1"},
+    {"h":"It speeds along","t":"Myelin, a fatty coat, makes it travel faster.","from":["neuro:myelin"],"fig":"neuron:2"},
+    {"h":"It's handed on","t":"At a muscle, the axon releases acetylcholine, which triggers contraction.","from":["neuro:neuromuscular-junction"],"fig":"neuron:3"}
+  ] },
+  "physio": [
+    {"h":"Multiple sclerosis","t":"Myelin is lost in the central nervous system.","from":["neuro:myelin"]},
+    {"h":"Myasthenia gravis","t":"Antibodies usually attack the acetylcholine receptors at the junction, so muscles are weak.","from":["neuro:neuromuscular-junction"]},
+    {"h":"Very long wires","t":"The longest axons run in the sciatic nerve and can be over a metre.","from":["neuro:axon"]}
+  ],
+  "mix": [
+    {"a":"neuro:dendrite","b":"neuro:axon","t":"Dendrites bring signals in. The axon takes them away."},
+    {"a":"neuro:synapse","b":"neuro:neuromuscular-junction","t":"A synapse is nerve cell to nerve cell. A neuromuscular junction is nerve to muscle."},
+    {"a":"neuro:neuron","b":"neuro:axon","t":"The neuron is the whole cell. The axon is one part of it."}
+  ]
+},
+"brain": {
+  "big": [
+    {"t":"Different parts of the brain do different jobs, and most of the cortex works for the opposite side of the body.","from":["neuro:cerebrum","neuro:primary-motor-cortex"]},
+    {"t":"The cerebrum is the large folded part, with four lobes to know on each side. Under it sit the cerebellum, which smooths movement, and the brainstem, which keeps you breathing.","from":["neuro:cerebrum","neuro:cerebellum","neuro:brainstem","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]}
+  ],
+  "groups": [
+    {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum"],"cards":["neuro:cerebrum","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
+    {"name":"Two strips either side of a groove","t":"The one in front moves you. The one behind feels.","from":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"],"cards":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"]},
+    {"name":"Deeper and lower","t":"A relay, a coordinator, and the stalk that joins it all to the spinal cord.","from":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"],"cards":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"]},
+    {"name":"What protects it","t":"Three membranes and a cushion of fluid.","from":["neuro:meninges","neuro:cerebrospinal-fluid"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid"]}
+  ],
+  "together": { "name": "Moving your right hand", "steps": [
+    {"h":"Plan","t":"The frontal lobe handles planning and decisions.","from":["neuro:frontal-lobe"],"pic":"neuro:frontal-lobe"},
+    {"h":"Command","t":"The left motor cortex sends the order, because it controls the opposite side.","from":["neuro:primary-motor-cortex"],"pic":"neuro:primary-motor-cortex"},
+    {"h":"Cross over","t":"Most of the fibres cross in the medulla.","from":["neuro:medulla-oblongata"],"pic":"neuro:medulla-oblongata"},
+    {"h":"Coordinate","t":"The cerebellum keeps the movement smooth.","from":["neuro:cerebellum"],"pic":"neuro:cerebellum"}
+  ] },
+  "physio": [
+    {"h":"Stroke","t":"Damage to one side of the motor cortex affects the other side of the body.","from":["neuro:primary-motor-cortex","neuro:cerebrum"]},
+    {"h":"Cerebellar damage","t":"Clumsy movement and tremor appear on the same side as the damage.","from":["neuro:cerebellum"]},
+    {"h":"Losing part of what you see","t":"The occipital lobe may be damaged even though the eyes are fine.","from":["neuro:occipital-lobe"]},
+    {"h":"Lumbar puncture","t":"It takes a sample of cerebrospinal fluid.","from":["neuro:cerebrospinal-fluid"]}
+  ],
+  "mix": [
+    {"a":"neuro:primary-motor-cortex","b":"neuro:primary-somatosensory-cortex","t":"Motor is in front of the central sulcus and moves. Somatosensory is behind it and feels."},
+    {"a":"neuro:cerebrum","b":"neuro:cerebellum","t":"Cerebrum is the large part above. Cerebellum is the small part that coordinates."},
+    {"a":"neuro:brainstem","b":"neuro:medulla-oblongata","t":"The brainstem is midbrain, pons and medulla. The medulla is its lowest part."},
+    {"a":"neuro:frontal-lobe","b":"neuro:parietal-lobe","t":"Frontal plans and moves. Parietal handles touch and body position."}
+  ]
+},
+"spinal": {
+  "big": [
+    {"t":"The spinal cord carries signals both ways, with one door for messages in and another for orders out.","from":["neuro:spinal-cord","neuro:dorsal-root","neuro:ventral-root"]},
+    {"t":"The two doors sit at the back and front of the cord. They meet just outside it to make a spinal nerve, 31 pairs in all.","from":["neuro:dorsal-root","neuro:ventral-root","neuro:spinal-nerve"]}
+  ],
+  "groups": [
+    {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
+    {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:ventral-root","neuro:spinal-nerve"]},
+    {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]}
+  ],
+  "together": { "name": "Through the cord, seen from above", "steps": [
+    {"h":"In at the back","t":"The dorsal root brings sensation. Its swelling holds the sensory cell bodies.","from":["neuro:dorsal-root"],"fig":"cord:0"},
+    {"h":"Out at the front","t":"The ventral root carries orders to muscle.","from":["neuro:ventral-root","neuro:lower-motor-neuron"],"fig":"cord:1"},
+    {"h":"Joined together","t":"The roots meet as one spinal nerve, which carries both.","from":["neuro:spinal-nerve"],"fig":"cord:2"}
+  ] },
+  "physio": [
+    {"h":"A surgical emergency","t":"Saddle numbness with bladder or bowel problems warns of cauda equina syndrome.","from":["neuro:cauda-equina"]},
+    {"h":"Upper motor neuron signs","t":"Weakness with spasticity, brisk reflexes and a Babinski sign.","from":["neuro:upper-motor-neuron"]},
+    {"h":"Lower motor neuron signs","t":"Weakness that's floppy, with wasting, reduced reflexes and twitching.","from":["neuro:lower-motor-neuron"]},
+    {"h":"Which one is it?","t":"Stiff and brisk points up, to the brain or cord. Floppy and quiet points down, towards the nerve.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]}
+  ],
+  "mix": [
+    {"a":"neuro:dorsal-root","b":"neuro:ventral-root","t":"Dorsal is at the back and sensory. Ventral is at the front and motor."},
+    {"a":"neuro:upper-motor-neuron","b":"neuro:lower-motor-neuron","t":"Upper: spasticity and brisk reflexes. Lower: floppy, wasted and twitching."},
+    {"a":"neuro:spinal-cord","b":"neuro:cauda-equina","t":"The cord ends at about L1 to L2. The cauda equina is the bundle of roots below."}
+  ]
+},
+"cranial": {
+  "big": [
+    {"t":"Twelve pairs of nerves serve the head and neck, and these eight are the ones you'll meet most.","from":["neuro:peripheral-nervous-system","neuro:optic-nerve","neuro:vagus-nerve"]},
+    {"t":"Most come from the brainstem. Each has a number as well as a name, and each can be tested with something simple, like a smile or a shrug.","from":["neuro:brainstem","neuro:facial-nerve","neuro:accessory-nerve"]}
+  ],
+  "groups": [
+    {"name":"Eyes","t":"One to see, one to move the eyes and narrow the pupil.","from":["neuro:optic-nerve","neuro:oculomotor-nerve"],"cards":["neuro:optic-nerve","neuro:oculomotor-nerve"]},
+    {"name":"Face","t":"One mainly for feeling, one for expression.","from":["neuro:trigeminal-nerve","neuro:facial-nerve"],"cards":["neuro:trigeminal-nerve","neuro:facial-nerve"]},
+    {"name":"Ears","t":"Hearing and balance in one nerve.","from":["neuro:vestibulocochlear-nerve"],"cards":["neuro:vestibulocochlear-nerve"]},
+    {"name":"Throat, neck and beyond","t":"One wanders all the way to the gut. The others move the neck, shoulders and tongue.","from":["neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"],"cards":["neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"]}
+  ],
+  "together": { "name": "Checking nerves from top to bottom", "steps": [
+    {"h":"Read a chart","t":"Tests the optic nerve, II.","from":["neuro:optic-nerve"],"pic":"neuro:optic-nerve"},
+    {"h":"Smile and raise your eyebrows","t":"Tests the facial nerve, VII.","from":["neuro:facial-nerve"],"pic":"neuro:facial-nerve"},
+    {"h":"Shrug against my hands","t":"Tests the accessory nerve, XI.","from":["neuro:accessory-nerve"],"pic":"neuro:accessory-nerve"},
+    {"h":"Stick out your tongue","t":"Tests the hypoglossal nerve, XII. It points to the weak side.","from":["neuro:hypoglossal-nerve"],"pic":"neuro:hypoglossal-nerve"}
+  ] },
+  "physio": [
+    {"h":"Bell's palsy","t":"One side of the face droops, because the facial nerve is damaged.","from":["neuro:facial-nerve"]},
+    {"h":"Down and out","t":"An eye in that position, with a droopy lid and wide pupil, suggests nerve III.","from":["neuro:oculomotor-nerve"]},
+    {"h":"A spinning feeling","t":"Vertigo can come from the vestibulocochlear nerve.","from":["neuro:vestibulocochlear-nerve"]},
+    {"h":"Weak shrug","t":"The accessory nerve supplies trapezius and sternocleidomastoid.","from":["neuro:accessory-nerve"]}
+  ],
+  "mix": [
+    {"a":"neuro:trigeminal-nerve","b":"neuro:facial-nerve","t":"Trigeminal feels the face and chews. Facial moves the face."},
+    {"a":"neuro:optic-nerve","b":"neuro:oculomotor-nerve","t":"Optic sees. Oculomotor moves the eye."},
+    {"a":"neuro:vagus-nerve","b":"neuro:accessory-nerve","t":"Vagus is X and wanders to the heart, lungs and gut. Accessory is XI and works the neck and shoulders."}
+  ]
+},
+"nerve": {
+  "big": [
+    {"t":"Know which nerve feeds which muscles, and a weak movement tells you where to look.","from":["neuro:radial-nerve","neuro:femoral-nerve"]},
+    {"t":"Roots leave the spine, mix in a network called a plexus, and come out as named nerves. One plexus serves the arm and two serve the leg.","from":["neuro:brachial-plexus","neuro:lumbar-plexus","neuro:sacral-plexus"]}
+  ],
+  "groups": [
+    {"name":"The networks","t":"C5 to T1 for the arm. L1 to L4, then L4 to S4, for the leg.","from":["neuro:brachial-plexus","neuro:lumbar-plexus","neuro:sacral-plexus"],"cards":["neuro:brachial-plexus","neuro:lumbar-plexus","neuro:sacral-plexus"]},
+    {"name":"The arm","t":"The five branches of the brachial plexus.","from":["neuro:brachial-plexus"],"cards":["neuro:musculocutaneous-nerve","neuro:axillary-nerve","neuro:radial-nerve","neuro:median-nerve","neuro:ulnar-nerve"]},
+    {"name":"The thigh","t":"Front, inside and back.","from":["neuro:femoral-nerve","neuro:obturator-nerve","neuro:sciatic-nerve"],"cards":["neuro:femoral-nerve","neuro:obturator-nerve","neuro:sciatic-nerve"]},
+    {"name":"Below the knee","t":"The sciatic nerve splits in two, and one of those splits again.","from":["neuro:sciatic-nerve","neuro:deep-fibular-nerve"],"cards":["neuro:tibial-nerve","neuro:common-fibular-nerve","neuro:deep-fibular-nerve"]},
+    {"name":"Breathing","t":"From the neck to the diaphragm.","from":["neuro:phrenic-nerve"],"cards":["neuro:phrenic-nerve"]}
+  ],
+  "together": { "name": "From the spine to the foot", "steps": [
+    {"h":"The network","t":"The sacral plexus gathers roots from L4 to S4.","from":["neuro:sacral-plexus"],"pic":"neuro:sacral-plexus"},
+    {"h":"The trunk line","t":"Its largest branch, the sciatic nerve, runs down the back of the thigh.","from":["neuro:sciatic-nerve","neuro:sacral-plexus"],"pic":"neuro:sciatic-nerve"},
+    {"h":"To the calf and sole","t":"The tibial nerve powers pointing the foot.","from":["neuro:tibial-nerve"],"pic":"neuro:tibial-nerve"},
+    {"h":"Round to the shin","t":"The common fibular nerve winds round below the knee. Its deep branch lifts the foot.","from":["neuro:common-fibular-nerve","neuro:deep-fibular-nerve"],"pic":"neuro:deep-fibular-nerve"}
+  ] },
+  "physio": [
+    {"h":"Wrist drop","t":"Radial nerve.","from":["neuro:radial-nerve"]},
+    {"h":"Foot drop","t":"Common fibular nerve, just under the skin at the neck of the fibula, or its deep branch.","from":["neuro:common-fibular-nerve","neuro:deep-fibular-nerve"]},
+    {"h":"Claw hand","t":"Ulnar nerve.","from":["neuro:ulnar-nerve"]},
+    {"h":"Numb thumb and fingers","t":"Median nerve, squeezed in the carpal tunnel.","from":["neuro:median-nerve","msk:carpal-tunnel"]},
+    {"h":"After a shoulder dislocation","t":"Check the axillary nerve, which supplies deltoid and teres minor.","from":["neuro:axillary-nerve"]}
+  ],
+  "mix": [
+    {"a":"neuro:median-nerve","b":"neuro:ulnar-nerve","t":"Median takes most forearm flexors and the thumb pad. Ulnar takes most small hand muscles."},
+    {"a":"neuro:femoral-nerve","b":"neuro:obturator-nerve","t":"Femoral is the front of the thigh. Obturator is the inner side."},
+    {"a":"neuro:tibial-nerve","b":"neuro:common-fibular-nerve","t":"Tibial goes to the calf and points the foot. Common fibular winds round the outside and helps lift it."},
+    {"a":"neuro:musculocutaneous-nerve","b":"neuro:radial-nerve","t":"Musculocutaneous bends the elbow. Radial straightens it."}
+  ]
+},
+"reflex": {
+  "big": [
+    {"t":"A reflex is the body's shortcut: the muscle answers before the brain gets involved.","from":["neuro:reflex-arc"]},
+    {"t":"That makes reflexes a useful window. Tap a tendon and you test a sensor, a sensory nerve, a level of the spinal cord, a motor nerve and a muscle, all at once.","from":["neuro:reflex-arc","neuro:knee-jerk","neuro:stretch-reflex"]}
+  ],
+  "groups": [
+    {"name":"The shortcut","t":"A pathway, the commonest kind of reflex, and the one everyone knows.","from":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"],"cards":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"]},
+    {"name":"Mapping a nerve root","t":"Each root has its own patch of skin and its own group of muscles.","from":["neuro:dermatome","neuro:myotome"],"cards":["neuro:dermatome","neuro:myotome"]},
+    {"name":"Knowing where you are","t":"Sensors in muscles, tendons and joints.","from":["neuro:proprioception"],"cards":["neuro:proprioception"]}
+  ],
+  "together": { "name": "The knee jerk, step by step", "steps": [
+    {"h":"The tap","t":"It lands just below the kneecap and stretches the quadriceps.","from":["neuro:knee-jerk"],"fig":"reflex:0"},
+    {"h":"The sensor","t":"Muscle spindles inside the muscle notice the stretch.","from":["neuro:stretch-reflex"],"fig":"reflex:1"},
+    {"h":"In","t":"A sensory neuron carries the signal to the spinal cord.","from":["neuro:reflex-arc"],"fig":"reflex:2"},
+    {"h":"Out","t":"A motor neuron carries the answer back.","from":["neuro:reflex-arc"],"fig":"reflex:3"},
+    {"h":"The kick","t":"The quadriceps contracts and the lower leg swings up.","from":["neuro:knee-jerk","neuro:stretch-reflex"],"fig":"reflex:4"}
+  ] },
+  "physio": [
+    {"h":"Which level am I testing?","t":"The knee jerk mainly tests L3 and L4.","from":["neuro:knee-jerk"]},
+    {"h":"Brisk or quiet?","t":"Brisk reflexes suggest an upper motor neuron problem, and reduced ones a lower motor neuron problem.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]},
+    {"h":"Checking a root","t":"Test its skin and its movement. For C6 try the skin of the thumb, for C5 try lifting the arm out.","from":["neuro:dermatome","neuro:myotome"]},
+    {"h":"After an ankle sprain","t":"Proprioception can be poorer, so rehab often includes balance work.","from":["neuro:proprioception"]}
+  ],
+  "mix": [
+    {"a":"neuro:dermatome","b":"neuro:myotome","t":"A dermatome is skin. A myotome is muscle."},
+    {"a":"neuro:reflex-arc","b":"neuro:stretch-reflex","t":"The arc is the pathway. The stretch reflex is one response that uses it."},
+    {"a":"neuro:stretch-reflex","b":"neuro:proprioception","t":"A stretch reflex is automatic. Proprioception is a sense of where you are."}
+  ]
+},
+"heart": {
+  "big": [
+    {"t":"The heart is two pumps side by side: the right feeds the lungs, the left feeds the body.","from":["cardio:right-ventricle","cardio:left-ventricle"]},
+    {"t":"Each side has a chamber that receives and a chamber that pumps, with a valve at each exit so blood only goes one way.","from":["cardio:right-atrium","cardio:left-atrium","cardio:right-ventricle","cardio:left-ventricle","cardio:tricuspid-valve","cardio:pulmonary-valve"]}
+  ],
+  "groups": [
+    {"name":"The walls","t":"A slippery sac outside, thick muscle within, and arteries of its own.","from":["cardio:pericardium","cardio:myocardium","cardio:coronary-arteries"],"cards":["cardio:pericardium","cardio:myocardium","cardio:coronary-arteries"]},
+    {"name":"The right side","t":"Blood low in oxygen, on its way to the lungs.","from":["cardio:right-atrium","cardio:right-ventricle"],"cards":["cardio:right-atrium","cardio:tricuspid-valve","cardio:right-ventricle","cardio:pulmonary-valve"]},
+    {"name":"The left side","t":"Blood rich in oxygen, on its way to the body.","from":["cardio:left-atrium","cardio:left-ventricle"],"cards":["cardio:left-atrium","cardio:mitral-valve","cardio:left-ventricle","cardio:aortic-valve"]}
+  ],
+  "together": { "name": "One trip through the heart", "steps": [
+    {"h":"In on the right","t":"Blood from the body arrives in the right atrium.","from":["cardio:right-atrium"],"pic":"cardio:right-atrium"},
+    {"h":"Off to the lungs","t":"It passes the tricuspid valve, and the right ventricle pumps it out.","from":["cardio:tricuspid-valve","cardio:right-ventricle"],"pic":"cardio:right-ventricle"},
+    {"h":"Back on the left","t":"Blood from the lungs arrives in the left atrium.","from":["cardio:left-atrium"],"pic":"cardio:left-atrium"},
+    {"h":"Out to the body","t":"It passes the mitral valve, and the left ventricle pumps it into the aorta.","from":["cardio:mitral-valve","cardio:left-ventricle","cardio:aortic-valve"],"pic":"cardio:left-ventricle"}
+  ] },
+  "physio": [
+    {"h":"Heart attack","t":"A blocked coronary artery can cause one.","from":["cardio:coronary-arteries"]},
+    {"h":"Why the left wall is thicker","t":"It pumps to the whole body. The right only has to reach the lungs, at a lower pressure.","from":["cardio:left-ventricle","cardio:right-ventricle"]},
+    {"h":"Aortic stenosis","t":"Narrowing of the aortic valve, common in older people.","from":["cardio:aortic-valve"]}
+  ],
+  "mix": [
+    {"a":"cardio:tricuspid-valve","b":"cardio:mitral-valve","t":"Tricuspid is on the right. Mitral is on the left. You try before you buy."},
+    {"a":"cardio:right-ventricle","b":"cardio:left-ventricle","t":"Right pumps to the lungs. Left pumps to the body and has the thicker wall."},
+    {"a":"cardio:pulmonary-valve","b":"cardio:aortic-valve","t":"Pulmonary is the way out of the right side. Aortic is the way out of the left."},
+    {"a":"cardio:pericardium","b":"cardio:myocardium","t":"Pericardium is the sac around the heart. Myocardium is the muscle."}
+  ]
+},
+"conduction": {
+  "big": [
+    {"t":"The heart keeps its own time, starting from a small patch in the right atrium.","from":["cardio:sinoatrial-node"]},
+    {"t":"The signal spreads, pauses, then races down into the ventricles so they squeeze from the bottom up. An ECG is the trace it leaves on the skin.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres","cardio:electrocardiogram"]}
+  ],
+  "groups": [
+    {"name":"The pathway, in order","t":"Start, pause, down the middle, then out through the walls.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"],"cards":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"]},
+    {"name":"Reading it","t":"Sticky pads on the skin pick up the signal behind each beat.","from":["cardio:electrocardiogram"],"cards":["cardio:electrocardiogram"]},
+    {"name":"When the rhythm changes","t":"Irregular, fast and slow.","from":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"],"cards":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"]}
+  ],
+  "together": { "name": "One heartbeat", "steps": [
+    {"h":"Start","t":"The SA node fires, 60 to 100 times a minute at rest.","from":["cardio:sinoatrial-node"],"fig":"beat:0"},
+    {"h":"Pause","t":"The AV node delays the signal while the ventricles fill.","from":["cardio:atrioventricular-node"],"fig":"beat:1"},
+    {"h":"Down the middle","t":"The bundle of His carries it into the wall between the ventricles.","from":["cardio:bundle-of-his"],"fig":"beat:2"},
+    {"h":"Squeeze","t":"Purkinje fibres spread it fast, so the ventricles contract from the tip upwards.","from":["cardio:purkinje-fibres"],"fig":"beat:3"}
+  ] },
+  "physio": [
+    {"h":"Feeling a pulse","t":"If it's irregularly irregular, think of atrial fibrillation.","from":["cardio:atrial-fibrillation"]},
+    {"h":"Why AF matters","t":"Blood can pool and clot in the atria, which raises the risk of stroke.","from":["cardio:atrial-fibrillation"]},
+    {"h":"Fast isn't always wrong","t":"Over 100 is normal during exercise.","from":["cardio:tachycardia"]},
+    {"h":"Slow isn't always wrong","t":"Under 60 is often normal in athletes and during sleep.","from":["cardio:bradycardia"]}
+  ],
+  "mix": [
+    {"a":"cardio:sinoatrial-node","b":"cardio:atrioventricular-node","t":"The SA node sets the pace. The AV node adds the pause."},
+    {"a":"cardio:tachycardia","b":"cardio:bradycardia","t":"Tachycardia is over 100. Bradycardia is under 60. Brady has the brakes on."},
+    {"a":"cardio:bundle-of-his","b":"cardio:purkinje-fibres","t":"The bundle runs down between the ventricles. The fibres spread out through their walls."}
+  ]
+},
+"haemo": {
+  "big": [
+    {"t":"Every beat has two halves: a squeeze that pushes blood out, and a rest that lets it fill.","from":["cardio:systole","cardio:diastole"]},
+    {"t":"How much blood moves depends on how often the heart beats and how much it pushes out each time. Pressure in the arteries rises with the squeeze and falls with the rest.","from":["cardio:cardiac-output","cardio:heart-rate","cardio:stroke-volume","cardio:systole","cardio:diastole"]}
+  ],
+  "figure": "output",
+  "groups": [
+    {"name":"The two halves","t":"Systole is the top number of a blood pressure, diastole the bottom one.","from":["cardio:systole","cardio:diastole"],"cards":["cardio:systole","cardio:diastole"]},
+    {"name":"How much blood","t":"Beats a minute, times blood per beat, gives blood per minute.","from":["cardio:cardiac-output"],"cards":["cardio:heart-rate","cardio:stroke-volume","cardio:cardiac-output"]},
+    {"name":"How hard it pushes","t":"Measured with a cuff on the arm.","from":["cardio:blood-pressure"],"cards":["cardio:blood-pressure"]}
+  ],
+  "together": { "name": "One beat, as a pressure", "steps": [
+    {"h":"Squeeze","t":"The ventricles contract. Pressure climbs to its highest: the systolic number.","from":["cardio:systole"],"fig":"pressure:0"},
+    {"h":"Rest","t":"The ventricles relax and fill. Pressure falls to its lowest: the diastolic number.","from":["cardio:diastole"],"fig":"pressure:1"},
+    {"h":"Written down","t":"Systolic over diastolic, for example 120/80 mmHg.","from":["cardio:blood-pressure"],"fig":"pressure:2"}
+  ] },
+  "physio": [
+    {"h":"High blood pressure","t":"In the UK, 140/90 or higher in a clinic is usually considered high.","from":["cardio:blood-pressure"]},
+    {"h":"What training does","t":"Endurance training raises stroke volume, and very fit people often have a lower heart rate.","from":["cardio:stroke-volume","cardio:heart-rate"]},
+    {"h":"Feeding the heart itself","t":"The left ventricle's muscle gets most of its blood in diastole.","from":["cardio:diastole"]}
+  ],
+  "mix": [
+    {"a":"cardio:systole","b":"cardio:diastole","t":"Systole is the squeeze. Diastole is the rest."},
+    {"a":"cardio:stroke-volume","b":"cardio:cardiac-output","t":"Stroke volume is one beat. Cardiac output is one minute."},
+    {"a":"cardio:heart-rate","b":"cardio:cardiac-output","t":"Heart rate counts beats. Cardiac output measures blood."}
+  ]
+},
+"vessel": {
+  "big": [
+    {"t":"Blood runs in two loops that both start and end at the heart.","from":["cardio:systemic-circulation","cardio:pulmonary-circulation"]},
+    {"t":"One loop goes round the body, the other through the lungs. Arteries always lead away from the heart and veins always lead back, whatever the blood is carrying.","from":["cardio:systemic-circulation","cardio:pulmonary-circulation","cardio:artery","cardio:vein"]}
+  ],
+  "groups": [
+    {"name":"The two loops","t":"Right side to lungs to left side. Left side to body to right side.","from":["cardio:pulmonary-circulation","cardio:systemic-circulation"],"cards":["cardio:pulmonary-circulation","cardio:systemic-circulation"]},
+    {"name":"Three kinds of vessel","t":"Strong walls out, the thinnest walls for swapping, thin walls and valves back.","from":["cardio:artery","cardio:capillary","cardio:vein"],"cards":["cardio:artery","cardio:capillary","cardio:vein"]},
+    {"name":"The great vessels","t":"The biggest pipes in and out of the heart.","from":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"],"cards":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"]},
+    {"name":"One you can feel","t":"On the thumb side of the inner wrist.","from":["cardio:radial-pulse"],"cards":["cardio:radial-pulse"]}
+  ],
+  "together": { "name": "Twice round", "steps": [
+    {"h":"Out to the body","t":"The left ventricle pumps into the aorta, and arteries carry the blood on.","from":["cardio:systemic-circulation","cardio:aorta","cardio:artery"],"fig":"circuit:0"},
+    {"h":"The swap","t":"Oxygen and nutrients leave through the thin walls of the capillaries, and waste comes in.","from":["cardio:capillary","cardio:systemic-circulation"],"fig":"circuit:1"},
+    {"h":"Back to the heart","t":"Veins bring it to the right atrium, through the two venae cavae.","from":["cardio:vein","cardio:superior-vena-cava","cardio:inferior-vena-cava"],"fig":"circuit:2"},
+    {"h":"Round the lungs","t":"The right ventricle sends it to the lungs for oxygen, and it returns to the left atrium.","from":["cardio:pulmonary-circulation"],"fig":"circuit:3"}
+  ] },
+  "physio": [
+    {"h":"Taking a pulse","t":"The radial artery at the wrist is the usual place to check rate and rhythm.","from":["cardio:radial-pulse"]},
+    {"h":"The exception to remember","t":"The pulmonary artery carries blood low in oxygen, and the pulmonary vein carries blood rich in it.","from":["cardio:pulmonary-artery","cardio:pulmonary-vein"]},
+    {"h":"Getting blood back up","t":"Valves in the limb veins stop it flowing backwards.","from":["cardio:vein"]}
+  ],
+  "mix": [
+    {"a":"cardio:artery","b":"cardio:vein","t":"Artery: away from the heart. Vein: back to it."},
+    {"a":"cardio:pulmonary-artery","b":"cardio:pulmonary-vein","t":"The artery takes blood to the lungs, low in oxygen. The vein brings it back, rich in oxygen."},
+    {"a":"cardio:superior-vena-cava","b":"cardio:inferior-vena-cava","t":"Superior drains the head, neck and arms. Inferior drains the lower body."},
+    {"a":"cardio:systemic-circulation","b":"cardio:pulmonary-circulation","t":"Systemic goes round the body. Pulmonary goes through the lungs."}
+  ]
+},
+"airway": {
+  "big": [
+    {"t":"The airway is a tree upside down: one trunk that keeps dividing until it ends in tiny sacs.","from":["cardio:trachea","cardio:bronchi","cardio:alveoli"]},
+    {"t":"Air and food share the throat, so the first job is keeping them apart. After that the tubes get smaller and smaller, until the air meets the blood.","from":["cardio:pharynx","cardio:epiglottis","cardio:bronchi","cardio:alveoli"]}
+  ],
+  "groups": [
+    {"name":"Above the windpipe","t":"A shared passage, the voice box, and the flap that guards it.","from":["cardio:pharynx","cardio:larynx","cardio:epiglottis"],"cards":["cardio:pharynx","cardio:larynx","cardio:epiglottis"]},
+    {"name":"The tubes","t":"Wide with cartilage, then smaller and smaller, then none.","from":["cardio:trachea","cardio:bronchi","cardio:bronchioles"],"cards":["cardio:trachea","cardio:bronchi","cardio:bronchioles"]},
+    {"name":"The end of the line","t":"Where oxygen and carbon dioxide are swapped.","from":["cardio:alveoli"],"cards":["cardio:alveoli"]}
+  ],
+  "together": { "name": "The way down", "steps": [
+    {"h":"Throat","t":"The pharynx runs from behind the nose to the larynx.","from":["cardio:pharynx"],"pic":"cardio:pharynx"},
+    {"h":"Past the flap","t":"The epiglottis covers the larynx when you swallow, not when you breathe.","from":["cardio:epiglottis","cardio:larynx"],"pic":"cardio:epiglottis"},
+    {"h":"Windpipe","t":"C-shaped rings of cartilage hold the trachea open.","from":["cardio:trachea"],"pic":"cardio:trachea"},
+    {"h":"Into each lung","t":"The bronchi branch from the trachea and keep dividing.","from":["cardio:bronchi"],"pic":"cardio:bronchi"},
+    {"h":"The swap","t":"Bronchioles lead to the alveoli, where the gases cross.","from":["cardio:bronchioles","cardio:alveoli"],"fig":"gas:2"}
+  ] },
+  "physio": [
+    {"h":"Asthma","t":"Smooth muscle in the bronchioles tightens.","from":["cardio:bronchioles"]},
+    {"h":"Swallowing","t":"The epiglottis helps stop food going down the windpipe.","from":["cardio:epiglottis"]},
+    {"h":"Why so many sacs","t":"Hundreds of millions of alveoli give a huge surface.","from":["cardio:alveoli"]}
+  ],
+  "mix": [
+    {"a":"cardio:pharynx","b":"cardio:larynx","t":"The pharynx is the throat. The larynx is the voice box below it."},
+    {"a":"cardio:bronchi","b":"cardio:bronchioles","t":"Bronchi are the main airways. Bronchioles are the small ones, with no cartilage."},
+    {"a":"cardio:larynx","b":"cardio:trachea","t":"The larynx has the vocal cords. The trachea is the windpipe below it."}
+  ]
+},
+"lung": {
+  "big": [
+    {"t":"The lungs don't pull air in themselves. The muscles around them make the chest bigger, and air follows.","from":["cardio:inspiration","cardio:diaphragm","cardio:external-intercostals"]},
+    {"t":"Breathing in takes work. Breathing out at rest takes none, because the stretched lungs simply recoil.","from":["cardio:inspiration","cardio:expiration"]}
+  ],
+  "groups": [
+    {"name":"The lungs and their lining","t":"Three lobes on the right. Two on the left, to leave room for the heart.","from":["cardio:right-lung","cardio:left-lung"],"cards":["cardio:right-lung","cardio:left-lung","cardio:pleura"]},
+    {"name":"Muscles for breathing in","t":"The diaphragm does most of it. The others lift the ribs.","from":["cardio:diaphragm","cardio:external-intercostals","cardio:accessory-muscles-of-breathing"],"cards":["cardio:diaphragm","cardio:external-intercostals","cardio:accessory-muscles-of-breathing"]},
+    {"name":"Muscles for blowing out","t":"Only needed when you force it.","from":["cardio:internal-intercostals"],"cards":["cardio:internal-intercostals"]},
+    {"name":"The two halves of a breath","t":"One active, one passive.","from":["cardio:inspiration","cardio:expiration"],"cards":["cardio:inspiration","cardio:expiration"]}
+  ],
+  "together": { "name": "One breath", "steps": [
+    {"h":"The diaphragm flattens","t":"It contracts and draws air in.","from":["cardio:diaphragm"],"pic":"cardio:diaphragm"},
+    {"h":"The ribs lift","t":"The external intercostals raise the ribcage.","from":["cardio:external-intercostals"],"pic":"cardio:external-intercostals"},
+    {"h":"Air flows in","t":"The chest is bigger, so the pressure in the lungs drops below the pressure outside.","from":["cardio:inspiration"],"pic":"cardio:inspiration"},
+    {"h":"Let go","t":"The diaphragm relaxes, the lungs recoil and air leaves.","from":["cardio:expiration"],"pic":"cardio:right-lung"},
+    {"h":"Blow hard","t":"Internal intercostals pull the ribs down, and the abdominals help.","from":["cardio:internal-intercostals","cardio:expiration"],"pic":"cardio:internal-intercostals"}
+  ] },
+  "physio": [
+    {"h":"Working hard to breathe","t":"Neck muscles in use at rest can be a sign of breathing difficulty.","from":["cardio:accessory-muscles-of-breathing"]},
+    {"h":"High neck injuries matter","t":"The phrenic nerve comes from C3 to C5 and supplies the diaphragm.","from":["cardio:diaphragm","neuro:phrenic-nerve"]},
+    {"h":"Teaching a strong huff","t":"Forced breathing out uses the abdominals and internal intercostals.","from":["cardio:expiration","cardio:internal-intercostals"]}
+  ],
+  "mix": [
+    {"a":"cardio:external-intercostals","b":"cardio:internal-intercostals","t":"External lift the ribs to breathe in. Internal pull them down to blow out."},
+    {"a":"cardio:inspiration","b":"cardio:expiration","t":"Breathing in needs muscle. Breathing out at rest doesn't."},
+    {"a":"cardio:right-lung","b":"cardio:left-lung","t":"Right has three lobes. Left has two and a notch for the heart."}
+  ]
+},
+"volume": {
+  "big": [
+    {"t":"A normal breath uses only a small part of what your lungs can hold.","from":["cardio:tidal-volume","cardio:total-lung-capacity"]},
+    {"t":"There's spare room above it, spare air below it, and some that never leaves. Volumes are single pieces. Capacities are pieces added together.","from":["cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume","cardio:vital-capacity","cardio:total-lung-capacity"]}
+  ],
+  "figure": "volumes",
+  "groups": [
+    {"name":"The four pieces","t":"A normal breath, the extra each way, and what stays behind.","from":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"],"cards":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"]},
+    {"name":"Added together","t":"Vital capacity is everything you can move. Total adds what you can't.","from":["cardio:vital-capacity","cardio:total-lung-capacity"],"cards":["cardio:vital-capacity","cardio:total-lung-capacity"]},
+    {"name":"How often","t":"Counted in breaths a minute.","from":["cardio:respiratory-rate"],"cards":["cardio:respiratory-rate"]}
+  ],
+  "together": { "name": "Building it up", "steps": [
+    {"h":"Breathe normally","t":"Tidal volume, about 500 mL at rest.","from":["cardio:tidal-volume"],"fig":"volumes:0"},
+    {"h":"Now breathe right in","t":"You use the inspiratory reserve.","from":["cardio:inspiratory-reserve-volume"],"fig":"volumes:1"},
+    {"h":"Now blow right out","t":"You use the expiratory reserve as well.","from":["cardio:expiratory-reserve-volume"],"fig":"volumes:2"},
+    {"h":"What's left","t":"The residual volume stays, usually 1 to 2 litres.","from":["cardio:residual-volume"],"fig":"volumes:3"}
+  ] },
+  "physio": [
+    {"h":"A normal rate","t":"About 12 to 20 breaths a minute in an adult at rest.","from":["cardio:respiratory-rate"]},
+    {"h":"What spirometry can't see","t":"Residual volume never comes out, so simple spirometry can't measure it.","from":["cardio:residual-volume"]},
+    {"h":"Obesity","t":"It can make the expiratory reserve smaller.","from":["cardio:expiratory-reserve-volume"]},
+    {"h":"Judging a result","t":"Taller people tend to have bigger lungs.","from":["cardio:total-lung-capacity"]}
+  ],
+  "mix": [
+    {"a":"cardio:vital-capacity","b":"cardio:total-lung-capacity","t":"Vital capacity leaves out the residual volume. Total includes it."},
+    {"a":"cardio:inspiratory-reserve-volume","b":"cardio:expiratory-reserve-volume","t":"Inspiratory is extra in. Expiratory is extra out."},
+    {"a":"cardio:residual-volume","b":"cardio:expiratory-reserve-volume","t":"You can blow out the reserve. You can't blow out the residual."}
+  ]
+},
+"gas": {
+  "big": [
+    {"t":"Oxygen goes into the blood and carbon dioxide comes out, with nothing pushing them but the difference in concentration.","from":["cardio:gas-exchange","cardio:diffusion"]},
+    {"t":"The body watches carbon dioxide more closely than oxygen. When it rises, sensors in the brainstem notice and breathing speeds up.","from":["cardio:central-chemoreceptors","cardio:respiratory-centre"]}
+  ],
+  "groups": [
+    {"name":"The swap","t":"High to low, across a very thin wall.","from":["cardio:gas-exchange","cardio:diffusion"],"cards":["cardio:gas-exchange","cardio:diffusion"]},
+    {"name":"When it goes wrong","t":"Too little oxygen, or too much carbon dioxide.","from":["cardio:hypoxia","cardio:hypercapnia"],"cards":["cardio:oxygen-saturation","cardio:hypoxia","cardio:hypercapnia"]},
+    {"name":"What keeps you breathing","t":"A sensor, and a centre that sets the rhythm.","from":["cardio:central-chemoreceptors","cardio:respiratory-centre"],"cards":["cardio:central-chemoreceptors","cardio:respiratory-centre"]}
+  ],
+  "together": { "name": "Keeping carbon dioxide in check", "steps": [
+    {"h":"Oxygen crosses in","t":"From the air in the alveolus, where there's more of it, to the blood.","from":["cardio:gas-exchange","cardio:diffusion"],"fig":"gas:0"},
+    {"h":"Carbon dioxide crosses out","t":"The other way, for the same reason.","from":["cardio:gas-exchange","cardio:diffusion"],"fig":"gas:1"},
+    {"h":"If it builds up","t":"Cerebrospinal fluid becomes more acidic, and sensors in the medulla respond.","from":["cardio:central-chemoreceptors"],"pic":"neuro:medulla-oblongata"},
+    {"h":"Breathing changes","t":"The respiratory centre, in the medulla and pons, speeds it up.","from":["cardio:respiratory-centre"],"pic":"neuro:brainstem"}
+  ] },
+  "physio": [
+    {"h":"The fingertip clip","t":"A healthy person usually reads 95% or more.","from":["cardio:oxygen-saturation"]},
+    {"h":"Two target ranges","t":"In the UK, 94 to 98% for most acutely ill adults, and 88 to 92% for those at risk of carbon dioxide building up.","from":["cardio:oxygen-saturation"]},
+    {"h":"Signs of too little oxygen","t":"Breathlessness, confusion and blue or grey lips.","from":["cardio:hypoxia"]},
+    {"h":"Signs of too much carbon dioxide","t":"Headache, drowsiness and confusion.","from":["cardio:hypercapnia"]},
+    {"h":"Opioid medicines","t":"They act on the respiratory centre and can weaken the drive to breathe.","from":["cardio:respiratory-centre"]}
+  ],
+  "mix": [
+    {"a":"cardio:hypoxia","b":"cardio:hypercapnia","t":"Hypoxia is too little oxygen. Hypercapnia is too much carbon dioxide."},
+    {"a":"cardio:gas-exchange","b":"cardio:diffusion","t":"Gas exchange is the swap. Diffusion is how it happens."},
+    {"a":"cardio:central-chemoreceptors","b":"cardio:respiratory-centre","t":"Chemoreceptors sense. The centre sets the rhythm."}
+  ]
+}
+}

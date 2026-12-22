@@ -66,6 +66,32 @@ for (const c of unchecked.cards) {
   if (c.source) fail("card has a source, so belongs in cards.json", c.id);
 }
 
+// Guides say only what checked cards say, so every sentence names the cards it comes from.
+const guides = read("guides.json");
+const pictures = JSON.parse(readFileSync(new URL("../src/plates.json", import.meta.url), "utf8"));
+for (const t of topics) if (!guides[t.id]) fail("topic has no guide", t.id);
+for (const [topic, g] of Object.entries(guides)) {
+  if (!topicDeck.has(topic)) fail("guide for an unknown topic", topic);
+  const said = [...g.big, ...g.groups, ...g.together.steps, ...g.physio];
+  for (const s of said) {
+    if (!s.t?.trim()) fail("guide has an empty sentence", topic);
+    if (!s.from?.length) fail("guide sentence names no card", `${topic}: ${s.t}`);
+    for (const id of s.from ?? []) if (!live.has(id)) fail("guide sentence comes from a card that isn't live", `${topic}: ${id}`);
+  }
+  const listed = g.groups.flatMap((x) => x.cards);
+  for (const c of cards) if (c.topic === topic && !listed.includes(c.id)) fail("card missing from its guide", c.id);
+  for (const id of listed) if (cards.find((c) => c.id === id)?.topic !== topic) fail("guide lists a card from elsewhere", `${topic}: ${id}`);
+  if (new Set(listed).size !== listed.length) fail("guide lists a card twice", topic);
+  for (const m of g.mix) for (const id of [m.a, m.b]) if (!live.has(id)) fail("mix-up isn't a live card", `${topic}: ${id}`);
+  const drawn = readFileSync(new URL("../src/figures/index.tsx", import.meta.url), "utf8").match(/const FIGURES[^\n]+/)[0];
+  for (const name of [g.figure, ...g.together.steps.map((s) => s.fig)]) if (name && !drawn.includes(`${name.split(":")[0]}:`)) fail("guide drawing doesn't exist", `${topic}: ${name}`);
+  for (const s of g.together.steps) if (!s.pic && !s.move && !s.fig) fail("guide step has nothing to look at", `${topic}: ${s.h}`);
+  for (const s of g.together.steps) if (s.pic && !pictures[s.pic]) fail("guide picture doesn't exist", `${topic}: ${s.pic}`);
+  if (g.big.length < 2 || g.physio.length < 2 || !g.mix.length || g.together.steps.length < 2) fail("guide is missing a part", topic);
+}
+// A file name must never say what a picture shows.
+for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
+
 const rules = Object.entries(problems);
 for (const [rule, list] of rules) {
   console.error(`\n✗ ${rule}: ${list.length}`);

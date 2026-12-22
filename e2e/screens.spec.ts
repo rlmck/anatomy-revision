@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, test } from "./helpers";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -78,7 +78,7 @@ for (const theme of ["light", "dark"] as const)
       // Only the muscles are due, so they make up the session.
       await importOld(page, oldProgress(muscles, EVENING - DAY));
       await expect(page.getByText(/Brought in 9 cards/)).toBeVisible();
-      await page.evaluate(() => scrollTo(0, 0));
+      await page.getByRole("link", { name: "About" }).click();
       await shot("10-about");
       await page.getByRole("link", { name: "Today" }).click();
       await page.keyboard.press("Enter");
@@ -90,6 +90,55 @@ for (const theme of ["light", "dark"] as const)
       await page.keyboard.press("Escape");
       await expect(page.locator(".map")).toContainText("3 of");
       await shot("12-body-map-filling");
+    });
+
+    test("Progress and Practise: empty, part-filled and finished", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      const go = (name: string) => page.getByRole("link", { name, exact: true }).click();
+      await seedStage1(page);
+      await open(page, STAGE_1_LATER);
+      await go("Progress");
+      await shot("20-progress-part-filled");
+      await page.locator(".detail").evaluate((e) => scrollTo(0, innerWidth < 900 ? e.getBoundingClientRect().top + scrollY - 10 : 0));
+      await shot("21-progress-strength");
+      await page.getByRole("heading", { name: "Missed most" }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 10));
+      await shot("22-progress-missed-most");
+      await page.getByRole("heading", { name: "Move your progress" }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 10));
+      await shot("23-progress-move");
+      await go("Practise");
+      await shot("24-practise");
+      await page.getByRole("radio", { name: "Cardiorespiratory" }).check({ force: true });
+      await page.getByRole("checkbox").first().check();
+      await shot("25-practise-topics");
+      await page.keyboard.press("c");
+      await shot("26-round-flashcard");
+      await page.keyboard.press("Space");
+      await page.keyboard.press("1");
+      await answer(page, presser(page, "keyboard", false));
+      await shot("27-round-results");
+      await page.clock.setSystemTime(STAGE_1_LATER + 600_000);
+      await importOld(page, progressFile(cards, STAGE_1_LATER, { last: STAGE_1_LATER + 540_000 }));
+      await page.evaluate(() => scrollTo(0, 0));
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^All \d+ core cards learnt$/);
+      await shot("28-progress-finished");
+      await go("Today");
+      await shot("29-today-all-learnt");
+    });
+
+    test("Progress before anything is answered, and questions in every subject's colour", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.getByRole("link", { name: "Progress" }).click();
+      await shot("30-progress-empty");
+      for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"]) {
+        await page.getByRole("link", { name: "Practise" }).click();
+        await page.getByRole("radio", { name: deck }).check({ force: true });
+        await page.keyboard.press("q");
+        await shot(`31-${deck.toLowerCase()}-question`);
+        await page.keyboard.press("1");
+        await shot(`32-${deck.toLowerCase()}-answer`);
+        await page.keyboard.press("Escape");
+      }
     });
 
     test("every card's answer fits", async ({ page }) => {

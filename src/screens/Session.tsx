@@ -6,7 +6,7 @@ import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Tick } from "../icons";
 import { Leaders } from "../Leaders";
-import type { Step } from "../session";
+import { isQuiz, type Step } from "../session";
 
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
@@ -17,10 +17,10 @@ function termSize(term: string) {
 }
 
 export function SessionScreen({ app, step }: { app: App; step: Step }) {
-  const s = app.session!;
+  const s = app.run!;
   const card = cardById.get(step.id)!;
   const n = s.pos + 1;
-  const stop = () => app.go("today");
+  const stop = () => app.go(app.screen === "round" ? "practise" : "today");
   useKeys({ Escape: stop, f: () => app.toggleFlag(card.id) });
   return (
     <div class="run-page">
@@ -30,14 +30,14 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
           <span>Stop for now</span>
           <kbd>Esc</kbd>
         </button>
-        <div class="track" role="progressbar" aria-label="Session" aria-valuemin={0} aria-valuemax={s.steps.length} aria-valuenow={n} aria-valuetext={`${n} of ${s.steps.length}`}>
+        <div class="track" role="progressbar" aria-label="Progress through this session" aria-valuemin={0} aria-valuemax={s.steps.length} aria-valuenow={n} aria-valuetext={`${n} of ${s.steps.length}`}>
           <i style={{ width: `${(n / s.steps.length) * 100}%` }} />
         </div>
         <span class="count">
           {n} of {s.steps.length}
         </span>
       </header>
-      {step.kind === "quiz" ? <Quiz key={s.pos} app={app} card={card} step={step} /> : <Flashcard key={s.pos} app={app} card={card} step={step} />}
+      {isQuiz(step) ? <Quiz key={s.pos} app={app} card={card} step={step} /> : <Flashcard key={s.pos} app={app} card={card} step={step} />}
     </div>
   );
 }
@@ -63,6 +63,7 @@ const FACTS = [
 export function sourceName(url: string) {
   if (/ncbi\.nlm\.nih\.gov\/books/.test(url)) return "StatPearls";
   if (/seer\.cancer\.gov/.test(url)) return "SEER Training, National Cancer Institute";
+  if (/cancer\.gov/.test(url)) return "National Cancer Institute";
   if (/nhs\.uk/.test(url)) return "NHS";
   if (/europepmc|ncbi\.nlm\.nih\.gov\/pmc|pmc\.ncbi/.test(url)) return "an open-access paper";
   if (/Britannica/.test(url)) return "Encyclopaedia Britannica (1911)";
@@ -106,12 +107,14 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   const rate = (knew: boolean) => () => app.rate(knew);
   useKeys(shown ? { "1": rate(false), "2": rate(true) } : { " ": show, Enter: show });
 
-  const where = step.kind === "new" ? `New card, ${lower(topicName(card))}` : topicName(card);
+  // The topic is held back when the word is what's being asked for: "Knee" above a question about the knee joint gives it away.
+  const topic = step.side === "term" || shown ? topicName(card) : "";
+  const where = step.kind === "new" ? (topic ? `New card, ${lower(topic)}` : "New card") : topic;
   if (!shown)
     return (
       <main class="card ask">
         <article>
-          <p class="where">{where}</p>
+          {where && <p class="where">{where}</p>}
           {step.side === "term" ? (
             <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
               {card.term}
@@ -141,6 +144,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
         </div>
       )}
       <article>
+        <p class="where">{where}</p>
         <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
           <span data-to={art && view ? `${art.view},${view.at.join(",")}` : undefined} data-main="">
             {card.term}
@@ -174,11 +178,14 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
   const next = () => app.next();
   useKeys(picked ? { Enter: next, " ": next } : Object.fromEntries(options.map((o, i) => [String(i + 1), () => app.pick(o.id)])));
   const byTerm = step.side === "term";
-  const last = app.session!.pos + 1 === app.session!.steps.length;
+  const last = app.run!.pos + 1 === app.run!.steps.length;
   return (
     <main class={`quiz ${picked ? "answered" : ""}`}>
       <section class="question">
-        <p class="where">{byTerm ? "What does this mean?" : "Which one is this?"}</p>
+        <p class="where">
+          {step.kind === "new" && "New card. "}
+          {byTerm ? "What does this mean?" : "Which one is this?"}
+        </p>
         <h1 ref={heading} tabIndex={-1} class={byTerm ? "" : "def"} style={byTerm ? termSize(card.term) : undefined}>
           {byTerm ? card.term : card.definition}
         </h1>

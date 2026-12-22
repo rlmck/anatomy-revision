@@ -26,7 +26,8 @@ export function useKeys(keys: Record<string, (() => void) | undefined>) {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       const target = e.target as HTMLElement;
-      if (target.closest("input, textarea, select")) return;
+      // Radio buttons and tick boxes only need Space and the arrows, so letters and Enter still work there.
+      if (target.closest("textarea, select, input:not([type=radio], [type=checkbox])") || (e.key === " " && target.closest("input"))) return;
       if ((e.key === "Enter" || e.key === " ") && target.closest("a, button, summary")) return;
       const run = latest.current[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!run) return;

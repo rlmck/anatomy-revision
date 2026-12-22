@@ -31,5 +31,7 @@ export interface Topic {
 
 export const cards = cardsJson as Card[];
 export const topics = topicsJson.topics as Topic[];
+/** Deck ids and names, in teaching order. */
+export const decks = topicsJson.decks as Record<string, string>;
 export const cardById = new Map(cards.map((c) => [c.id, c]));
 export const topicById = new Map(topics.map((t) => [t.id, t]));

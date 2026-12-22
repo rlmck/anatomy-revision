@@ -37,7 +37,7 @@ export const SHAPES: Record<string, { view: View; shapes: string[]; also?: strin
 /** For the close-up on an answer: the part of the figure to show, and where the line from the name should end. */
 export const VIEWS = views as unknown as Record<string, { box: string; at: [number, number] }>;
 
-/** Fills for the whole figure, given the cards learnt so far. */
-export function learntShapes(learnt: (id: string) => boolean): Set<string> {
-  return new Set(Object.entries(SHAPES).flatMap(([id, m]) => (learnt(id) ? [...m.shapes, ...(m.also ?? [])] : [])));
+/** Shapes for the whole figure whose card passes the test. */
+export function shapesOf(test: (id: string) => boolean): Set<string> {
+  return new Set(Object.entries(SHAPES).flatMap(([id, m]) => (test(id) ? [...m.shapes, ...(m.also ?? [])] : [])));
 }

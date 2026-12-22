@@ -5,6 +5,7 @@ import { DAY, dayKey } from "./dates";
 export interface Rec {
   id: string;
   due: number;
+  /** When it was last answered in full: recalled or not, or missed in a quiz. */
   last: number;
   stability: number;
   difficulty: number;
@@ -20,6 +21,8 @@ export interface Rec {
   started: string;
   /** Set when a right quiz answer has already moved this due date, so it can't be moved twice. */
   nudged?: boolean;
+  /** When it was last answered right in a quiz, if that was later than `last`. */
+  at?: number;
 }
 
 const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: false, enable_short_term: false });
@@ -60,11 +63,21 @@ export function review(rec: Rec | undefined, id: string, knew: boolean, now: num
 
 /** A right multiple-choice answer could be luck. It moves the due date a little and never counts towards learnt. */
 export function quizRight(rec: Rec, now: number): Rec {
-  if (rec.nudged) return { ...rec, right: rec.right + 1 };
+  // Once per due date, so a lucky run can't push a card away. When it comes round again it can move again.
+  if (rec.nudged && !isDue(rec, dayKey(now))) return { ...rec, right: rec.right + 1, at: now };
   const push = Math.round(rec.interval * 0.2);
   const due = isDue(rec, dayKey(now)) ? now + Math.max(1, push) * DAY : rec.due + push * DAY;
-  return { ...rec, due, right: rec.right + 1, nudged: true };
+  return { ...rec, due, right: rec.right + 1, nudged: true, at: now };
 }
+
+/** A card met for the first time as a quiz question, and got right. It counts as met and comes back the next day. */
+export function quizFirst(id: string, now: number): Rec {
+  const r = review(undefined, id, true, now);
+  return { ...r, due: now + DAY, interval: 1, stability: Math.min(r.stability, 1), recallDays: 0, lastRecall: null, nudged: true };
+}
+
+/** When it was last answered in any way. */
+export const lastSeen = (rec: Rec) => rec.at ?? rec.last;
 
 export const isDue = (rec: Rec, today: string) => dayKey(rec.due) <= today;
 

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test as base } from "@playwright/test";
 
-export const cards = JSON.parse(readFileSync("content/cards.json", "utf8")) as { id: string; term: string; definition: string; rank: number }[];
+export const cards = JSON.parse(readFileSync("content/cards.json", "utf8")) as { id: string; deck: string; topic: string; term: string; definition: string; tier: string; rank?: number }[];
+export const core = cards.filter((c) => c.tier === "core");
 export const DAY = 86_400_000;
 /** 7 pm on a study evening before the course starts. */
 export const EVENING = new Date("2026-12-23T19:00:00Z").getTime();
@@ -33,10 +34,76 @@ export const oldProgress = (ids: string[], due: number, box = 2) =>
   JSON.stringify({ mode: "flash", prog: Object.fromEntries(ids.map((id) => [id, { box, due, seen: 4, right: 3, wrong: 1 }])), flags: ids.slice(0, 1) });
 
 export async function importOld(page: Page, text: string) {
-  await page.getByRole("link", { name: "About" }).click();
+  await page.getByRole("link", { name: "Progress" }).click();
   await page.getByLabel("Or paste it here").fill(text);
   await page.getByRole("button", { name: "Bring it in" }).click();
 }
+
+export interface Saved {
+  cards: { id: string; last: number; right: number; wrong: number; recallDays: number }[];
+  flags?: string[];
+  session?: { pos: number; steps: unknown[] };
+}
+
+/** Everything the app has stored on this device. */
+export const stored = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<Saved>((done) => {
+        const open = indexedDB.open("anatomy-revision");
+        open.onsuccess = () => {
+          const tx = open.result.transaction(["cards", "kv"]);
+          const cards = tx.objectStore("cards").getAll();
+          const flags = tx.objectStore("kv").get("flags");
+          const session = tx.objectStore("kv").get("session");
+          tx.oncomplete = () => {
+            open.result.close();
+            done({ cards: cards.result, flags: flags.result, session: session.result });
+          };
+        };
+      }),
+  );
+
+/** What the first release really stored after six evenings of use, the last one stopped halfway. See e2e/fixtures. */
+export const stage1 = JSON.parse(readFileSync("e2e/fixtures/stage-1-saved.json", "utf8")) as Saved & { version: number };
+/** An hour after that last session began. */
+export const STAGE_1_LATER = new Date("2026-12-23T20:00:00Z").getTime();
+
+/** Puts the first release's data in place, the way that release created it, before the app is opened. */
+export async function seedStage1(page: Page) {
+  await page.goto("./favicon.svg");
+  await page.evaluate(
+    (saved) =>
+      new Promise<void>((done, fail) => {
+        const open = indexedDB.open("anatomy-revision", 1);
+        open.onupgradeneeded = () => {
+          open.result.createObjectStore("cards", { keyPath: "id" });
+          open.result.createObjectStore("kv");
+        };
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction(["cards", "kv"], "readwrite");
+          for (const c of saved.cards) tx.objectStore("cards").put(c);
+          tx.objectStore("kv").put(saved.flags, "flags");
+          tx.objectStore("kv").put(saved.session, "session");
+          tx.oncomplete = () => {
+            open.result.close();
+            done();
+          };
+        };
+      }),
+    stage1,
+  );
+}
+
+/** A progress file in which every card listed is learnt, unless `change` says otherwise. */
+export const progressFile = (list: { id: string }[], at: number, change: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    app: "anatomy-revision",
+    version: 1,
+    records: list.map(({ id }) => ({ id, due: at + 60 * DAY, last: at - DAY, stability: 90, difficulty: 5, interval: 60, reps: 4, lapses: 0, recallDays: 3, lastRecall: "2026-12-20", right: 6, wrong: 0, started: "2026-12-01", ...change })),
+    flags: [],
+  });
 
 type Press = (name: "show" | "knew" | "missed" | "next" | "option") => Promise<void>;
 

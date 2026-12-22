@@ -1,48 +1,10 @@
 import type { App } from "../app";
-import { Body } from "../art/Body";
-import { learntShapes } from "../art/muscles";
 import { cardById, cards, topicById } from "../content";
 import { useKeys } from "../hooks";
-import { Leaders } from "../Leaders";
 import { course } from "../pace";
-import { counts, minutes, remaining, type Session, type Step } from "../session";
+import { counts, minutes, type Mode, remaining, type Session, type Step } from "../session";
+import { BodyMap } from "./Map";
 import { Page } from "./Root";
-
-/** Topics counted in each part of the figure, and where its label sits and points. */
-const REGIONS = [
-  { name: "Shoulder", topics: ["shoulder"], to: "back,281,86", from: "right", top: 0 },
-  { name: "Arm and hand", topics: ["arm", "upperbone"], to: "front,165,139", from: "left", top: 14.2 },
-  { name: "Trunk", topics: ["trunk", "axial"], to: "front,129,126", from: "left", top: 28.4 },
-  { name: "Hip and thigh", topics: ["hip", "lowerbone"], to: "back,288,188", from: "right", top: 59.5 },
-  { name: "Knee", topics: ["knee"], to: "front,115,245", from: "left", top: 73 },
-  { name: "Ankle and foot", topics: ["ankle"], to: "back,302,312", from: "right", top: 86.5 },
-] as const;
-
-export function BodyMap({ app }: { app: App }) {
-  const fill = learntShapes((id) => app.learnt(id));
-  const summary = fill.size ? "Muscles are filled in once they're learnt." : "An outline for now. Muscles fill in as they're learnt.";
-  return (
-    <section class="map plate" aria-label="Body map">
-      <Body view="front" fill={fill} class="fig f" label={`Front view. ${summary}`} />
-      <Body view="back" fill={fill} class="fig k" label={`Back view. ${summary}`} />
-      <div class="labs">
-        {REGIONS.map((r) => {
-          const all = cards.filter((c) => (r.topics as readonly string[]).includes(c.topic));
-          if (!all.length) return null;
-          return (
-            <p class="lab" key={r.name} data-to={r.to} data-from={r.from} style={{ top: `${r.top}%` }}>
-              <b>{r.name}</b>
-              <span>
-                {all.filter((c) => app.learnt(c.id)).length} of {all.length}
-              </span>
-            </p>
-          );
-        })}
-      </div>
-      <Leaders />
-    </section>
-  );
-}
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -96,6 +58,26 @@ export function Checklist({ session }: { session: Session }) {
   );
 }
 
+const MODES: [Mode, string, string][] = [
+  ["mixed", "Mixed", "flashcards, then a quiz round"],
+  ["cards", "Flashcards", "all flashcards"],
+  ["quiz", "Quiz", "all multiple choice"],
+];
+
+function ModeChoice({ app }: { app: App }) {
+  return (
+    <fieldset class="modes">
+      <legend class="sr">How would you like it?</legend>
+      {MODES.map(([mode, name]) => (
+        <label key={mode}>
+          <input type="radio" name="mode" checked={app.mode === mode} onChange={() => app.setMode(mode)} />
+          <span>{name}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 export function Today({ app }: { app: App }) {
   const going = app.inProgress;
   const finished = app.finishedToday;
@@ -108,7 +90,7 @@ export function Today({ app }: { app: App }) {
     ? ["Carry on where you stopped", `You're on ${going.pos + 1} of ${going.steps.length}. Your answers so far are saved.`, "Carry on"]
     : finished
       ? ["That's today done", "Come back tomorrow, or keep going if you like.", "Another 10 minutes"]
-      : ["Today's session", `About ${minutes(next)} minutes, already mixed.`, "Start today's session"];
+      : ["Today's session", `About ${minutes(next)} minutes: ${MODES.find(([m]) => m === app.mode)![2]}.`, "Start today's session"];
 
   const begin = () => app.begin();
   useKeys({ Enter: begin, s: begin });
@@ -118,6 +100,7 @@ export function Today({ app }: { app: App }) {
         <section class="session">
           <h1>{title}</h1>
           <p class="lede">{lede}</p>
+          <ModeChoice app={app} />
           <Checklist session={finished && !going ? finished : next} />
           <div class="go">
             <button type="button" class="btn" onClick={begin}>

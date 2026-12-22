@@ -1,8 +1,10 @@
 import { expect, it } from "vitest";
 import { type Card, cards as live } from "../src/content";
 import { DAY } from "../src/dates";
-import { type Rec, review } from "../src/schedule";
-import { buildSession, chooseQuiz, MAX_REVIEWS, options, type Session } from "../src/session";
+import { buildRound, EVERYTHING } from "../src/practice";
+import { question } from "../src/quiz";
+import { quizFirst, type Rec, review } from "../src/schedule";
+import { buildSession, changeMode, chooseQuiz, isQuiz, MAX_REVIEWS, minutes, type Session } from "../src/session";
 
 const T = new Date(2026, 11, 23, 19).getTime();
 const random = () => {
@@ -71,9 +73,66 @@ it("brings missed cards straight back in the quiz", () => {
   for (const q of quiz) expect(new Set(q.options).size).toBe(4);
 });
 
+it("asks everything the way that was chosen", () => {
+  const cards = make(300);
+  const recs = started(cards.slice(0, 40), 9);
+  const flash = buildSession(cards, recs, T, false, random(), "cards");
+  expect(flash.steps.some(isQuiz)).toBe(false);
+  const quiz = buildSession(cards, recs, T, false, random(), "quiz");
+  expect(quiz.steps.every((x) => isQuiz(x) && x.options!.length === 4)).toBe(true);
+  for (const s of [flash, quiz]) {
+    expect(kinds(s).new).toBe(15); // the day's new cards don't depend on how they're asked
+    expect(minutes(s)).toBe(15);
+  }
+  // Everything answered already still gives another round.
+  for (const mode of ["cards", "quiz"] as const) expect(buildSession(make(20), started(make(20), 0), T + 1000, true, random(), mode).steps).toHaveLength(12);
+});
+
+it("changes how the rest of a session is asked, and keeps what's done", () => {
+  const cards = make(300);
+  const s = buildSession(cards, started(cards.slice(0, 40), 9), T, false, random());
+  const part = { ...s, pos: 5, steps: s.steps.map((x, i) => (i < 5 ? { ...x, right: true } : x)) };
+  const quiz = changeMode(part, "quiz", cards, random());
+  expect(quiz.steps.slice(0, 5)).toEqual(part.steps.slice(0, 5));
+  expect(quiz.steps.slice(5).every(isQuiz)).toBe(true);
+  expect(quiz.steps.map((x) => x.id)).toEqual(s.steps.filter((x) => x.kind !== "quiz").map((x) => x.id));
+  const back = changeMode(quiz, "mixed", cards, random());
+  expect(kinds(back)).toEqual(kinds(s));
+  expect(back.steps.filter((x) => x.kind !== "quiz").some(isQuiz)).toBe(false);
+});
+
+it("can leave the quiz round for flashcards halfway through it", () => {
+  const cards = make(40);
+  const s = buildSession(cards, new Map(), T, false, random());
+  const start = s.steps.findIndex((x) => x.kind === "quiz");
+  const met = new Map(s.steps.slice(0, start).map((x) => [x.id, review(undefined, x.id, true, T)]));
+  const q = chooseQuiz({ ...s, pos: start }, cards, met, T, random());
+  const part = { ...q, pos: start + 2, steps: q.steps.map((x, i) => (i >= start && i <= start + 2 ? { ...x, picked: x.id, right: true } : x)) };
+  const flash = changeMode(part, "cards", cards, random());
+  expect(flash.steps).toHaveLength(s.steps.length);
+  expect(flash.steps[start + 2]).toEqual(part.steps[start + 2]); // answered, and still on screen
+  expect(flash.steps.slice(start + 3).some(isQuiz)).toBe(false);
+});
+
+it("fills a practice round with what's due, then new cards, then the most faded, and today's last", () => {
+  const cards = make(30);
+  const recs = new Map([...started(cards.slice(0, 4), 60), ...started(cards.slice(4, 10), 0)]);
+  const round = (from: Card[]) => buildRound({ from, filter: EVERYTHING, mode: "cards", about: "x" }, cards, recs, T + 1000, random()).steps.map((x) => x.id).sort();
+  expect(round(cards)).toEqual([0, 1, 2, 3, 10, 11, 12, 13, 14, 15, 16, 17].map((i) => `c:${i}`).sort());
+  expect(round(cards.slice(0, 10))).toHaveLength(10);
+  expect(buildRound({ from: [], filter: EVERYTHING, mode: "quiz", about: "x" }, cards, recs, T, random()).finished).toBe(true);
+});
+
+it("treats a new card got right in a quiz as met, not learnt", () => {
+  const cards = make(300);
+  const recs = new Map(cards.slice(0, 17).map((c) => [c.id, quizFirst(c.id, T)]));
+  expect(kinds(buildSession(cards, recs, T + 1000, false, random(), "quiz")).new).toBe(0);
+  expect(kinds(buildSession(cards, recs, T + DAY, false, random(), "quiz")).review).toBe(17);
+});
+
 it("gives every live card four different options, led by its own likely confusions", () => {
   for (const card of live) {
-    const o = options(card, live, random());
+    const o = question(card, live, random()).options;
     expect(new Set(o).size, card.id).toBe(4);
     expect(o).toContain(card.id);
     for (const wrong of o.filter((id) => id !== card.id)) expect(card.confuse, card.id).toContain(wrong);

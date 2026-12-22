@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, presser, test } from "./helpers";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
   await page.goto("./#/about");
@@ -20,6 +20,15 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
+
+  await page.getByRole("link", { name: "Progress" }).click();
+  await expect(page.locator(".organ")).toHaveCount(3);
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save to a file" }).click()]);
+  expect(file.suggestedFilename()).toMatch(/^anatomy-progress-\d{4}-\d\d-\d\d\.json$/);
+  await page.getByRole("link", { name: "Practise" }).click();
+  await page.keyboard.press("q");
+  await answer(page, presser(page, "keyboard", false));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d+ of 12 right$/);
 });
 
 test("old progress comes in, and an app update keeps it", async ({ page, context, baseURL }) => {
@@ -29,20 +38,7 @@ test("old progress comes in, and an app update keeps it", async ({ page, context
   const ids = cards.slice(0, 60).map((c) => c.id);
   await importOld(page, oldProgress(ids, EVENING + 2 * DAY));
   await expect(page.getByText("Brought in 60 cards.")).toBeVisible();
-  const saved = () =>
-    page.evaluate(
-      () =>
-        new Promise<unknown[]>((done) => {
-          const open = indexedDB.open("anatomy-revision");
-          open.onsuccess = () => {
-            const all = open.result.transaction("cards").objectStore("cards").getAll();
-            all.onsuccess = () => {
-              open.result.close();
-              done(all.result);
-            };
-          };
-        }),
-    );
+  const saved = async () => (await stored(page)).cards;
   const before = await saved();
   expect(before).toHaveLength(60);
 

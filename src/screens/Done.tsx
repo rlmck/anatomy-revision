@@ -2,16 +2,78 @@ import type { App } from "../app";
 import { cardById, cards } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { course } from "../pace";
-import { counts } from "../session";
+import { counts, isQuiz, type Session } from "../session";
 import { Page } from "./Root";
 import { Checklist } from "./Today";
+
+const missedIn = (s: Session) => [...new Set(s.steps.filter((x) => x.right === false).map((x) => x.id))].map((id) => cardById.get(id)!);
+
+function Missed({ session }: { session: Session }) {
+  const missed = missedIn(session);
+  return (
+    <section class="review">
+      {missed.length ? (
+        <>
+          <h2>Worth another look</h2>
+          <p class="lede">These will come back sooner. There's nothing you need to do now.</p>
+          <ul class="missed">
+            {missed.map((c) => (
+              <li key={c.id} data-deck={c.deck}>
+                <b>{c.term}</b>
+                <span>{c.definition}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <h2>Nothing missed</h2>
+          <p class="lede">You got every one. They'll come back further apart from now on.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** The end of a round started from Practise. */
+export function Results({ app }: { app: App }) {
+  const s = app.practice!;
+  const right = s.steps.filter((x) => x.right).length;
+  const heading = useFocus<HTMLHeadingElement>("results");
+  const more = app.chosen().length > 0;
+  const again = () => app.again();
+  const back = () => app.go("practise");
+  useKeys({ Escape: back, m: more ? again : undefined });
+  return (
+    <Page app={app} name="finish">
+      <main>
+        <section class="summary">
+          <h1 ref={heading} tabIndex={-1}>
+            {right} of {s.steps.length} {s.mode === "quiz" ? "right" : "known"}
+          </h1>
+          <p class="lede">{s.about}</p>
+          {s.mode === "quiz" && <p class="course">A right quiz answer could be luck, so it only nudges a card along. Recalling it as a flashcard is what fills in the body map.</p>}
+          <div class="go two">
+            <button type="button" class="btn quiet" disabled={!more} onClick={again}>
+              Another round<kbd>M</kbd>
+            </button>
+            <button type="button" class="btn" onClick={back}>
+              Back to Practise<kbd>Esc</kbd>
+            </button>
+          </div>
+        </section>
+        <Missed session={s} />
+      </main>
+    </Page>
+  );
+}
 
 export function Done({ app }: { app: App }) {
   const s = app.finishedToday!;
   const answered = s.steps.filter((x) => x.kind !== "quiz");
+  const allQuiz = answered.length > 0 && answered.every(isQuiz);
   const met = answered.filter((x) => x.kind === "new").length;
   const reviewed = answered.length - met;
-  const missed = [...new Set(s.steps.filter((x) => x.right === false).map((x) => x.id))].map((id) => cardById.get(id)!);
   const heading = useFocus<HTMLHeadingElement>("done");
   const again = () => app.begin();
   const home = () => app.go("today");
@@ -32,6 +94,7 @@ export function Done({ app }: { app: App }) {
           <Checklist session={{ ...s, pos: s.steps.length }} />
           <p class="course">
             <b>{words.lead}</b> {words.rest}
+            {allQuiz && " Recalling a card as a flashcard is what counts it as known."}
           </p>
           <div class="go two">
             <button type="button" class="btn quiet" onClick={again}>
@@ -42,27 +105,7 @@ export function Done({ app }: { app: App }) {
             </button>
           </div>
         </section>
-        <section class="review">
-          {missed.length ? (
-            <>
-              <h2>Worth another look</h2>
-              <p class="lede">These will come back sooner. There's nothing you need to do now.</p>
-              <ul class="missed">
-                {missed.map((c) => (
-                  <li key={c.id}>
-                    <b>{c.term}</b>
-                    <span>{c.definition}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <>
-              <h2>Nothing missed</h2>
-              <p class="lede">You got every one. They'll come back further apart from now on.</p>
-            </>
-          )}
-        </section>
+        <Missed session={s} />
       </main>
     </Page>
   );

@@ -1,10 +1,17 @@
 import type { Card } from "./content";
 import { dayKey } from "./dates";
 import { MAX_NEW, newPerDay } from "./pace";
-import { isDue, type Rec, recallNow } from "./schedule";
+import type { Filter } from "./practice";
+import { question } from "./quiz";
+import { isDue, lastSeen, type Rec, recallNow } from "./schedule";
+
+/** How a session asks. Mixed is flashcards with a quiz round at the end. */
+export type Mode = "mixed" | "cards" | "quiz";
 
 export interface Step {
   kind: "review" | "new" | "quiz";
+  /** Set when a review or a new card is asked as multiple choice instead of a flashcard. */
+  ask?: "quiz";
   /** Empty for a quiz question that hasn't been chosen yet. */
   id: string;
   /** The side shown first. */
@@ -18,6 +25,12 @@ export interface Session {
   day: string;
   /** True for "Another 10 minutes". */
   more: boolean;
+  /** Missing on sessions saved by the first release, which were all mixed. */
+  mode?: Mode;
+  /** What a practice round covers. Missing on a daily session. */
+  about?: string;
+  /** The choices a practice round was made from, so another one can be made after the app is reopened. */
+  filter?: Filter;
   steps: Step[];
   pos: number;
   finished: boolean;
@@ -27,6 +40,11 @@ export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
 const SECONDS = { review: 12, new: 30, quiz: 12 };
+/** Meeting a new card as a quiz question is quicker than as a flashcard. */
+const NEW_AS_QUIZ = 20;
+const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);
+
+export const isQuiz = (s: Step) => s.kind === "quiz" || s.ask === "quiz";
 const FIFTEEN_MINUTES = 900;
 const TEN_MINUTES = 600;
 /** Even a day full of new cards leaves room for this many reviews. */
@@ -63,19 +81,20 @@ export function counts(cards: readonly Card[], recs: Records, today: string): Co
   };
 }
 
-export function buildSession(cards: readonly Card[], recs: Records, now: number, more: boolean, random: Random = Math.random): Session {
+export function buildSession(cards: readonly Card[], recs: Records, now: number, more: boolean, random: Random = Math.random, mode: Mode = "mixed"): Session {
   const today = dayKey(now);
   const { fresh, startedToday, coreAtDayStart } = counts(cards, recs, today);
   const met = cards.filter((c) => recs.has(c.id));
-  let seconds = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - QUIZ * SECONDS.quiz;
+  const slots = mode === "mixed" ? QUIZ : 0;
+  let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz;
 
   const quota = coreAtDayStart > 0 ? newPerDay(coreAtDayStart, today) : newPerDay(fresh.length + startedToday, "9999-12-31");
   const newCount = Math.max(0, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday);
   const news = fresh.slice(0, newCount);
-  seconds -= news.length * SECONDS.new;
+  left -= news.length * (mode === "quiz" ? NEW_AS_QUIZ : SECONDS.new);
 
-  const room = Math.max(MIN_REVIEWS, Math.min(MAX_REVIEWS, Math.floor(seconds / SECONDS.review)));
-  const notToday = met.filter((c) => dayKey(recs.get(c.id)!.last) !== today);
+  const room = Math.max(MIN_REVIEWS, Math.min(MAX_REVIEWS, Math.floor(left / SECONDS.review)));
+  const notToday = met.filter((c) => dayKey(lastSeen(recs.get(c.id)!)) !== today);
   let reviews = notToday
     .filter((c) => isDue(recs.get(c.id)!, today))
     .sort((a, b) => order(a) - order(b) || recs.get(a.id)!.due - recs.get(b.id)!.due)
@@ -90,14 +109,47 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
         .slice(0, 12 - reviews.length - news.length),
     ];
 
+  // Everything met has been answered today. A mixed session still has its quiz round; the others go round again.
+  if (!slots && !reviews.length && !news.length)
+    reviews = [...met].sort((a, b) => lastSeen(recs.get(a.id)!) - lastSeen(recs.get(b.id)!)).slice(0, 12);
+
   const side = (): Step["side"] => (random() < 0.5 ? "term" : "definition");
   const steps: Step[] = [
     ...shuffle(reviews, random).map((c): Step => ({ kind: "review", id: c.id, side: side() })),
     ...news.map((c): Step => ({ kind: "new", id: c.id, side: side() })),
   ];
-  const questions = Math.min(QUIZ, new Set([...met.map((c) => c.id), ...news.map((c) => c.id)]).size);
+  const questions = Math.min(slots, new Set([...met.map((c) => c.id), ...news.map((c) => c.id)]).size);
   for (let i = 0; i < questions; i++) steps.push({ kind: "quiz", id: "", side: "term" });
-  return { day: today, more, steps, pos: 0, finished: steps.length === 0 };
+  return asking({ day: today, more, mode, steps, pos: 0, finished: steps.length === 0 }, cards, mode, random);
+}
+
+/** Puts every card from `pos` onwards the way the mode asks: as flashcards, or as multiple choice. */
+function asking(s: Session, cards: readonly Card[], mode: Mode, random: Random): Session {
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  const steps = s.steps.map((x, i): Step => {
+    if (i < s.pos || x.kind === "quiz") return x;
+    const { ask: _, options: __, ...card } = x;
+    return mode === "quiz" ? { ...card, ask: "quiz", ...question(byId.get(x.id)!, cards, random) } : card;
+  });
+  return { ...s, steps };
+}
+
+/** Changes how a session asks. What's been answered stays, and the rest is asked the new way. */
+export function changeMode(s: Session, mode: Mode, cards: readonly Card[], random: Random = Math.random): Session {
+  // A question already answered but not yet moved on from is left as it is.
+  const from = s.pos + (s.steps[s.pos]?.picked ? 1 : 0);
+  const done = s.steps.slice(0, from);
+  let rest = s.steps.slice(from);
+  if (mode === "mixed") {
+    if (!s.steps.some((x) => x.kind === "quiz")) for (let i = 0; i < Math.min(QUIZ, s.steps.length); i++) rest.push({ kind: "quiz", id: "", side: "term" });
+  } else {
+    // The quiz round goes, unless its questions are all that's left. Then they're asked the new way.
+    const cardsLeft = rest.filter((x) => x.kind !== "quiz");
+    rest = cardsLeft.length ? cardsLeft : mode === "quiz" ? rest : rest.filter((x) => x.id).map((x): Step => ({ kind: "review", id: x.id, side: x.side }));
+  }
+  const pos = s.pos;
+  const next = asking({ ...s, pos: from, steps: [...done, ...rest] }, cards, mode, random);
+  return { ...next, pos, mode };
 }
 
 /** Fills in the quiz round once the cards before it are answered, so anything missed comes straight back. */
@@ -110,24 +162,12 @@ export function chooseQuiz(s: Session, cards: readonly Card[], recs: Records, no
   const others = [...recs.values()].filter((r) => live.has(r.id)).sort((a, b) => recallNow(a, now) - recallNow(b, now));
   const ids = [...new Set([...missed, ...known, ...others].map((x) => x.id))].filter((id) => live.has(id)).slice(0, slots);
   const quiz = shuffle(ids, random).map((id): Step => {
-    const card = cards.find((c) => c.id === id)!;
-    return { kind: "quiz", id, side: random() < 0.5 ? "term" : "definition", options: options(card, cards, random) };
+    return { kind: "quiz", id, ...question(cards.find((c) => c.id === id)!, cards, random) };
   });
   return { ...s, steps: [...asked, ...quiz] };
 }
 
-/**
- * Three wrong options and the right one. The most likely confusion is always there, and the other two vary so the same
- * question doesn't always look the same. The content rules make sure a card names at least three.
- */
-export function options(card: Card, cards: readonly Card[], random: Random = Math.random): string[] {
-  const live = new Set(cards.map((c) => c.id));
-  const named = (card.confuse ?? []).filter((id) => live.has(id) && id !== card.id);
-  const wrong = [...named.slice(0, 1), ...shuffle(named.slice(1, 5), random)].slice(0, 3);
-  return shuffle([card.id, ...wrong], random);
-}
-
 /** Rounded up to the next five, because a precise figure would only be wrong. */
-export const minutes = (s: Session) => Math.min(15, Math.ceil(s.steps.reduce((n, x) => n + SECONDS[x.kind], 0) / 300) * 5);
+export const minutes = (s: Session) => Math.min(15, Math.ceil(s.steps.reduce((n, x) => n + seconds(x), 0) / 300) * 5);
 
 export const remaining = (s: Session, kind: Step["kind"]) => s.steps.slice(s.pos).filter((x) => x.kind === kind).length;

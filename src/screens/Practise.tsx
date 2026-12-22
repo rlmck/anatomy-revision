@@ -1,0 +1,108 @@
+import { type App, describe } from "../app";
+import { cards, decks, topics } from "../content";
+import { useKeys } from "../hooks";
+import { EVERYTHING, type Pool, ROUND } from "../practice";
+import { Page } from "./Root";
+
+const DECKS: [string, string][] = [["", "Everything"], ...Object.entries(decks)];
+const POOLS: [Pool, string][] = [
+  ["all", "All cards"],
+  ["weak", "Weak spots"],
+  ["flagged", "Flagged"],
+];
+
+export function Practise({ app }: { app: App }) {
+  const f = app.filter;
+  const chosen = app.chosen();
+  const going = app.practiceInProgress;
+  const start = (mode: "cards" | "quiz") => () => app.practiseFrom(f, mode);
+  const carryOn = () => app.go("round");
+  useKeys({ c: chosen.length ? start("cards") : undefined, q: chosen.length ? start("quiz") : undefined, Enter: going ? carryOn : undefined });
+
+  // A part of the body can bring topics with it. Otherwise topics appear once a subject is chosen.
+  const shown = topics.filter((t) => (f.deck ? t.deck === f.deck : f.topics.includes(t.id)));
+  const toggle = (id: string) => app.setFilter({ topics: f.topics.includes(id) ? f.topics.filter((t) => t !== id) : [...f.topics, id] });
+  const n = Math.min(ROUND, chosen.length);
+  const count =
+    chosen.length > 0
+      ? `${n === chosen.length ? (n === 1 ? "1 card" : `${n} cards`) : `${n} of ${chosen.length} cards`}: ${describe(f)}`
+      : f.pool === "flagged"
+        ? app.flags.length
+          ? "None of your flagged cards are here."
+          : "No flagged cards yet. Flag one from its answer."
+        : "No weak spots here yet. They show up once you miss a card.";
+  return (
+    <Page app={app} name="practise">
+      <main>
+        <h1>Practise</h1>
+        {going && (
+          <p class="resume">
+            <span>
+              {going.about}, {going.pos + 1} of {going.steps.length}
+            </span>
+            <button type="button" class="text" onClick={carryOn}>
+              Carry on
+            </button>
+          </p>
+        )}
+        <div class="choose">
+          <fieldset class="decks">
+            <legend>Subject</legend>
+            {DECKS.map(([id, name]) => (
+              <label key={id} data-deck={id || undefined}>
+                <input type="radio" name="deck" checked={f.deck === id && (id !== "" || !f.topics.length)} onChange={() => app.setFilter({ deck: id, topics: [] })} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset class="pools">
+            <legend>Which cards</legend>
+            {POOLS.map(([id, name]) => (
+              <label key={id}>
+                <input type="radio" name="pool" checked={f.pool === id} onChange={() => app.setFilter({ pool: id })} />
+                <span>
+                  {name} <em>{app.chosen({ ...f, pool: id }).length}</em>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <fieldset class="picks">
+          <legend>Topics</legend>
+          {shown.length ? (
+            <>
+              {shown.map((t) => {
+                const all = cards.filter((c) => c.topic === t.id);
+                return (
+                  <label key={t.id} data-deck={t.deck}>
+                    <input type="checkbox" checked={f.topics.includes(t.id)} onChange={() => toggle(t.id)} />
+                    <span>{t.name}</span>
+                    <em>
+                      {all.filter((c) => app.learnt(c.id)).length} of {all.length} learnt
+                    </em>
+                  </label>
+                );
+              })}
+              {f.topics.length > 0 && (
+                <button type="button" class="text" onClick={() => app.setFilter({ ...EVERYTHING, deck: f.deck, pool: f.pool })}>
+                  Clear topics
+                </button>
+              )}
+            </>
+          ) : (
+            <p class="lede">All {topics.length} are included. Choose a subject to pick between them.</p>
+          )}
+        </fieldset>
+        <div class="go two">
+          <p role="status">{count}</p>
+          <button type="button" class="btn" disabled={!chosen.length} onClick={start("cards")}>
+            Flashcards<kbd>C</kbd>
+          </button>
+          <button type="button" class="btn" disabled={!chosen.length} onClick={start("quiz")}>
+            Quiz<kbd>Q</kbd>
+          </button>
+        </div>
+      </main>
+    </Page>
+  );
+}

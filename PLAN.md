@@ -13,7 +13,9 @@
 
 **Order of work:** stage 1, then check the first 180 or so core cards, then publish, then stages 2 to 7. After that, publish again at the end of each stage.
 
-**Status:** stage 1 built, and the first 208 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stage 2.
+**Status:** stages 1 and 2 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stage 3.
+
+**Changed after the learner tried stage 1:** more colour, with a colour for each subject; the phone's status bar follows the theme; a choice of mixed, flashcards or quiz for the daily session; and no question or set of answers may give itself away (`tests/quiz.test.ts` checks every card).
 
 ## Stages
 
@@ -74,7 +76,7 @@ With 300 core cards, the pace depends on the first day of use:
 ### 4. Smaller changes
 
 - **Import should merge, not replace.** Two devices will each have new answers. Keep the most recent record for each card.
-- **Quiz answers:** a right multiple-choice answer moves the card's next date only a little, and never counts towards "learnt". A wrong one counts fully.
+- **Quiz answers:** a right multiple-choice answer moves the card's next date only a little, and never counts towards "learnt". A wrong one counts fully. A new card first met in a quiz counts as met and comes back the next day.
 - **Tap first, drag later.** "Tap the item, then tap the group" works by touch and keyboard. I'd add dragging only if it's missed.
 - **Gray's plates** often have names printed on the muscles, which gives away the answer. Use them only where the lettering can be removed cleanly, and use vector artwork first.
 - **The body map covers muscles and regions only.** Planes, reflexes and blood have no place on it, so Progress lists them as topics.

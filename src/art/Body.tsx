@@ -40,6 +40,8 @@ interface Props {
   view: View;
   /** Shape numbers to fill as muscle. */
   fill: ReadonlySet<string>;
+  /** Shape numbers to fill more lightly: met, but not learnt yet. */
+  met?: ReadonlySet<string>;
   /** Fill only the shapes on one side of the picture. */
   side?: "o" | "m";
   viewBox?: string;
@@ -47,7 +49,7 @@ interface Props {
   label: string;
 }
 
-export function Body({ view, fill, side, viewBox = WHOLE[view], class: className, label }: Props) {
+export function Body({ view, fill, met, side, viewBox = WHOLE[view], class: className, label }: Props) {
   return (
     <svg viewBox={viewBox} data-fig={view} class={className} role="img" aria-label={label}>
       {art.inst
@@ -57,7 +59,7 @@ export function Body({ view, fill, side, viewBox = WHOLE[view], class: className
           const on = fill.has(String(id)) && (!side || side === s);
           const line = p.t === "mu" || p.t === "ln" || p.t === "over" ? "var(--line)" : "var(--line-soft)";
           const clip = p.c && `url(#${p.c})`;
-          const muscle = on ? "var(--muscle)" : "var(--rest)";
+          const muscle = on ? "var(--muscle)" : met?.has(String(id)) ? "var(--muscle-met)" : "var(--rest)";
           if (p.t === "part") return <path key={n} class="mu" d={p.d} transform={matrix(m)} clip-path={clip} style={{ fill: muscle }} data-shape={id} />;
           if (p.t === "ln") return <path key={n} d={p.d} transform={matrix(m)} fill="none" stroke={line} />;
           if (p.t === "over") return <path key={n} d={p.d} transform={matrix(m)} fill={p.g ? `url(#${p.g})` : "none"} stroke={line} />;

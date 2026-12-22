@@ -108,7 +108,7 @@ for (const [date, expected] of [
     await expect(page.locator(".list")).toContainText("new card");
   });
 
-test("a card can be flagged from its answer and copied from About", async ({ page }) => {
+test("a card can be flagged from its answer and is listed on Progress", async ({ page }) => {
   await open(page);
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");
@@ -116,14 +116,16 @@ test("a card can be flagged from its answer and copied from About", async ({ pag
   await page.keyboard.press("f");
   await expect(page.getByRole("button", { name: /Flagged/ })).toHaveAttribute("aria-pressed", "true");
   await page.reload();
-  await page.goto("./#/about");
-  await expect(page.locator(".missed")).toContainText(term);
+  await page.goto("./#/progress");
+  await expect(page.locator(".flagged li")).toContainText(term);
+  await page.getByRole("button", { name: `Remove the flag from ${term}` }).click();
+  await expect(page.locator(".flagged li")).toHaveCount(0);
 });
 
-test("text that isn't old progress changes nothing", async ({ page }) => {
+test("text that isn't progress changes nothing", async ({ page }) => {
   await open(page);
   await importOld(page, '{"hello": 1}');
-  await expect(page.getByText("That isn't progress from the old app, so nothing has changed.")).toBeVisible();
+  await expect(page.getByText("That isn't a progress file, so nothing has changed.")).toBeVisible();
 });
 
 test("says so when the browser won't save, and still runs a session", async ({ page }) => {

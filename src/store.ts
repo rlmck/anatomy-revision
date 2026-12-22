@@ -1,12 +1,24 @@
 import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type StoreNames } from "idb";
 import type { Rec } from "./schedule";
-import type { Session } from "./session";
+import type { Mode, Session } from "./session";
 
 export interface Saved {
   records: Map<string, Rec>;
   flags: string[];
   session: Session | null;
+  /** The last round started from the Practise screen. Kept apart so it never disturbs the day's session. */
+  practice: Session | null;
+  mode: Mode;
 }
+
+export interface Change {
+  records?: Rec[];
+  flags?: string[];
+  session?: Session;
+  practice?: Session;
+  mode?: Mode;
+}
+const KEPT = ["flags", "session", "practice", "mode"] as const;
 
 interface Schema extends DBSchema {
   cards: { key: string; value: Rec };
@@ -56,27 +68,24 @@ export class Store {
   }
 
   async load(): Promise<Saved> {
-    if (!this.db) return { records: new Map(), flags: [], session: null };
+    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed" };
     const tx = this.db.transaction(["cards", "kv"]);
-    const [cards, flags, session] = await Promise.all([
-      tx.objectStore("cards").getAll(),
-      tx.objectStore("kv").get("flags"),
-      tx.objectStore("kv").get("session"),
-    ]);
+    const [cards, flags, session, practice, mode] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
     return {
       records: new Map(cards.map((r) => [r.id, r])),
       flags: (flags as string[] | undefined) ?? [],
       session: (session as Session | undefined) ?? null,
+      practice: (practice as Session | undefined) ?? null,
+      mode: mode === "cards" || mode === "quiz" ? mode : "mixed",
     };
   }
 
   /** Writes everything together or not at all, so an answer can't be saved without its place in the session. */
-  async save(change: { records?: Rec[]; flags?: string[]; session?: Session }): Promise<void> {
+  async save(change: Change): Promise<void> {
     if (!this.db) return;
     const tx = this.db.transaction(["cards", "kv"], "readwrite");
     for (const r of change.records ?? []) void tx.objectStore("cards").put(r);
-    if (change.flags) void tx.objectStore("kv").put(change.flags, "flags");
-    if (change.session) void tx.objectStore("kv").put(change.session, "session");
+    for (const k of KEPT) if (change[k]) void tx.objectStore("kv").put(change[k], k);
     // Without this the browser commits only after hearing back from the page, and closing the app first loses the answer.
     tx.commit();
     await tx.done;

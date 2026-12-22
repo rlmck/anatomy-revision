@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { DAY } from "../src/dates";
-import { isDue, isLearnt, quizRight, review } from "../src/schedule";
+import { isDue, isLearnt, quizFirst, quizRight, review } from "../src/schedule";
 
 const T = new Date(2026, 11, 23, 19).getTime();
 const learntCard = () => review(review(undefined, "a", true, T), "a", true, T + 3 * DAY);
@@ -33,6 +33,20 @@ it("lets a right quiz answer move the date a little, once, and never count towar
   for (let i = 1; i < 9; i++) fresh = quizRight(fresh, T + i * DAY);
   expect(fresh.recallDays).toBe(1);
   expect(isLearnt(fresh, T + 9 * DAY)).toBe(false);
+});
+
+it("lets a card that keeps coming up in quizzes keep moving, without ever being learnt", () => {
+  let rec = quizFirst("a", T);
+  expect(isDue(rec, "2026-12-24")).toBe(true);
+  for (let d = 1; d < 12; d++) {
+    const now = T + d * DAY;
+    if (rec.due <= now) rec = quizRight(rec, now);
+    expect(rec.due).toBeGreaterThan(now);
+    expect(isLearnt(rec, now)).toBe(false);
+  }
+  // Two real recalls after that are enough.
+  const once = review(rec, "a", true, T + 13 * DAY);
+  expect(isLearnt(review(once, "a", true, T + 15 * DAY), T + 15 * DAY)).toBe(true);
 });
 
 it("counts a wrong quiz answer in full", () => {

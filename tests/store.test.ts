@@ -1,7 +1,8 @@
 import "fake-indexeddb/auto";
 import { expect, it } from "vitest";
 import { DAY } from "../src/dates";
-import { newer, parseOldApp } from "../src/oldApp";
+import { parseOldApp } from "../src/oldApp";
+import { newer } from "../src/transfer";
 import { isLearnt, review } from "../src/schedule";
 import { MIGRATIONS, Store } from "../src/store";
 
@@ -54,6 +55,7 @@ it("keeps everything when a later version changes how data is stored", async () 
   expect([...saved.records.values()].sort((a, b) => a.id.localeCompare(b.id))).toEqual([...records].sort((a, b) => a.id.localeCompare(b.id)));
   expect(saved.flags).toEqual(flags);
   expect(saved.session).toEqual(session);
+  expect(saved).toMatchObject({ practice: null, mode: "mixed" });
   v3.close();
 });
 

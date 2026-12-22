@@ -25,8 +25,9 @@ export default defineConfig(({ command }) => ({
         lang: "en-GB",
         display: "standalone",
         orientation: "any",
-        background_color: "#fbfcfc",
-        theme_color: "#fbfcfc",
+        // Shown only while the app opens. Dark in both themes, matching the icon, so a dark room never gets a white flash.
+        background_color: "#111c25",
+        theme_color: "#111c25",
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png" },

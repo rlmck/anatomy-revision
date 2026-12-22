@@ -54,8 +54,3 @@ export function parseOldApp(text: string, now: number): Imported | null {
   }
   return { records, flags: Array.isArray(flags) ? flags.filter((f): f is string => typeof f === "string" && ID.test(f)) : [] };
 }
-
-/** Keeps whichever record of each card was answered most recently. */
-export function newer(current: ReadonlyMap<string, Rec>, incoming: Rec[]): Rec[] {
-  return incoming.filter((r) => r.last > (current.get(r.id)?.last ?? -Infinity));
-}

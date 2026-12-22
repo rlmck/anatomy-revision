@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, colourIn, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, colourIn, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
   await page.goto("./#/about");
@@ -58,14 +58,14 @@ test.describe(() => {
 test("the 3D body works offline once it has been opened", async ({ page, context }) => {
   await installed(page);
   await page.goto("./#/atlas");
-  await expect(page.locator(".stage.ready")).toBeVisible({ timeout: 20_000 });
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open("atlas")).keys()).length), { timeout: 20_000 }).toBeGreaterThanOrEqual(6);
+  await expect(page.locator(".stage.ready")).toBeVisible({ timeout: BODY_WAIT });
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open("atlas")).keys()).length), { timeout: BODY_WAIT }).toBeGreaterThanOrEqual(6);
   await context.setOffline(true);
   await page.goto("./#/today");
   await page.reload();
   for (const place of ["shoulder", "brain", "heart", "lungs", "nerves", "vessels"]) {
     await page.goto(`./#/atlas/${place}`);
-    await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: BODY_WAIT });
   }
 });
 

@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test as base } from "@playwright/test";
 
+/** How long the 3D body may take to appear. Without a graphics chip, on GitHub, it takes much longer. */
+export const BODY_WAIT = process.env.CI ? 60_000 : 20_000;
+
 export const cards = JSON.parse(readFileSync("content/cards.json", "utf8")) as { id: string; deck: string; topic: string; term: string; definition: string; tier: string; rank?: number }[];
 export const core = cards.filter((c) => c.tier === "core");
 export const DAY = 86_400_000;

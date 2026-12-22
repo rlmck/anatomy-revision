@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { cards, EVENING, importOld, open, position, presser, progressFile, stored, test } from "./helpers";
+import { BODY_WAIT, cards, EVENING, importOld, open, position, presser, progressFile, stored, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const topics = JSON.parse(readFileSync("content/topics.json", "utf8")).topics as { id: string; name: string }[];
-const ready = (page: Page) => expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+const ready = (page: Page) => expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: BODY_WAIT });
 
 test("from the whole body to a region to a muscle, by tapping the body itself", async ({ page, hasTouch }) => {
   await open(page);

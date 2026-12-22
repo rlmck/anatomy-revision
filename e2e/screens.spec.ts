@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
+import { answer, BODY_WAIT, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -194,7 +194,7 @@ for (const theme of ["light", "dark"] as const)
       const shot = (name: string) => look(page, name, info.project.name, theme);
       for (const [name, hash] of [["50-atlas", ""], ["51-atlas-shoulder", "/shoulder"], ["52-atlas-deltoid", "/shoulder/msk:deltoid"], ["53-atlas-brain", "/brain"], ["54-atlas-heart", "/heart"], ["55-atlas-lungs", "/lungs"]] as const) {
         await page.goto(`./#/atlas${hash}`);
-        await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+        await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: BODY_WAIT });
         await page.waitForTimeout(700);
         await shot(name);
       }

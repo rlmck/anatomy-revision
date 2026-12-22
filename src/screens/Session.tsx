@@ -1,14 +1,14 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { type App, topicName } from "../app";
-import { Body } from "../art/Body";
-import { SHAPES, VIEWS } from "../art/muscles";
 import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Tick } from "../icons";
-import { Leaders } from "../Leaders";
+import { deal, flip } from "../motion";
+import { pictures, Plate, plateUrl } from "../Plate";
 import { isQuiz, type Step } from "../session";
+import { LabelIt } from "./Label";
 
-const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+export const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 /** Big enough to feel like an atlas, small enough that the longest word still fits its column. */
 function termSize(term: string) {
@@ -37,12 +37,12 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
           {n} of {s.steps.length}
         </span>
       </header>
-      {isQuiz(step) ? <Quiz key={s.pos} app={app} card={card} step={step} /> : <Flashcard key={s.pos} app={app} card={card} step={step} />}
+      {step.kind === "label" ? <LabelIt key={s.pos} app={app} card={card} step={step} /> : isQuiz(step) ? <Quiz key={s.pos} app={app} card={card} step={step} /> : <Flashcard key={s.pos} app={app} card={card} step={step} />}
     </div>
   );
 }
 
-function FlagButton({ app, card }: { app: App; card: Card }) {
+export function FlagButton({ app, card }: { app: App; card: Card }) {
   const on = app.flags.includes(card.id);
   return (
     <button type="button" class="flag" aria-pressed={on} onClick={() => app.toggleFlag(card.id)}>
@@ -54,10 +54,10 @@ function FlagButton({ app, card }: { app: App; card: Card }) {
 }
 
 const FACTS = [
-  ["origin", "Origin", "bone"],
-  ["insertion", "Insertion", "bone"],
-  ["action", "Action", "muscle"],
-  ["nerve", "Nerve", "nerve"],
+  ["origin", "Origin"],
+  ["insertion", "Insertion"],
+  ["action", "Action"],
+  ["nerve", "Nerve"],
 ] as const;
 
 export function sourceName(url: string) {
@@ -71,7 +71,7 @@ export function sourceName(url: string) {
   return new URL(url).hostname;
 }
 
-function Answer({ card }: { card: Card }) {
+export function Answer({ card }: { card: Card }) {
   const facts = FACTS.filter(([k]) => card[k]);
   return (
     <>
@@ -79,8 +79,8 @@ function Answer({ card }: { card: Card }) {
       {facts.length > 0 && (
         <table class="facts">
           <tbody>
-            {facts.map(([k, name, kind]) => (
-              <tr key={k} class={kind}>
+            {facts.map(([k, name]) => (
+              <tr key={k} class={k}>
                 <th scope="row">{name}</th>
                 <td>{card[k]}</td>
               </tr>
@@ -100,22 +100,58 @@ function Answer({ card }: { card: Card }) {
   );
 }
 
+/** A picture of what the card is about, with a line from the word to the thing itself. */
+export function Art({ card }: { card: Card }) {
+  const p = pictures[card.id]!;
+  return (
+    <div class="art" data-grow="">
+      <div class="frame">
+        <Plate id={card.id} alt={`${card.term}, picked out on the body`} eager />
+        {p.at && (
+          <svg class="pointer" viewBox={`0 0 ${p.w} ${p.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <polyline class="down" pathLength="1" points={`${p.at[0] * p.w},${p.h * 1.6} ${p.at[0] * p.w},${p.at[1] * p.h}`} />
+            <polyline class="across" pathLength="1" points={`${p.w * 1.6},${p.at[1] * p.h} ${p.at[0] * p.w},${p.at[1] * p.h}`} />
+            <circle cx={p.at[0] * p.w} cy={p.at[1] * p.h} r="8" />
+          </svg>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   const [shown, setShown] = useState(false);
+  const face = useRef<HTMLElement>(null);
+  const turning = useRef(false);
   const heading = useFocus<HTMLHeadingElement>(shown);
-  const show = () => setShown(true);
-  const rate = (knew: boolean) => () => app.rate(knew);
+  const show = () => {
+    if (turning.current) return;
+    turning.current = true;
+    // Fetched ahead of the turn, so the picture is there when the other side comes round.
+    if (pictures[card.id]) new Image().src = plateUrl(pictures[card.id]!.f);
+    flip(face.current, () => {
+      setShown(true);
+      scrollTo(0, 0);
+    });
+  };
+  const rate = (knew: boolean) => () => {
+    deal(face.current, knew ? 1 : -1);
+    app.rate(knew);
+  };
   useKeys(shown ? { "1": rate(false), "2": rate(true) } : { " ": show, Enter: show });
 
   // The topic is held back when the word is what's being asked for: "Knee" above a question about the knee joint gives it away.
   const topic = step.side === "term" || shown ? topicName(card) : "";
   const where = step.kind === "new" ? (topic ? `New card, ${lower(topic)}` : "New card") : topic;
-  if (!shown)
-    return (
-      <main class="card ask">
+  const art = !!pictures[card.id];
+  return (
+    <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""}`}>
+      {/* Tapping anywhere on the card turns it over. The button below does the same for keyboards and screen readers. */}
+      <section class="face" ref={face} onClick={shown ? undefined : show}>
+        {shown && art && <Art card={card} />}
         <article>
           {where && <p class="where">{where}</p>}
-          {step.side === "term" ? (
+          {shown || step.side === "term" ? (
             <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
               {card.term}
             </h1>
@@ -124,48 +160,34 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
               {card.definition}
             </h1>
           )}
-          <p class="q">{step.side === "term" ? "What does it mean? Say it, then check." : "What's the word for this? Say it, then check."}</p>
+          {shown ? (
+            <>
+              <p class="q">{card.definition}</p>
+              <Answer card={card} />
+              <FlagButton app={app} card={card} />
+            </>
+          ) : (
+            <p class="q">{step.side === "term" ? "What does it mean? Say it, then check." : "What's the word for this? Say it, then check."}</p>
+          )}
         </article>
-        <footer>
+      </section>
+      <footer>
+        {shown ? (
+          <div class="rate">
+            <button type="button" class="no" onClick={rate(false)}>
+              <Cross />
+              Didn't know<kbd>1</kbd>
+            </button>
+            <button type="button" class="yes" onClick={rate(true)}>
+              <Tick />
+              Knew it<kbd>2</kbd>
+            </button>
+          </div>
+        ) : (
           <button type="button" class="btn" onClick={show}>
             Show answer<kbd>Space</kbd>
           </button>
-        </footer>
-      </main>
-    );
-
-  const art = SHAPES[card.id];
-  const view = VIEWS[card.id];
-  return (
-    <main class={`card answer plate ${art ? "" : "plain"}`}>
-      {art && view && (
-        <div class="art">
-          <Body view={art.view} side={art.view === "front" ? "o" : "m"} fill={new Set(art.shapes)} viewBox={view.box} class="fig zoom" label={`${art.view === "front" ? "Front" : "Back"} view with ${lower(card.term)} filled in`} />
-        </div>
-      )}
-      <article>
-        <p class="where">{where}</p>
-        <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
-          <span data-to={art && view ? `${art.view},${view.at.join(",")}` : undefined} data-main="">
-            {card.term}
-          </span>
-        </h1>
-        <p class="q">{card.definition}</p>
-        <Answer card={card} />
-      </article>
-      {art && <Leaders />}
-      <footer>
-        <div class="rate">
-          <button type="button" class="no" onClick={rate(false)}>
-            <Cross />
-            Didn't know<kbd>1</kbd>
-          </button>
-          <button type="button" class="yes" onClick={rate(true)}>
-            <Tick />
-            Knew it<kbd>2</kbd>
-          </button>
-        </div>
-        <FlagButton app={app} card={card} />
+        )}
       </footer>
     </main>
   );
@@ -197,6 +219,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
                 {step.right ? "Correct" : byTerm ? "Not quite" : `Not quite. The answer is ${lower(card.term)}.`}
               </h2>
               <p>{card.explanation}</p>
+              {pictures[card.id] && <Plate id={card.id} class="told" alt={`${card.term}, picked out on the body`} eager />}
               {!step.right && cardById.has(picked) && (
                 <p class="other">
                   <b>{cardById.get(picked)!.term}:</b> {lower(cardById.get(picked)!.definition)}.

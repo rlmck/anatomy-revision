@@ -1,7 +1,9 @@
 import { type App, describe } from "../app";
 import { cards, decks, topics } from "../content";
 import { useKeys } from "../hooks";
-import { EVERYTHING, type Pool, ROUND } from "../practice";
+import { canLabel } from "../label";
+import { Plate } from "../Plate";
+import { EVERYTHING, type Pool, ROUND, type RoundMode } from "../practice";
 import { Page } from "./Root";
 
 const DECKS: [string, string][] = [["", "Everything"], ...Object.entries(decks)];
@@ -15,9 +17,10 @@ export function Practise({ app }: { app: App }) {
   const f = app.filter;
   const chosen = app.chosen();
   const going = app.practiceInProgress;
-  const start = (mode: "cards" | "quiz") => () => app.practiseFrom(f, mode);
+  const start = (mode: RoundMode) => () => app.practiseFrom(f, mode);
+  const toLabel = chosen.filter((c) => canLabel(c.id)).length;
   const carryOn = () => app.go("round");
-  useKeys({ c: chosen.length ? start("cards") : undefined, q: chosen.length ? start("quiz") : undefined, Enter: going ? carryOn : undefined });
+  useKeys({ c: chosen.length ? start("cards") : undefined, q: chosen.length ? start("quiz") : undefined, l: toLabel ? start("label") : undefined, Enter: going ? carryOn : undefined });
 
   // A part of the body can bring topics with it. Otherwise topics appear once a subject is chosen.
   const shown = topics.filter((t) => (f.deck ? t.deck === f.deck : f.topics.includes(t.id)));
@@ -76,6 +79,7 @@ export function Practise({ app }: { app: App }) {
                 return (
                   <label key={t.id} data-deck={t.deck}>
                     <input type="checkbox" checked={f.topics.includes(t.id)} onChange={() => toggle(t.id)} />
+                    <Plate id={`topic-${t.id}`} alt="" />
                     <span>{t.name}</span>
                     <em>
                       {all.filter((c) => app.learnt(c.id)).length} of {all.length} learnt
@@ -100,6 +104,9 @@ export function Practise({ app }: { app: App }) {
           </button>
           <button type="button" class="btn" disabled={!chosen.length} onClick={start("quiz")}>
             Quiz<kbd>Q</kbd>
+          </button>
+          <button type="button" class="btn" disabled={!toLabel} onClick={start("label")}>
+            Label it<kbd>L</kbd>
           </button>
         </div>
       </main>

@@ -1,5 +1,6 @@
 import { registerSW } from "virtual:pwa-register";
 import type { App } from "./app";
+import { refreshAtlas } from "./offline";
 
 /** "ready" once every file is stored and the app works with the network off. */
 export type Offline = "ready" | "getting-ready" | "unavailable";
@@ -43,5 +44,6 @@ export function keepUpdated(app: App) {
     }
   };
   app.subscribe(tryNow);
+  refreshAtlas();
   void navigator.serviceWorker.ready.then(() => set("ready"));
 }

@@ -15,7 +15,9 @@ export default defineConfig(({ command }) => ({
       injectRegister: false,
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,avif,woff2,webmanifest}"],
+        // The 3D body is 4 MB, so it's only fetched once the atlas is opened, and then kept. See src/offline.ts.
+        runtimeCaching: [{ urlPattern: /\/atlas\/[^/]+\.bin$/, handler: "CacheFirst", options: { cacheName: "atlas", cacheableResponse: { statuses: [200] } } }],
         cleanupOutdatedCaches: true,
       },
       manifest: {

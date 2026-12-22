@@ -15,3 +15,102 @@ export const Flag = ({ on }: { on: boolean }) => (
     <path d="M5 18V3h10l-2.5 3.5L15 10H5" fill={on ? "currentColor" : "none"} stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
   </svg>
 );
+
+const Icon = ({ children }: { children: preact.ComponentChildren }) => (
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    {children}
+  </svg>
+);
+export const Back = () => (
+  <Icon>
+    <path d="M14.5 5l-7 7 7 7" />
+  </Icon>
+);
+export const Next = () => (
+  <Icon>
+    <path d="M9.5 5l7 7-7 7" />
+  </Icon>
+);
+export const Search = () => (
+  <Icon>
+    <circle cx="10.5" cy="10.5" r="6" />
+    <path d="M15 15l5 5" />
+  </Icon>
+);
+export const Turn = () => (
+  <Icon>
+    <path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.600 4-8 4" />
+    <path d="M14.500 13l-3 3 3 3" />
+  </Icon>
+);
+/** One solid shape among outlines: the part without its neighbours. */
+export const Alone = () => (
+  <Icon>
+    <path d="M12 4c2.600 2.200 3.600 5 3.600 8s-1 5.800-3.600 8c-2.600-2.200-3.600-5-3.600-8s1-5.800 3.600-8z" fill="currentColor" />
+    <path d="M5 7c-1.300 3.300-1.300 6.700 0 10M19 7c1.300 3.300 1.300 6.700 0 10" />
+  </Icon>
+);
+export const Nerve = () => (
+  <Icon>
+    <path d="M12 3v7M12 10c0 4-6 3-6 10M12 10c0 4 6 3 6 10M12 12v8" />
+  </Icon>
+);
+export const Drop = () => (
+  <Icon>
+    <path d="M12 3.500c3.600 4.500 5.600 7.300 5.600 10.200a5.600 5.600 0 0 1-11.200 0c0-2.900 2-5.700 5.600-10.200z" />
+  </Icon>
+);
+export const Book = () => (
+  <Icon>
+    <path d="M12 6.500c-2-1.500-4.600-2-8-2v13c3.400 0 6 .5 8 2 2-1.500 4.600-2 8-2v-13c-3.400 0-6 .5-8 2zM12 6.500v13" />
+  </Icon>
+);
+/** A stack of layers with those already peeled away left as outlines. */
+export const Glass = ({ n, of }: { n: number; of: number }) => (
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+    {Array.from({ length: of }, (_, i) => {
+      const y = 7 + (i - (of - 1) / 2) * 3.4 + 5;
+      return { i, y };
+    })
+      .reverse()
+      .map(({ i, y }) => (
+        <path key={i} d={`M12 ${y - 4}l8 4-8 4-8-4z`} fill={i === n ? "currentColor" : "var(--glass, none)"} stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" opacity={i < n ? 0.35 : 1} />
+      ))}
+  </svg>
+);
+
+/* the five tabs */
+export const TodayIcon = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 7.500V12l3 2" />
+  </Icon>
+);
+export const AtlasIcon = () => (
+  <Icon>
+    <circle cx="12" cy="5" r="2.300" />
+    <path d="M12 8.500v6M12 8.500c-2 0-3.600.8-4.600 5.500M12 8.500c2 0 3.600.8 4.600 5.500M12 14.500c-1.500 1.500-2 3.500-2.200 6.500M12 14.500c1.500 1.500 2 3.500 2.200 6.500" />
+  </Icon>
+);
+export const PractiseIcon = () => (
+  <Icon>
+    <rect x="4" y="8" width="12" height="12" rx="1.500" />
+    <path d="M8.500 4.500H18a2 2 0 0 1 2 2V16" />
+  </Icon>
+);
+export const ProgressIcon = () => (
+  <Icon>
+    <path d="M5 20v-6M12 20V9M19 20V4" />
+  </Icon>
+);
+export const Play = () => (
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+    <path d="M7.500 4.600v14.800a1 1 0 0 0 1.520.860l12-7.400a1 1 0 0 0 0-1.720l-12-7.400a1 1 0 0 0-1.520.860z" />
+  </svg>
+);
+export const Pause = () => (
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+    <rect x="6" y="4.500" width="4.200" height="15" rx="1.400" />
+    <rect x="13.800" y="4.500" width="4.200" height="15" rx="1.400" />
+  </svg>
+);

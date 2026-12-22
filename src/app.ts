@@ -1,18 +1,19 @@
-import { ORGANS, REGIONS as PARTS } from "./art/regions";
+import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
 import { dayKey } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
+import { names, targetOf } from "./label";
 import { type Level, levelOf } from "./progress";
 import { isLearnt, quizFirst, quizRight, type Rec, review } from "./schedule";
-import { buildSession, changeMode, chooseQuiz, isQuiz, type Mode, type Session, type Step } from "./session";
+import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mode, type Session, type Step } from "./session";
 import type { Change, Store } from "./store";
+import { keepAtlas } from "./offline";
+import { change as animate } from "./motion";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about"] as const;
+const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide"] as const;
 export type Screen = (typeof SCREENS)[number];
-
-const REGIONS = [...PARTS, ...ORGANS];
 
 export type ImportResult = { brought: number; kept: number } | "newer" | null;
 
@@ -28,6 +29,9 @@ export class App {
   /** Kept while the app is open, so coming back from a round finds the same choices. */
   filter: Filter = EVERYTHING;
   screen: Screen = "today";
+  /** What comes after the screen in the address, such as the topic of a guide. */
+  args: string[] = [];
+  searching = false;
   saveFailed = false;
   private listeners = new Set<() => void>();
 
@@ -45,7 +49,7 @@ export class App {
     this.filter = this.practice?.filter ?? EVERYTHING;
     this.mode = saved.mode;
     this.saveFailed = !this.store.saves;
-    addEventListener("hashchange", () => this.follow());
+    addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => this.follow(), null, "back")));
     // Left open overnight, the page would otherwise still show yesterday.
     document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && this.changed());
     this.follow();
@@ -77,27 +81,51 @@ export class App {
 
   /** A saved session is only good if every card in it is still in the app. */
   private usable(s: Session | null): Session | null {
-    return s && Array.isArray(s.steps) && s.steps.every((x) => !x.id || cardById.has(x.id)) ? s : null;
+    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene))) ? s : null;
   }
 
   private follow() {
-    let screen = SCREENS.find((s) => location.hash === `#/${s}`) ?? "today";
+    const [name, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    let screen = SCREENS.find((s) => s === name) ?? "today";
+    if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
+    if (screen === "atlas" && args[0] && !placeById.has(args[0])) args.length = 0;
     if (screen === "session" && !stepOf(this.session)) screen = "today";
     if (screen === "done" && !this.finishedToday) screen = "today";
     if (screen === "round" && !stepOf(this.practice)) screen = "practise";
     if (screen === "results" && !this.practice?.finished) screen = "practise";
+    this.args = args;
     this.screen = screen;
+    this.searching = false;
     this.changed();
   }
 
-  go(screen: Screen, replace = false) {
-    const hash = screen === "today" ? "#/" : `#/${screen}`;
-    if (replace) history.replaceState(null, "", hash);
-    else if (location.hash !== hash) history.pushState(null, "", hash);
-    this.follow();
-    scrollTo(0, 0);
+  /** Goes to a screen. `from` is what was tapped: the next screen grows out of it. */
+  go(screen: Screen, { args = [], replace = false, from }: { args?: string[]; replace?: boolean; from?: Element | null } = {}) {
+    const hash = screen === "today" ? "#/" : `#/${[screen, ...args].map((x) => encodeURIComponent(x).replaceAll("%3A", ":")).join("/")}`;
+    const inAtlas = screen === "atlas" && this.screen === "atlas";
+    const move = () => {
+      if (replace) history.replaceState(null, "", hash);
+      else if (location.hash !== hash) history.pushState(null, "", hash);
+      this.follow();
+      if (!inAtlas) scrollTo(0, 0);
+    };
+    // The atlas moves its own camera, so it doesn't need a transition as well.
+    if (inAtlas) move();
+    else animate(move, from, screen);
   }
 
+  search(on: boolean) {
+    this.searching = on;
+    this.changed();
+  }
+
+  /** Once the atlas has been opened, the rest of it is fetched in the background so that all of it works offline. */
+  keepAtlas() {
+    if (this.atlasKept) return;
+    this.atlasKept = true;
+    void keepAtlas();
+  }
+  private atlasKept = false;
   /* ---------- sessions ---------- */
 
   /** The session in progress. One left unfinished on an earlier day is dropped: its cards are simply picked again. */
@@ -174,7 +202,7 @@ export class App {
     if (s.finished) return;
     this.practice = s;
     this.save({ practice: s });
-    this.go("round", this.screen === "results");
+    this.go("round", { replace: this.screen === "results" });
   }
 
   /** Starts a round from a filter: the Practise screen's own, weak spots or flagged cards. */
@@ -185,12 +213,16 @@ export class App {
 
   /** Another round of the same kind, on the same cards. */
   again() {
-    this.practiseFrom(this.filter, this.practice?.mode === "quiz" ? "quiz" : "cards");
+    this.practiseFrom(this.filter, this.practice?.label ? "label" : this.practice?.mode === "quiz" ? "quiz" : "cards");
   }
 
   /** Picks the quiz questions at the moment the quiz round is reached. */
   private ready(s: Session): Session {
-    return s.steps[s.pos]?.kind === "quiz" && !s.steps[s.pos]!.id ? chooseQuiz(s, cards, this.records, this.now()) : s;
+    const step = s.steps[s.pos];
+    if (!step || step.id) return s;
+    if (step.kind === "quiz") return chooseQuiz(s, cards, this.records, this.now());
+    // If nothing suits a picture after all, whatever comes next has to be made ready instead.
+    return step.kind === "label" ? this.ready(chooseLabels(s, cards, this.records, this.now())) : s;
   }
 
   private advance(s: Session): Session {
@@ -206,21 +238,23 @@ export class App {
   /** "Knew it" or "Didn't know". */
   rate(knew: boolean) {
     const step = this.current;
-    if (!step || isQuiz(step)) return;
+    if (!step || isQuiz(step) || step.kind === "label") return;
+    const was = this.level(step.id);
     const rec = review(this.records.get(step.id), step.id, knew, this.now());
     this.records.set(rec.id, rec);
-    this.save({ records: [rec], ...this.put(this.advance(this.answered({ right: knew }))) });
+    this.save({ records: [rec], ...this.put(this.advance(this.answered({ right: knew, was }))) });
     this.afterMove();
   }
 
   pick(id: string) {
     const step = this.current;
-    if (!step || !isQuiz(step) || step.picked) return;
+    if (!step || !(isQuiz(step) || step.kind === "label") || step.picked) return;
     const old = this.records.get(step.id);
-    const right = id === step.id;
+    const was = this.level(step.id);
+    const right = step.kind === "label" ? names(step.id, id) : id === step.id;
     const rec = !right ? review(old, step.id, false, this.now()) : old ? quizRight(old, this.now()) : quizFirst(step.id, this.now());
     this.records.set(rec.id, rec);
-    this.save({ records: [rec], ...this.put(this.answered({ picked: id, right })) });
+    this.save({ records: [rec], ...this.put(this.answered({ picked: id, right, was })) });
     this.changed();
   }
 
@@ -233,7 +267,7 @@ export class App {
 
   private afterMove() {
     // Going back from the finish shouldn't land on a question that has gone.
-    if (this.run!.finished) this.go(this.screen === "round" ? "results" : "done", true);
+    if (this.run!.finished) this.go(this.screen === "round" ? "results" : "done", { replace: true });
     else {
       this.changed();
       scrollTo(0, 0);
@@ -253,6 +287,13 @@ export class App {
   }
 
   level = (id: string): Level => levelOf(this.records.get(id), this.now());
+
+  /** Each card's level before a finished session or round. */
+  before(s: Session): (id: string) => Level {
+    const was = new Map<string, Level>();
+    for (const x of s.steps) if (x.was !== undefined && !was.has(x.id)) was.set(x.id, x.was);
+    return (id) => was.get(id) ?? this.level(id);
+  }
 
   exported() {
     return exportText(this.records.values(), this.flags, this.now());
@@ -274,7 +315,7 @@ export class App {
 /** "Knee", "Shoulder and hip", "Neuro", "Weak spots in cardiorespiratory". */
 export function describe(f: Filter): string {
   const names = f.topics.map((t) => topicById.get(t)?.name ?? t);
-  const region = REGIONS.find((r) => r.topics.length === names.length && r.topics.every((t) => f.topics.includes(t)));
+  const region = PLACES.find((r) => r.topics.length === names.length && r.topics.every((t) => f.topics.includes(t)));
   const where = region ? region.name : names.length > 2 ? `${names.length} topics` : names.length ? names.join(" and ") : (decks[f.deck] ?? "");
   const what = { all: "", weak: "Weak spots", flagged: "Flagged cards" }[f.pool];
   return what && where ? `${what}: ${where}` : what || where || "Everything";

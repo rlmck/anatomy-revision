@@ -2,11 +2,12 @@ import type { Card } from "./content";
 import { dayKey } from "./dates";
 import { weakSpots } from "./progress";
 import { question } from "./quiz";
+import { labelSteps } from "./label";
 import { isDue, lastSeen, recallNow } from "./schedule";
 import { type Mode, type Records, type Session, type Step, shuffle } from "./session";
 
 export type Pool = "all" | "weak" | "flagged";
-export type RoundMode = Exclude<Mode, "mixed">;
+export type RoundMode = Exclude<Mode, "mixed"> | "label";
 
 /** What the Practise screen is set to. No topics means the whole deck, and no deck means everything. */
 export interface Filter {
@@ -52,6 +53,10 @@ export function buildRound({ from, filter, mode, about }: Round, cards: readonly
     .map((card) => ({ card, at: place(card) }))
     .sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1])
     .slice(0, ROUND);
+  if (mode === "label") {
+    const steps = labelSteps(from.map((card) => ({ card, at: place(card) })).sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1]).map((x) => x.card.id), ROUND, random);
+    return { day: today, more: false, mode: "mixed", label: true, about, filter, steps, pos: 0, finished: steps.length === 0 };
+  }
   const steps = shuffle(picked, random).map(({ card: c }): Step => {
     const kind = recs.has(c.id) ? "review" : "new";
     return mode === "quiz" ? { kind, id: c.id, ask: "quiz", ...question(c, cards, random) } : { kind, id: c.id, side: random() < 0.5 ? "term" : "definition" };

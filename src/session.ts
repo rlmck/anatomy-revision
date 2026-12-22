@@ -3,13 +3,14 @@ import { dayKey } from "./dates";
 import { MAX_NEW, newPerDay } from "./pace";
 import type { Filter } from "./practice";
 import { question } from "./quiz";
+import { canLabel, labelSteps } from "./label";
 import { isDue, lastSeen, type Rec, recallNow } from "./schedule";
 
 /** How a session asks. Mixed is flashcards with a quiz round at the end. */
 export type Mode = "mixed" | "cards" | "quiz";
 
 export interface Step {
-  kind: "review" | "new" | "quiz";
+  kind: "review" | "new" | "quiz" | "label";
   /** Set when a review or a new card is asked as multiple choice instead of a flashcard. */
   ask?: "quiz";
   /** Empty for a quiz question that hasn't been chosen yet. */
@@ -17,6 +18,11 @@ export interface Step {
   /** The side shown first. */
   side: "term" | "definition";
   options?: string[];
+  /** For Label it: which picture, and whether to name what the pointer shows or to tap what's named. */
+  scene?: string;
+  /** What the card's level was when this was answered, so the finish can show what changed. */
+  was?: 0 | 1 | 2;
+  how?: "name" | "tap";
   picked?: string;
   right?: boolean;
 }
@@ -27,6 +33,8 @@ export interface Session {
   more: boolean;
   /** Missing on sessions saved by the first release, which were all mixed. */
   mode?: Mode;
+  /** True for a practice round of Label it. */
+  label?: boolean;
   /** What a practice round covers. Missing on a daily session. */
   about?: string;
   /** The choices a practice round was made from, so another one can be made after the app is reopened. */
@@ -39,7 +47,7 @@ export interface Session {
 export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
-const SECONDS = { review: 12, new: 30, quiz: 12 };
+const SECONDS = { review: 12, new: 30, quiz: 12, label: 12 };
 /** Meeting a new card as a quiz question is quicker than as a flashcard. */
 const NEW_AS_QUIZ = 20;
 const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);
@@ -52,6 +60,10 @@ const MIN_REVIEWS = 15;
 /** The most reviews in a day's session. Anything over it waits for a later day, and nothing is said about it. */
 export const MAX_REVIEWS = 40;
 const QUIZ = 8;
+/** Structures to find on a picture in a mixed session, once there are enough met to ask about. */
+const LABELS = 4;
+/** Rounds chosen when they're reached, from what was met or missed before them. */
+const isRound = (s: Step) => s.kind === "quiz" || s.kind === "label";
 
 export function shuffle<T>(list: readonly T[], random: Random): T[] {
   const a = [...list];
@@ -86,7 +98,8 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
   const { fresh, startedToday, coreAtDayStart } = counts(cards, recs, today);
   const met = cards.filter((c) => recs.has(c.id));
   const slots = mode === "mixed" ? QUIZ : 0;
-  let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz;
+  const labels = mode === "mixed" ? labelSlots(met) : 0;
+  let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz - labels * SECONDS.label;
 
   const quota = coreAtDayStart > 0 ? newPerDay(coreAtDayStart, today) : newPerDay(fresh.length + startedToday, "9999-12-31");
   const newCount = Math.max(0, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday);
@@ -118,6 +131,7 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
     ...shuffle(reviews, random).map((c): Step => ({ kind: "review", id: c.id, side: side() })),
     ...news.map((c): Step => ({ kind: "new", id: c.id, side: side() })),
   ];
+  for (let i = 0; i < labels; i++) steps.push({ kind: "label", id: "", side: "term" });
   const questions = Math.min(slots, new Set([...met.map((c) => c.id), ...news.map((c) => c.id)]).size);
   for (let i = 0; i < questions; i++) steps.push({ kind: "quiz", id: "", side: "term" });
   return asking({ day: today, more, mode, steps, pos: 0, finished: steps.length === 0 }, cards, mode, random);
@@ -127,7 +141,7 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
 function asking(s: Session, cards: readonly Card[], mode: Mode, random: Random): Session {
   const byId = new Map(cards.map((c) => [c.id, c]));
   const steps = s.steps.map((x, i): Step => {
-    if (i < s.pos || x.kind === "quiz") return x;
+    if (i < s.pos || isRound(x)) return x;
     const { ask: _, options: __, ...card } = x;
     return mode === "quiz" ? { ...card, ask: "quiz", ...question(byId.get(x.id)!, cards, random) } : card;
   });
@@ -141,11 +155,11 @@ export function changeMode(s: Session, mode: Mode, cards: readonly Card[], rando
   const done = s.steps.slice(0, from);
   let rest = s.steps.slice(from);
   if (mode === "mixed") {
-    if (!s.steps.some((x) => x.kind === "quiz")) for (let i = 0; i < Math.min(QUIZ, s.steps.length); i++) rest.push({ kind: "quiz", id: "", side: "term" });
+    if (!s.steps.some(isRound)) for (let i = 0; i < Math.min(QUIZ, s.steps.length); i++) rest.push({ kind: "quiz", id: "", side: "term" });
   } else {
     // The quiz round goes, unless its questions are all that's left. Then they're asked the new way.
-    const cardsLeft = rest.filter((x) => x.kind !== "quiz");
-    rest = cardsLeft.length ? cardsLeft : mode === "quiz" ? rest : rest.filter((x) => x.id).map((x): Step => ({ kind: "review", id: x.id, side: x.side }));
+    const cardsLeft = rest.filter((x) => !isRound(x));
+    rest = cardsLeft.length ? cardsLeft : mode === "quiz" ? rest.filter((x) => x.kind === "quiz" || x.id).map((x): Step => (x.kind === "label" ? { kind: "review", id: x.id, side: "term" } : x)) : rest.filter((x) => x.id).map((x): Step => ({ kind: "review", id: x.id, side: x.side }));
   }
   const pos = s.pos;
   const next = asking({ ...s, pos: from, steps: [...done, ...rest] }, cards, mode, random);
@@ -156,16 +170,35 @@ export function changeMode(s: Session, mode: Mode, cards: readonly Card[], rando
 export function chooseQuiz(s: Session, cards: readonly Card[], recs: Records, now: number, random: Random = Math.random): Session {
   const slots = s.steps.filter((x) => x.kind === "quiz").length;
   const asked = s.steps.filter((x) => x.kind !== "quiz");
+  const found = s.steps.filter((x) => x.kind === "label");
   const live = new Set(cards.map((c) => c.id));
   const missed = shuffle(asked.filter((x) => x.right === false), random);
   const known = shuffle(asked.filter((x) => x.right !== false), random);
   const others = [...recs.values()].filter((r) => live.has(r.id)).sort((a, b) => recallNow(a, now) - recallNow(b, now));
-  const ids = [...new Set([...missed, ...known, ...others].map((x) => x.id))].filter((id) => live.has(id)).slice(0, slots);
+  // What was just found on a picture isn't asked again straight away, unless it was missed.
+  const got = new Set(found.filter((x) => x.right).map((x) => x.id));
+  const ids = [...new Set([...missed, ...known, ...others].map((x) => x.id))].sort((a, b) => Number(got.has(a)) - Number(got.has(b))).filter((id) => live.has(id)).slice(0, slots);
   const quiz = shuffle(ids, random).map((id): Step => {
     return { kind: "quiz", id, ...question(cards.find((c) => c.id === id)!, cards, random) };
   });
   return { ...s, steps: [...asked, ...quiz] };
 }
+
+/** Fills in the Label it questions: what's due or was missed first, then whatever is closest to being forgotten. */
+export function chooseLabels(s: Session, cards: readonly Card[], recs: Records, now: number, random: Random = Math.random): Session {
+  const slots = s.steps.filter((x) => x.kind === "label").length;
+  const live = new Set(cards.map((c) => c.id));
+  const missed = s.steps.filter((x) => x.right === false).map((x) => x.id);
+  const others = [...recs.values()].filter((r) => live.has(r.id)).sort((a, b) => recallNow(a, now) - recallNow(b, now)).map((r) => r.id);
+  const chosen = labelSteps([...new Set([...missed, ...others])], slots, random);
+  let i = 0;
+  const steps = s.steps.flatMap((x): Step[] => (x.kind !== "label" ? [x] : chosen[i] ? [chosen[i++]!] : []));
+  return { ...s, steps, finished: s.pos >= steps.length };
+}
+const labelSlots = (met: readonly Card[]) => {
+  const n = met.filter((c) => canLabel(c.id)).length;
+  return n >= 3 ? Math.min(LABELS, n) : 0;
+};
 
 /** Rounded up to the next five, because a precise figure would only be wrong. */
 export const minutes = (s: Session) => Math.min(15, Math.ceil(s.steps.reduce((n, x) => n + seconds(x), 0) / 300) * 5);

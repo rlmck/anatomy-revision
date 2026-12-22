@@ -31,7 +31,7 @@ export function Progress({ app }: { app: App }) {
           <h1>{learnt === core.length ? `All ${core.length} core cards learnt` : learnt ? `${learnt} of ${core.length} core cards learnt` : started ? "A good start" : "Nothing here yet"}</h1>
           <p class="lede">
             {started
-              ? "Colour deepens when you've met a card, and fills in once you've recalled it on two different days. Tap a part to practise it."
+              ? "Colour deepens when you've met a card, and fills in once you've recalled it on two different days. Tap a part to open its guide."
               : "Colour deepens as you meet each part, and fills in once you've recalled it on two different days."}
           </p>
           <BodyMap app={app}>
@@ -53,8 +53,7 @@ export function Progress({ app }: { app: App }) {
                           <button
                             type="button"
                             onClick={() => {
-                              app.setFilter({ deck: topic.deck, topics: [topic.id], pool: "all" });
-                              app.go("practise");
+                              app.go("guide", { args: [topic.id] });
                             }}
                           >
                             {topic.name}

@@ -1,56 +1,40 @@
 import type { App } from "../app";
-import { cardById, cards, topicById } from "../content";
+import { cards } from "../content";
 import { useKeys } from "../hooks";
+import { Next, Tick } from "../icons";
 import { course } from "../pace";
 import { counts, minutes, type Mode, remaining, type Session, type Step } from "../session";
 import { BodyMap } from "./Map";
 import { Page } from "./Root";
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
-/** "Movements, arm bones and shoulder": the topics that turn up most. */
-function topicsIn(steps: Step[]) {
-  const n = new Map<string, number>();
-  for (const s of steps) {
-    const t = cardById.get(s.id)?.topic;
-    if (t) n.set(t, (n.get(t) ?? 0) + 1);
-  }
-  const names = [...n].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => topicById.get(t)!.short);
-  const text = n.size > names.length ? `${names.join(", ")} and more` : names.join(" and ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-function quizAbout(quiz: Step[]) {
-  if (quiz.every((q) => q.picked)) return `${quiz.filter((q) => q.right).length} of ${quiz.length} right`;
-  return quiz.length === 1 ? "One question to finish" : `${quiz.length} questions to finish`;
-}
-
+/** The session at a glance: how many of each kind, ticked off as they're done. */
 export function Checklist({ session }: { session: Session }) {
   const { steps, more } = session;
   const of = (k: Step["kind"]) => steps.filter((s) => s.kind === k);
-  const rows = [
-    { kind: "review" as const, name: plural(of("review").length, "review"), about: "Cards you've met before" },
-    { kind: "new" as const, name: plural(of("new").length, "new card"), about: topicsIn(of("new")) },
-    { kind: "quiz" as const, name: "Quiz round", about: quizAbout(of("quiz")) },
-  ].filter((r) => of(r.kind).length);
+  const rows = (
+    [
+      ["review", "review", "reviews"],
+      ["new", "new card", "new cards"],
+      ["label", "to label", "to label"],
+      ["quiz", "quiz question", "quiz questions"],
+    ] as const
+  ).filter(([k]) => of(k).length);
   return (
     <ol class="list" aria-label={more ? "In this session" : "In today's session"}>
-      {rows.map((r) => {
-        const left = remaining(session, r.kind);
+      {rows.map(([kind, one, many]) => {
+        const all = of(kind).length;
+        const left = remaining(session, kind);
         const done = left === 0;
-        const part = !done && left < of(r.kind).length;
         return (
-          <li key={r.kind} class={done ? "done" : ""}>
-            <i aria-hidden="true">
-              <svg viewBox="0 0 20 20">
-                <path d="M4.5 10.5l3.6 3.6 7.4-8.2" />
-              </svg>
-            </i>
+          <li key={kind} class={done ? "done" : ""}>
             <b>
-              {r.name}
-              {done && <span class="sr"> (done)</span>}
+              {done ? all : left}
+              {done && <Tick />}
             </b>
-            <span>{part ? `${left} to go` : r.about}</span>
+            <span>
+              {(done ? all : left) === 1 ? one : many}
+              {done ? <span class="sr"> (done)</span> : left < all ? " left" : ""}
+            </span>
           </li>
         );
       })}
@@ -59,7 +43,7 @@ export function Checklist({ session }: { session: Session }) {
 }
 
 const MODES: [Mode, string, string][] = [
-  ["mixed", "Mixed", "flashcards, then a quiz round"],
+  ["mixed", "Mixed", "a bit of everything"],
   ["cards", "Flashcards", "all flashcards"],
   ["quiz", "Quiz", "all multiple choice"],
 ];
@@ -106,6 +90,7 @@ export function Today({ app }: { app: App }) {
             <button type="button" class="btn" onClick={begin}>
               {button}
               <kbd>Enter</kbd>
+              <Next />
             </button>
           </div>
           <p class="course">

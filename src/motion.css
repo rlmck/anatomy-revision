@@ -1,0 +1,49 @@
+/* How screens turn into one another. The thing that was tapped grows into the part of the next screen marked data-grow. */
+[data-grow] { view-transition-name: grow; }
+nav { view-transition-name: tabs; }
+.page.guide .practice-bar { view-transition-name: practice; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root) { animation: gone 0.14s ease-in both; }
+::view-transition-new(root) { animation: arrive 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-image-pair(grow) { overflow: hidden; border-radius: 18px; }
+::view-transition-old(grow), ::view-transition-new(grow) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-group(tabs) { z-index: 3; }
+::view-transition-old(practice) { animation: gone 0.12s both; }
+::view-transition-new(practice) { animation: lift 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-new(sheet):only-child { animation: lift 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-old(sheet):only-child { animation: drop 0.24s cubic-bezier(0.5, 0, 0.8, 0.4) both; }
+@keyframes gone { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+@keyframes lift { from { opacity: 0; transform: translateY(60%); } 40% { opacity: 1; } }
+@keyframes drop { to { transform: translateY(100%); } }
+@keyframes from-right { from { transform: translateX(38%); opacity: 0; } }
+@keyframes from-left { from { transform: translateX(-38%); opacity: 0; } }
+@keyframes to-left { to { transform: translateX(-38%); opacity: 0; } }
+@keyframes to-right { to { transform: translateX(38%); opacity: 0; } }
+/* Behind a card, the page it came from stays still. */
+:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"])::view-transition-old(root) { animation-name: gone; animation-duration: 0.3s; }
+:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"])::view-transition-new(root) { animation: none; }
+:root[data-move="next"]::view-transition-old(sheet) { animation: to-left 0.18s ease-in both; }
+:root[data-move="next"]::view-transition-new(sheet) { animation: from-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+:root[data-move="previous"]::view-transition-old(sheet) { animation: to-right 0.18s ease-in both; }
+:root[data-move="previous"]::view-transition-new(sheet) { animation: from-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+:root:is([data-move="next"], [data-move="previous"]) [data-grow] { view-transition-name: none; }
+
+/* answers */
+.opts .is-right { animation: right 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.opts .is-wrong { animation: wrong 0.4s ease-out; }
+.is-right .ico path, .verdict .yes .ico path { stroke-dasharray: 30; animation: tick 0.4s 0.08s ease-out backwards; }
+@keyframes right { 0% { transform: scale(0.97); } 45% { transform: scale(1.025); } }
+@keyframes wrong { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+@keyframes tick { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.btn, .chip, .round, .opts button, .rate button { transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s; }
+.btn:active, .chip:active, .round:active, .opts button:not(:disabled):active, .rate button:active { transform: scale(0.97); }
+.card.ask .face article { animation: deal 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes deal { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+.dealt.knew { box-shadow: inset 0 0 0 4px var(--good); }
+.dealt.missed-it { box-shadow: inset 0 0 0 4px var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

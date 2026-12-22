@@ -3,6 +3,7 @@ import { cardById, cards } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { course } from "../pace";
 import { counts, isQuiz, type Session } from "../session";
+import { BodyMap } from "./Map";
 import { Page } from "./Root";
 import { Checklist } from "./Today";
 
@@ -49,7 +50,7 @@ export function Results({ app }: { app: App }) {
       <main>
         <section class="summary">
           <h1 ref={heading} tabIndex={-1}>
-            {right} of {s.steps.length} {s.mode === "quiz" ? "right" : "known"}
+            {right} of {s.steps.length} {s.mode === "quiz" || s.label ? "right" : "known"}
           </h1>
           <p class="lede">{s.about}</p>
           {s.mode === "quiz" && <p class="course">A right quiz answer could be luck, so it only nudges a card along. Recalling it as a flashcard is what fills in the body map.</p>}
@@ -62,6 +63,7 @@ export function Results({ app }: { app: App }) {
             </button>
           </div>
         </section>
+        <BodyMap app={app} before={app.before(s)} />
         <Missed session={s} />
       </main>
     </Page>
@@ -70,7 +72,9 @@ export function Results({ app }: { app: App }) {
 
 export function Done({ app }: { app: App }) {
   const s = app.finishedToday!;
-  const answered = s.steps.filter((x) => x.kind !== "quiz");
+  const answered = s.steps.filter((x) => x.kind !== "quiz" && x.kind !== "label");
+  const before = app.before(s);
+  const gained = new Set(s.steps.filter((x) => app.level(x.id) > before(x.id)).map((x) => x.id)).size;
   const allQuiz = answered.length > 0 && answered.every(isQuiz);
   const met = answered.filter((x) => x.kind === "new").length;
   const reviewed = answered.length - met;
@@ -90,7 +94,7 @@ export function Done({ app }: { app: App }) {
           <h1 ref={heading} tabIndex={-1}>
             {s.more ? "That's another round done" : "That's today done"}
           </h1>
-          <p class="lede">{facts.length ? `You ${facts.join(" and ")}.` : "A bit of extra practice always helps."}</p>
+          <p class="lede">{gained ? `${gained} ${gained === 1 ? "card has" : "cards have"} more colour on the map. ` : ""}{facts.length ? `You ${facts.join(" and ")}.` : "A bit of extra practice always helps."}</p>
           <Checklist session={{ ...s, pos: s.steps.length }} />
           <p class="course">
             <b>{words.lead}</b> {words.rest}
@@ -105,6 +109,7 @@ export function Done({ app }: { app: App }) {
             </button>
           </div>
         </section>
+        <BodyMap app={app} before={before} />
         <Missed session={s} />
       </main>
     </Page>

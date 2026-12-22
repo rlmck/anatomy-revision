@@ -6,7 +6,7 @@ import { extname, join, normalize } from "node:path";
 
 const ROOT = new URL("../dist/", import.meta.url);
 const BASE = "/anatomy-revision/";
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".avif": "image/avif", ".bin": "application/octet-stream", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 
 createServer(async (req, res) => {
   const { pathname, searchParams } = new URL(req.url, "http://localhost");

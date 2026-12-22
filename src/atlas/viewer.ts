@@ -1,0 +1,1030 @@
+import { BufferAttribute, BufferGeometry, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { bend, between, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, SPINE } from "./moves";
+import { type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
+
+/** Where the camera is: turned round the body, tipped up or down, looking at a point, with a circle of this radius in view. */
+export interface View {
+  at: [x: number, y: number, z: number];
+  r: number;
+  az: number;
+  el: number;
+  /** How much of the circle's width matters. A standing body is tall and narrow, so it can fill the height of a phone. */
+  wide?: number;
+}
+/** How a structure is drawn. solid 0 to 1, ghost is a glassy outline, glow picks it out, faint pushes it back. */
+export interface Look {
+  solid: number;
+  ghost?: number;
+  glow?: number;
+  faint?: number;
+}
+export type Role = 0 | 1 | 2;
+/** Space the panels cover, so the picture is centred in what's left. */
+export interface Pad {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+export interface Spot {
+  id: string;
+  /** Pixels from the top left of the canvas. */
+  x: number;
+  y: number;
+  /** Share of the picture it covers. */
+  size: number;
+}
+
+const KINDS: Kind[] = ["bone", "muscle", "tendon", "cartilage", "ligament", "nerve", "artery", "vein", "lung", "airway", "valve"];
+const FOV = 24;
+const rad = Math.PI / 180;
+
+const LIGHT: Record<Kind, [string, string]> = {
+  bone: ["#f1e6cb", "#8f7550"], muscle: ["#d2533c", "#64150f"], tendon: ["#f3ece0", "#9c8871"], cartilage: ["#cfe0e4", "#5f7f8b"], ligament: ["#f0e8d8", "#98836a"],
+  nerve: ["#f2c437", "#8a5a08"], artery: ["#d23a2a", "#5f0d0b"], vein: ["#4b86c9", "#152f5e"], lung: ["#e6a3a2", "#7d3238"], airway: ["#f1e2b8", "#8d7440"], valve: ["#f6ecd4", "#9d8458"],
+};
+/** The brain is one tissue, but its lobes are easier to learn in colours of their own. */
+const BRAIN: [test: RegExp, light: string, shade: string][] = [
+  [/frontal-lobe|motor-cortex/, "#efcf8f", "#8f5f1f"],
+  [/parietal-lobe|somatosensory/, "#b9cf9f", "#4f6a3a"],
+  [/temporal-lobe/, "#e9ab8c", "#8b442a"],
+  [/occipital-lobe/, "#a5bfd8", "#3f5a7c"],
+  [/cerebellum/, "#d8b7c4", "#74485a"],
+  [/insula|limbic|corpus-callosum|midbrain|pons|medulla|thalamus|basal|hippo|amyg|spinal-cord|pituitary|optic/, "#ecdcc0", "#86643f"],
+  [/ventricles/, "#8fc3d6", "#2f6478"],
+];
+const ORDER: Pack[] = ["body", "nerves", "vessels", "heart", "lungs", "brain"];
+const COLOURS = 11 + BRAIN.length;
+
+const COMMON = /* glsl */ `
+  uniform sampler2D uState;
+  uniform sampler2D uTable;
+  uniform mat4 uRig[${RIGS}];
+  uniform vec3 uSpine;
+  uniform float uSide;
+  uniform float uPairs;
+  uniform float uHalf;
+  uniform float uBoth;
+  uniform float uFat;
+  uniform vec3 uLo;
+  uniform float uSize;
+  in vec4 aPos;
+  in vec4 aAtt;
+  vec3 unfold(vec2 e) {
+    vec2 f = e * 2.0 - 1.0;
+    vec3 n = vec3(f, 1.0 - abs(f.x) - abs(f.y));
+    if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+    return normalize(n);
+  }
+  vec2 curve(float angle, float s, float off, float rest) {
+    float k = angle / ${SPINE.length.toFixed(3)};
+    float a = k * s;
+    vec2 c = abs(k) < 1e-4 ? vec2(0.0, s) : vec2((1.0 - cos(a)) / k, sin(a) / k);
+    return c + vec2(off * cos(a) + rest * sin(a), -off * sin(a) + rest * cos(a));
+  }
+  void bendSpine(inout vec3 p, inout vec3 n) {
+    float s = clamp(p.y - ${SPINE.base.toFixed(3)}, 0.0, ${SPINE.length.toFixed(3)});
+    float rest = p.y - ${SPINE.base.toFixed(3)} - s;
+    if (s <= 0.0 || dot(abs(uSpine), vec3(1.0)) < 1e-4) return;
+    float t = uSpine.y * s / ${SPINE.length.toFixed(3)};
+    mat2 turn = mat2(cos(t), -sin(t), sin(t), cos(t));
+    vec2 q = turn * vec2(p.x, p.z - (${SPINE.z.toFixed(3)}));
+    n.xz = turn * n.xz;
+    float a = (abs(uSpine.z) > 0.0 ? -uSpine.z : uSpine.x) * s / ${SPINE.length.toFixed(3)};
+    mat2 tip = mat2(cos(a), -sin(a), sin(a), cos(a));
+    if (abs(uSpine.z) > 0.0) { vec2 c = curve(-uSpine.z, s, q.x, rest); p = vec3(c.x, ${SPINE.base.toFixed(3)} + c.y, ${SPINE.z.toFixed(3)} + q.y); n.xy = tip * n.xy; }
+    else { vec2 c = curve(uSpine.x, s, q.y, rest); p = vec3(q.x, ${SPINE.base.toFixed(3)} + c.y, ${SPINE.z.toFixed(3)} + c.x); n.zy = tip * n.zy; }
+  }
+`;
+const VERTEX = /* glsl */ `
+  ${COMMON}
+  uniform float uGhosts;
+  out vec3 vN;
+  out vec3 vP;
+  out vec2 vAt;
+  flat out vec4 vState;
+  flat out ivec3 vTable;
+  void main() {
+    int piece = int(aPos.w + 0.5);
+    vState = texelFetch(uState, ivec2(piece, 0), 0);
+    vec4 row = texelFetch(uTable, ivec2(piece, 0), 0) * 255.0;
+    vTable = ivec3(row.xyz + 0.5);
+    float seen = uGhosts > 0.5 ? vState.g : vState.r;
+    if (seen < 0.004 || (uHalf > 0.5 && uSide > 0.0 && float(piece) < uPairs)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    vec3 p = uLo + aPos.xyz / 65535.0 * uSize;
+    vec3 n = unfold(aAtt.xy);
+    // A piece being peeled away lifts off as it goes.
+    p += n * (1.0 - vState.r) * (vTable.y == 0 && uGhosts < 0.5 ? 0.012 : 0.0);
+    if (vTable.y > 0) p += n * 0.0009;
+    // Nerves and small vessels are hair-thin at this scale, so they're drawn fuller, and fuller still when picked out.
+    if (vTable.x > 4 && vTable.x < 8 && uPairs > 20.0) p += n * uFat * (vState.b > 0.01 ? 1.0 : vState.a > 0.3 ? 0.15 : 0.45);
+    // Only the right limb moves, so the other is there to compare it with.
+    mat4 rig = uRig[uSide > 0.0 || uBoth > 0.5 ? vTable.z : 0];
+    p = (rig * vec4(p, 1.0)).xyz;
+    n = mat3(rig) * n;
+    p.x *= uSide; n.x *= uSide;
+    if (vTable.z < 6 || vTable.z > 9) bendSpine(p, n);
+    vec4 v = viewMatrix * vec4(p, 1.0);
+    vN = mat3(viewMatrix) * n;
+    vP = v.xyz;
+    vAt = aAtt.zw;
+    gl_Position = projectionMatrix * v;
+    if (vTable.y > 0) gl_Position.z -= 0.0006 * gl_Position.w;
+  }
+`;
+const FRAGMENT = /* glsl */ `
+  precision highp float;
+  uniform vec3 uKind[${COLOURS}];
+  uniform vec3 uShade[${COLOURS}];
+  uniform vec3 uPaper;
+  uniform vec3 uOrigin;
+  uniform vec3 uInsertion;
+  uniform vec3 uRim;
+  uniform float uGhosts;
+  uniform float uDark;
+  uniform float uGlass;
+  in vec3 vN;
+  in vec3 vP;
+  in vec2 vAt;
+  flat in vec4 vState;
+  flat in ivec3 vTable;
+  out vec4 color;
+  float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+  void main() {
+    vec3 n = normalize(vN);
+    vec3 e = normalize(-vP);
+    if (dot(n, e) < 0.0 && !gl_FrontFacing) n = -n;
+    float facing = clamp(dot(n, e), 0.0, 1.0);
+    int k = vTable.x;
+    vec3 base = uKind[k];
+    vec3 dark = uShade[k];
+    if (k == 1 || k == 2 || k == 4) {
+      float t = smoothstep(0.32, 0.68, vAt.y);
+      base = mix(uKind[1], uKind[2], t);
+      dark = mix(uShade[1], uShade[2], t);
+    }
+    if (uGhosts > 0.5) {
+      float rim = pow(1.0 - facing, 2.2);
+      float a = vState.g * (0.045 + 0.5 * rim);
+      color = vec4(mix(base, uRim, 0.35 + 0.4 * rim) * a, a);
+      return;
+    }
+    if (vState.r < 0.996 && vState.r < grain(gl_FragCoord.xy)) discard;
+    vec3 key = normalize(vec3(-0.45, 0.72, 0.62));
+    vec3 fill = normalize(vec3(0.85, 0.15, 0.35));
+    float d = dot(n, key);
+    float light = smoothstep(-0.55, 1.0, d);
+    float ao = vAt.x;
+    float lit = clamp(light * 0.86 + 0.16 * max(dot(n, fill), 0.0), 0.0, 1.0) * mix(0.42, 1.0, ao);
+    vec3 c = mix(dark, base, lit);
+    // The lightest planes warm towards the paper, as they would in a printed plate.
+    c += (vec3(1.0) - c) * 0.16 * smoothstep(0.55, 1.0, d) * ao;
+    vec3 h = normalize(key + e);
+    float gloss = k == 1 ? 0.13 : k == 0 ? 0.05 : 0.09;
+    c += gloss * pow(max(dot(n, h), 0.0), 26.0) * ao * (1.0 - 0.5 * vAt.y);
+    // A thin darker edge, like the line round an engraving.
+    c = mix(c, dark * 0.72, smoothstep(0.42, 0.06, facing) * 0.55);
+    if (vTable.y == 1) c = uOrigin * mix(0.72, 1.08, lit);
+    if (vTable.y == 2) c = uInsertion * mix(0.72, 1.08, lit);
+    float grey = dot(c, vec3(0.3, 0.55, 0.15));
+    vec3 back = mix(mix(vec3(grey), c, 0.22), uPaper, uDark > 0.5 ? 0.62 : 0.6);
+    if (uGlass < 0.5) c = mix(c, back, vState.a);
+    c = mix(c, c * 1.12 + 0.05, vState.b * (0.4 + 0.6 * pow(1.0 - facing, 1.5)));
+    // In a still picture, what's pushed back is see-through instead, so it suits a page of any colour.
+    float a = uGlass > 0.5 ? 1.0 - 0.74 * vState.a : 1.0;
+    if (uGlass > 0.5) c = mix(c, mix(vec3(grey), c, 0.45), vState.a);
+    color = vec4(c * a, a);
+  }
+`;
+/** Draws which piece is where, for taps and for placing labels. */
+const PICK_VERTEX = VERTEX.replace("void main() {", "flat out float vPiece;\n  void main() {\n    vPiece = aPos.w;");
+const PICK = /* glsl */ `
+  precision highp float;
+  flat in vec4 vState;
+  flat in float vPiece;
+  uniform float uPack;
+  out vec4 color;
+  void main() {
+    if (vState.r < 0.5) discard;
+    float p = floor(vPiece + 0.5) + 1.0;
+    color = vec4(mod(p, 256.0) / 255.0, (floor(p / 256.0) + uPack * 8.0) / 255.0, 0.0, 1.0);
+  }
+`;
+
+
+interface Loaded {
+  pack: Pack;
+  pieces: [struct: number, role: Role, rig: number][];
+  pos: Uint16Array;
+  lo: Vector3;
+  size: number;
+  idx: Uint32Array;
+  /** Where each piece begins in idx, with the end last. */
+  starts: Uint32Array;
+  pairs: number;
+}
+
+export class Viewer {
+  readonly renderer: WebGLRenderer;
+  private readonly scene = new Scene();
+  private readonly camera = new PerspectiveCamera(FOV, 1, 0.05, 30);
+  private readonly parts = new Group();
+  private readonly loaded = new Map<Pack, Loaded>();
+  private readonly loading = new Map<Pack, Promise<void>>();
+  private readonly materials: ShaderMaterial[] = [];
+  private readonly shared: Record<string, { value: unknown }>;
+  private state = new Map<Pack, { now: Float32Array; to: Float32Array; texture: DataTexture }>();
+  private look: (s: Structure, role: Role, pack: Pack) => Look = () => ({ solid: 1 });
+  private view: View;
+  private goal: View;
+  private flight: { from: View; to: View; start: number; ms: number } | null = null;
+  private pad: Pad = { top: 0, right: 0, bottom: 0, left: 0 };
+  private width = 1;
+  private height = 1;
+  private frame = 0;
+  private last = 0;
+  private slow = 0;
+  private moving: { pose: (k: number) => Pose; start: number; strands: Strand[]; loop: boolean } | null = null;
+  /** Stops the movement being shown at a point, 0 to 1, so it can be dragged through by hand. */
+  hold: number | null = null;
+  /** Inside a page that scrolls, the wheel and an upward swipe belong to the page. */
+  inPage = false;
+  private strands: Mesh | null = null;
+  private pose: Pose = {};
+  private readonly target = new WebGLRenderTarget(1, 1);
+  private spin = { az: 0, el: 0 };
+  /** Called when the picture has stopped moving, which is when labels can be placed. */
+  onRest: () => void = () => {};
+  onMove: () => void = () => {};
+  /** How far through the movement being shown, 0 to 1. */
+  onPlay: (t: number) => void = () => {};
+
+  constructor(
+    readonly canvas: HTMLCanvasElement,
+    start: View,
+    private readonly reduced: boolean,
+  ) {
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: false });
+    this.renderer.setClearColor(0, 0);
+    this.scene.add(this.parts);
+    this.view = { ...start };
+    this.goal = { ...start };
+    this.shared = {
+      uKind: { value: [] },
+      uShade: { value: [] },
+      uPaper: { value: new Color() },
+      uOrigin: { value: new Color() },
+      uInsertion: { value: new Color() },
+      uRim: { value: new Color() },
+      uDark: { value: 0 },
+      uRig: { value: rigs({}) },
+      uSpine: { value: new Vector3() },
+      uHalf: { value: 0 },
+      uBoth: { value: 0 },
+      uFat: { value: 0 },
+      uGlass: { value: 0 },
+    };
+    this.theme();
+    this.touch();
+  }
+
+  /** Reads the page's own colours, so the figure sits on the paper in light and dark. */
+  theme() {
+    const css = getComputedStyle(document.documentElement);
+    const get = (name: string) => rgb(css.getPropertyValue(name).trim());
+    const paper = get("--paper");
+    const dark = paper.r + paper.g + paper.b < 1.5;
+    this.shared.uDark!.value = dark ? 1 : 0;
+    this.shared.uPaper!.value = paper;
+    this.shared.uRim!.value = dark ? rgb("#cfe0ea") : rgb("#4a6272");
+    this.shared.uOrigin!.value = rgb(css.getPropertyValue("--origin").trim() || "#b3261a");
+    this.shared.uInsertion!.value = rgb(css.getPropertyValue("--insertion").trim() || "#2563b0");
+    this.shared.uKind!.value = [...KINDS.map((k) => LIGHT[k][0]), ...BRAIN.map((b) => b[1])].map((c) => rgb(c).multiplyScalar(dark ? 0.94 : 1));
+    this.shared.uShade!.value = [...KINDS.map((k) => LIGHT[k][1]), ...BRAIN.map((b) => b[2])].map((c) => rgb(c).multiplyScalar(dark ? 0.8 : 1));
+    this.wake();
+  }
+
+  load(pack: Pack): Promise<void> {
+    let going = this.loading.get(pack);
+    if (!going) {
+      going = this.fetch(pack).catch((e) => {
+        this.loading.delete(pack);
+        throw e;
+      });
+      this.loading.set(pack, going);
+    }
+    return going;
+  }
+
+  private async fetch(pack: Pack) {
+    const [res] = await Promise.all([fetch(packUrl(pack)), MeshoptDecoder.ready]);
+    if (!res.ok) throw new Error(`${pack}: ${res.status}`);
+    const buf = await res.arrayBuffer();
+    if (this.dead) return;
+    const headLength = new DataView(buf).getUint32(0, true);
+    const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, headLength))) as { v: number; i: number; paired: number; pairs: number; lo: [number, number, number]; size: number; bytes: [number, number, number]; pieces: Loaded["pieces"] };
+    let at = 4 + headLength;
+    const next = (n: number) => new Uint8Array(buf, (at += n) - n, n);
+    const pos = new Uint16Array(head.v * 4);
+    const att = new Uint8Array(head.v * 4);
+    const idx = new Uint32Array(head.i);
+    MeshoptDecoder.decodeVertexBuffer(new Uint8Array(pos.buffer), head.v, 8, next(head.bytes[0]));
+    MeshoptDecoder.decodeVertexBuffer(att, head.v, 4, next(head.bytes[1]));
+    MeshoptDecoder.decodeIndexBuffer(new Uint8Array(idx.buffer), head.i, 4, next(head.bytes[2]));
+
+    const n = head.pieces.length;
+    const table = new Uint8Array(n * 4);
+    head.pieces.forEach(([s, role, rig], i) => {
+      const own = pack === "brain" ? BRAIN.findIndex(([test]) => test.test(structures[s]!.id)) : -1;
+      table.set([own < 0 ? KINDS.indexOf(structures[s]!.kind) : KINDS.length + own, role, rig, 255], i * 4);
+    });
+    const tableTexture = new DataTexture(table, n, 1, RGBAFormat, UnsignedByteType);
+    const texture = new DataTexture(new Uint8Array(n * 4), n, 1, RGBAFormat, UnsignedByteType);
+    for (const t of [tableTexture, texture]) {
+      t.magFilter = t.minFilter = NearestFilter;
+      t.needsUpdate = true;
+    }
+    this.state.set(pack, { now: new Float32Array(n * 4), to: new Float32Array(n * 4), texture });
+    const lo = new Vector3(...head.lo);
+    const starts = new Uint32Array(n + 1).fill(idx.length);
+    for (let i = idx.length - 3; i >= 0; i -= 3) starts[pos[idx[i]! * 4 + 3]!] = i;
+    for (let i = n - 1; i >= 0; i--) if (starts[i]! > starts[i + 1]!) starts[i] = starts[i + 1]!;
+    this.loaded.set(pack, { pack, pieces: head.pieces, pos, lo, size: head.size, idx, starts, pairs: head.pairs });
+
+    const geometry = new BufferGeometry();
+    geometry.setAttribute("aPos", new BufferAttribute(pos, 4));
+    geometry.setAttribute("aAtt", new BufferAttribute(att, 4, true));
+    for (const side of [1, -1] as const)
+      for (const ghosts of [0, 1]) {
+        if (side < 0 && !head.paired) continue;
+        const own = { uState: { value: texture }, uTable: { value: tableTexture }, uLo: { value: lo }, uSize: { value: head.size }, uSide: { value: side }, uPairs: { value: head.pairs }, uGhosts: { value: ghosts } };
+        const m = new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, uniforms: { ...this.shared, ...own }, side: ghosts ? FrontSide : DoubleSide, transparent: !!ghosts, premultipliedAlpha: true, depthWrite: !ghosts });
+        this.materials.push(m);
+        const own_ = new BufferGeometry();
+        own_.setAttribute("aPos", geometry.getAttribute("aPos"));
+        own_.setAttribute("aAtt", geometry.getAttribute("aAtt"));
+        const mesh = new Mesh(own_, m);
+        mesh.frustumCulled = false;
+        mesh.scale.x = side; // Only so that three.js knows which way round the triangles go.
+        mesh.renderOrder = ghosts;
+        mesh.userData = { ghosts, pack, side, pick: ghosts ? null : new ShaderMaterial({ glslVersion: GLSL3, vertexShader: PICK_VERTEX, fragmentShader: PICK, uniforms: { ...this.shared, ...own, uPack: { value: ORDER.indexOf(pack) } }, side: DoubleSide }) };
+        this.parts.add(mesh);
+      }
+    this.applyLook(pack, true);
+    this.wake();
+  }
+
+  /** For still pictures: whatever is pushed back is see-through rather than mixed with the page. */
+  glass() {
+    this.shared.uGlass!.value = 1;
+  }
+
+  /** Takes away the nearer half of anything that comes in pairs, to show the inner surface of the other. */
+  /** Moves both arms and legs together, for a body sitting or lying down. */
+  both(on: boolean) {
+    this.shared.uBoth!.value = on ? 1 : 0;
+  }
+
+  halve(on: boolean) {
+    this.shared.uHalf!.value = on ? 1 : 0;
+    this.wake();
+  }
+
+  has(pack: Pack) {
+    return this.loaded.has(pack);
+  }
+
+  /** Changes how everything is drawn. It eases from one to the next unless motion is turned down. */
+  setLook(look: (s: Structure, role: Role, pack: Pack) => Look, now = false) {
+    this.look = look;
+    for (const pack of this.loaded.keys()) this.applyLook(pack, now || this.reduced);
+    this.wake();
+  }
+
+  private applyLook(pack: Pack, now: boolean) {
+    const { pieces } = this.loaded.get(pack)!;
+    const st = this.state.get(pack)!;
+    const memo = new Map<number, Look>();
+    pieces.forEach(([s, role], i) => {
+      const key = s * 3 + role;
+      let l = memo.get(key);
+      if (!l) memo.set(key, (l = this.look(structures[s]!, role, pack)));
+      st.to.set([l.solid, l.ghost ?? 0, l.glow ?? 0, l.faint ?? 0], i * 4);
+    });
+    if (now) st.now.set(st.to);
+    this.upload(st);
+    this.gather(pack);
+  }
+
+  /** Lists only the pieces that will be seen, so a peeled layer costs a phone nothing to draw. */
+  private gather(pack: Pack) {
+    const { idx, starts, pairs } = this.loaded.get(pack)!;
+    const { now, to } = this.state.get(pack)!;
+    for (const mesh of this.parts.children as Mesh[]) {
+      if (mesh.userData.pack !== pack) continue;
+      const k = mesh.userData.ghosts ? 1 : 0;
+      const last = mesh.userData.side < 0 ? pairs : starts.length - 1;
+      const show: number[] = [];
+      let n = 0;
+      for (let i = 0; i < last; i++) if (now[i * 4 + k]! > 0 || to[i * 4 + k]! > 0) {
+        show.push(i);
+        n += starts[i + 1]! - starts[i]!;
+      }
+      mesh.userData.empty = !n;
+      mesh.visible = n > 0;
+      if (!n) continue;
+      let index = mesh.geometry.getIndex();
+      if (!index || index.count < n) mesh.geometry.setIndex((index = new BufferAttribute(new Uint32Array(k ? n : last === pairs ? starts[pairs]! : idx.length), 1)));
+      let at = 0;
+      for (const i of show) {
+        index.array.set(idx.subarray(starts[i]!, starts[i + 1]!), at);
+        at += starts[i + 1]! - starts[i]!;
+      }
+      index.clearUpdateRanges();
+      index.addUpdateRange(0, n);
+      index.needsUpdate = true;
+      mesh.geometry.setDrawRange(0, n);
+    }
+  }
+
+  private upload(st: { now: Float32Array; texture: DataTexture }) {
+    const d = st.texture.image.data as Uint8Array;
+    for (let i = 0; i < d.length; i++) d[i] = Math.round(st.now[i]! * 255);
+    st.texture.needsUpdate = true;
+  }
+
+  resize(width: number, height: number, pad: Pad) {
+    this.width = width;
+    this.height = height;
+    this.pad = pad;
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2.5));
+    this.renderer.setSize(width, height, false);
+    this.wake();
+  }
+
+  /** Flies to a view, along a path that eases off at both ends. */
+  fly(to: View, ms = 900) {
+    // Go round the short way.
+    const az = this.view.az + ((((to.az - this.view.az) % 360) + 540) % 360) - 180;
+    this.spin = { az: 0, el: 0 };
+    this.goal = { ...to, az };
+    if (this.reduced || ms <= 0) {
+      this.view = { ...this.goal };
+      this.flight = null;
+    } else this.flight = { from: { ...this.view }, to: this.goal, start: performance.now(), ms };
+    this.wake();
+  }
+
+  get where(): View {
+    return { ...this.goal };
+  }
+
+  turn(az: number, el: number) {
+    this.flight = null;
+    this.goal.az += az;
+    this.goal.el = Math.max(-80, Math.min(85, this.goal.el + el));
+    if (this.reduced) this.view = { ...this.goal, at: [...this.goal.at] };
+    this.wake();
+  }
+
+  zoom(by: number, x = this.width / 2, y = this.height / 2) {
+    this.flight = null;
+    const before = this.under(x, y);
+    this.goal.r = Math.max(0.018, Math.min(1.15, this.goal.r * by));
+    const after = this.under(x, y);
+    this.shift(before.sub(after));
+    this.wake();
+  }
+
+  private pan(dx: number, dy: number) {
+    const k = this.scale();
+    const { right, up } = this.axes();
+    this.shift(right.multiplyScalar(-dx * k).add(up.multiplyScalar(dy * k)));
+  }
+
+  private shift(v: Vector3) {
+    this.goal.at = [this.goal.at[0] + v.x, this.goal.at[1] + v.y, this.goal.at[2] + v.z];
+    const [x, y, z] = this.goal.at;
+    this.goal.at = [Math.max(-0.4, Math.min(0.4, x)), Math.max(-0.02, Math.min(1.75, y)), Math.max(-0.25, Math.min(0.3, z))];
+    this.wake();
+  }
+
+  /** Metres to a pixel at the point being looked at. */
+  private scale() {
+    return (2 * this.goal.r) / this.across(this.goal);
+  }
+
+  /** Pixels the circle in view should take up. */
+  private across(v: View) {
+    const w = Math.max(80, this.width - this.pad.left - this.pad.right);
+    const h = Math.max(80, this.height - this.pad.top - this.pad.bottom);
+    return Math.min(w / (v.wide ?? 1), h);
+  }
+
+  private axes() {
+    const [a, e] = [this.goal.az * rad, this.goal.el * rad];
+    const out = new Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    const right = new Vector3(Math.cos(a), 0, -Math.sin(a));
+    return { out, right, up: out.clone().cross(right) };
+  }
+
+  /** The point in the plane being looked at that is under a pixel. */
+  private under(x: number, y: number) {
+    const k = this.scale();
+    const { right, up } = this.axes();
+    const cx = (this.width + this.pad.left - this.pad.right) / 2;
+    const cy = (this.height + this.pad.top - this.pad.bottom) / 2;
+    return new Vector3(...this.goal.at).add(right.multiplyScalar((x - cx) * k)).add(up.multiplyScalar(-(y - cy) * k));
+  }
+
+  private aim(v: View) {
+    this.shared.uFat!.value = Math.min(0.0032, v.r * 0.0075);
+    const tall = (2 * v.r * this.height) / this.across(v);
+    const dist = tall / 2 / Math.tan((FOV * rad) / 2);
+    const [a, e] = [v.az * rad, v.el * rad];
+    const c = this.camera;
+    c.aspect = this.width / this.height;
+    c.near = Math.max(0.02, dist - 1.4);
+    c.far = dist + 1.6;
+    c.position.set(v.at[0] + dist * Math.sin(a) * Math.cos(e), v.at[1] + dist * Math.sin(e), v.at[2] + dist * Math.cos(a) * Math.cos(e));
+    c.lookAt(...v.at);
+    c.setViewOffset(this.width, this.height, (this.pad.right - this.pad.left) / 2, (this.pad.bottom - this.pad.top) / 2, this.width, this.height);
+    c.updateMatrixWorld();
+  }
+
+  /** Where a point of the model lands on the canvas. */
+  project(p: readonly [number, number, number], rig = 0): [number, number] {
+    const v = new Vector3(...p).applyMatrix4((this.shared.uRig!.value as Matrix4[])[rig]!);
+    if (rig < 6 || rig > 9) bend(v, this.pose);
+    v.project(this.camera);
+    return [((v.x + 1) / 2) * this.width, ((1 - v.y) / 2) * this.height];
+  }
+
+  /* ---------- drawing ---------- */
+
+  private dead = false;
+  wake() {
+    if (!this.frame && !this.dead) this.frame = requestAnimationFrame(this.draw);
+  }
+
+  private draw = (t: number) => {
+    this.frame = 0;
+    if (this.dead) return;
+    const dt = Math.min(0.05, this.last ? (t - this.last) / 1000 : 0.016);
+    this.last = t;
+    let busy = false;
+
+    if (this.flight) {
+      const f = this.flight;
+      const k = Math.min(1, Math.max(0, (performance.now() - f.start) / f.ms));
+      const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+      const mix = (a: number, b: number) => a + (b - a) * e;
+      const far = Math.hypot(f.to.at[0] - f.from.at[0], f.to.at[1] - f.from.at[1], f.to.at[2] - f.from.at[2]);
+      // Pull back a little on the way when going a long distance, so it reads as travel and not a slide.
+      const lift = 1 + Math.sin(Math.PI * k) * Math.min(0.5, far * 0.7);
+      this.view = { at: [0, 1, 2].map((i) => mix(f.from.at[i]!, f.to.at[i]!)) as View["at"], r: Math.exp(mix(Math.log(f.from.r), Math.log(f.to.r))) * lift, az: mix(f.from.az, f.to.az), el: mix(f.from.el, f.to.el), wide: mix(f.from.wide ?? 1, f.to.wide ?? 1) };
+      if (k >= 1) {
+        this.flight = null;
+        this.view = { ...f.to };
+      } else busy = true;
+    } else {
+      if (Math.abs(this.spin.az) + Math.abs(this.spin.el) > 2) {
+        this.goal.az += this.spin.az * dt;
+        this.goal.el = Math.max(-80, Math.min(85, this.goal.el + this.spin.el * dt));
+        const slow = Math.exp(-dt * 4.2);
+        this.spin.az *= slow;
+        this.spin.el *= slow;
+        busy = true;
+      }
+      const k = 1 - Math.exp(-dt * 18);
+      const v = this.view;
+      const g = this.goal;
+      const near = (a: number, b: number) => a + (b - a) * k;
+      const next: View = { at: [near(v.at[0], g.at[0]), near(v.at[1], g.at[1]), near(v.at[2], g.at[2])], r: near(v.r, g.r), az: near(v.az, g.az), el: near(v.el, g.el), wide: g.wide };
+      const left = Math.abs(next.az - g.az) + Math.abs(next.el - g.el) + 100 * (Math.abs(next.r - g.r) / g.r) + (300 * Math.hypot(next.at[0] - g.at[0], next.at[1] - g.at[1], next.at[2] - g.at[2])) / g.r;
+      if (left > 0.05) busy = true;
+      this.view = left > 0.05 ? next : { ...g, at: [...g.at] };
+    }
+
+    for (const [pack, st] of this.state) {
+      let changed = false;
+      let left = false;
+      for (let i = 0; i < st.now.length; i++) {
+        const d = st.to[i]! - st.now[i]!;
+        if (!d) continue;
+        changed = true;
+        st.now[i] = Math.abs(d) < 0.012 ? st.to[i]! : st.now[i]! + d * (1 - Math.exp(-dt * 9));
+        left ||= st.now[i] !== st.to[i];
+      }
+      if (changed) {
+        this.upload(st);
+        if (!left) this.gather(pack);
+        busy = true;
+      }
+    }
+
+    if (this.moving) {
+      const m = this.moving;
+      const beat = (performance.now() - m.start) / 1000;
+      const phase = this.reduced ? 1 : (beat % 3.6) / 3.6;
+      // Contract, hold, let go slowly.
+      const ease = (x: number) => x * x * (3 - 2 * x);
+      const k = this.hold ?? (this.reduced ? 1 : m.loop ? phase : phase < 0.12 ? 0 : phase < 0.45 ? ease((phase - 0.12) / 0.33) : phase < 0.62 ? 1 : 1 - ease((phase - 0.62) / 0.38));
+      this.setPose(m.pose(k));
+      this.drawStrands(m.strands, k);
+      this.onPlay(k);
+      if (!this.reduced && this.hold === null) busy = true;
+    }
+
+    this.aim(this.view);
+    const began = performance.now();
+    this.renderer.render(this.scene, this.camera);
+    this.onMove();
+    // A phone that can't keep up gets fewer pixels, not fewer frames.
+    if (busy && dt > 0.03 && began) this.slow++;
+    else this.slow = Math.max(0, this.slow - 1);
+    if (this.slow > 24 && this.renderer.getPixelRatio() > 1.25) {
+      this.slow = 0;
+      this.renderer.setPixelRatio(this.renderer.getPixelRatio() * 0.75);
+      this.renderer.setSize(this.width, this.height, false);
+    }
+    if (busy) this.wake();
+    else {
+      this.last = 0;
+      this.onRest();
+    }
+  };
+
+  private setPose(p: Pose) {
+    this.pose = p;
+    this.shared.uRig!.value = rigs(p);
+    this.shared.uSpine!.value = new Vector3((p.spineX ?? 0) * rad, (p.spineY ?? 0) * rad, (p.spineZ ?? 0) * rad);
+  }
+
+  /* ---------- showing what a muscle does ---------- */
+
+  /** Bends the joint the way the muscle does, with its line of pull drawn from its origin to its insertion. */
+  play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; loop?: boolean } | null) {
+    this.hold = null;
+    if (this.strands) {
+      this.scene.remove(this.strands);
+      this.strands.geometry.dispose();
+      this.strands = null;
+    }
+    if (!move) {
+      this.moving = null;
+      this.setPose({});
+      this.wake();
+      return;
+    }
+    const named: Move | null = typeof move === "string" ? MOVES[move] : null;
+    const pose = typeof move === "string" ? (k: number) => mixPose(named!.from ?? {}, named!.to, k) : move.pose;
+    this.moving = { pose, loop: typeof move !== "string" && !!move.loop, start: performance.now(), strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
+    this.wake();
+  }
+
+  /** Points on the model belonging to one role of a structure, with the bone group each rides on. */
+  private points(id: string, role: Role): { p: Vector3; rig: number }[] {
+    const b = this.loaded.get("body");
+    if (!b) return [];
+    const want = new Map(b.pieces.flatMap(([s, r, rig], i) => (structures[s]!.id === id && r === role ? [[i, rig] as const] : [])));
+    const out: { p: Vector3; rig: number }[] = [];
+    if (!want.size) return out;
+    for (let i = 0; i < b.pos.length; i += 4) {
+      const rig = want.get(b.pos[i + 3]!);
+      if (rig !== undefined) out.push({ p: new Vector3(b.pos[i]!, b.pos[i + 1]!, b.pos[i + 2]!).multiplyScalar(b.size / 65535).add(b.lo), rig });
+    }
+    return out;
+  }
+
+  /** Where a muscle starts and ends, for the words Origin and Insertion. */
+  attachment(id: string, role: 1 | 2): { at: [number, number, number]; rig: number } | null {
+    const pts = this.points(id, role);
+    if (!pts.length) return null;
+    const mid = pts.reduce((s, x) => s.add(x.p), new Vector3()).divideScalar(pts.length);
+    const best = pts.reduce((a, x) => (x.p.distanceToSquared(mid) < a.p.distanceToSquared(mid) ? x : a));
+    return { at: [best.p.x, best.p.y, best.p.z], rig: best.rig };
+  }
+
+  private makeStrands(id: string, most: number): Strand[] {
+    const from = this.points(id, 1);
+    const to = this.points(id, 2);
+    const belly = this.points(id, 0);
+    if (!from.length || !to.length || !belly.length) return [];
+    // Spread over the attachment, each as far as possible from those already chosen.
+    const spread = (pts: { p: Vector3; rig: number }[], n: number) => {
+      const mid = pts.reduce((s, x) => s.add(x.p), new Vector3()).divideScalar(pts.length);
+      const out = [pts.reduce((a, x) => (x.p.distanceToSquared(mid) < a.p.distanceToSquared(mid) ? x : a))];
+      while (out.length < n) {
+        let [best, far] = [pts[0]!, -1];
+        for (const x of pts) {
+          const d = Math.min(...out.map((o) => o.p.distanceToSquared(x.p)));
+          if (d > far) [best, far] = [x, d];
+        }
+        if (far < 0.004 ** 2) break;
+        out.push(best);
+      }
+      return out;
+    };
+    const starts = spread(from, most);
+    const ends = spread(to, 5);
+    const used = new Map<unknown, number>();
+    return starts.map((s) => {
+      const end = ends.reduce((a, x) => (x.p.distanceTo(s.p) + 0.012 * (used.get(x) ?? 0) < a.p.distanceTo(s.p) + 0.012 * (used.get(a) ?? 0) ? x : a));
+      used.set(end, (used.get(end) ?? 0) + 1);
+      const via = [1 / 3, 2 / 3].map((t) => {
+        const m = s.p.clone().lerp(end.p, t);
+        const near = belly.reduce((a, x) => (x.p.distanceToSquared(m) < a.p.distanceToSquared(m) ? x : a));
+        // The belly goes with the bone it lies against, so it stays on the right side of a joint as it bends.
+        return { p: near.p.clone(), rig: this.nearestBone(near.p, between(s.rig, end.rig)) };
+      });
+      return { a: s.p, ra: s.rig, b: end.p, rb: end.rig, via, rest: s.p.distanceTo(end.p) };
+    });
+  }
+
+  private nearestBone(p: Vector3, rigs: Set<number>): number {
+    const b = this.loaded.get("body")!;
+    const rig = b.pieces.map(([s, role, r]) => (!role && structures[s]!.kind === "bone" && rigs.has(r) ? r : -1));
+    const k = b.size / 65535;
+    let [best, near] = [[...rigs][0]!, Infinity];
+    for (let i = 0; i < b.pos.length; i += 4) {
+      const r = rig[b.pos[i + 3]!]!;
+      if (r < 0) continue;
+      const d = (b.pos[i]! * k + b.lo.x - p.x) ** 2 + (b.pos[i + 1]! * k + b.lo.y - p.y) ** 2 + (b.pos[i + 2]! * k + b.lo.z - p.z) ** 2;
+      if (d < near) [best, near] = [r, d];
+    }
+    return best;
+  }
+
+  private place(p: Vector3, rig: number) {
+    const v = p.clone().applyMatrix4((this.shared.uRig!.value as Matrix4[])[rig]!);
+    return rig < 6 || rig > 9 ? bend(v, this.pose) : v;
+  }
+
+  private drawStrands(list: Strand[], tight: number) {
+    if (!list.length) return;
+    const RINGS = 20;
+    const SIDES = 6;
+    if (!this.strands) {
+      const g = new BufferGeometry();
+      const n = list.length * (RINGS + 1) * SIDES;
+      g.setAttribute("position", new BufferAttribute(new Float32Array(n * 3), 3));
+      g.setAttribute("normal", new BufferAttribute(new Float32Array(n * 3), 3));
+      g.setAttribute("along", new BufferAttribute(new Float32Array(n), 1));
+      const ix: number[] = [];
+      list.forEach((_, s) => {
+        const o = s * (RINGS + 1) * SIDES;
+        for (let r = 0; r < RINGS; r++) for (let k = 0; k < SIDES; k++) {
+          const [a, b] = [o + r * SIDES + k, o + r * SIDES + ((k + 1) % SIDES)];
+          ix.push(a, b, a + SIDES, b, b + SIDES, a + SIDES);
+        }
+      });
+      g.setIndex(ix);
+      const m = new ShaderMaterial({
+        glslVersion: GLSL3,
+        side: DoubleSide,
+        uniforms: { ...this.shared },
+        vertexShader: "in float along; out vec3 vN; out float vA; void main() { vN = normalMatrix * normal; vA = along; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: `precision highp float; uniform vec3 uKind[${COLOURS}]; uniform vec3 uShade[${COLOURS}]; in vec3 vN; in float vA; out vec4 color;
+          void main() { vec3 n = normalize(vN); float l = smoothstep(-0.6, 1.0, dot(n, normalize(vec3(-0.45, 0.72, 0.62)))); float t = smoothstep(0.2, 0.08, min(vA, 1.0 - vA)); color = vec4(mix(mix(uShade[1], uKind[1], l), mix(uShade[2], uKind[2], l), t), 1.0); }`,
+      });
+      this.strands = new Mesh(g, m);
+      this.strands.frustumCulled = false;
+      this.scene.add(this.strands);
+    }
+    const g = this.strands.geometry;
+    const pos = g.getAttribute("position").array as Float32Array;
+    const nor = g.getAttribute("normal").array as Float32Array;
+    const alo = g.getAttribute("along").array as Float32Array;
+    let w = 0;
+    let q = 0;
+    for (const s of list) {
+      const a = this.place(s.a, s.ra);
+      const b = this.place(s.b, s.rb);
+      const v1 = this.place(s.via[0]!.p, s.via[0]!.rig);
+      const v2 = this.place(s.via[1]!.p, s.via[1]!.rig);
+      // The cubic that passes through both of the points on the muscle's belly.
+      const c1 = a.clone().multiplyScalar(-5 / 6).add(v1.clone().multiplyScalar(3)).add(v2.clone().multiplyScalar(-1.5)).add(b.clone().multiplyScalar(1 / 3));
+      const c2 = a.clone().multiplyScalar(1 / 3).add(v1.clone().multiplyScalar(-1.5)).add(v2.clone().multiplyScalar(3)).add(b.clone().multiplyScalar(-5 / 6));
+      const at = (t: number) => {
+        const u = 1 - t;
+        return a.clone().multiplyScalar(u ** 3).add(c1.clone().multiplyScalar(3 * u * u * t)).add(c2.clone().multiplyScalar(3 * u * t * t)).add(b.clone().multiplyScalar(t ** 3));
+      };
+      const thick = Math.min(0.0042, 0.0016 + s.rest * 0.011);
+      for (let r = 0; r <= RINGS; r++) {
+        const t = r / RINGS;
+        const p = at(t);
+        const d = at(Math.min(1, t + 0.02)).sub(at(Math.max(0, t - 0.02))).normalize();
+        const x = new Vector3(0.3, 0.2, 1).cross(d).normalize();
+        const y = d.clone().cross(x);
+        const radius = thick * (0.42 + Math.sin(Math.PI * t) * (0.6 + 0.55 * tight));
+        for (let k = 0; k < SIDES; k++) {
+          const ang = (k / SIDES) * Math.PI * 2;
+          const o = x.clone().multiplyScalar(Math.cos(ang)).add(y.clone().multiplyScalar(Math.sin(ang)));
+          nor.set([o.x, o.y, o.z], w);
+          pos.set([p.x + o.x * radius, p.y + o.y * radius, p.z + o.z * radius], w);
+          alo[q++] = t;
+          w += 3;
+        }
+      }
+    }
+    for (const k of ["position", "normal", "along"]) g.getAttribute(k).needsUpdate = true;
+  }
+
+  /* ---------- finding things ---------- */
+
+  private read(x: number, y: number, w: number, h: number, scale: number): Uint8Array {
+    const [tw, th] = [Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))];
+    this.target.setSize(tw, th);
+    this.aim(this.view);
+    const c = this.camera;
+    const [ox, oy] = [(this.pad.right - this.pad.left) / 2, (this.pad.bottom - this.pad.top) / 2];
+    c.setViewOffset(this.width, this.height, ox + x, oy + y, w, h);
+    const kept = this.parts.children.map((m) => (m as Mesh).material);
+    const strands = this.strands?.visible;
+    if (this.strands) this.strands.visible = false;
+    const r = this.renderer;
+    r.setRenderTarget(this.target);
+    r.clear();
+    const out = new Uint8Array(tw * th * 4);
+    for (const m of this.parts.children as Mesh[]) {
+      m.visible = !m.userData.ghosts && !m.userData.empty;
+      if (m.userData.pick) m.material = m.userData.pick as ShaderMaterial;
+    }
+    r.render(this.scene, c);
+    r.readRenderTargetPixels(this.target, 0, 0, tw, th, out);
+    r.setRenderTarget(null);
+    (this.parts.children as Mesh[]).forEach((m, i) => {
+      m.visible = !m.userData.empty;
+      m.material = kept[i]!;
+    });
+    if (this.strands) this.strands.visible = !!strands;
+    this.aim(this.view);
+    return out;
+  }
+
+  private who(d: Uint8Array, i: number): Structure | null {
+    if (!d[i + 3]) return null;
+    const piece = d[i]! + (d[i + 1]! & 7) * 256 - 1;
+    const pack = ORDER[d[i + 1]! >> 3]!;
+    const p = this.loaded.get(pack)?.pieces[piece];
+    return p ? structures[p[0]]! : null;
+  }
+
+  /** The structure under a finger. If it just misses, the nearest one within a few pixels. */
+  pick(x: number, y: number, reach = 9): Structure | null {
+    const w = reach * 2 + 1;
+    const d = this.read(x - reach, y - reach, w, w, 1);
+    let best: Structure | null = null;
+    let near = Infinity;
+    for (let j = 0; j < w; j++)
+      for (let i = 0; i < w; i++) {
+        const dist = (i - reach) ** 2 + (j - reach) ** 2;
+        if (dist >= near || dist > reach * reach) continue;
+        const s = this.who(d, (j * w + i) * 4);
+        if (s) [best, near] = [s, dist];
+      }
+    return best;
+  }
+
+  /** Every structure that can be seen, with a point well inside the largest patch of it. Labels point here, so they can't miss. */
+  spots(): Spot[] {
+    const scale = Math.min(1, 260 / Math.max(this.width, this.height));
+    const d = this.read(0, 0, this.width, this.height, scale);
+    const [w, h] = [Math.max(1, Math.round(this.width * scale)), Math.max(1, Math.round(this.height * scale))];
+    const ids = new Int32Array(w * h).fill(-1);
+    const names: Structure[] = [];
+    const seen = new Map<string, number>();
+    for (let i = 0; i < w * h; i++) {
+      const s = this.who(d, i * 4);
+      if (!s) continue;
+      let n = seen.get(s.id);
+      if (n === undefined) {
+        seen.set(s.id, (n = names.length));
+        names.push(s);
+      }
+      ids[i] = n;
+    }
+    // How far each pixel is from the edge of its own structure, in two sweeps. The deepest one is the best place to point.
+    const deep = new Uint16Array(w * h);
+    const at = (x: number, y: number, id: number) => (x < 0 || y < 0 || x >= w || y >= h || ids[y * w + x] !== id ? 0 : deep[y * w + x]!);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const id = ids[y * w + x]!;
+      if (id >= 0) deep[y * w + x] = 1 + Math.min(at(x - 1, y, id), at(x, y - 1, id), at(x - 1, y - 1, id), at(x + 1, y - 1, id));
+    }
+    const best = names.map(() => ({ d: 0, i: 0, n: 0, off: 0 }));
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x;
+      const id = ids[i]!;
+      if (id < 0) continue;
+      deep[i] = Math.min(deep[i]!, 1 + Math.min(at(x + 1, y, id), at(x, y + 1, id), at(x + 1, y + 1, id), at(x - 1, y + 1, id)));
+      const b = best[id]!;
+      b.n++;
+      const off = (x - w / 2) ** 2 + (y - h / 2) ** 2;
+      // Something thin is equally deep all along, so the point nearest the middle wins.
+      if (deep[i]! > b.d || (deep[i] === b.d && off < b.off)) [b.d, b.i, b.off] = [deep[i]!, i, off];
+    }
+    // The picture was read from the bottom up.
+    return best.map((b, n) => ({ id: names[n]!.id, x: ((b.i % w) + 0.5) / scale, y: this.height - (Math.floor(b.i / w) + 0.5) / scale, size: b.n / (w * h) }));
+  }
+
+  /* ---------- hands and keys ---------- */
+
+  onTap: (x: number, y: number) => void = () => {};
+  onHover: (x: number, y: number) => void = () => {};
+  private listeners: [string, (e: never) => void][] = [];
+  private touch() {
+    const down = new Map<number, Vector2>();
+    let moved = 0;
+    let when = 0;
+    let last = 0;
+    const on = <K extends keyof HTMLElementEventMap>(name: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+      this.canvas.addEventListener(name, fn, { passive: false });
+      this.listeners.push([name, fn as (e: never) => void]);
+    };
+    const local = (e: { clientX: number; clientY: number }) => {
+      const b = this.canvas.getBoundingClientRect();
+      return new Vector2(e.clientX - b.x, e.clientY - b.y);
+    };
+    on("pointerdown", (e) => {
+      this.canvas.setPointerCapture(e.pointerId);
+      down.set(e.pointerId, local(e));
+      if (down.size === 1) [moved, when] = [0, e.timeStamp];
+      else moved = 99;
+      this.spin = { az: 0, el: 0 };
+    });
+    on("pointermove", (e) => {
+      const was = down.get(e.pointerId);
+      const p = local(e);
+      if (!was) {
+        if (e.pointerType === "mouse") this.onHover(p.x, p.y);
+        return;
+      }
+      const [dx, dy] = [p.x - was.x, p.y - was.y];
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved < 7) return;
+      if (down.size === 1) {
+        if (e.shiftKey || e.buttons === 2) this.pan(dx, dy);
+        else {
+          this.turn(-dx * 0.42, dy * 0.34);
+          const dt = Math.max(8, e.timeStamp - last) / 1000;
+          this.spin = this.reduced ? { az: 0, el: 0 } : { az: (-dx * 0.42) / dt / 2 + this.spin.az / 2, el: 0 };
+        }
+      } else if (down.size === 2) {
+        const other = [...down].find(([id]) => id !== e.pointerId)![1];
+        const mid = p.clone().add(other).multiplyScalar(0.5);
+        this.zoom(was.distanceTo(other) / Math.max(20, p.distanceTo(other)), mid.x, mid.y);
+        this.pan(dx / 2, dy / 2);
+      }
+      last = e.timeStamp;
+      down.set(e.pointerId, p);
+    });
+    const up = (e: PointerEvent) => {
+      const p = down.get(e.pointerId);
+      down.delete(e.pointerId);
+      if (!p) return;
+      if (e.timeStamp - last > 60) this.spin = { az: 0, el: 0 };
+      if (e.type === "pointerup" && moved < 7 && e.timeStamp - when < 600 && !down.size) this.onTap(p.x, p.y);
+      this.wake();
+    };
+    on("pointerup", up);
+    on("pointercancel", up);
+    on("contextmenu", (e) => e.preventDefault());
+    on("wheel", (e) => {
+      if (this.inPage && !e.ctrlKey) return;
+      e.preventDefault();
+      const p = local(e);
+      this.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)), p.x, p.y);
+    });
+  }
+
+  dispose() {
+    this.dead = true;
+    cancelAnimationFrame(this.frame);
+    for (const [n, fn] of this.listeners) this.canvas.removeEventListener(n, fn as EventListener);
+    this.parts.traverse((m) => m instanceof Mesh && (m.geometry.dispose(), (m.material as ShaderMaterial).dispose()));
+    for (const s of this.state.values()) s.texture.dispose();
+    this.target.dispose();
+    this.renderer.dispose();
+  }
+}
+
+interface Strand {
+  a: Vector3;
+  ra: number;
+  b: Vector3;
+  rb: number;
+  via: { p: Vector3; rig: number }[];
+  rest: number;
+}
+
+/** Colours are mixed as they'll be seen, so they skip three.js's conversion. */
+function rgb(hex: string) {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const c = new Color();
+  c.r = ((n >> 16) & 255) / 255;
+  c.g = ((n >> 8) & 255) / 255;
+  c.b = (n & 255) / 255;
+  return c;
+}

@@ -1,0 +1,31 @@
+import data from "./structures.json";
+
+export type Pack = "body" | "nerves" | "vessels" | "heart" | "lungs" | "brain";
+export type Kind = "bone" | "muscle" | "tendon" | "cartilage" | "ligament" | "nerve" | "artery" | "vein" | "lung" | "airway" | "valve";
+
+/** One named part of the 3D model. The name and shape come from the same labelled source. */
+export interface Structure {
+  /** The id of the card about it, or one of its own beginning with "s:". */
+  id: string;
+  name: string;
+  kind: Kind;
+  /** 1 is just under the skin, 3 is against the bone, 4 is bone and joint. */
+  layer: 1 | 2 | 3 | 4;
+  /** Centre and size, in metres, in each file it appears in. */
+  at: Partial<Record<Pack, [x: number, y: number, z: number, r: number]>>;
+}
+/** A named point on a bone. */
+export interface Landmark {
+  id: string;
+  name: string;
+  at: [number, number, number];
+  n: [number, number, number];
+}
+
+export const structures = data.structures as unknown as Structure[];
+export const landmarks = data.landmarks as unknown as Landmark[];
+export const structureById = new Map(structures.map((s) => [s.id, s]));
+export const landmarkById = new Map(landmarks.map((l) => [l.id, l]));
+const files = data.files as unknown as Record<Pack, [name: string, bytes: number]>;
+export const packUrl = (p: Pack) => `${import.meta.env.BASE_URL}atlas/${files[p][0]}`;
+export const packs = Object.keys(files) as Pack[];

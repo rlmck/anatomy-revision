@@ -1,0 +1,364 @@
+// Every still picture the app shows, and how to take it. The same viewer draws them as draws the live atlas.
+import { boneOf, NERVES, onBody, partsOf, type Place, PLACES, placeById, placeOf } from "../../src/atlas/anatomy";
+import { look, skeleton, type Mode, type Show } from "../../src/atlas/looks";
+import { MOTIONS, poseAt } from "../../src/atlas/motions";
+import type { Pose } from "../../src/atlas/moves";
+import { MARK_CLEAR, viewOf, viewOfMark, WHOLE } from "../../src/atlas/stage";
+import { landmarkById, landmarks, packs, type Pack, type Structure, structureById, structures } from "../../src/atlas/structures";
+import { BoxGeometry, ConeGeometry, CylinderGeometry, Quaternion, SphereGeometry, Vector3, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, type Scene as World } from "three";
+import { type Look, type Role, type View, Viewer } from "../../src/atlas/viewer";
+import { cards } from "../../src/content";
+
+type Sheet = "sagittal" | "midsagittal" | "frontal" | "transverse";
+type P3 = [number, number, number];
+type Mark = { kind: "arrow" | "rod"; from: P3; to: P3 } | { kind: "dot" | "patch"; at: P3; r?: number } | { kind: "couch"; at: P3; size: P3 };
+export interface Scene {
+  id: string;
+  w: number;
+  h: number;
+  view: View;
+  look: (s: Structure, role: Role, pack: Pack) => Look;
+  halve?: boolean;
+  pose?: Pose;
+  /** Ids whose place in the picture is wanted. */
+  find?: readonly string[];
+  /** A point on the model whose place is wanted. */
+  mark?: [number, number, number];
+  /** Also save which structure is at each point, for tapping and filling in. */
+  map?: boolean;
+  /** Sheets of colour drawn through the body, for the planes. */
+  sheets?: Sheet[];
+  /** Arrows, rods, dots and patches drawn over the body to show an idea. */
+  marks?: Mark[];
+  both?: boolean;
+  whole?: boolean;
+  /** Muscles drawn as strands, and how hard they're pulling. */
+  pull?: readonly string[];
+  tight?: number;
+  /** Quarter turns of the finished picture, clockwise: a body lying down. */
+  quarter?: number;
+  /** Also save where a pointer can go for every card in view. */
+  label?: boolean;
+}
+const base: Show = { place: null, layer: 1, nerves: false, vessels: false, parts: [], mode: "place", nerveIds: [] };
+const scene = (id: string, view: View, show: Partial<Show>, extra: Partial<Scene> = {}): Scene => ({ id, w: 720, h: 600, view, look: look({ ...base, ...show }), ...extra });
+const ofPlace = (p: Place): View => ({ at: p.at, r: p.r, az: p.az, el: p.el ?? 0 });
+
+/** The pictures for Label it, numbered because a name would be a clue. src/label.ts says what each one shows. */
+const LABELS: { id: string; view: View; layer: number; clear?: string[]; look: Scene["look"] }[] = [];
+const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/) => {
+  const plain = look({ ...base, place: placeById.get("shoulder")!, layer });
+  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, look: (s, role, pack) => (off.test(s.id) || /interosseous-membrane-of-forearm/.test(s.id) || (view.at[1] < 1 && s.at.body && Math.abs(s.at.body[0]) > 0.19) ? { solid: 0 } : plain(s, role, pack)) });
+};
+const SHOULDER: [number, number, number] = [-0.115, 1.335, -0.02];
+label("l1", { at: SHOULDER, r: 0.17, az: 180 }, 1);
+label("l2", { at: [-0.105, 1.355, -0.02], r: 0.15, az: 180 }, 2);
+label("l3", { at: SHOULDER, r: 0.17, az: 0 }, 1);
+label("l4", { at: [-0.13, 1.35, -0.02], r: 0.12, az: -8 }, 3, /ribs|sternum|costal|intercostal|transversus|thoracic-vert|supraspinous|ligamenta|disc|intervertebral|levatores|rotatores|multifidus|semispinalis|diaphragm|longus-col|scalenes|splenius/);
+label("l5", { at: [-0.15, 1.34, -0.02], r: 0.2, az: -90 }, 1);
+label("l6", { at: [-0.12, 1.36, -0.02], r: 0.13, az: 180 }, 4);
+label("l7", { at: [-0.11, 1.36, -0.02], r: 0.13, az: 0 }, 4);
+label("t1", { at: [-0.09, 0.7, 0], r: 0.25, az: 0 }, 1);
+label("t2", { at: [-0.09, 0.73, 0], r: 0.26, az: 180 }, 1);
+label("t3", { at: [-0.095, 0.86, 0], r: 0.13, az: 180 }, 2);
+label("t4", { at: [-0.095, 0.86, 0], r: 0.13, az: 180 }, 3);
+label("t5", { at: [-0.1, 0.75, 0], r: 0.27, az: -90 }, 1);
+label("t6", { at: [-0.08, 0.8, 0], r: 0.21, az: 0 }, 4);
+label("t7", { at: [-0.08, 0.84, 0], r: 0.17, az: 180 }, 4);
+
+/* ---------- covers and ideas ---------- */
+const bones = skeleton({});
+/** From the side, only the near limbs, so a pose isn't muddled by the far ones staying straight. */
+const V3 = (at: View["at"], r: number, az = 0, el = 0): View => ({ at, r, az, el });
+const placeScene = (id: string, place: string, view: Partial<View> = {}, show: Partial<Show> = {}) => {
+  const p = placeById.get(place)!;
+  return scene(id, { ...ofPlace(p), ...view }, { place: p, ...show });
+};
+const parted = (id: string, card: string, view: Partial<View> = {}, mode: Mode = "place") => {
+  const s = forCard(card, mode);
+  return { ...s, id, view: { ...s.view, ...view }, find: undefined, mark: undefined } as Scene;
+};
+const posed = (id: string, view: View, pose: Pose, extra: Partial<Scene> = {}): Scene => ({ id, w: 720, h: 600, view, look: bones, pose, ...extra });
+/** Lying with the knees up: the thighs rise, the shins come back down, and the soles lie flat. */
+const CROOK: Pose = { hipX: -50, knee: 105, ankle: 35 };
+const SIT: Pose = { hipX: -90 };
+/** Several structures picked out together, for an idea that isn't one part. */
+const lit = (id: string, ids: string[], view: View, extra: Partial<Scene> & { mode?: Mode; clear?: string[]; place?: string } = {}): Scene => {
+  const parts = ids.map((x) => structureById.get(x)!);
+  const { mode = "place", clear = [], place, ...rest } = extra;
+  return scene(id, view, { parts, mode, clear, layer: parts[0]!.layer, ...(place && { place: placeById.get(place)! }) }, rest);
+};
+const kind = (pack: Pack, k: string) => structures.filter((s) => s.at[pack] && s.kind === k).map((s) => s.id);
+const ideas = (): Scene[] => {
+  const torso = V3([0, 1.27, 0], 0.5, -34, 12);
+  const front = V3([0, 1.24, 0], 0.46);
+  const arm = V3([-0.17, 1.14, 0], 0.42);
+  const lying = { w: 480, h: 860, whole: true, both: true };
+  const couch = (z: number): Mark[] => [{ kind: "couch", at: [0, 0.86, z], size: [0.7, 1.9, 0.035] }];
+  const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "s:coccyx"];
+  const heart = placeById.get("heart")!;
+  const of = (id: string, card: string, view: Partial<View> = {}) => ({ ...forCard(card), id, view: { ...forCard(card).view, ...view } });
+  return [
+    posed("found:anatomical-position", V3([0, 0.86, 0], 0.95), {}, { whole: true }),
+    posed("found:supine", V3([0, 0.86, 0], 0.54, -90), {}, { ...lying, quarter: 3, marks: couch(-0.15) }),
+    posed("found:prone", V3([0, 0.86, 0], 0.54, -90), { ankle: 38 }, { ...lying, quarter: 1, marks: couch(0.165) }),
+    posed("found:side-lying", V3([0.04, 0.86, 0], 0.54, -14), { hipX: -42, knee: 62, shoulderX: -80, elbow: -15 }, { ...lying, quarter: 1, marks: [{ kind: "couch", at: [0.225, 0.86, 0.1], size: [0.03, 1.9, 0.5] }] }),
+    posed("found:long-sitting", V3([0, 1.2, 0.36], 0.72, -78, 4), SIT, { both: true, whole: true, marks: [{ kind: "couch", at: [0, 0.755, 0.4], size: [0.7, 0.035, 1.4] }] }),
+    posed("found:crook-lying", V3([0, 0.98, 0.12], 0.5, -90), CROOK, { ...lying, quarter: 3, marks: couch(-0.15) }),
+    ...(["sagittal", "midsagittal", "frontal", "transverse"] as const).map((k) => scene(`found:${k}-plane`, torso, {}, { sheets: [k] })),
+    posed("found:frontal-axis", V3([0, 0.9, 0.1], 0.5, -48, 8), { hipX: -62, knee: 30 }, { marks: [{ kind: "rod", from: [-0.34, 0.86, 0], to: [0.3, 0.86, 0] }] }),
+    posed("found:sagittal-axis", V3([-0.12, 1.27, 0], 0.48, -30, 10), { shoulderZ: -72 }, { marks: [{ kind: "rod", from: [-0.17, 1.383, -0.32], to: [-0.17, 1.383, 0.32] }] }),
+    posed("found:vertical-axis", V3([0, 1.3, 0], 0.52, -20, 14), { spineY: 38 }, { marks: [{ kind: "rod", from: [0, 0.8, -0.03], to: [0, 1.8, -0.03] }] }),
+    scene("found:medial", front, {}, { marks: [{ kind: "arrow", from: [-0.27, 1.27, 0.2], to: [-0.03, 1.27, 0.2] }, { kind: "arrow", from: [0.27, 1.27, 0.2], to: [0.03, 1.27, 0.2] }] }),
+    scene("found:lateral", front, {}, { marks: [{ kind: "arrow", from: [-0.03, 1.27, 0.2], to: [-0.27, 1.27, 0.2] }, { kind: "arrow", from: [0.03, 1.27, 0.2], to: [0.27, 1.27, 0.2] }] }),
+    scene("found:proximal", arm, {}, { marks: [{ kind: "arrow", from: [-0.31, 0.86, 0.1], to: [-0.235, 1.33, 0.1] }] }),
+    scene("found:distal", arm, {}, { marks: [{ kind: "arrow", from: [-0.235, 1.33, 0.1], to: [-0.31, 0.86, 0.1] }] }),
+    scene("found:superior", front, {}, { marks: [{ kind: "arrow", from: [0, 1.0, 0.2], to: [0, 1.5, 0.2] }] }),
+    scene("found:inferior", front, {}, { marks: [{ kind: "arrow", from: [0, 1.5, 0.2], to: [0, 1.0, 0.2] }] }),
+    scene("found:anterior", V3([0, 1.27, 0], 0.46, -90), {}, { marks: [{ kind: "arrow", from: [-0.3, 1.24, 0], to: [-0.3, 1.24, 0.34] }] }),
+    scene("found:posterior", V3([0, 1.27, 0], 0.46, -90), {}, { marks: [{ kind: "arrow", from: [-0.3, 1.24, 0], to: [-0.3, 1.24, -0.34] }] }),
+    lit("found:superficial", ["msk:pectoralis-major"], V3([-0.03, 1.3, 0], 0.23, -10), { place: "shoulder" }),
+    lit("found:deep", ["s:pectoralis-minor"], V3([-0.03, 1.3, 0], 0.23, -10), { place: "shoulder", clear: ["msk:pectoralis-major"] }),
+    scene("found:ipsilateral", V3([0, 0.86, 0], 0.95), {}, { whole: true, marks: [{ kind: "rod", from: [-0.262, 0.82, 0.2], to: [-0.1, 0.08, 0.2] }, { kind: "dot", at: [-0.262, 0.82, 0.2], r: 0.035 }, { kind: "dot", at: [-0.1, 0.08, 0.2], r: 0.035 }] }),
+    scene("found:contralateral", V3([0, 0.86, 0], 0.95), {}, { whole: true, marks: [{ kind: "rod", from: [-0.262, 0.82, 0.2], to: [0.1, 0.08, 0.2] }, { kind: "dot", at: [-0.262, 0.82, 0.2], r: 0.035 }, { kind: "dot", at: [0.1, 0.08, 0.2], r: 0.035 }] }),
+    placeScene("found:palmar", "hand", { at: [-0.268, 0.8, 0.02], r: 0.11, az: 0 }),
+    of("found:plantar", "msk:plantar-fascia"),
+    scene("found:popliteal", V3([-0.08, 0.46, 0], 0.17, 180), { place: placeById.get("knee")! }, { marks: [{ kind: "patch", at: [-0.078, 0.452, -0.08], r: 0.036 }] }),
+    scene("found:axillary", V3([-0.13, 1.3, 0], 0.22, 0), { place: placeById.get("shoulder")! }, { marks: [{ kind: "patch", at: [-0.152, 1.25, 0.06], r: 0.036 }] }),
+    of("msk:tendon", "msk:achilles-tendon"),
+    of("msk:ligament", "msk:mcl"),
+    of("msk:origin", "msk:pectoralis-major"),
+    of("msk:insertion", "msk:pectoralis-major"),
+    of("msk:fascia", "msk:iliotibial-band"),
+    lit("msk:hyaline-cartilage", ["s:costal-cartilages"], V3([0, 1.27, 0], 0.2, -8)),
+    of("msk:fibrocartilage", "msk:intervertebral-disc"),
+    lit("msk:joint-capsule", ["s:capsule-shoulder"], V3([-0.165, 1.37, -0.02], 0.085, -20)),
+    of("msk:agonist", "msk:quadriceps"),
+    of("msk:antagonist", "msk:hamstrings"),
+    of("msk:synergist", "msk:biceps-brachii"),
+    posed("msk:concentric-contraction", MOTIONS.curl!.view, { elbow: -118 }, { pull: ["msk:biceps-brachii"], tight: 1 }),
+    posed("msk:eccentric-contraction", V3([0, 0.72, 0.05], 0.62, -72, 4), { hipX: -72, knee: 84, ankle: -14 }, { both: true, pull: ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis"], tight: 0.6 }),
+    posed("msk:isometric-contraction", MOTIONS.curl!.view, { elbow: -80 }, { pull: ["msk:biceps-brachii"], tight: 0.8 }),
+    of("msk:type-i-muscle-fibres", "msk:soleus"),
+    lit("msk:fibrous-joint", ["msk:tibia", "msk:fibula"], V3([-0.08, 0.11, -0.03], 0.075, -20)),
+    lit("msk:cartilaginous-joint", ["msk:intervertebral-disc"], V3([0, 1.04, -0.03], 0.1, -40)),
+    lit("msk:synovial-joint", ["msk:femur", "msk:tibia", "msk:patella", "msk:medial-meniscus", "msk:lateral-meniscus"], V3([-0.075, 0.44, -0.02], 0.09, 30)),
+    lit("msk:hinge-joint", ["msk:humerus", "msk:ulna"], V3([-0.217, 1.11, -0.035], 0.075, 0)),
+    lit("msk:pivot-joint", ["msk:atlas", "msk:axis"], V3([0, 1.52, -0.02], 0.07, 150, 25)),
+    lit("msk:ball-and-socket-joint", ["msk:hip-bone", "msk:femur"], V3([-0.09, 0.86, 0], 0.1, -30)),
+    lit("msk:condyloid-joint", ["msk:radius", "msk:scaphoid", "s:lunate-bone"], V3([-0.255, 0.855, 0.02], 0.06, 0)),
+    lit("msk:saddle-joint", ["s:trapezium-bone", "msk:metacarpals"], V3([-0.275, 0.83, 0.03], 0.06, -20)),
+    lit("msk:plane-joint", ["s:capitate-bone", "s:hamate-bone", "s:trapezoid-bone", "msk:scaphoid", "s:lunate-bone", "s:triquetrum-bone", "s:trapezium-bone"], V3([-0.26, 0.835, 0.02], 0.06, 0)),
+    lit("msk:lordosis", ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:lumbar-vertebrae"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
+    lit("msk:kyphosis", ["msk:thoracic-vertebrae", "msk:sacrum"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
+    of("msk:tennis-elbow", "msk:wrist-extensors", { r: 0.13, at: [-0.235, 1.05, -0.02] }),
+    of("neuro:afferent", "neuro:dorsal-root"),
+    of("neuro:efferent", "neuro:ventral-root"),
+    lit("neuro:cerebrospinal-fluid", ["s:ventricles"], { ...ofPlace(placeById.get("brain")!) }, { place: "brain", clear: [...kind("brain", "nerve"), ...structures.filter((s) => s.at.brain && /lobe|cortex|insula|limbic|callosum|ganglia|thalamus/.test(s.id)).map((s) => s.id)] }),
+    of("neuro:upper-motor-neuron", "neuro:primary-motor-cortex"),
+    of("neuro:lower-motor-neuron", "neuro:sciatic-nerve"),
+    of("neuro:phrenic-nerve", "cardio:diaphragm"),
+    of("neuro:knee-jerk", "msk:quadriceps", { at: [-0.08, 0.5, 0], r: 0.17, az: -40 }),
+    of("neuro:stretch-reflex", "msk:quadriceps"),
+    lit("cardio:artery", kind("vessels", "artery"), V3([0, 1.25, 0], 0.46, -10), { place: "vessels" }),
+    lit("cardio:vein", kind("vessels", "vein"), V3([0, 1.25, 0], 0.46, -10), { place: "vessels" }),
+    lit("cardio:systole", ["cardio:left-ventricle", "cardio:right-ventricle"], ofPlace(heart), { place: "heart" }),
+    lit("cardio:sinoatrial-node", ["cardio:right-atrium"], ofPlace(heart), { place: "heart" }),
+    lit("cardio:inspiration", ["cardio:diaphragm", "cardio:external-intercostals"], V3([0, 1.24, 0], 0.24, -25), { clear: kind("body", "muscle").filter((x) => !/diaphragm|external-inter/.test(x)) }),
+  ];
+};
+function covers(): Scene[] {
+  return [
+    posed("topic-position", V3([0, 0.95, 0.12], 0.62, -90), CROOK, { quarter: 3, w: 600, h: 720, both: true, marks: [{ kind: "couch", at: [0, 0.86, -0.15], size: [0.7, 1.9, 0.035] }] }),
+    scene("topic-plane", V3([0, 1.27, 0], 0.5, -34, 12), {}, { sheets: ["sagittal", "frontal", "transverse"] }),
+    scene("topic-direction", V3([0, 1.42, 0], 0.32, -38, 4), {}),
+    posed("topic-movement", V3([-0.12, 1.3, 0.05], 0.42, -30, 4), { shoulderZ: -62, elbow: -70, forearm: 60 }),
+    parted("topic-region", "msk:axial-skeleton", { at: [0, 1.32, -0.02], r: 0.4, az: -115 }),
+    posed("topic-alignment", V3([0, 0.5, 0], 0.32, 0), {}),
+    parted("topic-tissue", "msk:achilles-tendon", { r: 0.15, az: -130 }),
+    placeScene("topic-musclefunc", "elbow", { r: 0.19, az: -20 }),
+    parted("topic-jointclass", "msk:hip-joint", { r: 0.12 }),
+    scene("topic-axial", V3([0, 1.18, -0.02], 0.36, 155), {}, { look: bones }),
+    scene("topic-upperbone", V3([-0.2, 1.15, -0.01], 0.34, -14), {}, { look: bones }),
+    scene("topic-lowerbone", V3([-0.03, 0.82, 0], 0.26, -20), {}, { look: bones }),
+    placeScene("topic-shoulder", "shoulder", { at: [-0.1, 1.35, -0.02], r: 0.2, az: -155 }),
+    placeScene("topic-arm", "hand", { at: [-0.25, 0.92, 0.02], r: 0.21, az: 6 }),
+    placeScene("topic-hip", "hip", { at: [-0.06, 0.76, -0.02], r: 0.28, az: -42 }),
+    placeScene("topic-knee", "knee", { r: 0.115, az: -30 }, { layer: 4 }),
+    placeScene("topic-ankle", "foot", { at: [-0.08, 0.13, 0.01], r: 0.17, az: -62, el: 4 }),
+    placeScene("topic-trunk", "chest", { at: [0, 1.17, 0], r: 0.29, az: -22 }),
+    placeScene("topic-system", "nerves", { at: [0, 1.32, 0], r: 0.4, az: 168 }),
+    placeScene("topic-brain", "brain", { az: -105, el: 10 }),
+    parted("topic-spinal", "neuro:spinal-cord", { r: 0.17, az: 165 }),
+    parted("topic-cranial", "neuro:trigeminal-nerve", { r: 0.1 }),
+    parted("topic-nerve", "neuro:brachial-plexus", { r: 0.2, at: [-0.12, 1.34, 0] }),
+    parted("topic-reflex", "msk:quadriceps", { at: [-0.08, 0.52, 0], r: 0.2, az: -55 }),
+    placeScene("topic-heart", "heart", { az: 12, el: 4 }),
+    placeScene("topic-conduction", "heart", { az: -6, el: 0 }, { layer: 3 }),
+    placeScene("topic-haemo", "heart", { az: 34, el: 14 }),
+    placeScene("topic-vessel", "vessels", { at: [0, 1.28, 0], r: 0.42, az: -14 }),
+    placeScene("topic-airway", "lungs", { at: [0, 1.3, 0], r: 0.13 }, { layer: 3 }),
+    placeScene("topic-lung", "lungs", { az: -22, el: 4 }),
+    placeScene("topic-volume", "lungs", { az: 28, el: -4 }),
+    placeScene("topic-gas", "lungs", { at: [-0.07, 1.3, 0.02], r: 0.075, az: -12 }, { layer: 3 }),
+  ];
+}
+
+function forCard(id: string, mode: Mode = "place"): Scene {
+  const mark = landmarkById.get(id);
+  const place = placeOf(id)!;
+  if (mark) return scene(id, { ...viewOfMark(id)!, r: 0.1 }, { place, layer: 5, parts: [boneOf(id)!], clear: MARK_CLEAR[id] ?? [] }, { mark: mark.at });
+  const parts = partsOf(id);
+  const v = viewOf(id, parts, place);
+  return scene(id, { ...v, r: v.r * 0.98 }, { place, parts, mode, nerveIds: NERVES[id] ?? [], layer: parts[0]!.layer }, { find: parts.map((p) => p.id) });
+}
+
+/* ---------- movements ---------- */
+/** The end of each movement in the guides, and the start of those with a card for it. */
+function motions(): Scene[] {
+  return Object.entries(MOTIONS).flatMap(([id, m]) => {
+    const at = (name: string, k: number): Scene => ({ id: name, w: 600, h: 600, view: m.view, look: skeleton(m), pose: poseAt(m, k), pull: m.pull ?? [], tight: 0.35 + 0.65 * k });
+    const [a, b] = m.cards ?? [null, null];
+    return [...(a ? [at(a, 0)] : []), ...(b ? [at(b, m.loop ? 0.25 : 1)] : [at(`move-${id}`, 1)])];
+  });
+}
+
+export function scenes(): Scene[] {
+  const out: Scene[] = [];
+  const figure = { w: 560, h: 1300, map: true };
+  const whole = { ...WHOLE, r: 0.372, wide: 1 };
+  out.push(scene("body-front", whole, {}, figure), scene("body-back", { ...whole, az: 180 }, {}, figure));
+  for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
+  for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
+  out.push(...ideas(), ...covers(), ...motions());
+  for (const l of LABELS) out.push(scene(l.id, l.view, { place: placeById.get("shoulder")!, layer: l.layer, ...(l.clear && { clear: l.clear }) }, { w: 640, h: 640, map: true, label: true, look: l.look }));
+  return out;
+}
+
+
+const SHEETS = { sagittal: ["#d5452c", 0.62, 1.05], midsagittal: ["#d5452c", 0.62, 1.05], frontal: ["#2f78c4", 0.72, 1.05], transverse: ["#1f8a6d", 0.72, 0.62] } as const;
+/** Sheets of clear colour. They're drawn after the body and hidden behind whatever is in front of them. */
+function sheets(which: readonly Sheet[]) {
+  const g = new Group();
+  for (const k of which) {
+    const [colour, w, h] = SHEETS[k];
+    const shape = new PlaneGeometry(w, h);
+    const m = new Mesh(shape, new MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.34, side: DoubleSide, depthWrite: false }));
+    const e = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: colour, transparent: true, opacity: 0.9 }));
+    for (const o of [m, e]) {
+      if (k === "sagittal" || k === "midsagittal") o.rotation.y = Math.PI / 2;
+      if (k === "transverse") o.rotation.x = Math.PI / 2;
+      o.position.set(k === "sagittal" && which.length === 1 ? -0.11 : 0, k === "transverse" ? 1.12 : 1.27, 0);
+      o.renderOrder = 50;
+      g.add(o);
+    }
+  }
+  return g;
+}
+/** Marks are always in front, like ink on the picture. */
+function inked(list: readonly Mark[]) {
+  const g = new Group();
+  const ink = new MeshBasicMaterial({ color: "#1766c2", depthTest: false });
+  const soft = new MeshBasicMaterial({ color: "#1766c2", depthTest: false, transparent: true, opacity: 0.42 });
+  const add = (m: Mesh) => {
+    m.renderOrder = 60;
+    g.add(m);
+    return m;
+  };
+  for (const m of list) {
+    if (m.kind === "couch") {
+      const o = new Mesh(new BoxGeometry(...m.size), new MeshBasicMaterial({ color: "#5f9a86" }));
+      o.position.set(...m.at);
+      g.add(o);
+      continue;
+    }
+    if (m.kind === "dot" || m.kind === "patch") {
+      add(new Mesh(new SphereGeometry(m.r ?? 0.018, 32, 24), m.kind === "dot" ? ink : soft)).position.set(...m.at);
+      continue;
+    }
+    const [a, b] = [new Vector3(...m.from), new Vector3(...m.to)];
+    const d = b.clone().sub(a);
+    const long = d.length();
+    const head = m.kind === "arrow" ? Math.min(0.06, long * 0.4) : 0;
+    const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d.clone().normalize());
+    const r = m.kind === "arrow" ? Math.min(0.0085, long * 0.045) : 0.006;
+    const shaft = add(new Mesh(new CylinderGeometry(r, r, long - head, 20), ink));
+    shaft.position.copy(a.clone().lerp(b, (long - head) / 2 / long));
+    shaft.quaternion.copy(turn);
+    if (head) {
+      const tip = add(new Mesh(new ConeGeometry(r * 3.1, head, 28), ink));
+      tip.position.copy(b.clone().addScaledVector(d.normalize(), -head / 2));
+      tip.quaternion.copy(turn);
+    }
+  }
+  return g;
+}
+
+const canvas = document.querySelector("canvas")!;
+let viewer: Viewer | null = null;
+const SCALE = 2;
+const url = (c: HTMLCanvasElement | OffscreenCanvas) => (c as HTMLCanvasElement).toDataURL("image/png");
+
+export async function shoot(ids: string[]) {
+  viewer ??= new Viewer(canvas, WHOLE, true);
+  const v = viewer as unknown as Viewer & { draw(t: number): void; view: View; goal: View; read(x: number, y: number, w: number, h: number, s: number): Uint8Array; who(d: Uint8Array, i: number): Structure | null; setPose(p: Pose): void; scene: World; makeStrands(id: string, most: number): unknown[]; drawStrands(list: unknown[], tight: number): void };
+  v.glass();
+  await Promise.all(packs.map((p) => v.load(p)));
+  const list = scenes();
+  const out = [];
+  for (const id of ids) {
+    const s = list.find((x) => x.id === id)!;
+    canvas.style.cssText = `width:${s.w}px;height:${s.h}px`;
+    v.resize(s.w, s.h, { top: 0, right: 0, bottom: 0, left: 0 });
+    v.renderer.setPixelRatio(SCALE);
+    v.renderer.setSize(s.w, s.h, false);
+    v.view = { ...s.view };
+    v.goal = { ...s.view };
+    v.halve(!!s.halve);
+    v.play([], null);
+    v.setPose(s.pose ?? {});
+    v.setLook(s.look, true);
+    const extra = (s.sheets || s.marks) && new Group().add(sheets(s.sheets ?? []), inked(s.marks ?? []));
+    v.both(!!s.both);
+    if (extra) v.scene.add(extra);
+    if (s.pull?.length) v.drawStrands(s.pull.flatMap((m) => v.makeStrands(m, s.pull!.length > 1 ? 6 : 9)), s.tight!);
+    v.draw(performance.now());
+    const png = url(canvas);
+    if (extra) v.scene.remove(extra);
+    const spots = v.spots();
+    const mine = spots.filter((x) => s.find?.includes(x.id)).sort((a, b) => b.size - a.size)[0];
+    const at = s.mark ? v.project(s.mark) : mine ? [mine.x, mine.y] : null;
+    const targets: Record<string, [number, number]> = {};
+    if (s.label) {
+      const put = (key: string, x: number, y: number) => x > s.w * 0.04 && x < s.w * 0.96 && y > s.h * 0.04 && y < s.h * 0.96 && (targets[key] = [+(x / s.w).toFixed(4), +(y / s.h).toFixed(4)]);
+      for (const x of spots) if (x.size > 0.006) put(x.id, x.x, x.y);
+      const a = (s.view.az * Math.PI) / 180;
+      for (const m of landmarks) {
+        const [x, y] = v.project(m.at);
+        if (cards.some((c) => c.id === m.id) && m.n[0] * Math.sin(a) + m.n[2] * Math.cos(a) > 0.05 && v.pick(x, y, 2) === boneOf(m.id)) put(m.id, x, y);
+      }
+    }
+    let map = null;
+    if (s.map) {
+      const d = v.read(0, 0, s.w, s.h, 1);
+      const names: string[] = [];
+      const c = document.createElement("canvas");
+      [c.width, c.height] = [s.w, s.h];
+      const img = new ImageData(s.w, s.h);
+      for (let y = 0; y < s.h; y++)
+        for (let x = 0; x < s.w; x++) {
+          const got = v.who(d, ((s.h - 1 - y) * s.w + x) * 4)?.id;
+          let n = 0;
+          if (got) {
+            n = names.indexOf(got) + 1;
+            if (!n) n = names.push(got);
+          }
+          img.data.set([n, n, n, 255], (y * s.w + x) * 4);
+        }
+      c.getContext("2d")!.putImageData(img, 0, 0);
+      map = { png: url(c), ids: names };
+    }
+    out.push({ whole: !!s.whole, id, w: s.w, h: s.h, png, map, quarter: s.quarter ?? 0, targets: s.label ? targets : null, at: at && [+(at[0]! / s.w).toFixed(4), +(at[1]! / s.h).toFixed(4)], seen: mine?.size ?? null });
+  }
+  return out;
+}

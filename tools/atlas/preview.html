@@ -1,0 +1,19 @@
+<!doctype html><!-- A bare view of the model, for checking the artwork: npm run dev, then /tools/atlas/preview.html -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="/src/style.css"><style>html,body{margin:0;height:100%}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas></canvas>
+<script type="module">
+import { Viewer } from "/src/atlas/viewer.ts";
+const q = new URLSearchParams(location.search);
+if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+const num = (k, d) => (q.has(k) ? +q.get(k) : d);
+const v = new Viewer(document.querySelector("canvas"), { at: [num("x", 0), num("y", 0.86), num("z", 0)], r: num("r", 0.92), az: num("az", 0), el: num("el", 0) }, true);
+window.v = v;
+const packs = (q.get("packs") ?? "body").split(",");
+const layer = num("layer", 1);
+const only = q.get("only")?.split(",");
+v.setLook((s, role, pack) => role ? { solid: only?.includes(s.id) ? 1 : 0 } : !packs.includes(pack) ? { solid: 0 } : only ? (only.includes(s.id) ? { solid: 1 } : s.kind === "bone" || s.kind === "cartilage" ? { solid: 1 } : { solid: 0, ghost: num("ghost", 0) }) : { solid: s.layer >= layer ? 1 : 0 });
+v.resize(innerWidth, innerHeight, { top: 0, right: 0, bottom: 0, left: 0 });
+await Promise.all(packs.map((p) => v.load(p)));
+if (q.get("move")) { await new Promise((r) => setTimeout(r, 50)); v.play(q.get("id"), q.get("move")); }
+v.onRest = () => { document.title = "ready"; };
+v.wake();
+</script></body></html>

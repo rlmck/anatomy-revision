@@ -1,0 +1,158 @@
+import { Matrix4, Quaternion, Vector3 } from "three";
+
+/**
+ * How the skeleton moves when a muscle's action is played. Each joint's centre was measured from the model: the
+ * shoulder and hip are the centres of spheres fitted to the heads of the humerus and femur, and the others lie on the
+ * line between the two bumps of bone the joint turns about. All for the right side: the left is its mirror image.
+ */
+const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
+const SHOULDER = V(-0.17, 1.3828, -0.0266);
+const ELBOW = V(-0.2164, 1.1113, -0.04);
+const FOREARM_TOP = V(-0.2376, 1.0904, -0.0277);
+const FOREARM_END = V(-0.2461, 0.8617, 0.0131);
+const WRIST = V(-0.259, 0.849, 0.018);
+const THUMB = V(-0.2819, 0.8425, 0.0285);
+const HIP = V(-0.0837, 0.8604, -0.0049);
+const KNEE = V(-0.0745, 0.4516, -0.0363);
+const ANKLE = V(-0.0772, 0.0793, -0.0434);
+const SUBTALAR = V(-0.078, 0.055, -0.043);
+const SCAPULA = V(-0.1215, 1.3701, -0.0603);
+const CHEST = V(0, 1.35, -0.02);
+const COLLAR = V(-0.0113, 1.3952, 0.0316);
+const COLLAR_END = V(-0.1543, 1.4202, -0.0346);
+
+export type Joint = "scapulaY" | "scapulaTurn" | "scapulaSlide" | "shoulderX" | "shoulderY" | "shoulderZ" | "elbow" | "forearm" | "wrist" | "wristZ" | "thumb" | "hipX" | "hipY" | "hipZ" | "knee" | "kneeZ" | "ankle" | "subtalar" | "spineX" | "spineY" | "spineZ";
+/** Degrees each joint is turned, except scapulaY, which is millimetres up. */
+export type Pose = Partial<Record<Joint, number>>;
+/** A movement goes from one pose to another and back. */
+export interface Move {
+  name: string;
+  from?: Pose;
+  to: Pose;
+  /** Where to look from, in degrees round from the front, and how far up. */
+  az?: number;
+  el?: number;
+}
+
+/** Rotation signs: a positive turn about x swings a hanging limb backwards, about z swings the right limb inwards, and about y turns it inwards. */
+export const MOVES = {
+  abductArm: { name: "Abduction", to: { shoulderZ: -70 } },
+  adductArm: { name: "Adduction", from: { shoulderZ: -65 }, to: { shoulderZ: 0 } },
+  flexArm: { name: "Flexion", to: { shoulderX: -80 }, az: -60 },
+  extendArm: { name: "Extension", from: { shoulderX: -45 }, to: { shoulderX: 35 }, az: -70 },
+  medialArm: { name: "Medial rotation", from: { elbow: -90, shoulderY: -35 }, to: { elbow: -90, shoulderY: 60 }, az: -25, el: 30 },
+  lateralArm: { name: "Lateral rotation", from: { elbow: -90, shoulderY: 35 }, to: { elbow: -90, shoulderY: -50 }, az: -25, el: 30 },
+  elevateScapula: { name: "Elevation", to: { scapulaY: 34 }, az: 180 },
+  depressScapula: { name: "Depression", from: { scapulaY: 30 }, to: { scapulaY: -8 }, az: 180 },
+  retractScapula: { name: "Retraction", from: { scapulaSlide: 10 }, to: { scapulaSlide: -9 }, az: 180 },
+  protractScapula: { name: "Protraction", from: { scapulaSlide: -4 }, to: { scapulaSlide: 14 }, az: -120 },
+  turnScapulaUp: { name: "Upward rotation", to: { scapulaTurn: -32, shoulderZ: -55 }, az: 180 },
+  flexElbow: { name: "Elbow flexion", to: { elbow: -110 }, az: -55 },
+  extendElbow: { name: "Elbow extension", from: { elbow: -105 }, to: { elbow: 0 }, az: -110 },
+  supinate: { name: "Supination", from: { forearm: 150 }, to: { forearm: 0 } },
+  pronate: { name: "Pronation", to: { forearm: 150 } },
+  thumbUp: { name: "To thumb up", from: { forearm: 150, elbow: -80 }, to: { forearm: 75, elbow: -80 }, az: -40 },
+  flexWrist: { name: "Wrist flexion", to: { wrist: -55 }, az: -65 },
+  extendWrist: { name: "Wrist extension", from: { wrist: -20 }, to: { wrist: 50 }, az: -65 },
+  opposeThumb: { name: "Opposition", to: { thumb: 48 } },
+  flexHip: { name: "Hip flexion", to: { hipX: -80, knee: 70 }, az: -65 },
+  extendHip: { name: "Hip extension", from: { hipX: -50 }, to: { hipX: 15 }, az: -100 },
+  abductHip: { name: "Hip abduction", to: { hipZ: -35 } },
+  adductHip: { name: "Hip adduction", from: { hipZ: -35 }, to: { hipZ: 4 } },
+  medialHip: { name: "Medial rotation", from: { hipX: -85, knee: 85, hipY: 0 }, to: { hipX: -85, knee: 85, hipY: 32 }, az: -20 },
+  lateralHip: { name: "Lateral rotation", from: { hipX: -85, knee: 85, hipY: 0 }, to: { hipX: -85, knee: 85, hipY: -36 }, az: -20 },
+  flexKnee: { name: "Knee flexion", to: { knee: 100 }, az: -90 },
+  extendKnee: { name: "Knee extension", from: { hipX: -60, knee: 85 }, to: { hipX: -60, knee: 0 }, az: -75 },
+  dorsiflex: { name: "Dorsiflexion", from: { ankle: 15 }, to: { ankle: -18 }, az: -90 },
+  plantarflex: { name: "Plantarflexion", from: { ankle: -5 }, to: { ankle: 38 }, az: -90 },
+  invert: { name: "Inversion", to: { subtalar: 28 }, az: 5 },
+  evert: { name: "Eversion", from: { subtalar: 5 }, to: { subtalar: -18 }, az: 5 },
+  flexTrunk: { name: "Trunk flexion", to: { spineX: 55 }, az: -80 },
+  extendTrunk: { name: "Trunk extension", from: { spineX: 50 }, to: { spineX: -14 }, az: -100 },
+  bendTrunk: { name: "Side bending", to: { spineZ: 26 } },
+  turnTrunkAway: { name: "Rotation to the opposite side", to: { spineY: 34 } },
+  turnTrunkSame: { name: "Rotation to the same side", to: { spineY: -34 } },
+} satisfies Record<string, Move>;
+export type MoveName = keyof typeof MOVES;
+
+/** The numbers pack.mjs gives to bones that move together. */
+export const RIG = { still: 0, scapula: 1, humerus: 2, ulna: 3, radius: 4, hand: 5, femur: 6, shank: 7, talus: 8, foot: 9, spine: 10, thumb: 11, clavicle: 12 } as const;
+export const RIGS = 13;
+/** Which group each one hangs from. */
+const HANGS: Record<number, number> = { 1: 10, 12: 10, 2: 1, 3: 2, 4: 3, 5: 4, 11: 5, 6: 0, 7: 6, 8: 7, 9: 8, 10: 0 };
+/** Every group of bones a muscle passes on its way from one to another. */
+export function between(a: number, b: number): Set<number> {
+  const up = (r: number) => {
+    const out = [r];
+    while (r in HANGS) out.push((r = HANGS[r]!));
+    return out;
+  };
+  const [x, y] = [up(a), up(b)];
+  const top = x.find((r) => y.includes(r))!;
+  return new Set([...x.slice(0, x.indexOf(top) + 1), ...y.slice(0, y.indexOf(top))]);
+}
+
+const rad = (d = 0) => (d * Math.PI) / 180;
+const X = V(1, 0, 0);
+const Y = V(0, 1, 0);
+const Z = V(0, 0, 1);
+const about = (at: Vector3, axis: Vector3, angle: number) =>
+  new Matrix4()
+    .makeTranslation(at.x, at.y, at.z)
+    .multiply(new Matrix4().makeRotationAxis(axis, angle))
+    .multiply(new Matrix4().makeTranslation(-at.x, -at.y, -at.z));
+const chain = (...m: Matrix4[]) => m.reduce((a, b) => a.multiply(b), new Matrix4());
+
+export const mixPose = (a: Pose, b: Pose, t: number): Pose =>
+  Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, (a[k as Joint] ?? 0) * (1 - t) + (b[k as Joint] ?? 0) * t]));
+
+/** Where every group of bones goes for a pose. */
+export function rigs(p: Pose): Matrix4[] {
+  const out = Array.from({ length: RIGS }, () => new Matrix4());
+  const scapula = chain(new Matrix4().makeTranslation(0, (p.scapulaY ?? 0) / 1000, 0), about(CHEST, Y, rad(p.scapulaSlide)), about(SCAPULA, Z, rad(p.scapulaTurn)));
+  // The collarbone stays joined at both ends: it turns about the breastbone to follow the shoulder blade.
+  const from = COLLAR_END.clone().sub(COLLAR).normalize();
+  const to = COLLAR_END.clone().applyMatrix4(scapula).sub(COLLAR).normalize();
+  const clavicle = chain(new Matrix4().makeTranslation(COLLAR), new Matrix4().makeRotationFromQuaternion(new Quaternion().setFromUnitVectors(from, to)), new Matrix4().makeTranslation(COLLAR.clone().negate()));
+  const humerus = chain(scapula, about(SHOULDER, Z, rad(p.shoulderZ)), about(SHOULDER, X, rad(p.shoulderX)), about(SHOULDER, ELBOW.clone().sub(SHOULDER).normalize().negate(), rad(p.shoulderY)));
+  const ulna = chain(humerus, about(ELBOW, X, rad(p.elbow)));
+  const radius = chain(ulna, about(FOREARM_TOP, FOREARM_TOP.clone().sub(FOREARM_END).normalize(), rad(p.forearm)));
+  const hand = chain(radius, about(WRIST, X, rad(p.wrist)), about(WRIST, Z, rad(p.wristZ)));
+  const femur = chain(about(HIP, Z, rad(p.hipZ)), about(HIP, X, rad(p.hipX)), about(HIP, KNEE.clone().sub(HIP).normalize().negate(), rad(p.hipY)));
+  const shank = chain(femur, about(KNEE, Z, rad(p.kneeZ)), about(KNEE, X, rad(p.knee)));
+  const talus = chain(shank, about(ANKLE, X, rad(p.ankle)));
+  out[RIG.scapula] = scapula;
+  out[RIG.clavicle] = clavicle;
+  out[RIG.humerus] = humerus;
+  out[RIG.ulna] = ulna;
+  out[RIG.radius] = radius;
+  out[RIG.hand] = hand;
+  out[RIG.thumb] = chain(hand, about(THUMB, V(0.45, 0.85, 0.25).normalize(), rad(p.thumb)));
+  out[RIG.femur] = femur;
+  out[RIG.shank] = shank;
+  out[RIG.talus] = talus;
+  out[RIG.foot] = chain(talus, about(SUBTALAR, Z, rad(p.subtalar)));
+  return out;
+}
+
+/** The trunk bends as a smooth curve from the top of the pelvis to the base of the neck. The shader does the same sum. */
+export const SPINE = { base: 0.97, length: 0.5, z: -0.03 };
+export function bend(v: Vector3, p: Pose): Vector3 {
+  const s = Math.min(SPINE.length, Math.max(0, v.y - SPINE.base));
+  const rest = v.y - SPINE.base - s;
+  if (s <= 0) return v;
+  const curve = (angle: number, off: number): [across: number, up: number] => {
+    const k = angle / SPINE.length;
+    const a = k * s;
+    const [x, y] = Math.abs(k) < 1e-4 ? [0, s] : [(1 - Math.cos(a)) / k, Math.sin(a) / k];
+    return [x + off * Math.cos(a) + rest * Math.sin(a), y - off * Math.sin(a) + rest * Math.cos(a)];
+  };
+  const t = (rad(p.spineY) * s) / SPINE.length;
+  const [x0, z0] = [v.x * Math.cos(t) + (v.z - SPINE.z) * Math.sin(t), -v.x * Math.sin(t) + (v.z - SPINE.z) * Math.cos(t)];
+  if (p.spineZ) {
+    const [x, y] = curve(-rad(p.spineZ), x0);
+    return v.set(x, SPINE.base + y, SPINE.z + z0);
+  }
+  const [z, y] = curve(rad(p.spineX), z0);
+  return v.set(x0, SPINE.base + y, SPINE.z + z);
+}

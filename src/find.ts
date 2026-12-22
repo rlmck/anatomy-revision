@@ -1,0 +1,93 @@
+import { landmarks, structures } from "./atlas/structures";
+import { cardById, cards, topicById, topics } from "./content";
+
+export interface Found {
+  id: string;
+  name: string;
+  /** One line about it. */
+  about: string;
+  kind: "topic" | "card" | "part";
+  deck?: string;
+}
+
+const KIND: Record<string, string> = { bone: "Bone", muscle: "Muscle", tendon: "Tendon or fascia", cartilage: "Cartilage", ligament: "Ligament", nerve: "Nerve or brain", artery: "Artery", vein: "Vein", lung: "Lung", airway: "Airway", valve: "Heart valve" };
+/** Everyday words and abbreviations that aren't in the names themselves. */
+const ALSO: Record<string, string> = {
+  "msk:deltoid": "shoulder muscle", "msk:trapezius": "traps", "msk:latissimus-dorsi": "lats", "msk:pectoralis-major": "pecs chest", "msk:clavicle": "collarbone collar bone", "msk:scapula": "shoulder blade", "msk:sternum": "breastbone",
+  "msk:patella": "kneecap", "msk:tibia": "shin bone", "msk:femur": "thigh bone", "msk:calcaneus": "heel bone", "msk:hamstrings": "back of thigh", "msk:quadriceps": "quads front of thigh", "msk:gluteus-maximus": "glutes buttock", "msk:gastrocnemius": "calf",
+  "msk:soleus": "calf", "msk:rectus-abdominis": "abs six pack", "msk:achilles-tendon": "calcaneal tendon heel cord", "msk:acl": "anterior cruciate ligament", "msk:pcl": "posterior cruciate ligament", "msk:mcl": "medial collateral ligament", "msk:lcl": "lateral collateral ligament",
+  "msk:atfl": "anterior talofibular ligament", "msk:asis": "anterior superior iliac spine", "msk:hip-bone": "pelvis", "msk:tensor-fasciae-latae": "tfl", "msk:iliotibial-band": "itb it band", "cardio:trachea": "windpipe", "cardio:larynx": "voice box", "cardio:pharynx": "throat",
+  "neuro:central-nervous-system": "cns", "neuro:peripheral-nervous-system": "pns", "neuro:autonomic-nervous-system": "ans", "neuro:cerebrospinal-fluid": "csf", "neuro:upper-motor-neuron": "umn", "neuro:lower-motor-neuron": "lmn", "neuro:vagus-nerve": "cn x 10", "neuro:accessory-nerve": "cn xi 11",
+  "neuro:facial-nerve": "cn vii 7", "neuro:trigeminal-nerve": "cn v 5", "neuro:optic-nerve": "cn ii 2", "cardio:sinoatrial-node": "sa node pacemaker", "cardio:atrioventricular-node": "av node", "cardio:electrocardiogram": "ecg ekg", "cardio:mitral-valve": "bicuspid",
+  "neuro:common-fibular-nerve": "peroneal", "neuro:deep-fibular-nerve": "peroneal", "msk:fibularis-longus": "peroneus longus", "cardio:blood-pressure": "bp", "cardio:oxygen-saturation": "sats spo2", "found:active-range-of-motion": "arom", "found:passive-range-of-motion": "prom",
+};
+
+const plain = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    // American spellings find the British ones.
+    .replace(/hemo/g, "haemo")
+    .replace(/\besoph/g, "oesoph")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+interface Entry {
+  found: Found;
+  name: string;
+  also: string;
+  text: string;
+  base: number;
+}
+let index: Entry[] | null = null;
+
+function build(): Entry[] {
+  const out: Entry[] = [];
+  const add = (found: Found, text: string, base: number) => out.push({ found, name: plain(found.name), also: plain(ALSO[found.id] ?? ""), text: plain(text), base });
+  for (const t of topics) add({ id: t.id, name: t.name, about: `Guide, ${cards.filter((c) => c.topic === t.id).length} cards`, kind: "topic", deck: t.deck }, t.short, 0.2);
+  for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
+  for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", 0);
+  return out;
+}
+
+/** One letter wrong, missing, extra or swapped still counts, in a word long enough for that not to be another word. */
+function near(a: string, b: string): boolean {
+  if (a.length < 5) return false;
+  const w = b.slice(0, a.length + 1);
+  let prev = Array.from({ length: w.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= w.length; j++) row.push(Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === w[j - 1] ? 0 : 1)));
+    prev = row;
+  }
+  return Math.min(...prev.slice(-3)) <= (a.length > 8 ? 2 : 1);
+}
+
+/** How well one typed word fits, from 0 to 10. */
+function fit(word: string, e: Entry): number {
+  const names = e.name.split(" ");
+  const at = names.findIndex((n) => n.startsWith(word));
+  if (at >= 0) return (names[at] === word ? 10 : 8) - Math.min(2, at * 0.5);
+  if (e.also.split(" ").some((n) => n.startsWith(word))) return 7;
+  if (word.length > 2 && e.name.includes(word)) return 5;
+  if (names.some((n) => near(word, n))) return 4;
+  return word.length > 2 && ` ${e.text}`.includes(` ${word}`) ? 2 : 0;
+}
+
+export function find(query: string, limit = 24): Found[] {
+  index ??= build();
+  const q = plain(query);
+  if (!q) return [];
+  const words = q.split(" ");
+  return index
+    .flatMap((e) => {
+      const fits = words.map((w) => fit(w, e));
+      if (fits.some((f) => f === 0)) return [];
+      const whole = e.name === q ? 12 : e.name.startsWith(q) ? 6 : ` ${e.also} `.includes(` ${q} `) ? 5 : 0;
+      return [{ e, score: fits.reduce((a, b) => a + b, 0) / fits.length + whole + e.base - e.name.length * 0.02 }];
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.e.found);
+}

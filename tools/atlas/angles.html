@@ -1,0 +1,53 @@
+<!doctype html><!-- Works out where each structure is best seen from. Opened by tools/atlas/angles.mjs. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="/src/style.css"></head><body><canvas style="width:220px;height:220px"></canvas>
+<script type="module">
+import { Viewer } from "/src/atlas/viewer.ts";
+import { structures } from "/src/atlas/structures.ts";
+const v = new Viewer(document.querySelector("canvas"), { at: [0, 1, 0], r: 0.5, az: 0, el: 0 }, true);
+v.resize(220, 220, { top: 0, right: 0, bottom: 0, left: 0 });
+await Promise.all(["body", "nerves", "vessels", "heart", "lungs", "brain"].map((p) => v.load(p)));
+const isMuscle = (s) => s.kind === "muscle" || s.kind === "tendon";
+const SCALE = 0.6;
+const ids = () => { const d = v.read(0, 0, 220, 220, SCALE); const out = []; for (let i = 0; i < d.length; i += 4) out.push(v.who(d, i)?.id ?? null); return out; };
+window.survey = (from, to) => {
+  const out = {};
+  for (const s of structures.slice(from, to)) {
+    const pack = ["heart", "lungs", "brain"].find((p) => s.at[p]) ?? Object.keys(s.at)[0];
+    const [x, y, z, r] = s.at[pack];
+    const others = (o, role, p) => {
+      if (role) return { solid: 0 };
+      if (o === s) return { solid: p === pack ? 1 : 0 };
+      if (pack === "nerves" || pack === "vessels") return { solid: 0 };
+      if (p !== pack) return { solid: 0 };
+      if (pack !== "body") return { solid: o.layer >= s.layer ? 1 : 0 };
+      if (isMuscle(o)) return { solid: isMuscle(s) && o.layer >= s.layer ? 1 : 0 };
+      if (o.kind === "ligament") return { solid: 0 };
+      return { solid: 1 };
+    };
+    // Things that come in pairs are looked at on the right, so angles run from the back, round the right side, to the front.
+    const middle = Math.abs(x) < 0.012;
+    let best = null;
+    for (const az of middle ? [0, 180, -90, -45, -135] : [0, 180, -90, -30, -60, -120, -150, 30, 150]) {
+      v.view = { at: [x, y, z], r: Math.max(0.012, r * 1.08), az, el: 0 };
+      v.goal = { ...v.view };
+      v.setLook((o, role, p) => ({ solid: o === s && !role && p === pack ? 1 : 0 }), true);
+      const bare = ids();
+      const all = bare.filter((i) => i === s.id).length;
+      v.setLook(others, true);
+      const now = ids();
+      const seen = now.filter((i) => i === s.id).length;
+      // Straight from the front or the back is how the books draw it, so another angle has to be a good deal better.
+      const score = seen * (az === 0 || az === 180 ? 1.25 : az % 90 ? 0.95 : 1);
+      if (!best || score > best.score) best = { az, score, seen, all, over: now.filter((id, i) => bare[i] === s.id && id && id !== s.id) };
+    }
+    // If most of it is still covered, look from where there's most to see and turn what's in front to glass.
+    const n = {};
+    for (const id of best.over) n[id] = (n[id] ?? 0) + 1;
+    const clear = best.seen < best.all * 0.72 ? Object.entries(n).filter(([, c]) => c > best.all * 0.03).map(([id]) => id) : [];
+    out[s.id] = { az: best.az, ...(clear.length && { clear }), share: +(best.seen / Math.max(1, best.all)).toFixed(2) };
+  }
+  return out;
+};
+window.total = structures.length;
+document.title = "ready";
+</script></body></html>

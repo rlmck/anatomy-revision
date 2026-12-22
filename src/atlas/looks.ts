@@ -1,0 +1,111 @@
+import type { Place } from "./anatomy";
+import angles from "./angles.json";
+import type { Pack, Structure } from "./structures";
+import type { Look, Role } from "./viewer";
+
+/**
+ * place: picked out among its neighbours. alone: on the bare bones. attach: a glass muscle, with where it starts and
+ * ends filled in. move: the bones moving, with the muscle drawn as strands. nerve: with its nerve.
+ */
+export type Mode = "place" | "alone" | "attach" | "move" | "nerve";
+
+/** Where each structure is best seen from, and what has to turn to glass for it to be seen at all. Measured by tools/atlas/angles.mjs. */
+const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:sternum", "s:costal-cartilages", "cardio:internal-intercostals", "s:innermost-intercostal", "s:transversus-thoracis", "msk:transversus-abdominis"];
+const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "msk:intervertebral-disc", "s:coccyx", "s:ligamenta-flava", "s:supraspinous-ligament", "s:interspinous-ligaments"];
+const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "s:insula", "s:limbic-lobe"];
+export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
+  ...(angles as unknown as Record<string, { az: number; clear?: string[] }>),
+  // Better chosen by eye: deep parts that are always partly covered.
+  "cardio:diaphragm": { az: -25, clear: CHEST_WALL },
+  "cardio:bronchi": { az: 0, clear: ["s:right-upper-lobe", "s:right-middle-lobe", "s:right-lower-lobe", "s:left-upper-lobe", "s:left-lower-lobe"] },
+  ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata", "s:pons"].map((id) => [id, { az: -90 }])),
+  ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "neuro:hypoglossal-nerve", "s:olfactory-nerve", "s:trochlear-nerve", "s:abducens-nerve", "s:glossopharyngeal-nerve"].map((id) => [id, { az: -60, clear: CORTEX }])),
+  "neuro:spinal-cord": { az: 180, clear: SPINE },
+  "neuro:cauda-equina": { az: 180, clear: SPINE },
+  "s:spinal-roots-dorsal": { az: 180, clear: SPINE },
+  "s:spinal-roots-ventral": { az: 0, clear: [...SPINE, ...CHEST_WALL] },
+  "cardio:epiglottis": { az: -60, clear: ["cardio:larynx", "cardio:pharynx"] },
+  "s:midbrain": { az: -90, clear: [...CORTEX, "neuro:optic-nerve", "s:olfactory-nerve"] },
+  "neuro:thalamus": { az: -90, clear: [...CORTEX, "s:basal-ganglia", "s:ventricles"] },
+};
+
+export interface Show {
+  place: Place | null;
+  layer: number;
+  nerves: boolean;
+  vessels: boolean;
+  parts: readonly Structure[];
+  mode: Mode;
+  nerveIds: readonly string[];
+  /** What to turn to glass, if not the usual things in the way. */
+  clear?: readonly string[];
+  /** Muscles with no strands to draw, which stay whole while the bones move. */
+  whole?: readonly string[];
+}
+
+const HIDDEN: Look = { solid: 0 };
+const PLAIN: Look = { solid: 1 };
+const isMuscle = (s: Structure) => s.kind === "muscle" || s.kind === "tendon";
+const CAPSULE = /capsule/;
+const THORAX = /ribs|sternum|costal|thoracic-vert/;
+
+/** Only the bones, and any muscles that bend along with them. */
+export const skeleton =
+  ({ whole = [] }: { whole?: readonly string[] }) =>
+  (s: Structure, role: Role, pack: Pack): Look =>
+    !role && pack === "body" && (s.kind === "bone" || s.kind === "cartilage" || /disc|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
+
+export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look {
+  const { place, layer, nerves, vessels, parts, mode } = show;
+  const organ = place && !place.packs.includes("body") ? place : null;
+  const picked = new Set(parts.map((p) => p.id));
+  const nerve = new Set(mode === "nerve" ? show.nerveIds : []);
+  if (!parts.length) return (s, role, pack) => plain(s, role, pack);
+
+  const top = Math.min(...parts.map((p) => p.layer));
+  const muscles = parts.some(isMuscle);
+  const clear = new Set((show.clear ?? parts.flatMap((p) => ANGLES[p.id]?.clear ?? [])).filter((id) => !picked.has(id)));
+  const bodyPart = parts.some((p) => p.at.body);
+
+  return (s, role, pack) => {
+    const own = picked.has(s.id);
+    if (role) return own && (mode === "alone" || mode === "attach" || mode === "move") ? PLAIN : HIDDEN;
+    if (nerve.has(s.id)) return { solid: 1, glow: 0.5 };
+    if (own) {
+      if (mode === "attach") return { solid: 0, ghost: 1 };
+      if (mode === "move") return show.whole?.includes(s.id) ? PLAIN : HIDDEN;
+      if (mode === "nerve") return { solid: 0, ghost: 0.85 };
+      return { solid: 1, glow: mode === "place" ? 0.3 : 0 };
+    }
+    if (organ || !bodyPart) {
+      if (pack === "body") return s.kind === "bone" || s.kind === "cartilage" ? (organ && !["nerves", "vessels"].includes(organ.id) ? HIDDEN : clear.has(s.id) ? { solid: 0, ghost: 0.5 } : { solid: 1, faint: 0.72 }) : HIDDEN;
+      if (organ && !organ.packs.includes(pack)) return HIDDEN;
+      if (clear.has(s.id) || s.layer < top) return { solid: 0, ghost: 0.5 };
+      return mode === "alone" ? { solid: 0, ghost: 0.3 } : { solid: 1, faint: 0.8 };
+    }
+    if (pack !== "body") return HIDDEN;
+    if (clear.has(s.id)) return { solid: 0, ghost: s.kind === "bone" ? 0.55 : 0.3 };
+    if (isMuscle(s)) return muscles && mode === "place" && s.layer >= top ? { solid: 1, faint: 0.84 } : HIDDEN;
+    if (s.kind === "ligament") return muscles ? (CAPSULE.test(s.id) ? HIDDEN : { solid: 1, faint: 0.4 }) : HIDDEN;
+    if (s.kind === "airway") return { solid: 1, faint: 0.6 };
+    return { solid: 1, faint: muscles ? (mode === "place" ? 0.35 : 0.12) : 0.7 };
+  };
+
+  function plain(s: Structure, role: Role, pack: Pack): Look {
+    if (role) return HIDDEN;
+    if (organ) {
+      if (pack === "body") {
+        if (organ.id === "nerves" || organ.id === "vessels") return s.kind === "bone" || s.kind === "cartilage" ? { solid: 1, faint: 0.66 } : HIDDEN;
+        return THORAX.test(s.id) && organ.id === "lungs" ? { solid: 0, ghost: 0.28 } : HIDDEN;
+      }
+      if (!organ.packs.includes(pack)) return HIDDEN;
+      return layer >= 3 && s.layer < 3 && !(organ.id === "lungs" && s.kind === "airway") && !(organ.id === "brain" && /cerebellum|midbrain|pons|medulla|spinal/.test(s.id)) ? { solid: 0, ghost: 0.42 } : PLAIN;
+    }
+    if (pack === "nerves") return nerves ? PLAIN : HIDDEN;
+    if (pack === "vessels") return vessels ? PLAIN : HIDDEN;
+    if (pack !== "body") return HIDDEN;
+    if (!isMuscle(s)) return CAPSULE.test(s.id) && layer < 4 ? HIDDEN : PLAIN;
+    if (s.layer < layer) return HIDDEN;
+    return nerves || vessels ? { solid: 0, ghost: 0.5 } : PLAIN;
+  }
+}

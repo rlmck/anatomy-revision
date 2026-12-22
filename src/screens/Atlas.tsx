@@ -3,7 +3,7 @@ import type { App } from "../app";
 import { ACTIONS, boneOf, NERVES, onBody, partsOf, PLACES, placeById, placeOf } from "../atlas/anatomy";
 import { look, type Mode } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
-import { MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
+import { POINTER, MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
 import { landmarkById, landmarks, type Pack, structureById } from "../atlas/structures";
 import type { Viewer } from "../atlas/viewer";
 import { cardById, topicById } from "../content";
@@ -193,6 +193,7 @@ export function Atlas({ app }: { app: App }) {
         const a = parts.map((x) => viewer.attachment(x.id, role)).find(Boolean);
         if (a) pins.push({ id: `pin-${role}`, name, ...a });
       }
+    if (picked && !mark && mode === "place" && POINTER[picked]) pins.push({ id: picked, name: short(card?.term ?? structureById.get(picked)?.name ?? "", picked), at: POINTER[picked], rig: 0 });
     if (mark && picked) pins.push({ id: picked, name: mark.name, at: mark.at, rig: 0 });
     if (mode === "nerve") for (const id of nerveIds) {
       const n = structureById.get(id);

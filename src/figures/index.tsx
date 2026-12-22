@@ -264,23 +264,27 @@ const Section = () => (
 );
 
 function Cord({ at }: { at?: number }) {
-  const sensory = "M360 152 C330 150 312 144 296 130 C278 112 262 96 240 94 C222 92 206 92 184 104";
-  const motor = "M176 172 C200 184 224 194 246 188 C272 180 286 158 306 152 C322 148 340 154 360 156";
+  const s = at ?? 9;
+  const sensory = "M306 144 C300 140 297 132 290 124 C276 110 260 96 240 94 C222 92 206 92 184 104";
+  const motor = "M176 172 C200 184 224 194 246 188 C268 181 284 164 306 155";
+  const joined = ["M396 146 H306", "M306 153 H396"] as const;
   return (
-    <svg viewBox="0 0 360 280" role="img" aria-label="The spinal cord cut across. The dorsal root enters at the back with a swelling on it, the ventral root leaves at the front, and they join into a spinal nerve.">
+    <svg viewBox="0 0 410 280" role="img" aria-label="The spinal cord cut across. The dorsal root enters at the back with a swelling on it, the ventral root leaves at the front, and they join into a spinal nerve.">
       <g transform="translate(142 140)">
         <Section />
       </g>
       <g class="sheath">
-        <path class={on(at !== 1)} d="M214 96 C232 88 250 92 262 98 C280 106 290 134 312 146" />
-        <path class={on(at !== 0)} d="M206 182 C232 198 256 188 270 176 C284 162 294 152 312 150" />
-        <path class={on(true)} d="M312 148 C330 154 344 154 366 154" />
+        <path class={on(s === 0 || s === 9)} d="M214 96 C232 88 250 92 262 98 C280 106 290 134 306 146" />
+        <path class={on(s === 1 || s === 9)} d="M206 182 C232 198 256 188 270 176 C284 162 292 156 306 152" />
+        <path class={on(s === 2 || s === 9)} d="M306 149.500 H398" />
       </g>
-      <ellipse class={`ganglion ${on(at !== 1)}`} cx="254" cy="97" rx="19" ry="13" transform="rotate(14 254 97)" />
-      <Flow d={sensory} kind="sense" live={at === 0 || at === 2} show={at !== 1} />
-      <circle class={`body sense ${on(at !== 1)}`} cx="254" cy="97" r="5" />
-      <Flow d={motor} kind="motor" live={at === 1 || at === 2} show={at !== 0} />
-      <circle class={`body motor ${on(at !== 0)}`} cx="176" cy="172" r="5" />
+      <ellipse class={`ganglion ${on(s === 0 || s === 9)}`} cx="254" cy="97" rx="19" ry="13" transform="rotate(14 254 97)" />
+      <Flow d={sensory} kind="sense" live={s === 0} show={s === 0 || s === 9} />
+      <circle class={`body sense ${on(s === 0 || s === 9)}`} cx="254" cy="97" r="5" />
+      <Flow d={motor} kind="motor" live={s === 1} show={s === 1 || s === 9} />
+      <Flow d={joined[0]} kind="sense" live={s === 2} show={s === 2 || s === 9} />
+      <Flow d={joined[1]} kind="motor" live={s === 2} show={s === 2 || s === 9} />
+      <circle class={`body motor ${on(s === 1 || s === 9)}`} cx="176" cy="172" r="5" />
       <Words x={142} y={62} mid>
         Back
       </Words>
@@ -293,7 +297,7 @@ function Cord({ at }: { at?: number }) {
       <Words x={246} y={218} mid strong={at === 1}>
         Ventral root
       </Words>
-      <Words x={356} y={186} end strong={at === 2}>
+      <Words x={352} y={186} mid strong={at === 2}>
         Spinal nerve
       </Words>
     </svg>
@@ -302,7 +306,7 @@ function Cord({ at }: { at?: number }) {
 
 function Reflex({ at }: { at?: number }) {
   const s = at ?? 9;
-  const sensory = "M196 226 C214 190 232 160 236 128 C238 98 222 76 196 66 C174 58 152 62 128 74";
+  const sensory = "M196 226 C214 190 232 160 236 128 C238 98 222 76 196 66 C174 58 148 62 130 74 C114 86 114 98 123 110";
   const motor = "M126 118 C148 140 180 146 206 130 C234 112 262 130 262 168 C262 196 240 208 226 226";
   return (
     <svg viewBox="0 0 360 380" role="img" aria-label="The knee jerk: a tap below the kneecap stretches the quadriceps, a sensory neuron runs to the spinal cord, a motor neuron runs back, and the leg kicks.">
@@ -389,7 +393,10 @@ function Beat({ at }: { at?: number }) {
         of His
       </Words>
       <path class="lead" d="M298 148 H180" />
-      <Words x={252} y={240} strong={s === 3}>
+      <Words x={357} y={244} end strong={s === 3}>
+        Bundle branches,
+      </Words>
+      <Words x={357} y={262} end strong={s === 3}>
         Purkinje fibres
       </Words>
       <g class="trace">
@@ -442,7 +449,7 @@ function Output() {
 
 function Pressure({ at }: { at?: number }) {
   const s = at ?? 2;
-  const beat = (x: number) => [`M${x} 190 C${x + 14} 190 ${x + 18} 78 ${x + 42} 66 C${x + 60} 58 ${x + 70} 96 ${x + 76} 108`, `M${x + 76} 108 C${x + 82} 100 ${x + 88} 104 ${x + 94} 112 C${x + 112} 140 ${x + 130} 176 ${x + 148} 190`];
+  const beat = (x: number) => [`M${x} 190 C${x + 9} 190 ${x + 11} 78 ${x + 26} 66 C${x + 38} 58 ${x + 46} 96 ${x + 51} 108`, `M${x + 51} 108 C${x + 57} 100 ${x + 63} 104 ${x + 70} 112 C${x + 92} 140 ${x + 118} 178 ${x + 148} 190`];
   return (
     <svg viewBox="0 0 360 260" role="img" aria-label="Pressure in an artery over two beats, climbing to 120 as the ventricles squeeze and falling to 80 as they rest.">
       <path class="grid" d="M44 64 H352 M44 190 H352" />
@@ -460,20 +467,20 @@ function Pressure({ at }: { at?: number }) {
       ))}
       {[48, 196].map((x) => (
         <g class="spans" key={x}>
-          <path class={on(s !== 1)} d={`M${x + 2} 214 H${x + 72}`} />
-          <path class={on(s !== 0)} d={`M${x + 80} 214 H${x + 146}`} />
+          <path class={on(s !== 1)} d={`M${x + 2} 214 H${x + 48}`} />
+          <path class={on(s !== 0)} d={`M${x + 54} 214 H${x + 146}`} />
         </g>
       ))}
-      <Words x={86} y={236} mid strong={s === 0}>
+      <Words x={72} y={236} mid strong={s === 0}>
         Systole
       </Words>
-      <Words x={160} y={236} mid strong={s === 1}>
+      <Words x={150} y={236} mid strong={s === 1}>
         Diastole
       </Words>
-      <Words x={234} y={236} mid strong={s === 0}>
+      <Words x={220} y={236} mid strong={s === 0}>
         Systole
       </Words>
-      <Words x={308} y={236} mid strong={s === 1}>
+      <Words x={298} y={236} mid strong={s === 1}>
         Diastole
       </Words>
       {s === 2 && (

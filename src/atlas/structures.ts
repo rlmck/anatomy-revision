@@ -23,7 +23,13 @@ export interface Landmark {
 }
 
 export const structures = data.structures as unknown as Structure[];
-export const landmarks = data.landmarks as unknown as Landmark[];
+/** The model's own pointers for these end on a neighbour or an edge. Moved after checking them against labelled plates. */
+const MOVED: Record<string, Pick<Landmark, "at" | "n">> = {
+  "msk:pubis": { at: [-0.028, 0.85, 0.042], n: [0, 0.2, 0.98] },
+  "msk:ischium": { at: [-0.066, 0.838, -0.042], n: [0, 0, -1] },
+  "msk:ischial-tuberosity": { at: [-0.053, 0.808, -0.047], n: [0, -0.2, -0.98] },
+};
+export const landmarks = (data.landmarks as unknown as Landmark[]).map((l) => ({ ...l, ...MOVED[l.id] }));
 export const structureById = new Map(structures.map((s) => [s.id, s]));
 export const landmarkById = new Map(landmarks.map((l) => [l.id, l]));
 const files = data.files as unknown as Record<Pack, [name: string, bytes: number]>;

@@ -54,7 +54,7 @@ export const MOVES = {
   thumbUp: { name: "To thumb up", from: { forearm: 150, elbow: -80 }, to: { forearm: 75, elbow: -80 }, az: -40 },
   flexWrist: { name: "Wrist flexion", to: { wrist: -55 }, az: -65 },
   extendWrist: { name: "Wrist extension", from: { wrist: -20 }, to: { wrist: 50 }, az: -65 },
-  opposeThumb: { name: "Opposition", to: { thumb: 48 } },
+  opposeThumb: { name: "Opposition", to: { thumb: 75 } },
   flexHip: { name: "Hip flexion", to: { hipX: -80, knee: 70 }, az: -65 },
   extendHip: { name: "Hip extension", from: { hipX: -50 }, to: { hipX: 15 }, az: -100 },
   abductHip: { name: "Hip abduction", to: { hipZ: -35 } },

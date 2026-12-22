@@ -50,10 +50,18 @@ export const GROUPS: Record<string, readonly string[]> = {
   "cardio:myocardium": ["cardio:left-ventricle", "cardio:right-ventricle"],
 };
 
+/** Parts the model draws separately that belong to a bigger one. */
+const WITH: Record<string, readonly string[]> = {
+  "msk:cervical-vertebrae": ["msk:atlas", "msk:axis"],
+  "msk:multifidus": ["s:rotatores"],
+  "neuro:frontal-lobe": ["neuro:primary-motor-cortex"],
+  "neuro:parietal-lobe": ["neuro:primary-somatosensory-cortex"],
+};
+
 /** The structures a card or a part is about. Empty if there's nothing to point at. */
 export const partsOf = (id: string): Structure[] => {
   const own = structureById.get(id);
-  return own ? [own] : (GROUPS[id] ?? []).flatMap((x) => structureById.get(x) ?? []);
+  return [...(own ? [own] : []), ...(WITH[id] ?? GROUPS[id] ?? []).flatMap((x) => structureById.get(x) ?? [])];
 };
 export const onBody = (id: string) => partsOf(id).length > 0 || landmarkById.has(id);
 

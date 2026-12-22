@@ -1,5 +1,5 @@
 {
-"files": {"body":["body-c26bf325.bin",2385233],"nerves":["nerves-5c8c584f.bin",387358],"vessels":["vessels-eb87168a.bin",240317],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-aad7d886.bin",548817]},
+"files": {"body":["body-fcd68c3c.bin",2329499],"nerves":["nerves-5c8c584f.bin",387358],"vessels":["vessels-eb87168a.bin",240317],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-aad7d886.bin",548817]},
 "structures": [
 {"id":"msk:deltoid","name":"Deltoid","kind":"muscle","layer":1,"at":{"body":[-0.1597,1.3372,-0.0413,0.1302]}},
 {"id":"msk:trapezius","name":"Trapezius","kind":"muscle","layer":1,"at":{"body":[-0.0814,1.3474,-0.0648,0.2517]}},
@@ -357,7 +357,7 @@
 {"id":"s:rectus-posterior-major-capitis","name":"Rectus posterior major capitis","kind":"muscle","layer":3,"at":{"body":[-0.0178,1.5377,-0.0488,0.0318]}},
 {"id":"s:rectus-posterior-minor-capitis","name":"Rectus posterior minor capitis","kind":"muscle","layer":3,"at":{"body":[-0.0118,1.5515,-0.056,0.0215]}},
 {"id":"s:risorius","name":"Risorius","kind":"muscle","layer":1,"at":{"body":[-0.0385,1.5289,0.0577,0.0213]}},
-{"id":"s:rotatores","name":"Rotatores","kind":"muscle","layer":3,"at":{"body":[-0.0195,1.2027,-0.0622,0.32]}},
+{"id":"s:rotatores","name":"Multifidus and rotatores","kind":"muscle","layer":3,"at":{"body":[-0.0195,1.2027,-0.0622,0.32]}},
 {"id":"s:sacrospinous-ligament","name":"Sacrospinous ligament","kind":"ligament","layer":4,"at":{"body":[-0.0269,0.8883,-0.0611,0.0308]}},
 {"id":"s:sacrotuberous-ligament","name":"Sacrotuberous ligament","kind":"ligament","layer":4,"at":{"body":[-0.0344,0.855,-0.0619,0.052]}},
 {"id":"s:serratus-posterior-inferior","name":"Serratus posterior inferior","kind":"muscle","layer":2,"at":{"body":[-0.0543,1.111,-0.0763,0.1075]}},

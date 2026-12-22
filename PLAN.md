@@ -13,7 +13,9 @@
 
 **Order of work:** stage 1, then check the first 180 or so core cards, then publish, then stages 2 to 7. After that, publish again at the end of each stage.
 
-**Status:** stages 1 and 2 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stage 3.
+**Status:** stages 1 to 3 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stages 4 and 5 together (games, cases and Quiz me).
+
+**Changed after stage 2:** the owner found the app worked but felt basic, and asked for a revision guide to explore as well as be tested on. That replaced the old stage 3. See "Stage 3 as built" below, which wins over `SPEC.md` where they differ.
 
 **Changed after the learner tried stage 1:** more colour, with a colour for each subject; the phone's status bar follows the theme; a choice of mixed, flashcards or quiz for the daily session; and no question or set of answers may give itself away (`tests/quiz.test.ts` checks every card).
 
@@ -25,7 +27,7 @@ Each stage ends with a commit, passing tests, and something to open with `npm ru
 |---|---|---|
 | **1. Daily session** | Project setup, chosen design in light and dark, Home, one-tap session (reviews, new core cards, a quiz round), FSRS scheduling, daily caps, resume after an interruption, "Another 10 minutes", saving on the device, import from the old app, offline and install | Tap once, do a full session, close it halfway and carry on, then repeat with the network off |
 | **2. Progress** | Body map with brain, heart and lungs, strength by topic, missed most, weak-spots practice, flagged list, export and import, Practise screen with deck and topic filters | Do a session and watch the map fill in. Move progress from one browser to another |
-| **3. Label it** | Diagram format, pointer and tap questions, shoulder and thigh diagrams, About screen with credits | Label the shoulder by touch and by keyboard |
+| **3. Guide and atlas** | A 3D atlas with search, a guide page for all 33 topics, Label it for the shoulder and thigh, motion across the app | Tap from the whole body to the deltoid and watch it move. Read the shoulder guide, then practise from it |
 | **4. Games** | Match, Blitz, Sort it, In order, each with a small starter set. One joins the daily session | Play all four at phone and laptop size |
 | **5. Case and Quiz me** | Step-by-step cases with feedback, the two-person viva screen, three starter cases. A case joins the daily session | Finish a case, then have someone quiz you |
 | **6. Content** | Every card checked and tiered, new cards, 40 cases, 20 diagrams, 15 sequences, 25 sort sets, `CHANGES.md`, `QUESTIONS.md` | Read the corrections, and 20 random cards beside their sources |
@@ -34,6 +36,15 @@ Each stage ends with a commit, passing tests, and something to open with `npm ru
 Stages 1 to 5 should take me one to three hours of working time in all, including test runs. I have no good basis for timing stage 6 until one topic has been checked.
 
 **How stage 1 is tested:** one tap to the first question, 200 overdue cards with no overdue message, interrupt and resume, offline reload, old-app import surviving an update, and the pace sum on several dates, including after 11 January.
+
+## Stage 3 as built
+
+- **Real 3D, not layered 2D.** The model is Z-Anatomy, whose parts are already named. It passed all four tests: its licence (CC BY-SA 4.0) allows it, it looks right, it runs at phone size, and it loads only when first opened and is then kept for use offline. three.js was added with the owner's permission.
+- **One body everywhere.** Every still picture is photographed from the same model by `tools/atlas/plates.mjs`. Only ideas with no body part, such as reflexes or blood pressure, are drawn, in `src/figures/`.
+- **What the model lacks:** the phrenic and inferior gluteal nerves, bursae, some bony processes, and anything inside the eye or ear. Two parts under a non-commercial licence were left out. Those cards show words instead.
+- **Where the model was wrong** the app overrides it, after checking against labelled plates and the cards: which end of a muscle is its origin (`ENDS` in `pack.mjs`), where three bony landmarks are (`MOVED` in `structures.ts`), and where pointers go (`POINTER` in `stage.ts`).
+- **Guides are built from checked cards.** Every sentence in `content/guides.json` names the cards it rests on, and `check-content.mjs` enforces it. A second reader checked all 558 pieces of text.
+- **Label it** covers the shoulder and thigh. Other regions need numbered pictures in `scenes.ts` and a check of every pointer.
 
 ## Approved changes to the spec
 
@@ -98,10 +109,7 @@ Both directions use the same cards, artwork and made-up progress figures.
 
 **A was chosen.** Well over half the current cards, such as blood pressure or reflexes, have no muscle to show. A still looks finished without a picture, while B would leave half the screen empty. Filling in one muscle at a time also shows progress sooner. I'd take B's numbered tap targets into A for the "tap the structure" questions.
 
-Artwork still to do:
-
-- In the body figure, some neighbouring muscles share one shape: front deltoid with upper pectoralis major, the vastus muscles, and the inner thigh group. They need splitting before they can light up separately.
-- That figure is CC BY-SA, so the adapted artwork must carry the same licence. The code doesn't have to.
+The flat figure was replaced by the 3D model in stage 3. The model is CC BY-SA, so the adapted artwork carries the same licence. The code doesn't have to. See `public/atlas/LICENCE.md`.
 
 ## Risks
 

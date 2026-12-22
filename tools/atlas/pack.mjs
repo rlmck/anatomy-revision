@@ -12,7 +12,9 @@ const wanted = new Set([...structures.flatMap((s) => s.objects), ...Object.value
 await MeshoptEncoder.ready;
 mkdirSync(OUT, { recursive: true });
 
-const list = [...new Map(structures.map((s) => [s.id, s])).values()].map((s) => ({ id: s.id, name: s.name, kind: s.kind, layer: s.layer, packs: structures.filter((x) => x.id === s.id).map((x) => x.pack) }));
+/** The mass over the sacrum in this mesh is multifidus, by comparison with a labelled plate. */
+const NAMES = { "s:rotatores": "Multifidus and rotatores" };
+const list = [...new Map(structures.map((s) => [s.id, s])).values()].map((s) => ({ id: s.id, name: NAMES[s.id] ?? s.name, kind: s.kind, layer: s.layer, packs: structures.filter((x) => x.id === s.id).map((x) => x.pack) }));
 const index = new Map(list.map((s, i) => [s.id, i]));
 const box = new Map(); // structure -> bounds, per pack
 const oct = (x, y, z) => {
@@ -21,6 +23,29 @@ const oct = (x, y, z) => {
   if (z < 0) [a, b] = [(1 - Math.abs(b)) * (a >= 0 ? 1 : -1), (1 - Math.abs(a)) * (b >= 0 ? 1 : -1)];
   return [Math.round((a * 0.5 + 0.5) * 255), Math.round((b * 0.5 + 0.5) * 255)];
 };
+
+/**
+ * The model calls whichever end is nearer the trunk the origin, and sometimes the other way round. Every muscle here was
+ * looked at beside its card (node tools/atlas/plates.mjs draws them: see attachments in scenes.ts) and these put right.
+ * 1 is an origin, 2 is an insertion, and 0 leaves out a patch that no card backs up.
+ */
+const ENDS = [
+  ["msk:pectoralis-major", /^Sternocostal/, 1],
+  ["msk:trapezius", /\.er$/, 1],
+  ["msk:trapezius", /\.or$/, 2],
+  ["msk:serratus-anterior", /\.e\d*r$/, 1],
+  ["msk:serratus-anterior", /\.or$/, 2],
+  ["msk:latissimus-dorsi", /\.er$/, 0],
+  ["msk:external-oblique", /\.o[45]r$/, 2],
+  ["msk:internal-oblique", /\.o([124]?)r$/, 2],
+  ["msk:rectus-abdominis", /\.or$/, 2],
+  ["msk:rectus-abdominis", /\.er$/, 0],
+  ["s:extensor-carpi-ulnaris", /\.er$/, 0],
+  ["s:flexor-pollicis-brevis", /\.o1r$/, 0],
+];
+/** Muscles that share a card. The others have no card to check their ends against, so they're shown without them. */
+const CARDED = /^(msk:|cardio:)|^s:(flexor-carpi|extensor-carpi|palmaris-longus|abductor-pollicis-brevis|flexor-pollicis-brevis|opponens-pollicis|iliacus|psoas-major|adductor-(longus|brevis|magnus)|pectineus|gracilis|vastus)/;
+const endOf = (p) => (!p.role ? 0 : !CARDED.test(p.id) ? -1 : (ENDS.find(([id, n]) => id === p.id && n.test(p.name))?.[2] ?? p.role) || -1);
 
 /** What each bone moves with when a joint is bent: 0 stays still. The app turns a whole group about its joint. See src/atlas/moves.ts. */
 const RIGS = [
@@ -53,7 +78,7 @@ for (const pack of PACKS) {
     at += n * 4;
     return a;
   };
-  const pieces = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) })).filter((p) => wanted.has(p.name));
+  const pieces = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) })).filter((p) => wanted.has(p.name)).map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
   // A couple of the model's meshes have one point left far from the rest. Its triangles would be long spikes.
   for (const p of pieces)
     for (let k = 0; k < 3; k++) {

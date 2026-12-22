@@ -47,7 +47,7 @@ export function viewOf(id: string, parts: readonly Structure[], place: Place | n
 }
 
 /** Bumps that another bone would hide from straight in front, looked at from where the books show them. */
-const MARK_AZ: Record<string, number> = { "msk:medial-epicondyle": 0, "msk:lateral-epicondyle": 0, "msk:pubis": 0, "msk:ischium": 0, "msk:ilium": -30, "msk:medial-malleolus": 0, "msk:glenoid-fossa": -75, "msk:acetabulum": -65, "msk:coracoid-process": -10, "msk:asis": -15, "msk:greater-tubercle": -35, "msk:acromion": -150 };
+const MARK_AZ: Record<string, number> = { "msk:medial-epicondyle": 0, "msk:lateral-epicondyle": 0, "msk:pubis": 0, "msk:ischium": 180, "msk:ischial-tuberosity": 180, "msk:ilium": -30, "msk:medial-malleolus": 0, "msk:glenoid-fossa": -75, "msk:acetabulum": -65, "msk:coracoid-process": -10, "msk:asis": -15, "msk:greater-tubercle": -35, "msk:acromion": -150 };
 /** Bones that sit in front of a socket. */
 export const MARK_CLEAR: Record<string, readonly string[]> = { "msk:glenoid-fossa": ["msk:humerus"], "msk:acetabulum": ["msk:femur"], "s:subscapular-fossa": ["msk:true-ribs", "msk:false-ribs", "s:costal-cartilages"] };
 /** Cards about where bones meet are shown close up, not at the size of the bones. */
@@ -60,6 +60,9 @@ export const CLOSE: Record<string, View> = {
   "msk:talocrural-joint": { at: [-0.077, 0.09, -0.03], r: 0.07, az: -12, el: 0 },
   "msk:subtalar-joint": { at: [-0.078, 0.055, -0.035], r: 0.06, az: -90, el: 0 },
   "msk:carpal-tunnel": { at: [-0.262, 0.84, 0.03], r: 0.075, az: 0, el: 0 },
+  "msk:atfl": { at: [-0.096, 0.066, -0.037], r: 0.042, az: -62, el: 0 },
+  "msk:plantar-fascia": { at: [-0.085, 0.02, 0.005], r: 0.13, az: 180, el: -78 },
+  "cardio:pulmonary-vein": { at: [0.01, 1.3, 0], r: 0.085, az: 180, el: 0 },
   "msk:multifidus": { at: [0, 1.03, -0.05], r: 0.15, az: 180, el: 0 },
   "msk:intervertebral-disc": { at: [0, 1.04, -0.03], r: 0.09, az: -60, el: 0 },
   "neuro:spinal-cord": { at: [0, 1.34, -0.05], r: 0.2, az: 180, el: 0 },
@@ -71,10 +74,33 @@ export const CLOSE: Record<string, View> = {
   "neuro:peripheral-nervous-system": { at: [0, 1.0, 0], r: 0.62, az: 180, el: 0 },
   "neuro:accessory-nerve": { at: [-0.04, 1.47, -0.03], r: 0.14, az: -100, el: 0 },
   "neuro:vagus-nerve": { at: [0, 1.38, 0], r: 0.24, az: -35, el: 0 },
+  "neuro:vestibulocochlear-nerve": { at: [-0.0143, 1.5793, -0.0104], r: 0.028, az: -70, el: -5 },
   "neuro:lumbar-plexus": { at: [-0.04, 0.93, 0], r: 0.22, az: 0, el: 0 },
   "neuro:sacral-plexus": { at: [-0.04, 0.86, 0], r: 0.2, az: 180, el: 0 },
-  ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:vestibulocochlear-nerve"].map((id) => [id, { at: [-0.01, 1.602, 0.012] as View["at"], r: 0.07, az: -60, el: -12 }])),
+  ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve"].map((id) => [id, { at: [-0.01, 1.602, 0.012] as View["at"], r: 0.07, az: -60, el: -12 }])),
   ...Object.fromEntries(["neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:hypoglossal-nerve"].map((id) => [id, { at: [-0.01, 1.575, 0.03] as View["at"], r: 0.09, az: -60, el: 0 }])),
+};
+
+/** Where the pointer goes when the middle of the biggest part would be the wrong place, such as a joint. Each was checked against a labelled plate. */
+export const POINTER: Record<string, [number, number, number]> = {
+  "msk:acromioclavicular-joint": [-0.1503, 1.4148, -0.0377],
+  "msk:hip-joint": [-0.079, 0.869, 0.012],
+  "msk:knee-joint": [-0.063, 0.432, -0.01],
+  "msk:patellofemoral-joint": [-0.085, 0.447, -0.002],
+  "msk:glenohumeral-joint": [-0.1445, 1.378, -0.02],
+  "msk:talocrural-joint": [-0.076, 0.0825, -0.025],
+  "msk:subtalar-joint": [-0.085, 0.053, -0.045],
+  "msk:wrist-flexors": [-0.222, 1.02, 0],
+  "msk:carpal-tunnel": [-0.2567, 0.852, 0.035],
+  "msk:trapezius": [-0.07, 1.37, -0.1],
+  "msk:external-oblique": [-0.105, 1.06, 0.05],
+  "msk:internal-oblique": [-0.095, 1.03, 0.06],
+  "msk:transversus-abdominis": [-0.1, 1.05, 0.05],
+  "cardio:radial-pulse": [-0.279, 0.872, 0.022],
+  "neuro:lumbar-plexus": [-0.045, 1.0, -0.02],
+  "neuro:optic-nerve": [-0.012, 1.596, 0.047],
+  "neuro:facial-nerve": [-0.031, 1.565, -0.0066],
+  "neuro:radial-nerve": [-0.21, 1.25, -0.045],
 };
 
 export function viewOfMark(id: string): View | null {

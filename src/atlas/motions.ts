@@ -11,6 +11,8 @@ export interface Motion {
   pull?: readonly string[];
   /** Muscles drawn whole, because they bend with the spine. */
   whole?: readonly string[];
+  /** Both sides move, so a still foot doesn't show behind a moving one. */
+  both?: boolean;
   /** Runs round and round instead of there and back. */
   loop?: boolean;
   /** The cards at each end, which use the still picture of that end. */
@@ -29,13 +31,13 @@ export const MOTIONS: Record<string, Motion> = {
   abduction: { view: V([-0.24, 1.27, 0], 0.4), from: { shoulderZ: 0 }, to: { shoulderZ: -75 }, ends: ["Adduction", "Abduction"], cards: ["found:adduction", "found:abduction"] },
   rotation: { view: V([-0.16, 1.22, 0.08], 0.32, -18, 34), from: { elbow: -90, shoulderY: 55 }, to: { elbow: -90, shoulderY: -50 }, ends: ["Medial rotation", "Lateral rotation"], cards: ["found:medial-rotation", "found:lateral-rotation"] },
   pronation: { view: V([-0.245, 0.93, 0.01], 0.2), from: {}, to: { forearm: 155 }, ends: ["Supination", "Pronation"], cards: ["found:supination", "found:pronation"] },
-  dorsiflexion: { view: V([-0.078, 0.1, 0.02], 0.16, -90), from: { ankle: 38 }, to: { ankle: -18 }, ends: ["Plantarflexion", "Dorsiflexion"], cards: ["found:plantarflexion", "found:dorsiflexion"] },
+  dorsiflexion: { view: V([-0.078, 0.1, 0.02], 0.16, -90), from: { ankle: 38 }, to: { ankle: -18 }, ends: ["Plantarflexion", "Dorsiflexion"], both: true, cards: ["found:plantarflexion", "found:dorsiflexion"] },
   inversion: { view: V([-0.078, 0.09, 0.02], 0.15, 4), from: { subtalar: -18 }, to: { subtalar: 28 }, ends: ["Eversion", "Inversion"], cards: ["found:eversion", "found:inversion"] },
   elevation: { view: V([-0.09, 1.36, -0.03], 0.23, 180), from: { scapulaY: -8 }, to: { scapulaY: 34 }, ends: ["Depression", "Elevation"], cards: ["found:depression", "found:elevation"] },
   protraction: { view: V([-0.07, 1.36, 0], 0.23, 205, 30), from: { scapulaSlide: -9 }, to: { scapulaSlide: 15 }, ends: ["Retraction", "Protraction"], cards: ["found:retraction", "found:protraction"] },
   "lateral-flexion": { view: V([-0.04, 1.27, 0], 0.5), from: {}, to: { spineZ: 26 }, ends: ["Upright", "Lateral flexion"], cards: [null, "found:lateral-flexion"] },
-  opposition: { view: V([-0.262, 0.8, 0.03], 0.12, 12), from: {}, to: { thumb: 48 }, ends: ["Thumb out", "Opposition"], cards: [null, "found:opposition"] },
-  circumduction: { view: V([-0.22, 1.27, 0.06], 0.46, -42), from: { shoulderZ: -38, shoulderX: -14 }, to: { shoulderZ: 28, shoulderX: 30 }, ends: ["Start of the circle", "Back round"], loop: true, cards: [null, "found:circumduction"] },
+  opposition: { view: V([-0.262, 0.8, 0.03], 0.12, 12), from: {}, to: { thumb: 75 }, ends: ["Thumb out", "Opposition"], cards: [null, "found:opposition"] },
+  circumduction: { view: V([-0.3, 1.14, 0.12], 0.55, -10, 8), from: { shoulderZ: -38, shoulderX: -14 }, to: { shoulderZ: 28, shoulderX: 30 }, ends: ["Start of the circle", "Back round"], loop: true, cards: [null, "found:circumduction"] },
   curl: { view: V([-0.19, 1.2, 0.07], 0.29, -62), from: { elbow: -15 }, to: { elbow: -118 }, ends: ["Biceps long", "Biceps short"], pull: ["msk:biceps-brachii"] },
   "knee-line": { view: V([-0.075, 0.46, -0.02], 0.36), from: { kneeZ: 12 }, to: { kneeZ: -12 }, ends: ["Varus", "Valgus"], cards: ["found:varus", "found:valgus"] },
   straighten: { view: V([-0.08, 0.6, 0.16], 0.36, -78), from: { hipX: -72, knee: 90 }, to: { hipX: -72, knee: 2 }, ends: ["Knee bent", "Knee straight"], pull: ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis"] },

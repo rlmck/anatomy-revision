@@ -53,7 +53,9 @@ const covers = (id: string) => new Set([id, ...partsOf(id).map((p) => p.id)]);
 /** Whether what was tapped or chosen answers the question. */
 export const names = (asked: string, given: string) => asked === given || covers(asked).has(given);
 /** Two names that could both be right for one spot, such as a bone and a bump on it. */
+const SAME_PLACE = [["msk:ischium", "msk:ischial-tuberosity"]];
 export const overlap = (a: string, b: string) => {
+  if (SAME_PLACE.some((pair) => pair.includes(a) && pair.includes(b))) return true;
   const [x, y] = [covers(a), covers(b)];
   return [...x].some((i) => y.has(i)) || (landmarkById.has(a) && boneOf(a)?.id === b) || (landmarkById.has(b) && boneOf(b)?.id === a);
 };

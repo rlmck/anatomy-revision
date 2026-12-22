@@ -99,7 +99,7 @@ export function About({ app }: { app: App }) {
           </p>
           <p>
             For this app the model was made smaller, recoloured, and split or joined so that each part has one name. Its labels were removed and its joints made to move. The changed model, and the
-            pictures taken of it, are shared under CC BY-SA 4.0. The diagrams were drawn for this app.
+            pictures taken of it, are shared under CC BY-SA 4.0. The diagrams were drawn for this app. The heartbeat follows StatPearls (chapters on the P wave and on ECG reading), and the lung volumes follow the averages on Wikipedia.
           </p>
           <p>
             Set in STIX Two Text and Atkinson Hyperlegible Next, both under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.

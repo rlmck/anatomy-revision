@@ -16,6 +16,12 @@ const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lob
 export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   ...(angles as unknown as Record<string, { az: number; clear?: string[] }>),
   // Better chosen by eye: deep parts that are always partly covered.
+  "msk:rectus-abdominis": { az: 0, clear: ["msk:external-oblique", "msk:internal-oblique", "msk:transversus-abdominis"] },
+  "msk:plantar-fascia": { az: 180 },
+  "neuro:median-nerve": { az: -8 },
+  "neuro:femoral-nerve": { az: -10 },
+  "neuro:obturator-nerve": { az: 0 },
+  "cardio:pulmonary-vein": { az: 180 },
   "cardio:diaphragm": { az: -25, clear: CHEST_WALL },
   "cardio:bronchi": { az: 0, clear: ["s:right-upper-lobe", "s:right-middle-lobe", "s:right-lower-lobe", "s:left-upper-lobe", "s:left-lower-lobe"] },
   ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata", "s:pons"].map((id) => [id, { az: -90 }])),
@@ -53,7 +59,7 @@ const THORAX = /ribs|sternum|costal|thoracic-vert/;
 export const skeleton =
   ({ whole = [] }: { whole?: readonly string[] }) =>
   (s: Structure, role: Role, pack: Pack): Look =>
-    !role && pack === "body" && (s.kind === "bone" || s.kind === "cartilage" || /disc|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
+    !role && pack === "body" && (s.kind === "bone" || (s.kind === "cartilage" && !/articular-disc/.test(s.id)) || /intervertebral-disc|interpubic|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
 
 export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look {
   const { place, layer, nerves, vessels, parts, mode } = show;
@@ -63,15 +69,20 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
   if (!parts.length) return (s, role, pack) => plain(s, role, pack);
 
   const top = Math.min(...parts.map((p) => p.layer));
-  const muscles = parts.some(isMuscle);
+  /** A tunnel: a band drawn as glass, so the nerve under it can be seen. */
+  const tunnel = parts.some(isMuscle) && parts.some((p) => p.kind === "nerve");
+  const muscles = parts.some(isMuscle) && !tunnel;
   const clear = new Set((show.clear ?? parts.flatMap((p) => ANGLES[p.id]?.clear ?? [])).filter((id) => !picked.has(id)));
   const bodyPart = parts.some((p) => p.at.body);
+  /** Seen from underneath, so the rest of the body would loom behind it. */
+  const sole = picked.has("msk:plantar-fascia");
 
   return (s, role, pack) => {
     const own = picked.has(s.id);
     if (role) return own && (mode === "alone" || mode === "attach" || mode === "move") ? PLAIN : HIDDEN;
     if (nerve.has(s.id)) return { solid: 1, glow: 0.5 };
     if (own) {
+      if (tunnel && isMuscle(s)) return { solid: 0, ghost: 1 };
       if (mode === "attach") return { solid: 0, ghost: 1 };
       if (mode === "move") return show.whole?.includes(s.id) ? PLAIN : HIDDEN;
       if (mode === "nerve") return { solid: 0, ghost: 0.85 };
@@ -83,7 +94,7 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
       if (clear.has(s.id) || s.layer < top) return { solid: 0, ghost: 0.5 };
       return mode === "alone" ? { solid: 0, ghost: 0.3 } : { solid: 1, faint: 0.8 };
     }
-    if (pack !== "body") return HIDDEN;
+    if (pack !== "body" || (sole && s.at.body![1] > 0.3)) return HIDDEN;
     if (clear.has(s.id)) return { solid: 0, ghost: s.kind === "bone" ? 0.55 : 0.3 };
     if (isMuscle(s)) return muscles && mode === "place" && s.layer >= top ? { solid: 1, faint: 0.84 } : HIDDEN;
     if (s.kind === "ligament") return muscles ? (CAPSULE.test(s.id) ? HIDDEN : { solid: 1, faint: 0.4 }) : HIDDEN;

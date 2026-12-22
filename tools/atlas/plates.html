@@ -1,8 +1,9 @@
 <!doctype html><!-- Takes the still pictures. Opened by tools/atlas/plates.mjs. -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="/src/style.css"></head><body><canvas></canvas>
 <script type="module">
-import { shoot, scenes } from "/tools/atlas/scenes.ts";
+import { attachments, shoot, scenes } from "/tools/atlas/scenes.ts";
 window.shoot = shoot;
 window.scenes = scenes;
+window.attachments = attachments;
 document.title = "ready";
 </script></body></html>

@@ -27,6 +27,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     viewer.current = null;
     v.onRest = v.onMove = v.onPlay = () => {};
     v.play([], null);
+    v.both(false);
     v.canvas.remove();
     if (host.current) setState("still");
   };
@@ -46,6 +47,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       await v.load("body");
       if (viewer.current !== v) return;
       v.halve(false);
+      v.both(!!m.both);
       v.setLook(skeleton(m), true);
       v.fly({ ...m.view }, 0);
       v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), loop: !!m.loop });

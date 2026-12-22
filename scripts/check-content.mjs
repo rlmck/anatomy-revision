@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"));
 const cards = read("cards.json");
+const unchecked = read("unchecked.json");
 const { decks, topics } = read("topics.json");
 const topicDeck = new Map(topics.map((t) => [t.id, t.deck]));
 
@@ -19,6 +20,9 @@ const GENERIC = new Set(
 );
 const words = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 5);
 
+const live = new Set(cards.map((c) => c.id));
+const ranks = new Map();
+
 const seen = { id: new Map(), term: new Map(), definition: new Map() };
 const perTopic = new Map(topics.map((t) => [t.id, 0]));
 
@@ -29,6 +33,18 @@ for (const c of cards) {
   if (topicDeck.get(c.topic) !== c.deck) fail("topic not in this deck", `${c.id}: ${c.topic}`);
   if (!["core", "extra"].includes(c.tier)) fail("tier not set (core or extra)", c.id);
   if (!c.source?.trim?.()) fail("no source, so not fact-checked", c.id);
+  for (const k of ["source", "source2"]) {
+    if (c[k] && !/^https:\/\/\S+$/.test(c[k])) fail("source is not a web address", `${c.id}: ${c[k]}`);
+    if (/openstax/i.test(c[k] ?? "")) fail("source not allowed by PLAN.md", c.id);
+  }
+  // Without three named confusions the quiz would fill the gap at random, which can put two right answers on screen.
+  const wrong = new Set((c.confuse ?? []).filter((id) => live.has(id) && id !== c.id));
+  if (wrong.size < 3) fail("under 3 wrong options that are live cards", `${c.id} (${wrong.size})`);
+  if (c.tier === "core") {
+    if (!Number.isInteger(c.rank)) fail("core card with no rank", c.id);
+    else if (ranks.has(c.rank)) fail("duplicate rank", `${c.id} and ${ranks.get(c.rank)}`);
+    ranks.set(c.rank, c.id);
+  }
   if (c.definition.length > 110) fail("definition over 110 characters", `${c.id} (${c.definition.length})`);
   for (const k of Object.keys(seen)) {
     const v = c[k].toLowerCase();
@@ -45,12 +61,17 @@ for (const c of cards) {
 }
 for (const [t, n] of perTopic) if (n < 6) fail("topic has under 6 cards", `${t} (${n})`);
 
+for (const c of unchecked.cards) {
+  if (live.has(c.id)) fail("card is both checked and unchecked", c.id);
+  if (c.source) fail("card has a source, so belongs in cards.json", c.id);
+}
+
 const rules = Object.entries(problems);
 for (const [rule, list] of rules) {
   console.error(`\n✗ ${rule}: ${list.length}`);
   for (const m of list.slice(0, 12)) console.error(`   ${m}`);
   if (list.length > 12) console.error(`   … and ${list.length - 12} more`);
 }
-console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core.`);
+console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
 console.log("✓ Content checks pass");

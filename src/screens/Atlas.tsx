@@ -201,8 +201,10 @@ export function Atlas({ app }: { app: App }) {
       if (n && at) pins.push({ id, name: short(n.name), at: [at[0], at[1], at[2]], rig: 0 });
     }
 
-    const settle = () => {
+    let asked = 0;
+    const settle = async () => {
       if (state !== "ready") return;
+      const turn = ++asked;
       let list: { id: string; name: string; x: number; y: number; side?: "left" | "right" }[];
       if (!place) {
         list = PLACES.flatMap((q) => {
@@ -217,7 +219,10 @@ export function Atlas({ app }: { app: App }) {
           return { id: q.id, name: q.name, x, y };
         });
       } else {
-        const inView = viewer.spots().filter((q) => q.size > 0.0012 && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
+        const { spots, near } = await viewer.spotsSoon();
+        // If it moved off in the meantime, this runs again when it stops.
+        if (turn !== asked || !viewer.still) return;
+        const inView = spots.filter((q) => q.size > 0.0012 && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
         if (!picked) setSeen(inView.map((q) => q.id));
         const chosen = picked ? inView.filter((q) => parts.some((x) => x.id === q.id)) : inView.sort((a, b) => (cardById.has(b.id) ? 1 : 0) - (cardById.has(a.id) ? 1 : 0) || b.size - a.size);
         list = chosen.slice(0, picked ? 4 : wide ? 14 : 9).map((q) => ({ id: q.id, name: short(structureById.get(q.id)!.name, q.id), x: q.x, y: q.y }));
@@ -232,7 +237,7 @@ export function Atlas({ app }: { app: App }) {
                 // Only if the bone it's on is what's really there, and not something in front.
                 const az = (viewer.where.az * Math.PI) / 180;
                 const facing = l.n[0] * Math.sin(az) + l.n[2] * Math.cos(az) > -0.1;
-                return facing && x > 20 && x < right - 20 && y > top && y < bottom && viewer.pick(x, y, 3) === boneOf(l.id) ? [{ id: l.id, name: l.name, x, y }] : [];
+                return facing && x > 20 && x < right - 20 && y > top && y < bottom && near(x, y, boneOf(l.id)) ? [{ id: l.id, name: l.name, x, y }] : [];
               }),
             ...list,
           ].slice(0, wide ? 14 : 9);
@@ -250,10 +255,11 @@ export function Atlas({ app }: { app: App }) {
         }
       } else tagsRef.current?.classList.add("moving");
     };
-    viewer.onRest = settle;
+    viewer.onRest = () => void settle();
     viewer.onMove = follow;
     viewer.wake();
     return () => {
+      asked = -1e9;
       viewer.onRest = viewer.onMove = () => {};
     };
   }, [viewer, state, placeId, picked, layer, nerves, vessels, mode, move, box]);

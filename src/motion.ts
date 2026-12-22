@@ -91,7 +91,18 @@ export function deal(card: HTMLElement | null, side: -1 | 1) {
     e.removeAttribute("data-grow");
   }
   Object.assign(copy.style, { position: "fixed", left: `${r.x}px`, top: `${r.y}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: "5", pointerEvents: "none" });
-  document.body.append(copy);
-  copy.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${side * 115}%, 4%) rotate(${side * 9}deg)`, opacity: 0.6 }], { duration: 340, easing: "cubic-bezier(0.4, 0, 0.7, 0.4)" }).onfinish = () => copy.remove();
-  setTimeout(() => copy.remove(), 600);
+  // It leaves from the end of the page, inside empty copies of what it sat in, so it keeps its look.
+  let outer: HTMLElement = copy;
+  for (let e = card.parentElement; e && e !== document.body; e = e.parentElement) {
+    const shell = document.createElement("div");
+    shell.className = e.className;
+    if (e.dataset.deck) shell.dataset.deck = e.dataset.deck;
+    shell.style.display = "contents";
+    shell.append(outer);
+    outer = shell;
+  }
+  outer.setAttribute("aria-hidden", "true");
+  document.body.append(outer);
+  copy.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${side * 115}%, 4%) rotate(${side * 9}deg)`, opacity: 0.6 }], { duration: 340, easing: "cubic-bezier(0.4, 0, 0.7, 0.4)" }).onfinish = () => outer.remove();
+  setTimeout(() => outer.remove(), 600);
 }

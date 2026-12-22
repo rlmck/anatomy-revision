@@ -835,6 +835,12 @@ export class Viewer {
   /* ---------- finding things ---------- */
 
   private read(x: number, y: number, w: number, h: number, scale: number): Uint8Array {
+    const out = this.trace(x, y, w, h, scale);
+    this.renderer.readRenderTargetPixels(this.target, 0, 0, this.target.width, this.target.height, out);
+    return out;
+  }
+  /** Draws which structure is where, in colours that stand for them, ready to be read back. */
+  private trace(x: number, y: number, w: number, h: number, scale: number): Uint8Array {
     const [tw, th] = [Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))];
     this.target.setSize(tw, th);
     this.aim(this.view);
@@ -853,7 +859,6 @@ export class Viewer {
       if (m.userData.pick) m.material = m.userData.pick as ShaderMaterial;
     }
     r.render(this.scene, c);
-    r.readRenderTargetPixels(this.target, 0, 0, tw, th, out);
     r.setRenderTarget(null);
     (this.parts.children as Mesh[]).forEach((m, i) => {
       m.visible = !m.userData.empty;
@@ -891,7 +896,26 @@ export class Viewer {
   /** Every structure that can be seen, with a point well inside the largest patch of it. Labels point here, so they can't miss. */
   spots(): Spot[] {
     const scale = Math.min(1, 260 / Math.max(this.width, this.height));
-    const d = this.read(0, 0, this.width, this.height, scale);
+    return this.middles(this.read(0, 0, this.width, this.height, scale), scale);
+  }
+  /** The same without making the page wait for the graphics chip, and a way to ask what's at a point. */
+  async spotsSoon(): Promise<{ spots: Spot[]; near: (x: number, y: number, s: Structure | undefined) => boolean }> {
+    const scale = Math.min(1, 260 / Math.max(this.width, this.height));
+    const out = this.trace(0, 0, this.width, this.height, scale);
+    const [w, h] = [this.target.width, this.target.height];
+    await this.renderer.readRenderTargetPixelsAsync(this.target, 0, 0, w, h, out);
+    const near = (x: number, y: number, s: Structure | undefined) => {
+      const [i, j] = [Math.floor(x * scale), h - 1 - Math.floor(y * scale)];
+      for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) if (i + a >= 0 && i + a < w && j + b >= 0 && j + b < h && this.who(out, ((j + b) * w + i + a) * 4) === s) return true;
+      return false;
+    };
+    return { spots: this.middles(out, scale), near };
+  }
+  /** Nothing is moving, and nothing is about to. */
+  get still() {
+    return !this.frame;
+  }
+  private middles(d: Uint8Array, scale: number): Spot[] {
     const [w, h] = [Math.max(1, Math.round(this.width * scale)), Math.max(1, Math.round(this.height * scale))];
     const ids = new Int32Array(w * h).fill(-1);
     const names: Structure[] = [];

@@ -10,6 +10,20 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Soleus nerve roots.** One StatPearls page gives L4 to S2, another S1 and S2 for most calf muscles. S1 and S2 is the usual teaching, but the card gives only the tibial nerve.
 
+**Knee jerk roots.** StatPearls pages split between L2 to L4, L3 to L4, and L4 alone. The card says mainly L3 and L4.
+
+**Bradycardia.** UK pages use below 60 beats a minute. Newer American guidance uses below 50. The card says below 60 and mentions the other.
+
+**Oxygen saturation.** 95 to 100% is given as normal, while 94 to 98% is the UK treatment target for most acutely ill patients, and 88 to 92% for people at risk of retaining carbon dioxide. The card explains the difference.
+
+**Lordosis and kyphosis.** Some sources mean the normal curve, others an exaggerated one. The cards say both are in use.
+
+**Plantar fasciitis or fasciopathy.** Both names are in print. Which does the course prefer?
+
+**Opposition.** Some sources say the thumb meets the fingertip, others that it meets the pad. The card says fingertip.
+
+**Circumduction.** I found no usable source for the order many courses teach (flexion, abduction, extension, adduction), so the card describes the cone shape instead.
+
 ## Nerve roots that vary between books
 
 | Card | What the card says | What else is in print |
@@ -21,6 +35,12 @@ Points where the sources disagree, or don't say. No card was left out over any o
 | Tibialis posterior, supinator, wrist flexors | Nerve only | Varies, or not given clearly |
 | Lumbar plexus | Mainly L1 to L4, "some books add T12" | T12 to L4 |
 | Sacral plexus | L4 to S4, "some books give L4 to S3" | L4 to S3 |
+| Sartorius | Femoral nerve, L2 to L4 | L2 and L3 |
+| Piriformis | Usually S1 and S2 | L5 to S2, S2 alone, or the superior gluteal nerve |
+| Thenar muscles | C8 and T1 | T1 alone |
+| Teres major | Nerve only | C5 to C7, C5 and C6, or C6 and C7 |
+| Levator scapulae | Dorsal scapular nerve with C3 and C4 branches | Which of the two is the main supply |
+| Pelvic floor | Nerve to levator ani and pudendal nerve | Pudendal nerve with the sacral plexus |
 | Sympathetic outflow | T1 to L2 | T1 to L3 |
 
 ## Thinner evidence than I'd like
@@ -33,4 +53,8 @@ Points where the sources disagree, or don't say. No card was left out over any o
 - **External intercostals and "hands in your pockets".** The sources use that picture for external oblique. Both muscles run the same way at the front of the chest, so the card links the two.
 - **Bronchioles and asthma.** The source is an archived StatPearls page.
 - **Rib 10.** Studies of bodies find it often floats too. The cards teach the usual scheme.
+- **Resting volumes.** Stroke volume (55 to 100 mL), cardiac output (4 to 8 litres a minute), tidal volume (400 to 500 mL) and breathing rate (12 to 15, or 12 to 20) all vary by source. The reserve volume cards give no figure.
+- **Where the spinal cord ends.** Most sources say L1 to L2, but T10 to L1 is also in print.
+- **Total lung capacity.** "About 6 litres" rests on one source.
+- **Kyphosis.** The sacral curve is named only in an engineering paper.
 - **Erector spinae.** It's a group of many muscles, so its table has no single origin or insertion.

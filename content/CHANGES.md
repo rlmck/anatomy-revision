@@ -1,8 +1,10 @@
 # Changes to the cards
 
-Each of the 208 live cards was checked against its source by one reader and then again by a second. 118 were reworded or corrected and 90 kept their original wording. Card ids haven't changed.
+Each of the 341 live cards was checked against its source by one reader and then again by a second. 221 were reworded or corrected and 120 kept their original wording. Card ids haven't changed.
 
-46 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
+313 are core cards and 28 are extras.
+
+53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
 The old "Axes" group had only three cards, so it's now part of "Planes and axes".
 
@@ -89,9 +91,11 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 ### Frontal plane
 `found:frontal-plane`
 
+- Answer, before: Vertical plane that divides the body into front and back parts
+- Answer, now: Vertical plane that divides the body into anterior and posterior parts
 - Explanation, before: Also called the coronal plane. Abduction, adduction and side bending happen in this plane.
 - Explanation, now: Also called the coronal plane. Lifting the arm out to the side (abduction) and lowering it again (adduction) happen in this plane.
-- Why: The old explanation was too broad, because the thumb abducts in a different plane. It now uses the arm as the example, and side bending was dropped to keep to the two recorded sources.
+- Why: The old explanation was too broad, because the thumb abducts in a different plane. It now uses the arm as the example, and side bending was dropped to keep to the two recorded sources. 'Front and back' gave away the word 'frontal'.
 - Source: [SEER Training](https://training.seer.cancer.gov/anatomy/body/terminology.html), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537018/)
 
 ### Frontal axis
@@ -127,6 +131,40 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Example: the muscles are deep to the skin. Opposite: superficial.
 - Why: The old example, bones being deep to the muscles, was not supported by the sources as a general rule. It now uses muscles and skin, which the source describes.
 - Source: [Gray's 1918](https://en.wikisource.org/wiki/Anatomy_of_the_Human_Body), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539746/)
+
+### Ipsilateral
+`found:ipsilateral`
+
+- Explanation, before: Example: a cerebellar problem affects the ipsilateral side. Opposite: contralateral.
+- Explanation, now: Example: a problem in one side of the cerebellum mainly affects the ipsilateral arm and leg. Opposite: contralateral.
+- Why: 'A cerebellar problem' was too loose, because only damage on one side gives same-side signs. The example now says so. Definition unchanged.
+- Source: [www.cancer.gov](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/ipsilateral), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545251/)
+
+### Contralateral
+`found:contralateral`
+
+- Explanation, before: Example: a stroke in the left brain usually weakens the right (contralateral) side.
+- Explanation, now: Example: a stroke in the left side of the brain often weakens the right (contralateral) side of the body. Opposite: ipsilateral.
+- Why: 'Usually' changed to 'often', because the effect depends on which part of the brain is damaged. 'Left brain' made plainer and the opposite term added. Definition unchanged.
+- Source: [www.cancer.gov](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/contralateral), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499997/)
+
+### Palmar
+`found:palmar`
+
+- Answer, before: Relating to the palm of the hand
+- Answer, now: Relating to the gripping side of the hand, opposite the knuckles
+- Explanation, before: Also called volar. The back of the hand is the dorsal surface.
+- Explanation, now: Palmar refers to the palm. It is also called volar. The back of the hand is the dorsal side.
+- Why: The definition used the word 'palm', which gave the term away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534772/), [SEER Training](https://training.seer.cancer.gov/anatomy/body/terminology.html)
+
+### Plantar
+`found:plantar`
+
+- Explanation, before: Example: the plantar fascia runs along the sole. The top of the foot is the dorsum.
+- Explanation, now: Example: the plantar fascia runs from the heel to the ball of the foot and supports the arch. The upper surface of the foot is the dorsal side.
+- Why: 'Runs along the sole' replaced with the attachments and job the source gives. 'Dorsum' changed to 'dorsal side', matching the source and the palmar card.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK536941/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK568725/)
 
 ## Movements
 
@@ -172,6 +210,16 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The old definition could also describe supination, which turns only the forearm, so it now says 'a whole limb'.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537018/), [open-access paper](https://europepmc.org/article/PMC/PMC13875073)
 
+### Circumduction
+`found:circumduction`
+
+- Answer, before: Circular movement combining flexion, abduction, extension and adduction in turn
+- Answer, now: Moving a limb so that it sweeps out a cone, with the far end tracing a ring
+- Explanation, before: Example: drawing a circle with a straight arm at the shoulder. It uses more than one plane.
+- Explanation, now: Example: drawing a big circle with a straight arm. The shoulder can do this because it is a ball-and-socket joint that moves in all three planes.
+- Why: 'Circular' shares its root with the term and gave it away. No source we could use spells out the flexion, abduction, extension, adduction sequence, so the definition now describes the cone shape, which is sourced.
+- Source: [open-access paper](https://europepmc.org/article/PMC/PMC6347660), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK538309/)
+
 ### Supination
 `found:supination`
 
@@ -206,6 +254,22 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: 'Mainly at the subtalar joint' was not supported: the source found names two joints without ranking them. The joint detail was cut and a word picture added.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK565865/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459212/)
 
+### Elevation
+`found:elevation`
+
+- Explanation, before: Example: shrugging the shoulders lifts the scapulae. Opposite: depression.
+- Explanation, now: Example: shrugging the shoulders lifts the scapulae (shoulder blades). Opposite: depression.
+- Why: Only change: 'scapulae' explained in plain words. Definition unchanged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK518994/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470534/)
+
+### Depression
+`found:depression`
+
+- Explanation, before: Example: lowering the shoulders after a shrug. Opposite: elevation.
+- Explanation, now: Example: the lower part of trapezius pulls the shoulder blade down. Opposite: elevation.
+- Why: 'Lowering the shoulders after a shrug' had no source, so it was replaced with a sourced example. Definition unchanged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK518994/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470534/)
+
 ### Protraction
 `found:protraction`
 
@@ -225,6 +289,102 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Example: pulling both shoulder blades back towards the spine. Opposite: protraction.
 - Why: The old definition also fitted shoulder extension, and 'in the horizontal plane' was not in the sources. The example now follows the source's description of the shoulder blades moving back to the midline.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537216/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK507912/)
+
+### Opposition
+`found:opposition`
+
+- Answer, before: Moving the thumb across the palm to touch the pad of a finger
+- Answer, now: Moving the thumb across the palm to touch a fingertip
+- Explanation, before: Happens mainly at the thumb's carpometacarpal joint. Essential for gripping and pinching.
+- Explanation, now: It uses the carpometacarpal joint at the base of the thumb, and makes a pincer grip possible.
+- Why: Sources differ on whether the thumb meets the tip or the pad of the finger, so the card says 'fingertip', which fits both. 'Mainly' at the base joint and 'essential' for gripping were stronger than the sources.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK546603/), [open-access paper](https://europepmc.org/article/PMC/PMC12933596)
+
+## Body regions
+
+### Thoracic
+`found:thoracic`
+
+- Explanation, before: Example: the 12 thoracic vertebrae each carry a pair of ribs.
+- Explanation, now: Example: the 12 thoracic vertebrae are the ones that join with the ribs.
+- Why: 'Each carry a pair of ribs' is too neat: most ribs also touch the vertebra above, and the source only says the thoracic vertebrae articulate with the ribs. Definition unchanged.
+- Source: [www.cancer.gov](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/thoracic), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK442027/)
+
+### Lumbar
+`found:lumbar`
+
+- Explanation, before: Example: the 5 lumbar vertebrae are the largest, because they carry the most weight.
+- Explanation, now: Example: the 5 lumbar vertebrae are larger than those above them, which helps them carry most of the body's weight.
+- Why: The sources compare lumbar vertebrae with the cervical and thoracic ones, so 'the largest' was narrowed to that. Definition unchanged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29356/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK442027/)
+
+### Sacral
+`found:sacral`
+
+- Answer, before: Relating to the sacrum, at the base of the spine
+- Answer, now: Relating to the base of the spine, between the hip bones
+- Explanation, before: The sacrum is 5 fused vertebrae between the hip bones.
+- Explanation, now: Refers to the sacrum, which is made of 5 fused vertebrae.
+- Why: The definition used the word 'sacrum', which gave the term away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK442027/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-128645/)
+
+### Brachial
+`found:brachial`
+
+- Explanation, before: Example: biceps brachii means two-headed muscle of the arm.
+- Explanation, now: Examples: the brachial artery supplies the upper arm, and biceps brachii is the upper arm muscle with two heads.
+- Why: The Latin translation of biceps brachii had no source; replaced with facts that are sourced. 'The upper arm muscle with two heads' separates it from biceps femoris. Definition unchanged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532942/)
+
+## Alignment and range of motion
+
+### Valgus
+`found:valgus`
+
+- Answer, before: Distal part angled away from the midline
+- Answer, now: Alignment in which the distal part angles away from the midline
+- Explanation, before: Example: knock knees are genu valgum. The MCL resists valgus force at the knee.
+- Explanation, now: Example: knock knees (genu valgum). The MCL resists valgus force at the knee. Memory aid: the L in valgus is for lateral.
+- Why: The definition now says this is an alignment, so it can't be mistaken for abduction, which is a movement. Added a memory aid, because this pair is easily swapped.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK592393/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500017/)
+
+### Varus
+`found:varus`
+
+- Answer, before: Distal part angled towards the midline
+- Answer, now: Alignment in which the distal part angles towards the midline
+- Why: The definition now says this is an alignment, so it can't be mistaken for adduction, which is a movement. Explanation unchanged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK592393/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500017/)
+
+### Passive range of motion
+`found:passive-range-of-motion`
+
+- Answer, before: How far a joint can be moved by someone else while the person relaxes
+- Answer, now: How far someone else can move a person's joint, without the person helping
+- Explanation, before: Often shortened to PROM. It is usually slightly greater than active range.
+- Explanation, now: Often shortened to PROM. In a stiff hand, a passive range greater than the active range suggests a muscle or tendon problem rather than the joint itself.
+- Why: 'Usually slightly greater than active range' had no source; replaced with what a difference between the two means. 'While the person relaxes' was also not in the source.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK558985/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-126918/)
+
+### Hypermobility
+`found:hypermobility`
+
+- Answer, before: A joint that moves further than the normal range
+- Answer, now: When a joint bends or stretches further than the normal range
+- Explanation, before: Common and often harmless, but can come with joint pain or instability.
+- Explanation, now: Some people have no symptoms, while others get joint pain or dislocations. Treatment focuses on building muscle strength to protect the joints.
+- Why: 'Common and often harmless' was not in the sources used. 'Moves' shares a root with 'mobility', and the definition described a joint rather than the condition.
+- Source: [open-access paper](https://europepmc.org/article/PMC/PMC11109350), [www.nhs.uk](https://www.nhs.uk/conditions/joint-hypermobility-syndrome/)
+
+### Contracture
+`found:contracture`
+
+- Answer, before: Lasting shortening of muscle or soft tissue that limits joint movement
+- Answer, now: Lasting tightening of muscle, tendon or skin that stops a joint moving normally
+- Explanation, before: Can follow long periods of immobility, burns or neurological conditions.
+- Explanation, now: Can follow scarring, nerve damage or a long time without using the muscles.
+- Why: Causes changed to the ones the source lists (burns and 'neurological conditions' became scarring and nerve damage), and the tissues are now named.
+- Source: [www.cancer.gov](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/contracture)
 
 ## Connective tissues and attachments
 
@@ -255,6 +415,34 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: It supports and protects the muscles, and helps transmit the force they produce.
 - Why: 'Holds structures together' was not stated by the sources. They say it supports and protects muscles, so the sentence now says that.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK568725/), [SEER Training](https://training.seer.cancer.gov/anatomy/muscular/structure.html)
+
+### Hyaline cartilage
+`msk:hyaline-cartilage`
+
+- Answer, before: Smooth, glassy cartilage covering joint surfaces
+- Answer, now: Smooth, bluish-white tissue covering the bone ends in most synovial joints
+- Explanation, before: Also found in the nose, trachea and the ends of the ribs.
+- Explanation, now: The most common type of cartilage, also found in the nose, the trachea and the front ends of the ribs. On joint surfaces it is called articular cartilage, and osteoarthritis wears it thin.
+- Why: The definition repeated 'cartilage'. 'Glassy' was not in the sources we could use. A few synovial joints, such as the acromioclavicular, are lined with fibrocartilage, so it now says 'most'. Added its other name in joints and the link with osteoarthritis.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532964/), [SEER Training](https://training.seer.cancer.gov/anatomy/skeletal/articulations.html)
+
+### Fibrocartilage
+`msk:fibrocartilage`
+
+- Answer, before: Tough cartilage that resists compression and tearing
+- Answer, now: Tough tissue that resists stretching and squashing, found in the knee menisci and spinal discs
+- Explanation, before: Found in the knee menisci, intervertebral discs and the pubic symphysis.
+- Explanation, now: It is also found in the pubic symphysis. It is rich in type I collagen, while hyaline cartilage is built from type II.
+- Why: The definition repeated 'cartilage' from the term. Its main sites now do the identifying instead.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532964/), [SEER Training](https://training.seer.cancer.gov/anatomy/skeletal/articulations.html)
+
+### Joint capsule
+`msk:joint-capsule`
+
+- Explanation, before: Its outer layer is often thickened into ligaments; its inner lining is the synovial membrane.
+- Explanation, now: Its inner lining is the synovial membrane. In places the outer layer is thickened into ligaments, such as the glenohumeral ligaments at the shoulder.
+- Why: 'Often' was not supported as a count, so it now says 'in places' and gives an example.
+- Source: [SEER Training](https://training.seer.cancer.gov/anatomy/skeletal/articulations.html), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537018/)
 
 ### Synovial fluid
 `msk:synovial-fluid`
@@ -301,10 +489,22 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 ### Motor unit
 `msk:motor-unit`
 
+- Answer, before: One motor neuron and all the muscle fibres it supplies
+- Answer, now: One nerve cell and all the muscle fibres it supplies
 - Explanation, before: Small motor units allow fine control (eye, fingers); large ones produce power (thigh).
 - Explanation, now: Small motor units allow fine control (eye, hand). Large ones suit muscles that need less precision, such as the quadriceps.
-- Why: The sources link large motor units to muscles that need less precise control, not to power as such, so the second half was reworded.
+- Why: The sources link large motor units to muscles that need less precise control, not to power as such, so the second half was reworded. 'Motor neuron' in the answer gave away the term.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537139/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK564383/)
+
+### Type II muscle fibres
+`msk:type-ii-muscle-fibres`
+
+- Answer, before: Fast-twitch fibres that are powerful but tire quickly
+- Answer, now: Fast-twitch fibres that are powerful but get tired sooner than slow-twitch ones
+- Explanation, before: Used for sprinting and lifting heavy loads.
+- Explanation, now: Suited to short bursts such as sprinting and lifting weights. One kind, type IIa, lasts longer and also helps in walking and cycling.
+- Why: 'Tire quickly' is only true of some type II fibres. Type IIa have a middling rate of fatigue, so the card now compares them with slow-twitch fibres and says what type IIa are good for.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537139/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500006/)
 
 ## Joint types
 
@@ -354,6 +554,24 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The pages behind this card did not describe the wrist surface as oval, so the definition now uses the movements and the wrist example instead. The meaning is unchanged.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK507893/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539744/)
 
+### Saddle joint
+`msk:saddle-joint`
+
+- Answer, before: Synovial joint with two saddle-shaped surfaces that moves in two planes
+- Answer, now: Synovial joint whose surfaces are hollow one way and rounded the other, as at the base of the thumb
+- Explanation, before: The classic example is the thumb's carpometacarpal joint, which allows opposition.
+- Explanation, now: It moves in two planes. At the thumb's carpometacarpal joint this helps the thumb reach across to the fingers (opposition). Memory aid: a rider sitting on a horse.
+- Why: The definition said 'saddle-shaped', which gave the term away. It now describes the shape in other words.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK507893/)
+
+### Plane joint
+`msk:plane-joint`
+
+- Explanation, before: Also called gliding. Examples: between the carpal bones and the facet joints of the spine.
+- Explanation, now: Also called a gliding joint. Examples are the joints between the carpal bones and the facet joints of the spine.
+- Why: Facts were right. The explanation was in note form and is now full sentences.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK507893/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK513259/)
+
 ## Spine, ribs and axial skeleton
 
 ### Atlas
@@ -373,6 +591,22 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: It absorbs shock and allows movement. It has a tough outer ring (annulus fibrosus) and a soft centre (nucleus pulposus).
 - Why: Definition contained 'vertebral', which gives the term away. Named the two parts in the explanation. No factual error.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470583/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK507893/)
+
+### Transverse process
+`msk:transverse-process`
+
+- Explanation, before: Muscles and ligaments attach here; in the thoracic spine the ribs do too.
+- Explanation, now: Muscles and ligaments attach here. In the thoracic spine, most of them also form a joint with a rib.
+- Why: The old wording implied every thoracic transverse process meets a rib. T11 and T12 have no rib facet there, so it now says most, and says joint rather than attachment.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459153/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557616/)
+
+### Intervertebral foramen
+`msk:intervertebral-foramen`
+
+- Answer, before: Gap between two vertebrae where a spinal nerve exits
+- Answer, now: Opening between two neighbouring bones of the spine where a nerve leaves the spinal canal
+- Why: No factual error. 'Between two vertebrae' gave away 'intervertebral'.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557516/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24463/)
 
 ### True ribs
 `msk:true-ribs`
@@ -402,6 +636,30 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: Some books also call ribs 11 and 12 false, so the old wording could fairly be answered with 'false ribs'. The definition now rests on the free front ends that give these ribs their name, and the explanation mentions the other way of counting.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526023/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK560739/)
 
+### Lordosis
+`msk:lordosis`
+
+- Explanation, before: Normal in the cervical and lumbar regions. An exaggerated lumbar curve is called hyperlordosis.
+- Explanation, now: Normal in the neck and lower back. Some sources use the word only when the curve is exaggerated, also called hyperlordosis.
+- Why: The curve itself was right, but sources use the word in two ways: for the normal curve, and for an exaggerated one. The explanation now says so.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23963/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557587/)
+
+### Kyphosis
+`msk:kyphosis`
+
+- Explanation, before: Normal in the thoracic and sacral regions. An exaggerated thoracic curve gives a hunched posture.
+- Explanation, now: Normal in the thoracic and sacral regions. The word is also used for an exaggerated thoracic curve, which gives a hunched upper back.
+- Why: The curve itself was right, but the word is also the everyday name for the exaggerated curve, as on the NHS website. The explanation now says so.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23963/), [open-access paper](https://europepmc.org/article/PMC/PMC12190650)
+
+### Scoliosis
+`msk:scoliosis`
+
+- Explanation, before: Usually seen as uneven shoulders, waist or shoulder blades.
+- Explanation, now: Signs include uneven shoulders, one hip sticking out and ribs that stick out on one side.
+- Why: Uneven shoulder blades were not in the source. The signs now match the NHS list.
+- Source: [www.nhs.uk](https://www.nhs.uk/conditions/scoliosis/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK562183/)
+
 ## Upper limb bones
 
 ### Glenoid fossa
@@ -419,6 +677,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Known as the common extensor origin because most of the wrist extensors start here. It is sore in tennis elbow.
 - Why: Said it was the origin of 'the wrist extensors', but extensor carpi radialis longus starts on the ridge above it. Now says most.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK536975/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK431092/)
+
+### Metacarpals
+`msk:metacarpals`
+
+- Explanation, before: Numbered 1–5 from the thumb. A punch can break the 5th (a boxer's fracture).
+- Explanation, now: Numbered 1–5 from the thumb. Punching something hard can break the neck of the 5th (a boxer's fracture).
+- Why: No error. Added that the break is at the neck of the bone, which is what defines a boxer's fracture.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK535397/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470428/)
 
 ## Pelvis and lower limb bones
 
@@ -438,6 +704,24 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The nickname 'sitting bones' was not in any source. Replaced with the supported fact, plus the hamstring link.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545204/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK535397/)
 
+### ASIS
+`msk:asis`
+
+- Answer, before: Bony point at the front of the iliac crest
+- Answer, now: Bony point you can feel at the front of the hip, where the top edge of the pelvis ends
+- Why: No factual error. 'Iliac' in the definition gave away part of the term.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK519524/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545204/)
+
+### Ischial tuberosity
+`msk:ischial-tuberosity`
+
+- Answer, before: The sitting bone, at the bottom of the ischium
+- Answer, now: The sitting bone: a lump at the bottom of the pelvis that takes your weight on a chair
+- Explanation, before: Origin of the hamstrings (except the short head of biceps femoris).
+- Explanation, now: Part of the ischium. Origin of the hamstrings (except the short head of biceps femoris).
+- Why: No factual error. 'Ischium' in the definition gave the term away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK546688/), [open-access paper](https://europepmc.org/article/PMC/PMC8954731)
+
 ### Tibia
 `msk:tibia`
 
@@ -446,7 +730,25 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The source describes the shin as the medial/anterior surface, not the front edge. Reworded to match and added a memory aid.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526053/)
 
+### Tibial tuberosity
+`msk:tibial-tuberosity`
+
+- Answer, before: Bump at the top front of the tibia
+- Answer, now: Bump on the front of the shin bone, just below the knee
+- Why: No factual error. 'Tibia' in the definition gave the term away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526053/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK441995/)
+
 ## Shoulder
+
+### Acromioclavicular joint
+`msk:acromioclavicular-joint`
+
+- Answer, before: Joint between the acromion and the clavicle
+- Answer, now: Joint at the top of the shoulder between the collarbone and the tip of the shoulder blade
+- Explanation, before: Often sprained by falls onto the point of the shoulder.
+- Explanation, now: Links the clavicle to the acromion. Often injured by a fall or blow onto the point of the shoulder.
+- Why: No factual error. The definition named both halves of the term, so it now uses the everyday names.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499858/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK493188/)
 
 ### Supraspinatus
 `msk:supraspinatus`
@@ -503,6 +805,26 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Answer, now: Muscles under trapezius that run from the spine to the scapula and squeeze the shoulder blades together
 - Why: The old definition also described the middle fibres of trapezius. Added 'under trapezius' so only the rhomboids fit. No factual error.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534856/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482410/)
+
+### Levator scapulae
+`msk:levator-scapulae`
+
+- Answer, before: Neck muscle that lifts the scapula
+- Answer, now: Muscle from the top four neck bones to the inner edge of the shoulder blade, which it lifts
+- Explanation, before: Runs from the upper cervical spine to the top inner corner of the scapula. Often tight and tender.
+- Explanation, now: The name means lifter of the shoulder blade. It can become tender near the top inner corner of the bone.
+- Why: 'Scapula' in the definition gave the term away, and 'neck muscle that lifts it' could also fit the upper part of trapezius, so the definition now says where it runs. 'Often tight' was not supported and was cut.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553120/)
+
+### Teres major
+`msk:teres-major`
+
+- Answer, before: Muscle below the scapula that helps latissimus dorsi
+- Answer, now: Thick muscle from the lower tip of the scapula that turns the arm inwards and pulls it back
+- Explanation, before: Extends, adducts and medially rotates the shoulder. Not part of the rotator cuff.
+- Explanation, now: Think of it as latissimus dorsi's helper: the two work together. Unlike teres minor, it is not part of the rotator cuff.
+- Why: It starts on the lower tip of the scapula, not below it. The definition now gives its action, so it can be named without the latissimus dorsi clue.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK580487/)
 
 ## Elbow, forearm and hand
 
@@ -566,6 +888,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: Factual error: the card said all arise from the lateral epicondyle but named longus, which arises from the ridge just above it. Also removed 'wrist' from the definition, added extensor carpi ulnaris and wrist drop.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534805/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482410/)
 
+### Tennis elbow
+`msk:tennis-elbow`
+
+- Explanation, before: Also called lateral epicondylalgia. Gripping and lifting with the palm down often hurt.
+- Explanation, now: Also called lateral epicondylalgia or lateral epicondylitis. Gripping, or lifting something as light as a cup, can hurt. Most people who get it don't play tennis.
+- Why: Definition unchanged. The explanation now gives both names in use, swaps 'palm down' for an everyday example, and adds that most people with it don't play tennis.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK431092/), [open-access paper](https://europepmc.org/article/PMC/PMC6825722)
+
 ### Carpal tunnel
 `msk:carpal-tunnel`
 
@@ -575,6 +905,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: The carpal bones form its floor and the flexor retinaculum its roof. Pressure on the median nerve here causes numbness and tingling in the thumb, index, middle and half of the ring finger.
 - Why: The definition gave away the term ('carpal bones'). Swapped contents into the definition, named the ligament and added the clinical link. No factual error.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545198/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK448179/)
+
+### Thenar muscles
+`msk:thenar-muscles`
+
+- Explanation, before: Abductor pollicis brevis, flexor pollicis brevis and opponens pollicis. Mainly median nerve.
+- Explanation, now: Abductor pollicis brevis, flexor pollicis brevis and opponens pollicis. They can waste in severe carpal tunnel syndrome, because the median nerve supplies most of them.
+- Why: Facts were right. Added the link with carpal tunnel syndrome and the muscle table.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK580533/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482410/)
 
 ## Hip and thigh
 
@@ -614,6 +952,26 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The definition repeated 'gluteus' from the term. Medial rotation is limited to the anterior part.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK556144/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557509/)
 
+### Iliotibial band
+`msk:iliotibial-band`
+
+- Answer, before: Thick strip of fascia down the outside of the thigh to the tibia
+- Answer, now: Thick strip of fascia down the outside of the thigh, ending just below the knee
+- Explanation, before: Often shortened to ITB. Tensor fasciae latae and gluteus maximus pull on it.
+- Explanation, now: Often shortened to ITB. Tensor fasciae latae and gluteus maximus attach into it. It ends on the outer side of the top of the tibia and helps steady the outside of the knee.
+- Why: 'Tibia' in the definition gave away 'iliotibial', so it moved to the explanation. Added what the band does at the knee.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537097/)
+
+### Piriformis
+`msk:piriformis`
+
+- Answer, before: Deep buttock muscle that rotates the hip outwards
+- Answer, now: Deep, pear-shaped buttock muscle that rotates the hip outwards
+- Explanation, before: The sciatic nerve usually passes just below it, so a tight piriformis can irritate the nerve.
+- Explanation, now: The sciatic nerve usually passes just below it. If the muscle irritates the nerve, it may cause buttock pain and sciatica-like symptoms, called piriformis syndrome.
+- Why: 'Tight' was not supported, and piriformis syndrome is only a proposed cause of buttock pain, so the wording is softer. 'Pear-shaped' separates it from the other deep muscles that turn the hip outwards. Table added.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK519497/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532982/)
+
 ### Hip adductors
 `msk:hip-adductors`
 
@@ -622,6 +980,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: Facts were right. Added the main exception to the obturator nerve.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534842/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482445/)
 
+### Sartorius
+`msk:sartorius`
+
+- Explanation, before: From the ASIS to the inner tibia. Flexes, abducts and laterally rotates the hip and flexes the knee (cross-legged sitting).
+- Explanation, now: Named after the Latin for tailor, because tailors sat cross-legged to sew. That position shows its actions: hip bent, out to the side and turned outwards, with the knee bent.
+- Why: Facts were right. The attachments moved to the table and the name's origin was added as the memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532889/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532982/)
+
 ### Hamstrings
 `msk:hamstrings`
 
@@ -629,6 +995,16 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Biceps femoris, semitendinosus and semimembranosus. All except the short head of biceps femoris also extend the hip. Supplied by the sciatic nerve.
 - Why: The card said all the hamstrings extend the hip, but the short head of biceps femoris does not cross it.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK546688/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482445/)
+
+### Trendelenburg sign
+`msk:trendelenburg-sign`
+
+- Answer, before: The pelvis drops on the lifted side when standing on one leg
+- Answer, now: The pelvis drops on the side of the lifted leg when standing on one leg
+- Explanation, before: Shows weakness of gluteus medius on the standing leg.
+- Explanation, now: It usually means weak hip abductors, gluteus medius and minimus, on the standing leg. Memory aid: the sound (good) side sags.
+- Why: The card blamed gluteus medius alone and stated it as certain. Gluteus minimus is now included and the wording says 'usually', because other hip problems can cause it. Added a memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK555987/)
 
 ## Knee
 
@@ -639,6 +1015,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Three joints work together here: medial tibiofemoral, lateral tibiofemoral and patellofemoral.
 - Why: I found no source stating that the three articulations share one capsule, so that claim was cut.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK538208/), [open-access paper](https://europepmc.org/article/PMC/PMC1887528)
+
+### Patellofemoral joint
+`msk:patellofemoral-joint`
+
+- Answer, before: Joint between the back of the patella and the front of the femur
+- Answer, now: Joint where the back of the kneecap meets a groove on the front of the thigh bone
+- Why: No factual error. 'Patella' and 'femur' in the definition gave the term away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557657/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK519534/)
 
 ### PCL
 `msk:pcl`
@@ -698,6 +1082,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The old definition also fitted tibialis posterior and other deep calf muscles that point the foot without crossing the knee.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532946/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534766/)
 
+### Achilles tendon
+`msk:achilles-tendon`
+
+- Answer, before: Tendon joining the calf muscles to the heel bone
+- Answer, now: Thick cord that joins the calf muscles to the heel bone
+- Why: The answer began with 'Tendon', which gave it away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499917/)
+
 ### Tibialis anterior
 `msk:tibialis-anterior`
 
@@ -727,6 +1119,22 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Explanation, now: Also called peroneus longus. Its tendon helps support the arch of the foot. Superficial fibular nerve.
 - Why: The tendon crossing under the foot is what sets this muscle apart from fibularis brevis, so it moved into the definition and arch support moved to the explanation.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK546650/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534793/)
+
+### Plantar fascia
+`msk:plantar-fascia`
+
+- Explanation, before: It supports the arch. Irritation causes heel pain (plantar fasciopathy).
+- Explanation, now: It supports the arch of the foot. Wear in it can cause heel pain (plantar fasciopathy, also called plantar fasciitis).
+- Why: The problem is mainly wear rather than irritation or inflammation. Both names are now given, because students will meet both.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526043/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK587361/)
+
+### ATFL
+`msk:atfl`
+
+- Answer, before: Ligament from the lateral malleolus to the talus, the most often sprained
+- Answer, now: Ligament from the lateral malleolus to the talus, the one most often sprained at the ankle
+- Why: 'The most often sprained' could be read as the whole body. The source supports it for the ankle only.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459212/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541086/)
 
 ## Trunk and core
 
@@ -796,6 +1204,16 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: The card overstated its role: the source gives it under 10% of the side-bending force.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK535407/), [open-access paper](https://europepmc.org/article/PMC/PMC11544892)
 
+### Pelvic floor
+`msk:pelvic-floor`
+
+- Answer, before: Muscle sling across the bottom of the pelvis
+- Answer, now: Sling of muscles that holds up the bladder and bowel and helps with continence
+- Explanation, before: Supports the pelvic organs and controls continence.
+- Explanation, now: It closes off the bottom of the pelvis. The main muscle is levator ani. Weakness can cause leaking of urine.
+- Why: 'Pelvis' in the definition gave the term away. Added the main muscle and the link to leaking urine. The table leaves out origin and insertion, because this is several muscles with different attachments.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482200/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK556078/)
+
 ## Nervous system divisions
 
 ### Peripheral nervous system
@@ -834,6 +1252,56 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: Old text read as if the vagus were not a cranial nerve; now names the other three. Definition reworded because 'nervous system' repeated the term.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553141/)
 
+## Neurons and signalling
+
+### Neuron
+`neuro:neuron`
+
+- Answer, before: A nerve cell that carries electrical signals
+- Answer, now: Cell that carries electrical signals around the body
+- Explanation, before: Three main parts: dendrites, a cell body and an axon.
+- Explanation, now: Another name for a nerve cell. Its three main parts are the dendrites, a cell body and an axon.
+- Why: 'Nerve cell' is just the plain name for a neuron, so it gave the answer away. Moved to the explanation.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK441977/)
+
+### Dendrite
+`neuro:dendrite`
+
+- Answer, before: Branch of a neuron that receives signals
+- Answer, now: Branch of a nerve cell that receives signals
+- Why: Facts fine. 'Neuron' became 'nerve cell' so the wording doesn't rule out Neuron as a quiz option.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK441977/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554388/)
+
+### Axon
+`neuro:axon`
+
+- Answer, before: Long fibre of a neuron that carries signals away from the cell body
+- Answer, now: Long fibre of a nerve cell that carries signals away from the cell body
+- Explanation, before: Some axons are over a metre long, e.g. from the spinal cord to the foot.
+- Explanation, now: The longest ones run in the sciatic nerve and can be over a metre long.
+- Why: The length example now matches the source, which names the sciatic nerve rather than 'spinal cord to foot'. 'Neuron' became 'nerve cell' so the wording doesn't rule out Neuron as a quiz option.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554388/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537247/)
+
+### Synapse
+`neuro:synapse`
+
+- Answer, before: The junction where one neuron passes a signal to the next
+- Answer, now: Junction where one nerve cell passes a signal to the next
+- Explanation, before: The signal crosses the gap as chemical neurotransmitters.
+- Explanation, now: At most of them, the signal crosses a tiny gap as chemicals called neurotransmitters.
+- Why: The explanation implied that every synapse is chemical; some are electrical and use no neurotransmitter. 'Neuron' became 'nerve cell' to match the other cell cards.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526047/)
+
+### Neuromuscular junction
+`neuro:neuromuscular-junction`
+
+- Answer, before: Synapse between a motor neuron and a muscle fibre
+- Answer, now: Meeting point where a motor axon releases acetylcholine to trigger contraction
+- Explanation, before: Acetylcholine crosses it to trigger muscle contraction.
+- Explanation, now: It is a synapse between a motor neuron and a skeletal muscle fibre. In myasthenia gravis, antibodies usually attack the acetylcholine receptors here, which causes muscle weakness.
+- Why: 'Neuron' and 'muscle' in the definition spelled out 'neuromuscular'. It now names the chemical that is released, and the explanation says what the junction connects and adds a clinical link.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470413/)
+
 ## Brain
 
 ### Cerebrum
@@ -864,9 +1332,129 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 `neuro:brainstem`
 
 - Answer, before: Connects the brain to the spinal cord and controls breathing and heart rate
-- Answer, now: Joins the rest of the brain to the spinal cord and controls breathing and heart rate
-- Why: 'Connects the brain to the spinal cord' implied it is not part of the brain.
+- Answer, now: Joins the cerebrum and cerebellum to the spinal cord and controls breathing and heart rate
+- Why: 'Connects the brain to the spinal cord' implied it is not part of the brain. The word 'brain' in the answer gave away the term.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK544297/)
+
+### Medulla oblongata
+`neuro:medulla-oblongata`
+
+- Explanation, before: Most corticospinal fibres cross over here.
+- Explanation, now: Most corticospinal (voluntary movement) fibres cross over here, so each half of the cerebrum mainly moves the opposite side of the body.
+- Why: The facts were right. 'Corticospinal' was unexplained, so the explanation now says what the fibres do and why the crossing matters.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK551589/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK535423/)
+
+### Cerebrospinal fluid
+`neuro:cerebrospinal-fluid`
+
+- Answer, before: Clear fluid that cushions the brain and spinal cord
+- Answer, now: Clear liquid that surrounds and cushions the central nervous system
+- Explanation, before: Often shortened to CSF. It is made in the ventricles and sampled by lumbar puncture.
+- Explanation, now: Often shortened to CSF. It is made mainly in the ventricles of the brain and can be sampled by lumbar puncture.
+- Why: 'Fluid', 'brain' and 'spinal cord' together spelled out the term. Also, only most of it is made in the ventricles.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470578/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK538157/)
+
+## Spinal cord and tracts
+
+### Spinal cord
+`neuro:spinal-cord`
+
+- Answer, before: Column of nervous tissue running from the brainstem down the spinal canal
+- Answer, now: Column of nervous tissue running from the brainstem down inside the backbone
+- Explanation, before: It carries signals between the brain and body and handles reflexes.
+- Explanation, now: It carries signals between the brain and body and coordinates reflexes. In adults it ends at about L1 to L2, well above the bottom of the spine.
+- Why: 'Spinal canal' in the definition repeated 'spinal' from the term. Added where the cord ends, which leads into the cauda equina card.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK544267/)
+
+### Cauda equina
+`neuro:cauda-equina`
+
+- Explanation, before: Means horse's tail. Compression is a surgical emergency (cauda equina syndrome).
+- Explanation, now: Latin for horse's tail. Pressure on it (cauda equina syndrome) is a surgical emergency. Warning signs include numbness around the saddle area and bladder or bowel problems.
+- Why: Facts were right. Added the warning signs, which a physiotherapist needs to know.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK513251/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537200/)
+
+### Dorsal root
+`neuro:dorsal-root`
+
+- Explanation, before: Also called the posterior root. It carries the dorsal root ganglion.
+- Explanation, now: Also called the posterior root. It has a swelling, the dorsal root ganglion, that holds the cell bodies of the sensory neurons.
+- Why: 'Carries the ganglion' was unclear, so the explanation now says what the ganglion is.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK559056/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK542218/)
+
+### Ventral root
+`neuro:ventral-root`
+
+- Explanation, before: Also called the anterior root. It joins the dorsal root to form a spinal nerve.
+- Explanation, now: Also called the anterior root. It joins the dorsal root to form a spinal nerve. Memory aid: DAVE, for dorsal afferent, ventral efferent.
+- Why: Facts were right. Added a memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK559056/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK542218/)
+
+### Spinal nerve
+`neuro:spinal-nerve`
+
+- Explanation, before: There are 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 1 coccygeal.
+- Explanation, now: Mixed means it carries both sensory and motor fibres. There are 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 1 coccygeal.
+- Why: Facts were right. Added what 'mixed' means.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK542218/)
+
+### Upper motor neuron
+`neuro:upper-motor-neuron`
+
+- Answer, before: Motor neuron running from the brain down to the spinal cord
+- Answer, now: Motor neuron that starts in the brain and ends in the brainstem or spinal cord
+- Explanation, before: Damage causes spasticity, brisk reflexes and an upgoing plantar response.
+- Explanation, now: It never leaves the central nervous system. Damage can cause weakness, spasticity, brisk reflexes and a big toe that bends upwards when the sole is stroked (Babinski sign).
+- Why: The definition left out the ones that end in the brainstem for the cranial nerves. 'Upgoing plantar response' is now explained in plain words.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539814/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537305/)
+
+## Cranial nerves
+
+### Oculomotor nerve
+`neuro:oculomotor-nerve`
+
+- Answer, before: Cranial nerve III, which moves most eye muscles and constricts the pupil
+- Answer, now: Cranial nerve III, which supplies most of the eye muscles and narrows the pupil
+- Explanation, before: Damage gives a down-and-out eye, a droopy eyelid and a dilated pupil.
+- Explanation, now: Damage can give an eye that points down and out, a droopy eyelid and a wide pupil.
+- Why: Damage doesn't always affect the pupil, so 'gives' is now 'can give'. The nerve supplies the eye muscles rather than moving them, so the definition now says that.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537126/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526112/)
+
+### Trigeminal nerve
+`neuro:trigeminal-nerve`
+
+- Answer, before: Cranial nerve V, for facial sensation and chewing muscles
+- Answer, now: Cranial nerve V, for feeling in the face and for chewing
+- Explanation, before: Three branches: ophthalmic, maxillary and mandibular.
+- Explanation, now: It has three main branches: ophthalmic, maxillary and mandibular. Memory aid: 'tri' for three.
+- Why: 'Facial sensation' in the definition pointed towards the facial nerve by its wording alone. Added a memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482283/)
+
+### Facial nerve
+`neuro:facial-nerve`
+
+- Answer, before: Cranial nerve VII, which supplies the muscles of facial expression
+- Answer, now: Cranial nerve VII, for smiling, raising the eyebrows and closing the eyes
+- Explanation, before: Damage causes facial droop, e.g. Bell's palsy. Also carries taste from the front of the tongue.
+- Explanation, now: It supplies the muscles of facial expression. Damage causes facial droop, e.g. Bell's palsy. It also carries taste from the front two-thirds of the tongue.
+- Why: 'Facial' in the definition gave the term away, so it now lists the movements.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20094/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK585066/)
+
+### Vestibulocochlear nerve
+`neuro:vestibulocochlear-nerve`
+
+- Explanation, before: Problems cause hearing loss, tinnitus or dizziness.
+- Explanation, now: Problems can cause hearing loss, tinnitus (ringing in the ears) or vertigo (a spinning feeling).
+- Why: The sources name vertigo, not dizziness in general. Explained both symptom words.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK556014/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK537359/)
+
+### Hypoglossal nerve
+`neuro:hypoglossal-nerve`
+
+- Explanation, before: If damaged, the tongue points towards the weak side when stuck out.
+- Explanation, now: If the nerve is damaged, the tongue points towards the weak side when stuck out.
+- Why: 'If damaged' read as if the tongue were damaged. The rule is for damage to the nerve itself.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532869/)
 
 ## Plexuses and peripheral nerves
 
@@ -946,6 +1534,14 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: Wording only: spinal levels are now written the same way on every card.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK556065/)
 
+### Obturator nerve
+`neuro:obturator-nerve`
+
+- Explanation, before: Roots L2–L4. It runs through the obturator foramen of the pelvis.
+- Explanation, now: Roots L2 to L4. It reaches the inner thigh by passing through the obturator foramen, a large hole in the hip bone.
+- Why: Facts were right. The explanation now says what the foramen is and where the nerve goes.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK551640/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554529/)
+
 ### Sciatic nerve
 `neuro:sciatic-nerve`
 
@@ -964,7 +1560,89 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: 'Fibula' in the definition gave away 'fibular' in the term; moved to the explanation. 'Causing' softened to 'can cause'.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532968/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK549859/)
 
+### Deep fibular nerve
+`neuro:deep-fibular-nerve`
+
+- Answer, before: Nerve that supplies the front of the shin muscles that lift the foot
+- Answer, now: Nerve that runs down the front of the shin and supplies the muscles that lift the foot
+- Explanation, before: Tibialis anterior, extensor hallucis longus and extensor digitorum longus. Injury causes foot drop.
+- Explanation, now: A branch of the common fibular nerve, also called the deep peroneal nerve. It supplies tibialis anterior, extensor hallucis longus and extensor digitorum longus. Injury can cause foot drop.
+- Why: The definition read badly ('the front of the shin muscles') and could also have meant the common fibular nerve. The course down the shin now separates them. 'Causes' softened to 'can cause'.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526033/)
+
+### Phrenic nerve
+`neuro:phrenic-nerve`
+
+- Explanation, before: Roots C3–C5. Memory aid: C3, 4 and 5 keep the diaphragm alive.
+- Explanation, now: Roots C3 to C5. Memory aid: C3, 4 and 5 keep the diaphragm alive. Damage to the nerve on one side can paralyse that half of the diaphragm.
+- Why: Facts were right. Added what happens when one nerve is damaged.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK513325/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20465/)
+
+## Reflexes, dermatomes and myotomes
+
+### Reflex arc
+`neuro:reflex-arc`
+
+- Answer, before: A nerve pathway for an automatic response that skips the brain
+- Answer, now: Nerve pathway that produces an automatic response before the brain gets involved
+- Explanation, before: Receptor → sensory neuron → spinal cord → motor neuron → muscle.
+- Explanation, now: Receptor → sensory neuron → spinal cord → motor neuron → muscle. The brain can still turn the response up or down.
+- Why: 'Skips the brain' suggested the brain has no part in it, but it still hears about the stimulus and adjusts the response.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK544267/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK551629/)
+
+### Stretch reflex
+`neuro:stretch-reflex`
+
+- Answer, before: Muscle contracting automatically when it is quickly stretched
+- Answer, now: Automatic contraction of a muscle when it is suddenly lengthened
+- Explanation, before: Example: the knee jerk. Tapping the tendon stretches the muscle spindles.
+- Explanation, now: Example: the knee jerk. Tapping the tendon stretches the muscle, and sensors inside it called muscle spindles set off the contraction.
+- Why: 'Stretched' in the definition gave away the term. The explanation now says what muscle spindles are.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK551629/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK562238/)
+
+### Knee jerk
+`neuro:knee-jerk`
+
+- Answer, before: Tendon reflex below the kneecap, testing L3–L4
+- Answer, now: Reflex kick of the lower leg when the patellar ligament is tapped, testing mainly L3 and L4
+- Explanation, before: Also called the patellar reflex. Tap the patellar ligament.
+- Explanation, now: Also called the patellar reflex. The tap goes just below the kneecap and stretches the quadriceps. Many sources give the roots as L2 to L4, with L4 the main one.
+- Why: 'Kneecap' in the definition gave away 'knee'. Sources differ on whether L2 counts, so the card says 'mainly' and mentions it.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK531502/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500008/)
+
+### Dermatome
+`neuro:dermatome`
+
+- Explanation, before: Examples: C6 covers the thumb, L4 the inner shin and S1 the outer edge of the foot.
+- Explanation, now: Examples: C6 covers the thumb, L4 the inner calf and ankle, and S1 the outer edge of the foot. Neighbouring areas overlap, and maps differ a little.
+- Why: Facts were right. The L4 area is now more exact, and a note says that maps vary.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK544267/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24478/)
+
+### Myotome
+`neuro:myotome`
+
+- Explanation, before: Examples: C5 shoulder abduction, L3 knee extension, L5 big toe extension.
+- Explanation, now: Testing one movement for each root helps find a damaged one. Examples: C5 shoulder abduction, L3 knee extension, L5 big toe extension.
+- Why: Facts were right. Added why they are tested.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK544267/)
+
+### Proprioception
+`neuro:proprioception`
+
+- Explanation, before: It relies on receptors in muscles, tendons and joints. Often reduced after injury.
+- Explanation, now: It relies on sensors in muscles, tendons and joints. It can be poorer after a ligament injury such as an ankle sprain, so rehab often includes balance work.
+- Why: 'Often reduced after injury' was too broad, so it now names ligament injury and what rehab does about it.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK547656/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK560619/)
+
 ## Heart structure
+
+### Pericardium
+`cardio:pericardium`
+
+- Explanation, before: Fluid between its layers lets the heart beat without friction.
+- Explanation, now: A little fluid between its layers lets the heart beat with very little friction.
+- Why: 'Without friction' was too absolute. The source says the fluid reduces friction.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482452/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482256/)
 
 ### Left atrium
 `cardio:left-atrium`
@@ -1012,6 +1690,148 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: 'Blockage causes a heart attack' was too absolute, so it now says 'can cause'. The definition also used the word 'arteries' from the term, so it now says 'vessels'.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470522/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554618/)
 
+## Conduction and ECG
+
+### Sinoatrial node
+`cardio:sinoatrial-node`
+
+- Answer, before: The heart's natural pacemaker, in the right atrium
+- Answer, now: The heart's natural pacemaker, which sets its normal rhythm
+- Explanation, before: Often shortened to SA node. Sets the resting rate, normally 60–100 beats per minute.
+- Explanation, now: Often shortened to SA node. It sits in the upper wall of the right atrium and normally fires 60 to 100 times a minute at rest.
+- Why: Facts were right. 'Right atrium' in the definition echoed 'sinoatrial', so the location moved to the explanation.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459238/)
+
+### Atrioventricular node
+`cardio:atrioventricular-node`
+
+- Answer, before: Node that briefly delays the signal between the atria and ventricles
+- Answer, now: Relay point that briefly delays the heart's electrical signal so the lower chambers can fill
+- Explanation, before: Often shortened to AV node. The delay lets the ventricles fill before they contract.
+- Explanation, now: Often shortened to AV node. It sits where the atria meet the ventricles, and is normally the only electrical route between them.
+- Why: The definition contained 'node', 'atria' and 'ventricles', which together spell out the term. Those moved to the explanation.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557664/)
+
+### Bundle of His
+`cardio:bundle-of-his`
+
+- Answer, before: Pathway that carries the signal from the AV node into the septum
+- Answer, now: Pathway that carries the heartbeat signal from the AV node into the wall between the ventricles
+- Explanation, before: It splits into the left and right bundle branches.
+- Explanation, now: Also called the atrioventricular (AV) bundle. It splits into the left and right bundle branches.
+- Why: Facts were right. 'The signal' and 'the septum' were unclear alone, so the definition now says which signal and which wall. Added the other common name.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526089/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541098/)
+
+### Purkinje fibres
+`cardio:purkinje-fibres`
+
+- Answer, before: Fibres that spread the signal rapidly through the ventricle walls
+- Answer, now: Fine branches that spread the heartbeat signal quickly through the walls of the ventricles
+- Explanation, before: They make the ventricles contract from the apex upwards, squeezing blood out.
+- Explanation, now: The ventricles then contract almost together, from the apex (the bottom tip) upwards, squeezing blood out.
+- Why: The definition began with 'Fibres', which is in the term. The explanation now says the ventricles contract almost together, and explains 'apex'.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541098/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470256/)
+
+### Electrocardiogram
+`cardio:electrocardiogram`
+
+- Answer, before: Recording of the heart's electrical activity from the skin
+- Answer, now: Test that records the signals behind each heartbeat through sticky pads on the skin
+- Explanation, before: Often shortened to ECG. It shows heart rate, rhythm and some heart damage.
+- Explanation, now: Often shortened to ECG. It traces the heart's electrical activity, showing its rate and rhythm, and can show signs of a heart attack.
+- Why: 'Electrical' in the definition gave away 'electro'. It moved to the explanation. 'Some heart damage' was vague, so it now names signs of a heart attack.
+- Source: [www.nhs.uk](https://www.nhs.uk/tests-and-treatments/electrocardiogram/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK549803/)
+
+### Atrial fibrillation
+`cardio:atrial-fibrillation`
+
+- Answer, before: Irregular, chaotic rhythm in the atria
+- Answer, now: Heart rhythm problem in which chaotic signals in the upper chambers make the beat irregular
+- Explanation, before: Gives an irregularly irregular pulse and raises the risk of stroke.
+- Explanation, now: Often shortened to AF. The pulse is irregularly irregular. Blood can pool and clot in the atria, which raises the risk of stroke.
+- Why: 'Atria' in the definition gave away 'atrial'. The definition also placed the irregular rhythm only in the atria, but it's the ventricles' beat and the pulse that become irregular. Added why the stroke risk rises.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526072/), [www.nhs.uk](https://www.nhs.uk/conditions/atrial-fibrillation/)
+
+### Tachycardia
+`cardio:tachycardia`
+
+- Answer, before: Resting heart rate over 100 beats per minute
+- Answer, now: An adult resting heart rate above 100 beats per minute
+- Explanation, before: Can be normal with exercise, fever or anxiety.
+- Explanation, now: It means a fast heartbeat. Fever, pain and anxiety can cause it, and a rate this fast is normal during exercise.
+- Why: The definition says 'resting', but the explanation gave exercise as an example, so the two clashed. Also added 'adult', because children's normal rates are faster.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553128/), [www.nhs.uk](https://www.nhs.uk/conditions/arrhythmia/)
+
+### Bradycardia
+`cardio:bradycardia`
+
+- Answer, before: Resting heart rate under 60 beats per minute
+- Answer, now: An adult resting heart rate below 60 beats per minute
+- Explanation, before: Often normal in fit athletes.
+- Explanation, now: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50. Memory aid: brady has the brakes on.
+- Why: The 60 cut-off matches UK patient guidance. Some American guidelines now use 50, so the card says so. Added 'adult' and a memory aid.
+- Source: [royalpapworth.nhs.uk](https://royalpapworth.nhs.uk/our-services/cardiology/Heart-rhythm-disturbances/bradycardia), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK493201/)
+
+## Cardiac cycle and blood pressure
+
+### Systole
+`cardio:systole`
+
+- Answer, before: The phase when the heart muscle contracts
+- Answer, now: Phase of each heartbeat when the ventricles contract and push blood out
+- Explanation, before: The top number of a blood pressure reading (systolic) is the pressure during this phase.
+- Explanation, now: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase. Memory aid: systole is the squeeze.
+- Why: The atria and ventricles contract at different times, so the definition now names the ventricles, which is what the word normally means. The top blood pressure number is the peak, not simply 'the pressure during this phase'. Added a memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459327/), [www.nhs.uk](https://www.nhs.uk/tests-and-treatments/blood-pressure-test/)
+
+### Diastole
+`cardio:diastole`
+
+- Answer, before: The phase when the heart muscle relaxes and fills
+- Answer, now: Phase of each heartbeat when the ventricles relax and fill with blood
+- Explanation, before: The bottom blood pressure number. The coronary arteries fill mainly during diastole.
+- Explanation, now: The bottom number of a blood pressure reading (diastolic) is the lowest pressure, reached during this phase. The left ventricle's own muscle gets most of its blood then.
+- Why: The definition now names the ventricles, because the atria contract at the end of this phase. Most coronary flow happens now only for the left ventricle's supply, so the explanation says that. It also says the bottom number is the lowest pressure.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459327/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482413/)
+
+### Heart rate
+`cardio:heart-rate`
+
+- Answer, before: Number of heartbeats per minute
+- Answer, now: Beats counted in one minute, normally 60 to 100 in a resting adult
+- Explanation, before: A normal adult resting rate is about 60–100 beats per minute.
+- Explanation, now: It is often lower in very fit people. Multiply it by stroke volume to get cardiac output.
+- Why: The definition contained 'heartbeats', which gave away 'heart'. The normal range moved up, and the explanation now links to cardiac output.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526089/), [royalpapworth.nhs.uk](https://royalpapworth.nhs.uk/our-services/cardiology/Heart-rhythm-disturbances/bradycardia)
+
+### Stroke volume
+`cardio:stroke-volume`
+
+- Explanation, before: About 70 mL at rest. It rises with exercise and with fitness training.
+- Explanation, now: Roughly 60 to 100 mL in a healthy adult at rest. It rises during exercise, and endurance training raises it at rest too.
+- Why: Average figures vary between sources (about 55 to 96 mL, higher in men), so the card gives a normal range instead of 70 mL. 'Fitness training' became 'endurance training', which is what the research shows.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK547686/), [open-access paper](https://europepmc.org/article/PMC/PMC10110736)
+
+### Cardiac output
+`cardio:cardiac-output`
+
+- Answer, before: Heart rate multiplied by stroke volume
+- Answer, now: The amount of blood each ventricle pumps out in one minute
+- Explanation, before: About 5 litres per minute at rest, e.g. 70 beats per minute × 70 mL.
+- Explanation, now: Heart rate multiplied by stroke volume. About 5 litres per minute at rest: for example, 70 beats × 70 mL = 4.9 litres.
+- Why: The definition gave only the formula, not what the term means. The meaning is now the definition, and the formula moved to the explanation with the sum worked out. It also pairs with the stroke volume card (one minute against one beat).
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK547686/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539905/)
+
+### Blood pressure
+`cardio:blood-pressure`
+
+- Answer, before: The force of blood pushing on the artery walls
+- Answer, now: Force pushing outwards on the artery walls, usually measured with an arm cuff
+- Explanation, before: Written as systolic over diastolic, e.g. 120/80 mmHg.
+- Explanation, now: Written as systolic over diastolic, for example 120/80 mmHg. In the UK, 140/90 or higher at a clinic is usually considered high.
+- Why: The definition contained 'blood', which gave the term away. Added the NHS threshold for high blood pressure, because American guidance uses a lower one.
+- Source: [www.nhs.uk](https://www.nhs.uk/tests-and-treatments/blood-pressure-test/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499961/)
+
 ## Circulation and blood vessels
 
 ### Artery
@@ -1050,6 +1870,16 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: 'The only veins carrying oxygenated blood' is false, because the umbilical vein does too before birth. That claim is gone, and the definition now says it is a blood vessel.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545205/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK546676/)
 
+### Radial pulse
+`cardio:radial-pulse`
+
+- Answer, before: Pulse felt on the thumb side of the inner wrist
+- Answer, now: Rhythmic beat you can feel on the thumb side of the inner wrist
+- Explanation, before: The usual place to check heart rate and rhythm.
+- Explanation, now: It comes from the radial artery, and is the usual place to check heart rate and rhythm.
+- Why: The definition began with 'Pulse', and no other card's term has that word, so it gave the answer away.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553213/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK542175/)
+
 ## Airways
 
 ### Epiglottis
@@ -1086,6 +1916,16 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: No source I could open tied coughing directly to this muscle, so it was cut. The direction of the fibres was added.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK538321/)
 
+### Accessory muscles of breathing
+`cardio:accessory-muscles-of-breathing`
+
+- Answer, before: Neck and shoulder muscles that help lift the ribcage when breathing is hard
+- Answer, now: Neck and chest muscles that lift the ribcage when the diaphragm needs extra help
+- Explanation, before: Sternocleidomastoid, scalenes and pectoralis minor. Using them at rest is a sign of breathing difficulty.
+- Explanation, now: They include sternocleidomastoid, the scalenes and pectoralis minor. Using them is normal in hard exercise, but at rest it can be a sign of breathing difficulty.
+- Why: The definition repeated 'muscles' and 'breathing' from the term, so it was easy to guess. Pectoralis minor is a chest muscle, so 'neck and shoulder' is now 'neck and chest'. Added that using them in hard exercise is normal, and what each one lifts.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526023/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK538321/)
+
 ### Inspiration
 `cardio:inspiration`
 
@@ -1102,26 +1942,148 @@ The old "Axes" group had only three cards, so it's now part of "Planes and axes"
 - Why: It said the chest wall recoils as well as the lungs. Sources differ on the chest wall's part, so the card now gives only the lungs' recoil, which they agree on.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482502/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK572114/)
 
+## Lung volumes and spirometry
+
+### Tidal volume
+`cardio:tidal-volume`
+
+- Explanation, before: About 500 mL at rest in an adult.
+- Explanation, now: About 500 mL at rest in an adult, often nearer 400 mL in women. Memory aid: like the tide, it goes in and out.
+- Why: 500 mL is the usual textbook figure, but the source gives about 400 mL for women, so the card now says both. Added a memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482502/)
+
+### Inspiratory reserve volume
+`cardio:inspiratory-reserve-volume`
+
+- Explanation, before: About 3 litres in an adult.
+- Explanation, now: You use some of this reserve whenever you breathe more deeply, for example during exercise.
+- Why: We found no source we could use for 'about 3 litres', so the figure is gone. The explanation now says when the reserve is used.
+- Source: [open-access paper](https://europepmc.org/article/PMC/PMC7337892), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482502/)
+
+### Expiratory reserve volume
+`cardio:expiratory-reserve-volume`
+
+- Explanation, before: About 1.1 litres in an adult.
+- Explanation, now: Even after this, some air stays in the lungs: the residual volume. Obesity can make the expiratory reserve smaller.
+- Why: We found no source we could use for 'about 1.1 litres' as a typical adult figure, so it is gone. The explanation now links it to residual volume and gives a clinical point.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500007/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541099/)
+
+### Residual volume
+`cardio:residual-volume`
+
+- Explanation, before: About 1.2 litres. It cannot be measured with simple spirometry.
+- Explanation, now: Usually about 1 to 2 litres in an adult. It helps keep the alveoli open, and simple spirometry can't measure it.
+- Why: 1.2 litres was more exact than the source allows, as it gives a range of 1 to 2 litres. Added what it does.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK493170/)
+
+### Vital capacity
+`cardio:vital-capacity`
+
+- Explanation, before: Tidal volume + inspiratory reserve volume + expiratory reserve volume.
+- Explanation, now: It is tidal volume plus the inspiratory and expiratory reserve volumes. It leaves out the residual volume, which can't be breathed out.
+- Why: Facts were right. The sum is now a sentence, and it says what is left out, to separate it from total lung capacity.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541099/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500007/)
+
+### Total lung capacity
+`cardio:total-lung-capacity`
+
+- Answer, before: The total amount of air in the lungs after a full breath in
+- Answer, now: All the air in your chest after the biggest breath in, including what you can't breathe out
+- Explanation, before: Vital capacity + residual volume, about 6 litres in an adult.
+- Explanation, now: It is vital capacity plus residual volume, about 6 litres on average in healthy adults. Taller people tend to have more.
+- Why: The definition contained 'total' and 'lungs', which gave the term away. It also now says it includes the air you can't breathe out, to separate it from vital capacity. 6 litres is given as an average.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541029/)
+
+## Gas exchange and control of breathing
+
+### Gas exchange
+`cardio:gas-exchange`
+
+- Answer, before: Oxygen moving from the alveoli into the blood and carbon dioxide moving out
+- Answer, now: The swap of oxygen and carbon dioxide between the air in the alveoli and the blood
+- Explanation, before: Happens by diffusion across the thin alveolar and capillary walls.
+- Explanation, now: Oxygen moves into the blood and carbon dioxide moves out. Both cross by diffusion, helped by the very thin walls of the alveoli and capillaries.
+- Why: The old definition could also have been answered 'diffusion'. It now describes the two-way swap, and the directions moved to the explanation.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28046/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK493219/)
+
+### Diffusion
+`cardio:diffusion`
+
+- Explanation, before: Gas exchange depends on it, so a thin, large surface helps.
+- Explanation, now: It is a passive process. In the lungs it works well because the alveoli give a large, thin surface.
+- Why: The old explanation read as if gas exchange needed help. It now says why diffusion works well in the lungs, and that it is passive.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28046/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK556149/)
+
+### Oxygen saturation
+`cardio:oxygen-saturation`
+
+- Answer, before: Percentage of haemoglobin carrying oxygen
+- Answer, now: Percentage of haemoglobin's carrying sites that are filled, often estimated with a fingertip clip
+- Explanation, before: Measured with a pulse oximeter (SpO2). Normally about 94–98% in healthy adults.
+- Explanation, now: It shows how much of the haemoglobin is carrying oxygen. A pulse oximeter (SpO2) usually reads 95% or more in healthy people. UK treatment aims for 94–98% in most acutely ill adults, but 88–92% in those at risk of carbon dioxide building up.
+- Why: The definition contained 'oxygen', which gave the term away. 94–98% is the UK target when treating most acutely ill patients, not the normal range in the source (95% to 100%). The card now gives both, plus the lower 88–92% target for people at risk of carbon dioxide building up.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK525974/), [open-access paper](https://europepmc.org/article/PMC/PMC5531304)
+
+### Hypoxia
+`cardio:hypoxia`
+
+- Explanation, before: Signs include breathlessness, confusion and a blue tinge (cyanosis).
+- Explanation, now: Signs can include breathlessness, confusion and blue or grey lips (cyanosis). Low oxygen in the blood is called hypoxaemia, and it is a common cause.
+- Why: A 'blue tinge' misses how cyanosis looks on darker skin, where the NHS says it may be grey. Added the difference from hypoxaemia, which is often mixed up with this.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482316/), [www.nhs.uk](https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/)
+
+### Hypercapnia
+`cardio:hypercapnia`
+
+- Explanation, before: Can cause drowsiness, headache and confusion.
+- Explanation, now: It can cause headache, drowsiness and confusion. Memory aid: hyper means high, and capnia refers to carbon dioxide.
+- Why: Facts were right. Added a word-root memory aid.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500012/)
+
+### Central chemoreceptors
+`cardio:central-chemoreceptors`
+
+- Explanation, before: They respond to acid in the cerebrospinal fluid. CO2 is the main drive to breathe in healthy people.
+- Explanation, now: Carbon dioxide makes the cerebrospinal fluid more acidic, and they respond to that. In healthy people carbon dioxide, not oxygen, is the main drive to breathe.
+- Why: Facts were right. The link between carbon dioxide and acid was missing, so the explanation seemed to clash with the definition.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482414/)
+
+### Respiratory centre
+`cardio:respiratory-centre`
+
+- Answer, before: Area in the brainstem that sets the rhythm of breathing
+- Answer, now: Groups of nerve cells in the medulla and pons that set the rhythm of breathing
+- Explanation, before: Mainly in the medulla, with help from the pons.
+- Explanation, now: It speeds up or slows down breathing using signals from chemoreceptors and the lungs. Opioid medicines act on it and can weaken the drive to breathe.
+- Why: The old definition also fitted the medulla oblongata and brainstem cards, which both say they control breathing. Naming the groups of nerve cells makes it unique. Added a clinical link.
+- Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482414/)
+
 ## Checked and left as they were
 
 - Planes and axes: Transverse plane
 - Directional terms: Medial, Lateral, Proximal, Distal, Superficial, Anterior, Posterior, Superior, Inferior
-- Movements: Adduction, Pronation, Eversion
+- Movements: Adduction, Pronation, Eversion, Lateral flexion
+- Body regions: Cervical, Femoral, Popliteal, Axillary
+- Alignment and range of motion: Active range of motion
 - Connective tissues and attachments: Tendon, Ligament, Bursa
-- How muscles work: Concentric contraction, Isometric contraction
+- How muscles work: Concentric contraction, Isometric contraction, Sarcomere, Type I muscle fibres
 - Joint types: Fibrous joint, Ball-and-socket joint
-- Spine, ribs and axial skeleton: Axial skeleton, Appendicular skeleton, Cervical vertebrae, Thoracic vertebrae, Lumbar vertebrae, Sacrum, Axis
-- Upper limb bones: Clavicle, Scapula, Acromion, Humerus, Radius, Ulna, Olecranon, Medial epicondyle, Scaphoid
-- Pelvis and lower limb bones: Ilium, Pubis, Acetabulum, Femur, Greater trochanter, Patella, Fibula, Talus, Calcaneus
+- Spine, ribs and axial skeleton: Axial skeleton, Appendicular skeleton, Cervical vertebrae, Thoracic vertebrae, Lumbar vertebrae, Sacrum, Axis, Spinous process, Sternum
+- Upper limb bones: Clavicle, Scapula, Acromion, Coracoid process, Humerus, Greater tubercle, Radius, Ulna, Olecranon, Medial epicondyle, Scaphoid
+- Pelvis and lower limb bones: Ilium, Pubis, Acetabulum, Femur, Greater trochanter, Patella, Fibula, Medial malleolus, Lateral malleolus, Talus, Calcaneus, Metatarsals
 - Shoulder: Glenohumeral joint, Rotator cuff, Subscapularis, Serratus anterior, Latissimus dorsi, Pectoralis major
 - Elbow, forearm and hand: Brachialis, Triceps brachii
 - Hip and thigh: Gluteus maximus, Tensor fasciae latae, Rectus femoris, Quadriceps
-- Knee: Medial meniscus, ACL, MCL, LCL, Biceps femoris
-- Ankle and foot: Subtalar joint, Achilles tendon
-- Nervous system divisions: Central nervous system, Somatic nervous system, Afferent, Efferent
-- Brain: Frontal lobe, Parietal lobe, Temporal lobe, Occipital lobe
+- Knee: Medial meniscus, Lateral meniscus, ACL, MCL, LCL, Biceps femoris
+- Ankle and foot: Subtalar joint
+- Nervous system divisions: Central nervous system, Somatic nervous system, Afferent, Efferent, Grey matter, White matter
+- Neurons and signalling: Myelin, Action potential
+- Brain: Frontal lobe, Parietal lobe, Temporal lobe, Occipital lobe, Primary somatosensory cortex, Thalamus, Meninges
+- Spinal cord and tracts: Lower motor neuron
+- Cranial nerves: Optic nerve, Vagus nerve, Accessory nerve
 - Plexuses and peripheral nerves: Tibial nerve
-- Heart structure: Right atrium, Right ventricle, Left ventricle, Mitral valve
-- Circulation and blood vessels: Capillary, Aorta, Superior vena cava, Inferior vena cava
+- Heart structure: Myocardium, Right atrium, Right ventricle, Left ventricle, Mitral valve
+- Circulation and blood vessels: Systemic circulation, Pulmonary circulation, Capillary, Aorta, Superior vena cava, Inferior vena cava
 - Airways: Pharynx, Larynx, Trachea, Bronchi, Bronchioles, Alveoli
 - Lungs and breathing mechanics: Right lung, Left lung, Pleura
+- Lung volumes and spirometry: Respiratory rate

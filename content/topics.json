@@ -5,6 +5,8 @@
   {"id":"plane","deck":"found","name":"Planes and axes","short":"planes"},
   {"id":"direction","deck":"found","name":"Directional terms","short":"directions"},
   {"id":"movement","deck":"found","name":"Movements","short":"movements"},
+  {"id":"region","deck":"found","name":"Body regions","short":"body regions"},
+  {"id":"alignment","deck":"found","name":"Alignment and range of motion","short":"alignment"},
   {"id":"tissue","deck":"msk","name":"Connective tissues and attachments","short":"tissues"},
   {"id":"musclefunc","deck":"msk","name":"How muscles work","short":"how muscles work"},
   {"id":"jointclass","deck":"msk","name":"Joint types","short":"joint types"},
@@ -18,11 +20,19 @@
   {"id":"ankle","deck":"msk","name":"Ankle and foot","short":"ankle"},
   {"id":"trunk","deck":"msk","name":"Trunk and core","short":"trunk"},
   {"id":"system","deck":"neuro","name":"Nervous system divisions","short":"nervous system"},
+  {"id":"cell","deck":"neuro","name":"Neurons and signalling","short":"nerve cells"},
   {"id":"brain","deck":"neuro","name":"Brain","short":"brain"},
+  {"id":"spinal","deck":"neuro","name":"Spinal cord and tracts","short":"spinal cord"},
+  {"id":"cranial","deck":"neuro","name":"Cranial nerves","short":"cranial nerves"},
   {"id":"nerve","deck":"neuro","name":"Plexuses and peripheral nerves","short":"nerves"},
+  {"id":"reflex","deck":"neuro","name":"Reflexes, dermatomes and myotomes","short":"reflexes"},
   {"id":"heart","deck":"cardio","name":"Heart structure","short":"heart"},
+  {"id":"conduction","deck":"cardio","name":"Conduction and ECG","short":"heart rhythm"},
+  {"id":"haemo","deck":"cardio","name":"Cardiac cycle and blood pressure","short":"blood pressure"},
   {"id":"vessel","deck":"cardio","name":"Circulation and blood vessels","short":"blood vessels"},
   {"id":"airway","deck":"cardio","name":"Airways","short":"airways"},
-  {"id":"lung","deck":"cardio","name":"Lungs and breathing mechanics","short":"lungs"}
+  {"id":"lung","deck":"cardio","name":"Lungs and breathing mechanics","short":"lungs"},
+  {"id":"volume","deck":"cardio","name":"Lung volumes and spirometry","short":"lung volumes"},
+  {"id":"gas","deck":"cardio","name":"Gas exchange and control of breathing","short":"gas exchange"}
  ]
 }

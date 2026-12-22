@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Two design directions</title>
+<style>
+:root{color-scheme:light dark}body{margin:0 auto;max-width:1240px;padding:32px 24px 80px;font:17px/1.55 system-ui,sans-serif}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}h2{font-size:27px;margin:56px 0 6px}h3{font-size:18px;margin:28px 0 10px}p{max-width:68ch;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.phones{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+a img{display:block;width:100%;height:auto;outline:1px solid #8886}.phones img{height:auto;aspect-ratio:412/915;object-fit:cover;object-position:top}
+</style></head><body>
+<h1>Two design directions</h1>
+<p>Each picture opens the live page. Label it can be answered: click an option in A, or a number in B. The artwork and cards are real. The progress figures are made up, and are the same in both.</p>
+<div id="out"></div>
+<script>
+const D={a:["A: Plate","A quiet white page. A line runs from each word to the body part it names. Muscles start as outlines and fill in one at a time as each is learnt."],b:["B: Plinth","The body lies across the screen on theatre green, as a therapist sees it. Artwork fills half of every question. Whole regions deepen in colour as more of them is learnt."]};
+const S=[["home","Home"],["card","Flashcard answer"],["label","Label it"],["label-answered","Label it, wrong answer"],["progress","Progress"]];
+out.innerHTML=Object.entries(D).map(([d,[n,t]])=>`<h2>${n}</h2><p>${t}</p>`+["light","dark"].map(m=>["laptop","phone"].map(z=>`<h3>${z=="phone"?"Phone":"Laptop"}, ${m}</h3><div class="row ${z=="phone"?"phones":""}">`+S.map(([f,l])=>`<a href="${d}/${f.split("-")[0]}.html?theme=${m}"><img loading="lazy" src="shots/${d}-${f}-${z}-${m}.webp" alt="${n}, ${l}, ${z}, ${m}"></a>`).join("")+"</div>").join("")).join("")).join("");
+</script></body></html>

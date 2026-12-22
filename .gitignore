@@ -1,0 +1,9 @@
+node_modules/
+dist/
+reference/
+test-results/
+playwright-report/
+.DS_Store
+*.local.*
+SPEC.md
+PROMPTS.md

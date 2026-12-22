@@ -1,0 +1,89 @@
+import { expect, it } from "vitest";
+import { cards } from "../src/content";
+import { DAY } from "../src/dates";
+import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn } from "../src/label";
+import { pictures } from "../src/Plate";
+import { buildRound, EVERYTHING } from "../src/practice";
+import { type Rec, review } from "../src/schedule";
+import { buildSession, changeMode, chooseLabels } from "../src/session";
+
+const T = new Date(2026, 11, 23, 19).getTime();
+const random = (seed = 7) => {
+  let x = seed;
+  return () => (x = (x * 16807) % 2147483647) / 2147483647;
+};
+const all = cards.filter((c) => canLabel(c.id));
+const met = (ids: string[], knew = true) => new Map<string, Rec>(ids.map((id) => [id, review(undefined, id, knew, T - 9 * DAY)]));
+
+it("can ask about most of the shoulder and the thigh", () => {
+  const of = (topic: string) => all.filter((c) => c.topic === topic).length;
+  expect(of("shoulder")).toBeGreaterThanOrEqual(11);
+  expect(of("hip")).toBeGreaterThanOrEqual(9);
+});
+
+it("shows every scene, with a map of what's where that has each thing asked about in it", () => {
+  for (const scene of Object.keys(SCENES)) {
+    const p = pictures[scene]!;
+    expect(p.map).toBeTruthy();
+    expect(targetsIn(scene).length).toBeGreaterThan(3);
+    for (const t of targetsIn(scene)) if (!cards.find((c) => c.id === t.id)) throw new Error(t.id);
+  }
+});
+
+it("never offers two names that would both be right", () => {
+  for (const scene of Object.keys(SCENES))
+    for (const t of targetsIn(scene))
+      for (let seed = 1; seed < 12; seed++) {
+        const c = choices(t.id, scene, random(seed));
+        expect(new Set(c).size).toBe(c.length);
+        expect(c.filter((x) => names(t.id, x))).toEqual([t.id]);
+        for (const a of c) for (const b of c) if (a !== b) expect(overlap(a, b), `${a} and ${b} in ${scene}`).toBe(false);
+      }
+});
+
+it("says nothing about what's in a scene", () => {
+  for (const [scene, { view }] of Object.entries(SCENES)) for (const t of targetsIn(scene)) expect(view.toLowerCase()).not.toContain(cards.find((c) => c.id === t.id)!.term.toLowerCase());
+});
+
+it("counts any one of a group as the group", () => {
+  expect(names("msk:hamstrings", "msk:biceps-femoris")).toBe(true);
+  expect(names("msk:biceps-femoris", "msk:semitendinosus")).toBe(false);
+});
+
+it("puts structures to label in a mixed session once some have been met, between the cards and the quiz", () => {
+  const ids = all.slice(0, 8).map((c) => c.id);
+  const s = buildSession(cards, met(ids), T, false, random());
+  expect(s.steps.map((x) => x.kind).join(" ")).toMatch(/^(review )+(new )+(label ){4}(quiz ?)+$/);
+  const chosen = chooseLabels(s, cards, met(ids), T, random());
+  const asked = chosen.steps.filter((x) => x.kind === "label");
+  expect(asked).toHaveLength(4);
+  for (const x of asked) {
+    expect(ids).toContain(x.id);
+    expect(targetOf(x.id, x.scene!)).toBeTruthy();
+  }
+  expect(buildSession(cards, new Map(), T, false, random()).steps.some((x) => x.kind === "label")).toBe(false);
+});
+
+it("leaves labelling out of an all-flashcard or all-quiz session", () => {
+  const recs = met(all.slice(0, 8).map((c) => c.id));
+  for (const mode of ["cards", "quiz"] as const) {
+    expect(buildSession(cards, recs, T, false, random(), mode).steps.some((x) => x.kind === "label")).toBe(false);
+    const changed = changeMode(buildSession(cards, recs, T, false, random()), mode, cards);
+    expect(changed.steps.some((x) => x.kind === "label")).toBe(false);
+  }
+});
+
+it("asks about what was missed first", () => {
+  const recs = met(all.slice(0, 10).map((c) => c.id));
+  const s = buildSession(cards, recs, T, false, random());
+  const id = all[9]!.id;
+  const with1 = { ...s, steps: [{ kind: "review" as const, id, side: "term" as const, right: false }, ...s.steps] };
+  expect(chooseLabels(with1, cards, recs, T, random()).steps.filter((x) => x.kind === "label").map((x) => x.id)).toContain(id);
+});
+
+it("makes a practice round of only what can be pointed to", () => {
+  const s = buildRound({ from: cards.filter((c) => c.topic === "shoulder"), filter: EVERYTHING, mode: "label", about: "" }, cards, new Map(), T, random());
+  expect(s.steps.length).toBeGreaterThan(8);
+  expect(s.steps.every((x) => x.kind === "label" && canLabel(x.id))).toBe(true);
+  expect(labelSteps(["found:supine"], 4, random())).toEqual([]);
+});

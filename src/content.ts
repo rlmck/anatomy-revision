@@ -1,0 +1,35 @@
+import cardsJson from "../content/cards.json";
+import topicsJson from "../content/topics.json";
+
+export interface Card {
+  id: string;
+  deck: string;
+  topic: string;
+  term: string;
+  definition: string;
+  explanation: string;
+  tier: "core" | "extra";
+  /** Teaching order for core cards. 1 is first. */
+  rank?: number;
+  source: string;
+  source2?: string;
+  /** Ids of cards that make good wrong options, best first. */
+  confuse?: string[];
+  origin?: string;
+  insertion?: string;
+  action?: string;
+  nerve?: string;
+  giveawayOk?: boolean;
+}
+
+export interface Topic {
+  id: string;
+  deck: string;
+  name: string;
+  short: string;
+}
+
+export const cards = cardsJson as Card[];
+export const topics = topicsJson.topics as Topic[];
+export const cardById = new Map(cards.map((c) => [c.id, c]));
+export const topicById = new Map(topics.map((t) => [t.id, t]));

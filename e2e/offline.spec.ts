@@ -1,0 +1,63 @@
+import { expect } from "@playwright/test";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, presser, test } from "./helpers";
+
+test("works with the network off after one visit", async ({ page, context }) => {
+  await page.goto("./#/about");
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await context.setOffline(true);
+  await page.goto("./");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  expect(await page.evaluate(async () => (await document.fonts.ready).check('20px "STIX Two Text"'))).toBe(true);
+  // A muscle card, so the artwork is needed too.
+  const muscles = ["msk:deltoid", "msk:hamstrings", "msk:gluteus-maximus"].filter((id) => cards.some((c) => c.id === id));
+  await importOld(page, oldProgress(muscles, Date.now() - DAY));
+  await page.getByRole("link", { name: "Today" }).click();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect(page.locator(".answer .art svg")).toBeVisible();
+  await page.keyboard.press("2");
+  await answer(page, presser(page, "keyboard", false));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
+});
+
+test("old progress comes in, and an app update keeps it", async ({ page, context, baseURL }) => {
+  await page.goto("./#/about");
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await page.reload(); // from here the installed version is running, as it is on every visit after the first
+  const ids = cards.slice(0, 60).map((c) => c.id);
+  await importOld(page, oldProgress(ids, EVENING + 2 * DAY));
+  await expect(page.getByText("Brought in 60 cards.")).toBeVisible();
+  const saved = () =>
+    page.evaluate(
+      () =>
+        new Promise<unknown[]>((done) => {
+          const open = indexedDB.open("anatomy-revision");
+          open.onsuccess = () => {
+            const all = open.result.transaction("cards").objectStore("cards").getAll();
+            all.onsuccess = () => {
+              open.result.close();
+              done(all.result);
+            };
+          };
+        }),
+    );
+  const before = await saved();
+  expect(before).toHaveLength(60);
+
+  await page.evaluate(() => ((window as unknown as { old: boolean }).old = true));
+  await context.addCookies([{ name: "release", value: "2", url: baseURL! }]);
+  // The new version downloads while About is open, and must wait until Today is showing.
+  await page.evaluate(async () => {
+    const reg = (await navigator.serviceWorker.getRegistration())!;
+    await reg.update();
+    while (!reg.waiting) await new Promise((r) => setTimeout(r, 50));
+  });
+  expect(await page.evaluate(() => (window as unknown as { old?: boolean }).old)).toBe(true);
+  await page.getByRole("link", { name: "Today" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { old?: boolean }).old).catch(() => true)).toBeUndefined();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting ?? null)).toBeNull();
+  expect(await saved()).toEqual(before);
+});

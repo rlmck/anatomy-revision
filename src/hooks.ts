@@ -1,0 +1,46 @@
+import { useEffect, useLayoutEffect, useReducer, useRef } from "preact/hooks";
+import type { App } from "./app";
+import { offlineState, onOffline } from "./update";
+
+export function useApp(app: App) {
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  // Straight away rather than after the first paint, or a change in that gap would never be drawn.
+  useLayoutEffect(() => app.subscribe(() => redraw(0)), [app]);
+}
+
+export function useOffline() {
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => onOffline(() => redraw(0)), []);
+  return offlineState();
+}
+
+/**
+ * Keyboard shortcuts. Enter and Space are left alone when a button or link has focus, because the browser already
+ * turns them into a click there and the action would run twice.
+ */
+export function useKeys(keys: Record<string, (() => void) | undefined>) {
+  const latest = useRef(keys);
+  latest.current = keys;
+  // A layout effect, so a key pressed the instant a question appears isn't lost.
+  useLayoutEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      const target = e.target as HTMLElement;
+      if (target.closest("input, textarea, select")) return;
+      if ((e.key === "Enter" || e.key === " ") && target.closest("a, button, summary")) return;
+      const run = latest.current[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!run) return;
+      e.preventDefault();
+      run();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, []);
+}
+
+/** Moves focus to the new heading when the content changes, so screen readers and the keyboard follow along. */
+export function useFocus<T extends HTMLElement>(key: unknown) {
+  const ref = useRef<T>(null);
+  useLayoutEffect(() => ref.current?.focus({ preventScroll: true }), [key]);
+  return ref;
+}

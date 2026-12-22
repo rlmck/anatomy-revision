@@ -13,7 +13,7 @@
 
 **Order of work:** stage 1, then check the first 180 or so core cards, then publish, then stages 2 to 7. After that, publish again at the end of each stage.
 
-**Status:** plan and design finished. Stage 1 not started.
+**Status:** stage 1 built, and the first 208 core cards checked. Not published yet. Next: publish, then stage 2.
 
 ## Stages
 

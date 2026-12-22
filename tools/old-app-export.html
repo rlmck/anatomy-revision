@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Saves the old app's progress to a file. Open it in the browser the old app was used in, from the same folder. -->
+<html lang="en-GB">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Save progress from the old app</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 34rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.1rem/1.5 system-ui, sans-serif; }
+    button { min-height: 3rem; padding: 0 1.25rem; font: inherit; }
+  </style>
+  <h1>Save progress from the old app</h1>
+  <p id="found"></p>
+  <button id="save" hidden>Save to a file</button>
+  <p id="next" hidden>In the new app, open About and choose this file under "Progress from the old app".</p>
+  <script>
+    const saved = localStorage.getItem("anatomyRefresher2");
+    let cards = 0;
+    try {
+      cards = Object.values(JSON.parse(saved).prog).filter((p) => p.seen).length;
+    } catch {}
+    const found = document.getElementById("found");
+    if (cards) {
+      found.textContent = `Found progress on ${cards} ${cards === 1 ? "card" : "cards"}.`;
+      const save = document.getElementById("save");
+      save.hidden = false;
+      save.onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([saved], { type: "application/json" }));
+        a.download = "anatomy-progress.json";
+        a.click();
+        document.getElementById("next").hidden = false;
+      };
+    } else
+      found.textContent = "No progress found here. Put this page in the same folder as the old app, and open it in the same browser you used for the old app.";
+  </script>
+</html>

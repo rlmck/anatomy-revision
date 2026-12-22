@@ -30,7 +30,7 @@ export function Checklist({ session }: { session: Session }) {
             <b>
               {done ? all : left}
               {done && <Tick />}
-            </b>
+            </b>{" "}
             <span>
               {(done ? all : left) === 1 ? one : many}
               {done ? <span class="sr"> (done)</span> : left < all ? " left" : ""}

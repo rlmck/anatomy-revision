@@ -40,12 +40,12 @@
 /* one of them */
 .guide .top { position: absolute; z-index: 2; left: 0; right: 0; }
 .guide .top > strong, .guide .top > .to-about { display: none; }
-.guide .find { position: absolute; right: 12px; top: calc(8px + env(safe-area-inset-top)); justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--sheet); box-shadow: var(--float); color: var(--ink); }
+.guide .find { position: absolute; right: 16px; top: calc(8px + env(safe-area-inset-top)); justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--sheet); box-shadow: var(--float); color: var(--ink); }
 .guide main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); overflow: hidden; }
 .hero { position: relative; display: flex; flex-direction: column; }
 .hero .art { order: -1; height: 52vh; max-height: 470px; overflow: hidden; }
 .hero .art .pic { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
-.hero .up { position: absolute; z-index: 3; left: 12px; top: calc(8px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 10px; border-radius: 22px; background: var(--sheet); box-shadow: var(--float); font-weight: 600; text-decoration: none; }
+.hero .up { position: absolute; z-index: 3; left: 16px; top: calc(8px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 10px; border-radius: 22px; background: var(--sheet); box-shadow: var(--float); font-weight: 600; text-decoration: none; }
 .hero .title { margin-top: -62px; padding: 0 var(--side); position: relative; }
 .hero h1 { font-size: clamp(38px, 12.5vw, 58px); line-height: 0.98; letter-spacing: -0.025em; }
 .hero .first { margin-top: 12px; font: 400 21px/1.34 var(--serif); text-wrap: pretty; }
@@ -131,7 +131,7 @@
 .card-sheet h2 { margin-top: 6px; font-size: 36px; line-height: 1.04; }
 .card-sheet .q { margin-top: 8px; font: 400 20px/1.34 var(--serif); }
 .card-sheet .links { align-items: center; gap: 8px 22px; }
-.shut { position: absolute; right: 14px; top: 14px; }
+.shut { position: absolute; right: 16px; top: 14px; }
 .pager { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--side) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--sheet) 34%); color: var(--soft); font-variant-numeric: tabular-nums; }
 .pager .round { background: color-mix(in srgb, var(--btn) 13%, var(--sheet)); box-shadow: none; }
 .pager .round:disabled { opacity: 0.35; cursor: default; }
@@ -154,7 +154,7 @@
 .missed-tap { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--bad); color: var(--sheet); animation: pop 0.25s ease-out; }
 @keyframes pop { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); } }
 .number { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 2px solid var(--sheet); border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 16px; animation: pop 0.2s ease-out; }
-.number::after { content: ""; position: absolute; inset: -6px; }
+.number::after { content: ""; position: absolute; inset: -8px; }
 .label-it .choices { display: flex; flex-direction: column; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); }
 .label-it .opts { grid-template-columns: 1fr 1fr; }
 .label-it .opts button { min-height: 62px; }
@@ -241,4 +241,5 @@
   .label-it .opts { grid-template-columns: 1fr; }
   .label-it .choices > .text { align-self: flex-start; }
   .label-it .verdict h2 { font-size: 28px; }
+  .label-it footer { margin-top: 20px; }
 }

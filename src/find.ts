@@ -47,7 +47,7 @@ function build(): Entry[] {
   const add = (found: Found, text: string, base: number) => out.push({ found, name: plain(found.name), also: plain(ALSO[found.id] ?? ""), text: plain(text), base });
   for (const t of topics) add({ id: t.id, name: t.name, about: `Guide, ${cards.filter((c) => c.topic === t.id).length} cards`, kind: "topic", deck: t.deck }, t.short, 0.2);
   for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
-  for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", 0);
+  for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", -6.5); // things to learn come before things only drawn
   return out;
 }
 

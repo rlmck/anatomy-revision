@@ -234,7 +234,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
           {options.map((o, i) => {
             const state = !picked ? "" : o.id === card.id ? "is-right" : o.id === picked ? "is-wrong" : "is-other";
             return (
-              <button type="button" key={o.id} class={state} disabled={!!picked} onClick={() => app.pick(o.id)} data-id={o.id}>
+              <button type="button" key={o.id} class={state} disabled={!!picked} onClick={() => app.pick(o.id)}>
                 <kbd>{i + 1}</kbd>
                 <span>
                   {byTerm ? o.definition : o.term}

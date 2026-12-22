@@ -1,0 +1,58 @@
+import { expect } from "@playwright/test";
+import { answer, cards, EVENING, importOld, open, presser, progressFile, test } from "./helpers";
+
+// Everything else runs with motion off. These run with it on, as most people will have it.
+test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+for (const how of ["touch", "keyboard"] as const)
+  test(`a whole session with motion on, by ${how}`, async ({ page, hasTouch }) => {
+    await open(page);
+    await importOld(page, progressFile(cards.filter((c) => c.topic === "shoulder").slice(0, 6), EVENING - 86_400_000));
+    await page.getByRole("link", { name: "Today" }).click();
+    await expect(page.locator(".list")).toContainText("to label");
+    if (how === "touch") await page.getByRole("button", { name: "Start today's session" }).click();
+    else await page.keyboard.press("Enter");
+    await answer(page, presser(page, how, !!hasTouch));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
+  });
+
+test("quick fingers never lose a tap or a key while something is moving", async ({ page, hasTouch }) => {
+  await open(page);
+  await page.getByRole("link", { name: "Practise" }).click();
+  // Straight away, while the screen is still arriving.
+  const deck = page.getByRole("radio", { name: "Neuro" });
+  await deck.waitFor({ state: "attached" });
+  const box = (await deck.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await (hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  await expect(deck).toBeChecked();
+  await page.keyboard.press("c");
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press("Space");
+    await page.keyboard.press("2");
+  }
+  await expect(page.locator(".count")).toHaveText("6 of 12");
+});
+
+test("screens grow out of what was tapped, and nothing moves with reduced motion", async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    (window as unknown as { grew: string[] }).grew = [];
+    document.startViewTransition = ((f: () => void) => {
+      const named = [...document.querySelectorAll<HTMLElement>("[data-growable]")].filter((e) => e.style.viewTransitionName === "grow").length;
+      (window as unknown as { grew: string[] }).grew.push(String(named));
+      return start(f);
+    }) as typeof document.startViewTransition;
+  });
+  await open(page);
+  const grew = () => page.evaluate(() => (window as unknown as { grew: string[] }).grew);
+  await page.getByRole("link", { name: "Guides" }).click();
+  await page.locator(".cover").first().click();
+  await expect(page.locator(".page.guide h1")).toBeVisible();
+  expect((await grew()).at(-1)).toBe("1");
+  const n = (await grew()).length;
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  expect((await grew()).length).toBe(n);
+});

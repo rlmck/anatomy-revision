@@ -1,0 +1,207 @@
+import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+import { cards, EVENING, importOld, open, position, presser, progressFile, stored, test } from "./helpers";
+
+const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
+const topics = JSON.parse(readFileSync("content/topics.json", "utf8")).topics as { id: string; name: string }[];
+const ready = (page: Page) => expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+
+test("from the whole body to a region to a muscle, by tapping the body itself", async ({ page, hasTouch }) => {
+  await open(page);
+  await page.getByRole("link", { name: "Atlas" }).click();
+  await ready(page);
+  const at = async (name: string) => {
+    // The dot at the end of the word's line is on the part itself.
+    const i = await page.locator(".tag").evaluateAll((all, n) => all.findIndex((e) => e.textContent === n), name);
+    const circle = page.locator(".tags svg circle").nth(i);
+    // The view glides to its place, so wait until it's there.
+    let dot = (await circle.boundingBox())!;
+    for (let still = 0; still < 3; ) {
+      await page.waitForTimeout(80);
+      const now = (await circle.boundingBox())!;
+      still = now && Math.hypot(now.x - dot.x, now.y - dot.y) < 0.5 ? still + 1 : 0;
+      dot = now;
+    }
+    const [x, y] = [dot.x + dot.width / 2, dot.y + dot.height / 2];
+    await (hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  };
+  await at("Shoulder");
+  await expect(h1(page)).toHaveText("Shoulder");
+  await ready(page);
+  await expect(page.locator(".tag", { hasText: "Deltoid" })).toBeVisible();
+  await at("Deltoid");
+  await expect(h1(page)).toHaveText("Deltoid");
+  for (const [row, says] of [["Origin", "acromion"], ["Insertion", "humerus"], ["Action", "Abducts"], ["Nerve", "Axillary"]] as const) {
+    const button = page.locator("button.row", { hasText: row });
+    await expect(button).toContainText(says);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+  }
+  await expect(page.locator(".tag", { hasText: "Axillary nerve" })).toBeVisible();
+  await page.getByRole("button", { name: "Show it on its own" }).click();
+  await page.goBack();
+  await expect(h1(page)).toHaveText("Shoulder");
+});
+
+test("layers peel back to the bones", async ({ page }) => {
+  await page.goto("./#/atlas/shoulder");
+  await ready(page);
+  await expect(page.locator(".tag", { hasText: "Subscapularis" })).toHaveCount(0);
+  await page.getByRole("radio", { name: "Bones" }).check({ force: true });
+  await expect(page.locator(".tag", { hasText: "Humerus" })).toBeVisible();
+  await expect(page.locator(".tag", { hasText: "Deltoid" })).toHaveCount(0);
+});
+
+test("the atlas works by keyboard", async ({ page }) => {
+  await page.goto("./#/atlas/heart");
+  await ready(page);
+  await page.locator("button.tag").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Back to heart" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(h1(page)).toHaveText("Heart");
+});
+
+test("search finds a muscle by a slip of the thumb and opens it", async ({ page }) => {
+  await open(page);
+  await page.keyboard.press("/");
+  const box = page.getByRole("combobox");
+  await expect(box).toBeFocused();
+  await box.fill("infraspinatis");
+  await expect(page.getByRole("option").first()).toContainText("Infraspinatus");
+  await page.keyboard.press("Enter");
+  await expect(h1(page)).toHaveText("Infraspinatus");
+  await page.getByRole("button", { name: /^Search/ }).filter({ visible: true }).first().click();
+  await box.fill("zzzz");
+  await expect(page.getByText("Nothing matches")).toBeVisible();
+  await box.fill("blood pressure");
+  await page.getByRole("option").first().click();
+  await expect(page.locator(".page.guide h1")).toHaveText("Cardiac cycle and blood pressure");
+});
+
+test("every topic has a guide that fits, with every picture there", async ({ page }) => {
+  await open(page);
+  const missing: string[] = [];
+  page.on("response", (r) => r.status() >= 400 && missing.push(r.url()));
+  for (const t of topics) {
+    await page.goto(`./#/guide/${t.id}`);
+    await expect(h1(page)).toHaveText(t.name);
+    for (const name of ["The big picture", "The parts to know", "How they work together", "Why it matters to a physio", "Easily mixed up", "Your progress"]) await expect(page.getByRole("heading", { name, exact: true })).toBeAttached();
+    // Every step has something to look at.
+    const steps = page.locator(".stepper li button");
+    for (let i = 0; i < (await steps.count()); i++) {
+      await steps.nth(i).click();
+      await expect(page.locator(".stepper .frame :is(img, svg)").first(), `${t.id} step ${i + 1}`).toBeVisible();
+    }
+    expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), t.id).toBeLessThanOrEqual(0);
+    await expect(page.locator(".tile")).toHaveCount(cards.filter((c) => c.topic === t.id).length);
+  }
+  expect(missing).toEqual([]);
+});
+
+test("a card opens over its guide, and its neighbours follow", async ({ page }) => {
+  await page.goto("./#/guide/shoulder");
+  await page.locator(".tile", { hasText: "Subscapularis" }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("heading", { level: 2 })).toHaveText("Subscapularis");
+  await page.keyboard.press("ArrowRight");
+  await expect(sheet.getByRole("heading", { level: 2 })).toHaveText("Deltoid");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await expect(h1(page)).toHaveText("Shoulder");
+});
+
+for (const how of ["touch", "keyboard"] as const)
+  test(`a round of Label it by ${how}, with nothing on screen that gives an answer away`, async ({ page, hasTouch }) => {
+    await page.goto("./#/guide/shoulder");
+    await expect(h1(page)).toHaveText("Shoulder");
+    if (how === "touch") await page.getByRole("button", { name: /^Label it/ }).click();
+    else await page.keyboard.press("l");
+    const press = presser(page, how, !!hasTouch);
+    const [, total] = await position(page);
+    expect(total).toBeGreaterThan(8);
+    const kinds = new Set<string>();
+    for (let n = 1; n <= total; n++) {
+      await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
+      const tap = (await page.locator(".by-tap").count()) > 0;
+      kinds.add(tap ? "tap" : "name");
+      await expect(page.locator(".label-it canvas")).toBeVisible();
+      const before = await page.locator(".label-it").evaluate((e) => {
+        const c = e.cloneNode(true) as HTMLElement;
+        c.querySelector(".opts")?.remove();
+        return c.outerHTML.toLowerCase();
+      });
+      if (tap) {
+        await press("numbers");
+        await press("spot");
+      } else {
+        const names = await page.locator(".opts button > span").allTextContents();
+        expect(names).toHaveLength(4);
+        // The page around the choices says none of them, not even in a label or an address.
+        for (const name of names) {
+          expect(before).not.toContain(name.toLowerCase());
+          expect(before).not.toContain(name.toLowerCase().replace(/ /g, "-"));
+        }
+        await press("option");
+      }
+      await expect(page.locator(".verdict h2")).toBeVisible();
+      await press("next");
+    }
+    expect(kinds).toEqual(new Set(["tap", "name"]));
+    await expect(h1(page)).toHaveText(new RegExp(`^\\d+ of ${total} right$`));
+    expect((await stored(page)).cards.length).toBeGreaterThan(5);
+  });
+
+test("tapping the named part on the picture is right, and tapping another says what it was", async ({ page, hasTouch }) => {
+  const GROUPS: Record<string, string[]> = {
+    "msk:quadriceps": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"],
+    "msk:hamstrings": ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"],
+    "msk:hip-adductors": ["s:adductor-longus", "s:adductor-brevis", "s:adductor-magnus", "s:pectineus", "s:gracilis"],
+    "msk:iliopsoas": ["s:iliacus", "s:psoas-major"],
+  };
+  const plates = JSON.parse(readFileSync("src/plates.json", "utf8")) as Record<string, { targets?: Record<string, [number, number]> }>;
+  await page.goto("./#/guide/hip");
+  await expect(h1(page)).toHaveText("Hip and thigh");
+  await page.keyboard.press("l");
+  const [, total] = await position(page);
+  let right = 0;
+  let wrong = 0;
+  for (let n = 1; n <= total; n++) {
+    await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
+    if (await page.locator(".by-tap").count()) {
+      const saved = () => page.evaluate(() => new Promise<{ pos: number; steps: { id: string; scene: string }[] }>((done) => {
+        const req = indexedDB.open("anatomy-revision");
+        req.onsuccess = () => {
+          const get = req.result.transaction("kv").objectStore("kv").get("practice");
+          get.onsuccess = () => (req.result.close(), done(get.result));
+        };
+      }));
+      await expect.poll(async () => (await saved()).pos).toBe(n - 1);
+      const step = (await saved()).steps[n - 1]!;
+      const targets = plates[step.scene]!.targets!;
+      const others = Object.keys(targets).filter((id) => id.startsWith("msk:") && id !== step.id && id !== "msk:hip-bone");
+      const miss = wrong === 0 && right > 0;
+      // Some cards cover several muscles, and any of them is right.
+      const here = step.id in targets ? step.id : GROUPS[step.id]!.find((part) => part in targets)!;
+      const other = others.find((id) => id !== here && !GROUPS[step.id]?.includes(id))!;
+      const [x, y] = targets[miss ? other : here]!;
+      const box = (await page.locator(".label-it .canvas").boundingBox())!;
+      const [px, py] = [box.x + x * box.width, box.y + y * box.height];
+      await (hasTouch ? page.touchscreen.tap(px, py) : page.mouse.click(px, py));
+      await expect(page.locator(".verdict h2")).toHaveText(miss ? /^(That's the|Correct)/ : "Correct");
+      miss ? wrong++ : right++;
+    } else await page.keyboard.press("1");
+    await page.keyboard.press("Enter");
+  }
+  expect(right).toBeGreaterThan(1);
+});
+
+test("Label it joins the daily session once some of its parts have been met", async ({ page }) => {
+  await open(page);
+  const met = cards.filter((c) => c.topic === "shoulder").slice(0, 8);
+  await importOld(page, progressFile(met, EVENING - 86_400_000));
+  await page.getByRole("link", { name: "Today" }).click();
+  await expect(page.locator(".list")).toContainText("4 to label");
+  await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
+  await expect(page.locator(".list")).not.toContainText("to label");
+});

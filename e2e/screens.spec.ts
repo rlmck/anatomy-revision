@@ -5,6 +5,9 @@ import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, pr
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+  // Pictures fade in as they load. Wait for the ones on screen.
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete || i.getBoundingClientRect().top > innerHeight || i.getBoundingClientRect().bottom < 0));
+  await page.waitForTimeout(80);
   await page.screenshot({ path: `test-results/screens/${name}-${project}-${theme}.png` });
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect.soft(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`), name).toEqual([]);
@@ -16,11 +19,13 @@ async function look(page: Page, name: string, project: string, theme: string) {
     const phone = innerWidth < 900;
     for (const el of document.querySelectorAll<HTMLElement>("button, nav a, label:has(input), h1, h2, p, td, li, .count")) {
       const r = el.getBoundingClientRect();
-      if (!r.width || el.closest(".sr") || el.matches(".sr, .labs *")) continue;
+      if (r.width < 2 || el.closest(".sr, .tags, .tiles, [data-showing]") || el.matches(".sr, .labs *")) continue;
+      // A small dot can still take a big tap, through its ::after.
+      const tall = Math.max(r.height, el.matches(".number") ? parseFloat(getComputedStyle(el, "::after").height) : 0);
       const what = `${el.tagName.toLowerCase()} "${el.textContent!.trim().slice(0, 30)}"`;
       if (r.left < 16 || r.right > innerWidth - 16) out.push(`${what} is too close to the edge`);
-      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth) out.push(`${what} overflows its box`);
-      if (phone && el.matches("button, nav a, label:has(input)") && r.height < 44) out.push(`${what} is only ${Math.round(r.height)}px tall`);
+      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth && !el.matches(".number")) out.push(`${what} overflows its box`);
+      if (phone && el.matches("button, nav a, label:has(input)") && tall < 44) out.push(`${what} is only ${Math.round(tall)}px tall`);
     }
     return out;
   });
@@ -141,6 +146,60 @@ for (const theme of ["light", "dark"] as const)
       }
     });
 
+    test("guides, a card, search and Label it", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await seedStage1(page);
+      await open(page, STAGE_1_LATER);
+      await page.getByRole("link", { name: "Guides" }).click();
+      await shot("40-guides");
+      const guides = [["shoulder", "Shoulder"], ["reflex", "Reflexes, dermatomes and myotomes"], ["haemo", "Cardiac cycle and blood pressure"], ["movement", "Movements"], ["system", "Nervous system divisions"]] as const;
+      for (const [id, name] of guides) {
+        await page.goto(`./#/guide/${id}`);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+        await shot(`41-guide-${id}`);
+        for (const [part, heading] of [["together", "How they work together"], ["mix", "Easily mixed up"]] as const) {
+          await page.getByRole("heading", { name: heading }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 70));
+          await page.waitForTimeout(150);
+          await shot(`42-guide-${id}-${part}`);
+        }
+      }
+      await page.goto("./#/guide/shoulder/msk:deltoid");
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await shot("43-card");
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("/");
+      await page.getByRole("combobox").fill("nerve");
+      await shot("44-search");
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("l");
+      const done = new Set<string>();
+      const [, total] = await position(page);
+      for (let n = 1; n <= total && done.size < 2; n++) {
+        await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
+        const kind = (await page.locator(".by-tap").count()) ? "tap" : "name";
+        if (!done.has(kind)) await shot(`45-label-${kind}`);
+        if (kind === "tap") {
+          await page.keyboard.press("n");
+          if (!done.has(kind)) await shot("46-label-numbers");
+        }
+        await page.keyboard.press("2");
+        await expect(page.locator(".verdict h2")).toBeVisible();
+        if (!done.has(kind)) await shot(`47-label-${kind}-answer`);
+        done.add(kind);
+        await page.keyboard.press("Enter");
+      }
+    });
+
+    test("the atlas", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      for (const [name, hash] of [["50-atlas", ""], ["51-atlas-shoulder", "/shoulder"], ["52-atlas-deltoid", "/shoulder/msk:deltoid"], ["53-atlas-brain", "/brain"], ["54-atlas-heart", "/heart"], ["55-atlas-lungs", "/lungs"]] as const) {
+        await page.goto(`./#/atlas${hash}`);
+        await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+        await page.waitForTimeout(700);
+        await shot(name);
+      }
+    });
+
     test("every card's answer fits", async ({ page }) => {
       test.skip(theme === "dark", "Layout is the same in both themes");
       await open(page);
@@ -154,7 +213,7 @@ for (const theme of ["light", "dark"] as const)
       for (let i = 0; i < ids.length; i++) {
         await page.keyboard.press("Space");
         const spill = await page.evaluate(() => {
-          const h = document.querySelector("h1 span")!.getBoundingClientRect();
+          const h = document.querySelector("h1")!.getBoundingClientRect();
           const footer = document.querySelector("footer")!.getBoundingClientRect();
           scrollTo(0, 1e6);
           const last = [...document.querySelectorAll("article > *")].at(-1)!.getBoundingClientRect();

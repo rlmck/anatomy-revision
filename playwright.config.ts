@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const common = { browserName: "chromium" as const, baseURL: "http://localhost:4179/anatomy-revision/", locale: "en-GB", timezoneId: "Europe/London" };
+// Most tests are about what happens, not how it moves, so they run with motion off. e2e/motion.spec.ts turns it on.
+const common = { browserName: "chromium" as const, baseURL: "http://localhost:4179/anatomy-revision/", locale: "en-GB", timezoneId: "Europe/London", contextOptions: { reducedMotion: "reduce" as const } };
 
 export default defineConfig({
   testDir: "e2e",

@@ -1,5 +1,5 @@
-import { expect } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { answer, cards, colourIn, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
   await page.goto("./#/about");
@@ -14,7 +14,7 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await page.getByRole("link", { name: "Today" }).click();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");
-  await expect(page.locator(".answer .art svg")).toBeVisible();
+  await expect.poll(() => page.locator(".answer .art img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(300);
   await page.keyboard.press("2");
   await answer(page, presser(page, "keyboard", false));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
@@ -22,13 +22,51 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
 
   await page.getByRole("link", { name: "Progress" }).click();
-  await expect(page.locator(".organ")).toHaveCount(3);
+  await expect.poll(() => page.locator(".organs img").evaluateAll((l) => l.filter((i) => (i as HTMLImageElement).naturalWidth > 100).length)).toBe(3);
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save to a file" }).click()]);
   expect(file.suggestedFilename()).toMatch(/^anatomy-progress-\d{4}-\d\d-\d\d\.json$/);
   await page.getByRole("link", { name: "Practise" }).click();
   await page.keyboard.press("q");
   await answer(page, presser(page, "keyboard", false));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d+ of 12 right$/);
+});
+
+/** Installed and running from the stored copy, as on every visit after the first. */
+async function installed(page: Page) {
+  await page.goto("./#/about");
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+}
+
+test.describe(() => {
+  test.use({ expected: /ERR_FAILED|ERR_INTERNET_DISCONNECTED/ });
+  test("guides and Label it work offline before the atlas has ever been opened", async ({ page, context }) => {
+  await installed(page);
+  await context.setOffline(true);
+  await page.goto("./#/guide/shoulder");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shoulder");
+  await page.keyboard.press("l");
+  await expect(page.locator(".label-it canvas")).toBeVisible();
+  await expect.poll(() => colourIn(page, ".label-it canvas")).toBeGreaterThan(30);
+  // Nobody has opened the atlas yet, so it says why it can't be shown and offers the pictures.
+  await page.goto("./#/atlas/shoulder");
+  await expect(page.getByRole("alert")).toContainText("needs a connection the first time");
+  });
+});
+
+test("the 3D body works offline once it has been opened", async ({ page, context }) => {
+  await installed(page);
+  await page.goto("./#/atlas");
+  await expect(page.locator(".stage.ready")).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open("atlas")).keys()).length), { timeout: 20_000 }).toBeGreaterThanOrEqual(6);
+  await context.setOffline(true);
+  await page.goto("./#/today");
+  await page.reload();
+  for (const place of ["shoulder", "brain", "heart", "lungs", "nerves", "vessels"]) {
+    await page.goto(`./#/atlas/${place}`);
+    await expect(page.locator(".stage.ready .tag").first()).toBeVisible({ timeout: 20_000 });
+  }
 });
 
 test("old progress comes in, and an app update keeps it", async ({ page, context, baseURL }) => {

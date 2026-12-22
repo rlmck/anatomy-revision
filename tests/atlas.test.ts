@@ -35,6 +35,8 @@ it("finds a structure or a card from a few letters, a slip or an everyday word",
   expect(first("infraspinatis")).toBe("msk:infraspinatus");
   expect(find("collarbone").slice(0, 3).map((x) => x.id)).toContain("msk:clavicle");
   expect(find("zzzz")).toEqual([]);
+  // What there is to learn comes before what is only drawn.
+  expect(find("nerve").slice(0, 8).every((x) => x.kind !== "part")).toBe(true);
 });
 
 it("keeps a belly on the bone it lies against", () => {

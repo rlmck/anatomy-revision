@@ -293,7 +293,12 @@ export function Atlas({ app }: { app: App }) {
   const title = card?.term ?? mark?.name ?? structure?.name ?? place?.name ?? "Atlas";
   const topic = card ? topicById.get(card.topic) : undefined;
   const moving = mode === "move" && !!move;
-  const choose = (m: Mode) => {
+  // Origin and insertion are shown together, so going from one to the other keeps them.
+  const row = useRef("");
+  const choose = (m: Mode, from = "") => {
+    const swapped = m === mode && from !== row.current;
+    row.current = from;
+    if (swapped) return;
     setMove(m === "move" ? (actions[0] ?? null) : null);
     setMode(mode === m ? "place" : m);
     if (mode === m) setMove(null);
@@ -448,12 +453,12 @@ export function Atlas({ app }: { app: App }) {
                 <ul class="rows">
                   {card.origin && (
                     <li>
-                      <Row name="Origin" text={card.origin} kind="origin" on={mode === "attach"} press={() => choose("attach")} />
+                      <Row name="Origin" text={card.origin} kind="origin" on={mode === "attach"} press={() => choose("attach", "origin")} />
                     </li>
                   )}
                   {card.insertion && (
                     <li>
-                      <Row name="Insertion" text={card.insertion} kind="insertion" on={mode === "attach"} press={() => choose("attach")} />
+                      <Row name="Insertion" text={card.insertion} kind="insertion" on={mode === "attach"} press={() => choose("attach", "insertion")} />
                     </li>
                   )}
                   {card.action && (

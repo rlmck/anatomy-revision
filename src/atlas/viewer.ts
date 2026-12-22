@@ -980,12 +980,18 @@ export class Viewer {
       last = e.timeStamp;
       down.set(e.pointerId, p);
     });
+    // Acted on at the click that follows, or the page could change in between and the click land on something new.
+    let tapped: Vector2 | null = null;
+    on("click", () => {
+      if (tapped) this.onTap(tapped.x, tapped.y);
+      tapped = null;
+    });
     const up = (e: PointerEvent) => {
       const p = down.get(e.pointerId);
       down.delete(e.pointerId);
       if (!p) return;
       if (e.timeStamp - last > 60) this.spin = { az: 0, el: 0 };
-      if (e.type === "pointerup" && moved < 7 && e.timeStamp - when < 600 && !down.size) this.onTap(p.x, p.y);
+      tapped = e.type === "pointerup" && moved < 7 && e.timeStamp - when < 600 && !down.size ? p : null;
       this.wake();
     };
     on("pointerup", up);

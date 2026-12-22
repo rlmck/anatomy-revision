@@ -114,7 +114,7 @@ legend { padding: 0; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: calc(4px + env(safe-area-inset-top)) var(--side) 0; }
 .top > a { display: flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
 .top strong { font: 600 22px var(--serif); }
-nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 0 var(--side) env(safe-area-inset-bottom); background: var(--sheet); border-top: 1px solid var(--rule); }
+nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 16px env(safe-area-inset-bottom); background: var(--sheet); border-top: 1px solid var(--rule); }
 nav a { display: flex; align-items: center; min-height: 56px; padding: 0 24px; color: var(--soft); text-decoration: none; }
 nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight: 700; }
 

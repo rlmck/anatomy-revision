@@ -8,14 +8,16 @@ export const DAY = 86_400_000;
 export const EVENING = new Date("2026-12-23T19:00:00Z").getTime();
 
 /** Every test fails if the page logs an error, whatever else it was checking. */
-export const test = base.extend<{ quiet: void }>({
+export const test = base.extend<{ quiet: void; expected: RegExp | undefined }>({
+  /** An error the test sets out to cause. */
+  expected: [undefined, { option: true }],
   quiet: [
-    async ({ page }, use) => {
+    async ({ page, expected }, use) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       await use();
-      expect(errors).toEqual([]);
+      expect(errors.filter((e) => !expected?.test(e))).toEqual([]);
     },
     { auto: true },
   ],
@@ -105,20 +107,22 @@ export const progressFile = (list: { id: string }[], at: number, change: Record<
     flags: [],
   });
 
-type Press = (name: "show" | "knew" | "missed" | "next" | "option") => Promise<void>;
+type Press = (name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>;
 
 /** Answers by touch or by keyboard, using only that. */
 export function presser(page: Page, how: "touch" | "keyboard", hasTouch: boolean): Press {
   if (how === "keyboard") {
-    const keys = { show: "Space", knew: "2", missed: "1", next: "Enter", option: "2" };
+    const keys = { show: "Space", knew: "2", missed: "1", next: "Enter", option: "2", numbers: "n", spot: "2" };
     return (name) => page.keyboard.press(keys[name]);
   }
   const find = {
     show: page.getByRole("button", { name: "Show answer" }),
     knew: page.getByRole("button", { name: "Knew it" }),
     missed: page.getByRole("button", { name: "Didn't know" }),
-    next: page.getByRole("button", { name: /Next question|Finish/ }),
+    next: page.getByRole("button", { name: /^(Next|Finish)/ }),
     option: page.locator(".opts button").nth(1),
+    numbers: page.getByRole("button", { name: "Choose by number" }),
+    spot: page.getByRole("button", { name: "Spot 2", exact: true }),
   };
   return (name) => (hasTouch ? find[name].tap() : find[name].click());
 }
@@ -128,7 +132,14 @@ export async function answer(page: Page, press: Press, stopAt = Infinity) {
   for (;;) {
     const [n, total] = await position(page);
     if (n >= stopAt) return;
-    if (await page.locator(".quiz").count()) {
+    if (await page.locator(".label-it").count()) {
+      if (await page.locator(".by-tap").count()) {
+        await press("numbers");
+        await press("spot");
+      } else await press("option");
+      await expect(page.locator(".verdict h2")).toBeVisible();
+      await press("next");
+    } else if (await page.locator(".quiz").count()) {
       await press("option");
       await expect(page.locator(".verdict h2")).toBeVisible();
       await press("next");
@@ -141,3 +152,17 @@ export async function answer(page: Page, press: Press, stopAt = Infinity) {
     await expect(page.locator(".count")).toHaveText(new RegExp(`^${n + 1} of`));
   }
 }
+
+/** How much colour is in a painted picture, from 0 for a grey one. */
+export const colourIn = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((c) => {
+    const { width, height } = c as HTMLCanvasElement;
+    const d = (c as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, width, height).data;
+    let [sum, n] = [0, 0];
+    for (let i = 0; i < d.length; i += 16)
+      if (d[i + 3]! > 30) {
+        sum += Math.max(d[i]!, d[i + 1]!, d[i + 2]!) - Math.min(d[i]!, d[i + 1]!, d[i + 2]!);
+        n++;
+      }
+    return n ? sum / n : 0;
+  });

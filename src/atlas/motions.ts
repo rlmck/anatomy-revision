@@ -24,7 +24,7 @@ const RAISE = { view: behind, from: {}, to: raise, ends: ["Arm down", "Arm raise
 export const MOTIONS: Record<string, Motion> = {
   "raise-1": { ...RAISE, pull: ["msk:deltoid", "msk:supraspinatus"] },
   "raise-2": { ...RAISE, pull: ["msk:supraspinatus", "msk:infraspinatus", "msk:teres-minor", "msk:subscapularis"] },
-  "raise-3": { ...RAISE, view: V([-0.15, 1.34, -0.03], 0.27, 214), pull: ["msk:trapezius", "msk:serratus-anterior"] },
+  "raise-3": { ...RAISE, view: V([-0.15, 1.34, -0.03], 0.27, 214), pull: ["msk:serratus-anterior"] },
   flexion: { view: V([-0.2, 1.17, 0.06], 0.31, -68), from: {}, to: { elbow: -120 }, ends: ["Extension", "Flexion"], cards: ["found:extension", "found:flexion"] },
   abduction: { view: V([-0.24, 1.27, 0], 0.4), from: { shoulderZ: 0 }, to: { shoulderZ: -75 }, ends: ["Adduction", "Abduction"], cards: ["found:adduction", "found:abduction"] },
   rotation: { view: V([-0.16, 1.22, 0.08], 0.32, -18, 34), from: { elbow: -90, shoulderY: 55 }, to: { elbow: -90, shoulderY: -50 }, ends: ["Medial rotation", "Lateral rotation"], cards: ["found:medial-rotation", "found:lateral-rotation"] },

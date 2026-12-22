@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, core, DAY, EVENING, importOld, open, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, test } from "./helpers";
+import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const go = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).click();
@@ -178,31 +178,35 @@ test("another round of a quiz keeps the same choices", async ({ page }) => {
   expect(seen.every((c) => c.deck === "neuro")).toBe(true);
 });
 
-test("a part of the body leads to practice on it", async ({ page }) => {
+test("a part of the body opens its guide, and practice starts from there", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: /^Arm and hand/ }).click();
-  await expect(h1(page)).toHaveText("Practise");
-  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(2);
-  await expect(page.getByRole("status")).toContainText("Arm and hand");
+  await page.getByRole("button", { name: /^Knee/ }).click();
+  await expect(h1(page)).toHaveText("Knee");
+  await page.getByRole("button", { name: "Flashcards" }).click();
+  await expect(page.locator(".where")).toContainText("New card");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".resume")).toContainText("Knee, 1 of 11");
   await go(page, "Progress");
-  await page.getByRole("button", { name: /^Lungs/ }).click();
-  await expect(page.getByRole("status")).toContainText("Lungs");
+  await page.getByRole("button", { name: /^Brain/ }).click();
+  await expect(h1(page)).toHaveText("Brain");
 });
 
 test("the map fills in as cards are met and learnt", async ({ page }) => {
   await open(page);
-  const colour = (sel: string) => page.locator(sel).first().evaluate((e) => (e as SVGElement).style.fill);
   await go(page, "Progress");
-  expect(await colour('[data-part="frontal"]')).toBe("var(--nerve-rest)");
-  await importOld(page, progressFile([{ id: "neuro:frontal-lobe" }, { id: "msk:deltoid" }, { id: "cardio:left-ventricle" }], EVENING, { recallDays: 1 }));
-  expect(await colour('[data-part="frontal"]')).toBe("var(--nerve-met)");
-  expect(await colour('[data-part="ventricles-left"]')).toBe("var(--artery-met)");
-  expect(await colour('[data-part="ventricles"]')).toBe("var(--vein-rest)");
-  expect(await colour('.map [data-shape="156"]')).toBe("var(--muscle-met)");
-  await importOld(page, progressFile([{ id: "neuro:frontal-lobe" }, { id: "msk:deltoid" }], EVENING, { last: EVENING - 1000 }));
-  expect(await colour('[data-part="frontal"]')).toBe("var(--nerve)");
-  expect(await colour('.map [data-shape="156"]')).toBe("var(--muscle)");
-  await expect(h1(page)).toHaveText(`2 of ${core.length} core cards learnt`);
+  const body = '.figure[data-view="front"] canvas';
+  await expect(page.locator(body)).toBeVisible();
+  await page.waitForTimeout(400);
+  const pale = await colourIn(page, body);
+  const front = core.filter((c) => c.topic === "hip" || c.topic === "shoulder" || c.topic === "trunk");
+  await importOld(page, progressFile(front, EVENING, { recallDays: 1 }));
+  await expect.poll(() => colourIn(page, body)).toBeGreaterThan(pale + 5);
+  await page.waitForTimeout(300);
+  const met = await colourIn(page, body);
+  await importOld(page, progressFile(front, EVENING, { last: EVENING - 1000 }));
+  await expect.poll(() => colourIn(page, body)).toBeGreaterThan(met + 5);
+  await expect(page.locator('.lab[data-region="Shoulder"]')).toContainText(/^Shoulder(\d+) of \1/);
+  await expect(h1(page)).toHaveText(`${front.length} of ${core.length} core cards learnt`);
 });
 
 test("weak spots and flagged cards can be practised, and say so when there are none", async ({ page }) => {

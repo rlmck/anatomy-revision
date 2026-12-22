@@ -3,26 +3,55 @@ import { flushSync } from "preact/compat";
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 export const reduced = () => still.matches;
 
+/** What a movement has put off for a moment. Pressing a key does it straight away, so quick fingers never lose one. */
+let putOff: (() => void) | null = null;
+let moving: ViewTransition | null = null;
+export const settle = () => putOff?.();
+
+// While one screen turns into another, the browser covers the page with a picture of it, and a tap would land on that.
+// So a tap ends the movement and is then passed on to whatever is really there.
+addEventListener("keydown", settle, true);
+addEventListener("pointerdown", () => moving?.skipTransition(), true);
+addEventListener(
+  "click",
+  (e) => {
+    if (e.target !== document.documentElement || !e.isTrusted) return;
+    const tap = () => document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("a, button, label, input, summary, [role=button]")?.click();
+    if (moving) void moving.finished.then(tap);
+    else tap();
+  },
+  true,
+);
+
 /**
  * Changes what's on screen with one flowing movement. The thing that was tapped, `from`, turns into the part of the
  * new screen marked data-grow. The browser takes a picture of the old screen and moves between the two, so nothing
  * has to be drawn twice. Where that isn't supported, or motion is turned down, the change is instant.
  */
 export function change(update: () => void, from?: Element | null, kind = "") {
-  const now = () => flushSync(update);
+  let done = false;
+  const now = () => {
+    if (done) return;
+    done = true;
+    if (putOff === now) putOff = null;
+    flushSync(update);
+  };
+  settle();
   if (still.matches || !document.startViewTransition || document.visibilityState !== "visible") return now();
   const grown = from?.matches("[data-growable]") ? from : from?.querySelector("[data-growable]");
   document.querySelectorAll<HTMLElement>("[data-grow]").forEach((e) => (e.style.viewTransitionName = grown ? "none" : ""));
   if (grown instanceof HTMLElement || grown instanceof SVGElement) grown.style.viewTransitionName = "grow";
   document.documentElement.dataset.move = kind;
-  const t = document.startViewTransition(() => {
+  putOff = now;
+  const t = (moving = document.startViewTransition(() => {
     now();
     if (grown instanceof HTMLElement || grown instanceof SVGElement) grown.style.viewTransitionName = "";
-  });
+  }));
   // A second tap cuts the first movement short, which isn't an error.
   t.ready.catch(() => {});
   t.updateCallbackDone.catch((e: unknown) => console.error(e));
   void t.finished.finally(() => {
+    if (moving === t) moving = null;
     if (document.documentElement.dataset.move === kind) delete document.documentElement.dataset.move;
   });
 }
@@ -33,14 +62,17 @@ const SWIFT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 export function flip(card: HTMLElement | null, update: () => void) {
   if (!card || reduced()) return update();
   const first = card.animate([{ transform: "perspective(1400px) rotateY(0)" }, { transform: "perspective(1400px) rotateY(-90deg) scale(0.96)" }], { duration: 130, easing: "ease-in", fill: "forwards" });
+  settle();
   let done = false;
   const turn = () => {
     if (done) return;
     done = true;
+    if (putOff === turn) putOff = null;
     flushSync(update);
     first.cancel();
     card.animate([{ transform: "perspective(1400px) rotateY(90deg) scale(0.96)" }, { transform: "perspective(1400px) rotateY(0)" }], { duration: 300, easing: SWIFT });
   };
+  putOff = turn;
   first.onfinish = turn;
   // Animations stop in a hidden tab, and the answer still has to arrive.
   setTimeout(turn, 260);
@@ -54,7 +86,10 @@ export function deal(card: HTMLElement | null, side: -1 | 1) {
   copy.inert = true;
   copy.setAttribute("aria-hidden", "true");
   copy.classList.add("dealt", side > 0 ? "knew" : "missed-it");
-  for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+  for (const e of copy.querySelectorAll("[id], [data-grow]")) {
+    e.removeAttribute("id");
+    e.removeAttribute("data-grow");
+  }
   Object.assign(copy.style, { position: "fixed", left: `${r.x}px`, top: `${r.y}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: "5", pointerEvents: "none" });
   document.body.append(copy);
   copy.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${side * 115}%, 4%) rotate(${side * 9}deg)`, opacity: 0.6 }], { duration: 340, easing: "cubic-bezier(0.4, 0, 0.7, 0.4)" }).onfinish = () => copy.remove();

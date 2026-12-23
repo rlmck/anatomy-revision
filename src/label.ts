@@ -20,6 +20,19 @@ export const SCENES: Record<string, { region: string; view: string }> = {
   t5: { region: "hip", view: "From the side" },
   t6: { region: "hip", view: "Bones, from the front" },
   t7: { region: "hip", view: "Bones, from behind" },
+  k1: { region: "knee", view: "From the front, just under the skin" },
+  k2: { region: "knee", view: "From behind, just under the skin" },
+  k3: { region: "knee", view: "Down to the bone, from the front" },
+  k4: { region: "knee", view: "Down to the bone, from behind" },
+  k5: { region: "knee", view: "From the outer side" },
+  k6: { region: "knee", view: "From the inner side" },
+  a1: { region: "ankle", view: "From the front, just under the skin" },
+  a2: { region: "ankle", view: "From behind, a little to the outer side" },
+  a3: { region: "ankle", view: "From the outer side" },
+  a4: { region: "ankle", view: "From behind, close to the bone" },
+  a5: { region: "ankle", view: "Down to the bone, from the outer side" },
+  a6: { region: "ankle", view: "Down to the bone, from the inner side" },
+  a7: { region: "ankle", view: "From underneath" },
 };
 
 /** Muscles with no card of their own that a card covers as a group. */
@@ -74,6 +87,9 @@ export function choices(id: string, scene: string, random: () => number): string
   return mix([id, ...wrong]);
 }
 
+/** Too thin to tap fairly with a finger. */
+export const THIN = new Set(["msk:mcl", "msk:lcl", "msk:atfl"]);
+
 /** Turns cards, most wanted first, into questions. It keeps to a few pictures so each can be looked at properly. */
 export function labelSteps(ids: readonly string[], most: number, random: () => number): Step[] {
   const wanted = ids.filter(canLabel).slice(0, most);
@@ -84,7 +100,7 @@ export function labelSteps(ids: readonly string[], most: number, random: () => n
     uses.set(best.scene, (uses.get(best.scene) ?? 0) + 1);
     const options = choices(id, best.scene, random);
     // A bump is too small to be fair to tap, and a pointer needs enough names to choose from.
-    const how = landmarkById.has(id) || (options.length === 4 && random() < 0.5) ? "name" : "tap";
+    const how = landmarkById.has(id) || THIN.has(id) || (options.length === 4 && random() < 0.5) ? "name" : "tap";
     return { kind: "label", id, side: "definition", scene: best.scene, how, ...(how === "name" && { options }) };
   });
   return steps.sort((a, b) => a.scene!.localeCompare(b.scene!));

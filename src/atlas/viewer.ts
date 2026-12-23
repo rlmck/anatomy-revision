@@ -111,7 +111,7 @@ const VERTEX = /* glsl */ `
     vec4 row = texelFetch(uTable, ivec2(piece, 0), 0) * 255.0;
     vTable = ivec3(row.xyz + 0.5);
     float seen = uGhosts > 0.5 ? vState.g : vState.r;
-    if (seen < 0.004 || (uHalf > 0.5 && uSide > 0.0 && float(piece) < uPairs)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    if (seen < 0.004 || (uHalf > 0.5 && (uHalf > 1.5 ? uSide < 0.0 : uSide > 0.0) && float(piece) < uPairs)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     vec3 p = uLo + aPos.xyz / 65535.0 * uSize;
     vec3 n = unfold(aAtt.xy);
     // A piece being peeled away lifts off as it goes.
@@ -380,14 +380,14 @@ export class Viewer {
     this.shared.uGlass!.value = 1;
   }
 
-  /** Takes away the nearer half of anything that comes in pairs, to show the inner surface of the other. */
   /** Moves both arms and legs together, for a body sitting or lying down. */
   both(on: boolean) {
     this.shared.uBoth!.value = on ? 1 : 0;
   }
 
-  halve(on: boolean) {
-    this.shared.uHalf!.value = on ? 1 : 0;
+  /** Takes away the nearer half of anything that comes in pairs, to show the inner surface of the other, or takes away the other. */
+  halve(on: boolean, other = false) {
+    this.shared.uHalf!.value = on ? (other ? 2 : 1) : 0;
     this.wake();
   }
 

@@ -28,6 +28,8 @@ const MOVED: Record<string, Pick<Landmark, "at" | "n">> = {
   "msk:pubis": { at: [-0.028, 0.85, 0.042], n: [0, 0.2, 0.98] },
   "msk:ischium": { at: [-0.066, 0.838, -0.042], n: [0, 0, -1] },
   "msk:ischial-tuberosity": { at: [-0.053, 0.808, -0.047], n: [0, -0.2, -0.98] },
+  // Where the patellar ligament ends, not beside it.
+  "msk:tibial-tuberosity": { at: [-0.0852, 0.384, 0.006], n: [-0.1, 0.1, 0.99] },
 };
 export const landmarks = (data.landmarks as unknown as Landmark[]).map((l) => ({ ...l, ...MOVED[l.id] }));
 export const structureById = new Map(structures.map((s) => [s.id, s]));

@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import { cards } from "../src/content";
 import { DAY } from "../src/dates";
-import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn } from "../src/label";
+import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn, THIN } from "../src/label";
+import { landmarkById } from "../src/atlas/structures";
 import { pictures } from "../src/Plate";
 import { buildRound, EVERYTHING } from "../src/practice";
 import { type Rec, review } from "../src/schedule";
@@ -19,13 +20,17 @@ it("can ask about most of the shoulder and the thigh", () => {
   const of = (topic: string) => all.filter((c) => c.topic === topic).length;
   expect(of("shoulder")).toBeGreaterThanOrEqual(11);
   expect(of("hip")).toBeGreaterThanOrEqual(9);
+  expect(of("knee")).toBeGreaterThanOrEqual(9);
+  expect(of("ankle")).toBeGreaterThanOrEqual(8);
 });
 
 it("shows every scene, with a map of what's where that has each thing asked about in it", () => {
   for (const scene of Object.keys(SCENES)) {
     const p = pictures[scene]!;
     expect(p.map).toBeTruthy();
-    expect(targetsIn(scene).length).toBeGreaterThan(3);
+    expect(targetsIn(scene).length).toBeGreaterThan(1);
+    // What can only be named always needs four names. Anything else can be tapped instead.
+    for (const t of targetsIn(scene)) if (THIN.has(t.id) || landmarkById.has(t.id)) expect(choices(t.id, scene, random()), `${t.id} in ${scene}`).toHaveLength(4);
     for (const t of targetsIn(scene)) if (!cards.find((c) => c.id === t.id)) throw new Error(t.id);
   }
 });
@@ -53,10 +58,10 @@ it("counts any one of a group as the group", () => {
 it("puts structures to label in a mixed session once some have been met, between the cards and the quiz", () => {
   const ids = all.slice(0, 8).map((c) => c.id);
   const s = buildSession(cards, met(ids), T, false, random());
-  expect(s.steps.map((x) => x.kind).join(" ")).toMatch(/^(review )+(new )+(label ){4}(quiz ?)+$/);
+  expect(s.steps.map((x) => x.kind).join(" ")).toMatch(/^(review )+(new )+(label ){3}(quiz ){4}game case$/);
   const chosen = chooseLabels(s, cards, met(ids), T, random());
   const asked = chosen.steps.filter((x) => x.kind === "label");
-  expect(asked).toHaveLength(4);
+  expect(asked).toHaveLength(3);
   for (const x of asked) {
     expect(ids).toContain(x.id);
     expect(targetOf(x.id, x.scene!)).toBeTruthy();

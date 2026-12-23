@@ -50,11 +50,14 @@ const ofPlace = (p: Place): View => ({ at: p.at, r: p.r, az: p.az, el: p.el ?? 0
 const DROP: Record<string, RegExp> = {
   // Flat tendon painted as muscle, or a part whose edge or name could fairly be argued with.
   l3: /oblique/, l6: /ribs/, l7: /ribs|glenoid-fossa/, t1: /oblique/, t2: /gluteus-medius/, t3: /ischium/, t4: /ischium/, t6: /acetabulum/, t7: /ischium/,
+  // A tendon or sheet on its way to somewhere else, which could as well be named for what's under it.
+  k1: /iliotibial|sartorius|gracilis|tuberosity/, k2: /iliotibial|vastus|gracilis/, k5: /rectus/, k6: /iliotibial|rectus|femur|tibia$/, a1: /iliotibial|rectus|sartorius|patella|tuberosity|malleolus|metatarsals/, a2: /iliotibial|femoris|semi|sartorius|fibula$|fibularis/, a3: /iliotibial|femoris|sartorius|tuberosity|fibula$|metatarsals|patella|achilles/, a4: /femur|menisc|cl$/, a5: /fibula$/, a6: /tibia$/, a7: /talus/,
 };
-const LABELS: { id: string; view: View; layer: number; clear?: string[]; look: Scene["look"] }[] = [];
-const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/) => {
+const LABELS: { id: string; view: View; layer: number; clear?: string[]; look: Scene["look"]; halve?: boolean }[] = [];
+/** `one` draws a single leg, and `under` leaves out whatever is centred above that height, for looking up at the sole. */
+const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/, { one = false, under = 9 } = {}) => {
   const plain = look({ ...base, place: placeById.get("shoulder")!, layer });
-  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, look: (s, role, pack) => (off.test(s.id) || /interosseous-membrane-of-forearm/.test(s.id) || (view.at[1] < 1 && s.at.body && Math.abs(s.at.body[0]) > 0.19) ? { solid: 0 } : plain(s, role, pack)) });
+  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, halve: one, look: (s, role, pack) => (off.test(s.id) || (s.at.body && s.at.body[1] > under) || /interosseous-membrane-of-forearm/.test(s.id) || (view.at[1] < 1 && s.at.body && Math.abs(s.at.body[0]) > 0.19) ? { solid: 0 } : plain(s, role, pack)) });
 };
 const SHOULDER: [number, number, number] = [-0.115, 1.335, -0.02];
 label("l1", { at: SHOULDER, r: 0.17, az: 180 }, 1);
@@ -71,6 +74,21 @@ label("t4", { at: [-0.095, 0.86, 0], r: 0.13, az: 180 }, 3);
 label("t5", { at: [-0.1, 0.75, 0], r: 0.27, az: -90 }, 1);
 label("t6", { at: [-0.08, 0.8, 0], r: 0.21, az: 0 }, 4);
 label("t7", { at: [-0.08, 0.84, 0], r: 0.17, az: 180 }, 4);
+const ONE = { one: true };
+const STRAPS = /capsule|retinaculum/;
+label("k1", { at: [-0.085, 0.475, 0], r: 0.16, az: 0 }, 1, STRAPS, ONE);
+label("k2", { at: [-0.085, 0.475, 0], r: 0.16, az: 180 }, 1, STRAPS, ONE);
+label("k3", { at: [-0.085, 0.435, 0], r: 0.075, az: 0 }, 4, STRAPS, ONE);
+label("k4", { at: [-0.085, 0.435, 0], r: 0.07, az: 180 }, 4, STRAPS, ONE);
+label("k5", { at: [-0.085, 0.475, 0], r: 0.16, az: -90 }, 1, STRAPS, ONE);
+label("k6", { at: [-0.085, 0.475, 0], r: 0.16, az: 90 }, 1, STRAPS, ONE);
+label("a1", { at: [-0.09, 0.22, 0.02], r: 0.23, az: -14 }, 1, STRAPS, ONE);
+label("a2", { at: [-0.085, 0.22, 0], r: 0.23, az: -142 }, 1, STRAPS, ONE);
+label("a3", { at: [-0.085, 0.22, 0.03], r: 0.23, az: -90 }, 1, STRAPS, ONE);
+label("a4", { at: [-0.085, 0.24, 0], r: 0.22, az: 180 }, 3, STRAPS, ONE);
+label("a5", { at: [-0.085, 0.06, 0.02], r: 0.108, az: -90 }, 4, STRAPS, ONE);
+label("a6", { at: [-0.085, 0.06, 0.02], r: 0.112, az: 90 }, 4, STRAPS, ONE);
+label("a7", { at: [-0.095, 0.02, 0.03], r: 0.13, az: 180, el: -80 }, 1, STRAPS, { one: true, under: 0.13 });
 
 /* ---------- covers and ideas ---------- */
 const bones = skeleton({});
@@ -251,7 +269,7 @@ export function scenes(): Scene[] {
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
   out.push(...ideas(), ...covers(), ...motions());
-  for (const l of LABELS) out.push(scene(l.id, l.view, { place: placeById.get("shoulder")!, layer: l.layer, ...(l.clear && { clear: l.clear }) }, { w: 640, h: 640, map: true, label: true, look: l.look }));
+  for (const l of LABELS) out.push(scene(l.id, l.view, { place: placeById.get("shoulder")!, layer: l.layer, ...(l.clear && { clear: l.clear }) }, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
 }
 
@@ -351,7 +369,7 @@ export async function shoot(ids: string[]) {
     v.renderer.setSize(s.w, s.h, false);
     v.view = { ...s.view };
     v.goal = { ...s.view };
-    v.halve(!!s.halve);
+    v.halve(!!s.halve, s.label);
     v.play([], null);
     v.setPose(s.pose ?? {});
     v.setLook(s.look, true);
@@ -373,7 +391,7 @@ export async function shoot(ids: string[]) {
       const seen = v.read(0, 0, s.w, s.h, 1);
       const at = (x: number, y: number) => (x < 0 || y < 0 || x >= s.w || y >= s.h ? null : v.who(seen, ((s.h - 1 - Math.floor(y)) * s.w + Math.floor(x)) * 4));
       const put = (key: string, x: number, y: number) => x > s.w * 0.04 && x < s.w * 0.96 && y > s.h * 0.04 && y < s.h * 0.96 && (targets[key] = [+(x / s.w).toFixed(4), +(y / s.h).toFixed(4)]);
-      for (const x of spots) if (x.size > 0.006 && !DROP[s.id]?.test(x.id)) put(x.id, x.x, x.y);
+      for (const x of spots) if (x.size > (x.id in { "msk:mcl": 1, "msk:lcl": 1, "msk:atfl": 1 } ? 0.0004 : 0.006) && !DROP[s.id]?.test(x.id)) put(x.id, x.x, x.y);
       const a = (s.view.az * Math.PI) / 180;
       for (const m of landmarks) {
         if (DROP[s.id]?.test(m.id)) continue;

@@ -8,6 +8,8 @@ Each of the 341 live cards was checked against its source by one reader and then
 
 The old "Axes" group had only three cards, so it's now part of "Planes and axes".
 
+No cards changed when the cases, games and Label it for the knee and ankle were added. One landmark on the 3D model did: the tibial tuberosity was marked too high and too far out, so it was moved to match Gray's plates.
+
 ## Body positions
 
 ### Anatomical position

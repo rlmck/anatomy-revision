@@ -18,7 +18,7 @@ const kinds = (s: Session) => ({ review: 0, new: 0, quiz: 0, ...Object.fromEntri
 
 it("opens with new cards in rank order and a quiz round on the first day", () => {
   const s = buildSession(make(300), new Map(), T, false, random());
-  expect(kinds(s)).toEqual({ review: 0, new: 17, quiz: 8 });
+  expect(kinds(s)).toEqual({ review: 0, new: 17, quiz: 4, game: 1, case: 1 });
   expect(s.steps.slice(0, 3).map((x) => x.id)).toEqual(["c:0", "c:1", "c:2"]);
 });
 
@@ -43,7 +43,7 @@ it("caps a pile of 200 waiting reviews, and gets through all of them over the fo
 it("puts reviews first, then new cards, then the quiz", () => {
   const cards = make(100);
   const s = buildSession(cards, started(cards.slice(0, 30), 9), T, false, random());
-  expect(s.steps.map((x) => x.kind).join(" ")).toMatch(/^(review )+(new )+(quiz ?)+$/);
+  expect(s.steps.map((x) => x.kind).join(" ")).toMatch(/^(review )+(new )+(quiz ){4}game case$/);
 });
 
 it("doesn't hand out the day's new cards twice", () => {
@@ -58,7 +58,7 @@ it("always has something to offer once a card has been met", () => {
   const s = buildSession(cards, started(cards, 1), T, false, random());
   expect(s.steps.length).toBeGreaterThan(8);
   const today = started(cards, 0);
-  expect(kinds(buildSession(cards, today, T + 1000, true, random()))).toEqual({ review: 0, new: 0, quiz: 8 });
+  expect(kinds(buildSession(cards, today, T + 1000, true, random()))).toEqual({ review: 0, new: 0, quiz: 4, game: 1, case: 1 });
 });
 
 it("brings missed cards straight back in the quiz", () => {
@@ -68,8 +68,8 @@ it("brings missed cards straight back in the quiz", () => {
   const recs = new Map(s.steps.filter((x) => x.kind === "new").map((x) => [x.id, review(undefined, x.id, true, T)]));
   const quiz = chooseQuiz(answered, cards, recs, T, random()).steps.filter((x) => x.kind === "quiz");
   const missed = answered.steps.filter((x) => x.right === false).map((x) => x.id);
-  expect(quiz.length).toBe(Math.min(8, recs.size));
-  for (const id of missed.slice(0, 8)) expect(quiz.map((q) => q.id)).toContain(id);
+  expect(quiz.length).toBe(Math.min(4, recs.size));
+  for (const id of missed.slice(0, 4)) expect(quiz.map((q) => q.id)).toContain(id);
   for (const q of quiz) expect(new Set(q.options).size).toBe(4);
 });
 
@@ -95,10 +95,10 @@ it("changes how the rest of a session is asked, and keeps what's done", () => {
   const quiz = changeMode(part, "quiz", cards, random());
   expect(quiz.steps.slice(0, 5)).toEqual(part.steps.slice(0, 5));
   expect(quiz.steps.slice(5).every(isQuiz)).toBe(true);
-  expect(quiz.steps.map((x) => x.id)).toEqual(s.steps.filter((x) => x.kind !== "quiz").map((x) => x.id));
+  expect(quiz.steps.map((x) => x.id)).toEqual(s.steps.filter((x) => x.id).map((x) => x.id));
   const back = changeMode(quiz, "mixed", cards, random());
   expect(kinds(back)).toEqual(kinds(s));
-  expect(back.steps.filter((x) => x.kind !== "quiz").some(isQuiz)).toBe(false);
+  expect(back.steps.filter((x) => x.id).some(isQuiz)).toBe(false);
 });
 
 it("can leave the quiz round for flashcards halfway through it", () => {

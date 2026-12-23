@@ -1,0 +1,520 @@
+[
+  {
+    "id": "case:shoulder-fall",
+    "deck": "msk",
+    "title": "The rugby tackle",
+    "who": "Sam, 22, plays rugby at weekends",
+    "story": "You're the physio at Sam's rugby club. Sam fell onto an outstretched arm in yesterday's match and the left shoulder came out forwards. It was put back in at hospital, and the X-ray shows no broken bones. Sam comes to see you in a sling and mentions that the skin over the outer shoulder feels numb.",
+    "pic": "topic-shoulder",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Why is it this joint that comes out more than any other?",
+        "options": [
+          { "t": "The ball is held by only one ligament", "why": "It has a capsule, thickened in places into several ligaments, and four rotator cuff muscles around it." },
+          { "t": "The socket is shallow, so the ball isn't held deeply", "ok": true, "why": "The glenoid fossa is a shallow socket. That gives the shoulder its reach and costs it stability." },
+          { "t": "It's a hinge, so it can't cope with twisting", "why": "The elbow is a hinge. The shoulder is a ball-and-socket joint and moves in every plane." }
+        ],
+        "short": "Glenohumeral joint",
+        "say": "The glenohumeral joint is the most mobile joint in the body, and the most often dislocated. It usually goes forwards, as Sam's did.",
+        "pic": "msk:glenohumeral-joint",
+        "card": "msk:glenohumeral-joint",
+        "from": ["msk:glenohumeral-joint", "msk:glenoid-fossa", "msk:joint-capsule", "msk:rotator-cuff", "msk:hinge-joint", "msk:ball-and-socket-joint"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "Numb skin over the outer shoulder makes you worry about one nerve. Which?",
+        "options": [
+          { "t": "Radial nerve", "why": "It's at risk when the shaft of the humerus breaks, and it would show as wrist drop." },
+          { "t": "Musculocutaneous nerve", "why": "It gives feeling to the outer forearm, not the outer shoulder." },
+          { "t": "Median nerve", "why": "Trouble here shows in the hand, such as the numb thumb and fingers of carpal tunnel syndrome." },
+          { "t": "Axillary nerve", "ok": true, "why": "It wraps round the neck of the humerus, so a dislocation can stretch it." }
+        ],
+        "short": "Axillary nerve",
+        "say": "The axillary nerve wraps round the neck of the humerus near the armpit. When the head of the humerus is forced out, the nerve can be injured with it.",
+        "pic": "neuro:axillary-nerve",
+        "card": "neuro:axillary-nerve",
+        "from": ["neuro:axillary-nerve", "found:axillary", "msk:humerus", "neuro:radial-nerve", "neuro:musculocutaneous-nerve", "msk:carpal-tunnel"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/"]
+      },
+      {
+        "h": "Which muscle",
+        "q": "Tap the muscle that this nerve supplies and that you'd most like to test.",
+        "tap": { "scene": "l5", "id": "msk:deltoid" },
+        "short": "Deltoid",
+        "say": "The axillary nerve supplies deltoid and teres minor. Deltoid is the big one, and it's easy to feel working under your hand.",
+        "card": "msk:deltoid",
+        "from": ["neuro:axillary-nerve", "msk:deltoid", "msk:teres-minor"]
+      },
+      {
+        "h": "What you'd find",
+        "more": "You leave Sam's arm resting at the side. You ask for a very gentle push into your hand, with no movement, and stop if it hurts.",
+        "q": "If the nerve is injured, which push is weak?",
+        "options": [
+          { "t": "Outwards, away from the body", "ok": true, "why": "Abducting the arm is deltoid's main job." },
+          { "t": "Inwards, against the body", "why": "Pectoralis major and latissimus dorsi pull the arm in, and other nerves supply them." },
+          { "t": "Up, bending the elbow", "why": "Brachialis and biceps bend the elbow. Their nerve is the musculocutaneous." }
+        ],
+        "short": "Weak abduction",
+        "say": "The push outwards is weak, and deltoid tightens less than on the other side. Feel the muscle as well as judging the strength, because pain or a torn rotator cuff can also make this push weak.",
+        "move": "abduction",
+        "card": "found:abduction",
+        "from": ["msk:deltoid", "msk:pectoralis-major", "msk:latissimus-dorsi", "msk:brachialis", "neuro:musculocutaneous-nerve", "msk:isometric-contraction"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/"]
+      },
+      {
+        "h": "Why",
+        "q": "Teres minor turns the arm outwards and shares this nerve. Yet Sam can still press gently outwards with the forearm. Why?",
+        "options": [
+          { "t": "Subscapularis takes over", "why": "Subscapularis turns the arm inwards." },
+          { "t": "Infraspinatus does it, through a different nerve", "ok": true, "why": "Infraspinatus is the stronger lateral rotator, and the suprascapular nerve supplies it." },
+          { "t": "Teres major does it, through a different nerve", "why": "Teres major turns the arm inwards." }
+        ],
+        "short": "Infraspinatus is spared",
+        "say": "Two muscles that do the same job can have different nerves. Turning the arm out may be a little weaker, but it isn't lost, because the stronger of the two still has its nerve.",
+        "pic": "msk:infraspinatus",
+        "card": "msk:infraspinatus",
+        "from": ["msk:infraspinatus", "msk:teres-minor", "msk:subscapularis", "msk:teres-major"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/"]
+      }
+    ],
+    "end": {
+      "t": "After a dislocated shoulder, check the axillary nerve: feel over the outer shoulder, and try a gentle push outwards for deltoid. Write down what you find. If anything is numb or weak, tell the team treating the shoulder, because a delay can make recovery worse. Check the hand as well: if it's cold or pale, that needs A&E straight away.",
+      "from": ["neuro:axillary-nerve", "msk:deltoid"],
+      "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5225835/"]
+    }
+  },
+  {
+    "id": "case:hip-dip",
+    "deck": "msk",
+    "title": "The dip in the walk",
+    "who": "Ama, 58, walks the dog twice a day",
+    "pic": "topic-hip",
+    "story": "The outer side of Ama's right hip has been sore for five months, and lying on it at night is the worst. A friend has noticed a dip in Ama's walk. There's been no fall, and Ama has no stiffness, back pain or numbness.",
+    "steps": [
+      {
+        "h": "Which side",
+        "more": "Standing on the left leg, Ama's pelvis stays level. Standing on the right leg, the left side of the pelvis drops.",
+        "q": "Where is the weakness?",
+        "options": [
+          { "t": "On the left, the side that drops", "why": "This is the trap. The left side drops because the muscles on the right aren't holding it up well enough." },
+          { "t": "On the right, the leg Ama is standing on", "ok": true, "why": "The muscles of the standing leg have to hold the pelvis level." },
+          { "t": "On both sides equally", "why": "Then the pelvis would drop whichever leg Ama stood on." }
+        ],
+        "short": "The standing leg, the right",
+        "say": "This is the Trendelenburg sign. The pelvis drops on the side of the lifted leg, and the weak muscles are on the other side.",
+        "pic": "msk:hip-joint",
+        "card": "msk:trendelenburg-sign",
+        "from": ["msk:trendelenburg-sign", "msk:gluteus-medius"]
+      },
+      {
+        "h": "Which muscle",
+        "q": "Tap the main muscle that should be holding the pelvis level.",
+        "tap": { "scene": "t5", "id": "msk:gluteus-medius" },
+        "short": "Gluteus medius",
+        "say": "Gluteus medius runs from the outer ilium to the greater trochanter. On one leg it pulls down on the pelvis and stops the other side sinking. Gluteus minimus, underneath, helps.",
+        "card": "msk:gluteus-medius",
+        "from": ["msk:gluteus-medius", "msk:gluteus-minimus", "msk:greater-trochanter"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "Which nerve supplies it?",
+        "options": [
+          { "t": "Superior gluteal nerve", "ok": true, "why": "It supplies gluteus medius, gluteus minimus and tensor fasciae latae." },
+          { "t": "Inferior gluteal nerve", "why": "It supplies gluteus maximus, which pulls the thigh back." },
+          { "t": "Femoral nerve", "why": "It supplies the quadriceps, at the front of the thigh." },
+          { "t": "Obturator nerve", "why": "It supplies most of the adductors, which pull the thigh in." }
+        ],
+        "short": "Superior gluteal nerve",
+        "say": "The superior gluteal nerve, L4 to S1, supplies the muscles that take the leg out to the side. Damage to it would give the same dip.",
+        "card": "msk:gluteus-medius",
+        "pic": "msk:gluteus-minimus",
+        "from": ["msk:gluteus-medius", "msk:gluteus-minimus", "msk:tensor-fasciae-latae", "msk:gluteus-maximus", "neuro:femoral-nerve", "neuro:obturator-nerve"]
+      },
+      {
+        "h": "What you'd find",
+        "more": "Ama lies on the left side, with the sore hip on top.",
+        "q": "Which movement would you expect to be weak?",
+        "options": [
+          { "t": "Pulling the top leg back behind the body", "why": "That's extension, the job of gluteus maximus." },
+          { "t": "Bending the top hip up towards the chest", "why": "That's flexion. Iliopsoas is the strongest muscle for it." },
+          { "t": "Lifting the top leg towards the ceiling", "ok": true, "why": "In this position that's abduction, against the weight of the leg." }
+        ],
+        "short": "Weak hip abduction",
+        "say": "Lying on the side is the usual position for testing hip abduction, because the leg has to be lifted against gravity.",
+        "move": "hip-lift",
+        "card": "found:side-lying",
+        "from": ["found:side-lying", "msk:gluteus-medius", "msk:gluteus-maximus", "msk:iliopsoas"]
+      },
+      {
+        "h": "Why",
+        "q": "What's the likeliest reason for the weakness?",
+        "options": [
+          { "t": "Arthritis in the hip joint", "why": "It can hurt here too, but it often makes the hip hard to move, for example when putting on socks. Ama isn't stiff." },
+          { "t": "Sore gluteal tendons, struggling with load", "ok": true, "why": "Long-lasting pain at the outer hip, worse lying on it, fits this well." },
+          { "t": "A trapped L5 nerve root in the back", "why": "It can weaken the same muscles, but you'd expect other signs too, such as numbness or a weak ankle." }
+        ],
+        "short": "Sore gluteal tendons",
+        "say": "Weakness can start in a muscle, its tendon or its nerve. Tendon trouble in gluteus medius and minimus is thought to be the commonest cause of pain at the outer hip, and people with it often have weak hip abductors.",
+        "pic": "msk:greater-trochanter",
+        "card": "msk:gluteus-minimus",
+        "from": ["msk:gluteus-medius", "msk:gluteus-minimus", "msk:hip-joint", "msk:greater-trochanter"],
+        "src": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10858207/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687622/",
+          "https://www.nhs.uk/conditions/osteoarthritis/symptoms/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/"
+        ]
+      }
+    ],
+    "end": {
+      "t": "When the pelvis drops, look at the leg that's standing. Its hip abductors are probably weak. For sore gluteal tendons, exercise can help people do more.",
+      "from": ["msk:trendelenburg-sign", "msk:gluteus-medius"],
+      "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10858207/"]
+    }
+  },
+  {
+    "id": "case:foot-drop",
+    "deck": "neuro",
+    "title": "The slapping foot",
+    "who": "Priya, 34, has been doing up a kitchen",
+    "pic": "topic-ankle",
+    "story": "Priya spent a long weekend laying a floor, kneeling and squatting for hours. Since Sunday night the right foot has slapped the ground with each step and caught on the stairs. There's no back pain, and the left leg is fine.",
+    "steps": [
+      {
+        "h": "Which muscle",
+        "q": "Tap the main muscle that should be lifting the foot.",
+        "tap": { "scene": "a1", "id": "msk:tibialis-anterior" },
+        "short": "Tibialis anterior",
+        "say": "Tibialis anterior is the strongest muscle for lifting the foot. When it can't, the front of the foot drops and slaps down. That's foot drop.",
+        "card": "msk:tibialis-anterior",
+        "from": ["msk:tibialis-anterior", "found:dorsiflexion"],
+        "src": ["https://medlineplus.gov/ency/article/000791.htm"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "Its nerve is easiest to injure at one spot. Where?",
+        "options": [
+          { "t": "In the buttock, under piriformis", "why": "The whole sciatic nerve runs here. Trouble here could weaken the calf as well." },
+          { "t": "Behind the inner ankle", "why": "The muscle's nerve has already reached it, higher up the leg." },
+          { "t": "Round the neck of the fibula, below the knee", "ok": true, "why": "The common fibular nerve lies just under the skin here, against the bone." }
+        ],
+        "short": "Common fibular nerve",
+        "say": "The common fibular nerve winds round the outer side of the leg just below the knee, then its deep branch supplies tibialis anterior. Long spells of kneeling, squatting or crossing the legs can squash it.",
+        "pic": "neuro:common-fibular-nerve",
+        "card": "neuro:common-fibular-nerve",
+        "from": ["neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "neuro:sciatic-nerve", "msk:piriformis", "msk:tibialis-anterior"],
+        "src": ["https://www.nhs.uk/conditions/foot-drop/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "What else would you expect?",
+        "options": [
+          { "t": "Numb skin on top of the foot", "ok": true, "why": "Another branch of the same nerve carries feeling from most of the top of the foot." },
+          { "t": "Numb skin under the sole", "why": "The sole is usually spared. Its nerve is the tibial." },
+          { "t": "A weak push up on to tiptoes", "why": "That's the calf, supplied by the tibial nerve." }
+        ],
+        "short": "Numb top of the foot",
+        "say": "A nerve problem usually shows in both movement and feeling. Turning the sole outwards would be weak too, because the branch that carries feeling from the top of the foot, the superficial fibular nerve, also supplies fibularis longus. A trapped nerve root in the back can cause similar numbness, so this doesn't settle where the problem is.",
+        "pic": "neuro:common-fibular-nerve",
+        "card": "neuro:common-fibular-nerve",
+        "from": ["neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "neuro:tibial-nerve", "msk:fibularis-longus", "msk:gastrocnemius"],
+        "src": ["https://medlineplus.gov/ency/article/000791.htm", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740810/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/"]
+      },
+      {
+        "h": "Why",
+        "more": "You support Priya's foot at a right angle to the shin. Priya can still turn the sole inwards strongly against your hand.",
+        "q": "A trapped L5 nerve root in the back can also cause foot drop. Why does this make it less likely?",
+        "options": [
+          { "t": "Tibialis anterior does this, so L5 must be working", "why": "It does help turn the sole in, but it's the muscle that's weak." },
+          { "t": "Tibialis posterior does this, and it relies on L5 too", "ok": true, "why": "Its nerve is the tibial, but its supply comes mostly from L5." },
+          { "t": "Fibularis longus does this, and it doesn't need L5", "why": "Fibularis longus does the opposite. It turns the sole outwards." }
+        ],
+        "short": "Inversion is spared",
+        "say": "Tibialis posterior gets L5 through the tibial nerve, so a damaged root would often weaken it as well. A strong turn inwards points away from the back and towards the nerve at the knee, though it doesn't settle it. Hip abduction is another good check, because gluteus medius relies on L5 too.",
+        "pic": "msk:tibialis-posterior",
+        "card": "msk:tibialis-posterior",
+        "from": ["msk:tibialis-posterior", "msk:tibialis-anterior", "neuro:tibial-nerve", "neuro:common-fibular-nerve", "found:inversion", "msk:fibularis-longus", "msk:gluteus-medius"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11740810/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/"]
+      }
+    ],
+    "end": {
+      "t": "Foot drop with a strong turn inwards points to the common fibular nerve, at the neck of the fibula. New foot drop needs seeing by a GP. If it comes with numbness between the legs, or new trouble peeing or controlling the bladder or bowels, call 999 or go to A&E.",
+      "from": ["neuro:common-fibular-nerve", "msk:tibialis-posterior", "neuro:cauda-equina"],
+      "src": ["https://www.nhs.uk/conditions/foot-drop/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740810/", "https://www.nhs.uk/conditions/sciatica/"]
+    }
+  },
+  {
+    "id": "case:stroke-arm",
+    "deck": "neuro",
+    "title": "The heavy right side",
+    "who": "Joan, 71, eight days after a stroke",
+    "pic": "topic-brain",
+    "story": "Joan is on the stroke unit and has been getting out of bed with help. You're there for today's session. Joan follows what you say and answers clearly. The right arm and leg feel heavy and can hardly move, but the left side is strong.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Where do the commands to move the right arm and leg start?",
+        "options": [
+          { "t": "The left motor cortex", "ok": true, "why": "Each side of the cerebrum mostly moves the opposite side of the body." },
+          { "t": "The right motor cortex", "why": "It mostly moves the left side, which is strong." },
+          { "t": "The right side of the cerebellum", "why": "It coordinates the right side. Damage there makes movement clumsy rather than weak." }
+        ],
+        "short": "Left motor cortex",
+        "say": "The primary motor cortex is a strip of the frontal lobe, just in front of the central sulcus. A stroke that weakens the right side has usually damaged the left side of the brain: the cortex itself, or the fibres running down from it.",
+        "pic": "neuro:primary-motor-cortex",
+        "card": "neuro:primary-motor-cortex",
+        "from": ["neuro:primary-motor-cortex", "neuro:cerebrum", "neuro:cerebellum", "found:contralateral"]
+      },
+      {
+        "h": "Which pathway",
+        "q": "Where do most of those fibres cross to the other side?",
+        "options": [
+          { "t": "In the thalamus", "why": "The thalamus passes on sensory signals. It isn't where movement fibres cross." },
+          { "t": "In the medulla", "ok": true, "why": "Most corticospinal fibres cross here, at the bottom of the brainstem." },
+          { "t": "In the nerves of the arm and leg", "why": "By then they've long since crossed. These nerves hold lower motor neurons." }
+        ],
+        "short": "Crossing in the medulla",
+        "say": "The fibres run down from the cortex and cross in the medulla. Damage above the crossing shows on the opposite side of the body.",
+        "pic": "neuro:medulla-oblongata",
+        "card": "neuro:medulla-oblongata",
+        "from": ["neuro:medulla-oblongata", "neuro:thalamus", "neuro:lower-motor-neuron", "neuro:cerebrum"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "Which of these would fit damage to this pathway?",
+        "options": [
+          { "t": "Muscles that twitch under the skin", "why": "Twitching is a sign of lower motor neuron damage." },
+          { "t": "Early wasting of the small hand muscles", "why": "Wasting is a sign of lower motor neuron damage." },
+          { "t": "A big toe that bends up when you stroke the sole", "ok": true, "why": "This is the Babinski sign, and it points to an upper motor neuron." }
+        ],
+        "short": "Upper motor neuron signs",
+        "say": "The neurons that start in the brain are upper motor neurons. Weakness with a Babinski sign, brisk reflexes and spasticity is their pattern. Not everyone gets spasticity, and it can take days or weeks to appear.",
+        "card": "neuro:upper-motor-neuron",
+        "pic": "neuro:upper-motor-neuron",
+        "from": ["neuro:upper-motor-neuron", "neuro:lower-motor-neuron"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7855612/"]
+      },
+      {
+        "h": "Which lobe",
+        "more": "With eyes closed, Joan can't tell whether you've bent the right elbow or straightened it.",
+        "q": "Which lobe of the brain handles that sense?",
+        "options": [
+          { "t": "Occipital lobe", "why": "It processes vision, at the back of the brain." },
+          { "t": "Temporal lobe", "why": "It's for hearing, understanding language and memory." },
+          { "t": "Frontal lobe", "why": "It's for movement, planning and personality." },
+          { "t": "Parietal lobe", "ok": true, "why": "It processes touch and body position." }
+        ],
+        "short": "Parietal lobe",
+        "say": "The sense of where your limbs are is proprioception. It ends up in the parietal lobe, just behind the motor cortex, so one stroke can affect both. Joan may not notice where the arm has got to, so look out for it.",
+        "pic": "neuro:parietal-lobe",
+        "card": "neuro:parietal-lobe",
+        "from": ["neuro:parietal-lobe", "neuro:proprioception", "neuro:primary-somatosensory-cortex", "neuro:primary-motor-cortex", "neuro:occipital-lobe", "neuro:temporal-lobe", "neuro:frontal-lobe"]
+      },
+      {
+        "h": "Why",
+        "q": "Why can Joan's right arm hardly move?",
+        "options": [
+          { "t": "The stroke damaged the nerves in the arm", "why": "A stroke stops blood reaching part of the brain. The nerves in the arm aren't harmed." },
+          { "t": "The lower motor neurons aren't getting their orders", "ok": true, "why": "They're intact, but the upper motor neurons that drive them are damaged." },
+          { "t": "The arm muscles have wasted away", "why": "The arm was weak from the start, before any muscle could waste." }
+        ],
+        "short": "No orders from above",
+        "say": "Movement takes two neurons in a row: one from the brain to the spinal cord, and one from the cord to the muscle. Joan's trouble is in the first.",
+        "card": "neuro:lower-motor-neuron",
+        "from": ["neuro:lower-motor-neuron", "neuro:upper-motor-neuron", "neuro:neuromuscular-junction"],
+        "src": ["https://www.nhs.uk/conditions/stroke/"]
+      }
+    ],
+    "end": {
+      "t": "Weakness after a stroke is usually an upper motor neuron problem, on the side opposite the damage. A new droop in the face, weak arm or slurred speech is an emergency. Call 999, or on a ward call the team straight away.",
+      "from": ["neuro:upper-motor-neuron", "neuro:cerebrum"],
+      "src": ["https://www.nhs.uk/conditions/stroke/symptoms/"]
+    }
+  },
+  {
+    "id": "case:uneven-pulse",
+    "deck": "cardio",
+    "title": "The uneven pulse",
+    "who": "George, 76, here for a first balance class",
+    "pic": "topic-vessel",
+    "story": "Before the class you check George's pulse at the wrist. After five minutes sitting down, you count it for a full minute. It's about 110, and you can't find any pattern to the beats. George feels well, with no chest pain, breathlessness or dizziness, and has never been told of a heart problem.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Which part of the heart normally keeps the beat steady?",
+        "options": [
+          { "t": "The atrioventricular node", "why": "It holds the signal back for a moment so the ventricles can fill. It normally follows, and doesn't lead." },
+          { "t": "The Purkinje fibres", "why": "They spread a beat that has already begun through the ventricles." },
+          { "t": "The sinoatrial node", "ok": true, "why": "It's the natural pacemaker, in the wall of the right atrium." }
+        ],
+        "short": "Sinoatrial node",
+        "say": "The sinoatrial node fires 60 to 100 times a minute at rest. Each beat you feel at the wrist should follow one of its signals.",
+        "pic": "cardio:sinoatrial-node",
+        "card": "cardio:sinoatrial-node",
+        "from": ["cardio:sinoatrial-node", "cardio:atrioventricular-node", "cardio:purkinje-fibres", "cardio:radial-pulse"]
+      },
+      {
+        "h": "Which rhythm",
+        "q": "What does a pulse with no pattern at all make you think of?",
+        "options": [
+          { "t": "Atrial fibrillation", "ok": true, "why": "The pulse in atrial fibrillation is irregularly irregular." },
+          { "t": "Bradycardia", "why": "That's a resting rate below 60. George's is about 110." },
+          { "t": "Tachycardia, and nothing more", "why": "The rate is over 100, so it is tachycardia. But that doesn't explain the missing pattern." }
+        ],
+        "short": "Atrial fibrillation",
+        "say": "In atrial fibrillation, chaotic signals in the atria take over from the pacemaker, so the ventricles beat at uneven times.",
+        "pic": "cardio:radial-pulse",
+        "card": "cardio:atrial-fibrillation",
+        "from": ["cardio:atrial-fibrillation", "cardio:atrioventricular-node", "cardio:tachycardia", "cardio:bradycardia", "cardio:radial-pulse"],
+        "src": ["https://medlineplus.gov/ency/article/000184.htm"]
+      },
+      {
+        "h": "Which test",
+        "q": "You can only suspect it from the wrist. Which test shows the rhythm itself?",
+        "options": [
+          { "t": "A blood pressure reading", "why": "It's worth having, but it gives a pressure and not a rhythm." },
+          { "t": "An ECG", "ok": true, "why": "It records the electrical signals behind each heartbeat." },
+          { "t": "A finger clip for oxygen", "why": "It estimates how much oxygen the blood is carrying. It can't show the signals behind the beat." }
+        ],
+        "short": "An ECG",
+        "say": "An electrocardiogram traces the heart's electrical activity through pads on the skin, so it shows both the rate and the rhythm.",
+        "card": "cardio:electrocardiogram",
+        "pic": "cardio:systole",
+        "from": ["cardio:electrocardiogram", "cardio:blood-pressure", "cardio:oxygen-saturation"],
+        "src": ["https://www.nhs.uk/conditions/atrial-fibrillation/"]
+      },
+      {
+        "h": "Why",
+        "q": "If it is atrial fibrillation, blood can pool and clot in the atria. Why would a clot in the left atrium be a danger to the brain?",
+        "options": [
+          { "t": "The left atrium sends blood straight to the brain", "why": "It sends blood to the left ventricle first." },
+          { "t": "A clot there would travel to the lungs, then the brain", "why": "It's clots in the leg veins that head for the lungs, through the right side of the heart." },
+          { "t": "What leaves the left side of the heart goes to the body", "ok": true, "why": "Left atrium, left ventricle, aorta, and from there to the brain." }
+        ],
+        "short": "The left side feeds the brain",
+        "say": "A clot from the left atrium passes through the mitral valve and the left ventricle into the aorta. From there it can block an artery to the brain, which is a stroke.",
+        "pic": "cardio:left-atrium",
+        "card": "cardio:left-atrium",
+        "from": [
+          "cardio:atrial-fibrillation",
+          "cardio:left-atrium",
+          "cardio:mitral-valve",
+          "cardio:left-ventricle",
+          "cardio:aorta",
+          "cardio:systemic-circulation",
+          "cardio:pulmonary-circulation",
+          "cardio:inferior-vena-cava"
+        ]
+      },
+      {
+        "h": "What next",
+        "q": "What do you do about George today?",
+        "options": [
+          { "t": "Hold off the class and contact George's GP surgery today", "ok": true, "why": "George feels well, so it isn't a 999 call. But the pulse is fast and new, so the GP needs to know." },
+          { "t": "Run the class as planned and mention it next time", "why": "A fast, irregular pulse that nobody knew about shouldn't wait." },
+          { "t": "Call 999 straight away, even though George feels well", "why": "That's for when it comes with something else, such as chest pain, breathlessness, fainting or signs of a stroke." }
+        ],
+        "short": "GP told today",
+        "say": "Write down the rate, and that the beat was irregular. Tell George why it matters, and to call 999 for chest pain, breathlessness, dizziness or fainting, or for weakness on one side or trouble speaking.",
+        "card": "cardio:radial-pulse",
+        "from": ["cardio:atrial-fibrillation", "cardio:radial-pulse", "cardio:tachycardia"],
+        "src": ["https://www.nhs.uk/conditions/atrial-fibrillation/"]
+      }
+    ],
+    "end": {
+      "t": "Feel for the pattern as well as the rate. An irregular pulse that's new needs an ECG, because atrial fibrillation raises the risk of a stroke.",
+      "from": ["cardio:atrial-fibrillation", "cardio:electrocardiogram", "cardio:radial-pulse"],
+      "src": ["https://www.nhs.uk/conditions/atrial-fibrillation/"]
+    }
+  },
+  {
+    "id": "case:sleepy-oxygen",
+    "deck": "cardio",
+    "title": "Sleepy on oxygen",
+    "who": "Maureen, 69, in hospital with a chest infection",
+    "pic": "topic-lung",
+    "story": "Maureen has COPD, a long-term lung disease. The oxygen was turned up overnight, and the finger clip now reads 97%. You find Maureen sitting forward with a headache, dozing off, and with the neck muscles standing out at every breath.",
+    "steps": [
+      {
+        "h": "Which muscles",
+        "q": "Which muscles are standing out in the neck?",
+        "options": [
+          { "t": "Trapezius and levator scapulae", "why": "They mainly move the shoulder blade. The ones that lift the ribcage are further forward." },
+          { "t": "Sternocleidomastoid and the scalenes", "ok": true, "why": "They lift the sternum and the top two ribs." },
+          { "t": "The internal intercostals", "why": "They're between the ribs, and they pull the ribs down." }
+        ],
+        "short": "Accessory muscles",
+        "say": "Using the accessory muscles is normal in hard exercise. At rest it can be a sign that breathing is difficult.",
+        "pic": "cardio:accessory-muscles-of-breathing",
+        "card": "cardio:accessory-muscles-of-breathing",
+        "from": ["cardio:accessory-muscles-of-breathing", "cardio:internal-intercostals", "msk:trapezius", "msk:levator-scapulae"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "They're helping the main muscle of breathing in. Which nerve supplies that one?",
+        "options": [
+          { "t": "The phrenic nerve", "ok": true, "why": "C3, 4 and 5 keep the diaphragm alive." },
+          { "t": "The accessory nerve", "why": "The name is a trap. It supplies sternocleidomastoid and trapezius." },
+          { "t": "The vagus nerve", "why": "It carries parasympathetic signals to the lungs, and doesn't work the diaphragm." }
+        ],
+        "short": "Phrenic nerve",
+        "say": "The main muscle is the diaphragm. It flattens to draw air in, and its nerve comes from the neck, C3 to C5.",
+        "pic": "cardio:diaphragm",
+        "card": "neuro:phrenic-nerve",
+        "from": ["cardio:diaphragm", "neuro:phrenic-nerve", "neuro:accessory-nerve", "neuro:vagus-nerve"]
+      },
+      {
+        "h": "What's wrong",
+        "q": "What would explain the headache and the drowsiness?",
+        "options": [
+          { "t": "Too little oxygen in the blood", "why": "It can cause confusion, but the clip reads 97%." },
+          { "t": "A slow heart rate", "why": "Nothing here points to the heart rate." },
+          { "t": "Too much carbon dioxide in the blood", "ok": true, "why": "Headache, drowsiness and confusion are its warning signs." }
+        ],
+        "short": "Hypercapnia",
+        "say": "This fits hypercapnia. A finger clip can't show it, because it only measures oxygen, so a good reading can hide it. A blood test is needed to be sure.",
+        "card": "cardio:hypercapnia",
+        "pic": "topic-gas",
+        "from": ["cardio:hypercapnia", "cardio:hypoxia", "cardio:oxygen-saturation", "cardio:bradycardia"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/"]
+      },
+      {
+        "h": "Which target",
+        "q": "What oxygen range would you expect to see on Maureen's chart?",
+        "options": [
+          { "t": "As near to 100% as possible", "why": "More isn't better. Extra oxygen can push carbon dioxide up in COPD." },
+          { "t": "94 to 98%", "why": "That's the usual target for most adults who are acutely ill." },
+          { "t": "88 to 92%", "ok": true, "why": "It's the usual target for someone at risk of carbon dioxide building up. The team may change it after a blood test." }
+        ],
+        "short": "88 to 92%",
+        "say": "In COPD, extra oxygen can raise carbon dioxide. The main reason is that it sends blood to parts of the lung that are getting little fresh air, so less carbon dioxide is cleared.",
+        "card": "cardio:oxygen-saturation",
+        "from": ["cardio:oxygen-saturation", "cardio:hypercapnia", "cardio:gas-exchange"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/"]
+      },
+      {
+        "h": "What next",
+        "q": "You've come to do a physio session. What do you do?",
+        "options": [
+          {
+            "t": "Take the oxygen off and see whether Maureen wakes up",
+            "why": "Stopping it suddenly is dangerous. The oxygen level can fall lower than it was at the start. The team should bring it down in steps."
+          },
+          { "t": "Call the nurse or doctor now, and stay with Maureen", "ok": true, "why": "Use the call bell or the emergency buzzer, so that nobody has to leave. This can get worse quickly." },
+          { "t": "Get Maureen up and walking to help clear the chest", "why": "Not while Maureen is this drowsy. Something more urgent is going on." }
+        ],
+        "short": "Get help now",
+        "say": "Say what you see: COPD, 97% on more oxygen than before, drowsy, with a headache. If Maureen becomes hard to wake, call the hospital's emergency team.",
+        "card": "cardio:gas-exchange",
+        "from": ["cardio:oxygen-saturation", "cardio:hypercapnia", "cardio:hypoxia"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/"]
+      }
+    ],
+    "end": {
+      "t": "In COPD, a high oxygen reading with a headache and drowsiness is a warning. Think carbon dioxide, and get help straight away.",
+      "from": ["cardio:hypercapnia", "cardio:oxygen-saturation"],
+      "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/"]
+    }
+  }
+]

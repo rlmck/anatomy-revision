@@ -4,13 +4,14 @@ import { MAX_NEW, newPerDay } from "./pace";
 import type { Filter } from "./practice";
 import { question } from "./quiz";
 import { canLabel, labelSteps } from "./label";
+import type { GameName } from "./play";
 import { isDue, lastSeen, type Rec, recallNow } from "./schedule";
 
 /** How a session asks. Mixed is flashcards with a quiz round at the end. */
 export type Mode = "mixed" | "cards" | "quiz";
 
 export interface Step {
-  kind: "review" | "new" | "quiz" | "label";
+  kind: "review" | "new" | "quiz" | "label" | "game" | "case" | "viva";
   /** Set when a review or a new card is asked as multiple choice instead of a flashcard. */
   ask?: "quiz";
   /** Empty for a quiz question that hasn't been chosen yet. */
@@ -25,6 +26,30 @@ export interface Step {
   how?: "name" | "tap";
   picked?: string;
   right?: boolean;
+  /** For a game, a case or a spoken question: which one. Empty until it's reached. */
+  set?: string;
+  game?: GameName;
+  /** What has been answered so far in a case, one for each of its steps. */
+  picks?: string[];
+  /** Which of a case's steps is showing. One past the last is the summary. */
+  at?: number;
+  /** How a game or a case went, card by card. */
+  marks?: Mark[];
+  /** How a game ended, so that it's still there after the app is reopened. */
+  score?: Score;
+}
+export interface Mark {
+  id: string;
+  right: boolean;
+}
+export interface Score {
+  right: number;
+  all: number;
+  /** For a game against the clock. */
+  seconds?: number;
+  best?: boolean;
+  /** What was got wrong, put right. */
+  put: string[];
 }
 
 export interface Session {
@@ -35,6 +60,8 @@ export interface Session {
   mode?: Mode;
   /** True for a practice round of Label it. */
   label?: boolean;
+  /** True for a round of spoken questions. */
+  viva?: boolean;
   /** What a practice round covers. Missing on a daily session. */
   about?: string;
   /** The choices a practice round was made from, so another one can be made after the app is reopened. */
@@ -47,7 +74,7 @@ export interface Session {
 export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
-const SECONDS = { review: 12, new: 30, quiz: 12, label: 12 };
+const SECONDS = { review: 12, new: 30, quiz: 12, label: 12, game: 60, case: 120, viva: 60 };
 /** Meeting a new card as a quiz question is quicker than as a flashcard. */
 const NEW_AS_QUIZ = 20;
 const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);
@@ -59,11 +86,17 @@ const TEN_MINUTES = 600;
 const MIN_REVIEWS = 15;
 /** The most reviews in a day's session. Anything over it waits for a later day, and nothing is said about it. */
 export const MAX_REVIEWS = 40;
-const QUIZ = 8;
+const QUIZ = 4;
 /** Structures to find on a picture in a mixed session, once there are enough met to ask about. */
-const LABELS = 4;
+const LABELS = 3;
 /** Rounds chosen when they're reached, from what was met or missed before them. */
-const isRound = (s: Step) => s.kind === "quiz" || s.kind === "label";
+const isRound = (s: Step) => s.kind === "quiz" || s.kind === "label" || s.kind === "game" || s.kind === "case";
+/** A mixed session ends with one game and one case. */
+const ENDING: readonly Step[] = [
+  { kind: "game", id: "", side: "term" },
+  { kind: "case", id: "", side: "term" },
+];
+const ENDING_SECONDS = ENDING.reduce((n, x) => n + SECONDS[x.kind], 0);
 
 export function shuffle<T>(list: readonly T[], random: Random): T[] {
   const a = [...list];
@@ -99,7 +132,7 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
   const met = cards.filter((c) => recs.has(c.id));
   const slots = mode === "mixed" ? QUIZ : 0;
   const labels = mode === "mixed" ? labelSlots(met) : 0;
-  let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz - labels * SECONDS.label;
+  let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz - labels * SECONDS.label - (slots && ENDING_SECONDS);
 
   const quota = coreAtDayStart > 0 ? newPerDay(coreAtDayStart, today) : newPerDay(fresh.length + startedToday, "9999-12-31");
   const newCount = Math.max(0, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday);
@@ -134,6 +167,7 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
   for (let i = 0; i < labels; i++) steps.push({ kind: "label", id: "", side: "term" });
   const questions = Math.min(slots, new Set([...met.map((c) => c.id), ...news.map((c) => c.id)]).size);
   for (let i = 0; i < questions; i++) steps.push({ kind: "quiz", id: "", side: "term" });
+  if (slots && steps.length) steps.push(...ENDING);
   return asking({ day: today, more, mode, steps, pos: 0, finished: steps.length === 0 }, cards, mode, random);
 }
 
@@ -156,11 +190,14 @@ export function changeMode(s: Session, mode: Mode, cards: readonly Card[], rando
   let rest = s.steps.slice(from);
   if (mode === "mixed") {
     if (!s.steps.some(isRound)) for (let i = 0; i < Math.min(QUIZ, s.steps.length); i++) rest.push({ kind: "quiz", id: "", side: "term" });
+    rest.push(...ENDING.filter((e) => !s.steps.some((x) => x.kind === e.kind)));
   } else {
     // The quiz round goes, unless its questions are all that's left. Then they're asked the new way.
     const cardsLeft = rest.filter((x) => !isRound(x));
     rest = cardsLeft.length ? cardsLeft : mode === "quiz" ? rest.filter((x) => x.kind === "quiz" || x.id).map((x): Step => (x.kind === "label" ? { kind: "review", id: x.id, side: "term" } : x)) : rest.filter((x) => x.id).map((x): Step => ({ kind: "review", id: x.id, side: x.side }));
   }
+  // Nothing left that can be asked the other way, such as a case half done, so it stays.
+  if (!rest.length) return { ...s, mode };
   const pos = s.pos;
   const next = asking({ ...s, pos: from, steps: [...done, ...rest] }, cards, mode, random);
   return { ...next, pos, mode };
@@ -169,6 +206,7 @@ export function changeMode(s: Session, mode: Mode, cards: readonly Card[], rando
 /** Fills in the quiz round once the cards before it are answered, so anything missed comes straight back. */
 export function chooseQuiz(s: Session, cards: readonly Card[], recs: Records, now: number, random: Random = Math.random): Session {
   const slots = s.steps.filter((x) => x.kind === "quiz").length;
+  const start = s.steps.findIndex((x) => x.kind === "quiz");
   const asked = s.steps.filter((x) => x.kind !== "quiz");
   const found = s.steps.filter((x) => x.kind === "label");
   const live = new Set(cards.map((c) => c.id));
@@ -181,7 +219,8 @@ export function chooseQuiz(s: Session, cards: readonly Card[], recs: Records, no
   const quiz = shuffle(ids, random).map((id): Step => {
     return { kind: "quiz", id, ...question(cards.find((c) => c.id === id)!, cards, random) };
   });
-  return { ...s, steps: [...asked, ...quiz] };
+  // The game and the case stay after it.
+  return { ...s, steps: [...s.steps.slice(0, start), ...quiz, ...s.steps.slice(start).filter((x) => x.kind !== "quiz")] };
 }
 
 /** Fills in the Label it questions: what's due or was missed first, then whatever is closest to being forgotten. */

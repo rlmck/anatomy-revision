@@ -1,5 +1,5 @@
 // Content rules that must hold before anything ships. Run: node scripts/check-content.mjs
-// Exits 1 if any rule fails. Add checks for cases, sequences, sorts and diagrams as those files appear.
+// Exits 1 if any rule fails.
 import { readFileSync } from "node:fs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"));
@@ -89,6 +89,120 @@ for (const [topic, g] of Object.entries(guides)) {
   for (const s of g.together.steps) if (s.pic && !pictures[s.pic]) fail("guide picture doesn't exist", `${topic}: ${s.pic}`);
   if (g.big.length < 2 || g.physio.length < 2 || !g.mix.length || g.together.steps.length < 2) fail("guide is missing a part", topic);
 }
+
+/* ---------- cases, games and spoken questions ---------- */
+
+const cases = read("cases.json");
+const games = read("games.json");
+const vivas = read("viva.json");
+const deckOf = new Map(cards.map((c) => [c.id, c.deck]));
+const setIds = new Set();
+const same = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const isSet = (x, prefix) => {
+  if (!x.id?.startsWith(`${prefix}:`)) fail("id has the wrong start", `${x.id} should start ${prefix}:`);
+  if (setIds.has(x.id)) fail("duplicate id", x.id);
+  setIds.add(x.id);
+  if (!decks[x.deck]) fail("unknown deck", `${x.id}: ${x.deck}`);
+};
+const isLive = (where, id) => live.has(id) || fail("uses a card that isn't live", `${where}: ${id}`);
+/** Every fact names the checked cards it rests on. One that goes further also names the page that says so. */
+const sourced = (where, x) => {
+  if (!x.from?.length) fail("names no card", where);
+  for (const id of x.from ?? []) isLive(where, id);
+  for (const u of x.src ?? []) {
+    if (!/^https:\/\/\S+$/.test(u)) fail("source is not a web address", `${where}: ${u}`);
+    if (/openstax/i.test(u)) fail("source not allowed by PLAN.md", where);
+  }
+};
+const hasPicture = (where, id) => id && !pictures[id] && fail("picture doesn't exist", `${where}: ${id}`);
+
+let longest = 0;
+let asked = 0;
+const places = [0, 0, 0, 0];
+const motions = readFileSync(new URL("../src/atlas/motions.ts", import.meta.url), "utf8");
+for (const c of cases) {
+  isSet(c, "case");
+  for (const k of ["title", "who", "story", "pic"]) if (!c[k]?.trim()) fail("case is missing a part", `${c.id}: ${k}`);
+  hasPicture(c.id, c.pic);
+  if (c.steps.length < 3 || c.steps.length > 5) fail("case must have 3 to 5 steps", `${c.id} (${c.steps.length})`);
+  sourced(`${c.id} end`, c.end);
+  c.steps.forEach((s, i) => {
+    const where = `${c.id} step ${i + 1}`;
+    for (const k of ["h", "q", "short", "say", "card"]) if (!s[k]?.trim()) fail("case is missing a part", `${where}: ${k}`);
+    sourced(where, s);
+    isLive(where, s.card);
+    hasPicture(where, s.pic);
+    if (s.move && !motions.includes(`id: "${s.move}"`) && !motions.includes(`"${s.move}":`) && !motions.includes(`${s.move}:`)) fail("movement doesn't exist", `${where}: ${s.move}`);
+    if (!s.options === !s.tap) fail("step needs options or a picture to tap, not both", where);
+    if (s.tap && !pictures[s.tap.scene]?.targets?.[s.tap.id]) fail("nothing to tap there", `${where}: ${s.tap.id} in ${s.tap.scene}`);
+    if (!s.options) return;
+    const right = s.options.filter((o) => o.ok);
+    if (right.length !== 1) fail("step must have one right answer", `${where} (${right.length})`);
+    if (s.options.length < 3 || s.options.length > 4) fail("step needs 3 or 4 options", where);
+    if (new Set(s.options.map((o) => same(o.t))).size !== s.options.length) fail("option appears twice", where);
+    for (const o of s.options) if (!o.why?.trim()) fail("option doesn't say why", `${where}: ${o.t}`);
+    asked++;
+    places[s.options.findIndex((o) => o.ok)]++;
+    // The right answer mustn't stand out as the one with the most to say.
+    if (right[0] && s.options.every((o) => o.ok || o.t.length < right[0].t.length * 0.8)) longest++;
+    // Nor can it be read off the question.
+    const told = same(s.q);
+    if (right[0] && right[0].t.length > 5 && told.includes(same(right[0].t))) fail("question gives away the answer", `${where}: ${right[0].t}`);
+    if (s.pic === c.pic) fail("the picture beside the question is the answer's", where);
+  });
+}
+if (asked >= 8 && Math.max(...places) > asked * 0.5) fail("right answers sit in the same place too often", places.join(", "));
+if (longest > Math.max(1, asked * 0.35)) fail("right answers are too often the longest", `${longest} of ${asked}`);
+
+for (const g of games.pairs) {
+  isSet(g, "pairs");
+  if (!g.say?.includes("{a}") || !g.say.includes("{b}")) fail("pairs need a sentence with {a} and {b}", g.id);
+  if (new Set(g.pairs.map((p) => same(p.a))).size !== g.pairs.length) fail("left side appears twice", g.id);
+  const rights = new Set(g.pairs.map((p) => p.b));
+  // A board needs six pairs with six different right-hand sides.
+  if (rights.size < 6) fail("under 6 different right-hand sides", `${g.id} (${rights.size})`);
+  for (const p of g.pairs) {
+    isLive(g.id, p.card);
+    if (g.pics) pictures[p.card] || fail("picture doesn't exist", `${g.id}: ${p.card}`);
+    for (const b of p.also ?? []) if (!rights.has(b)) fail("'also' names a right-hand side that isn't there", `${g.id}: ${p.a}, ${b}`);
+    // Only the words that tell one answer from another count.
+    const shared = words(p.a).filter((w) => !GENERIC.has(w) && words(p.b).some((x) => x.slice(0, 6) === w.slice(0, 6)));
+    if (shared.length) fail("pair gives itself away", `${g.id}: ${p.a}, ${p.b}`);
+  }
+}
+for (const g of games.sorts) {
+  isSet(g, "sort");
+  if (g.groups.length < 2 || g.groups.length > 4) fail("sort needs 2 to 4 groups", g.id);
+  g.groups.forEach((name, i) => g.items.filter((x) => x.g === i).length < 2 && fail("group has under 2 to sort", `${g.id}: ${name}`));
+  if (new Set(g.items.map((x) => same(x.t))).size !== g.items.length) fail("item appears twice", g.id);
+  for (const x of g.items) {
+    isLive(g.id, x.card);
+    if (!g.groups[x.g]) fail("item has no group", `${g.id}: ${x.t}`);
+    if (g.pics) hasPicture(g.id, x.card);
+    const gives = words(x.t).find((w) => words(g.groups[x.g] ?? "").includes(w));
+    if (gives) fail("item gives away its group", `${g.id}: ${x.t}`);
+  }
+}
+for (const g of games.orders) {
+  isSet(g, "order");
+  if (g.steps.length < 5 || g.steps.length > 9) fail("order needs 5 to 9 steps", `${g.id} (${g.steps.length})`);
+  if (new Set(g.steps.map((x) => same(x.t))).size !== g.steps.length) fail("step appears twice", g.id);
+  for (const x of g.steps) {
+    isLive(g.id, x.card);
+    hasPicture(g.id, x.pic);
+  }
+}
+for (const v of vivas) {
+  isSet(v, "viva");
+  sourced(v.id, v);
+  isLive(v.id, v.card);
+  if (deckOf.get(v.card) !== v.deck) fail("question is filed under another subject", v.id);
+  if (!v.q?.trim() || v.points?.length < 2 || v.points?.length > 4) fail("spoken question needs 2 to 4 points", v.id);
+  if (!v.why?.q?.trim() || !v.why?.a?.trim()) fail("spoken question has no why", v.id);
+}
+if (new Set(vivas.map((v) => v.card)).size !== vivas.length) fail("two spoken questions count towards one card", "viva.json");
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 
@@ -100,4 +214,5 @@ for (const [rule, list] of rules) {
 }
 console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
+console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions.`);
 console.log("✓ Content checks pass");

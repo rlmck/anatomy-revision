@@ -4,15 +4,16 @@ import { dayKey } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
 import { type Level, levelOf } from "./progress";
-import { isLearnt, quizFirst, quizRight, type Rec, review } from "./schedule";
-import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mode, type Session, type Step } from "./session";
+import { type Case, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setOf, type Viva, vivas } from "./play";
+import { isLearnt, quizFirst, quizRight, type Rec, review, slip } from "./schedule";
+import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mark, type Mode, type Score, type Session, type Step } from "./session";
 import type { Change, Store } from "./store";
 import { keepAtlas } from "./offline";
 import { change as animate } from "./motion";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide"] as const;
+const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "games", "viva"] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number } | "newer" | null;
@@ -26,6 +27,8 @@ export class App {
   session: Session | null = null;
   practice: Session | null = null;
   mode: Mode = "mixed";
+  /** When each case and game was last done, and the best so far. */
+  played: PlayedMap = {};
   /** Kept while the app is open, so coming back from a round finds the same choices. */
   filter: Filter = EVERYTHING;
   screen: Screen = "today";
@@ -48,6 +51,7 @@ export class App {
     this.practice = this.usable(saved.practice);
     this.filter = this.practice?.filter ?? EVERYTHING;
     this.mode = saved.mode;
+    this.played = saved.played;
     this.saveFailed = !this.store.saves;
     addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => this.follow(), null, "back")));
     // Left open overnight, the page would otherwise still show yesterday.
@@ -79,9 +83,9 @@ export class App {
     return dayKey(this.now());
   }
 
-  /** A saved session is only good if every card in it is still in the app. */
+  /** A saved session is only good if every card, case and game in it is still in the app. */
   private usable(s: Session | null): Session | null {
-    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene))) ? s : null;
+    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene)) && (!x.set || !!setOf(x.set))) ? s : null;
   }
 
   private follow() {
@@ -149,8 +153,10 @@ export class App {
     return stepOf(this.run);
   }
 
+  /** A round that can be carried on with. A game can't: it would only start again. */
   get practiceInProgress(): Session | null {
-    return stepOf(this.practice) ? this.practice : null;
+    const step = stepOf(this.practice);
+    return step && step.kind !== "game" && !(step.kind === "case" && step.picked) ? this.practice : null;
   }
 
   /** Puts back the changed session or round, and says what to save. */
@@ -213,13 +219,15 @@ export class App {
 
   /** Another round of the same kind, on the same cards. */
   again() {
+    if (this.practice?.viva) return this.playViva();
     this.practiseFrom(this.filter, this.practice?.label ? "label" : this.practice?.mode === "quiz" ? "quiz" : "cards");
   }
 
   /** Picks the quiz questions at the moment the quiz round is reached. */
   private ready(s: Session): Session {
     const step = s.steps[s.pos];
-    if (!step || step.id) return s;
+    if (!step || step.id || step.set) return s;
+    if (step.kind === "game" || step.kind === "case") return { ...s, steps: s.steps.map((x) => (x === step ? { ...x, ...(x.kind === "case" ? { set: nextCase(this.records, this.played) } : nextGame(this.records, this.played, Math.random)) } : x)) };
     if (step.kind === "quiz") return chooseQuiz(s, cards, this.records, this.now());
     // If nothing suits a picture after all, whatever comes next has to be made ready instead.
     return step.kind === "label" ? this.ready(chooseLabels(s, cards, this.records, this.now())) : s;
@@ -238,7 +246,7 @@ export class App {
   /** "Knew it" or "Didn't know". */
   rate(knew: boolean) {
     const step = this.current;
-    if (!step || isQuiz(step) || step.kind === "label") return;
+    if (!step || (step.kind !== "review" && step.kind !== "new") || isQuiz(step)) return;
     const was = this.level(step.id);
     const rec = review(this.records.get(step.id), step.id, knew, this.now());
     this.records.set(rec.id, rec);
@@ -258,9 +266,110 @@ export class App {
     this.changed();
   }
 
+  /* ---------- cases, games and spoken questions ---------- */
+
+  /**
+   * What a game or a case says about the cards in it. Only those already met: the others still get a proper
+   * introduction as new cards.
+   */
+  private marked(marks: readonly Mark[], how: typeof review | typeof slip): Rec[] {
+    // Several goes at one card in one game are one answer, and a miss among them counts.
+    const cards = [...new Set(marks.map((m) => m.id))].map((id) => ({ id, right: marks.every((m) => m.id !== id || m.right) }));
+    const recs = cards.flatMap(({ id, right }) => {
+      const old = this.records.get(id);
+      return old ? [right ? quizRight(old, this.now()) : how === slip ? slip(old, this.now()) : review(old, id, false, this.now())] : [];
+    });
+    for (const r of recs) this.records.set(r.id, r);
+    return recs;
+  }
+
+  private done(key: string, best?: number): Change {
+    const was = this.played[key];
+    this.played = { ...this.played, [key]: { times: (was?.times ?? 0) + 1, last: this.now(), ...(best !== undefined && { best }) } };
+    return { played: this.played };
+  }
+
+  /** The end of a game. Says whether it was the best yet. */
+  finishGame(score: Omit<Score, "best">, marks: Mark[]) {
+    const step = this.current;
+    if (step?.kind !== "game" || step.picked) return;
+    const key = gameKey(step.game!, step.set!);
+    const was = this.played[key]?.best;
+    const now = step.game === "match" ? score.seconds : score.right;
+    const better = now !== undefined && (was === undefined || (step.game === "match" ? now < was : now > was));
+    const records = this.marked(marks, slip);
+    // The first go is a mark to beat, not a record.
+    const put = this.put(this.answered({ picked: "done", marks, score: { ...score, ...(better && was !== undefined && { best: true }) } }));
+    this.save({ records, ...this.done(key, better ? now : was), ...put });
+    this.changed();
+  }
+
+  /** An answer to one step of a case. */
+  answerCase(pick: string, right: boolean) {
+    const step = this.current;
+    const at = step?.at ?? 0;
+    if (step?.kind !== "case" || step.picked || step.picks?.[at] !== undefined) return;
+    const mark = { id: setOf<Case>(step.set)!.steps[at]!.card, right };
+    const records = this.marked([mark], review);
+    this.save({ records, ...this.put(this.answered({ at, picks: [...(step.picks ?? []), pick], marks: [...(step.marks ?? []), mark] })) });
+    this.changed();
+  }
+
+  /** On to the next step of a case, then to its summary, then out of it. */
+  nextInCase() {
+    const step = this.current;
+    if (step?.kind !== "case") return;
+    const all = setOf<Case>(step.set)!.steps.length;
+    const at = (step.at ?? 0) + 1;
+    if (step.picked || at > all) return this.next();
+    if ((step.picks?.length ?? 0) < at) return;
+    const over = at === all;
+    this.save({ ...this.put(this.answered({ at, ...(over && { picked: "done" }) })), ...(over && this.done(step.set!)) });
+    this.changed();
+    scrollTo(0, 0);
+  }
+
+  /** How a spoken answer went, as marked by the person asking. Saying it aloud is recalling it, so it counts in full. */
+  heard(right: boolean) {
+    const step = this.current;
+    if (step?.kind !== "viva") return;
+    const was = this.level(step.id);
+    const rec = review(this.records.get(step.id), step.id, right, this.now());
+    this.records.set(rec.id, rec);
+    this.save({ records: [rec], ...this.put(this.advance(this.answered({ right, was }))) });
+    this.afterMove();
+  }
+
+  private practiseStep(step: Partial<Step>, about: string) {
+    this.practice = { day: this.today, more: false, mode: "mixed", about, filter: this.filter, steps: [{ kind: "case", id: "", side: "term", ...step }], pos: 0, finished: false };
+    this.save({ practice: this.practice });
+    this.go("round", { replace: this.screen === "round" });
+  }
+  playCase(set = nextCase(this.records, this.played, this.current?.set)) {
+    this.practiseStep({ kind: "case", set }, setOf<Case>(set)!.title);
+  }
+  playGame(game: GameName, set = nextGame(this.records, this.played, Math.random, game).set) {
+    this.practiseStep({ kind: "game", game, set }, `${GAMES[game].name}: ${setOf<GameSet>(set)!.name}`);
+  }
+  /** Spoken questions for two people, on one subject or on everything. */
+  playViva(deck = this.filter.deck) {
+    const list: readonly Viva[] = vivas.filter((v) => !deck || v.deck === deck);
+    const steps = dealViva(list, this.records, this.today, Math.random).map((v): Step => ({ kind: "viva", id: v.card, set: v.id, side: "term" }));
+    this.filter = { ...EVERYTHING, deck };
+    this.practice = { day: this.today, more: false, mode: "mixed", viva: true, about: `Quiz me: ${decks[deck] ?? "Everything"}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
+    if (!steps.length) return;
+    this.save({ practice: this.practice });
+    this.go("round", { replace: this.screen === "results" });
+  }
+
   next() {
     const step = this.current;
     if (!step?.picked) return;
+    // A game or a case on its own already ended with what was missed, so it goes back to where it was chosen.
+    if (this.screen === "round" && (step.kind === "game" || step.kind === "case")) {
+      this.save(this.put(this.advance(this.run!)));
+      return this.go(step.kind === "game" ? "games" : "cases", { replace: true });
+    }
     this.save(this.put(this.advance(this.run!)));
     this.afterMove();
   }

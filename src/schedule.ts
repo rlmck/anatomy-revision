@@ -76,6 +76,11 @@ export function quizFirst(id: string, now: number): Rec {
   return { ...r, due: now + DAY, interval: 1, stability: Math.min(r.stability, 1), recallDays: 0, lastRecall: null, nudged: true };
 }
 
+/** A slip in a quick game, which could be a finger rather than a gap. It comes back tomorrow, and what was learnt stands. */
+export function slip(rec: Rec, now: number): Rec {
+  return { ...rec, due: Math.min(rec.due, now + DAY), wrong: rec.wrong + 1, at: now };
+}
+
 /** When it was last answered in any way. */
 export const lastSeen = (rec: Rec) => rec.at ?? rec.last;
 

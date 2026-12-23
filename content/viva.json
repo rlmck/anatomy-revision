@@ -1,0 +1,239 @@
+[
+  {
+    "id": "viva:deltoid",
+    "deck": "msk",
+    "card": "msk:deltoid",
+    "q": "What does deltoid do, and which nerve supplies it?",
+    "points": ["Lifts the arm out to the side (abduction)", "The front part flexes the arm and the back part extends it", "Axillary nerve, C5 and C6"],
+    "why": { "q": "Why test it after a dislocated shoulder?", "a": "The axillary nerve wraps round the neck of the humerus, so a dislocation can injure it." },
+    "from": ["msk:deltoid", "neuro:axillary-nerve", "found:axillary"]
+  },
+  {
+    "id": "viva:rotator-cuff",
+    "deck": "msk",
+    "card": "msk:rotator-cuff",
+    "q": "Name the four rotator cuff muscles. What do they do together?",
+    "points": ["Supraspinatus and infraspinatus", "Teres minor and subscapularis", "Together they hold the head of the humerus in its socket"],
+    "why": { "q": "Why does the shoulder need them more than the hip does?", "a": "The shoulder's socket is shallow. The hip's is deep and holds almost the whole femoral head." },
+    "from": ["msk:rotator-cuff", "msk:glenoid-fossa", "msk:hip-joint"]
+  },
+  {
+    "id": "viva:gluteus-medius",
+    "deck": "msk",
+    "card": "msk:gluteus-medius",
+    "q": "What does gluteus medius do when you stand on one leg?",
+    "points": ["It keeps the pelvis level", "It works on the side you're standing on", "Superior gluteal nerve, L4 to S1"],
+    "why": { "q": "Why does the opposite side drop if it's weak?", "a": "The muscles on the standing side can't hold the pelvis up, so the unsupported side sinks. That's the Trendelenburg sign." },
+    "from": ["msk:gluteus-medius", "msk:trendelenburg-sign"]
+  },
+  {
+    "id": "viva:quadriceps",
+    "deck": "msk",
+    "card": "msk:quadriceps",
+    "q": "Name the quadriceps. What do they do?",
+    "points": ["Rectus femoris and vastus intermedius", "Vastus lateralis and vastus medialis", "They straighten the knee", "Femoral nerve, L2 to L4"],
+    "why": { "q": "Why can one of them also bend the hip?", "a": "Rectus femoris starts on the pelvis, so it's the only one that crosses the hip." },
+    "from": ["msk:quadriceps", "msk:rectus-femoris", "neuro:femoral-nerve"]
+  },
+  {
+    "id": "viva:hamstrings",
+    "deck": "msk",
+    "card": "msk:hamstrings",
+    "q": "Name the hamstrings. Where do they start, and what do they do?",
+    "points": ["Biceps femoris, semitendinosus and semimembranosus", "They start at the ischial tuberosity, except the short head of biceps femoris", "They bend the knee and extend the hip"],
+    "why": { "q": "Why doesn't the short head of biceps femoris extend the hip?", "a": "It starts on the femur, so it doesn't cross the hip." },
+    "from": ["msk:hamstrings", "msk:biceps-femoris", "msk:ischial-tuberosity"]
+  },
+  {
+    "id": "viva:acl",
+    "deck": "msk",
+    "card": "msk:acl",
+    "q": "What does the ACL do, and how is it often torn?",
+    "points": ["It stops the tibia sliding forwards on the femur", "It runs from the front of the tibia, up and back to the femur", "Often torn by twisting on a planted foot"],
+    "why": { "q": "Why does the PCL do the opposite job?", "a": "It runs the other way, from the back of the tibia forwards to the femur, so it stops the tibia sliding backwards." },
+    "from": ["msk:acl", "msk:pcl"]
+  },
+  {
+    "id": "viva:calf",
+    "deck": "msk",
+    "card": "msk:gastrocnemius",
+    "q": "How do gastrocnemius and soleus differ?",
+    "points": [
+      "Both point the foot, through the Achilles tendon",
+      "Gastrocnemius starts on the femur, so it also helps bend the knee",
+      "Soleus lies underneath and doesn't cross the knee",
+      "Both have the tibial nerve"
+    ],
+    "why": { "q": "Why is soleus suited to standing for a long time?", "a": "It's mostly slow-twitch fibres, which resist fatigue." },
+    "from": ["msk:gastrocnemius", "msk:soleus", "msk:achilles-tendon", "msk:type-i-muscle-fibres", "neuro:tibial-nerve"]
+  },
+  {
+    "id": "viva:ankle-sprain",
+    "deck": "msk",
+    "card": "msk:atfl",
+    "q": "Which ankle ligament is sprained most often, and how?",
+    "points": ["The anterior talofibular ligament (ATFL)", "It runs from the lateral malleolus to the talus", "The foot rolls into inversion"],
+    "why": { "q": "Why is balance work part of the rehab?", "a": "Proprioception, the sense of where the joint is, can be poorer after a sprain." },
+    "from": ["msk:atfl", "found:inversion", "neuro:proprioception"]
+  },
+  {
+    "id": "viva:planes",
+    "deck": "found",
+    "card": "found:sagittal-plane",
+    "q": "Name the three planes, and a movement in each.",
+    "points": ["Sagittal: flexion and extension", "Frontal: abduction and adduction", "Transverse: rotation"],
+    "why": { "q": "Why does everyone use the anatomical position?", "a": "It's one agreed starting point, so the words mean the same thing whichever way the patient is lying." },
+    "from": ["found:sagittal-plane", "found:frontal-plane", "found:transverse-plane", "found:anatomical-position"]
+  },
+  {
+    "id": "viva:proximal",
+    "deck": "found",
+    "card": "found:proximal",
+    "q": "Explain proximal and distal, with an example.",
+    "points": ["Proximal is closer to the trunk", "Distal is further from it", "For example, the elbow is proximal to the wrist"],
+    "why": { "q": "Why not just say above and below?", "a": "The hand can be above or below the elbow, depending on where the arm is. Proximal and distal never change." },
+    "from": ["found:proximal", "found:distal"]
+  },
+  {
+    "id": "viva:foot-movements",
+    "deck": "found",
+    "card": "found:dorsiflexion",
+    "q": "Show me, or describe, four movements of the foot.",
+    "points": ["Dorsiflexion: the foot comes up towards the shin", "Plantarflexion: the foot points down", "Inversion: the sole turns inwards", "Eversion: the sole turns outwards"],
+    "why": { "q": "Why does walking on the heels test tibialis anterior?", "a": "It holds the foot up in dorsiflexion, and tibialis anterior is the strongest muscle for that." },
+    "from": ["found:dorsiflexion", "found:plantarflexion", "found:inversion", "found:eversion", "msk:tibialis-anterior"]
+  },
+  {
+    "id": "viva:valgus",
+    "deck": "found",
+    "card": "found:valgus",
+    "q": "What do valgus and varus mean at the knee?",
+    "points": ["Valgus: the lower leg angles away from the midline, as in knock knees", "Varus: it angles towards the midline, as in bow legs"],
+    "why": { "q": "Why does a blow to the outside of the knee injure the MCL?", "a": "It forces the knee into valgus, and the MCL is the ligament that resists that." },
+    "from": ["found:valgus", "found:varus", "msk:mcl"]
+  },
+  {
+    "id": "viva:motor-neurons",
+    "deck": "neuro",
+    "card": "neuro:upper-motor-neuron",
+    "q": "How do upper and lower motor neuron signs differ?",
+    "points": ["Upper: spasticity, brisk reflexes and a Babinski sign", "Lower: floppy weakness, wasting, reduced reflexes and twitching", "Both cause weakness"],
+    "why": { "q": "Why does a stroke give upper motor neuron signs?", "a": "It damages the neurons that start in the brain, before they reach the lower motor neurons." },
+    "from": ["neuro:upper-motor-neuron", "neuro:lower-motor-neuron"]
+  },
+  {
+    "id": "viva:crossing",
+    "deck": "neuro",
+    "card": "neuro:medulla-oblongata",
+    "q": "Why does a stroke on the left weaken the right side?",
+    "points": ["Each half of the cerebrum mostly moves the opposite side", "The movement fibres start in the motor cortex", "Most of them cross over in the medulla"],
+    "why": { "q": "Why does damage to one side of the cerebellum show on the same side?", "a": "Each side of the cerebellum coordinates its own side of the body." },
+    "from": ["neuro:medulla-oblongata", "neuro:cerebrum", "neuro:primary-motor-cortex", "neuro:cerebellum"]
+  },
+  {
+    "id": "viva:lobes",
+    "deck": "neuro",
+    "card": "neuro:frontal-lobe",
+    "q": "Name the four lobes of the brain, and one job for each.",
+    "points": ["Frontal: movement and planning", "Parietal: touch and body position", "Temporal: hearing and memory", "Occipital: vision"],
+    "why": { "q": "Why can damage at the back of the head affect sight?", "a": "The occipital lobe processes vision, however healthy the eyes are." },
+    "from": ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe"]
+  },
+  {
+    "id": "viva:reflex",
+    "deck": "neuro",
+    "card": "neuro:reflex-arc",
+    "q": "Take me through the knee jerk.",
+    "points": ["Tapping the patellar ligament stretches the quadriceps", "A sensory neuron carries the signal to the spinal cord", "A motor neuron carries it back, and the quadriceps contracts"],
+    "why": { "q": "Why is it so quick?", "a": "The spinal cord sets it off before the brain gets involved." },
+    "from": ["neuro:reflex-arc", "neuro:stretch-reflex", "neuro:knee-jerk"]
+  },
+  {
+    "id": "viva:carpal-tunnel",
+    "deck": "neuro",
+    "card": "neuro:median-nerve",
+    "q": "What happens in carpal tunnel syndrome?",
+    "points": [
+      "The median nerve is squeezed at the front of the wrist",
+      "Numbness and tingling in the thumb, index, middle and half of the ring finger",
+      "In severe cases, the muscles at the base of the thumb waste"
+    ],
+    "why": { "q": "Why is the little finger spared?", "a": "Its feeling comes from the ulnar nerve." },
+    "from": ["neuro:median-nerve", "msk:carpal-tunnel", "msk:thenar-muscles", "neuro:ulnar-nerve"]
+  },
+  {
+    "id": "viva:foot-drop",
+    "deck": "neuro",
+    "card": "neuro:common-fibular-nerve",
+    "q": "What is foot drop, and which nerve is often to blame?",
+    "points": ["The front of the foot can't be lifted", "Tibialis anterior isn't working", "Often the common fibular nerve, at the neck of the fibula"],
+    "why": { "q": "Why is the nerve easy to injure there?", "a": "It wraps round the bone just under the skin, with little to protect it." },
+    "from": ["neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "msk:tibialis-anterior"]
+  },
+  {
+    "id": "viva:heart-path",
+    "deck": "cardio",
+    "card": "cardio:right-atrium",
+    "q": "Take me through the heart, from blood arriving from the body to blood leaving for the body.",
+    "points": ["Right atrium, tricuspid valve, right ventricle", "Pulmonary valve, pulmonary artery, lungs", "Pulmonary veins, left atrium, mitral valve", "Left ventricle, aortic valve, aorta"],
+    "why": { "q": "Why is the left ventricle's wall the thickest?", "a": "It pumps to the whole body. The right ventricle only pumps to the lungs, which need less pressure." },
+    "from": [
+      "cardio:right-atrium",
+      "cardio:tricuspid-valve",
+      "cardio:right-ventricle",
+      "cardio:pulmonary-valve",
+      "cardio:pulmonary-artery",
+      "cardio:pulmonary-vein",
+      "cardio:left-atrium",
+      "cardio:mitral-valve",
+      "cardio:left-ventricle",
+      "cardio:aortic-valve",
+      "cardio:aorta"
+    ]
+  },
+  {
+    "id": "viva:conduction",
+    "deck": "cardio",
+    "card": "cardio:sinoatrial-node",
+    "q": "How does the signal for a heartbeat travel?",
+    "points": ["It starts at the SA node, in the right atrium", "The AV node holds it back for a moment", "Bundle of His, bundle branches, then Purkinje fibres"],
+    "why": { "q": "Why does the AV node hold it back?", "a": "The delay gives the ventricles time to fill before they contract." },
+    "from": ["cardio:sinoatrial-node", "cardio:atrioventricular-node", "cardio:bundle-of-his", "cardio:purkinje-fibres"]
+  },
+  {
+    "id": "viva:cardiac-output",
+    "deck": "cardio",
+    "card": "cardio:cardiac-output",
+    "q": "What is cardiac output, and how do you work it out?",
+    "points": ["The blood each ventricle pumps in a minute", "Heart rate multiplied by stroke volume", "About 5 litres a minute at rest"],
+    "why": { "q": "Why might a very fit person have a slow resting pulse?", "a": "Endurance training raises stroke volume, so fewer beats move the same amount of blood." },
+    "from": ["cardio:cardiac-output", "cardio:heart-rate", "cardio:stroke-volume", "cardio:bradycardia"]
+  },
+  {
+    "id": "viva:breathing-in",
+    "deck": "cardio",
+    "card": "cardio:diaphragm",
+    "q": "What happens when you breathe in?",
+    "points": ["The diaphragm contracts and flattens", "The external intercostals lift the ribs", "Pressure in the lungs falls, so air flows in"],
+    "why": { "q": "Why is quiet breathing out no effort?", "a": "The stretched lungs recoil on their own as the diaphragm relaxes." },
+    "from": ["cardio:diaphragm", "cardio:external-intercostals", "cardio:inspiration", "cardio:expiration"]
+  },
+  {
+    "id": "viva:drive",
+    "deck": "cardio",
+    "card": "cardio:central-chemoreceptors",
+    "q": "What normally tells you to breathe?",
+    "points": ["Mainly carbon dioxide, not oxygen", "Central chemoreceptors in the medulla sense it", "They respond as it makes the cerebrospinal fluid more acidic"],
+    "why": { "q": "Why can opioid medicines slow breathing?", "a": "They act on the respiratory centre and weaken the drive to breathe." },
+    "from": ["cardio:central-chemoreceptors", "cardio:respiratory-centre"]
+  },
+  {
+    "id": "viva:gas-exchange",
+    "deck": "cardio",
+    "card": "cardio:gas-exchange",
+    "q": "How does oxygen get from the air into the blood?",
+    "points": ["It reaches the alveoli", "It crosses by diffusion, from higher to lower concentration", "Carbon dioxide crosses the other way"],
+    "why": { "q": "Why are the alveoli good at this?", "a": "There are hundreds of millions of them, so the surface is huge, and the walls are very thin." },
+    "from": ["cardio:gas-exchange", "cardio:diffusion", "cardio:alveoli"]
+  }
+]

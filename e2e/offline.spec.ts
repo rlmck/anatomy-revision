@@ -1,7 +1,8 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, colourIn, DAY, EVENING, importOld, oldProgress, presser, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, colourIn, DAY, decide, EVENING, importOld, oldProgress, play, presser, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
+  test.slow();
   await page.goto("./#/about");
   await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
   await context.setOffline(true);
@@ -29,6 +30,31 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await page.keyboard.press("q");
   await answer(page, presser(page, "keyboard", false));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d+ of 12 right$/);
+
+  // Every case, with all its pictures, then a game and a spoken question.
+  const drawn = () => page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
+  await page.goto("./#/cases");
+  const names = await page.locator(".case-list b").allTextContents();
+  expect(names).toHaveLength(6);
+  for (const name of names) {
+    await page.goto("./#/cases");
+    await page.locator(".case-list button", { hasText: name }).click();
+    const press = presser(page, "keyboard", false);
+    while (!(await page.locator(".summing-up").count())) {
+      await decide(page, press);
+      await drawn();
+      await press("next");
+      await expect(page.locator(".case.answered:not(.summing-up)")).toHaveCount(0);
+    }
+  }
+  await page.goto("./#/games");
+  await page.keyboard.press("1");
+  await play(page, "keyboard", false);
+  await drawn();
+  await page.goto("./#/viva");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect(page.locator(".sheet")).toBeVisible();
 });
 
 /** Installed and running from the stored copy, as on every visit after the first. */

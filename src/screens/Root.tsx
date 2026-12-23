@@ -7,6 +7,8 @@ import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Search as SearchIcon, Toda
 import { matchStatusBar } from "../theme";
 import { About } from "./About";
 import { Done, Results } from "./Done";
+import { setOf } from "../play";
+import { Cases, Games, QuizMe } from "./Choose";
 import { Guide, Guides } from "./Guides";
 import { Practise } from "./Practise";
 import { Progress } from "./Progress";
@@ -26,6 +28,9 @@ const TITLES: Record<Screen, string> = {
   atlas: "Atlas",
   guides: "Guides",
   guide: "Guide",
+  cases: "Patient cases",
+  games: "Games",
+  viva: "Quiz me",
 };
 const asking = (s: Screen) => s === "session" || s === "round";
 
@@ -41,7 +46,7 @@ function Atlas({ app }: { app: App }) {
 export function Root({ app }: { app: App }) {
   useApp(app);
   // A question or a guide takes the colour of its subject, right up into the phone's status bar.
-  const deck = (asking(app.screen) && app.current && cardById.get(app.current.id)?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || "";
+  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || "";
   useLayoutEffect(() => {
     if (deck) document.documentElement.dataset.deck = deck;
     else delete document.documentElement.dataset.deck;
@@ -66,6 +71,9 @@ export function Root({ app }: { app: App }) {
       {app.screen === "atlas" && <Atlas app={app} />}
       {app.screen === "guides" && <Guides app={app} />}
       {app.screen === "guide" && <Guide key={app.args[0]} app={app} topic={topicById.get(app.args[0]!)!} />}
+      {app.screen === "cases" && <Cases app={app} />}
+      {app.screen === "games" && <Games app={app} />}
+      {app.screen === "viva" && <QuizMe app={app} />}
       {app.searching && <Search app={app} />}
     </>
   );
@@ -75,7 +83,7 @@ const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
   ["guides", "Guides", Book, ["guide"]],
-  ["practise", "Practise", PractiseIcon, ["results"]],
+  ["practise", "Practise", PractiseIcon, ["results", "cases", "games", "viva"]],
   ["progress", "Progress", ProgressIcon, []],
 ];
 

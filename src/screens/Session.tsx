@@ -5,8 +5,12 @@ import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Tick } from "../icons";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl } from "../Plate";
+import { type Case, setOf } from "../play";
 import { isQuiz, type Step } from "../session";
+import { CaseScreen } from "./Case";
+import { GameScreen } from "./games";
 import { LabelIt } from "./Label";
+import { VivaScreen } from "./Viva";
 
 export const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
@@ -16,12 +20,26 @@ function termSize(term: string) {
   return { "--h-phone": `${Math.min(46, Math.floor(645 / longest))}px`, "--h-laptop": `${Math.min(76, Math.floor(960 / longest))}px` };
 }
 
+function Asked({ app, step }: { app: App; step: Step }) {
+  if (step.kind === "case") return <CaseScreen app={app} step={step} />;
+  if (step.kind === "game") return <GameScreen app={app} step={step} />;
+  if (step.kind === "viva") return <VivaScreen app={app} step={step} />;
+  const card = cardById.get(step.id)!;
+  if (step.kind === "label") return <LabelIt app={app} card={card} step={step} />;
+  return isQuiz(step) ? <Quiz app={app} card={card} step={step} /> : <Flashcard app={app} card={card} step={step} />;
+}
+
+/** Where to go when a round is stopped: back to where it was started. */
+const HOME = { case: "cases", game: "games", viva: "viva" } as const;
+
 export function SessionScreen({ app, step }: { app: App; step: Step }) {
   const s = app.run!;
-  const card = cardById.get(step.id)!;
-  const n = s.pos + 1;
-  const stop = () => app.go(app.screen === "round" ? "practise" : "today");
-  useKeys({ Escape: stop, f: () => app.toggleFlag(card.id) });
+  // A case on its own is a round of one, so what's counted is its steps.
+  const inCase = step.kind === "case" ? setOf<Case>(step.set)!.steps.length : 0;
+  const alone = s.steps.length === 1;
+  const [n, all] = alone && inCase ? [Math.min(inCase, (step.at ?? 0) + 1), inCase] : [s.pos + 1, s.steps.length];
+  const stop = () => app.go(app.screen === "round" ? (HOME[step.kind as keyof typeof HOME] ?? "practise") : "today");
+  useKeys({ Escape: stop, f: step.id && step.kind !== "viva" ? () => app.toggleFlag(step.id) : undefined });
   return (
     <div class="run-page">
       <header class="run">
@@ -30,14 +48,20 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
           <span>Stop for now</span>
           <kbd>Esc</kbd>
         </button>
-        <div class="track" role="progressbar" aria-label="Progress through this session" aria-valuemin={0} aria-valuemax={s.steps.length} aria-valuenow={n} aria-valuetext={`${n} of ${s.steps.length}`}>
-          <i style={{ width: `${(n / s.steps.length) * 100}%` }} />
-        </div>
-        <span class="count">
-          {n} of {s.steps.length}
-        </span>
+        {alone && step.kind === "game" ? (
+          <span class="track none" />
+        ) : (
+          <>
+            <div class="track" role="progressbar" aria-label="Progress through this session" aria-valuemin={0} aria-valuemax={all} aria-valuenow={n} aria-valuetext={`${n} of ${all}`}>
+              <i style={{ width: `${(n / all) * 100}%` }} />
+            </div>
+            <span class="count">
+              {n} of {all}
+            </span>
+          </>
+        )}
       </header>
-      {step.kind === "label" ? <LabelIt key={s.pos} app={app} card={card} step={step} /> : isQuiz(step) ? <Quiz key={s.pos} app={app} card={card} step={step} /> : <Flashcard key={s.pos} app={app} card={card} step={step} />}
+      <Asked key={`${s.pos} ${step.set ?? ""}`} app={app} step={step} />
     </div>
   );
 }

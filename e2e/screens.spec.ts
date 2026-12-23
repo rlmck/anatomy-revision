@@ -1,12 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
+import { answer, BODY_WAIT, cards, DAY, decide, EVENING, importOld, oldProgress, open, play, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
   // Pictures fade in as they load. Wait for the ones on screen.
   await page.waitForFunction(() => [...document.images].every((i) => i.complete || i.getBoundingClientRect().top > innerHeight || i.getBoundingClientRect().bottom < 0));
+  // Loaded isn't yet drawn: each one is unpacked first.
+  await page.evaluate(() => Promise.all([...document.images].filter((i) => i.naturalWidth && i.getBoundingClientRect().top < innerHeight).map((i) => i.decode().catch(() => {}))));
   await page.waitForTimeout(80);
   await page.screenshot({ path: `test-results/screens/${name}-${project}-${theme}.png` });
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -19,7 +21,8 @@ async function look(page: Page, name: string, project: string, theme: string) {
     const phone = innerWidth < 900;
     for (const el of document.querySelectorAll<HTMLElement>("button, nav a, label:has(input), h1, h2, p, td, li, .count")) {
       const r = el.getBoundingClientRect();
-      if (r.width < 2 || el.closest(".sr, .tags, .tiles, [data-showing]") || el.matches(".sr, .labs *")) continue;
+      // The cover in Quiz me is a panel, not a button near the edge.
+      if (r.width < 2 || el.closest(".sr, .tags, .tiles, [data-showing]") || el.matches(".sr, .labs *, .cover-up")) continue;
       // A small dot can still take a big tap, through its ::after.
       const tall = Math.max(r.height, el.matches(".number") ? parseFloat(getComputedStyle(el, "::after").height) : 0);
       const what = `${el.tagName.toLowerCase()} "${el.textContent!.trim().slice(0, 30)}"`;
@@ -51,7 +54,7 @@ for (const theme of ["light", "dark"] as const)
       await shot("04-today-interrupted");
       await page.keyboard.press("Enter");
       const [, total] = await position(page);
-      await answer(page, press, total - 7);
+      await answer(page, press, total - 5);
       await shot("05-quiz-question");
       let right = false;
       let wrong = false;
@@ -64,9 +67,9 @@ for (const theme of ["light", "dark"] as const)
         right ||= ok;
         wrong ||= !ok;
         await press("next");
-        if (n < total) await expect(page.locator(".count")).toHaveText(`${n + 1} of ${total}`);
-        else break;
+        await expect(page.locator(".count")).toHaveText(`${n + 1} of ${total}`);
       }
+      await answer(page, press);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
       await shot("08-finished");
       await page.keyboard.press("Escape");
@@ -189,6 +192,81 @@ for (const theme of ["light", "dark"] as const)
         done.add(kind);
         await page.keyboard.press("Enter");
       }
+    });
+
+    for (const k of [0, 1, 2, 3, 4, 5]) test(`case ${k + 1}, step by step`, async ({ page }, info) => {
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      const press = presser(page, "keyboard", false);
+      await open(page);
+      await page.goto("./#/cases");
+      await expect(page.locator(".case-list")).not.toHaveCount(0);
+      if (!k) await shot("60-cases");
+      await expect(page.locator(".case-list button")).toHaveCount(6);
+      await page.locator(".case-list button").nth(k).click();
+      const [, all] = await position(page);
+      for (let n = 1; n <= all; n++) {
+        await expect(page.locator(".count")).toHaveText(`${n} of ${all}`);
+        await expect(page.locator(".case:not(.answered)")).toBeVisible();
+        await shot(`61-case-${k + 1}-${n}a`);
+        await decide(page, press);
+        await shot(`61-case-${k + 1}-${n}b`);
+        await press("next");
+      }
+      await expect(page.locator(".chain")).toBeVisible();
+      await shot(`61-case-${k + 1}-end`);
+    });
+
+    test("games and Quiz me", async ({ page }, info) => {
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.goto("./#/games");
+      await expect(page.locator(".game-list")).toBeVisible();
+      await shot("70-games");
+      for (const [game, set, first] of [
+        ["Match", "Muscles and their nerves", "1"],
+        ["Blitz", "Lung volumes", "1"],
+        ["Sort it", "Leg muscles by nerve", "3"],
+        ["In order", "Blood from lungs to body", "2"],
+      ] as const) {
+        const id = game.toLowerCase().replace(" ", "-");
+        await page.goto("./#/games");
+        await page.locator("section", { has: page.getByRole("heading", { name: game }) }).getByRole("button", { name: set }).click();
+        await expect(page.locator(".game")).toBeVisible();
+        await shot(`71-${id}`);
+        await page.keyboard.press(first);
+        await shot(`72-${id}-going`);
+        if (game === "Blitz") {
+          // Without the clock from the start, so the end can be reached.
+          await page.keyboard.press("Escape");
+          await page.locator("section", { has: page.getByRole("heading", { name: game }) }).getByRole("button", { name: set }).click();
+        }
+        if (game === "Match") await page.keyboard.press("Backspace");
+        if (game === "Sort it") for (let i = 1; !(await page.locator(".answered").count()); i++) await page.keyboard.press(String((i % 4) + 1));
+        else await play(page, "keyboard", false);
+        await shot(`73-${id}-end`);
+      }
+      for (const seat of ["Side by side", "Opposite each other"]) {
+        const id = seat.split(" ")[0]!.toLowerCase();
+        await page.goto("./#/viva");
+        await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+        const choice = page.getByRole("radio", { name: seat });
+        const phone = !!(await choice.count()); // only a phone can lie flat between two people
+        if (!phone && id !== "side") continue;
+        if (phone) await choice.check({ force: true });
+        await shot(`80-quiz-me-${id}`);
+        await page.getByRole("button", { name: /^Start/ }).click();
+        await shot(`81-quiz-me-${id}-covered`);
+        await page.keyboard.press("Space");
+        await shot(`82-quiz-me-${id}-lifted`);
+        for (let n = 1; n <= 6; n++) {
+          await expect(page.locator(".count")).toHaveText(`${n} of 6`);
+          if (n > 1) await page.keyboard.press("Space");
+          await page.keyboard.press(n % 3 ? "2" : "1");
+        }
+      }
+      await shot("83-quiz-me-results");
     });
 
     test("the atlas", async ({ page }, info) => {

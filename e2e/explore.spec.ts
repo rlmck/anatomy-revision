@@ -79,11 +79,13 @@ test("search finds a muscle by a slip of the thumb and opens it", async ({ page 
   await expect(page.locator(".page.guide h1")).toHaveText("Cardiac cycle and blood pressure");
 });
 
-test("every topic has a guide that fits, with every picture there", async ({ page }) => {
+// In parts, so they can run side by side.
+for (const part of [0, 1, 2, 3])
+  test(`every topic has a guide that fits, with every picture there, part ${part + 1}`, async ({ page }) => {
   await open(page);
   const missing: string[] = [];
   page.on("response", (r) => r.status() >= 400 && missing.push(r.url()));
-  for (const t of topics) {
+  for (const t of topics.filter((_, i) => i % 4 === part)) {
     await page.goto(`./#/guide/${t.id}`);
     await expect(h1(page)).toHaveText(t.name);
     for (const name of ["The big picture", "The parts to know", "How they work together", "Why it matters to a physio", "Easily mixed up", "Your progress"]) await expect(page.getByRole("heading", { name, exact: true })).toBeAttached();
@@ -209,7 +211,7 @@ test("Label it joins the daily session once some of its parts have been met", as
   const met = cards.filter((c) => c.topic === "shoulder").slice(0, 8);
   await importOld(page, progressFile(met, EVENING - 86_400_000));
   await page.getByRole("link", { name: "Today" }).click();
-  await expect(page.locator(".list")).toContainText("4 to label");
+  await expect(page.locator(".list")).toContainText("3 to label");
   await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
   await expect(page.locator(".list")).not.toContainText("to label");
 });

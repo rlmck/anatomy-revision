@@ -20,12 +20,16 @@ Keep this list true.
 - The model isn't always right. Before trusting a pointer, a name or an origin, check it against a labelled plate. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`) and `ENDS` (`tools/atlas/pack.mjs`).
 - Picture files are named by a hash, so an address can't give an answer away. Label it pictures are numbered for the same reason.
 - Playwright runs with motion off except in `e2e/motion.spec.ts`.
+- Games and cases only change cards that have already been met. Best times and finished cases live under their own `played` key and aren't in the progress file.
+- Things being dragged are marked with `data-held`, not a class, because drawing the screen again could write over a class.
 - Textbooks other than the openly licensed sources in SPEC.md are copyrighted. Don't copy their wording or figures.
 
 # Content rules
 - Only checked cards go in `content/cards.json`. The rest wait in `content/unchecked.json`, which the app never loads. A topic needs 6 checked cards before it goes live.
 - Never mark a card's `source` without opening that source and confirming the fact. An unchecked card stays `null`.
 - Every sentence in `content/guides.json` names the live cards it rests on. A fact no card has needs a card first.
+- Cases, game sets and spoken questions are in `content/cases.json`, `games.json` and `viva.json`. Each names the live cards it rests on (`from`, `card`). A fact no card has needs an open source in `src`, a second reader for the fact, and a clinical read of the whole case.
+- In a `pairs` set, list any other right-hand side that's also fairly true in `also`. Blitz borrows them to make false statements, so a missing one marks a right answer wrong.
 - If sources disagree or you aren't sure, leave the card out and add it to `content/QUESTIONS.md` for the owner.
 - Don't weaken `scripts/check-content.mjs` to make it pass. Fix the card.
 

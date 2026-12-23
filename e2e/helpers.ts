@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, type Page, test as base } from "@playwright/test";
+import { expect, type Locator, type Page, test as base } from "@playwright/test";
 
 /** How long the 3D body may take to appear. Without a graphics chip, on GitHub, it takes much longer. */
 export const BODY_WAIT = process.env.CI ? 60_000 : 20_000;
@@ -110,24 +110,75 @@ export const progressFile = (list: { id: string }[], at: number, change: Record<
     flags: [],
   });
 
-type Press = (name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>;
+type Press = ((name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>) & { how: "touch" | "keyboard"; hasTouch: boolean };
 
 /** Answers by touch or by keyboard, using only that. */
 export function presser(page: Page, how: "touch" | "keyboard", hasTouch: boolean): Press {
   if (how === "keyboard") {
     const keys = { show: "Space", knew: "2", missed: "1", next: "Enter", option: "2", numbers: "n", spot: "2" };
-    return (name) => page.keyboard.press(keys[name]);
+    return Object.assign((name: keyof typeof keys) => page.keyboard.press(keys[name]), { how, hasTouch });
   }
   const find = {
     show: page.getByRole("button", { name: "Show answer" }),
     knew: page.getByRole("button", { name: "Knew it" }),
     missed: page.getByRole("button", { name: "Didn't know" }),
-    next: page.getByRole("button", { name: /^(Next|Finish)/ }),
+    next: page.getByRole("button", { name: /^(Next|Finish|See how it fits)/ }),
     option: page.locator(".opts button").nth(1),
     numbers: page.getByRole("button", { name: "Choose by number" }),
     spot: page.getByRole("button", { name: "Spot 2", exact: true }),
   };
-  return (name) => (hasTouch ? find[name].tap() : find[name].click());
+  return Object.assign((name: keyof typeof find) => (hasTouch ? find[name].tap() : find[name].click()), { how, hasTouch });
+}
+
+/** Plays whichever game is showing to its end, using numbers or by tapping. Order and sorting are guessed at. */
+export async function play(page: Page, how: "touch" | "keyboard", hasTouch: boolean) {
+  const over = page.locator(".game.answered .verdict h2");
+  const hit = (l: Locator) => (hasTouch ? l.tap() : l.click());
+  if (await page.locator(".game.match").count()) {
+    for (let left = await page.locator(".cell.a").count(); left > 0; left--) {
+      const a = page.locator(".cell.a:not(.paired)").first();
+      const i = (await a.getAttribute("data-cell"))!.slice(1);
+      if (how === "keyboard") {
+        const row = (side: string) => page.locator(`.cell.${side}`).evaluateAll((l, name) => l.findIndex((e) => (e as HTMLElement).dataset.cell === name) + 1, side + i);
+        await page.keyboard.press(String(await row("a")));
+        await page.keyboard.press(String(await row("b")));
+      } else {
+        await hit(a);
+        await hit(page.locator(`[data-cell=b${i}]`));
+      }
+      await expect(page.locator(".cell.a:not(.paired)")).toHaveCount(left - 1);
+    }
+  } else if (await page.locator(".game.blitz").count()) {
+    const off = page.getByRole("button", { name: "No clock" });
+    if (await off.count()) await hit(off);
+    for (let n = 1; n <= 12; n++) {
+      await expect(page.locator(".blitz .hint")).toContainText(`${n} `);
+      await (how === "keyboard" ? page.keyboard.press(n % 2 ? "1" : "ArrowRight") : hit(page.getByRole("button", { name: n % 2 ? "False" : "True" })));
+    }
+  } else if (await page.locator(".game.sort").count()) {
+    const all = Number((await page.locator(".score").textContent())!.split(" of ")[1]);
+    for (let n = 1; n <= all; n++) {
+      await expect(page.locator(".score")).toHaveText(`${n} of ${all}`);
+      await (how === "keyboard" ? page.keyboard.press(String((n % 2) + 1)) : hit(page.locator(".bin").nth(n % 2)));
+    }
+  } else {
+    const all = Number((await page.locator(".score").textContent())!.split(" of ")[1]);
+    for (let n = 0; n < all; n++)
+      for (let k = 0; (await page.locator(".step.placed").count()) === n; k++) {
+        if (how === "keyboard") await page.keyboard.press(String(k + 1));
+        else await hit(page.locator(".waiting .step").nth(k));
+      }
+  }
+  await expect(over).toBeVisible();
+}
+
+/** One decision in a case, answered the same way every time. */
+export async function decide(page: Page, press: Press) {
+  if (await page.locator(".case.by-tap").count()) {
+    await press("numbers");
+    await press("spot");
+  } else await press("option");
+  await expect(page.locator(".case .verdict h2")).toBeVisible();
 }
 
 /** Works through the session until it ends, or until `stopAt`. */
@@ -135,7 +186,17 @@ export async function answer(page: Page, press: Press, stopAt = Infinity) {
   for (;;) {
     const [n, total] = await position(page);
     if (n >= stopAt) return;
-    if (await page.locator(".label-it").count()) {
+    if (await page.locator(".game").count()) {
+      await play(page, press.how, press.hasTouch);
+      await press("next");
+    } else if (await page.locator(".case").count()) {
+      for (let at = 1; !(await page.locator(".summing-up").count()); at++) {
+        await decide(page, press);
+        await press("next");
+        await expect(page.locator(".case.answered:not(.summing-up)"), `step ${at}`).toHaveCount(0);
+      }
+      await press("next");
+    } else if (await page.locator(".label-it").count()) {
       if (await page.locator(".by-tap").count()) {
         await press("numbers");
         await press("spot");

@@ -24,6 +24,20 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Circumduction.** I found no usable source for the order many courses teach (flexion, abduction, extension, adduction), so the card describes the cone shape instead.
 
+## From the patient cases
+
+**The uneven pulse.** The case says to contact the GP surgery the same day about a new, irregular pulse of 110 in someone who feels well. The NHS page says to see a GP, with no timescale, and to call 999 if there are other symptoms. Same day, and holding off the class, are clinical judgement. What would the course or a local service say?
+
+**The slapping foot.** The NHS page says to see a GP about foot drop, with no timescale, so the case gives none.
+
+**Is a strong turn inwards enough to rule out the back?** One paper says weak inversion tells an L5 root problem from a nerve problem at the knee. Another says strong inversion supports the knee but doesn't prove it. The case takes the more careful line.
+
+**Exercise for sore gluteal tendons.** The review behind this found that it helps people do more, but rated the evidence as low certainty. The case says "can help".
+
+**When spasticity starts after a stroke.** Studies vary from 3 days to 6 weeks. The case says "days or weeks".
+
+**Hypoxic drive.** Older teaching says extra oxygen in COPD takes away the drive to breathe. The paper used here says the main reason is blood going to parts of the lung with little fresh air. The case teaches that. Does the course?
+
 ## Nerve roots that vary between books
 
 | Card | What the card says | What else is in print |

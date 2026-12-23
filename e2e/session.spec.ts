@@ -49,14 +49,15 @@ test("closing the app on an answered quiz question doesn't let it be answered tw
   await page.keyboard.press("Enter");
   const press = presser(page, "keyboard", false);
   const [, total] = await position(page);
-  await answer(page, press, total - 7);
+  // The quiz comes before the game and the case.
+  await answer(page, press, total - 5);
   await press("option");
   const verdict = await page.locator(".verdict h2").textContent();
   await page.reload();
   await expect(page.locator(".verdict h2")).toHaveText(verdict!);
   await expect(page.locator(".opts button:enabled")).toHaveCount(0);
   await press("next");
-  expect((await position(page))[0]).toBe(total - 6);
+  expect((await position(page))[0]).toBe(total - 4);
 });
 
 test("the phone's back button leaves a session without losing it", async ({ page }) => {
@@ -86,6 +87,8 @@ test("200 waiting reviews show the daily cap and not a word about it", async ({ 
   await expect(page.getByText("Brought in 200 cards.")).toBeVisible();
   await page.getByRole("link", { name: "Today" }).click();
   await expect(page.locator(".list")).toContainText(/\b(1[5-9]|[23]\d|40) reviews/);
+  await expect(page.locator(".list")).toContainText("1 game");
+  await expect(page.locator(".list")).toContainText("1 case");
   const quiet = async () => expect(await page.locator("body").innerText()).not.toMatch(/overdue|behind|backlog|catch up|waiting|\bdue\b|late\b|streak|200 rev/i);
   await quiet();
   await page.keyboard.press("Enter");

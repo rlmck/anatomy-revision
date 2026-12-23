@@ -13,7 +13,7 @@
 
 **Order of work:** stage 1, then check the first 180 or so core cards, then publish, then stages 2 to 7. After that, publish again at the end of each stage.
 
-**Status:** stages 1 to 3 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stages 4 and 5 together (games, cases and Quiz me).
+**Status:** stages 1 to 5 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stage 6, more cases, game sets and spoken questions, and Label it for the arm and hand.
 
 **Changed after stage 2:** the owner found the app worked but felt basic, and asked for a revision guide to explore as well as be tested on. That replaced the old stage 3. See "Stage 3 as built" below, which wins over `SPEC.md` where they differ.
 
@@ -44,7 +44,16 @@ Stages 1 to 5 should take me one to three hours of working time in all, includin
 - **What the model lacks:** the phrenic and inferior gluteal nerves, bursae, some bony processes, and anything inside the eye or ear. Two parts under a non-commercial licence were left out. Those cards show words instead.
 - **Where the model was wrong** the app overrides it, after checking against labelled plates and the cards: which end of a muscle is its origin (`ENDS` in `pack.mjs`), where three bony landmarks are (`MOVED` in `structures.ts`), and where pointers go (`POINTER` in `stage.ts`).
 - **Guides are built from checked cards.** Every sentence in `content/guides.json` names the cards it rests on, and `check-content.mjs` enforces it. A second reader checked all 558 pieces of text.
-- **Label it** covers the shoulder and thigh. Other regions need numbered pictures in `scenes.ts` and a check of every pointer.
+- **Label it** covers the shoulder, thigh, knee, and ankle and foot. Other regions need numbered pictures in `scenes.ts` and a check of every pointer.
+
+## Stages 4 and 5 as built
+
+- **The daily session** now ends with one game and one case. To stay at about 15 minutes, the quiz round went from 8 questions to 4 and Label it from 4 to 3.
+- **Which game and case:** the ones played longest ago, and about cards already met. Both are chosen when they're reached.
+- **What counts:** games, cases and Quiz me never start a new card, and never make one "learnt" on their own. A slip in a game brings a met card back a little sooner. A wrong step in a case counts like a wrong quiz answer. Quiz me counts in full, because someone has listened to the answer.
+- **Best times and which cases are done** are saved on the device, but aren't in the progress file, because the export format hasn't changed.
+- **Dragging was added** to every game. Tapping and number keys do the same things.
+- **Cases** rest on checked cards, plus open sources named at the end of the case. Each was read twice for facts and twice for clinical sense.
 
 ## Approved changes to the spec
 

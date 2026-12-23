@@ -8,6 +8,7 @@ import "./map.css";
 import "./guide.css";
 import "./figure.css";
 import "./session.css";
+import "./play.css";
 import "./motion.css";
 import { keepUpdated } from "./update";
 

@@ -13,15 +13,17 @@ export function Checklist({ session }: { session: Session }) {
   const of = (k: Step["kind"]) => steps.filter((s) => s.kind === k);
   const rows = (
     [
-      ["review", "review", "reviews"],
-      ["new", "new card", "new cards"],
-      ["label", "to label", "to label"],
-      ["quiz", "quiz question", "quiz questions"],
+      ["review", "review", "reviews", ""],
+      ["new", "new", "new", " cards"],
+      ["label", "to label", "to label", ""],
+      ["quiz", "quiz", "quiz", " questions"],
+      ["game", "game", "games", ""],
+      ["case", "case", "cases", ""],
     ] as const
   ).filter(([k]) => of(k).length);
   return (
-    <ol class="list" aria-label={more ? "In this session" : "In today's session"}>
-      {rows.map(([kind, one, many]) => {
+    <ol class={`list ${rows.length > 4 ? "many" : ""}`} aria-label={more ? "In this session" : "In today's session"}>
+      {rows.map(([kind, one, many, rest]) => {
         const all = of(kind).length;
         const left = remaining(session, kind);
         const done = left === 0;
@@ -33,6 +35,7 @@ export function Checklist({ session }: { session: Session }) {
             </b>{" "}
             <span>
               {(done ? all : left) === 1 ? one : many}
+              {rest && <span class="sr">{rest}</span>}
               {done ? <span class="sr"> (done)</span> : left < all ? " left" : ""}
             </span>
           </li>

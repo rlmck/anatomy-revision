@@ -1,5 +1,6 @@
 import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type StoreNames } from "idb";
 import type { Rec } from "./schedule";
+import type { PlayedMap } from "./play";
 import type { Mode, Session } from "./session";
 
 export interface Saved {
@@ -9,6 +10,8 @@ export interface Saved {
   /** The last round started from the Practise screen. Kept apart so it never disturbs the day's session. */
   practice: Session | null;
   mode: Mode;
+  /** When each case and game was last done, and the best so far. */
+  played: PlayedMap;
 }
 
 export interface Change {
@@ -17,8 +20,9 @@ export interface Change {
   session?: Session;
   practice?: Session;
   mode?: Mode;
+  played?: PlayedMap;
 }
-const KEPT = ["flags", "session", "practice", "mode"] as const;
+const KEPT = ["flags", "session", "practice", "mode", "played"] as const;
 
 interface Schema extends DBSchema {
   cards: { key: string; value: Rec };
@@ -68,15 +72,16 @@ export class Store {
   }
 
   async load(): Promise<Saved> {
-    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed" };
+    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed", played: {} };
     const tx = this.db.transaction(["cards", "kv"]);
-    const [cards, flags, session, practice, mode] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
+    const [cards, flags, session, practice, mode, played] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
     return {
       records: new Map(cards.map((r) => [r.id, r])),
       flags: (flags as string[] | undefined) ?? [],
       session: (session as Session | undefined) ?? null,
       practice: (practice as Session | undefined) ?? null,
       mode: mode === "cards" || mode === "quiz" ? mode : "mixed",
+      played: (played as PlayedMap | undefined) ?? {},
     };
   }
 

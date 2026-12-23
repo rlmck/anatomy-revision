@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { cardById } from "../src/content";
+import { DAY } from "../src/dates";
+import { cases, cardsIn, dealClaims, dealOrder, dealPairs, dealSort, dealViva, GAME_NAMES, GAMES, gameKey, nextCase, nextGame, orders, pairs, type PlayedMap, setOf, sorts, vivas } from "../src/play";
+import { quizRight, type Rec, review, slip } from "../src/schedule";
+
+const T = new Date(2026, 11, 23, 19).getTime();
+const random = (seed = 7) => {
+  let x = seed;
+  return () => (x = (x * 16807) % 2147483647) / 2147483647;
+};
+const met = (ids: string[], at = T - 9 * DAY) => new Map<string, Rec>(ids.map((id) => [id, review(undefined, id, true, at)]));
+
+describe("Match", () => {
+  it("never deals a board with two right partners for anything", () => {
+    for (const set of pairs)
+      for (let seed = 1; seed < 80; seed++) {
+        const six = dealPairs(set, seed % 2 ? new Map() : met(set.pairs.filter((_, i) => (i + seed) % 3).map((p) => p.card)), random(seed));
+        expect(six.length, set.id).toBe(6);
+        for (const p of six) expect(six.filter((q) => q.b === p.b || p.also?.includes(q.b)), `${set.id}: ${p.a}`).toEqual([p]);
+      }
+  });
+  it("asks first about what's been met", () => {
+    const ids = pairs[0]!.pairs.slice(0, 1).map((p) => p.card);
+    expect(dealPairs(pairs[0]!, met(ids), random()).map((p) => p.card)).toContain(ids[0]);
+  });
+});
+
+it("Blitz never calls something true false", () => {
+  for (const set of pairs)
+    for (let seed = 1; seed < 20; seed++)
+      for (const c of dealClaims(set, random(seed))) {
+        const p = set.pairs.find((x) => x.card === c.card && c.truth.toLowerCase().includes(x.a.toLowerCase()))!;
+        if (!c.ok) for (const b of [p.b, ...(p.also ?? [])]) expect(c.t.toLowerCase()).not.toBe(set.say.replace("{a}", p.a).replace("{b}", b).toLowerCase());
+        expect(c.t === c.truth).toBe(c.ok);
+      }
+});
+
+it("Sort it has something for every group, and In order never starts in order", () => {
+  for (const set of sorts) {
+    const deal = dealSort(set, new Map(), random());
+    expect(new Set(deal.map((x) => x.g)).size).toBe(set.groups.length);
+    expect(new Set(deal).size).toBe(deal.length);
+  }
+  for (const set of orders) for (let seed = 1; seed < 20; seed++) expect(dealOrder(set, random(seed)).some((x, i) => x !== i)).toBe(true);
+});
+
+it("picks another game, then another case, once one has been played", () => {
+  let played: PlayedMap = {};
+  const recs = met(GAME_NAMES.flatMap((g) => GAMES[g].sets.flatMap(cardsIn)));
+  const seen = new Set<string>();
+  for (let i = 0; i < GAME_NAMES.filter((g) => GAMES[g].sets.length).length; i++) {
+    const { game, set } = nextGame(recs, played, random());
+    expect(setOf(set)).toBeTruthy();
+    seen.add(game);
+    played = { ...played, [gameKey(game, set)]: { times: 1, last: T + i } };
+  }
+  expect(seen.size).toBe(GAME_NAMES.filter((g) => GAMES[g].sets.length).length);
+  const order: string[] = [];
+  for (let i = 0; i < cases.length; i++) {
+    const id = nextCase(new Map(), played);
+    order.push(id);
+    played = { ...played, [id]: { times: 1, last: T + i } };
+  }
+  expect(new Set(order).size).toBe(cases.length);
+});
+
+it("asks aloud about cards met on another day before anything else", () => {
+  const v = vivas[2]!;
+  expect(dealViva(vivas, met([v.card]), "2026-12-23", random())[0]!.card).toBe(v.card);
+  expect(new Set(dealViva(vivas, new Map(), "2026-12-23", random())).size).toBe(Math.min(6, vivas.length));
+});
+
+it("brings a slip in a game back tomorrow without undoing what was learnt", () => {
+  const rec = { ...review(undefined, "x", true, T - 20 * DAY), due: T + 12 * DAY, learnt: true } as Rec;
+  const after = slip(rec, T);
+  expect(after.due).toBe(T + DAY);
+  expect({ ...after, due: 0, wrong: 0, at: 0 }).toEqual({ ...rec, due: 0, wrong: 0, at: 0 });
+  expect(quizRight(rec, T).due).toBeGreaterThanOrEqual(rec.due);
+});
+
+it("counts every case, game and question towards cards that exist", () => {
+  for (const x of [...cases, ...pairs, ...sorts, ...orders]) for (const id of cardsIn(x)) expect(cardById.has(id), id).toBe(true);
+  for (const v of vivas) expect(cardById.has(v.card), v.card).toBe(true);
+});

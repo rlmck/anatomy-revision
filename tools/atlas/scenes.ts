@@ -52,12 +52,17 @@ const DROP: Record<string, RegExp> = {
   l3: /oblique/, l6: /ribs/, l7: /ribs|glenoid-fossa/, t1: /oblique/, t2: /gluteus-medius/, t3: /ischium/, t4: /ischium/, t6: /acetabulum/, t7: /ischium/,
   // A tendon or sheet on its way to somewhere else, which could as well be named for what's under it.
   k1: /iliotibial|sartorius|gracilis|tuberosity/, k2: /iliotibial|vastus|gracilis/, k5: /rectus/, k6: /iliotibial|rectus|femur|tibia$/, a1: /iliotibial|rectus|sartorius|patella|tuberosity|malleolus|metatarsals/, a2: /iliotibial|femoris|semi|sartorius|fibula$|fibularis/, a3: /iliotibial|femoris|sartorius|tuberosity|fibula$|metatarsals|patella|achilles/, a4: /femur|menisc|cl$/, a5: /fibula$/, a6: /tibia$/, a7: /talus/,
+  // Wrist flexors and extensors are pointed at where nothing else runs alongside.
+  h1: /triceps|palmaris|carpi-radialis/, h2: /carpi-radialis|brachioradialis/, h3: /palmaris|carpi-radialis|radius|metacarpals/, h4: /humerus|epicondyle/, h6: /^msk:ulna$/,
+  p1: /acetabulum|ribs/, p2: /ischium/, p3: /acetabulum|hip-bone|ribs|gluteus|pelvic-floor/, p5: /ischium|gluteus/, p6: /hip-bone|gluteus-minimus|semimembranosus|pectineus|adductor/, p7: /adductor/,
 };
+/** Where a pointer goes when the middle of the part would be next to something else. */
+const AIM: Record<string, Record<string, [number, number]>> = { h5: { "msk:metacarpals": [0.497, 0.45] } };
 const LABELS: { id: string; view: View; layer: number; clear?: string[]; look: Scene["look"]; halve?: boolean }[] = [];
-/** `one` draws a single leg, and `under` leaves out whatever is centred above that height, for looking up at the sole. */
-const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/, { one = false, under = 9 } = {}) => {
+/** `one` draws a single leg, and `under` leaves out whatever is centred above that height, for looking up at the sole. `arm` draws one arm and nothing else. */
+const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/, { one = false, under = 9, arm = false } = {}) => {
   const plain = look({ ...base, place: placeById.get("shoulder")!, layer });
-  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, halve: one, look: (s, role, pack) => (off.test(s.id) || (s.at.body && s.at.body[1] > under) || /interosseous-membrane-of-forearm/.test(s.id) || (view.at[1] < 1 && s.at.body && Math.abs(s.at.body[0]) > 0.19) ? { solid: 0 } : plain(s, role, pack)) });
+  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, halve: one, look: (s, role, pack) => (off.test(s.id) || (s.at.body && s.at.body[1] > under) || /interosseous-membrane-of-forearm/.test(s.id) || (s.at.body && (arm ? Math.abs(s.at.body[0]) < 0.15 : view.at[1] < 1 && Math.abs(s.at.body[0]) > 0.19)) ? { solid: 0 } : plain(s, role, pack)) });
 };
 const SHOULDER: [number, number, number] = [-0.115, 1.335, -0.02];
 label("l1", { at: SHOULDER, r: 0.17, az: 180 }, 1);
@@ -89,6 +94,22 @@ label("a4", { at: [-0.085, 0.24, 0], r: 0.22, az: 180 }, 3, STRAPS, ONE);
 label("a5", { at: [-0.085, 0.06, 0.02], r: 0.108, az: -90 }, 4, STRAPS, ONE);
 label("a6", { at: [-0.085, 0.06, 0.02], r: 0.112, az: 90 }, 4, STRAPS, ONE);
 label("a7", { at: [-0.095, 0.02, 0.03], r: 0.13, az: 180, el: -80 }, 1, STRAPS, { one: true, under: 0.13 });
+const ARM = { one: true, arm: true };
+const PALM = /capsule|retinaculum|palmar-aponeurosis|superficial-transverse|fibrous-sheath/;
+label("h1", { at: [-0.2, 1.12, 0], r: 0.17, az: 0 }, 1, STRAPS, ARM);
+label("h2", { at: [-0.2, 1.12, 0], r: 0.17, az: 180 }, 1, STRAPS, ARM);
+label("h3", { at: [-0.245, 0.925, 0], r: 0.155, az: 0 }, 1, PALM, ARM);
+label("h4", { at: [-0.225, 1.04, 0], r: 0.11, az: -110 }, 3, STRAPS, ARM);
+label("h5", { at: [-0.272, 0.8, 0.02], r: 0.115, az: 0 }, 4, STRAPS, ARM);
+label("h6", { at: [-0.215, 1.07, 0], r: 0.09, az: 180 }, 4, STRAPS, ARM);
+label("h7", { at: [-0.215, 1.07, 0], r: 0.09, az: 35 }, 4, STRAPS, ARM);
+label("p1", { at: [0, 0.91, 0], r: 0.17, az: 0 }, 4);
+label("p2", { at: [0, 0.91, 0], r: 0.17, az: 180 }, 4);
+label("p3", { at: [-0.03, 0.96, 0], r: 0.19, az: 0 }, 3, /capsule|abdominis|oblique|pyramidalis|costal|diaphragm|intercostal|transversus|inguinal/);
+label("p4", { at: [-0.08, 0.9, 0], r: 0.135, az: -90 }, 4, /capsule|femur|femoral-lig|sacrotuberous|sacrospinous/);
+label("p5", { at: [0, 0.88, 0], r: 0.14, az: 180, el: -70 }, 3, /capsule/, { under: 1 });
+label("p6", { at: [-0.09, 0.88, 0], r: 0.16, az: -90 }, 2, /capsule|abdominis|oblique|pyramidalis/);
+label("p7", { at: [-0.09, 0.88, 0], r: 0.16, az: -90 }, 3, /capsule|abdominis|oblique|pyramidalis/);
 
 /* ---------- covers and ideas ---------- */
 const bones = skeleton({});
@@ -391,7 +412,7 @@ export async function shoot(ids: string[]) {
       const seen = v.read(0, 0, s.w, s.h, 1);
       const at = (x: number, y: number) => (x < 0 || y < 0 || x >= s.w || y >= s.h ? null : v.who(seen, ((s.h - 1 - Math.floor(y)) * s.w + Math.floor(x)) * 4));
       const put = (key: string, x: number, y: number) => x > s.w * 0.04 && x < s.w * 0.96 && y > s.h * 0.04 && y < s.h * 0.96 && (targets[key] = [+(x / s.w).toFixed(4), +(y / s.h).toFixed(4)]);
-      for (const x of spots) if (x.size > (x.id in { "msk:mcl": 1, "msk:lcl": 1, "msk:atfl": 1 } ? 0.0004 : 0.006) && !DROP[s.id]?.test(x.id)) put(x.id, x.x, x.y);
+      for (const x of spots) if (x.size > (x.id in { "msk:mcl": 1, "msk:lcl": 1, "msk:atfl": 1, "msk:scaphoid": 1 } ? 0.0004 : 0.006) && !DROP[s.id]?.test(x.id)) put(x.id, x.x, x.y);
       const a = (s.view.az * Math.PI) / 180;
       for (const m of landmarks) {
         if (DROP[s.id]?.test(m.id)) continue;
@@ -400,6 +421,7 @@ export async function shoot(ids: string[]) {
         if (cards.some((c) => c.id === m.id) && m.n[0] * Math.sin(a) + m.n[2] * Math.cos(a) > 0.05 && v.pick(x, y, 2) === boneOf(m.id)) put(m.id, x, y);
       }
     }
+    Object.assign(targets, AIM[s.id]);
     let map = null;
     if (s.map) {
       const d = v.read(0, 0, s.w, s.h, 1);

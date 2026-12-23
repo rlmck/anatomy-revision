@@ -33,10 +33,24 @@ export const SCENES: Record<string, { region: string; view: string }> = {
   a5: { region: "ankle", view: "Down to the bone, from the outer side" },
   a6: { region: "ankle", view: "Down to the bone, from the inner side" },
   a7: { region: "ankle", view: "From underneath" },
+  h1: { region: "arm", view: "The right arm from the front, just under the skin" },
+  h2: { region: "arm", view: "The right arm from behind, just under the skin" },
+  h3: { region: "arm", view: "The right forearm and palm, just under the skin" },
+  h4: { region: "arm", view: "The right elbow from the outer side, close to the bone" },
+  h5: { region: "arm", view: "Bones of the right wrist and hand, palm forwards" },
+  h6: { region: "arm", view: "Bones of the right elbow, from behind" },
+  h7: { region: "arm", view: "Bones of the right elbow, from the front and a little to the inner side" },
+  p1: { region: "pelvis", view: "Bones, from the front" },
+  p2: { region: "pelvis", view: "Bones, from behind" },
+  p3: { region: "pelvis", view: "From the front, with the belly wall taken away" },
+  p4: { region: "pelvis", view: "Bones from the side, with the leg taken away" },
+  p5: { region: "pelvis", view: "From underneath, close to the bone" },
+  p6: { region: "pelvis", view: "From the side, one layer down" },
+  p7: { region: "pelvis", view: "From the side, close to the bone" },
 };
 
 /** Muscles with no card of their own that a card covers as a group. */
-const GROUPED = new Map(["msk:hip-adductors", "msk:iliopsoas", "msk:quadriceps"].flatMap((id) => GROUPS[id]!.map((part) => [part, id] as const)));
+const GROUPED = new Map(["msk:hip-adductors", "msk:iliopsoas", "msk:quadriceps", "msk:wrist-flexors", "msk:wrist-extensors", "msk:thenar-muscles"].flatMap((id) => GROUPS[id]!.map((part) => [part, id] as const)));
 const cardFor = (part: string) => (cardById.has(part) ? part : GROUPED.get(part));
 
 export interface Target {
@@ -88,7 +102,7 @@ export function choices(id: string, scene: string, random: () => number): string
 }
 
 /** Too thin to tap fairly with a finger. */
-export const THIN = new Set(["msk:mcl", "msk:lcl", "msk:atfl"]);
+export const THIN = new Set(["msk:mcl", "msk:lcl", "msk:atfl", "msk:scaphoid"]);
 
 /** Turns cards, most wanted first, into questions. It keeps to a few pictures so each can be looked at properly. */
 export function labelSteps(ids: readonly string[], most: number, random: () => number): Step[] {

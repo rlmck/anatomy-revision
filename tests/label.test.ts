@@ -16,12 +16,15 @@ const random = (seed = 7) => {
 const all = cards.filter((c) => canLabel(c.id));
 const met = (ids: string[], knew = true) => new Map<string, Rec>(ids.map((id) => [id, review(undefined, id, knew, T - 9 * DAY)]));
 
-it("can ask about most of the shoulder and the thigh", () => {
+it("can ask about most of the limbs", () => {
   const of = (topic: string) => all.filter((c) => c.topic === topic).length;
   expect(of("shoulder")).toBeGreaterThanOrEqual(11);
   expect(of("hip")).toBeGreaterThanOrEqual(9);
   expect(of("knee")).toBeGreaterThanOrEqual(9);
   expect(of("ankle")).toBeGreaterThanOrEqual(8);
+  expect(of("arm")).toBeGreaterThanOrEqual(9);
+  expect(of("upperbone")).toBeGreaterThanOrEqual(11);
+  expect(of("lowerbone")).toBeGreaterThanOrEqual(11);
 });
 
 it("shows every scene, with a map of what's where that has each thing asked about in it", () => {

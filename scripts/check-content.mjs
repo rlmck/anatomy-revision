@@ -35,7 +35,7 @@ for (const c of cards) {
   if (!c.source?.trim?.()) fail("no source, so not fact-checked", c.id);
   for (const k of ["source", "source2"]) {
     if (c[k] && !/^https:\/\/\S+$/.test(c[k])) fail("source is not a web address", `${c.id}: ${c[k]}`);
-    if (/openstax/i.test(c[k] ?? "")) fail("source not allowed by PLAN.md", c.id);
+    if (/openstax/i.test(c[k] ?? "")) fail("source not allowed by CLAUDE.md", c.id);
   }
   // Without three named confusions the quiz would fill the gap at random, which can put two right answers on screen.
   const wrong = new Set((c.confuse ?? []).filter((id) => live.has(id) && id !== c.id));
@@ -112,7 +112,7 @@ const sourced = (where, x) => {
   for (const id of x.from ?? []) isLive(where, id);
   for (const u of x.src ?? []) {
     if (!/^https:\/\/\S+$/.test(u)) fail("source is not a web address", `${where}: ${u}`);
-    if (/openstax/i.test(u)) fail("source not allowed by PLAN.md", where);
+    if (/openstax/i.test(u)) fail("source not allowed by CLAUDE.md", where);
   }
 };
 const hasPicture = (where, id) => id && !pictures[id] && fail("picture doesn't exist", `${where}: ${id}`);

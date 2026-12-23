@@ -115,7 +115,7 @@
         { "card": "neuro:trigeminal-nerve", "a": "trigeminal", "b": "feeling in the face" },
         { "card": "neuro:facial-nerve", "a": "facial", "b": "smiling" },
         { "card": "neuro:vestibulocochlear-nerve", "a": "vestibulocochlear", "b": "hearing and balance" },
-        { "card": "neuro:vagus-nerve", "a": "vagus", "b": "slowing the heart" },
+        { "card": "neuro:vagus-nerve", "a": "vagus", "b": "slowing the heart", "also": ["moving the tongue"] },
         { "card": "neuro:accessory-nerve", "a": "accessory", "b": "shrugging the shoulders" },
         { "card": "neuro:hypoglossal-nerve", "a": "hypoglossal", "b": "moving the tongue" }
       ]
@@ -128,12 +128,12 @@
       "say": "The {a} {b}.",
       "pairs": [
         { "card": "neuro:frontal-lobe", "a": "frontal lobe", "b": "plans movement", "also": ["coordinates movement and balance"] },
-        { "card": "neuro:parietal-lobe", "a": "parietal lobe", "b": "makes sense of touch and body position" },
-        { "card": "neuro:temporal-lobe", "a": "temporal lobe", "b": "makes sense of sound" },
+        { "card": "neuro:parietal-lobe", "a": "parietal lobe", "b": "makes sense of touch and body position", "also": ["makes sense of what you see"] },
+        { "card": "neuro:temporal-lobe", "a": "temporal lobe", "b": "makes sense of sound", "also": ["makes sense of what you see"] },
         { "card": "neuro:occipital-lobe", "a": "occipital lobe", "b": "makes sense of what you see" },
         { "card": "neuro:cerebellum", "a": "cerebellum", "b": "coordinates movement and balance", "also": ["plans movement", "makes sense of touch and body position"] },
         { "card": "neuro:thalamus", "a": "thalamus", "b": "passes sensory signals to the cortex" },
-        { "card": "neuro:medulla-oblongata", "a": "medulla", "b": "controls breathing and heart rate" },
+        { "card": "neuro:medulla-oblongata", "a": "medulla", "b": "controls breathing and heart rate", "also": ["passes sensory signals to the cortex"] },
         { "card": "neuro:cerebrospinal-fluid", "a": "cerebrospinal fluid", "b": "cushions the brain and spinal cord" }
       ]
     },

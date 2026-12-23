@@ -8,6 +8,7 @@ Keep this list true.
 - `npm run check`: typecheck, unit tests, content rules, production build. Must pass before you call anything done.
 - `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
 - `node scripts/check-content.mjs`: content rules only, including the guides.
+- `node tools/days.mjs [--days]`: plays the real app through every evening to the start of the course, with seven made-up learners, and says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
 
 # Decisions you can't see in the code

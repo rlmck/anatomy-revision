@@ -1,7 +1,7 @@
 import casesJson from "../content/cases.json";
 import gamesJson from "../content/games.json";
 import vivaJson from "../content/viva.json";
-import { dayKey } from "./dates";
+import { DAY, dayKey } from "./dates";
 import { type Records, shuffle as mix } from "./session";
 
 /* ---------- what's in the content files ---------- */
@@ -121,9 +121,13 @@ export function nextCase(recs: Records, played: PlayedMap, not?: string): string
   return [...cases].filter((c) => c.id !== not || cases.length === 1).sort((a, b) => (played[a.id]?.last ?? 0) - (played[b.id]?.last ?? 0) || share(b, recs) - share(a, recs))[0]!.id;
 }
 
+/** A set isn't picked again within this long if there's a fair choice of others. */
+const SOON = 3.5 * DAY;
 /** The game played longest ago, as long as it has a set about cards that have been met. Then the best set in it. */
 export function nextGame(recs: Records, played: PlayedMap, random: () => number, only?: GameName): { game: GameName; set: string } {
   const at = (game: GameName, set: string) => played[gameKey(game, set)]?.last ?? 0;
+  // Match and Blitz share their sets, and the same facts two evenings running are dull in either.
+  const seen = (set: string) => Math.max(...GAME_NAMES.map((g) => at(g, set)));
   const all = (only ? [only] : GAME_NAMES).map((game) => {
     const sets = GAMES[game].sets.map((s) => ({ id: s.id, share: share(s, recs) }));
     return { game, sets, known: Math.max(...sets.map((s) => s.share)), last: Math.max(...sets.map((s) => at(game, s.id))), tie: random() };
@@ -131,7 +135,8 @@ export function nextGame(recs: Records, played: PlayedMap, random: () => number,
   const enough = Math.max(...all.map((g) => g.known)) * 0.6;
   const { game, sets } = all.filter((g) => g.known >= enough).sort((x, y) => x.last - y.last || y.known - x.known || x.tie - y.tie)[0]!;
   // One that's just been played waits its turn, unless nothing else is about cards that have been met.
-  const age = (id: string) => (at(game, id) ? Math.min(0.5, sets.filter((x) => at(game, x.id) > at(game, id)).length * 0.15) : 0.6);
+  const latest = Math.max(...Object.values(played).map((p) => p.last), 0);
+  const age = (id: string) => (seen(id) ? Math.min(0.5, sets.filter((x) => seen(x.id) > seen(id)).length * 0.15) - (latest - seen(id) < SOON ? 0.8 : 0) : 0.6);
   const score = new Map(sets.map((s) => [s.id, s.share * 1.6 + age(s.id) + random() * 0.05]));
   return { game, set: sets.reduce((x, y) => (score.get(y.id)! > score.get(x.id)! ? y : x)).id };
 }

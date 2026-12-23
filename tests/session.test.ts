@@ -58,7 +58,24 @@ it("always has something to offer once a card has been met", () => {
   const s = buildSession(cards, started(cards, 1), T, false, random());
   expect(s.steps.length).toBeGreaterThan(8);
   const today = started(cards, 0);
-  expect(kinds(buildSession(cards, today, T + 1000, true, random()))).toEqual({ review: 0, new: 0, quiz: 4, game: 1, case: 1 });
+  // Nothing is left to review or to meet, so the questions fill the time instead.
+  expect(kinds(buildSession(cards, today, T + 1000, true, random()))).toEqual({ review: 0, new: 0, quiz: 12, game: 1, case: 1 });
+});
+
+it("fills another 10 minutes with whatever is closest to being forgotten", () => {
+  const cards = make(100);
+  const recs = new Map([...started(cards.slice(0, 80), 1), ...started(cards.slice(80), 0)]);
+  const s = buildSession(cards, recs, T, true, random());
+  expect(kinds(s).new).toBe(0);
+  expect(kinds(s).review).toBeGreaterThan(20);
+  expect(minutes(s)).toBe(10);
+});
+
+it("lets waiting reviews go before the extra cards once every core card has been met", () => {
+  const all = make(120).map((c, i) => (i < 100 ? c : { ...c, tier: "extra", rank: undefined }) as Card);
+  const news = (days: number) => kinds(buildSession(all, started(all.slice(0, 100), days), T, false, random())).new;
+  expect(news(60)).toBe(0);
+  expect(news(1)).toBeGreaterThan(0);
 });
 
 it("brings missed cards straight back in the quiz", () => {

@@ -74,9 +74,10 @@ export interface Session {
 export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
-const SECONDS = { review: 12, new: 30, quiz: 12, label: 12, game: 60, case: 120, viva: 60 };
+/** What each thing takes someone reading at a usual pace. Worked out from the words in it by tools/days.mjs. */
+const SECONDS = { review: 12, new: 22, quiz: 12, label: 12, game: 50, case: 170, viva: 60 };
 /** Meeting a new card as a quiz question is quicker than as a flashcard. */
-const NEW_AS_QUIZ = 20;
+const NEW_AS_QUIZ = 16;
 const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);
 
 export const isQuiz = (s: Step) => s.kind === "quiz" || s.ask === "quiz";
@@ -89,6 +90,8 @@ export const MAX_REVIEWS = 40;
 const QUIZ = 4;
 /** Structures to find on a picture in a mixed session, once there are enough met to ask about. */
 const LABELS = 3;
+/** The most quiz questions, when there are too few cards to fill the time. */
+const MOST_QUIZ = 12;
 /** Rounds chosen when they're reached, from what was met or missed before them. */
 const isRound = (s: Step) => s.kind === "quiz" || s.kind === "label" || s.kind === "game" || s.kind === "case";
 /** A mixed session ends with one game and one case. */
@@ -130,30 +133,35 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
   const today = dayKey(now);
   const { fresh, startedToday, coreAtDayStart } = counts(cards, recs, today);
   const met = cards.filter((c) => recs.has(c.id));
-  const slots = mode === "mixed" ? QUIZ : 0;
+  let slots = mode === "mixed" ? QUIZ : 0;
   const labels = mode === "mixed" ? labelSlots(met) : 0;
   let left = (more ? TEN_MINUTES : FIFTEEN_MINUTES) - slots * SECONDS.quiz - labels * SECONDS.label - (slots && ENDING_SECONDS);
+  const eachNew = mode === "quiz" ? NEW_AS_QUIZ : SECONDS.new;
 
-  const quota = coreAtDayStart > 0 ? newPerDay(coreAtDayStart, today) : newPerDay(fresh.length + startedToday, "9999-12-31");
-  const newCount = Math.max(0, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday);
-  const news = fresh.slice(0, newCount);
-  left -= news.length * (mode === "quiz" ? NEW_AS_QUIZ : SECONDS.new);
-
-  const room = Math.max(MIN_REVIEWS, Math.min(MAX_REVIEWS, Math.floor(left / SECONDS.review)));
   const notToday = met.filter((c) => dayKey(lastSeen(recs.get(c.id)!)) !== today);
-  let reviews = notToday
-    .filter((c) => isDue(recs.get(c.id)!, today))
-    .sort((a, b) => order(a) - order(b) || recs.get(a.id)!.due - recs.get(b.id)!.due)
-    .slice(0, room);
-  // Nothing due and nothing new still leaves something worth doing: whatever is closest to being forgotten.
-  if (reviews.length + news.length < 8)
+  const due = notToday.filter((c) => isDue(recs.get(c.id)!, today));
+  const extras = coreAtDayStart === 0;
+  const quota = extras ? newPerDay(fresh.length + startedToday, "9999-12-31") : newPerDay(coreAtDayStart, today);
+  // Once every core card has been met, the rest only fill what the reviews leave.
+  const spare = extras ? Math.floor((left - due.length * SECONDS.review) / eachNew) : Infinity;
+  const newCount = Math.max(0, Math.min(spare, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday));
+  const news = fresh.slice(0, newCount);
+  left -= news.length * eachNew;
+
+  const room = Math.max(more ? 0 : MIN_REVIEWS, Math.min(MAX_REVIEWS, Math.floor(left / SECONDS.review)));
+  let reviews = due.sort((a, b) => order(a) - order(b) || recs.get(a.id)!.due - recs.get(b.id)!.due).slice(0, room);
+  // Too little due still leaves something worth doing: whatever is closest to being forgotten. Extra time is for exactly that, so it's filled.
+  const enough = more ? room : 12 - news.length;
+  if (more || reviews.length + news.length < 8)
     reviews = [
       ...reviews,
       ...notToday
         .filter((c) => !reviews.includes(c))
         .sort((a, b) => recallNow(recs.get(a.id)!, now) - recallNow(recs.get(b.id)!, now))
-        .slice(0, 12 - reviews.length - news.length),
+        .slice(0, Math.max(0, enough - reviews.length)),
     ];
+  // Everything met has been answered today already, so more of it is asked as questions.
+  if (more && slots) slots = Math.min(MOST_QUIZ, slots + Math.max(0, Math.floor((left - reviews.length * SECONDS.review) / SECONDS.quiz)));
 
   // Everything met has been answered today. A mixed session still has its quiz round; the others go round again.
   if (!slots && !reviews.length && !news.length)

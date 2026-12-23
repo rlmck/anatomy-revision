@@ -65,6 +65,21 @@ it("picks another game, then another case, once one has been played", () => {
   expect(new Set(order).size).toBe(cases.length);
 });
 
+it("doesn't bring the same facts back in another game the next evening", () => {
+  const recs = met(GAME_NAMES.flatMap((g) => GAMES[g].sets.flatMap(cardsIn)));
+  for (let seed = 1; seed < 20; seed++) {
+    let played: PlayedMap = {};
+    const rnd = random(seed);
+    const last = new Map<string, number>();
+    for (let day = 0; day < 20; day++) {
+      const { game, set } = nextGame(recs, played, rnd);
+      expect(day - (last.get(set) ?? -9), `${set} on day ${day}`).toBeGreaterThan(3);
+      last.set(set, day);
+      played = { ...played, [gameKey(game, set)]: { times: 1, last: T + day * DAY } };
+    }
+  }
+});
+
 it("asks aloud about cards met on another day before anything else", () => {
   const v = vivas[2]!;
   expect(dealViva(vivas, met([v.card]), "2026-12-23", random())[0]!.card).toBe(v.card);

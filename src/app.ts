@@ -56,7 +56,10 @@ export class App {
   /** Goes up when an answer is taken back, so its question is drawn afresh. */
   undone = 0;
   /** True until the question that came back is answered. */
-  cameBack = false;
+  private returned: Session | null = null;
+  get cameBack() {
+    return !!this.returned && this.returned === this.run;
+  }
   private undo: Undo | null = null;
   private listeners = new Set<() => void>();
 
@@ -198,7 +201,6 @@ export class App {
   private note(...ids: string[]) {
     const run = this.run!;
     this.undo = { of: run === this.practice ? "practice" : "session", run, records: [...new Set(ids)].map((id) => [id, this.records.get(id)]), played: this.played, mixed: this.mixed };
-    this.cameBack = false;
   }
 
   /** Whether the last answer on this screen can still be taken back. Not in a game, where a slip hardly counts. */
@@ -220,7 +222,7 @@ export class App {
     this[of] = run;
     this.undo = null;
     this.undone++;
-    this.cameBack = true;
+    this.returned = run;
     this.save({ records: back, gone, played, mixed, [of]: run });
     if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
     else {

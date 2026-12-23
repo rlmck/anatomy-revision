@@ -91,3 +91,19 @@ test("the very last answer of a session can be taken back, and then the session 
   // There's nothing left to take back once the app has been closed.
   await expect(undo(page)).toHaveCount(0);
 });
+
+test("a round started straight after taking an answer back begins with its answer covered", async ({ page }) => {
+  await open(page);
+  for (const start of ["Enter", "Enter"]) {
+    await page.goto("./#/viva");
+    await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+    await page.keyboard.press(start);
+    await expect(page.locator(".viva")).toBeVisible();
+    await expect(page.locator(".viva.lifted")).toHaveCount(0);
+    await page.keyboard.press("Space");
+    await page.keyboard.press("2");
+    await expect(page.locator(".count")).toHaveText("2 of 6");
+    await page.keyboard.press("z");
+    await expect(page.locator(".viva.lifted")).toBeVisible();
+  }
+});

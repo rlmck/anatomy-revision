@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, oldProgress, play, presser, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, installed, oldProgress, play, position, presser, publish, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
   test.setTimeout(test.info().timeout * 4); // every case, picture by picture
@@ -57,14 +57,6 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await expect(page.locator(".sheet")).toBeVisible();
 });
 
-/** Installed and running from the stored copy, as on every visit after the first. */
-async function installed(page: Page) {
-  await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-}
-
 test.describe(() => {
   test.use({ expected: /ERR_FAILED|ERR_INTERNET_DISCONNECTED/ });
   test("guides and Label it work offline before the atlas has ever been opened", async ({ page, context }) => {
@@ -95,10 +87,15 @@ test("the 3D body works offline once it has been opened", async ({ page, context
   }
 });
 
-test("old progress comes in, and an app update keeps it", async ({ page, context, baseURL }) => {
-  await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
-  await page.reload(); // from here the installed version is running, as it is on every visit after the first
+const UPDATE = /Update ready, tap to refresh/;
+/** A mark on the page that a reload wipes. */
+const mark = (page: Page) => page.evaluate(() => void ((window as unknown as { old: boolean }).old = true));
+const marked = (page: Page) => page.evaluate(() => !!(window as unknown as { old?: boolean }).old).catch(() => true);
+const isWaiting = (page: Page) => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting);
+
+test("old progress comes in, and an app update keeps it", async ({ page, baseURL }) => {
+  await installed(page);
+  await expect(page.getByText(/^(Version \d+ \(\w{7}\), published|Test version, built) \d+ \w+ \d{4}\.$/)).toBeVisible();
   const ids = cards.slice(0, 60).map((c) => c.id);
   await importOld(page, oldProgress(ids, EVENING + 2 * DAY));
   await expect(page.getByText("Brought in 60 cards.")).toBeVisible();
@@ -106,18 +103,53 @@ test("old progress comes in, and an app update keeps it", async ({ page, context
   const before = await saved();
   expect(before).toHaveLength(60);
 
-  await page.evaluate(() => ((window as unknown as { old: boolean }).old = true));
-  await context.addCookies([{ name: "release", value: "2", url: baseURL! }]);
-  // The new version downloads while About is open, and must wait until Today is showing.
-  await page.evaluate(async () => {
-    const reg = (await navigator.serviceWorker.getRegistration())!;
-    await reg.update();
-    while (!reg.waiting) await new Promise((r) => setTimeout(r, 50));
-  });
-  expect(await page.evaluate(() => (window as unknown as { old?: boolean }).old)).toBe(true);
+  await mark(page);
+  await expect(page.getByRole("button", { name: UPDATE })).toHaveCount(0);
+  await publish(page, baseURL!);
+  await expect(page.getByRole("button", { name: UPDATE })).toBeVisible();
+  // It waits for the tap, even on Today.
   await page.getByRole("link", { name: "Today" }).click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { old?: boolean }).old).catch(() => true)).toBeUndefined();
+  await expect(page.getByRole("button", { name: UPDATE })).toBeVisible();
+  expect(await marked(page)).toBe(true);
+  await page.getByRole("button", { name: UPDATE }).click();
+  await expect.poll(() => marked(page)).toBe(false);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting ?? null)).toBeNull();
+  await expect(page.getByRole("button", { name: UPDATE })).toHaveCount(0);
+  expect(await isWaiting(page)).toBe(false);
   expect(await saved()).toEqual(before);
+});
+
+test("an update never interrupts a session, here or in another window", async ({ page, context, baseURL }) => {
+  await installed(page);
+  await page.goto("./#/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  const press = presser(page, "keyboard", false);
+  await page.keyboard.press("Enter");
+  await answer(page, press, 3);
+  const at = await position(page);
+  const before = await stored(page);
+  await mark(page);
+  await publish(page, baseURL!);
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("button", { name: UPDATE })).toHaveCount(0);
+  expect(await marked(page)).toBe(true);
+  expect(await position(page)).toEqual(at);
+
+  // A second window can see the update, but can't switch to it while this one is in a session.
+  const other = await context.newPage();
+  await other.goto("./#/about");
+  await other.getByRole("button", { name: UPDATE }).click();
+  await expect(other.getByRole("button", { name: "Finish the session in your other window first" })).toBeVisible();
+  expect(await marked(page)).toBe(true);
+  expect(await position(page)).toEqual(at);
+  await other.close();
+
+  // Leaving the session shows the message, and the session carries on from the same card afterwards.
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: UPDATE }).click();
+  await expect.poll(() => marked(page)).toBe(false);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Carry on where you stopped");
+  expect(await stored(page)).toEqual(before);
+  await page.keyboard.press("Enter");
+  expect(await position(page)).toEqual(at);
 });

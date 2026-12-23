@@ -113,7 +113,7 @@ for (const how of ["touch", "keyboard"] as const)
     expect(met).toHaveLength(3);
     expect(met.every((c) => c.recallDays === 0)).toBe(true);
 
-    // Changing her mind halfway keeps the place.
+    // Changing your mind halfway keeps the place.
     await (how === "touch" ? page.getByRole("button", { name: "Stop for now" }).click() : page.keyboard.press("Escape"));
     await choose("Flashcards", "ArrowLeft");
     await expect(page.getByText("You're on 4 of")).toBeVisible();
@@ -217,7 +217,7 @@ test("weak spots and flagged cards can be practised, and say so when there are n
     ["Flagged", "No flagged cards yet"],
   ] as const) {
     await page.getByRole("radio", { name }).check({ force: true });
-    await expect(page.getByRole("status")).toContainText(says);
+    await expect(page.locator("main").getByRole("status")).toContainText(says);
     await expect(page.getByRole("button", { name: "Flashcards" })).toBeDisabled();
   }
   await seedStage1(page);

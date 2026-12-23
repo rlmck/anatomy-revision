@@ -2,9 +2,10 @@ import type { ComponentChildren, ComponentType } from "preact";
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
 import { cardById, topicById } from "../content";
-import { useApp, useKeys } from "../hooks";
-import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Search as SearchIcon, TodayIcon } from "../icons";
+import { useApp, useKeys, useUpdate } from "../hooks";
+import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
 import { matchStatusBar } from "../theme";
+import { holdUpdates, refresh } from "../update";
 import { About } from "./About";
 import { Done, Results } from "./Done";
 import { setOf } from "../play";
@@ -52,6 +53,8 @@ export function Root({ app }: { app: App }) {
     else delete document.documentElement.dataset.deck;
     matchStatusBar();
   }, [deck]);
+  const inSession = asking(app.screen);
+  useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });
   document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : TITLES[app.screen]} · Anatomy revision`;
   return (
@@ -76,6 +79,22 @@ export function Root({ app }: { app: App }) {
       {app.screen === "viva" && <QuizMe app={app} />}
       {app.searching && <Search app={app} />}
     </>
+  );
+}
+
+/** Says that a new version is waiting. Never shown during a session, nor over the 3D body or a guide's picture, where it would be in the way. */
+function UpdateReady({ app }: { app: App }) {
+  const update = useUpdate();
+  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide";
+  return (
+    <div class="update" role="status">
+      {show && (
+        <button type="button" onClick={() => void refresh()}>
+          <Refresh />
+          {update === "refreshing" ? "Refreshing" : update === "busy" ? "Finish the session in your other window first" : "Update ready, tap to refresh"}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -114,6 +133,7 @@ export function Page({ app, name, deck, children }: { app: App; name: string; de
         </button>
         {link("about", "About")}
       </header>
+      <UpdateReady app={app} />
       {children}
     </div>
   );

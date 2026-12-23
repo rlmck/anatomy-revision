@@ -15,4 +15,4 @@ import { keepUpdated } from "./update";
 const app = new App(await Store.open());
 await app.start();
 render(<Root app={app} />, document.getElementById("app")!);
-keepUpdated(app);
+keepUpdated();

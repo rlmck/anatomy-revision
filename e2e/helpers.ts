@@ -33,6 +33,24 @@ export async function open(page: Page, at = EVENING) {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
 
+/** Installed and running from the stored copy, as on every visit after the first. */
+export async function installed(page: Page) {
+  await page.goto("./#/about");
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+}
+
+/** Publishes a new version, as far as this browser can tell, and waits until it's stored. */
+export async function publish(page: Page, baseURL: string, release = "2") {
+  await page.context().addCookies([{ name: "release", value: release, url: baseURL }]);
+  await page.evaluate(async () => {
+    const reg = (await navigator.serviceWorker.getRegistration())!;
+    await reg.update();
+    while (!reg.waiting) await new Promise((r) => setTimeout(r, 50));
+  });
+}
+
 export const position = async (page: Page) => (await page.locator(".count").textContent())!.split(" of ").map(Number) as [number, number];
 
 /** What the old app would have saved for these cards. */

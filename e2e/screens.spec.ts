@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, oldProgress, open, play, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -74,6 +74,17 @@ for (const theme of ["light", "dark"] as const)
       await shot("08-finished");
       await page.keyboard.press("Escape");
       await shot("09-today-finished");
+    });
+
+    test("an update is ready", async ({ page, baseURL }, info) => {
+      await installed(page);
+      await publish(page, baseURL!);
+      const button = page.getByRole("button", { name: "Update ready, tap to refresh" });
+      for (const [name, link] of [["13-update-about", "About"], ["14-update-today", "Today"], ["15-update-practise", "Practise"], ["16-update-progress", "Progress"]] as const) {
+        await page.getByRole("link", { name: link, exact: true }).click();
+        await expect(button).toBeVisible();
+        await look(page, name, info.project.name, theme);
+      }
     });
 
     test("a muscle card, a part-filled body map and About", async ({ page }, info) => {

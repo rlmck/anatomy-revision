@@ -26,6 +26,11 @@ export const Undo = () => (
     <path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3" />
   </Icon>
 );
+export const Refresh = () => (
+  <Icon>
+    <path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5V8h-4.5" />
+  </Icon>
+);
 export const Back = () => (
   <Icon>
     <path d="M14.5 5l-7 7 7 7" />

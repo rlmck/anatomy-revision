@@ -5,7 +5,13 @@ import { defineConfig } from "vitest/config";
 // GitHub Pages serves the site from /<repo name>/, so the built app must work from a sub-path.
 const BASE = "/anatomy-revision/";
 
+// Shown in About, so it's easy to tell which version a phone is running. GitHub numbers each publish.
+const RUN = process.env.GITHUB_RUN_NUMBER;
+const DATE = new Date().toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
+const VERSION = RUN ? `Version ${RUN} (${process.env.GITHUB_SHA?.slice(0, 7)}), published ${DATE}.` : `Test version, built ${DATE}.`;
+
 export default defineConfig(({ command }) => ({
+  define: { __VERSION__: JSON.stringify(VERSION) },
   base: command === "build" ? BASE : "/",
   plugins: [
     preact(),

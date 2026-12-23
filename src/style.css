@@ -117,6 +117,8 @@ legend { padding: 0; }
 nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 16px env(safe-area-inset-bottom); background: var(--sheet); border-top: 1px solid var(--rule); }
 nav a { display: flex; align-items: center; min-height: 56px; padding: 0 24px; color: var(--soft); text-decoration: none; }
 nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight: 700; }
+/* a new version is waiting */
+.update button { display: flex; align-items: center; justify-content: center; gap: 10px; width: calc(100% - 2 * var(--side)); min-height: 44px; margin: 6px var(--side) 8px; padding: 6px 16px; border: 0; border-radius: 22px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 16px; line-height: 1.25; }
 
 /* today */
 .home main { display: flex; flex-direction: column; padding: 0 var(--side) calc(150px + env(safe-area-inset-bottom)); }
@@ -266,6 +268,7 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
   .top { gap: 34px; height: 64px; padding: 14px 48px; }
   nav { position: static; gap: 34px; margin-left: auto; padding: 0; border: 0; background: none; }
   nav a { min-height: 44px; padding: 0; }
+  .update button { width: auto; margin: 0 48px 8px; }
   .run { gap: 24px; padding: 8px 48px; }
   .quit span { position: static; width: auto; height: auto; clip-path: none; }
 
@@ -306,6 +309,11 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
   .progress .detail section:first-child h2 { margin-top: 10px; }
   .topics .m { width: 130px; padding: 0 18px; }
   @media (min-height: 780px) { .whole { position: sticky; top: 6px; } }
+}
+
+/* Wide enough for the gap in the header, so nothing below has to move. */
+@media (min-width: 1160px) {
+  .update button { position: absolute; z-index: 3; left: 172px; top: 10px; margin: 0; max-width: 390px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

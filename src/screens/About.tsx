@@ -52,6 +52,7 @@ export function About({ app }: { app: App }) {
                 : "This browser can't keep the app for use with no signal."}{" "}
             Your progress is saved here and is never sent anywhere.
           </p>
+          <p>{__VERSION__}</p>
           {canInstall ? (
             <button
               type="button"

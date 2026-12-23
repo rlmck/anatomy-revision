@@ -7,6 +7,7 @@ Keep this list true.
 - `npm run dev`: local server
 - `npm run check`: typecheck, unit tests, content rules, production build. Must pass before you call anything done.
 - `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
+- `npm run e2e:webkit`: the main journeys in the engine Safari uses. Not run by GitHub, so run it before a release. Needs `npx playwright install webkit` once.
 - `node scripts/check-content.mjs`: content rules only, including the guides.
 - `node tools/days.mjs [--days]`: plays the real app through every evening to the start of the course, with seven made-up learners, and says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
@@ -21,6 +22,7 @@ Keep this list true.
 - The model isn't always right. Before trusting a pointer, a name or an origin, check it against a labelled plate. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`) and `ENDS` (`tools/atlas/pack.mjs`).
 - Picture files are named by a hash, so an address can't give an answer away. Label it pictures are numbered for the same reason.
 - Playwright runs with motion off except in `e2e/motion.spec.ts`.
+- Screens change at once in Safari (`canChange` in `src/motion.ts`), because the flowing change crashed Playwright's WebKit. Nobody has tried it in Safari itself.
 - Games and cases only change cards that have already been met. Best times and finished cases live under their own `played` key and aren't in the progress file.
 - Things being dragged are marked with `data-held`, not a class, because drawing the screen again could write over a class.
 - Textbooks other than the openly licensed sources in SPEC.md are copyrighted. Don't copy their wording or figures.

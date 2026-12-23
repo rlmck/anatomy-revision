@@ -251,6 +251,19 @@
   .facing .theirs { rotate: 180deg; }
   .case .mover .seen { height: 300px; }
 }
+@media (max-width: 899px) and (min-height: 800px) {
+  .shown, .shown .pic { height: 210px; }
+}
+/* Large text on a phone. */
+@media (max-width: 340px) {
+  .with-pics .cell .pic { display: none; }
+  .with-pics .cell.a { padding: 5px 8px; }
+  .cell { font-size: 14.5px; hyphens: auto; }
+  .claim { padding-inline: 14px; }
+  .claim p { font-size: 24px; }
+  .bins { grid-template-columns: 1fr; }
+  .bin, .groups-3 .bin { min-height: 74px; }
+}
 
 @media (min-width: 900px) {
   .case { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 500px); gap: 0 64px; align-items: center; padding: 0 48px 30px; }

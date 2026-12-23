@@ -34,7 +34,8 @@ test("quick fingers never lose a tap or a key while something is moving", async 
   await expect(page.locator(".count")).toHaveText("6 of 12");
 });
 
-test("screens grow out of what was tapped, and nothing moves with reduced motion", async ({ page }) => {
+test("screens grow out of what was tapped, and nothing moves with reduced motion", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Screens change at once in Safari");
   await page.addInitScript(() => {
     const start = document.startViewTransition.bind(document);
     (window as unknown as { grew: string[] }).grew = [];

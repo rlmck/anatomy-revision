@@ -27,7 +27,9 @@ function layers(id: string): Promise<Layers> {
     const p = pictures[id]!;
     going = Promise.all([image(plateUrl(p.f)), image(plateUrl(p.map!))]).then(([pic, map]) => {
       const [w, h] = [map.naturalWidth, map.naturalHeight];
-      const c = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true })!;
+      const scratch = document.createElement("canvas"); // not OffscreenCanvas, which older Safaris lack
+      [scratch.width, scratch.height] = [w, h];
+      const c = scratch.getContext("2d", { willReadFrequently: true })!;
       const read = (i: HTMLImageElement) => {
         c.clearRect(0, 0, w, h);
         c.drawImage(i, 0, 0, w, h);

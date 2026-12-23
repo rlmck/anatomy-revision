@@ -9,7 +9,7 @@ const slow = !!process.env.CI;
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  workers: slow ? 2 : 8,
+  workers: slow ? 2 : 12,
   timeout: slow ? 150_000 : 30_000,
   expect: { timeout: slow ? 20_000 : 5_000 },
   reporter: [["list"]],

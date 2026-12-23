@@ -13,14 +13,14 @@ async function start(page: Page, what: "games" | "cases" | "viva") {
   await expect(h1(page)).toHaveText({ games: "Games", cases: "Patient cases", viva: "Quiz me" }[what]);
 }
 
-/** Drags with a mouse, or with a finger where there's a touch screen. */
+/** Drags with a mouse, or with a finger where there's a touch screen and a way to say so, which WebKit lacks. */
 async function pull(page: Page, from: Locator, to: Locator | [dx: number, dy: number], hasTouch: boolean) {
   await from.scrollIntoViewIfNeeded();
   const mid = (b: { x: number; y: number; width: number; height: number }) => [b.x + b.width / 2, b.y + b.height / 2] as const;
   const [x1, y1] = mid((await from.boundingBox())!);
   const [x2, y2] = Array.isArray(to) ? [x1 + to[0], y1 + to[1]] : mid((await to.boundingBox())!);
   const at = (i: number) => [x1 + ((x2 - x1) * i) / 6, y1 + ((y2 - y1) * i) / 6] as const;
-  if (!hasTouch) {
+  if (!hasTouch || page.context().browser()!.browserType().name() !== "chromium") {
     await page.mouse.move(x1, y1);
     await page.mouse.down();
     for (let i = 1; i <= 6; i++) await page.mouse.move(...at(i));
@@ -105,7 +105,7 @@ test("Blitz stops after a minute, and a pause in another app doesn't use it up",
     }, hidden);
   await page.clock.runFor(10_000);
   await hide(true);
-  await page.clock.runFor(300_000);
+  await page.clock.fastForward(300_000);
   await hide(false);
   await page.keyboard.press("2");
   await expect(page.locator(".blitz:not(.answered)")).toBeVisible();
@@ -190,7 +190,7 @@ for (const how of ["touch", "keyboard"] as const)
   });
 
 test("opposite each other, the question turns to face the person answering", async ({ page }, info) => {
-  test.skip(info.project.name === "laptop", "A laptop can't lie flat between two people");
+  test.skip(info.project.name.endsWith("laptop"), "A laptop can't lie flat between two people");
   await start(page, "viva");
   await page.getByRole("radio", { name: "Opposite each other" }).check({ force: true });
   await page.getByRole("button", { name: /^Start/ }).click();

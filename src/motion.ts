@@ -3,6 +3,9 @@ import { flushSync } from "preact/compat";
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 export const reduced = () => still.matches;
 
+/** Turning one screen into another crashes the WebKit that Playwright runs. Until it's been seen to work in Safari itself, screens there change at once. */
+const canChange = !!document.startViewTransition && !navigator.vendor.startsWith("Apple");
+
 /** What a movement has put off for a moment. Pressing a key does it straight away, so quick fingers never lose one. */
 let putOff: (() => void) | null = null;
 let moving: ViewTransition | null = null;
@@ -37,7 +40,7 @@ export function change(update: () => void, from?: Element | null, kind = "") {
     flushSync(update);
   };
   settle();
-  if (still.matches || !document.startViewTransition || document.visibilityState !== "visible") return now();
+  if (still.matches || !canChange || document.visibilityState !== "visible") return now();
   const grown = from?.matches("[data-growable]") ? from : from?.querySelector("[data-growable]");
   document.querySelectorAll<HTMLElement>("[data-grow]").forEach((e) => (e.style.viewTransitionName = grown ? "none" : ""));
   if (grown instanceof HTMLElement || grown instanceof SVGElement) grown.style.viewTransitionName = "grow";
@@ -56,11 +59,14 @@ export function change(update: () => void, from?: Element | null, kind = "") {
   });
 }
 
+/** A card moving while the whole screen is moving is too much to follow. */
+const busy = () => reduced() || !!moving;
+
 const SWIFT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 
 /** Turns a card over. The other side is put in place half way, when the card is edge on. */
 export function flip(card: HTMLElement | null, update: () => void) {
-  if (!card || reduced()) return update();
+  if (!card || busy()) return update();
   const first = card.animate([{ transform: "perspective(1400px) rotateY(0)" }, { transform: "perspective(1400px) rotateY(-90deg) scale(0.96)" }], { duration: 130, easing: "ease-in", fill: "forwards" });
   settle();
   let done = false;
@@ -80,7 +86,7 @@ export function flip(card: HTMLElement | null, update: () => void) {
 
 /** Sends a copy of a card off to one side while the next one is already in place underneath. */
 export function deal(card: HTMLElement | null, side: -1 | 1) {
-  if (!card || reduced()) return;
+  if (!card || busy()) return;
   const r = card.getBoundingClientRect();
   const copy = card.cloneNode(true) as HTMLElement;
   copy.inert = true;

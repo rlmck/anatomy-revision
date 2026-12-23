@@ -163,6 +163,18 @@ nav a[aria-current] .ico { stroke-width: 2.1; }
   nav a { flex: none; flex-direction: row; padding: 0; font-size: 17px; }
   nav a .ico { display: none; }
 }
+/* A phone on its side, or a laptop zoomed in: the tabs run along the top, as words. */
+@media (max-width: 899px) and (max-height: 560px) {
+  nav { gap: clamp(9px, 2.6vw, 22px); margin: 0 auto; padding: 0; border: 0; background: none; }
+  nav a { flex: none; min-height: 44px; padding: 0; font-size: 15px; }
+  nav a .ico { display: none; }
+  .page.guide nav { display: none; }
+}
+/* Large text on a phone. */
+@media (max-width: 340px) {
+  nav { padding-inline: 5px; }
+  nav a { font-size: 12px; }
+}
 
 .parts i { width: 9px; height: 9px; border-radius: 50%; background: var(--muscle); }
 .parts i.bone, .parts i.cartilage, .parts i.ligament, .parts i.tendon, .parts i.valve, .parts i.airway { background: #cbb98c; }

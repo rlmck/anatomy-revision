@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, stored, test } from "./helpers";
+import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, startGame, stored, test } from "./helpers";
 
 const vivas = JSON.parse(readFileSync("content/viva.json", "utf8")) as { q: string; points: string[]; why: { q: string; a: string }; card: string }[];
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -263,8 +263,7 @@ test("a slip in a game brings a met card back sooner, and never pushes a right o
   await importOld(page, progressFile(cards, EVENING, { due: EVENING + 60 * DAY }));
   const due = async () => new Map(((await stored(page)).cards as unknown as { id: string; due: number }[]).map((c) => [c.id, c.due]));
   const before = await due();
-  await page.goto("./#/games");
-  await page.keyboard.press("3");
+  await startGame(page, "3");
   await play(page, "keyboard", false);
   const after = await due();
   const moved = [...after].filter(([id, d]) => d !== before.get(id));

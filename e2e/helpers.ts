@@ -149,8 +149,17 @@ export function presser(page: Page, how: "touch" | "keyboard", hasTouch: boolean
   return Object.assign((name: keyof typeof find) => (hasTouch ? find[name].tap() : find[name].click()), { how, hasTouch });
 }
 
+/** Starts a game by its number, once the list is there to hear the key. */
+export async function startGame(page: Page, key: string) {
+  await page.goto("./#/games");
+  await expect(page.getByRole("heading", { level: 1, name: "Games" })).toBeVisible();
+  await page.keyboard.press(key);
+}
+
 /** Plays whichever game is showing to its end, using numbers or by tapping. Order and sorting are guessed at. */
 export async function play(page: Page, how: "touch" | "keyboard", hasTouch: boolean) {
+  // Which game it is can only be told once it's on the page.
+  await expect(page.locator(".game")).toBeVisible();
   const over = page.locator(".game.answered .verdict h2");
   const hit = (l: Locator) => (hasTouch ? l.tap() : l.click());
   if (await page.locator(".game.match").count()) {

@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, installed, oldProgress, play, position, presser, publish, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, installed, oldProgress, play, position, presser, publish, startGame, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
   test.setTimeout(test.info().timeout * 4); // every case, picture by picture
@@ -47,12 +47,13 @@ test("works with the network off after one visit", async ({ page, context }) => 
       await expect(page.locator(".case.answered:not(.summing-up)")).toHaveCount(0);
     }
   }
-  await page.goto("./#/games");
-  await page.keyboard.press("1");
+  await startGame(page, "1");
   await play(page, "keyboard", false);
   await drawn();
   await page.goto("./#/viva");
+  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
   await page.keyboard.press("Enter");
+  await expect(page.locator(".viva")).toBeVisible();
   await page.keyboard.press("Space");
   await expect(page.locator(".sheet")).toBeVisible();
 });

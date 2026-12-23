@@ -83,7 +83,7 @@ export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
 /** What each thing takes someone reading at a usual pace. Worked out from the words in it by tools/days.mjs. */
-const SECONDS = { review: 12, new: 22, quiz: 12, label: 12, game: 50, case: 170, viva: 60, mix: 14 };
+const SECONDS = { review: 12, new: 22, quiz: 12, label: 12, game: 50, case: 170, viva: 60, mix: 16 };
 /** Meeting a new card as a quiz question is quicker than as a flashcard. */
 const NEW_AS_QUIZ = 16;
 const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);

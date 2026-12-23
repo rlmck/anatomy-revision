@@ -23,7 +23,8 @@ Keep this list true.
 - Picture files are named by a hash, so an address can't give an answer away. Label it pictures are numbered for the same reason.
 - Playwright runs with motion off except in `e2e/motion.spec.ts`.
 - Screens change at once in Safari (`canChange` in `src/motion.ts`), because the flowing change crashed Playwright's WebKit. Nobody has tried it in Safari itself.
-- Games and cases only change cards that have already been met. Best times and finished cases live under their own `played` key and aren't in the progress file.
+- Games, cases and Mix-ups only change cards that have already been met. Best times and finished cases live under their own `played` key and aren't in the progress file.
+- What has been mixed up is kept under `mixed`, which isn't in the progress file either. Undo is kept in memory only, so it's gone once the app is closed. Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
 - Things being dragged are marked with `data-held`, not a class, because drawing the screen again could write over a class.
 - Textbooks other than the openly licensed sources in SPEC.md are copyrighted. Don't copy their wording or figures.
 
@@ -33,6 +34,7 @@ Keep this list true.
 - Every sentence in `content/guides.json` names the live cards it rests on. A fact no card has needs a card first.
 - Cases, game sets and spoken questions are in `content/cases.json`, `games.json` and `viva.json`. Each names the live cards it rests on (`from`, `card`). A fact no card has needs an open source in `src`, a second reader for the fact, and a clinical read of the whole case.
 - In a `pairs` set, list any other right-hand side that's also fairly true in `also`. Blitz borrows them to make false statements, so a missing one marks a right answer wrong.
+- `content/mixups.json` has pairs of live cards that are easily confused. Each side needs two clues that are true of it and not of the other, and that don't repeat its name. Leave `t` out when a guide's `mix` already gives the difference. A second reader checks every clue.
 - If sources disagree or you aren't sure, leave the card out and add it to `content/QUESTIONS.md` for the owner.
 - Don't weaken `scripts/check-content.mjs` to make it pass. Fix the card.
 

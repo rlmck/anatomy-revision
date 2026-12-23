@@ -172,6 +172,81 @@
         { "card": "cardio:total-lung-capacity", "a": "Total lung capacity", "b": "all the air in the lungs after a full breath in" },
         { "card": "cardio:respiratory-rate", "a": "Respiratory rate", "b": "how many breaths you take a minute" }
       ]
+    },
+    {
+      "id": "pairs:region",
+      "deck": "found",
+      "name": "Words for places",
+      "ask": "Which part of the body?",
+      "say": "{a} means {b}.",
+      "pairs": [
+        { "card": "found:cervical", "a": "Cervical", "b": "to do with the neck" },
+        { "card": "found:thoracic", "a": "Thoracic", "b": "to do with the chest" },
+        { "card": "found:lumbar", "a": "Lumbar", "b": "to do with the lower back" },
+        { "card": "found:sacral", "a": "Sacral", "b": "to do with the base of the spine" },
+        { "card": "found:brachial", "a": "Brachial", "b": "to do with the upper arm" },
+        { "card": "found:axillary", "a": "Axillary", "b": "to do with the armpit" },
+        { "card": "found:femoral", "a": "Femoral", "b": "to do with the thigh" },
+        { "card": "found:popliteal", "a": "Popliteal", "b": "to do with the back of the knee" },
+        { "card": "found:palmar", "a": "Palmar", "b": "to do with the gripping side of the hand" },
+        { "card": "found:plantar", "a": "Plantar", "b": "to do with the sole of the foot" }
+      ]
+    },
+    {
+      "id": "pairs:landmark",
+      "deck": "msk",
+      "name": "Landmarks and what attaches there",
+      "ask": "What attaches there?",
+      "say": "The {a} is an attachment for {b}.",
+      "pairs": [
+        { "card": "msk:greater-trochanter", "a": "greater trochanter", "b": "gluteus medius" },
+        { "card": "msk:tibial-tuberosity", "a": "tibial tuberosity", "b": "the patellar ligament" },
+        { "card": "msk:calcaneus", "a": "calcaneus", "b": "the Achilles tendon" },
+        { "card": "msk:olecranon", "a": "olecranon", "b": "triceps" },
+        { "card": "msk:coracoid-process", "a": "coracoid process", "b": "the short head of biceps brachii" },
+        { "card": "msk:ischial-tuberosity", "a": "ischial tuberosity", "b": "the hamstrings" },
+        { "card": "msk:asis", "a": "ASIS", "b": "sartorius" },
+        { "card": "msk:medial-epicondyle", "a": "medial epicondyle", "b": "most of the wrist flexors" },
+        { "card": "msk:lateral-epicondyle", "a": "lateral epicondyle", "b": "most of the wrist extensors" },
+        { "card": "msk:greater-tubercle", "a": "greater tubercle", "b": "supraspinatus" }
+      ]
+    },
+    {
+      "id": "pairs:nerve-harm",
+      "deck": "neuro",
+      "name": "When a nerve is damaged",
+      "ask": "What would you see?",
+      "say": "Damage to the {a} nerve can cause {b}.",
+      "pairs": [
+        { "card": "neuro:radial-nerve", "a": "radial", "b": "a hand that hangs down at the wrist", "also": ["a numb thumb and index finger"] },
+        { "card": "neuro:common-fibular-nerve", "a": "common fibular", "b": "a foot that can't be lifted" },
+        { "card": "neuro:median-nerve", "a": "median", "b": "a numb thumb and index finger", "also": ["a claw hand"] },
+        { "card": "neuro:ulnar-nerve", "a": "ulnar", "b": "a claw hand" },
+        { "card": "neuro:facial-nerve", "a": "facial", "b": "a droop on one side of the face" },
+        { "card": "neuro:oculomotor-nerve", "a": "oculomotor", "b": "an eye that points down and out", "also": ["a droop on one side of the face"] },
+        { "card": "neuro:hypoglossal-nerve", "a": "hypoglossal", "b": "a tongue that points to one side" },
+        { "card": "neuro:femoral-nerve", "a": "femoral", "b": "trouble straightening the knee" },
+        { "card": "neuro:phrenic-nerve", "a": "phrenic", "b": "half a diaphragm that doesn't move" },
+        { "card": "neuro:vestibulocochlear-nerve", "a": "vestibulocochlear", "b": "hearing loss or a spinning feeling" }
+      ]
+    },
+    {
+      "id": "pairs:chart",
+      "deck": "cardio",
+      "name": "Words on a hospital chart",
+      "ask": "What does it mean?",
+      "say": "{a} means {b}.",
+      "pairs": [
+        { "card": "cardio:tachycardia", "a": "Tachycardia", "b": "a fast heartbeat" },
+        { "card": "cardio:bradycardia", "a": "Bradycardia", "b": "a slow heartbeat" },
+        { "card": "cardio:atrial-fibrillation", "a": "Atrial fibrillation", "b": "a rhythm with no pattern to it", "also": ["a fast heartbeat", "a slow heartbeat"] },
+        { "card": "cardio:hypoxia", "a": "Hypoxia", "b": "too little oxygen in the tissues" },
+        { "card": "cardio:hypercapnia", "a": "Hypercapnia", "b": "too much carbon dioxide in the blood" },
+        { "card": "cardio:cardiac-output", "a": "Cardiac output", "b": "the blood a ventricle pumps in a minute" },
+        { "card": "cardio:stroke-volume", "a": "Stroke volume", "b": "the blood a ventricle pumps in one beat" },
+        { "card": "cardio:tidal-volume", "a": "Tidal volume", "b": "the air in one normal breath" },
+        { "card": "cardio:oxygen-saturation", "a": "Oxygen saturation", "b": "how full of oxygen the haemoglobin is" }
+      ]
     }
   ],
   "sorts": [
@@ -319,6 +394,110 @@
         { "card": "cardio:expiration", "t": "Rectus abdominis", "g": 1 },
         { "card": "cardio:expiration", "t": "Transversus abdominis", "g": 1 }
       ]
+    },
+    {
+      "id": "sort:plane",
+      "deck": "found",
+      "name": "Which plane?",
+      "ask": "Which plane does it mainly happen in?",
+      "groups": ["Sagittal", "Frontal", "Transverse"],
+      "items": [
+        { "card": "found:flexion", "t": "Bending the elbow", "g": 0 },
+        { "card": "found:extension", "t": "Straightening the knee", "g": 0 },
+        { "card": "found:frontal-axis", "t": "Swinging the leg forwards to kick", "g": 0 },
+        { "card": "found:abduction", "t": "Lifting the arm out to the side", "g": 1 },
+        { "card": "found:adduction", "t": "Bringing the leg back in from the side", "g": 1 },
+        { "card": "found:lateral-flexion", "t": "Bending the trunk sideways", "g": 1 },
+        { "card": "found:vertical-axis", "t": "Turning the head to look over a shoulder", "g": 2 },
+        { "card": "found:medial-rotation", "t": "Turning the thigh inwards", "g": 2 },
+        { "card": "found:lateral-rotation", "t": "Turning the thigh outwards", "g": 2 }
+      ]
+    },
+    {
+      "id": "sort:elbow",
+      "deck": "found",
+      "name": "Up or down the arm",
+      "ask": "Compared with the elbow, which is it?",
+      "groups": ["Proximal", "Distal"],
+      "items": [
+        { "card": "msk:greater-tubercle", "t": "Greater tubercle", "g": 0 },
+        { "card": "msk:glenohumeral-joint", "t": "Glenohumeral joint", "g": 0 },
+        { "card": "msk:deltoid", "t": "Deltoid", "g": 0 },
+        { "card": "found:axillary", "t": "Axillary region", "g": 0 },
+        { "card": "msk:scaphoid", "t": "Scaphoid", "g": 1 },
+        { "card": "msk:carpal-tunnel", "t": "Carpal tunnel", "g": 1 },
+        { "card": "msk:metacarpals", "t": "Metacarpals", "g": 1 },
+        { "card": "msk:thenar-muscles", "t": "Thenar muscles", "g": 1 }
+      ]
+    },
+    {
+      "id": "sort:position",
+      "deck": "found",
+      "name": "How is the person lying?",
+      "ask": "Which position is it?",
+      "groups": ["Supine", "Prone", "Side lying"],
+      "items": [
+        { "card": "found:supine", "t": "Face up, looking at the ceiling", "g": 0 },
+        { "card": "found:crook-lying", "t": "On the back with both knees bent", "g": 0 },
+        { "card": "found:prone", "t": "Face down, to test the hamstrings", "g": 1 },
+        { "card": "found:anterior", "t": "Resting on the anterior surface of the trunk", "g": 1 },
+        { "card": "found:side-lying", "t": "Resting on one hip and one shoulder", "g": 2 },
+        { "card": "msk:gluteus-medius", "t": "Lifting the top leg, to test hip abduction", "g": 2 }
+      ]
+    },
+    {
+      "id": "sort:contraction",
+      "deck": "msk",
+      "name": "How is the muscle working?",
+      "ask": "What kind of contraction is it?",
+      "groups": ["Concentric", "Eccentric", "Isometric"],
+      "items": [
+        { "card": "msk:concentric-contraction", "t": "Biceps, lifting a cup to the mouth", "g": 0 },
+        { "card": "msk:quadriceps", "t": "Quadriceps, standing up from a chair", "g": 0 },
+        { "card": "msk:gastrocnemius", "t": "Calf, rising onto tiptoes", "g": 0 },
+        { "card": "msk:eccentric-contraction", "t": "Quadriceps, lowering into a squat", "g": 1 },
+        { "card": "msk:biceps-brachii", "t": "Biceps, putting a heavy bag down slowly", "g": 1 },
+        { "card": "msk:soleus", "t": "Calf, lowering the heels from tiptoes", "g": 1 },
+        { "card": "msk:isometric-contraction", "t": "Belly muscles, holding a plank", "g": 2 },
+        { "card": "msk:triceps-brachii", "t": "Triceps, pushing on a wall that won't move", "g": 2 },
+        { "card": "msk:deltoid", "t": "Deltoid, holding the arm out to the side", "g": 2 }
+      ]
+    },
+    {
+      "id": "sort:leg-job",
+      "deck": "msk",
+      "name": "What each leg muscle does",
+      "ask": "Which is its main job?",
+      "pics": true,
+      "groups": ["Moves the leg out to the side", "Bends the knee", "Points the foot down"],
+      "items": [
+        { "card": "msk:gluteus-medius", "t": "Gluteus medius", "g": 0 },
+        { "card": "msk:gluteus-minimus", "t": "Gluteus minimus", "g": 0 },
+        { "card": "msk:semitendinosus", "t": "Semitendinosus", "g": 1 },
+        { "card": "msk:semimembranosus", "t": "Semimembranosus", "g": 1 },
+        { "card": "msk:biceps-femoris", "t": "Biceps femoris", "g": 1 },
+        { "card": "msk:gastrocnemius", "t": "Gastrocnemius", "g": 2 },
+        { "card": "msk:soleus", "t": "Soleus", "g": 2 }
+      ]
+    },
+    {
+      "id": "sort:central",
+      "deck": "neuro",
+      "name": "Central or peripheral",
+      "ask": "Which nervous system is it part of?",
+      "groups": ["Central", "Peripheral"],
+      "items": [
+        { "card": "neuro:cerebellum", "t": "Cerebellum", "g": 0 },
+        { "card": "neuro:brainstem", "t": "Brainstem", "g": 0 },
+        { "card": "neuro:thalamus", "t": "Thalamus", "g": 0 },
+        { "card": "neuro:spinal-cord", "t": "Spinal cord", "g": 0 },
+        { "card": "neuro:occipital-lobe", "t": "Occipital lobe", "g": 0 },
+        { "card": "neuro:sciatic-nerve", "t": "Sciatic nerve", "g": 1 },
+        { "card": "neuro:brachial-plexus", "t": "Brachial plexus", "g": 1 },
+        { "card": "neuro:vagus-nerve", "t": "Vagus nerve", "g": 1 },
+        { "card": "neuro:phrenic-nerve", "t": "Phrenic nerve", "g": 1 },
+        { "card": "neuro:spinal-nerve", "t": "Spinal nerves", "g": 1 }
+      ]
     }
   ],
   "orders": [
@@ -431,6 +610,34 @@
         { "card": "msk:radius", "t": "Radius", "pic": "msk:radius" },
         { "card": "msk:scaphoid", "t": "Scaphoid", "pic": "msk:scaphoid" },
         { "card": "msk:metacarpals", "t": "Metacarpals", "pic": "msk:metacarpals" }
+      ]
+    },
+    {
+      "id": "order:regions",
+      "deck": "found",
+      "name": "From neck to sole",
+      "ask": "Put the regions in order, from the top",
+      "steps": [
+        { "card": "found:cervical", "t": "Cervical", "pic": "found:cervical" },
+        { "card": "found:thoracic", "t": "Thoracic", "pic": "found:thoracic" },
+        { "card": "found:lumbar", "t": "Lumbar", "pic": "found:lumbar" },
+        { "card": "found:sacral", "t": "Sacral", "pic": "found:sacral" },
+        { "card": "found:femoral", "t": "Femoral", "pic": "found:femoral" },
+        { "card": "found:popliteal", "t": "Popliteal", "pic": "found:popliteal" },
+        { "card": "found:plantar", "t": "Plantar", "pic": "found:plantar" }
+      ]
+    },
+    {
+      "id": "order:midline",
+      "deck": "found",
+      "name": "From medial to lateral",
+      "ask": "In anatomical position, start at the midline and work out",
+      "steps": [
+        { "card": "msk:sternum", "t": "Sternum", "pic": "msk:sternum" },
+        { "card": "msk:scapula", "t": "Medial border of the scapula", "pic": "msk:scapula" },
+        { "card": "msk:glenoid-fossa", "t": "Glenoid fossa", "pic": "msk:glenoid-fossa" },
+        { "card": "msk:greater-tubercle", "t": "Greater tubercle", "pic": "msk:greater-tubercle" },
+        { "card": "msk:deltoid", "t": "Outer edge of deltoid", "pic": "msk:deltoid" }
       ]
     }
   ]

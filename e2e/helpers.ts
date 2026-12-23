@@ -5,6 +5,7 @@ import { expect, type Locator, type Page, test as base } from "@playwright/test"
 export const BODY_WAIT = process.env.CI ? 60_000 : 20_000;
 
 export const cards = JSON.parse(readFileSync("content/cards.json", "utf8")) as { id: string; deck: string; topic: string; term: string; definition: string; tier: string; rank?: number }[];
+export const cases = JSON.parse(readFileSync("content/cases.json", "utf8")) as { id: string; title: string; steps: { q: string; short: string; say: string; card: string }[] }[];
 export const core = cards.filter((c) => c.tier === "core");
 export const DAY = 86_400_000;
 /** 7 pm on a study evening before the course starts. */

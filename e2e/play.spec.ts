@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { answer, cards, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, stored, test } from "./helpers";
+import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, stored, test } from "./helpers";
 
-const cases = JSON.parse(readFileSync("content/cases.json", "utf8")) as { id: string; title: string; steps: { q: string; short: string; say: string; card: string }[] }[];
 const vivas = JSON.parse(readFileSync("content/viva.json", "utf8")) as { q: string; points: string[]; why: { q: string; a: string }; card: string }[];
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const GAMES = ["Match", "Blitz", "Sort it", "In order"] as const;

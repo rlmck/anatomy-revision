@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, DAY, decide, EVENING, importOld, oldProgress, open, play, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, oldProgress, open, play, position, presser, progressFile, seedStage1, STAGE_1_LATER, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -194,7 +194,7 @@ for (const theme of ["light", "dark"] as const)
       }
     });
 
-    for (const k of [0, 1, 2, 3, 4, 5]) test(`case ${k + 1}, step by step`, async ({ page }, info) => {
+    for (const k of cases.keys()) test(`case ${k + 1}, step by step`, async ({ page }, info) => {
       test.slow();
       const shot = (name: string) => look(page, name, info.project.name, theme);
       const press = presser(page, "keyboard", false);
@@ -202,7 +202,7 @@ for (const theme of ["light", "dark"] as const)
       await page.goto("./#/cases");
       await expect(page.locator(".case-list")).not.toHaveCount(0);
       if (!k) await shot("60-cases");
-      await expect(page.locator(".case-list button")).toHaveCount(6);
+      await expect(page.locator(".case-list button")).toHaveCount(cases.length);
       await page.locator(".case-list button").nth(k).click();
       const [, all] = await position(page);
       for (let n = 1; n <= all; n++) {

@@ -26,6 +26,7 @@ const { App } = await load("/src/app.ts");
 const { Store } = await load("/src/store.ts");
 const { cards, cardById } = await load("/src/content.ts");
 const play = await load("/src/play.ts");
+const { facing } = await load("/src/mixups.ts");
 const { isDue } = await load("/src/schedule.ts");
 const { dayKey } = await load("/src/dates.ts");
 
@@ -42,6 +43,12 @@ const costs = (pace) => {
     card: (c, side, isNew, knew) => read(c[side]) + think + TAP + read(c[side === "term" ? "definition" : "term"]) + (isNew || !knew ? read(c.explanation) + PICTURE + read([c.origin, c.insertion, c.action, c.nerve].filter(Boolean).join(" ")) : 0.5) + TAP,
     // Options are skimmed rather than read, so they count for two thirds.
     quiz: (c, step, right) => read(c[step.side]) + 0.67 * step.options.reduce((n, id) => n + read(cardById.get(id)?.[step.side === "term" ? "definition" : "term"]), 0) + think / 2 + TAP + (right ? 1.5 : read(c.explanation) + PICTURE) + TAP,
+    // Two cards side by side with the difference, then a clue and two names.
+    mix: (s, right) => {
+      const { a, b, t, clues } = facing(s.pair);
+      const both = read(`${a.term} ${a.definition} ${b.term} ${b.definition}`) + PICTURE;
+      return (s.teach ? both + read(t) + think / 2 + TAP : 0) + read(clues[s.id === a.id ? 0 : 1][s.clue]) + think / 2 + TAP + (right ? 1.5 : both + read(t)) + TAP;
+    },
     label: (right) => think + 3 + TAP + (right ? 1.5 : 4) + TAP,
     game: { match: 25 + think * 6, blitz: 68, sort: 8 + 10 * (think * 0.8), order: 6 + 6 * (think * 0.8) },
     case: (c, marks) => read(c.story) + c.steps.reduce((n, s, i) => n + read(`${s.more ?? ""} ${s.q}`) + 0.67 * read((s.options ?? []).map((o) => o.t).join(" ")) + think + TAP + read(s.say) + read((s.options ?? []).filter((o, k) => o.ok || (!marks[i] && k === 0)).map((o) => o.why).join(" ")) + PICTURE + TAP, 0) + read(c.end.t) + read(c.steps.map((s) => s.short).join(" ")) + 3,
@@ -61,7 +68,7 @@ async function live(l) {
   const run = (more) => {
     let secs = 0;
     const by = {};
-    const n = { review: 0, new: 0, label: 0, quiz: 0, game: "", case: "" };
+    const n = { review: 0, new: 0, label: 0, quiz: 0, mix: 0, game: "", case: "" };
     const before = app.today;
     app.go("today");
     const said = app.plan(more);
@@ -81,6 +88,12 @@ async function live(l) {
         const marks = c.steps.map(() => random() < l.good);
         took(cost.case(c, marks));
         for (const m of marks) { app.answerCase("0", m); app.nextInCase(); }
+        app.next();
+      } else if (step.kind === "mix") {
+        const right = random() < l.good + (step.teach ? 0.1 : 0);
+        n.mix++;
+        took(cost.mix(step, right));
+        app.choose(right ? step.id : step.pair.split("|").find((x) => x !== step.id));
         app.next();
       } else {
         const c = cardById.get(step.id);

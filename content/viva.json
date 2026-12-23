@@ -58,12 +58,7 @@
     "deck": "msk",
     "card": "msk:gastrocnemius",
     "q": "How do gastrocnemius and soleus differ?",
-    "points": [
-      "Both point the foot, through the Achilles tendon",
-      "Gastrocnemius starts on the femur, so it also helps bend the knee",
-      "Soleus lies underneath and doesn't cross the knee",
-      "Both have the tibial nerve"
-    ],
+    "points": ["Both point the foot, through the Achilles tendon", "Gastrocnemius starts on the femur, so it also helps bend the knee", "Soleus lies underneath and doesn't cross the knee", "Both have the tibial nerve"],
     "why": { "q": "Why is soleus suited to standing for a long time?", "a": "It's mostly slow-twitch fibres, which resist fatigue." },
     "from": ["msk:gastrocnemius", "msk:soleus", "msk:achilles-tendon", "msk:type-i-muscle-fibres", "neuro:tibial-nerve"]
   },
@@ -153,11 +148,7 @@
     "deck": "neuro",
     "card": "neuro:median-nerve",
     "q": "What happens in carpal tunnel syndrome?",
-    "points": [
-      "The median nerve is squeezed at the front of the wrist",
-      "Numbness and tingling in the thumb, index, middle and half of the ring finger",
-      "In severe cases, the muscles at the base of the thumb waste"
-    ],
+    "points": ["The median nerve is squeezed at the front of the wrist", "Numbness and tingling in the thumb, index, middle and half of the ring finger", "In severe cases, the muscles at the base of the thumb waste"],
     "why": { "q": "Why is the little finger spared?", "a": "Its feeling comes from the ulnar nerve." },
     "from": ["neuro:median-nerve", "msk:carpal-tunnel", "msk:thenar-muscles", "neuro:ulnar-nerve"]
   },
@@ -177,19 +168,7 @@
     "q": "Take me through the heart, from blood arriving from the body to blood leaving for the body.",
     "points": ["Right atrium, tricuspid valve, right ventricle", "Pulmonary valve, pulmonary artery, lungs", "Pulmonary veins, left atrium, mitral valve", "Left ventricle, aortic valve, aorta"],
     "why": { "q": "Why is the left ventricle's wall the thickest?", "a": "It pumps to the whole body. The right ventricle only pumps to the lungs, which need less pressure." },
-    "from": [
-      "cardio:right-atrium",
-      "cardio:tricuspid-valve",
-      "cardio:right-ventricle",
-      "cardio:pulmonary-valve",
-      "cardio:pulmonary-artery",
-      "cardio:pulmonary-vein",
-      "cardio:left-atrium",
-      "cardio:mitral-valve",
-      "cardio:left-ventricle",
-      "cardio:aortic-valve",
-      "cardio:aorta"
-    ]
+    "from": ["cardio:right-atrium", "cardio:tricuspid-valve", "cardio:right-ventricle", "cardio:pulmonary-valve", "cardio:pulmonary-artery", "cardio:pulmonary-vein", "cardio:left-atrium", "cardio:mitral-valve", "cardio:left-ventricle", "cardio:aortic-valve", "cardio:aorta"]
   },
   {
     "id": "viva:conduction",
@@ -235,5 +214,224 @@
     "points": ["It reaches the alveoli", "It crosses by diffusion, from higher to lower concentration", "Carbon dioxide crosses the other way"],
     "why": { "q": "Why are the alveoli good at this?", "a": "There are hundreds of millions of them, so the surface is huge, and the walls are very thin." },
     "from": ["cardio:gas-exchange", "cardio:diffusion", "cardio:alveoli"]
+  },
+  {
+    "id": "viva:position",
+    "deck": "found",
+    "card": "found:anatomical-position",
+    "q": "Stand in anatomical position, and tell me what you're doing.",
+    "points": ["Standing upright, with face and toes pointing forward", "Arms by the sides", "Palms facing the front"],
+    "why": { "q": "Why does everyone use the same position?", "a": "Then words such as medial and lateral mean the same thing whatever the patient is doing, even lying down." },
+    "from": ["found:anatomical-position", "found:medial", "found:lateral"]
+  },
+  {
+    "id": "viva:range",
+    "deck": "found",
+    "card": "found:passive-range-of-motion",
+    "q": "How would you test active and passive range at a joint?",
+    "points": ["Active: ask the person to move it with their own muscles", "Passive: they relax, and you move it for them", "Compare how far each one goes"],
+    "why": { "q": "In a stiff hand, what does it suggest if passive goes further than active?", "a": "A problem with a muscle or tendon, rather than with the joint itself." },
+    "from": ["found:passive-range-of-motion", "found:active-range-of-motion"]
+  },
+  {
+    "id": "viva:palm",
+    "deck": "found",
+    "card": "found:pronation",
+    "q": "Show me supination and pronation. What do the bones do?",
+    "points": ["Supination: the palm turns to face forwards or up", "Pronation: the palm turns to face backwards or down", "In pronation, the radius crosses over the ulna"],
+    "why": { "q": "Which muscle turns the palm up most strongly when the elbow is bent?", "a": "Biceps brachii. Supinator helps." },
+    "from": ["found:pronation", "found:supination", "msk:biceps-brachii", "msk:supinator", "msk:radius"]
+  },
+  {
+    "id": "viva:axes",
+    "deck": "found",
+    "card": "found:frontal-axis",
+    "q": "Pick a movement, and give me its plane and its axis.",
+    "points": ["Flexion and extension: sagittal plane, frontal axis", "Abduction and adduction: frontal plane, sagittal axis", "Rotation: transverse plane, vertical axis"],
+    "why": { "q": "How can you picture an axis?", "a": "As a rod through the joint. The body part turns round it, like a wheel round an axle." },
+    "from": ["found:frontal-axis", "found:sagittal-axis", "found:vertical-axis", "found:sagittal-plane", "found:frontal-plane", "found:transverse-plane"]
+  },
+  {
+    "id": "viva:winging",
+    "deck": "msk",
+    "card": "msk:serratus-anterior",
+    "q": "One of a patient's shoulder blades sticks out from the ribs. Which muscle would you test first?",
+    "points": ["Serratus anterior, which holds the scapula against the chest", "Ask them to push against a wall, and watch the scapula", "The long thoracic nerve supplies it"],
+    "why": { "q": "When do you use this muscle most?", "a": "Reaching or punching forwards, and lifting the arm. It slides the scapula round the ribs and turns it upwards." },
+    "from": ["msk:serratus-anterior", "found:protraction"],
+    "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10382883/"]
+  },
+  {
+    "id": "viva:shrug",
+    "deck": "msk",
+    "card": "msk:trapezius",
+    "q": "How would you test trapezius, and which nerve are you testing?",
+    "points": ["Ask the patient to shrug while you press down", "Compare the two sides", "The accessory nerve, cranial nerve XI"],
+    "why": { "q": "How can one muscle both lift and lower the shoulder blade?", "a": "Its fibres run in different directions. The upper ones lift it, the middle ones draw it back and the lower ones pull it down." },
+    "from": ["msk:trapezius", "neuro:accessory-nerve", "found:elevation", "found:depression"]
+  },
+  {
+    "id": "viva:hip-shoulder",
+    "deck": "msk",
+    "card": "msk:hip-joint",
+    "q": "Compare the hip joint with the shoulder joint.",
+    "points": ["Both are ball-and-socket joints", "The hip's socket is deep, so it's stable", "The shoulder's socket is shallow, so it moves more"],
+    "why": { "q": "Which one dislocates more often, and which way does it usually go?", "a": "The shoulder, usually forwards." },
+    "from": ["msk:hip-joint", "msk:glenohumeral-joint", "msk:glenoid-fossa", "msk:acetabulum", "msk:ball-and-socket-joint"]
+  },
+  {
+    "id": "viva:menisci",
+    "deck": "msk",
+    "card": "msk:medial-meniscus",
+    "q": "What are the menisci, and which one tears more often?",
+    "points": ["Two pads of cartilage in the knee, medial and lateral", "The medial one tears more often", "It's attached to the MCL, so it can't move out of the way as easily"],
+    "why": { "q": "What are they made of, and why does that suit them?", "a": "Fibrocartilage, which resists being squashed and stretched." },
+    "from": ["msk:medial-meniscus", "msk:lateral-meniscus", "msk:mcl", "msk:fibrocartilage"]
+  },
+  {
+    "id": "viva:shin",
+    "deck": "msk",
+    "card": "msk:tibialis-anterior",
+    "q": "Show me how you'd test tibialis anterior.",
+    "points": ["Ask the patient to pull the foot up and in, against your hand", "Watch and feel the muscle at the front of the shin", "The deep fibular nerve supplies it"],
+    "why": { "q": "What would you see if it were paralysed?", "a": "Foot drop: the front of the foot can't be lifted." },
+    "from": ["msk:tibialis-anterior", "neuro:deep-fibular-nerve", "found:dorsiflexion", "found:inversion"]
+  },
+  {
+    "id": "viva:outer-elbow",
+    "deck": "msk",
+    "card": "msk:tennis-elbow",
+    "q": "A patient has pain on the outer side of the elbow. How would you check for tennis elbow?",
+    "points": ["Press on the lateral epicondyle", "Ask them to bend the wrist back against your hand", "Ask them to grip something"],
+    "why": { "q": "Which muscles are overloaded, and where do they start?", "a": "The wrist extensors. Most of them start at the lateral epicondyle." },
+    "from": ["msk:tennis-elbow", "msk:lateral-epicondyle", "msk:wrist-extensors"],
+    "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13153552/"]
+  },
+  {
+    "id": "viva:belly-wall",
+    "deck": "msk",
+    "card": "msk:transversus-abdominis",
+    "q": "Name the muscles at the side of the belly wall, from the outside in.",
+    "points": ["External oblique", "Internal oblique", "Transversus abdominis"],
+    "why": { "q": "Which way do the fibres run in each one?", "a": "External: down and in, like hands in pockets. Internal: up and in. Transversus: straight across." },
+    "from": ["msk:transversus-abdominis", "msk:external-oblique", "msk:internal-oblique"]
+  },
+  {
+    "id": "viva:contraction",
+    "deck": "msk",
+    "card": "msk:eccentric-contraction",
+    "q": "Sit down slowly and stand up again. What are your quadriceps doing?",
+    "points": ["Sitting down: they lengthen while they work, which is eccentric", "Standing up: they shorten, which is concentric", "Stop halfway and hold: the length doesn't change, so it's isometric"],
+    "why": { "q": "When is eccentric loading used in rehab?", "a": "For patellar tendinopathy, for example." },
+    "from": ["msk:eccentric-contraction", "msk:concentric-contraction", "msk:isometric-contraction", "msk:quadriceps"]
+  },
+  {
+    "id": "viva:wrist-drop",
+    "deck": "neuro",
+    "card": "neuro:radial-nerve",
+    "q": "A patient can't lift the hand or straighten the fingers. Which nerve, and why?",
+    "points": ["The radial nerve", "It supplies the muscles that extend the wrist and fingers", "The sign is called wrist drop"],
+    "why": { "q": "Why can a broken humerus cause this?", "a": "The nerve runs in a groove round the shaft of the bone, so a break there can injure it." },
+    "from": ["neuro:radial-nerve", "msk:humerus", "msk:wrist-extensors"]
+  },
+  {
+    "id": "viva:funny-bone",
+    "deck": "neuro",
+    "card": "neuro:ulnar-nerve",
+    "q": "Show me where you'd feel for the ulnar nerve. What does it supply?",
+    "points": ["Behind the medial epicondyle, on the inner side of the elbow", "Most of the small muscles in the hand", "Feeling on the little finger side of the hand"],
+    "why": { "q": "What can the hand look like if it's injured?", "a": "A claw hand." },
+    "from": ["neuro:ulnar-nerve", "msk:medial-epicondyle"]
+  },
+  {
+    "id": "viva:root-map",
+    "deck": "neuro",
+    "card": "neuro:dermatome",
+    "q": "What's the difference between a dermatome and a myotome? Give me an example of each.",
+    "points": ["Dermatome: the skin supplied by one spinal nerve root", "Myotome: the muscles supplied by one spinal nerve root", "For example, C6 covers the thumb, and L5 lifts the big toe"],
+    "why": { "q": "Why do edges on a dermatome map differ between books?", "a": "Neighbouring areas overlap, so there's no sharp line to draw." },
+    "from": ["neuro:dermatome", "neuro:myotome"]
+  },
+  {
+    "id": "viva:red-flags",
+    "deck": "neuro",
+    "card": "neuro:cauda-equina",
+    "q": "A patient has low back pain. What would you ask, to check for cauda equina syndrome?",
+    "points": ["Any numbness around the saddle area?", "Any change in the bladder or bowels?", "Any weakness, pain or numbness in both legs?", "Any change in sexual function?"],
+    "why": { "q": "What do you do if there's a new yes?", "a": "Send them to A&E straight away. It's a surgical emergency." },
+    "from": ["neuro:cauda-equina", "neuro:spinal-cord"],
+    "src": ["https://www.nhs.uk/conditions/back-pain/"]
+  },
+  {
+    "id": "viva:cerebellum",
+    "deck": "neuro",
+    "card": "neuro:cerebellum",
+    "q": "What does the cerebellum do, and what goes wrong if one side is damaged?",
+    "points": ["It coordinates movement and balance", "Damage makes movement clumsy and shaky", "It shows on the same side of the body as the damage"],
+    "why": { "q": "How is that different from damage to the cerebrum?", "a": "Damage to the cerebrum mostly weakens the opposite side." },
+    "from": ["neuro:cerebellum", "neuro:cerebrum", "found:ipsilateral", "found:contralateral"]
+  },
+  {
+    "id": "viva:sciatic",
+    "deck": "neuro",
+    "card": "neuro:sciatic-nerve",
+    "q": "Trace the sciatic nerve from the spine to the knee.",
+    "points": ["It comes from the sacral plexus, with roots L4 to S3", "It crosses the buttock, usually just below piriformis", "It runs down the back of the thigh", "It splits into the tibial and common fibular nerves, usually above the knee"],
+    "why": { "q": "What does each branch do for the foot?", "a": "The tibial nerve points it down. The common fibular nerve's branches lift it and turn it out." },
+    "from": ["neuro:sciatic-nerve", "neuro:sacral-plexus", "msk:piriformis", "neuro:tibial-nerve", "neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "msk:fibularis-longus"]
+  },
+  {
+    "id": "viva:face",
+    "deck": "neuro",
+    "card": "neuro:facial-nerve",
+    "q": "How would you test the facial nerve?",
+    "points": ["Ask the patient to raise their eyebrows", "Ask them to screw their eyes shut", "Ask them to smile or show their teeth", "Look for a difference between the two sides"],
+    "why": { "q": "Which nerve gives feeling to the face?", "a": "The trigeminal nerve, cranial nerve V." },
+    "from": ["neuro:facial-nerve", "neuro:trigeminal-nerve"]
+  },
+  {
+    "id": "viva:pulse",
+    "deck": "cardio",
+    "card": "cardio:radial-pulse",
+    "q": "Take my pulse at the wrist. What are you noting?",
+    "points": ["You feel it on the thumb side of the inner wrist", "The rate: normally 60 to 100 a minute at rest", "The rhythm: is it regular?"],
+    "why": { "q": "What would you think of if there were no pattern at all?", "a": "Atrial fibrillation. It needs an ECG." },
+    "from": ["cardio:radial-pulse", "cardio:heart-rate", "cardio:atrial-fibrillation", "cardio:electrocardiogram"]
+  },
+  {
+    "id": "viva:pressure",
+    "deck": "cardio",
+    "card": "cardio:blood-pressure",
+    "q": "A patient's blood pressure is 120 over 80. Explain the two numbers.",
+    "points": ["It's the force on the artery walls, in mmHg", "120 is systolic: the highest pressure, as the ventricles contract", "80 is diastolic: the lowest, as they relax and fill"],
+    "why": { "q": "When is it usually called high at a clinic in the UK?", "a": "At 140/90 or more." },
+    "from": ["cardio:blood-pressure", "cardio:systole", "cardio:diastole"]
+  },
+  {
+    "id": "viva:breathless",
+    "deck": "cardio",
+    "card": "cardio:accessory-muscles-of-breathing",
+    "q": "You walk up to a patient's bed. How can you see that they're struggling to breathe?",
+    "points": ["The neck muscles stand out with each breath", "The breathing is faster than the usual 12 to 20 a minute", "The lips look blue or grey"],
+    "why": { "q": "When is it normal to use the accessory muscles?", "a": "During hard exercise." },
+    "from": ["cardio:accessory-muscles-of-breathing", "cardio:respiratory-rate", "cardio:hypoxia"]
+  },
+  {
+    "id": "viva:capacity",
+    "deck": "cardio",
+    "card": "cardio:vital-capacity",
+    "q": "What is vital capacity, and what does it leave out?",
+    "points": ["The most air you can breathe out after a full breath in", "It's tidal volume plus the inspiratory and expiratory reserves", "It leaves out the residual volume"],
+    "why": { "q": "What use is the air that always stays behind?", "a": "It helps keep the alveoli open." },
+    "from": ["cardio:vital-capacity", "cardio:tidal-volume", "cardio:inspiratory-reserve-volume", "cardio:expiratory-reserve-volume", "cardio:residual-volume"]
+  },
+  {
+    "id": "viva:odd-artery",
+    "deck": "cardio",
+    "card": "cardio:pulmonary-artery",
+    "q": "What's unusual about the pulmonary artery?",
+    "points": ["It carries blood that's low in oxygen", "It runs from the right ventricle to the lungs", "It's still an artery, because it leads away from the heart"],
+    "why": { "q": "Which vessels are the other way round?", "a": "The pulmonary veins. They bring blood rich in oxygen back to the left atrium." },
+    "from": ["cardio:pulmonary-artery", "cardio:artery", "cardio:vein", "cardio:pulmonary-vein", "cardio:right-ventricle"]
   }
 ]

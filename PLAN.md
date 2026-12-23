@@ -13,7 +13,7 @@
 
 **Order of work:** stage 1, then check the first 180 or so core cards, then publish, then stages 2 to 7. After that, publish again at the end of each stage.
 
-**Status:** stages 1 to 5 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Next: stage 6, more cases, game sets and spoken questions, and Label it for the arm and hand.
+**Status:** stages 1 to 5 built, and all 313 core cards checked. Published at https://rlmck.github.io/anatomy-revision/. Stage 6 is part done: 16 cases, 37 game sets, 48 spoken questions, 110 mix-ups, and Label it for every limb and the pelvis. Next: Label it for the trunk, then more cases, then stage 7.
 
 **Changed after stage 2:** the owner found the app worked but felt basic, and asked for a revision guide to explore as well as be tested on. That replaced the old stage 3. See "Stage 3 as built" below, which wins over `SPEC.md` where they differ.
 
@@ -44,16 +44,41 @@ Stages 1 to 5 should take me one to three hours of working time in all, includin
 - **What the model lacks:** the phrenic and inferior gluteal nerves, bursae, some bony processes, and anything inside the eye or ear. Two parts under a non-commercial licence were left out. Those cards show words instead.
 - **Where the model was wrong** the app overrides it, after checking against labelled plates and the cards: which end of a muscle is its origin (`ENDS` in `pack.mjs`), where three bony landmarks are (`MOVED` in `structures.ts`), and where pointers go (`POINTER` in `stage.ts`).
 - **Guides are built from checked cards.** Every sentence in `content/guides.json` names the cards it rests on, and `check-content.mjs` enforces it. A second reader checked all 558 pieces of text.
-- **Label it** covers the shoulder, thigh, knee, and ankle and foot. Other regions need numbered pictures in `scenes.ts` and a check of every pointer.
+- **Label it** covers the shoulder, arm and hand, hip and pelvis, thigh, knee, and ankle and foot. Other regions need numbered pictures in `scenes.ts` and a check of every pointer against a labelled plate.
 
 ## Stages 4 and 5 as built
 
 - **The daily session** now ends with one game and one case. To stay at about 15 minutes, the quiz round went from 8 questions to 4 and Label it from 4 to 3.
 - **Which game and case:** the ones played longest ago, and about cards already met. Both are chosen when they're reached.
-- **What counts:** games, cases and Quiz me never start a new card, and never make one "learnt" on their own. A slip in a game brings a met card back a little sooner. A wrong step in a case counts like a wrong quiz answer. Quiz me counts in full, because someone has listened to the answer.
+- **What counts:** games, cases and Quiz me never start a new card, and never make one "learnt" on their own. A slip in a game brings a met card back a little sooner. A wrong step in a case counts like a wrong quiz answer. Quiz me counts in full, because the answer was said out loud and checked point by point.
 - **Best times and which cases are done** are saved on the device, but aren't in the progress file, because the export format hasn't changed.
 - **Dragging was added** to every game. Tapping and number keys do the same things.
 - **Cases** rest on checked cards, plus open sources named at the end of the case. Each was read twice for facts and twice for clinical sense.
+
+## Added before the course
+
+- **Undo** takes back the last answer, by tap or Z, and puts the card back exactly as it was. It works in the daily session, rounds, cases, Quiz me and Mix-ups, but not inside a game.
+- **Mix-ups** shows two things that are easily confused side by side, asks about each pair straight away, then asks again after the others. It starts with pairs really mixed up in a quiz, Label it or Match. Only the later question can count in a card's favour.
+- **Quiz me on your own** is now the default. The answer is covered, and so is the answer to the "why". It counts like a flashcard. Nothing is recorded.
+- **Another 10 minutes** ends with a few mix-ups instead of a case, when the next case was done less than six days ago.
+
+## How long a session takes
+
+`tools/days.mjs` plays every evening from 23 December to 10 January with seven made-up learners and the real app code. Time is worked out from the words on each screen at 240, 200 or 160 words a minute (adults read non-fiction at about 238: Brysbaert, 2019), plus time to think, tap and look at pictures. It's an estimate, not a measurement of a person.
+
+| Learner | Usual session | Longest | Core cards met | Learnt by 11 January |
+|---|---|---|---|---|
+| Steady | 13.6 min | 15.0 | 313 | 105 |
+| Strong and brisk | 11.2 min | 12.8 | 313 | 170 |
+| Tired, bad days | 17.3 min | 19.1 | 313 | 58 |
+| Misses one evening in three | 14.0 min | 15.8 | 256 | 66 |
+| Away for Christmas | 14.1 min | 15.2 | 278 | 89 |
+| Another 10 minutes most days | 13.6 + 9.4 min | 15.3 | 313 | 233 |
+| An hour a day | 13.3 + 8.3 min each | 15.1 | 313 | 277 |
+
+- One session a day meets every core card by 9 January, but only about a third stick. "Another 10 minutes" most days about doubles that. The pace is unchanged, because meeting everything once was the approved aim.
+- "Another 10 minutes" used to take 5 to 9 minutes. It's now filled with the cards nearest to being forgotten.
+- A game set comes back after 4 to 8 sessions and a case after 16.
 
 ## Approved changes to the spec
 

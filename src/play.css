@@ -315,7 +315,8 @@
   .bin, .groups-3 .bin { min-height: 74px; }
   .ways { grid-template-columns: 1fr 1fr; }
   .beside .pic { height: 110px; }
-  .beside h2, .which button { font-size: 18px; }
+  .beside section > div { padding: 11px 9px 13px; }
+  .beside h2, .which button { font-size: 17.5px; }
 }
 
 @media (min-width: 900px) {

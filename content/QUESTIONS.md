@@ -38,6 +38,14 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Hypoxic drive.** Older teaching says extra oxygen in COPD takes away the drive to breathe. The paper used here says the main reason is blood going to parts of the lung with little fresh air. The case teaches that. Does the course?
 
+**The four steps in the Ottawa ankle rules.** One paper says an X-ray is needed if the person can't walk four steps either straight after the injury or in clinic. Two others say both. The missed kerb case says both.
+
+**How soon a doctor should see a dropped hand.** NICE says that sudden weakness, even in one hand, may be a stroke. For a clear pressed nerve it gives no time to see a doctor, only a splint and a review at 6 weeks. The case says today, and 999 if anything doesn't fit one nerve. That's clinical judgement. What would a local service say?
+
+**Is the cauda equina central or peripheral?** It sits inside the spinal canal but behaves like peripheral nerve, and one source calls it both. It's left out of Central or peripheral.
+
+**Getting up with a breathing rate of 22 and an oxygen reading of 94%.** The morning after surgery case has the nurse check Alan over first. Hospitals set their own limits, so ask on placement.
+
 ## Nerve roots that vary between books
 
 | Card | What the card says | What else is in print |

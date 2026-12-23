@@ -1,8 +1,8 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, colourIn, DAY, decide, EVENING, importOld, oldProgress, play, presser, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, oldProgress, play, presser, stored, test } from "./helpers";
 
 test("works with the network off after one visit", async ({ page, context }) => {
-  test.slow();
+  test.setTimeout(test.info().timeout * 4); // every case, picture by picture
   await page.goto("./#/about");
   await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
   await context.setOffline(true);
@@ -35,7 +35,7 @@ test("works with the network off after one visit", async ({ page, context }) => 
   const drawn = () => page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
   await page.goto("./#/cases");
   const names = await page.locator(".case-list b").allTextContents();
-  expect(names).toHaveLength(6);
+  expect(names).toHaveLength(cases.length);
   for (const name of names) {
     await page.goto("./#/cases");
     await page.locator(".case-list button", { hasText: name }).click();

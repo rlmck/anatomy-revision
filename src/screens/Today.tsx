@@ -19,6 +19,7 @@ export function Checklist({ session }: { session: Session }) {
       ["quiz", "quiz", "quiz", " questions"],
       ["game", "game", "games", ""],
       ["case", "case", "cases", ""],
+      ["mix", "mix-up", "mix-ups", ""],
     ] as const
   ).filter(([k]) => of(k).length);
   return (

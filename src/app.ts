@@ -1,8 +1,9 @@
 import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
-import { dayKey } from "./dates";
+import { DAY, dayKey } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
+import { choosePairs, MIX, type MixedMap, mixedUp, mixSteps, mixWorks } from "./mixups";
 import { type Level, levelOf } from "./progress";
 import { type Case, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setOf, type Viva, vivas } from "./play";
 import { isLearnt, quizFirst, quizRight, type Rec, review, slip } from "./schedule";
@@ -26,7 +27,11 @@ interface Undo {
   /** The cards it counted towards. Undefined for one that hadn't been met. */
   records: [id: string, rec: Rec | undefined][];
   played: PlayedMap;
+  mixed: MixedMap;
 }
+
+/** "Another 10 minutes" doesn't bring back a case done within this long. */
+const STALE = 6 * DAY;
 
 const stepOf = (s: Session | null): Step | null => (s && !s.finished ? (s.steps[s.pos] ?? null) : null);
 
@@ -39,6 +44,8 @@ export class App {
   mode: Mode = "mixed";
   /** When each case and game was last done, and the best so far. */
   played: PlayedMap = {};
+  /** Which pairs of cards have been taken for each other, and how often. */
+  mixed: MixedMap = {};
   /** Kept while the app is open, so coming back from a round finds the same choices. */
   filter: Filter = EVERYTHING;
   screen: Screen = "today";
@@ -67,6 +74,7 @@ export class App {
     this.filter = this.practice?.filter ?? EVERYTHING;
     this.mode = saved.mode;
     this.played = saved.played;
+    this.mixed = saved.mixed ?? this.alreadyMixed();
     this.saveFailed = !this.store.saves;
     addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => this.follow(), null, "back")));
     // Left open overnight, the page would otherwise still show yesterday.
@@ -100,7 +108,13 @@ export class App {
 
   /** A saved session is only good if every card, case and game in it is still in the app. */
   private usable(s: Session | null): Session | null {
-    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene)) && (!x.set || !!setOf(x.set))) ? s : null;
+    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene)) && (!x.set || !!setOf(x.set)) && (!x.pair || mixWorks(x))) ? s : null;
+  }
+
+  /** On the first visit with Mix-ups, the last session and round say what's been mixed up so far. */
+  private alreadyMixed(): MixedMap {
+    const wrong = [this.session, this.practice].flatMap((s) => s?.steps ?? []).filter((x) => x.right === false && x.picked && cardById.has(x.picked) && x.picked !== x.id);
+    return wrong.reduce((m, x) => mixedUp(m, x.id, x.picked!, this.now()), {} as MixedMap);
   }
 
   private follow() {
@@ -183,7 +197,7 @@ export class App {
   /** Notes how things stand before an answer, so that it can be taken back. */
   private note(...ids: string[]) {
     const run = this.run!;
-    this.undo = { of: run === this.practice ? "practice" : "session", run, records: [...new Set(ids)].map((id) => [id, this.records.get(id)]), played: this.played };
+    this.undo = { of: run === this.practice ? "practice" : "session", run, records: [...new Set(ids)].map((id) => [id, this.records.get(id)]), played: this.played, mixed: this.mixed };
     this.cameBack = false;
   }
 
@@ -196,17 +210,18 @@ export class App {
   /** Takes back the last answer: the card goes back to exactly what was saved before it, and its question returns. */
   takeBack() {
     if (!this.canUndo) return;
-    const { of, run, records, played } = this.undo!;
+    const { of, run, records, played, mixed } = this.undo!;
     const back = records.flatMap(([, r]) => r ?? []);
     const gone = records.filter(([, r]) => !r).map(([id]) => id);
     for (const r of back) this.records.set(r.id, r);
     for (const id of gone) this.records.delete(id);
     this.played = played;
+    this.mixed = mixed;
     this[of] = run;
     this.undo = null;
     this.undone++;
     this.cameBack = true;
-    this.save({ records: back, gone, played, [of]: run });
+    this.save({ records: back, gone, played, mixed, [of]: run });
     if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
     else {
       this.changed();
@@ -219,12 +234,20 @@ export class App {
   }
 
   plan(more = !!this.finishedToday) {
-    return buildSession(cards, this.records, this.now(), more, () => 0, this.mode);
+    return this.fresh(buildSession(cards, this.records, this.now(), more, () => 0, this.mode), () => 0);
+  }
+
+  /** Extra time ends with a few mix-ups if every case has been done lately. */
+  private fresh(s: Session, random: () => number = Math.random): Session {
+    const last = this.played[nextCase(this.records, this.played)]?.last ?? 0;
+    if (!s.more || this.now() - last > STALE) return s;
+    const steps = s.steps.flatMap((x) => (x.kind === "case" ? mixSteps(choosePairs(this.records, this.mixed, this.now(), random, 3), random) : [x]));
+    return { ...s, steps };
   }
 
   begin() {
     if (!this.inProgress) {
-      const s = this.ready(buildSession(cards, this.records, this.now(), !!this.finishedToday, Math.random, this.mode));
+      const s = this.ready(this.fresh(buildSession(cards, this.records, this.now(), !!this.finishedToday, Math.random, this.mode)));
       if (s.finished) return;
       this.session = s;
       this.undo = null;
@@ -272,6 +295,7 @@ export class App {
   /** Another round of the same kind, on the same cards. */
   again() {
     if (this.practice?.viva) return this.playViva();
+    if (this.practice?.mix) return this.playMix();
     this.practiseFrom(this.filter, this.practice?.label ? "label" : this.practice?.mode === "quiz" ? "quiz" : "cards");
   }
 
@@ -316,7 +340,40 @@ export class App {
     const right = step.kind === "label" ? names(step.id, id) : id === step.id;
     const rec = !right ? review(old, step.id, false, this.now()) : old ? quizRight(old, this.now()) : quizFirst(step.id, this.now());
     this.records.set(rec.id, rec);
-    this.save({ records: [rec], ...this.put(this.answered({ picked: id, right, was })) });
+    this.save({ records: [rec], ...(!right && this.confused([[step.id, id]])), ...this.put(this.answered({ picked: id, right, was })) });
+    this.changed();
+  }
+
+  /* ---------- mix-ups ---------- */
+
+  /** Remembers which cards were taken for each other, so that Mix-ups can start with them. */
+  private confused(pairs: readonly (readonly [string, string])[]): Change {
+    const before = this.mixed;
+    for (const [a, b] of pairs) if (cardById.has(a) && cardById.has(b) && a !== b) this.mixed = mixedUp(this.mixed, a, b, this.now());
+    return this.mixed === before ? {} : { mixed: this.mixed };
+  }
+
+  playMix() {
+    const steps = mixSteps(choosePairs(this.records, this.mixed, this.now(), Math.random, MIX), Math.random);
+    this.undo = null;
+    this.practice = { day: this.today, more: false, mode: "mixed", mix: true, about: "Mix-ups", filter: this.filter, steps, pos: 0, finished: false };
+    this.save({ practice: this.practice });
+    this.go("round", { replace: this.screen === "results" });
+  }
+
+  /** Which of the two it was. Straight after seeing them a right answer proves little, so only the later one counts for the card. */
+  choose(id: string) {
+    const step = this.current;
+    if (step?.kind !== "mix" || step.picked) return;
+    this.note(step.id);
+    const right = id === step.id;
+    const was = this.level(step.id);
+    const records = right && step.teach ? [] : this.marked([{ id: step.id, right }], slip);
+    if (!right) this.confused([[step.id, id]]);
+    const pair = this.mixed[step.pair!];
+    // Told apart later on, it counts for less from now on.
+    this.mixed = { ...this.mixed, [step.pair!]: { last: 0, ...pair, n: right && !step.teach ? Math.floor((pair?.n ?? 0) / 2) : (pair?.n ?? 0), seen: this.now() } };
+    this.save({ records, mixed: this.mixed, ...this.put(this.answered({ picked: id, right, was })) });
     this.changed();
   }
 
@@ -344,7 +401,7 @@ export class App {
   }
 
   /** The end of a game. Says whether it was the best yet. */
-  finishGame(score: Omit<Score, "best">, marks: Mark[]) {
+  finishGame(score: Omit<Score, "best">, marks: Mark[], mixed: [string, string][] = []) {
     const step = this.current;
     if (step?.kind !== "game" || step.picked) return;
     this.undo = null;
@@ -355,7 +412,7 @@ export class App {
     const records = this.marked(marks, slip);
     // The first go is a mark to beat, not a record.
     const put = this.put(this.answered({ picked: "done", marks, score: { ...score, ...(better && was !== undefined && { best: true }) } }));
-    this.save({ records, ...this.done(key, better ? now : was), ...put });
+    this.save({ records, ...this.confused(mixed), ...this.done(key, better ? now : was), ...put });
     this.changed();
   }
 

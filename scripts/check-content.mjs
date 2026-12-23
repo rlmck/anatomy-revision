@@ -203,6 +203,26 @@ for (const v of vivas) {
 }
 if (new Set(vivas.map((v) => v.card)).size !== vivas.length) fail("two spoken questions count towards one card", "viva.json");
 
+const mixups = read("mixups.json");
+const told = new Set(Object.values(guides).flatMap((g) => g.mix.map((m) => [m.a, m.b].sort().join("|"))));
+const paired = new Set();
+for (const m of mixups) {
+  const where = `${m.a} and ${m.b}`;
+  const key = [m.a, m.b].sort().join("|");
+  for (const id of [m.a, m.b, ...(m.from ?? [])]) isLive(where, id);
+  if (paired.has(key) || m.a === m.b) fail("mix-up is there twice", where);
+  paired.add(key);
+  if (!m.t?.trim() === !told.has(key)) fail("mix-up needs one difference, here or in a guide", where);
+  if (m.clues?.length !== 2 || m.clues.some((l) => l.length < 2)) fail("mix-up needs two clues for each side", where);
+  const all = m.clues.flat().map(same);
+  if (new Set(all).size !== all.length) fail("clue appears twice", where);
+  // A clue can share a word with both names, but not with only one of them.
+  [m.a, m.b].forEach((id, i) => {
+    const [own, other] = [id, i ? m.a : m.b].map((x) => words(cards.find((c) => c.id === x)?.term ?? "").map((w) => w.slice(0, 5)));
+    for (const s of m.clues[i]) if (words(s).some((w) => own.includes(w.slice(0, 5)) && !other.includes(w.slice(0, 5)))) fail("clue gives away the answer", `${where}: ${s}`);
+  });
+}
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 
@@ -214,5 +234,5 @@ for (const [rule, list] of rules) {
 }
 console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
-console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions.`);
+console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups.`);
 console.log("✓ Content checks pass");

@@ -14,12 +14,12 @@ export interface GameProps<S extends GameSet> {
   app: App;
   step: Step;
   set: S;
-  finish: (score: Omit<Score, "best">, marks: Mark[]) => void;
+  finish: (score: Omit<Score, "best">, marks: Mark[], mixed?: [string, string][]) => void;
 }
 
 export function GameScreen({ app, step }: { app: App; step: Step }) {
   const set = setOf<GameSet>(step.set)!;
-  const props = { app, step, finish: (score: Omit<Score, "best">, marks: Mark[]) => app.finishGame(score, marks) };
+  const props = { app, step, finish: (...args: Parameters<GameProps<Pairs>["finish"]>) => app.finishGame(...args) };
   if (step.game === "match") return <Match {...props} set={set as Pairs} />;
   if (step.game === "blitz") return <Blitz {...props} set={set as Pairs} />;
   if (step.game === "sort") return <SortIt {...props} set={set as Sort} />;

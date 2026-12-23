@@ -28,7 +28,7 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
   const [done, setDone] = useState<number[]>([]);
   const [held, setHeld] = useState<Cell | null>(null);
   const [wrong, setWrong] = useState<[a: number, b: number] | null>(null);
-  const [slips, setSlips] = useState<number[]>([]);
+  const [slips, setSlips] = useState<[a: number, b: number][]>([]);
   const [pull, setPull] = useState<{ x1: number; y1: number; x2: number; y2: number; over: string | null } | null>(null);
   const [clockless, setClockless] = useClockless();
   const over = !!step.picked;
@@ -47,7 +47,7 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
   const pair = (a: number, b: number) => {
     setHeld(null);
     if (a !== b) {
-      setSlips([...slips, a]);
+      setSlips([...slips, [a, b]]);
       setWrong([a, b]);
       setTimeout(() => setWrong((w) => (w?.[0] === a && w[1] === b ? null : w)), 700);
       return;
@@ -61,12 +61,13 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
     const all = [...done, a];
     setDone(all);
     if (all.length < pairs.length) return;
-    const missed = [...new Set(slips)];
+    const missed = [...new Set(slips.map(([a]) => a))];
     const seconds = time();
     const end = () =>
       finish(
         { right: pairs.length, all: pairs.length + slips.length, ...(!clockless && { seconds }), put: missed.map((i) => sentence(set, pairs[i]!.a, pairs[i]!.b)) },
         pairs.map((p, i) => ({ id: p.card, right: !missed.includes(i) })),
+        slips.map(([a, b]) => [pairs[a]!.card, pairs[b]!.card]),
       );
     setTimeout(end, 420);
   };

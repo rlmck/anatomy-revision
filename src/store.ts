@@ -1,6 +1,7 @@
 import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type StoreNames } from "idb";
 import type { Rec } from "./schedule";
 import type { PlayedMap } from "./play";
+import type { MixedMap } from "./mixups";
 import type { Mode, Session } from "./session";
 
 export interface Saved {
@@ -12,6 +13,8 @@ export interface Saved {
   mode: Mode;
   /** When each case and game was last done, and the best so far. */
   played: PlayedMap;
+  /** Which pairs have been mixed up. Null until the first release with Mix-ups has been opened. */
+  mixed: MixedMap | null;
 }
 
 export interface Change {
@@ -23,8 +26,9 @@ export interface Change {
   practice?: Session;
   mode?: Mode;
   played?: PlayedMap;
+  mixed?: MixedMap;
 }
-const KEPT = ["flags", "session", "practice", "mode", "played"] as const;
+const KEPT = ["flags", "session", "practice", "mode", "played", "mixed"] as const;
 
 interface Schema extends DBSchema {
   cards: { key: string; value: Rec };
@@ -74,9 +78,9 @@ export class Store {
   }
 
   async load(): Promise<Saved> {
-    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed", played: {} };
+    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed", played: {}, mixed: null };
     const tx = this.db.transaction(["cards", "kv"]);
-    const [cards, flags, session, practice, mode, played] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
+    const [cards, flags, session, practice, mode, played, mixed] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
     return {
       records: new Map(cards.map((r) => [r.id, r])),
       flags: (flags as string[] | undefined) ?? [],
@@ -84,6 +88,7 @@ export class Store {
       practice: (practice as Session | undefined) ?? null,
       mode: mode === "cards" || mode === "quiz" ? mode : "mixed",
       played: (played as PlayedMap | undefined) ?? {},
+      mixed: (mixed as MixedMap | undefined) ?? null,
     };
   }
 

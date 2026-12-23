@@ -11,7 +11,7 @@ import { isDue, lastSeen, type Rec, recallNow } from "./schedule";
 export type Mode = "mixed" | "cards" | "quiz";
 
 export interface Step {
-  kind: "review" | "new" | "quiz" | "label" | "game" | "case" | "viva";
+  kind: "review" | "new" | "quiz" | "label" | "game" | "case" | "viva" | "mix";
   /** Set when a review or a new card is asked as multiple choice instead of a flashcard. */
   ask?: "quiz";
   /** Empty for a quiz question that hasn't been chosen yet. */
@@ -29,6 +29,10 @@ export interface Step {
   /** For a game, a case or a spoken question: which one. Empty until it's reached. */
   set?: string;
   game?: GameName;
+  /** For Mix-ups: which two, which clue, and whether they're shown side by side first. */
+  pair?: string;
+  clue?: number;
+  teach?: boolean;
   /** What has been answered so far in a case, one for each of its steps. */
   picks?: string[];
   /** Which of a case's steps is showing. One past the last is the summary. */
@@ -62,6 +66,8 @@ export interface Session {
   label?: boolean;
   /** True for a round of spoken questions. */
   viva?: boolean;
+  /** True for a round of Mix-ups. */
+  mix?: boolean;
   /** What a practice round covers. Missing on a daily session. */
   about?: string;
   /** The choices a practice round was made from, so another one can be made after the app is reopened. */
@@ -75,7 +81,7 @@ export type Records = ReadonlyMap<string, Rec>;
 type Random = () => number;
 
 /** What each thing takes someone reading at a usual pace. Worked out from the words in it by tools/days.mjs. */
-const SECONDS = { review: 12, new: 22, quiz: 12, label: 12, game: 50, case: 170, viva: 60 };
+const SECONDS = { review: 12, new: 22, quiz: 12, label: 12, game: 50, case: 170, viva: 60, mix: 14 };
 /** Meeting a new card as a quiz question is quicker than as a flashcard. */
 const NEW_AS_QUIZ = 16;
 const seconds = (s: Step) => (s.ask && s.kind === "new" ? NEW_AS_QUIZ : SECONDS[s.kind]);

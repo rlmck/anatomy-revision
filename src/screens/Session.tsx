@@ -10,6 +10,7 @@ import { isQuiz, type Step } from "../session";
 import { CaseScreen } from "./Case";
 import { GameScreen } from "./games";
 import { LabelIt } from "./Label";
+import { MixUpScreen } from "./MixUp";
 import { VivaScreen } from "./Viva";
 
 export const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
@@ -23,6 +24,7 @@ function termSize(term: string) {
 function Asked({ app, step }: { app: App; step: Step }) {
   if (step.kind === "case") return <CaseScreen app={app} step={step} />;
   if (step.kind === "game") return <GameScreen app={app} step={step} />;
+  if (step.kind === "mix") return <MixUpScreen app={app} step={step} />;
   if (step.kind === "viva") return <VivaScreen app={app} step={step} />;
   const card = cardById.get(step.id)!;
   if (step.kind === "label") return <LabelIt app={app} card={card} step={step} />;

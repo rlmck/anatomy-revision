@@ -9,19 +9,22 @@ An offline-first web app that gets one learner's anatomy back up to speed before
 # Commands
 Keep this list true.
 - `npm run dev`: local server on port 5173
-- `npm run check`: typecheck, unit tests, content rules, production build. Must pass before you call anything done.
+- `npm run check`: typecheck, unit tests, content rules, production build.
 - `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. About 2.5 minutes. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
-- `npm run e2e:webkit`: the main journeys in the engine Safari uses. About 2 minutes. Not run by GitHub, so run it before a release. Needs `npx playwright install webkit` once.
+- `npm run e2e:webkit`: the main journeys in the engine Safari uses. About 2 minutes. Not run by GitHub, and not needed for every push. Run it after changing anything Safari may treat differently. Needs `npx playwright install webkit` once.
 - `node scripts/check-content.mjs`: content rules only, including the guides.
 - `node tools/days.mjs [--days]`: plays the real app code through every evening from 23 December to the course, with seven made-up learners. Says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
 
 # How the owner likes to work
-- Commit after each working piece. Push only when the current request says to. When it does, push once the checks pass without asking again, watch the GitHub Action, then check the live site at both sizes, online and offline.
-- Use the app before planning. Look at screenshots and recordings at both sizes, light and dark, and criticise them hard: the owner has said it felt basic, and wants it beautiful and engaging, never like a template.
+- Any change to app code or content must pass both `npm run check` and `npm run e2e` before it's called done. Changes to documentation only need `npm run check`.
+- When a change is finished and its checks pass, commit it, push it and make it live without asking. The owner tests on their phone straight away.
+- Never push if a check fails. Say what failed instead.
+- After each push, wait for the GitHub Action to finish and confirm the live site is serving the new version. Then give the link and one line on what to test. The version in About is the Action's run number and the commit.
+- Use the app before planning. Look at screenshots and recordings at both sizes, light and dark, and criticise them hard against "Look and feel" in `SPEC.md`, which names the template habits to avoid. If a screen falls back on a stock look that isn't listed there, add it. The owner has said it felt basic, and wants it beautiful and engaging.
 - **No question may give away its answer**, through its wording, options, labels, pictures or file names. The learner complained about this, and it has been repeated in every brief since.
-- Finish with what to try first, what you couldn't test, decisions you made for them, and the next prompt to paste.
-- Ask first: adding a runtime dependency that isn't in SPEC.md, or creating a repo or service.
+- Finish with the link and what to test, what you couldn't test, decisions you made for them, and the next prompt to paste.
+- Ask first: deleting anything that can't be restored, changing the hosting, adding a new dependency, or creating a repo or service.
 
 # Decisions
 - No AI, API key, account, backend or analytics. Everything is static and must work with the network off.
@@ -34,11 +37,12 @@ Keep this list true.
 - The pace is on purpose: meet every core card once by 9 January, even though fewer stick. Sessions stay at about 15 minutes.
 - Best times, finished cases (`played`) and mix-up history (`mixed`) are saved on the device but aren't in the progress file, whose format hasn't changed.
 - Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
+- A new version waits for a tap on "Update ready, tap to refresh", or for the app to be closed and opened again. The message never shows during a session, and one window can't refresh another that's in the middle of one (`src/update.ts`).
 - The 3D body and every picture of it come from Z-Anatomy, under CC BY-SA 4.0. Anything made from it carries that licence, and About must credit it.
 
 # Gotchas
 - `check`, `e2e` and `e2e:webkit` all write to `dist/`, and both e2e runs use port 4179. Run them one after another.
-- Don't start `tools/days.mjs` and `npm run dev` at the same time. It happened once that the server then answered "Outdated Optimize Dep" and pages never loaded, probably because they share Vite's cache. Restarting the server fixed it.
+- If `npm run dev` answers "Outdated Optimize Dep" and pages don't load, restart it. Running `tools/days.mjs` alongside may be the cause, as both use Vite's cache.
 - Retaking every picture renames about 30 that haven't really changed, mostly nerves and planes. Pass a regex, or put back the ones you didn't mean to change, so phones don't download them again.
 - Development is on Windows with Git Bash, and Python isn't installed. Write scripts in Node, and name throwaway ones `*.local.mjs`, which git ignores.
 - The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`) and `ENDS` (`tools/atlas/pack.mjs`).

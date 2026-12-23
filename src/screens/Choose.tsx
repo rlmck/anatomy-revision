@@ -5,6 +5,7 @@ import { useFocus, useKeys } from "../hooks";
 import { Next, Tick } from "../icons";
 import { Plate } from "../Plate";
 import { cases, GAME_NAMES, GAMES, gameKey, nextCase, VIVA, vivas } from "../play";
+import { CaseSwitch } from "./Conditions";
 import { Page } from "./Root";
 import { useFacing, usePartner } from "./Viva";
 
@@ -20,6 +21,7 @@ export function Cases({ app }: { app: App }) {
         <h1 ref={heading} tabIndex={-1}>
           Patient cases
         </h1>
+        <CaseSwitch app={app} />
         <p class="lede">A short story, then four or five decisions: which structure, which nerve, what you'd find, and why.</p>
         {Object.entries(decks)
           .filter(([deck]) => cases.some((c) => c.deck === deck))

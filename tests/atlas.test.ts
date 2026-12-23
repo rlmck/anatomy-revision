@@ -39,6 +39,9 @@ it("finds a structure or a card from a few letters, a slip or an everyday word",
   expect(first("infraspinatis")).toBe("msk:infraspinatus");
   expect(find("collarbone").slice(0, 3).map((x) => x.id)).toContain("msk:clavicle");
   expect(find("zzzz")).toEqual([]);
+  // A condition can be found by the name a clinician would use.
+  expect(first("lateral epicondylitis")).toBe("cond:tennis-elbow");
+  expect(first("ankle sprain")).toBe("cond:ankle-sprain");
   // What there is to learn comes before what is only drawn.
   expect(find("nerve").slice(0, 8).every((x) => x.kind !== "part")).toBe(true);
 });

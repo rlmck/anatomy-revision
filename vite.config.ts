@@ -10,11 +10,38 @@ const RUN = process.env.GITHUB_RUN_NUMBER;
 const DATE = new Date().toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
 const VERSION = RUN ? `Version ${RUN} (${process.env.GITHUB_SHA?.slice(0, 7)}), published ${DATE}.` : `Test version, built ${DATE}.`;
 
+/** `strip` is the bar Android draws below the tabs, so it's the colour of the tabs: --bar in style.css. src/theme.ts picks between the two. */
+const manifest = (strip: string) => ({
+  name: "Anatomy revision",
+  short_name: "Anatomy",
+  description: "A short, ready-mixed anatomy session every day. Works offline.",
+  lang: "en-GB",
+  start_url: BASE,
+  scope: BASE,
+  display: "standalone" as const,
+  orientation: "any" as const,
+  // Shown only while the app opens. Dark in both themes, matching the icon, so a dark room never gets a white flash.
+  background_color: "#111c25",
+  theme_color: strip,
+  icons: [
+    { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "icon-512.png", sizes: "512x512", type: "image/png" },
+    { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+  ],
+});
+
 export default defineConfig(({ command }) => ({
   define: { __VERSION__: JSON.stringify(VERSION) },
   base: command === "build" ? BASE : "/",
   plugins: [
     preact(),
+    {
+      name: "dark-manifest",
+      apply: "build",
+      generateBundle() {
+        this.emitFile({ type: "asset", fileName: "manifest-dark.webmanifest", source: JSON.stringify(manifest("#1b3040")) });
+      },
+    },
     VitePWA({
       // A new version waits, and is only switched on from a screen where nothing is in progress. See src/update.ts.
       registerType: "prompt",
@@ -26,22 +53,7 @@ export default defineConfig(({ command }) => ({
         runtimeCaching: [{ urlPattern: /\/atlas\/[^/]+\.bin$/, handler: "CacheFirst", options: { cacheName: "atlas", cacheableResponse: { statuses: [200] } } }],
         cleanupOutdatedCaches: true,
       },
-      manifest: {
-        name: "Anatomy revision",
-        short_name: "Anatomy",
-        description: "A short, ready-mixed anatomy session every day. Works offline.",
-        lang: "en-GB",
-        display: "standalone",
-        orientation: "any",
-        // Shown only while the app opens. Dark in both themes, matching the icon, so a dark room never gets a white flash.
-        background_color: "#111c25",
-        theme_color: "#111c25",
-        icons: [
-          { src: "icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-        ],
-      },
+      manifest: manifest("#ffffff"),
     }),
   ],
   test: { include: ["tests/**/*.test.ts"] },

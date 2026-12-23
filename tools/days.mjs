@@ -13,7 +13,7 @@ const every = process.argv.includes("--days");
 Object.assign(globalThis, {
   location: { hash: "" },
   history: { pushState: (_a, _b, h) => (location.hash = h), replaceState: (_a, _b, h) => (location.hash = h) },
-  document: { addEventListener() {}, visibilityState: "visible", querySelectorAll: () => [], documentElement: { dataset: {} } },
+  document: { addEventListener() {}, visibilityState: "visible", querySelectorAll: () => [], getElementById: () => ({ scrollTop: 0, scrollTo() {} }), documentElement: { dataset: {} } },
   matchMedia: () => ({ matches: true, addEventListener() {} }),
   addEventListener() {},
   scrollTo() {},

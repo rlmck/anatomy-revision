@@ -95,7 +95,7 @@ for (const part of [0, 1, 2, 3])
       await steps.nth(i).click();
       await expect(page.locator(".stepper .frame :is(img, svg)").first(), `${t.id} step ${i + 1}`).toBeVisible();
     }
-    expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), t.id).toBeLessThanOrEqual(0);
+    expect.soft(await page.evaluate(() => document.getElementById("app")!.scrollWidth - innerWidth), t.id).toBeLessThanOrEqual(0);
     await expect(page.locator(".tile")).toHaveCount(cards.filter((c) => c.topic === t.id).length);
   }
   expect(missing).toEqual([]);

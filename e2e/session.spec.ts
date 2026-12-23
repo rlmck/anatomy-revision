@@ -89,7 +89,9 @@ test("200 waiting reviews show the daily cap and not a word about it", async ({ 
   await expect(page.locator(".list")).toContainText(/\b(1[5-9]|[23]\d|40) reviews/);
   await expect(page.locator(".list")).toContainText("1 game");
   await expect(page.locator(".list")).toContainText("1 case");
-  const quiet = async () => expect(await page.locator("body").innerText()).not.toMatch(/overdue|behind|backlog|catch up|waiting|\bdue\b|late\b|streak|200 rev/i);
+  // The cards missed are listed at the end in their own words, such as "the area behind the knee", so they're left out.
+  const said = () => page.evaluate(() => document.querySelector<HTMLElement>(".missed")?.innerText ?? "");
+  const quiet = async () => expect((await page.locator("body").innerText()).replace(await said(), "")).not.toMatch(/overdue|behind|backlog|catch up|waiting|\bdue\b|late\b|streak|200 rev/i);
   await quiet();
   await page.keyboard.press("Enter");
   expect((await position(page))[1]).toBeLessThanOrEqual(68);

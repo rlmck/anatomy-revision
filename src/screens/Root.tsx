@@ -1,6 +1,7 @@
 import type { ComponentChildren, ComponentType } from "preact";
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
+import { conditionById } from "../conditions";
 import { cardById, topicById } from "../content";
 import { useApp, useKeys, useUpdate } from "../hooks";
 import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
@@ -10,6 +11,7 @@ import { About } from "./About";
 import { Done, Results } from "./Done";
 import { setOf } from "../play";
 import { Cases, Games, QuizMe } from "./Choose";
+import { ConditionPage, Conditions } from "./Conditions";
 import { Guide, Guides } from "./Guides";
 import { Practise } from "./Practise";
 import { Progress } from "./Progress";
@@ -30,6 +32,8 @@ const TITLES: Record<Screen, string> = {
   guides: "Guides",
   guide: "Guide",
   cases: "Patient cases",
+  conditions: "Conditions",
+  condition: "Condition",
   games: "Games",
   viva: "Quiz me",
 };
@@ -47,7 +51,7 @@ function Atlas({ app }: { app: App }) {
 export function Root({ app }: { app: App }) {
   useApp(app);
   // A question or a guide takes the colour of its subject, right up into the phone's status bar.
-  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || "";
+  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || (app.screen === "condition" && "msk") || "";
   useLayoutEffect(() => {
     if (deck) document.documentElement.dataset.deck = deck;
     else delete document.documentElement.dataset.deck;
@@ -56,7 +60,7 @@ export function Root({ app }: { app: App }) {
   const inSession = asking(app.screen);
   useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });
-  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : TITLES[app.screen]} · Anatomy revision`;
+  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : TITLES[app.screen]} · Anatomy revision`;
   return (
     <>
       {app.saveFailed && (
@@ -75,6 +79,8 @@ export function Root({ app }: { app: App }) {
       {app.screen === "guides" && <Guides app={app} />}
       {app.screen === "guide" && <Guide key={app.args[0]} app={app} topic={topicById.get(app.args[0]!)!} />}
       {app.screen === "cases" && <Cases app={app} />}
+      {app.screen === "conditions" && <Conditions app={app} />}
+      {app.screen === "condition" && <ConditionPage key={app.args[0]} app={app} id={app.args[0]!} />}
       {app.screen === "games" && <Games app={app} />}
       {app.screen === "viva" && <QuizMe app={app} />}
       {app.searching && <Search app={app} />}
@@ -85,7 +91,7 @@ export function Root({ app }: { app: App }) {
 /** Says that a new version is waiting. Never shown during a session, nor over the 3D body or a guide's picture, where it would be in the way. */
 function UpdateReady({ app }: { app: App }) {
   const update = useUpdate();
-  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide";
+  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide" && app.screen !== "condition";
   return (
     <div class="update" role="status">
       {show && (
@@ -102,7 +108,7 @@ const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
   ["guides", "Guides", Book, ["guide"]],
-  ["practise", "Practise", PractiseIcon, ["results", "cases", "games", "viva"]],
+  ["practise", "Practise", PractiseIcon, ["results", "cases", "conditions", "condition", "games", "viva"]],
   ["progress", "Progress", ProgressIcon, []],
 ];
 

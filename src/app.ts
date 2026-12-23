@@ -1,5 +1,6 @@
 import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
+import { conditionById } from "./conditions";
 import { DAY, dayKey } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
@@ -11,10 +12,11 @@ import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mark, 
 import type { Change, Store } from "./store";
 import { keepAtlas } from "./offline";
 import { change as animate } from "./motion";
+import { box, scrollTop } from "./shell";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "games", "viva"] as const;
+const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva"] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number } | "newer" | null;
@@ -79,7 +81,7 @@ export class App {
     this.played = saved.played;
     this.mixed = saved.mixed ?? this.alreadyMixed();
     this.saveFailed = !this.store.saves;
-    addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => this.follow(), null, "back")));
+    addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => (this.follow(), scrollTop((history.state as { y?: number } | null)?.y)), null, "back")));
     // Left open overnight, the page would otherwise still show yesterday.
     document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && this.changed());
     this.follow();
@@ -124,6 +126,7 @@ export class App {
     const [name, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
     let screen = SCREENS.find((s) => s === name) ?? "today";
     if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
+    if (screen === "condition" && !conditionById.has(args[0] ?? "")) screen = "conditions";
     if (screen === "atlas" && args[0] && !placeById.has(args[0])) args.length = 0;
     if (screen === "session" && !stepOf(this.session)) screen = "today";
     if (screen === "done" && !this.finishedToday) screen = "today";
@@ -141,9 +144,13 @@ export class App {
     const inAtlas = screen === "atlas" && this.screen === "atlas";
     const move = () => {
       if (replace) history.replaceState(null, "", hash);
-      else if (location.hash !== hash) history.pushState(null, "", hash);
+      else if (location.hash !== hash) {
+        // Kept so that going back finds the same place in a long list.
+        history.replaceState({ y: box.scrollTop }, "");
+        history.pushState(null, "", hash);
+      }
       this.follow();
-      if (!inAtlas) scrollTo(0, 0);
+      if (!inAtlas) scrollTop();
     };
     // The atlas moves its own camera, so it doesn't need a transition as well.
     if (inAtlas) move();
@@ -227,7 +234,7 @@ export class App {
     if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
     else {
       this.changed();
-      scrollTo(0, 0);
+      scrollTop();
     }
   }
 
@@ -441,7 +448,7 @@ export class App {
     const over = at === all;
     this.save({ ...this.put(this.answered({ at, ...(over && { picked: "done" }) })), ...(over && this.done(step.set!)) });
     this.changed();
-    scrollTo(0, 0);
+    scrollTop();
   }
 
   /** How a spoken answer went, as marked by the person asking. Saying it aloud is recalling it, so it counts in full. */
@@ -492,12 +499,20 @@ export class App {
     this.afterMove();
   }
 
+  /** From the end of a case to the page about it. Going back from there leads to the list of cases. */
+  readAbout(id: string) {
+    this.save(this.put(this.advance(this.run!)));
+    history.replaceState(null, "", "#/cases");
+    scrollTop();
+    this.go("condition", { args: [id] });
+  }
+
   private afterMove() {
     // Going back from the finish shouldn't land on a question that has gone.
     if (this.run!.finished) this.go(this.screen === "round" ? "results" : "done", { replace: true });
     else {
       this.changed();
-      scrollTo(0, 0);
+      scrollTop();
     }
   }
 

@@ -8,6 +8,7 @@
   {"id":"region","deck":"found","name":"Body regions","short":"body regions"},
   {"id":"alignment","deck":"found","name":"Alignment and range of motion","short":"alignment"},
   {"id":"tissue","deck":"msk","name":"Connective tissues and attachments","short":"tissues"},
+  {"id":"fascia","deck":"msk","name":"Fascia","short":"fascia"},
   {"id":"musclefunc","deck":"msk","name":"How muscles work","short":"how muscles work"},
   {"id":"jointclass","deck":"msk","name":"Joint types","short":"joint types"},
   {"id":"axial","deck":"msk","name":"Spine, ribs and axial skeleton","short":"spine and ribs"},

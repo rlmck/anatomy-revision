@@ -10,6 +10,11 @@ export const Cross = () => (
     <path d="M5 5l10 10M15 5L5 15" {...line} />
   </svg>
 );
+export const Alert = () => (
+  <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M10 2.6L18 17H2Z M10 8v4.4 M10 14.6v0.2" {...line} stroke-width="1.8" />
+  </svg>
+);
 export const Flag = ({ on }: { on: boolean }) => (
   <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
     <path d="M5 18V3h10l-2.5 3.5L15 10H5" fill={on ? "currentColor" : "none"} stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />

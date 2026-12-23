@@ -10,7 +10,7 @@ An offline-first web app that gets one learner's anatomy back up to speed before
 Keep this list true.
 - `npm run dev`: local server on port 5173
 - `npm run check`: typecheck, unit tests, content rules, production build.
-- `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. About 2.5 minutes. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
+- `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. About 3 minutes. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
 - `npm run e2e:webkit`: the main journeys in the engine Safari uses. About 2 minutes. Not run by GitHub, and not needed for every push. Run it after changing anything Safari may treat differently. Needs `npx playwright install webkit` once.
 - `node scripts/check-content.mjs`: content rules only, including the guides.
 - `node tools/days.mjs [--days]`: plays the real app code through every evening from 23 December to the course, with seven made-up learners. Says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
@@ -33,10 +33,13 @@ Keep this list true.
 - British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised).
 - Card ids are permanent, because saved progress is keyed on them. Reword a card freely, but never change or reuse its id.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.
-- The 341 checked cards are enough before the course. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic (listed in `BACKLOG.md`). New cases matter more, because clinical reasoning matters most.
+- The 353 checked cards are enough before the course. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic (listed in `BACKLOG.md`). New cases matter more, because clinical reasoning matters most.
 - The pace is on purpose: meet every core card once by 9 January, even though fewer stick. Sessions stay at about 15 minutes.
 - Best times, finished cases (`played`) and mix-up history (`mixed`) are saved on the device but aren't in the progress file, whose format hasn't changed.
 - Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
+- The page itself never scrolls. `#app` is the only thing that does, so use `box` and `scrollTop` from `src/shell.ts`, not `window`. Nothing should scroll by a few pixels: mark a picture `data-give="N"` and it gives up to N pixels of height if that makes the screen fit.
+- Android's strip below the tabs takes its colour from the manifest, so there are two (light and dark), picked in `src/theme.ts`. Their `theme_color` must match `--bar` in `src/style.css`.
+- A condition mustn't name or link to the case it's the answer to until that case is in `played`.
 - A new version waits for a tap on "Update ready, tap to refresh", or for the app to be closed and opened again. The message never shows during a session, and one window can't refresh another that's in the middle of one (`src/update.ts`).
 - The 3D body and every picture of it come from Z-Anatomy, under CC BY-SA 4.0. Anything made from it carries that licence, and About must credit it.
 
@@ -61,6 +64,7 @@ Keep this list true.
 - Never open OpenStax or sites that republish it: its terms bar use with AI. Other textbooks are copyrighted, so don't copy their wording or figures.
 - Every sentence in `content/guides.json` names the live cards it rests on. A fact no card has needs a card first.
 - Cases, game sets and spoken questions are in `content/cases.json`, `games.json` and `viva.json`. Each names the live cards it rests on (`from`, `card`). A fact no card has needs an open source in `src` and a second reader. Every case also needs a clinical read by another subagent, and a re-read after corrections.
+- Conditions are in `content/conditions.json`. Every sentence and dose names its pages by key in `src`, and every key is in `sources`. A new one needs a second read, a clinical read and a re-read. Leave a dose out if no open source gives one. The papers are in `reference/fact-check/papers/`.
 - In a `pairs` set, list any other right-hand side that's also fairly true in `also`. Blitz borrows them to make false statements, so a missing one marks a right answer wrong.
 - `content/mixups.json` has pairs of live cards that are easily confused. Each side needs two clues that are true of it and not of the other, and that don't repeat its name. Leave `t` out when a guide's `mix` already gives the difference. A second reader checks every clue.
 - If sources disagree or you aren't sure, leave the fact out and add it to `content/QUESTIONS.md`.

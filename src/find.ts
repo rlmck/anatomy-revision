@@ -1,5 +1,6 @@
 import { JOINTS } from "./atlas/joints";
 import { landmarks, structures } from "./atlas/structures";
+import { conditions } from "./conditions";
 import { cardById, cards, topicById, topics } from "./content";
 
 export interface Found {
@@ -7,7 +8,7 @@ export interface Found {
   name: string;
   /** One line about it. */
   about: string;
-  kind: "topic" | "card" | "part";
+  kind: "topic" | "card" | "part" | "condition";
   deck?: string;
 }
 
@@ -72,6 +73,7 @@ function build(): Entry[] {
   const out: Entry[] = [];
   const add = (found: Found, text: string, base: number) => out.push({ found, name: plain(found.name), also: plain(`${ALSO[found.id] ?? ""} ${found.kind === "part" ? other(found.name) : ""}`), text: plain(text), base });
   for (const t of topics) add({ id: t.id, name: t.name, about: `Guide, ${cards.filter((c) => c.topic === t.id).length} cards`, kind: "topic", deck: t.deck }, t.short, 0.2);
+  for (const c of conditions) out.push({ found: { id: c.id, name: c.name, about: "Signs, tests, treatment and rehab", kind: "condition", deck: "msk" }, name: plain(c.name), also: plain(c.also), text: "", base: 0.1 });
   for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
   for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", -6.5); // things to learn come before things only drawn
   for (const j of JOINTS) if (!cardById.has(j.id)) add({ id: j.id, name: j.name, about: j.what!, kind: "part" }, "", -6.5);

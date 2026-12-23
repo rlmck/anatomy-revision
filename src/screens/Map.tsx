@@ -95,7 +95,7 @@ export function BodyMap({ app, before, children }: Props) {
   return (
     <section class="body-map" aria-label="Body map">
       <div class="map">
-        <div class="bodies" ref={body} data-showing={view}>
+        <div class="bodies" ref={body} data-showing={view} data-give="165">
           <Figure app={app} view="front" before={before} />
           <Figure app={app} view="back" before={before} />
         </div>

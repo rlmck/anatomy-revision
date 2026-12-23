@@ -1,0 +1,1855 @@
+{
+ "sources": {
+  "ankle": {"n":"StatPearls: acute ankle sprain","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17600/"},
+  "ankleTrial": {"n":"BMJ 2009, balance training trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2714677/"},
+  "acl": {"n":"StatPearls: ACL injury","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23925/"},
+  "aclGuide": {"n":"Best Practice & Research 2019, ACL recommendations","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6723618/"},
+  "aspetar": {"n":"Aspetar guideline on ACL rehabilitation","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11785408/"},
+  "cuff": {"n":"StatPearls: rotator cuff injury","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28652/"},
+  "impinge": {"n":"StatPearls: shoulder impingement","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"},
+  "dutchCuff": {"n":"Dutch guideline on subacromial pain","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4062801/"},
+  "grasp": {"n":"Lancet 2021, GRASP trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8343092/"},
+  "holmgren": {"n":"BMJ 2012, specific exercise trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3282676/"},
+  "elbow": {"n":"StatPearls: tennis elbow","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29949/"},
+  "elbowTrial": {"n":"Uppsala 2011, home exercise trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3207303/"},
+  "elbowReview": {"n":"J Clin Med 2021, review of slow lowering","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8432114/"},
+  "ham": {"n":"StatPearls: hamstring injury","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22513/"},
+  "hamRehab": {"n":"J Sport Health Sci 2017, hamstring rehabilitation","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6189266/"},
+  "hamPrev": {"n":"BJSM 2015, hamstring update","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4602251/"},
+  "nordic": {"n":"Ann Rehabil Med 2019, Nordic trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6734023/"},
+  "ach": {"n":"StatPearls: Achilles tendinopathy","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17086/"},
+  "achGuide": {"n":"Dutch guideline on Achilles tendinopathy","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8479731/"},
+  "achDose": {"n":"Bone Joint Res 2013, heel-lowering programme","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3809715/"},
+  "achReview": {"n":"BMC Sports Sci 2023, review of eccentric exercise","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9878810/"},
+  "achTorn": {"n":"StatPearls: Achilles tendon rupture","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17085/"},
+  "oa": {"n":"StatPearls: knee osteoarthritis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-41509/"},
+  "oaEarly": {"n":"RMD Open 2021, CHECK study","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8121451/"},
+  "oaGrade": {"n":"Musculoskeletal Care 2024, exercise by X-ray grade","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11598803/"},
+  "oaIso": {"n":"J Phys Ther Sci 2014, isometric quadriceps trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4047243/"},
+  "oaStrong": {"n":"BMC Musculoskelet Disord 2011, trial plan","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3247187/"},
+  "oaHip": {"n":"BMC Musculoskelet Disord 2020, hip strengthening trial","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7206683/"},
+  "glad": {"n":"BMC Musculoskelet Disord 2017, GLA:D","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5297181/"},
+  "oaEx": {"n":"Exercise therapy for knee and hip osteoarthritis, 2023","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10199279/"},
+  "septic": {"n":"StatPearls: septic arthritis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17857/"},
+  "back": {"n":"StatPearls: low back pain","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18089/"},
+  "backGuides": {"n":"BMC Musculoskelet Disord 2024, 22 guidelines compared","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11061926/"},
+  "backDose": {"n":"Sci Rep 2020, dose of stabilisation exercise","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7547082/"},
+  "backWalk": {"n":"BMC Musculoskelet Disord 2009, walking trial plan","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2714003/"},
+  "nerveRoot": {"n":"StatPearls: radicular back pain","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28194/"},
+  "cauda": {"n":"StatPearls: cauda equina syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-19025/"},
+  "kneeOut": {"n":"StatPearls: knee dislocation","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23929/"},
+  "lungTop": {"n":"StatPearls: Pancoast tumour","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26554/"},
+  "shoulderOut": {"n":"StatPearls: shoulder dislocation","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20596/"},
+  "cuffSyn": {"n":"StatPearls: rotator cuff syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28653/"},
+  "quinolone": {"n":"StatPearls: quinolone antibiotics","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28156/"},
+  "dvt": {"n":"StatPearls: deep vein thrombosis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20298/"},
+  "wells": {"n":"StatPearls: risk factors for deep vein thrombosis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20300/"},
+  "axspa": {"n":"StatPearls: spondyloarthritis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28915/"},
+  "slr": {"n":"StatPearls: straight leg raise","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24064/"},
+  "snnap": {"n":"Lancet 2022, ACL SNNAP trial","u":"https://doi.org/10.1016/s0140-6736(22)01424-6"}
+ },
+ "list": [
+  {
+   "id": "cond:ankle-sprain",
+   "name": "Ankle sprain",
+   "also": "rolled twisted ankle atfl cfl ottawa",
+   "topic": "ankle",
+   "pic": "msk:atfl",
+   "case": "case:ankle-kerb",
+   "cards": [
+    "msk:atfl",
+    "msk:fibularis-longus",
+    "found:inversion"
+   ],
+   "what": {
+    "t": "The foot rolls in and overstretches or tears the ligaments on the outside of the ankle. The ATFL is the weakest, so it's the one most often hurt.",
+    "src": [
+     "ankle"
+    ]
+   },
+   "tells": [
+    {
+     "t": "The ankle twisted, and pain and swelling came on straight away.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "Swelling and bruising over the outer side, with soreness over the ligaments rather than the bone.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "A pop or a tearing feeling points to a worse sprain.",
+     "src": [
+      "ankle"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Ottawa ankle rules",
+     "t": "With pain round the ankle or midfoot, X-ray if the back edge or tip of either ankle bone is tender, or the base of the fifth metatarsal, or the navicular. X-ray too if they couldn't take four steps both at the time and when you see them.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "h": "Anterior drawer",
+     "t": "Foot pointed down about 20°. Hold the shin still and draw the heel forwards. More movement than on the other side, or a soft end, suggests a torn ATFL.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "h": "Talar tilt",
+     "t": "Tilt the heel inwards. Clearly more tilt than on the other side suggests the CFL is hurt too.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "h": "Squeeze test",
+     "t": "Squeeze the tibia and fibula together at mid-calf. Pain down at the ankle suggests a high ankle sprain, where the ligaments joining the two bones are hurt. Refer it, because some need surgery.",
+     "src": [
+      "ankle"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "Pain and guarding can hide looseness at first, so the stress tests tell you more a few days later.",
+    "src": [
+     "ankle"
+    ]
+   },
+   "flags": [
+    {
+     "t": "Bone tenderness, or can't take four steps: think fracture, and X-ray before calling it a sprain.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "Tenderness at the top of the fibula, near the knee: it may be broken up there.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "A deformed ankle, or a foot that's numb, pale or cold: treat it as a fracture-dislocation. Send them to A&E now.",
+     "src": [
+      "ankle"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "How much of the ligament is torn",
+    "fig": "fibres",
+    "list": [
+     {
+      "h": "Grade 1",
+      "n": "Mild",
+      "t": "Stretched, with tiny tears. A little soreness and swelling. Not loose, and they can usually walk on it."
+     },
+     {
+      "h": "Grade 2",
+      "n": "Moderate",
+      "t": "Partly torn. Swollen, bruised and harder to walk on. A bit loose, but the stress test still comes to a firm stop."
+     },
+     {
+      "h": "Grade 3",
+      "n": "Severe",
+      "t": "Torn right through. Very swollen, and they usually can't take weight at first. Loose, with no firm stop."
+     }
+    ],
+    "src": [
+     "ankle"
+    ]
+   },
+   "treat": [
+    {
+     "t": "Nearly all are treated without surgery, including most grade 3 sprains.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "Protect it for one to three days, with cold, compression and the foot up.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "Then get it moving. Early movement gets people back sooner than long rest in a cast. A grade 3 may need up to ten days in a boot or cast first.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "A brace or tape for four to six weeks helps to prevent another sprain.",
+     "src": [
+      "ankle"
+     ]
+    },
+    {
+     "t": "Surgery is mainly for an ankle that still gives way after three to six months of rehab.",
+     "src": [
+      "ankle"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Settle the swelling and get it moving, usually within three to seven days.",
+      "src": [
+       "ankle"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Ankle circles, or the alphabet with the toes",
+       "src": [
+        "ankle"
+       ]
+      },
+      {
+       "x": "Gentle calf stretch",
+       "src": [
+        "ankle"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Build strength as the swelling goes and the movement comes back.",
+      "src": [
+       "ankle"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Turning the foot out against a band",
+       "src": [
+        "ankle"
+       ]
+      },
+      {
+       "x": "Heel raises",
+       "src": [
+        "ankle"
+       ]
+      },
+      {
+       "x": "Exercise bike",
+       "src": [
+        "ankle"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Win back balance, then add agility and sport.",
+      "src": [
+       "ankle"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Balance: single-leg stands and a wobble board",
+       "d": "Up to 30 minutes, 3 times a week, for 8 weeks",
+       "src": [
+        "ankle",
+        "ankleTrial"
+       ]
+      }
+     ],
+     "note": {
+      "t": "In that trial, 22% of the athletes given this to do at home after their usual rehab sprained it again within a year, against 33% of those who weren't.",
+      "src": [
+       "ankleTrial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cond:acl-tear",
+   "name": "ACL tear",
+   "also": "anterior cruciate ligament rupture lachman knee pop reconstruction",
+   "topic": "knee",
+   "pic": "msk:acl",
+   "case": "case:knee-pop",
+   "cards": [
+    "msk:acl",
+    "msk:medial-meniscus",
+    "msk:quadriceps"
+   ],
+   "what": {
+    "t": "The ligament that stops the tibia sliding forwards tears, usually in a sudden change of direction, a hard stop or an awkward landing.",
+    "src": [
+     "acl"
+    ]
+   },
+   "tells": [
+    {
+     "t": "A pop, felt or heard, with pain deep in the knee.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "t": "The knee swells straight away in about 70%, because it's bleeding inside.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "t": "The knee gives way, and it's hard to walk on or move fully.",
+     "src": [
+      "acl"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Lachman",
+     "t": "Knee bent about 30°. Hold the thigh still and pull the tibia forwards. More slide than on the other side, with no firm stop, suggests a tear. This is the most sensitive of the hands-on tests.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "h": "Anterior drawer",
+     "t": "Knee bent to 90° with the foot planted. Pull the tibia forwards. It's less reliable in a new injury.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "h": "Pivot shift",
+     "t": "The tibia clunks back into place as the knee bends. A clunk makes a tear very likely, but the test misses most tears, partly because people guard.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "h": "MRI",
+     "t": "Confirms the tear, and shows damage to the meniscus and the other ligaments.",
+     "src": [
+      "acl"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "Pain and swelling can hide it. In one emergency unit, half of new ACL tears were called a simple sprain, so test again once it settles. Check the other ligaments and the menisci too, as they're often hurt at the same time.",
+    "src": [
+     "aclGuide",
+     "acl"
+    ]
+   },
+   "flags": [
+    {
+     "t": "Loose in several directions, or a foot that's cold, pale or numb: the knee may have dislocated and slipped back. Send them to A&E now, even if you can feel a pulse in the foot.",
+     "src": [
+      "kneeOut"
+     ]
+    },
+    {
+     "t": "A locked knee: a torn meniscus may be caught in the joint. Refer it urgently.",
+     "src": [
+      "acl"
+     ]
+    },
+    {
+     "t": "Think about a fracture. The Ottawa knee rule says who needs an X-ray.",
+     "src": [
+      "aclGuide"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "How far the tibia slides forwards in the Lachman test, compared with the other knee",
+    "fig": "slide",
+    "list": [
+     {
+      "h": "Grade 1",
+      "n": "3 to 5 mm",
+      "t": "A small slide."
+     },
+     {
+      "h": "Grade 2",
+      "n": "5 to 10 mm",
+      "t": "A clear slide."
+     },
+     {
+      "h": "Grade 3",
+      "n": "Over 10 mm",
+      "t": "A big slide."
+     }
+    ],
+    "src": [
+     "acl"
+    ],
+    "note": {
+     "t": "By hand, these are estimates. Always compare with the other knee, and feel for the stop: a firm one suggests the ACL is whole.",
+     "src": [
+      "acl"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Two good options: rehab alone, or surgery and then rehab. The choice depends on their sport, their work and whether the knee gives way.",
+     "src": [
+      "acl",
+      "aclGuide"
+     ]
+    },
+    {
+     "t": "The trials point different ways. In one, starting with rehab did as well as early surgery at two and five years, though about half went on to have surgery. In a UK trial of older injuries that still gave way, surgery did better at 18 months.",
+     "src": [
+      "aclGuide",
+      "snnap"
+     ]
+    },
+    {
+     "t": "If they choose surgery, people with a fully straight knee and strong quads beforehand tend to do better.",
+     "src": [
+      "aclGuide"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Get the knee fully straight, get the quads working and settle the swelling, from the first day.",
+      "src": [
+       "aclGuide"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Tightening the quads, then straight leg raises",
+       "src": [
+        "aclGuide"
+       ]
+      },
+      {
+       "x": "Lying face down with the shin over the edge, to straighten the knee",
+       "src": [
+        "aclGuide"
+       ]
+      },
+      {
+       "x": "Heel slides, to bend it",
+       "src": [
+        "aclGuide"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Build strength and control.",
+      "src": [
+       "aclGuide"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Quads strength, with the foot planted and with it free. After surgery, one guideline starts free-foot work from week four, between 90° and 45° of bend",
+       "src": [
+        "aclGuide",
+        "aspetar"
+       ]
+      },
+      {
+       "x": "Balance and wobble training",
+       "src": [
+        "aclGuide"
+       ]
+      },
+      {
+       "x": "First jumps and changes of direction",
+       "src": [
+        "aclGuide"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Heavy strength, power and the moves of their sport.",
+      "src": [
+       "aclGuide"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Heavy strength work, agility and sport drills",
+       "src": [
+        "aclGuide"
+       ]
+      }
+     ],
+     "note": {
+      "t": "Before running after surgery, one guideline suggests: fully straight, 95% of the bend, almost no swelling, quads over 80% as strong as the other leg, and hopping without pain. That's expert opinion, and its full list is longer.",
+      "src": [
+       "aspetar"
+      ]
+     }
+    }
+   ],
+   "stageNote": {
+    "t": "The guidelines here move on by what the knee can do, not by the week. Exercise ranges from daily to two or three times a week. The risk of another injury is lower if pivoting sport waits until more than nine months after surgery.",
+    "src": [
+     "aclGuide"
+    ]
+   }
+  },
+  {
+   "id": "cond:rotator-cuff",
+   "name": "Rotator cuff pain",
+   "also": "subacromial impingement shoulder supraspinatus tendinopathy tear saps",
+   "topic": "shoulder",
+   "pic": "msk:supraspinatus",
+   "case": "case:high-reach",
+   "cards": [
+    "msk:rotator-cuff",
+    "msk:supraspinatus",
+    "msk:infraspinatus"
+   ],
+   "what": {
+    "t": "Pain from the tendons that steady the ball of the shoulder. They may be overloaded, worn or torn. You'll also see it called subacromial pain or impingement.",
+    "src": [
+     "cuff",
+     "dutchCuff"
+    ]
+   },
+   "tells": [
+    {
+     "t": "Pain round the top and outer side of the shoulder, worse on lifting the arm.",
+     "src": [
+      "dutchCuff"
+     ]
+    },
+    {
+     "t": "Trouble reaching overhead, and pain when lying on that side.",
+     "src": [
+      "cuff"
+     ]
+    },
+    {
+     "t": "It can come on slowly or start with an injury.",
+     "src": [
+      "cuff"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Painful arc",
+     "t": "They lift the arm out to the side. Pain between about 70° and 120°, easing above that, counts.",
+     "src": [
+      "impinge"
+     ]
+    },
+    {
+     "h": "Hawkins-Kennedy",
+     "t": "Lift the arm forwards to 90°, with the elbow bent to 90°. You turn the arm inwards. Pain counts.",
+     "src": [
+      "impinge"
+     ]
+    },
+    {
+     "h": "Resisted turning out",
+     "t": "Elbow at the side. They turn the forearm out while you resist. Pain or weakness points to infraspinatus or teres minor.",
+     "src": [
+      "cuff"
+     ]
+    },
+    {
+     "h": "Drop arm",
+     "t": "Lift their arm out to the side to 90°, then ask them to lower it slowly. If it drops, or they can't control it, that suggests a tear.",
+     "src": [
+      "cuffSyn"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "No single test is good enough. Use the first three together for cuff pain. If it hasn't settled after six weeks, ultrasound can look for a tear.",
+    "src": [
+     "dutchCuff"
+    ]
+   },
+   "flags": [
+    {
+     "t": "Can't move it after a fall, or its shape has changed: think dislocation or fracture. Send them to A&E.",
+     "src": [
+      "shoulderOut"
+     ]
+    },
+    {
+     "t": "A hot, swollen shoulder that came on fast: it may be infected, even without a fever. Send them to A&E.",
+     "src": [
+      "septic"
+     ]
+    },
+    {
+     "t": "Pain on one side that keeps getting worse in someone who smokes or used to, or with a weak or wasted hand: it can come from a cancer at the top of the lung. Refer urgently.",
+     "src": [
+      "lungTop"
+     ]
+    },
+    {
+     "t": "Suddenly weak after an injury: this may be a new full tear. Get it looked at early, because some do best with early surgery.",
+     "src": [
+      "cuff"
+     ]
+    },
+    {
+     "t": "Check the neck as well. A disc problem there can cause shoulder pain.",
+     "src": [
+      "cuff"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "How much of the tendon is torn, on ultrasound or MRI",
+    "fig": "fibres",
+    "list": [
+     {
+      "h": "Tendinopathy",
+      "n": "No tear",
+      "t": "The tendon is sore and overloaded, but in one piece."
+     },
+     {
+      "h": "Partial tear",
+      "n": "Part way",
+      "t": "Some of the thickness is torn."
+     },
+     {
+      "h": "Full-thickness tear",
+      "n": "All the way",
+      "t": "Torn right through its thickness. The arm may drop or be weak."
+     }
+    ],
+    "src": [
+     "cuff",
+     "dutchCuff"
+    ],
+    "note": {
+     "t": "A tear on a scan isn't always the cause. In one study, 23% of shoulders with no pain had one, and it was more common with age.",
+     "src": [
+      "cuff"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Start without surgery. Surgery for subacromial pain hasn't been shown to work better.",
+     "src": [
+      "dutchCuff"
+     ]
+    },
+    {
+     "t": "Ease off what hurts, then build activity back up. Don't keep it still in a sling.",
+     "src": [
+      "dutchCuff"
+     ]
+    },
+    {
+     "t": "A steroid injection can help for the first eight weeks. It made no difference over a year.",
+     "src": [
+      "dutchCuff",
+      "grasp"
+     ]
+    },
+    {
+     "t": "In a UK trial of 708 people, one good advice session with exercises to do at home did as well as up to six supervised sessions.",
+     "src": [
+      "grasp"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Calm it down and keep it moving within what's comfortable.",
+      "src": [
+       "dutchCuff"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Stretch for the back of the shoulder",
+       "d": "30 to 60 seconds, 3 times, twice a day",
+       "src": [
+        "holmgren"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Load the cuff and the muscles that hold the scapula.",
+      "src": [
+       "holmgren",
+       "dutchCuff"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Slow lowering against a band or weight, for supraspinatus, infraspinatus and teres minor",
+       "d": "3 sets of 15, twice a day, for 8 weeks",
+       "src": [
+        "holmgren"
+       ]
+      },
+      {
+       "x": "Strengthening for the middle and lower trapezius, the rhomboids and serratus anterior",
+       "d": "3 sets of 15, twice a day, for 8 weeks",
+       "src": [
+        "holmgren"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Add load, and go back to lifting and reaching.",
+      "src": [
+       "holmgren",
+       "dutchCuff"
+      ]
+     },
+     "ex": [
+      {
+       "x": "The same exercises, heavier",
+       "d": "Once a day, weeks 8 to 12",
+       "src": [
+        "holmgren"
+       ]
+      },
+      {
+       "x": "Or: turning out, lifting forwards and lifting sideways against a band",
+       "d": "5 days a week",
+       "src": [
+        "grasp"
+       ]
+      }
+     ]
+    }
+   ],
+   "stageNote": {
+    "t": "Most of these doses come from one 12-week trial. Everyone had a steroid injection first, and stretching and strengthening began together. Pain up to 5 out of 10 was fine, if it settled before the next session.",
+    "src": [
+     "holmgren"
+    ]
+   }
+  },
+  {
+   "id": "cond:tennis-elbow",
+   "name": "Tennis elbow",
+   "also": "lateral epicondylitis epicondylalgia elbow tendinopathy grip cozen",
+   "topic": "arm",
+   "pic": "msk:tennis-elbow",
+   "case": "case:sore-grip",
+   "cards": [
+    "msk:tennis-elbow",
+    "msk:wrist-extensors",
+    "msk:lateral-epicondyle"
+   ],
+   "what": {
+    "t": "Overload of the tendon that starts the wrist extensors, where it joins the lateral epicondyle. Most people who get it haven't been playing tennis.",
+    "src": [
+     "elbow"
+    ]
+   },
+   "tells": [
+    {
+     "t": "Pain on the outer side of the elbow that crept up, often one to three days after unusual wrist work.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "Worse with use, better with rest.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "Even lifting a cup of coffee can hurt.",
+     "src": [
+      "elbow"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Press",
+     "t": "Most tender over the lateral epicondyle, or one to two centimetres beyond it.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "h": "Resisted wrist extension",
+     "t": "Elbow straight, palm down. They lift the hand while you resist. Pain at the outer elbow counts.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "h": "Resisted middle finger",
+     "t": "Elbow straight. They lift the middle finger while you resist. This loads the tendon even more.",
+     "src": [
+      "elbow"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "You can diagnose it from the story and these tests. Scans are for when something doesn't fit, or it isn't getting better.",
+    "src": [
+     "elbow"
+    ]
+   },
+   "flags": [
+    {
+     "t": "Numbness or tingling: tennis elbow doesn't cause that. Check the neck, and think of a trapped nerve such as the radial nerve. They can have both.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "Not improving with treatment: scan for a tendon tear or a problem in the bone or joint.",
+     "src": [
+      "elbow"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "There's no agreed grade, so ask how much it stops them",
+    "list": [
+     {
+      "h": "Milder",
+      "n": "",
+      "t": "Hurts only in heavy use, such as tennis or using a tool again and again."
+     },
+     {
+      "h": "Worse",
+      "n": "",
+      "t": "Hurts in simple tasks, such as holding a cup."
+     }
+    ],
+    "src": [
+     "elbow"
+    ],
+    "note": {
+     "t": "To follow progress, trials measure pain from 0 to 100 and how hard they can grip before it hurts.",
+     "src": [
+      "elbowReview"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Ease off what sets it off. Once it has lasted over three months, graded exercise eases pain more than waiting does.",
+     "src": [
+      "elbow",
+      "elbowTrial"
+     ]
+    },
+    {
+     "t": "Most people's pain eases within 12 months without surgery.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "A strap below the elbow is meant to take load off the tendon. It's debated, because it can press on the sore spot.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "A steroid injection may ease pain for up to six weeks, but it doesn't help in the long run.",
+     "src": [
+      "elbow"
+     ]
+    },
+    {
+     "t": "Surgery is a last resort, after 6 to 12 months of other treatment.",
+     "src": [
+      "elbow"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Cut down the painful tasks and keep using the arm.",
+      "src": [
+       "elbow",
+       "elbowTrial"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Forearm stretches",
+       "src": [
+        "elbow"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Load the wrist extensors, a little more each week.",
+      "src": [
+       "elbowTrial"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Forearm on a table, palm down, raising or lowering a weight with the wrist",
+       "d": "3 sets of 15, once a day, for 3 months. The trial started at 1 kg for women and 2 kg for men, and added 100 g a week",
+       "src": [
+        "elbowTrial"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Keep the forearm strong once it works well again, with rest in between.",
+      "src": [
+       "elbowTrial"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Slow lowering against a band or a rubber bar",
+       "d": "3 sets of 10 to 15, most days",
+       "src": [
+        "elbowReview"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cond:hamstring-strain",
+   "name": "Hamstring strain",
+   "also": "pulled hamstring tear biceps femoris sprint nordic",
+   "topic": "hip",
+   "pic": "msk:hamstrings",
+   "cards": [
+    "msk:hamstrings",
+    "msk:biceps-femoris",
+    "msk:eccentric-contraction"
+   ],
+   "what": {
+    "t": "Muscle fibres at the back of the thigh tear, usually at top speed in a sprint or in a big stretch such as a high kick.",
+    "src": [
+     "ham",
+     "hamRehab"
+    ]
+   },
+   "tells": [
+    {
+     "t": "Sudden pain at the back of the thigh that stops them playing on.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "t": "They walk stiffly, to avoid bending the hip and knee.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "t": "Bruising may show within a few days.",
+     "src": [
+      "ham"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Feel along it",
+     "t": "Look for tenderness, swelling or a gap in the muscle.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "h": "Resisted knee bend",
+     "t": "Lying face down. Test at 15° and at 90°, and compare sides. Pain or weakness counts.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "h": "Active knee extension",
+     "t": "On their back with the hip at 90°, they straighten the knee. Measure how far short of the other side it stops.",
+     "src": [
+      "hamRehab"
+     ]
+    },
+    {
+     "h": "MRI or ultrasound",
+     "t": "Shows how big the tear is and where.",
+     "src": [
+      "ham"
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "t": "Pain right at the sit bone, a lot of bruising, or trouble sitting: the tendon may have pulled off the bone. Refer urgently, because repair works best within four to six weeks of the injury. In teenagers, a piece of the bone itself can pull off.",
+     "src": [
+      "ham",
+      "hamRehab"
+     ]
+    },
+    {
+     "t": "Tingling, or pain in the back as well: check the sciatic nerve and the spine.",
+     "src": [
+      "ham",
+      "hamRehab"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "How much of the muscle is torn",
+    "fig": "fibres",
+    "list": [
+     {
+      "h": "Grade 1",
+      "n": "Mild",
+      "t": "Mild pain or swelling, and little or no loss of function."
+     },
+     {
+      "h": "Grade 2",
+      "n": "Moderate",
+      "t": "Partly torn. More pain and swelling, and some loss of function."
+     },
+     {
+      "h": "Grade 3",
+      "n": "Severe",
+      "t": "Torn right through, with loss of function."
+     }
+    ],
+    "src": [
+     "ham"
+    ],
+    "note": {
+     "t": "In elite athletes, how far short the knee stopped gave a rough guide to time out: under 10°, about 7 days. 10° to 19°, 12 days. 20° to 29°, 25 days. 30° or more, 55 days.",
+     "src": [
+      "hamRehab"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Grades 1 and 2 are usually treated without surgery. The first three to five days are for pain and swelling.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "t": "Surgery is mainly for tendons torn off the bone, above all when two have pulled away by more than 2 cm.",
+     "src": [
+      "ham"
+     ]
+    },
+    {
+     "t": "About a third of people strain it again. The risk is highest in the first two weeks back at sport.",
+     "src": [
+      "hamRehab"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Walk normally and move slowly, without stretching it hard.",
+      "src": [
+       "ham",
+       "hamRehab"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Slow, controlled movements, side to side and turning, without a big stretch",
+       "src": [
+        "hamRehab"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Move faster and further, and begin eccentric work.",
+      "src": [
+       "hamRehab"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Trunk and pelvis control, with quicker footwork",
+       "src": [
+        "hamRehab"
+       ]
+      },
+      {
+       "x": "First eccentric hamstring exercises",
+       "src": [
+        "hamRehab"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Load the muscle while it's long, then sprint.",
+      "src": [
+       "hamRehab"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Eccentric work in a stretched position, such as Romanian deadlifts",
+       "src": [
+        "hamRehab",
+        "hamPrev"
+       ]
+      },
+      {
+       "x": "Nordic lowers: kneel, with the ankles held, and lower the body slowly",
+       "d": "Built up over 12 weeks, from 2 sets of 5 once a week to 4 sets of 12 twice a week",
+       "src": [
+        "nordic"
+       ]
+      }
+     ],
+     "note": {
+      "t": "That dose is from footballers using it to prevent injury. Before sport: nothing sore to press, equal strength, nearly equal flexibility, and full-speed sport moves without pain.",
+      "src": [
+       "nordic",
+       "hamRehab"
+      ]
+     }
+    }
+   ],
+   "stageNote": {
+    "t": "If pain, stiffness or worry goes up, stay at that stage.",
+    "src": [
+     "hamRehab"
+    ]
+   }
+  },
+  {
+   "id": "cond:achilles",
+   "name": "Achilles tendinopathy",
+   "also": "tendinitis tendonitis heel calf eccentric alfredson heel drop",
+   "topic": "ankle",
+   "pic": "msk:achilles-tendon",
+   "cards": [
+    "msk:achilles-tendon",
+    "msk:soleus",
+    "msk:gastrocnemius"
+   ],
+   "what": {
+    "t": "A sore, often thickened Achilles tendon that can't cope with the load it's given. It often follows a sudden jump in activity.",
+    "src": [
+     "ach"
+    ]
+   },
+   "tells": [
+    {
+     "t": "Pain and stiffness that came on slowly at the back of the heel or lower leg.",
+     "src": [
+      "ach"
+     ]
+    },
+    {
+     "t": "Usually worse in the morning, and better once moving.",
+     "src": [
+      "ach"
+     ]
+    },
+    {
+     "t": "Hurts when the tendon is loaded, as in sport.",
+     "src": [
+      "achGuide"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Four signs together",
+     "t": "Pain 2 to 7 cm above the heel bone, pain on loading, a thicker tendon, and pain when you press it. With all four, you don't need a scan.",
+     "src": [
+      "achGuide"
+     ]
+    },
+    {
+     "h": "Is it lower down?",
+     "t": "The same signs within 2 cm of the heel bone make it insertional. That one starts its exercises on flat ground.",
+     "src": [
+      "achGuide"
+     ]
+    },
+    {
+     "h": "Arc sign",
+     "t": "Feel the lump while the ankle moves. If the lump moves too, it's in the tendon itself.",
+     "src": [
+      "ach"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "The thickening may be missing if it has only just started.",
+    "src": [
+     "achGuide"
+    ]
+   },
+   "flags": [
+    {
+     "t": "A sudden pain or snap, like a kick in the leg: lie them face down, bend the knee and squeeze the calf. If the foot moves less than on the other side, the tendon may be torn. Send them to A&E the same day.",
+     "src": [
+      "achTorn"
+     ]
+    },
+    {
+     "t": "A swollen, painful calf, above all after surgery or time in bed or in a cast: it may be a blood clot. Get it checked the same day. With chest pain or breathlessness, call 999.",
+     "src": [
+      "dvt",
+      "wells"
+     ]
+    },
+    {
+     "t": "Ask about recent antibiotics. Ciprofloxacin and others like it can damage this tendon. If they're still taking one, they need to speak to the prescriber or a pharmacist today, and stop loading the tendon.",
+     "src": [
+      "quinolone",
+      "ach"
+     ]
+    },
+    {
+     "t": "Pain where the tendon joins the heel, with psoriasis or with back pain that began before 45: ask about a rheumatology referral.",
+     "src": [
+      "achGuide"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "There's no agreed grade, so describe it three ways",
+    "list": [
+     {
+      "h": "Where",
+      "n": "",
+      "t": "In the middle of the tendon, or within 2 cm of the heel."
+     },
+     {
+      "h": "How long",
+      "n": "",
+      "t": "Some call it reactive under six weeks and chronic from three months. The guideline doesn't sort by this, because definitions vary."
+     },
+     {
+      "h": "How much",
+      "n": "",
+      "t": "The VISA-A questionnaire: 100 is a tendon that copes with everything, 0 is the worst."
+     }
+    ],
+    "src": [
+     "achGuide"
+    ]
+   },
+   "treat": [
+    {
+     "t": "Explain it, and swap what hurts for something that doesn't. Then build activity back up, using a pain score as the guide.",
+     "src": [
+      "achGuide"
+     ]
+    },
+    {
+     "t": "Strengthen the calf for at least 12 weeks.",
+     "src": [
+      "achGuide"
+     ]
+    },
+    {
+     "t": "If that hasn't helped after three months, talk about adding something else, such as shockwave therapy.",
+     "src": [
+      "achGuide"
+     ]
+    },
+    {
+     "t": "The guideline is cautious about anti-inflammatory tablets and steroid injections.",
+     "src": [
+      "achGuide"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Begin on both legs, off the edge of a step.",
+      "src": [
+       "achDose"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Lower the heels with the knees straight, then again with them slightly bent, which works soleus more",
+       "d": "In one trial: 3 sets of 15 of each, twice a day, every day. Most trials of this kind lasted 12 weeks in all",
+       "src": [
+        "achDose",
+        "achReview"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Move on as pain allows.",
+      "src": [
+       "achDose"
+      ]
+     },
+     "ex": [
+      {
+       "x": "The same, on one leg. Use the other leg to come back up",
+       "d": "The same dose",
+       "src": [
+        "achDose",
+        "achReview"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Add weight, then go back to sport a step at a time.",
+      "src": [
+       "achDose",
+       "achGuide"
+      ]
+     },
+     "ex": [
+      {
+       "x": "One leg, wearing a loaded backpack",
+       "d": "The same dose",
+       "src": [
+        "achDose"
+       ]
+      },
+      {
+       "x": "Hops and jumps, building up",
+       "src": [
+        "achGuide"
+       ]
+      }
+     ]
+    }
+   ],
+   "stageNote": {
+    "t": "That's 180 a day, which is a lot. In one trial, people who did only as many as they could manage had done as well by six weeks.",
+    "src": [
+     "achReview"
+    ]
+   }
+  },
+  {
+   "id": "cond:knee-oa",
+   "name": "Knee osteoarthritis",
+   "also": "oa arthritis wear cartilage kellgren lawrence",
+   "topic": "knee",
+   "pic": "msk:knee-joint",
+   "cards": [
+    "msk:hyaline-cartilage",
+    "msk:knee-joint",
+    "msk:quadriceps"
+   ],
+   "what": {
+    "t": "The joint changes slowly: cartilage thins, extra bone grows at the edges and the knee gets stiff and sore.",
+    "src": [
+     "oa",
+     "oaGrade"
+    ]
+   },
+   "tells": [
+    {
+     "t": "Knee pain that built up over time. Worse with a lot of use, on stairs, and after sitting still.",
+     "src": [
+      "oa"
+     ]
+    },
+    {
+     "t": "Stiffness, some swelling, and walking less far.",
+     "src": [
+      "oa"
+     ]
+    },
+    {
+     "t": "Better with rest.",
+     "src": [
+      "oa"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "The story",
+     "t": "NICE diagnoses it from three things: aged 45 or over, joint pain with activity, and morning stiffness of 30 minutes or less, or none.",
+     "src": [
+      "oaEarly"
+     ]
+    },
+    {
+     "h": "Look and feel",
+     "t": "Bow legs or knock knees, thinner quads, a creaking joint, less movement, and bony edges.",
+     "src": [
+      "oa",
+      "oaEarly"
+     ]
+    },
+    {
+     "h": "X-ray",
+     "t": "Not needed when the story fits. If one is taken, they should be standing, or the gap looks wider than it is. It shows a narrower gap and extra bone.",
+     "src": [
+      "oa",
+      "oaEarly"
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "t": "A hot, swollen, very painful knee that came on fast: it may be infected, even without a fever. Send them to A&E now. The risk is higher after a joint replacement or a recent injection.",
+     "src": [
+      "septic"
+     ]
+    },
+    {
+     "t": "Pain can be sent to the knee from the hip or the back, so check both.",
+     "src": [
+      "oa"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "Kellgren and Lawrence, on X-ray",
+    "fig": "gap",
+    "list": [
+     {
+      "h": "Grade 1",
+      "n": "Doubtful",
+      "t": "Perhaps a slightly narrower gap, perhaps a small bony lip."
+     },
+     {
+      "h": "Grade 2",
+      "n": "Mild",
+      "t": "Definite bony spurs. The gap may be narrower."
+     },
+     {
+      "h": "Grade 3",
+      "n": "Moderate",
+      "t": "The gap is definitely narrower, with spurs, and the bone ends may be changing shape."
+     },
+     {
+      "h": "Grade 4",
+      "n": "Severe",
+      "t": "Big spurs, very little gap, and bone that's hard and out of shape."
+     }
+    ],
+    "src": [
+     "oaGrade"
+    ],
+    "note": {
+     "t": "Grade 0 is a normal X-ray. The grade describes the picture, not the pain: many people with these changes have no symptoms. Ask what the knee stops them doing.",
+     "src": [
+      "oaGrade",
+      "oa"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Teaching and exercise come first, for everyone.",
+     "src": [
+      "oa"
+     ]
+    },
+    {
+     "t": "Losing weight helps if they're overweight.",
+     "src": [
+      "oa"
+     ]
+    },
+    {
+     "t": "Exercise doesn't seem to harm the cartilage, though the evidence is low quality. Many people worry that it will.",
+     "src": [
+      "oaEx"
+     ]
+    },
+    {
+     "t": "A brace, anti-inflammatory medicine or a steroid injection can ease pain. Joint replacement is for when the rest has stopped working.",
+     "src": [
+      "oa"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Get the quads working without bending the knee much.",
+      "src": [
+       "oaIso"
+      ]
+     },
+     "ex": [
+      {
+       "x": "With a rolled towel under the knee, tighten the thigh to straighten it, and hold for 5 seconds",
+       "d": "10 at a time, twice a day, 5 days a week. Build from 1 set to 3 over 5 weeks",
+       "src": [
+        "oaIso"
+       ]
+      },
+      {
+       "x": "Straight leg raise, and hold for 10 seconds",
+       "d": "The same",
+       "src": [
+        "oaIso"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Strengthen the quads and hips with weight.",
+      "src": [
+       "oaStrong",
+       "oaHip"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Straighten the knee against a weight, slowly",
+       "d": "2 sets of 10, moving to 3. It should feel hard: 5 to 8 out of 10",
+       "src": [
+        "oaStrong"
+       ]
+      },
+      {
+       "x": "Lift the leg sideways, lying on the other side",
+       "d": "4 sets of 10, morning and evening, 3 days a week, for 10 weeks",
+       "src": [
+        "oaHip"
+       ]
+      }
+     ],
+     "note": {
+      "t": "Adding the hip exercise to quads work brought some gains sooner, but by 10 weeks there was no difference.",
+      "src": [
+       "oaHip"
+      ]
+     }
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Move well, and keep going for good.",
+      "src": [
+       "glad",
+       "oa"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Group class for strength, balance and control",
+       "d": "60 minutes, twice a week, for 6 weeks",
+       "src": [
+        "glad"
+       ]
+      }
+     ],
+     "note": {
+      "t": "The benefit is lost by about six months if they stop, so help them find something they'll keep doing.",
+      "src": [
+       "oa"
+      ]
+     }
+    }
+   ],
+   "stageNote": {
+    "t": "These are steps in a programme, not stages of the disease. No kind of exercise has been shown to be best, so choose one they'll stick with. Some soreness is common and usually settles.",
+    "src": [
+     "oaEx"
+    ]
+   }
+  },
+  {
+   "id": "cond:low-back-pain",
+   "name": "Low back pain",
+   "also": "lumbar sciatica disc non-specific cauda equina red flags slr",
+   "topic": "axial",
+   "pic": "msk:lumbar-vertebrae",
+   "case": "case:back-change",
+   "cards": [
+    "msk:lumbar-vertebrae",
+    "msk:intervertebral-disc",
+    "neuro:cauda-equina"
+   ],
+   "what": {
+    "t": "Pain in the lower back, with or without leg pain. Most of the time no single cause can be found, and it isn't dangerous.",
+    "src": [
+     "back"
+    ]
+   },
+   "tells": [
+    {
+     "t": "If a muscle is strained, it usually hurts more with movement and eases with rest.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "If a nerve root is caught, pain runs down the leg. With L5 it goes down the outer leg to the foot, and with S1 down the back of it.",
+     "src": [
+      "nerveRoot"
+     ]
+    },
+    {
+     "t": "Ask what they do all day. Long hours sitting can add to it.",
+     "src": [
+      "back"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "h": "Red flags first",
+     "t": "Ask about everything under “Don't miss”, on the Signs page, before anything else.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "h": "Nerve check",
+     "t": "If pain goes into the leg, test strength, reflexes and feeling.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "h": "Straight leg raise",
+     "t": "They lie on their back and relax while you lift the straight leg. Their usual leg pain before 60° suggests a disc pressing on a nerve root. Back pain or a tight hamstring alone doesn't count. If lifting the good leg brings on pain in the bad one, that's stronger evidence.",
+     "src": [
+      "back",
+      "slr"
+     ]
+    }
+   ],
+   "testNote": {
+    "t": "Scans are for red flags or worsening nerve signs, and sometimes for pain that hasn't settled after six weeks of treatment. One red flag alone often turns out to be nothing, so weigh them up together.",
+    "src": [
+     "back"
+    ]
+   },
+   "flags": [
+    {
+     "t": "Numbness round the saddle area, new trouble with passing urine, the bowels or sex, or weakness or pain in both legs: this could be cauda equina syndrome. Send them to A&E now.",
+     "src": [
+      "back",
+      "cauda"
+     ]
+    },
+    {
+     "t": "Past cancer, or weight loss with no reason: think cancer in the spine. Refer urgently, and the same day if there are nerve signs.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "Fever, a weak immune system, injected drugs or a recent spinal procedure: think infection. If it fits, send them to hospital the same day.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "A big injury, osteoporosis, long-term steroids or age over 70: think fracture. After a big injury, that means A&E.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "Leg weakness that's getting worse: refer the same day.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "Sudden, tearing pain: it may be the aorta, the biggest artery. Call 999.",
+     "src": [
+      "back"
+     ]
+    },
+    {
+     "t": "Began before 45, stiff for more than 30 minutes in the morning, and better with exercise but not with rest: it may be inflammatory. Ask about a rheumatology referral.",
+     "src": [
+      "axspa"
+     ]
+    }
+   ],
+   "grades": {
+    "by": "Described by how long it has lasted",
+    "list": [
+     {
+      "h": "Acute",
+      "n": "Under 6 weeks",
+      "t": "Most settle within several weeks."
+     },
+     {
+      "h": "Subacute",
+      "n": "6 to 12 weeks",
+      "t": "Keep them active and add exercise."
+     },
+     {
+      "h": "Chronic",
+      "n": "Over 12 weeks",
+      "t": "Exercise matters most here, with help for the worry and low mood that can come with it."
+     }
+    ],
+    "src": [
+     "back",
+     "backGuides"
+    ],
+    "note": {
+     "t": "Guidelines agree on 12 weeks for chronic, but not on where acute ends.",
+     "src": [
+      "backGuides"
+     ]
+    }
+   },
+   "treat": [
+    {
+     "t": "Tell them it's rarely serious, and to stay active. Avoid bed rest.",
+     "src": [
+      "back",
+      "backGuides"
+     ]
+    },
+    {
+     "t": "For chronic pain, 13 of 14 guidelines recommend exercise, and 10 recommend cognitive behavioural therapy.",
+     "src": [
+      "backGuides"
+     ]
+    },
+    {
+     "t": "Hands-on treatment is an option too: 11 of the 14 recommend spinal manipulation for chronic pain.",
+     "src": [
+      "backGuides"
+     ]
+    },
+    {
+     "t": "If they have leg pain, tell them the signs of cauda equina syndrome, and to go to A&E if any appear.",
+     "src": [
+      "cauda"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "h": "Early",
+     "aim": {
+      "t": "Keep moving, and go back to normal life apart from heavy work.",
+      "src": [
+       "back"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Short walks",
+       "d": "One trial plan, for long-lasting or repeated pain, starts at 10 minutes or more, at least 4 days a week",
+       "src": [
+        "backWalk"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Middle",
+     "aim": {
+      "t": "Build strength and control in the trunk.",
+      "src": [
+       "backDose"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Trunk control exercises",
+       "d": "20 to 30 minutes, 3 to 5 times a week",
+       "src": [
+        "backDose"
+       ]
+      }
+     ],
+     "note": {
+      "t": "This dose is from studies of chronic back pain, and the evidence for it is low to moderate.",
+      "src": [
+       "backDose"
+      ]
+     }
+    },
+    {
+     "h": "Late",
+     "aim": {
+      "t": "Go back to everything, and keep up a habit.",
+      "src": [
+       "back",
+       "backWalk"
+      ]
+     },
+     "ex": [
+      {
+       "x": "Brisk walking",
+       "d": "30 minutes, 5 days a week. Three walks of 10 minutes count",
+       "src": [
+        "backWalk"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

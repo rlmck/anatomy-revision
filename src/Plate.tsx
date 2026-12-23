@@ -19,8 +19,8 @@ export const pictures = data as unknown as Record<string, Picture>;
 export const plateUrl = (f: string) => `${import.meta.env.BASE_URL}plates/${f}`;
 
 /** A picture of the 3D body, taken beforehand by tools/atlas/plates.mjs, so it costs nothing to show. */
-export function Plate({ id, alt, class: name = "", eager, grow }: { id: string; alt: string; class?: string; eager?: boolean; grow?: boolean }) {
+export function Plate({ id, alt, class: name = "", eager, grow, give }: { id: string; alt: string; class?: string; eager?: boolean; grow?: boolean; give?: number }) {
   const p = pictures[id];
   if (!p) return null;
-  return <img class={`pic ${p.whole ? "whole" : ""} ${name}`} src={plateUrl(p.f)} width={p.w} height={p.h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" data-growable={grow ? "" : undefined} />;
+  return <img class={`pic ${p.whole ? "whole" : ""} ${name}`} src={plateUrl(p.f)} width={p.w} height={p.h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" data-growable={grow ? "" : undefined} data-give={give} />;
 }

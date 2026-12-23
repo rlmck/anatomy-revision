@@ -5,7 +5,8 @@
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes appear { from { opacity: 0; } }
 .map { position: relative; width: min(100%, 400px); margin: 0 auto; }
-.bodies { width: 216px; margin: 0 auto; }
+/* Narrower by as much as makes it --give shorter. */
+.bodies { width: calc(216px - var(--give, 0px) * 0.42); margin: 0 auto; }
 .figure { cursor: pointer; }
 .painted { opacity: 0; transition: opacity 0.4s; }
 .painted[data-painted], .label-it .painted { opacity: 1; }
@@ -39,7 +40,9 @@
 .list b { display: flex; align-items: center; gap: 4px; font: 500 34px/1 var(--serif); font-variant-numeric: lining-nums; }
 .list li > span { display: block; margin-top: 2px; color: var(--soft); font-size: 14.5px; line-height: 1.2; }
 .list .done b, .list .done b + span { color: var(--good); }
-.home .body-map { order: 3; margin-top: 22px; }
+.home .body-map { order: 3; margin-top: 14px; }
+/* On a phone Today fits on one screen. Brain, heart and lungs are on Progress. */
+@media (max-width: 899px) { .home .organs { display: none; } }
 .home .course { order: 4; }
 .home .go .btn { border-radius: 30px; min-height: 60px; }
 .home .go .btn .ico { width: 18px; }
@@ -48,7 +51,7 @@
 .modes label { min-height: 44px; }
 .modes label + label { border: 0; }
 .modes span { border-radius: 22px; transition: background-color 0.2s, color 0.2s; }
-.modes :checked + span { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.14); }
+.modes :checked + span { background: var(--lifted, var(--sheet)); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.14); }
 
 @media (min-width: 900px) {
   .map { width: 100%; max-width: min(760px, calc((100vh - 120px) * 1.13)); }

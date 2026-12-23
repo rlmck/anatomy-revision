@@ -19,7 +19,8 @@ export const test = base.extend<{ quiet: void; expected: RegExp | undefined }>({
     async ({ page, expected }, use) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      // Safari says it skips a viewport setting that only Android has. That isn't a fault.
+      page.on("console", (m) => m.type() === "error" && !m.text().includes('"interactive-widget" not recognized') && errors.push(m.text()));
       await use();
       expect(errors.filter((e) => !expected?.test(e))).toEqual([]);
     },

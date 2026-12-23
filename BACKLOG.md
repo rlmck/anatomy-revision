@@ -4,20 +4,21 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 
 ## Unfinished
 
-1. **The rest of real use on the learner's phone and laptop.** Two rounds of feedback came back on 23 December, and both have been dealt with. Still to check: installing, aeroplane mode, the status bar in dark mode, Safari, how long a session really takes, and how smoothly Label it turns in 3D on the phone. Fix what comes back first.
+1. **The rest of real use on the learner's phone and laptop.** Three rounds of feedback came back on 23 December, and all have been dealt with. Still to check: the colour of Android's own strip below the tabs, in light and dark (see Known problems), that a pinch and a pull down do nothing, installing, aeroplane mode, the status bar in dark mode, Safari, how long a session really takes, and how smoothly Label it turns in 3D on the phone. Fix what comes back first.
 2. **Progress that doesn't show on the body map.** 125 of the 313 core cards, and 14 of the first 20, are in topics with no place on the map, such as movement words, tissues and the nervous system. They count in Guides and Progress, but the map doesn't change. The owner was asked and chose only to show cards met. Raise it again if the learner still finds progress stuck.
 3. **First save for offline is slow.** About 75 seconds on the live site for 408 files, fetched one at a time. Until it finishes, the app won't work offline.
-4. **More cases:** 21 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 11, neuro and cardio 5 each, so do those two next. The learner loves the cases, and climbing.
-5. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
-6. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
-7. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
-8. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
-9. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
-10. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
+4. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
+5. **More cases:** 21 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 11, neuro and cardio 5 each, so do those two next. The learner loves the cases, and climbing.
+6. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
+7. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
+8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
+9. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
+10. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
+11. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
 
 ## Gaps in core topics
 
-There's no target for the number of cards. 341 is enough before the course, and the 222 in `content/unchecked.json` stay there unless they fill one of these gaps. A gap is something basic to a core topic that no live card explains. This was judged by reading the cards, not against a course syllabus. 19 waiting cards would fill them, most useful first:
+There's no target for the number of cards. 353 is enough before the course, and the 221 in `content/unchecked.json` stay there unless they fill one of these gaps. A gap is something basic to a core topic that no live card explains. This was judged by reading the cards, not against a course syllabus. 19 waiting cards would fill them, most useful first:
 
 1. **Spinal cord and tracts:** no card on any tract. Corticospinal tract, dorsal columns, spinothalamic tract.
 2. **Reflexes:** the knee jerk is the only one. Ankle jerk (a case already asks about it), biceps reflex, triceps reflex.
@@ -32,6 +33,8 @@ Not counted as gaps: the waiting topics on types of bone, bone structure, blood,
 
 ## Known problems
 
+- **Android's strip below the tabs can be a day behind.** Chrome colours it from the installed app's manifest and only checks that about once a day. There's a manifest for light and one for dark, so a phone that switches by itself may show the old colour until the next check. Removing the app and installing it again fixes it at once, but export progress first.
+- **Fascia lata and the thoracolumbar fascia** aren't in the 3D model, so their cards show words. There are no mix-up clues or games on fascia yet.
 - **One session a day isn't enough for everything to stick.** In simulation it meets all 313 core cards by 9 January, but only about 105 are learnt by the 11th. "Another 10 minutes" most days gives about 233. The pace was kept on purpose.
 - **A tired reader takes 17 to 19 minutes**, not 15. That's also from the simulation.
 - **Safari changes screens with no movement.** The flowing change crashed Playwright's WebKit, so it's off for Apple browsers (`canChange` in `src/motion.ts`). Try it in Safari itself.

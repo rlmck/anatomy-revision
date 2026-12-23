@@ -223,6 +223,35 @@ for (const m of mixups) {
   });
 }
 
+/* ---------- conditions ---------- */
+
+const { sources: refs, list: conditions } = read("conditions.json");
+const cited = new Set();
+for (const [k, v] of Object.entries(refs)) {
+  if (!v.n?.trim() || !/^https:\/\/\S+$/.test(v.u ?? "")) fail("condition source needs a name and a web address", k);
+  if (/openstax/i.test(v.u)) fail("source not allowed by CLAUDE.md", k);
+}
+const gradeDrawings = readFileSync(new URL("../src/figures/grades.tsx", import.meta.url), "utf8");
+for (const c of conditions) {
+  isSet({ ...c, deck: topicDeck.get(c.topic) }, "cond");
+  hasPicture(c.id, c.pic);
+  if (!c.pic) fail("condition has no picture", c.id);
+  if (c.case && !cases.some((x) => x.id === c.case)) fail("condition names a case that doesn't exist", `${c.id}: ${c.case}`);
+  if (!c.cards.length) fail("condition names no card", c.id);
+  for (const id of c.cards) isLive(c.id, id);
+  if (c.grades.fig && !gradeDrawings.includes(`  ${c.grades.fig}: {`)) fail("grade drawing doesn't exist", `${c.id}: ${c.grades.fig}`);
+  if (c.stages.map((s) => s.h).join() !== "Early,Middle,Late") fail("condition needs an early, a middle and a late stage", c.id);
+  if (c.tells.length < 2 || c.tests.length < 2 || !c.flags.length || c.treat.length < 2 || c.grades.list.length < 2) fail("condition is missing a part", c.id);
+  // Everything it says names the page that says so, doses included.
+  const facts = [c.what, ...c.tells, ...c.tests, c.testNote, ...c.flags, { ...c.grades, t: c.grades.by }, c.grades.note, ...c.treat, ...c.stages.flatMap((s) => [s.aim, ...s.ex.map((e) => ({ ...e, t: e.x })), s.note]), c.stageNote].filter(Boolean);
+  for (const f of facts) {
+    if (!f.t?.trim()) fail("condition has an empty sentence", c.id);
+    if (!f.src?.length) fail("condition fact names no source", `${c.id}: ${f.t}`);
+    for (const k of f.src ?? []) refs[k] ? cited.add(k) : fail("condition source doesn't exist", `${c.id}: ${k}`);
+  }
+}
+for (const k of Object.keys(refs)) if (!cited.has(k)) fail("condition source is never used", k);
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 
@@ -234,5 +263,5 @@ for (const [rule, list] of rules) {
 }
 console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
-console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups.`);
+console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups, ${conditions.length} conditions.`);
 console.log("✓ Content checks pass");

@@ -7,6 +7,7 @@ import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl } from "../Plate";
 import { type Case, setOf } from "../play";
 import { isQuiz, type Step } from "../session";
+import { scrollTop } from "../shell";
 import { CaseScreen } from "./Case";
 import { GameScreen } from "./games";
 import { LabelIt } from "./Label";
@@ -146,7 +147,7 @@ export function Answer({ card }: { card: Card }) {
 export function Art({ card }: { card: Card }) {
   const p = pictures[card.id]!;
   return (
-    <div class="art" data-grow="">
+    <div class="art" data-grow="" data-give="110">
       <div class="frame">
         <Plate id={card.id} alt={`${card.term}, picked out on the body`} eager />
         {p.at && (
@@ -174,7 +175,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
     if (pictures[card.id]) new Image().src = plateUrl(pictures[card.id]!.f);
     flip(face.current, () => {
       setShown(true);
-      scrollTo(0, 0);
+      scrollTop();
     });
   };
   const rate = (knew: boolean) => () => {
@@ -262,7 +263,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
                 {step.right ? "Correct" : byTerm ? "Not quite" : `Not quite. The answer is ${lower(card.term)}.`}
               </h2>
               <p>{card.explanation}</p>
-              {pictures[card.id] && <Plate id={card.id} class="told" alt={`${card.term}, picked out on the body`} eager />}
+              {pictures[card.id] && <Plate id={card.id} class="told" alt={`${card.term}, picked out on the body`} eager give={180} />}
               {!step.right && cardById.has(picked) && (
                 <p class="other">
                   <b>{cardById.get(picked)!.term}:</b> {lower(cardById.get(picked)!.definition)}.

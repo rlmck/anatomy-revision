@@ -100,3 +100,19 @@ The atlas gives each joint's type. It says nothing for these three, because the 
 - **Thumb knuckle (first metacarpophalangeal joint):** a hinge, or condyloid.
 - **Sacroiliac joint:** synovial, or part synovial and part fibrous.
 - **Calcaneocuboid joint:** a saddle joint, or condyloid.
+
+## Conditions
+
+- **How fast to refer.** Most of the sources are American. "A&E", "999", "the same day" and "refer urgently" are a clinical reader's judgement of UK practice, so check them with a lecturer first.
+- **X-rays for knee osteoarthritis.** StatPearls says one is needed. NICE's criteria need only age, pain and short morning stiffness, so the app says it isn't needed when the story fits.
+- **When back pain stops being acute.** Guidelines use 4, 6 or 12 weeks. They agree on 12 weeks for chronic.
+- **ACL: surgery or rehab first.** One trial found similar results in new injuries, and a UK trial found surgery better in older ones that still gave way. The app gives both.
+- **ACL and MRI.** StatPearls gives figures for its accuracy that don't agree with each other, so they're left out.
+- **Rotator cuff pain and supervised exercise.** A large UK trial found one advice session as good as six supervised ones. A smaller Swedish trial found a specific programme better than general exercise. Both are shown.
+- **Tennis elbow and Achilles tendinopathy** have no agreed grades, so the app describes them instead.
+
+## Fascia
+
+- **What counts as fascia.** Some sources call the epimysium and aponeuroses deep fascia, and some keep them separate.
+- **Myofascial release.** One review found it eases long-term low back pain, from only eight trials.
+- **Which toe or ankle movement tightens the plantar fascia.** One StatPearls page says bending the ankle up. Two say bending the toes up, which the card uses.

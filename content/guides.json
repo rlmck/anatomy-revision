@@ -196,6 +196,36 @@
     {"a":"msk:synovial-fluid","b":"msk:bursa","t":"Synovial fluid is the liquid in a joint. A bursa is a small sac of fluid between moving structures."}
   ]
 },
+"fascia": {
+  "big": [
+    {"t":"Fascia is the wrapping. It holds muscles together, keeps them apart, and gives them something to pull on.","from":["msk:fascia","msk:deep-fascia","msk:thoracolumbar-fascia"]},
+    {"t":"Is it worth your time? Yes. It explains compartment syndrome, heel pain and how the arch of the foot works. How well it can be treated by hand is far less certain.","from":["msk:compartment-syndrome","msk:windlass-mechanism","msk:plantar-fascia","msk:myofascial-release"]}
+  ],
+  "figure": "fascia",
+  "groups": [
+    {"name":"From the skin inwards","t":"Three layers, each tighter round the muscle than the last.","from":["msk:superficial-fascia","msk:deep-fascia","msk:epimysium"],"cards":["msk:superficial-fascia","msk:deep-fascia","msk:epimysium"]},
+    {"name":"What it makes","t":"Walls that divide a limb, straps that hold tendons down, and sheets that attach muscles.","from":["msk:fascial-compartment","msk:retinaculum","msk:aponeurosis"],"cards":["msk:fascial-compartment","msk:retinaculum","msk:aponeurosis"]},
+    {"name":"Two big sheets","t":"Muscles pull on both of them.","from":["msk:fascia-lata","msk:thoracolumbar-fascia"],"cards":["msk:fascia-lata","msk:thoracolumbar-fascia"]},
+    {"name":"In the clinic","t":"One is an emergency, one comes on slowly, one is how the foot should work, and one is a treatment.","from":["msk:compartment-syndrome","msk:dupuytrens-contracture","msk:windlass-mechanism","msk:myofascial-release"],"cards":["msk:compartment-syndrome","msk:dupuytrens-contracture","msk:windlass-mechanism","msk:myofascial-release"]}
+  ],
+  "together": { "name": "Through the leg, layer by layer", "steps": [
+    {"h":"Under the skin","t":"Superficial fascia is loose and fatty, and it can stretch and spring back.","from":["msk:superficial-fascia"],"fig":"fascia:0"},
+    {"h":"The sleeve","t":"Deep fascia goes round all the muscles, and sends walls in to the bones.","from":["msk:deep-fascia","msk:fascial-compartment"],"fig":"fascia:1"},
+    {"h":"Four spaces","t":"The walls and bones make four compartments.","from":["msk:fascial-compartment"],"fig":"fascia:2"},
+    {"h":"Each muscle","t":"Every muscle has a thin sheath of its own.","from":["msk:epimysium"],"fig":"fascia:3"},
+    {"h":"No room to swell","t":"If one space swells, the pressure rises and too little blood gets in.","from":["msk:compartment-syndrome"],"fig":"fascia:4"}
+  ] },
+  "physio": [
+    {"h":"Pain that doesn't fit","t":"Pain far worse than the injury, and worse when you stretch the muscle, could be compartment syndrome. Send them to hospital at once.","from":["msk:compartment-syndrome"]},
+    {"h":"Pushing off","t":"As the heel lifts, the toes bend up. That tightens the plantar fascia and raises the arch.","from":["msk:windlass-mechanism","msk:plantar-fascia"]},
+    {"h":"Fingers that won't straighten","t":"Cords in the palm can hold the ring and little fingers bent.","from":["msk:dupuytrens-contracture"]},
+    {"h":"Can you release it?","t":"Myofascial release may ease long-term back pain. There have been few good trials, so be careful what you promise.","from":["msk:myofascial-release"]}
+  ],
+  "mix": [
+    {"a":"msk:superficial-fascia","b":"msk:deep-fascia","t":"Superficial fascia is loose, fatty and just under the skin. Deep fascia is tough and wraps the muscles."},
+    {"a":"msk:epimysium","b":"msk:aponeurosis","t":"Epimysium wraps a muscle. An aponeurosis attaches one."}
+  ]
+},
 "musclefunc": {
   "big": [
     {"t":"Moving a joint is a team job.","from":["msk:agonist","msk:antagonist","msk:synergist"]},

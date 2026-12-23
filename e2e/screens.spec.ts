@@ -16,7 +16,8 @@ async function look(page: Page, name: string, project: string, theme: string) {
 
   const problems = await page.evaluate(() => {
     const out: string[] = [];
-    const wide = document.documentElement.scrollWidth - innerWidth;
+    const app = document.getElementById("app")!;
+    const wide = app.scrollWidth - app.clientWidth;
     if (wide > 0) out.push(`scrolls sideways by ${wide}px`);
     const phone = innerWidth < 900;
     for (const el of document.querySelectorAll<HTMLElement>("button, nav a, label:has(input), h1, h2, p, td, li, .count")) {
@@ -118,11 +119,11 @@ for (const theme of ["light", "dark"] as const)
       await open(page, STAGE_1_LATER);
       await go("Progress");
       await shot("20-progress-part-filled");
-      await page.locator(".detail").evaluate((e) => scrollTo(0, innerWidth < 900 ? e.getBoundingClientRect().top + scrollY - 10 : 0));
+      await page.locator(".detail").evaluate((e) => innerWidth < 900 && document.getElementById("app")!.scrollBy(0, e.getBoundingClientRect().top - 10));
       await shot("21-progress-strength");
-      await page.getByRole("heading", { name: "Missed most" }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 10));
+      await page.getByRole("heading", { name: "Missed most" }).evaluate((e) => document.getElementById("app")!.scrollBy(0, e.getBoundingClientRect().top - 80));
       await shot("22-progress-missed-most");
-      await page.getByRole("heading", { name: "Move your progress" }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 10));
+      await page.getByRole("heading", { name: "Move your progress" }).evaluate((e) => document.getElementById("app")!.scrollBy(0, e.getBoundingClientRect().top - 80));
       await shot("23-progress-move");
       await go("Practise");
       await shot("24-practise");
@@ -137,7 +138,7 @@ for (const theme of ["light", "dark"] as const)
       await shot("27-round-results");
       await page.clock.setSystemTime(STAGE_1_LATER + 600_000);
       await importOld(page, progressFile(cards, STAGE_1_LATER, { last: STAGE_1_LATER + 540_000 }));
-      await page.evaluate(() => scrollTo(0, 0));
+      await page.evaluate(() => document.getElementById("app")!.scrollTo(0, 0));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^All \d+ core cards learnt$/);
       await shot("28-progress-finished");
       await go("Today");
@@ -173,7 +174,7 @@ for (const theme of ["light", "dark"] as const)
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
         await shot(`41-guide-${id}`);
         for (const [part, heading] of [["together", "How they work together"], ["mix", "Easily mixed up"]] as const) {
-          await page.getByRole("heading", { name: heading }).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 70));
+          await page.getByRole("heading", { name: heading }).evaluate((e) => document.getElementById("app")!.scrollBy(0, e.getBoundingClientRect().top - 80));
           await page.waitForTimeout(150);
           await shot(`42-guide-${id}-${part}`);
         }
@@ -226,6 +227,25 @@ for (const theme of ["light", "dark"] as const)
       }
       await expect(page.locator(".chain")).toBeVisible();
       await shot(`61-case-${k + 1}-end`);
+    });
+
+    test("conditions", async ({ page }, info) => {
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.goto("./#/conditions");
+      await expect(page.locator(".covers")).toBeVisible();
+      await shot("65-conditions");
+      const ids = await page.locator(".cover").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+      for (const [i, id] of ids.entries()) {
+        await page.goto(`./${id}`);
+        await expect(page.locator(".tabs")).toBeVisible();
+        for (const [n, name] of ["signs", "tests", "grade", "treat", "rehab"].entries()) {
+          await page.locator(".tabs button").nth(n).click();
+          await expect(page.locator(".tabs button").nth(n)).toHaveAttribute("aria-pressed", "true");
+          await shot(`66-condition-${i + 1}-${n + 1}-${name}`);
+        }
+      }
     });
 
     test("games and Quiz me", async ({ page }, info) => {
@@ -342,11 +362,12 @@ for (const theme of ["light", "dark"] as const)
         const spill = await page.evaluate(() => {
           const h = document.querySelector("h1")!.getBoundingClientRect();
           const footer = document.querySelector("footer")!.getBoundingClientRect();
-          scrollTo(0, 1e6);
+          const app = document.getElementById("app")!;
+          app.scrollTo(0, 1e6);
           const last = [...document.querySelectorAll("article > *")].at(-1)!.getBoundingClientRect();
           const f2 = document.querySelector("footer")!.getBoundingClientRect();
-          scrollTo(0, 0);
-          return { right: h.right > innerWidth - 16, sideways: document.documentElement.scrollWidth > innerWidth, hidden: last.bottom > f2.top + 1, footer: footer.bottom > innerHeight + 1 };
+          app.scrollTo(0, 0);
+          return { right: h.right > innerWidth - 16, sideways: app.scrollWidth > app.clientWidth, hidden: last.bottom > f2.top + 1, footer: footer.bottom > innerHeight + 1 };
         });
         expect.soft(spill, await page.locator("h1").innerText()).toEqual({ right: false, sideways: false, hidden: false, footer: false });
         await page.keyboard.press("2");

@@ -621,7 +621,81 @@ function Gas({ at }: { at?: number }) {
   );
 }
 
-const FIGURES: Record<string, Drawing> = { movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+/* ---------- fascia ---------- */
+
+const WRAPS = [
+  ["msk:superficial-fascia", "skin"],
+  ["msk:deep-fascia", "sleeve"],
+  ["msk:fascial-compartment", "rooms"],
+  ["msk:epimysium", "sheath"],
+  ["msk:compartment-syndrome", "swell"],
+] as const;
+const ROOMS = {
+  front: "M150 52 L168 130 L230 160 L250 154 L330 33 V20 H140 Z",
+  outer: "M250 160 L330 39 H350 V270 L259 182 Z",
+  deep: "M82 106 C110 140 140 142 166 138 L229 167 L234 182 C176 204 104 180 82 106 Z",
+  back: "M76 104 C98 184 172 212 236 187 L254 184 L350 278 V340 H0 V60 Z",
+};
+const BELLIES = [
+  "M168 62 C196 52 214 74 210 104 C208 130 186 132 176 120 C168 104 160 74 168 62 Z",
+  "M222 64 C250 66 272 88 266 104 C258 126 246 148 230 148 C212 142 220 120 220 104 C222 88 214 72 222 64 Z",
+  "M290 122 C304 136 306 172 298 202 C290 204 270 184 268 170 C268 150 280 126 290 122 Z",
+  "M106 132 C126 148 150 150 154 158 C156 174 146 178 134 174 C118 168 102 146 106 132 Z",
+  "M166 148 C184 146 220 164 224 172 C222 184 190 190 176 188 C162 184 156 154 166 148 Z",
+  "M84 148 C104 184 150 210 206 206 C240 204 262 192 280 224 C262 246 180 248 136 234 C100 222 74 176 84 148 Z",
+  "M74 208 C94 232 128 242 168 248 C176 262 172 282 158 284 C120 280 82 246 74 208 Z",
+  "M182 250 C214 252 250 246 280 232 C274 256 226 286 186 284 C174 278 174 256 182 250 Z",
+];
+/** The lower leg cut across, so each wrapping can be seen round what it wraps. */
+function Wrappings({ at }: { at?: number }) {
+  const [id, setId] = useState<(typeof WRAPS)[number][0]>("msk:superficial-fascia");
+  const what = at === undefined ? WRAPS.find((w) => w[0] === id)![1] : WRAPS[at]![1];
+  const c = (...x: string[]) => on(x.includes(what));
+  return (
+    <>
+      {at === undefined && <h2>The lower leg, cut across</h2>}
+      <svg viewBox="0 0 360 332" role="img" aria-label="The lower leg cut across, showing skin, a layer of fat, and a tough sleeve. Walls run in from the sleeve to the two bones and make four spaces with muscles in them.">
+        <ellipse class="hide" cx="180" cy="168" rx="164" ry="152" />
+        <ellipse class={`fat ${c("skin")}`} cx="180" cy="168" rx="159" ry="147" />
+        <ellipse class="inside" cx="180" cy="168" rx="134" ry="124" />
+        <clipPath id={`leg-${at ?? "all"}`}>
+          <ellipse cx="180" cy="168" rx="134" ry="124" />
+        </clipPath>
+        <g clip-path={`url(#leg-${at ?? "all"})`}>
+        {Object.entries(ROOMS).map(([k, d]) => (
+          <path key={k} class={`room ${k} ${c("rooms", ...(k === "front" ? ["swell"] : []))} ${what === "swell" && k === "front" ? "tight" : ""}`} d={d} />
+        ))}
+        </g>
+        {BELLIES.map((d, i) => (
+          <path key={i} class={`meat ${what === "swell" ? (i < 2 ? "sore" : "off") : ""} ${what === "sheath" ? "wrapped" : ""}`} d={d} />
+        ))}
+        <path class={`wall ${c("sleeve", "rooms")}`} d="M168 134 L229 164 M254 154 L289 98 M258 184 L299 225 M80 104 C100 182 174 208 234 185" />
+        <ellipse class={`sleeve ${c("sleeve", "rooms")}`} cx="180" cy="168" rx="134" ry="124" />
+        <path class="bony" d="M150 50 C158 84 160 112 170 134 C146 144 104 136 78 96 C96 74 124 56 150 50 Z" />
+        <circle class="bony" cx="245" cy="170" r="17" />
+        <Words x={8} y={16}>
+          Front
+        </Words>
+        <Words x={352} y={16} end>
+          Outer side
+        </Words>
+        <Words x={8} y={328}>
+          Back
+        </Words>
+      </svg>
+      {at === undefined && (
+        <>
+          <p class="says" aria-live="polite">
+            <b>{cardById.get(id)!.term}.</b> {cardById.get(id)!.definition}.
+          </p>
+          <Chips label="Wrapping" all={WRAPS.slice(0, 4).map((x) => [x[0], cardById.get(x[0])!.term] as const)} value={id} pick={setId} />
+        </>
+      )}
+    </>
+  );
+}
+
+const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
 export const figureNames = Object.keys(FIGURES);
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {

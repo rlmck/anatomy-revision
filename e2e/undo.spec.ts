@@ -46,8 +46,11 @@ for (const how of ["touch", "keyboard"] as const)
 test("an answer to a quiz question or a case can be taken back before and after moving on", async ({ page }) => {
   await open(page);
   await importOld(page, progressFile(cards.slice(0, 40), EVENING));
+  // Going to an address returns before the screen has changed, and a key pressed in that gap belongs to the old one.
   await page.goto("./#/practise");
+  await expect(h1(page)).toHaveText("Practise");
   await page.keyboard.press("q");
+  await expect(page.locator(".quiz")).toBeVisible();
   const all = async () => byId((await stored(page)).cards);
   const before = await all();
   const q = await h1(page).textContent();
@@ -64,6 +67,7 @@ test("an answer to a quiz question or a case can be taken back before and after 
   await expect.poll(all).toEqual(before);
 
   await page.goto("./#/cases");
+  await expect(h1(page)).toHaveText("Patient cases");
   await page.keyboard.press("Enter");
   const press = presser(page, "keyboard", false);
   await decide(page, press);

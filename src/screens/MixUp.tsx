@@ -23,7 +23,7 @@ export function MixUpScreen({ app, step }: { app: App; step: Step }) {
   const drawn = !!pictures[a.id] && !!pictures[b.id];
 
   const beside = (
-    <div class={`beside ${drawn ? "drawn" : ""}`}>
+    <div class={`beside ${drawn ? "drawn" : ""}`} data-give={drawn ? 80 : undefined}>
       {[a, b].map((c) => (
         <section key={c.id} class={picked ? (c === right ? "is-right" : "is-other") : ""}>
           {drawn && <Plate id={c.id} alt={`${c.term}, picked out on the body`} eager />}

@@ -1,6 +1,6 @@
 # Changes to the cards
 
-Each of the 341 live cards was checked against its source by one reader and then again by a second. 221 were reworded or corrected and 120 kept their original wording. Card ids haven't changed.
+Each of the first 341 live cards was checked against its source by one reader and then again by a second. 221 were reworded or corrected and 120 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
 313 are core cards and 28 are extras.
 

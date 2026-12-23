@@ -67,7 +67,7 @@
 .panel .from button { padding: 11px 0; margin: -11px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .panel .off { margin-top: 10px; }
 .panel .off h2 { font-size: 18px; }
-.panel .off ul { display: flex; gap: 8px; margin: 6px calc(-1 * var(--side)) 0; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; list-style: none; }
+.panel .off ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
 .panel .off .chip { white-space: nowrap; font-size: 15px; padding: 0 13px; }
 .parts { display: none; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -125,7 +125,6 @@ button.row[aria-pressed="true"]::after { transform: rotate(135deg); }
   .stage .back { left: 48px; top: 14px; }
   .tools { left: 106px; right: auto; top: 14px; padding: 0; }
   .panel .off h2 { font-size: 21px; }
-  .panel .off ul { flex-wrap: wrap; margin-inline: 0; padding: 0; }
   .panel .off .chip { white-space: normal; }
   .parts { display: block; margin-top: 18px; }
   .parts h2 { font-size: 21px; }

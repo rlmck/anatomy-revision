@@ -6,13 +6,16 @@ import "./style.css";
 import "./atlas.css";
 import "./map.css";
 import "./guide.css";
+import "./conditions.css";
 import "./figure.css";
 import "./session.css";
 import "./play.css";
 import "./motion.css";
+import { startShell } from "./shell";
 import { keepUpdated } from "./update";
 
 const app = new App(await Store.open());
 await app.start();
+startShell();
 render(<Root app={app} />, document.getElementById("app")!);
 keepUpdated();

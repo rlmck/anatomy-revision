@@ -136,3 +136,21 @@
   .guide .figure h2 { text-align: center; } .guide .figure .picks-row { justify-content: center; } .guide .figure .says { text-align: center; min-height: 2.8em; }
 }
 @media (prefers-reduced-motion: reduce) { .drawing .pulse { display: none; } }
+
+/* the leg cut across, to show what wraps what */
+.fascia svg { max-width: 440px; }
+/* Five steps are taller than a phone, so the drawing stays in view while they're tapped. */
+@media (max-width: 899px) {
+  .stepper .frame:has(.fascia) { position: sticky; top: env(safe-area-inset-top); z-index: 1; padding-bottom: 6px; background: var(--paper); }
+  .stepper .fascia svg { max-width: 262px; }
+  .stepper .fascia text { font-size: 19px; }
+}
+.fascia .hide { fill: #d9a58c; } .fascia .fat { fill: var(--fat); } .fascia .fat.off { opacity: 0.55; } .fascia .fat.on { fill: #f0c85a; }
+.fascia .inside { fill: var(--sheet); }
+.fascia .room { fill: var(--pinkish); opacity: 0.3; } .fascia .room.front.on { fill: #e58a3c; opacity: 0.85; } .fascia .room.outer.on { fill: #4fa58c; opacity: 0.85; } .fascia .room.deep.on { fill: #b3a02c; opacity: 0.85; } .fascia .room.back.on { fill: #5a8fd0; opacity: 0.85; } .fascia .room.front.tight { fill: var(--sway); }
+.fascia .meat { fill: var(--sway); opacity: 0.62; } .fascia .meat.off { opacity: 0.25; }
+.fascia .meat.wrapped { opacity: 1; stroke: var(--ink); stroke-width: 3.5; }
+.fascia .meat.sore { opacity: 1; fill: #8d2417; transform-box: fill-box; transform-origin: center; animation: swell 1.6s ease-in-out infinite alternate; }
+@keyframes swell { from { transform: scale(0.96); } to { transform: scale(1.12); } }
+.fascia .wall, .fascia .sleeve { fill: none; stroke: var(--clay-line); stroke-width: 3; } .fascia .wall.on, .fascia .sleeve.on { stroke: var(--ink); stroke-width: 5; opacity: 1; } .fascia .wall.off, .fascia .sleeve.off { opacity: 0.6; }
+.fascia .bony { fill: var(--clay); stroke: var(--clay-line); stroke-width: 1.5; }

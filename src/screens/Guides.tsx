@@ -13,6 +13,7 @@ import { pictures, Plate } from "../Plate";
 import { EVERYTHING } from "../practice";
 import { strengths } from "../progress";
 import { CardSheet, Level } from "./CardSheet";
+import { ConditionLinks } from "./Conditions";
 import { Page } from "./Root";
 import { lower } from "./Session";
 
@@ -239,6 +240,8 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
             ))}
           </dl>
         </section>
+
+        <ConditionLinks app={app} topic={topic.id} />
 
         <section class="mix">
           <h2>Easily mixed up</h2>

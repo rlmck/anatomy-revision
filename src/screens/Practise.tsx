@@ -62,7 +62,7 @@ export function Practise({ app }: { app: App }) {
             </button>
           </p>
         )}
-        <div class="ways">
+        <div class="ways" data-give="46">
           {WAYS.map(([screen, name, pic, key]) => (
             <button type="button" key={screen} onClick={() => open(screen)}>
               <Plate id={pic} alt="" eager grow />
@@ -118,7 +118,7 @@ export function Practise({ app }: { app: App }) {
               )}
             </>
           ) : (
-            <p class="lede">All {topics.length} are included. Choose a subject to pick between them.</p>
+            <p class="lede">All {topics.length}. Choose a subject to pick some.</p>
           )}
         </fieldset>
         <div class="go two">

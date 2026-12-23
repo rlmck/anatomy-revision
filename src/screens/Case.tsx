@@ -1,13 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
+import { conditions } from "../conditions";
 import { cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Cross, Tick } from "../icons";
+import { Cross, Next, Tick } from "../icons";
 import { names } from "../label";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
 import { type Case, type CaseStep, setOf } from "../play";
 import type { Step } from "../session";
+import { scrollTop } from "../shell";
 import { nameOf } from "./Label";
 import { lower, sourceName } from "./Session";
 import { NumbersButton, Spot, useSpots } from "./Spot";
@@ -61,7 +63,7 @@ function Ask({ app, c, s, at, step }: { app: App; c: Case; s: CaseStep; at: numb
   const pic = answered ? (s.pic ?? c.pic) : c.pic;
   return (
     <main class={`case ${answered ? "answered" : ""} ${s.tap ? "by-tap" : ""} ${at === 0 ? "opening" : ""}`}>
-      <div class="look">
+      <div class="look" data-give={s.tap ? undefined : 110}>
         {s.tap ? (
           <Spot scene={s.tap.scene} id={s.tap.id} tap picked={picked} right={right} spots={spots} pick={tap} />
         ) : answered && s.move ? (
@@ -128,8 +130,10 @@ function Summary({ app, c, step }: { app: App; c: Case; step: Step }) {
   const alone = app.screen === "round";
   const another = () => app.playCase();
   useKeys({ Enter: next, " ": next, m: alone ? another : undefined });
-  useEffect(() => scrollTo(0, 0), []);
+  useEffect(() => scrollTop(), []);
   const right = step.marks!.filter((m) => m.right).length;
+  // Only in a round of its own, as leaving an evening session halfway would be a surprise.
+  const about = alone ? conditions.find((x) => x.case === c.id) : undefined;
   const sources = [...new Set([...c.steps, c.end].flatMap((s) => s.src ?? []))];
   return (
     <main class="case answered summing-up">
@@ -158,6 +162,12 @@ function Summary({ app, c, step }: { app: App; c: Case; step: Step }) {
           {right === c.steps.length ? "You got every step." : `You got ${right} of ${c.steps.length} steps.`}
           {right < c.steps.length && " Any missed card you've already met will come back sooner."}
         </p>
+        {about && (
+          <button type="button" class="chip about" onClick={() => app.readAbout(about.id)}>
+            Read about it: {about.name}
+            <Next />
+          </button>
+        )}
         {sources.length > 0 && (
           <p class="source">
             Also checked against{" "}

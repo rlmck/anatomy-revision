@@ -77,6 +77,7 @@ export interface Viva extends Sourced {
 }
 
 export const cases = casesJson as Case[];
+export const caseById = new Map(cases.map((c) => [c.id, c]));
 export const { pairs, sorts, orders } = gamesJson as unknown as { pairs: Pairs[]; sorts: Sort[]; orders: Order[] };
 export const vivas = vivaJson as Viva[];
 

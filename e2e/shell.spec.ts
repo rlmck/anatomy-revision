@@ -1,0 +1,106 @@
+import { expect, type Page } from "@playwright/test";
+import { open, test } from "./helpers";
+
+/** It should feel like an app: nothing scrolls that needn't, the bars never move, and it can't be pulled, pinched or pushed sideways. */
+const box = (page: Page) =>
+  page.evaluate(() => {
+    const app = document.getElementById("app")!;
+    const doc = document.scrollingElement!;
+    return { down: app.scrollHeight - app.clientHeight, across: app.scrollWidth - app.clientWidth, page: [doc.scrollHeight - innerHeight, doc.scrollWidth - innerWidth], nav: document.querySelector("nav")?.getBoundingClientRect().y ?? null };
+  });
+
+const ROUTES = ["", "practise", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "games", "progress", "about"];
+/** With this much of the screen left once Android has drawn its own bars, these have to fit. */
+const FIT = ["", "practise", "viva", "atlas"];
+
+test("the page never scrolls, the bars stay still, and short screens don't scroll at all", async ({ page, hasTouch }) => {
+  if (hasTouch) await page.setViewportSize({ width: 412, height: 842 });
+  await open(page);
+  for (const route of ROUTES) {
+    await page.goto(`./#/${route}`);
+    await expect(page.locator("nav a[aria-current], .top a[aria-current]").first()).toBeVisible();
+    await page.waitForTimeout(150);
+    const at = await box(page);
+    expect.soft([at.across, ...at.page], `${route}: sideways, or the page itself`).toEqual([0, 0, 0]);
+    if (FIT.includes(route)) expect.soft(at.down, `${route} has to fit`).toBe(0);
+    // A screen that scrolls by a few pixels has nothing worth scrolling to.
+    if (at.down) expect.soft(at.down, `${route} scrolls for no reason`).toBeGreaterThan(40);
+    await page.evaluate(() => (document.getElementById("app")!.scrollTo(0, 1e6), scrollTo(99, 1e6)));
+    expect.soft((await box(page)).nav, `${route}: the bar moved`).toBe(at.nav);
+    expect.soft(await page.evaluate(() => scrollX + scrollY), route).toBe(0);
+  }
+});
+
+test("rows of cards wrap, so nothing is hidden off to the side", async ({ page }) => {
+  await open(page);
+  for (const route of ["guide/shoulder", "guide/brain"]) {
+    await page.goto(`./#/${route}`);
+    await expect(page.locator(".tiles").first()).toBeVisible();
+    expect(await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1).length)).toBe(0);
+  }
+});
+
+test("a pinch zooms the 3D body and nothing else, and there's nothing to pull down", async ({ page, browserName, hasTouch }) => {
+  test.skip(browserName === "webkit", "Playwright can only pinch in Chromium");
+  await open(page);
+  const cdp = await page.context().newCDPSession(page);
+  const { width, height } = page.viewportSize()!;
+  /** Two fingers moving apart in the middle of the screen, as a real hand sends them. */
+  const pinch = async () => {
+    const at = (d: number) => [{ x: width / 2 - d, y: height / 2, id: 0 }, { x: width / 2 + d, y: height / 2, id: 1 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(30) });
+    for (let d = 40; d <= 150; d += 10) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(d) });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(200);
+  };
+  const scale = () => page.evaluate(() => visualViewport!.scale);
+  await pinch();
+  expect(await scale()).toBe(1);
+  // Nothing past the top of the page for a pull to reach.
+  expect(await page.evaluate(() => [document.documentElement, document.getElementById("app")!].map((e) => getComputedStyle(e).overscrollBehaviorY))).toEqual(["none", "none"]);
+  // A trackpad's pinch is a wheel with Ctrl held by the browser, not by a finger on the key.
+  const stopped = (selector: string) => page.locator(selector).first().evaluate((e) => !e.dispatchEvent(new WheelEvent("wheel", { ctrlKey: true, deltaY: -40, bubbles: true, cancelable: true })));
+  expect(await stopped("h1")).toBe(true);
+  // The same pinch does zoom once the rule against it is lifted, so this is really testing something.
+  if (hasTouch) {
+    await page.addStyleTag({ content: "html { touch-action: auto !important; }" });
+    await page.waitForTimeout(300);
+    await pinch();
+    expect(await scale()).toBeGreaterThan(1.2);
+  }
+});
+
+test("going back finds the same place in a list", async ({ page }) => {
+  await open(page);
+  await page.getByRole("link", { name: "Guides" }).click();
+  await page.locator(".cover").nth(14).click();
+  await expect(page.locator(".page.guide h1")).toBeVisible();
+  expect(await page.evaluate(() => document.getElementById("app")!.scrollTop)).toBe(0);
+  await page.goBack();
+  await expect(page.locator(".covers").first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.getElementById("app")!.scrollTop)).toBeGreaterThan(300);
+});
+
+test("the strip Android draws under the tabs is their colour, in both themes", async ({ page, baseURL }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page);
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", theme === "dark" ? /manifest-dark/ : /manifest\.web/);
+    for (const route of ["", "guide/shoulder", "guide/gas"]) {
+      await page.goto(`./#/${route}`);
+      const [href, bar] = await page.evaluate(() => {
+        const c = document.createElement("canvas").getContext("2d")!;
+        c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bar");
+        return [document.querySelector<HTMLLinkElement>('link[rel="manifest"]')!.href, c.fillStyle];
+      });
+      const m = (await (await page.request.get(href)).json()) as { theme_color: string; start_url: string };
+      expect(m.theme_color, `${theme} ${route}`).toBe(bar);
+      // The same app either way, or Chrome would take it for another one.
+      expect(new URL(m.start_url, href).href).toBe(baseURL);
+    }
+  }
+});

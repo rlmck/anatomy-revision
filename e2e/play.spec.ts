@@ -171,6 +171,7 @@ for (const how of ["touch", "keyboard"] as const)
       const lift = () => (how === "keyboard" ? page.keyboard.press("Space") : hit(button("Lift the cover")));
       await lift();
       for (const secret of [...it.points, it.why.q, it.why.a]) await expect(page.locator(".sheet")).toContainText(secret);
+      await expect(page.getByRole("button", { name: "Got it" })).toBeInViewport({ ratio: 1 });
       if (n === 1) {
         // Dropped again in one go.
         await (how === "keyboard" ? page.keyboard.press("Space") : hit(page.getByRole("button", { name: "Cover it" })));

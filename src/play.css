@@ -302,7 +302,8 @@
   .sheet .again { display: none; }
   .points button { font-size: 21px; }
   .why .ask { font-size: 23px; }
-  .viva footer { position: static; grid-column: 2; margin: 0; padding: 0; background: none; }
+  .viva footer { position: sticky; bottom: 16px; grid-column: 2; margin: 0; padding: 0; background: none; }
+  .sheet > .pic { height: min(230px, 24vh); }
 
   .ways, .practise .own { grid-column: 1; }
   .ways .pic { height: 104px; }

@@ -4,20 +4,17 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 
 ## Unfinished
 
-1. **Labels in the atlas don't match what's switched on.** With nerves on, it names bones such as the tibia. Nerves should name nerves, blood vessels should name blood vessels, and a tap should choose them first. From the learner.
-2. **Parts left behind when a joint moves.** Seen when the arm is raised to the side. Check every movement, in the atlas and the guides, for visual mistakes. From the owner.
-3. **Branches of nerves and blood vessels need their own names.** They're drawn as one with the nerve or vessel they come from, and many aren't drawn at all. From the learner.
-4. **Muscles and bones as choices in the atlas,** beside nerves and blood vessels. From the learner.
-5. **Joints named in the atlas.** From the learner.
-6. **The rest of real use on the learner's phone and laptop.** The first feedback came back on 23 December and is items 1 to 5. Still to check: installing, aeroplane mode, the status bar in dark mode, Safari, and how long a session really takes. Fix what comes back first.
-7. **First save for offline is slow.** About 75 seconds on the live site for 408 files, fetched one at a time. Until it finishes, the app won't work offline.
-8. **More cases:** 16 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 6, neuro and cardio 5 each.
-9. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
-10. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
-11. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
-12. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
-13. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
-14. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
+1. **Muscles and bones as choices in the atlas,** beside nerves and blood vessels. From the learner.
+2. **Joints named in the atlas.** From the learner.
+3. **The rest of real use on the learner's phone and laptop.** The first feedback came back on 23 December and is items 1 and 2 and what was fixed that day. Still to check: installing, aeroplane mode, the status bar in dark mode, Safari, and how long a session really takes. Fix what comes back first.
+4. **First save for offline is slow.** About 75 seconds on the live site for 408 files, fetched one at a time. Until it finishes, the app won't work offline.
+5. **More cases:** 16 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 6, neuro and cardio 5 each.
+6. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
+7. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
+8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
+9. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
+10. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
+11. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
 
 ## Gaps in core topics
 
@@ -42,7 +39,8 @@ Not counted as gaps: the waiting topics on types of bone, bone structure, blood,
 - **Safari can clear a website's saved data** after about a week without a visit. On a Mac, use Chrome or add the site to the Dock, and export progress now and then.
 - **Not tested with a screen reader.** Only automated accessibility checks and keyboard use have been.
 - **The last small wording edits to the 10 newest cases** weren't read a third time, and not every recording of those cases was watched.
-- **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, bursae, or anything inside the eye or ear. Those cards show words.
+- **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, lateral or medial cord of the brachial plexus, anterior interosseous artery, bursae, or anything inside the eye or ear. Those cards show words.
+- **The 131 newly named nerve and vessel parts** had their relationships read twice, but where each one sits was only checked by its position in the model, not against a labelled plate one by one.
 - **The model's joint capsule and the ligament at the front of the ankle (ATFL)** look rough close up. The rotator cuff picture from behind hides subscapularis.
 
 ## Parked ideas

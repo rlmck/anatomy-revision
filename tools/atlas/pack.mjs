@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { MeshoptEncoder } from "meshoptimizer";
+import { BRANCHES } from "./branches.mjs";
 
 const [partsFile, raw, listFile] = process.argv.slice(2);
 const OUT = "public/atlas";
@@ -14,7 +15,13 @@ mkdirSync(OUT, { recursive: true });
 
 /** The mass over the sacrum in this mesh is multifidus, by comparison with a labelled plate. */
 const NAMES = { "s:rotatores": "Multifidus and rotatores" };
-const list = [...new Map(structures.map((s) => [s.id, s])).values()].map((s) => ({ id: s.id, name: NAMES[s.id] ?? s.name, kind: s.kind, layer: s.layer, packs: structures.filter((x) => x.id === s.id).map((x) => x.pack) }));
+const found = [...new Map(structures.map((s) => [s.id, s])).values()].map((s) => ({ id: s.id, name: NAMES[s.id] ?? s.name, kind: s.kind, layer: s.layer, packs: structures.filter((x) => x.id === s.id).map((x) => x.pack) }));
+// The packs name a structure by its place in this list, so each one keeps its place and a new one takes a gap or goes last.
+// Otherwise one new nerve would change every file, and phones would download the whole body again.
+const before = JSON.parse(readFileSync("src/atlas/structures.json", "utf8")).structures.map((s) => s.id);
+const fresh = found.filter((s) => !before.includes(s.id));
+const list = [...before.map((id) => found.find((s) => s.id === id) ?? fresh.shift()), ...fresh].filter(Boolean);
+for (const { how, from, whole, id } of BRANCHES) if (from) Object.assign(list.find((s) => s.id === id), { how, from, ...(whole && { whole }) });
 const index = new Map(list.map((s, i) => [s.id, i]));
 const box = new Map(); // structure -> bounds, per pack
 const oct = (x, y, z) => {
@@ -68,6 +75,8 @@ const rigOf = (name) => {
   return RIGS.find(([, re]) => re.test(name))?.[0] ?? 0;
 };
 
+/** What each object is part of now, which can be decided again without building the meshes again. */
+const owner = new Map(structures.flatMap((s) => s.objects.map((o) => [`${s.pack}|${o}`, s.id])));
 const files = {};
 for (const pack of PACKS) {
   const meta = JSON.parse(readFileSync(`${raw}/${pack}.json`, "utf8"));
@@ -78,7 +87,7 @@ for (const pack of PACKS) {
     at += n * 4;
     return a;
   };
-  const pieces = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) })).filter((p) => wanted.has(p.name)).map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
+  const pieces = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) })).filter((p) => wanted.has(p.name)).map((p) => ({ ...p, id: (!p.role && owner.get(`${pack}|${p.name}`)) || p.id })).map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
   // A couple of the model's meshes have one point left far from the rest. Its triangles would be long spikes.
   for (const p of pieces)
     for (let k = 0; k < 3; k++) {
@@ -160,12 +169,12 @@ for (const pack of PACKS) {
   console.log(pack.padEnd(8), `${t0} triangles`.padStart(18), `${(body.length / 1024).toFixed(0)} KB`.padStart(9));
 }
 const r = (x) => +x.toFixed(4);
-for (const s of list)
-  s.at = Object.fromEntries(
-    s.packs.map((p) => {
-      const b = box.get(`${s.id}|${p}`);
-      return [p, [0, 1, 2].map((k) => r((b[k] + b[k + 3]) / 2)).concat(r(Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2))];
-    }),
-  );
+const ball = (b) => [0, 1, 2].map((k) => r((b[k] + b[k + 3]) / 2)).concat(r(Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2));
+const boxesOf = (s) => [...s.packs.map((p) => box.get(`${s.id}|${p}`)), ...list.filter((x) => x.whole && x.from === s.id).flatMap(boxesOf)];
+for (const s of list) {
+  s.at = Object.fromEntries(s.packs.map((p) => [p, ball(box.get(`${s.id}|${p}`))]));
+  // Together with the branches its card covers, for framing them all.
+  if (list.some((x) => x.whole && x.from === s.id)) s.all = ball(boxesOf(s).reduce((a, b) => a.map((v, k) => (k < 3 ? Math.min(v, b[k]) : Math.max(v, b[k])))));
+}
 const marks = JSON.parse(readFileSync(`${raw}/landmarks.json`, "utf8")).map((m) => ({ id: m.id, name: m.name, at: [m.at[0], m.at[2], -m.at[1]], n: [m.normal[0], m.normal[2], -m.normal[1]].map(r) }));
 writeFileSync("src/atlas/structures.json", `{\n"files": ${JSON.stringify(files)},\n"structures": [\n${list.map(({ packs, ...s }) => JSON.stringify(s)).join(",\n")}\n],\n"landmarks": [\n${marks.map((m) => JSON.stringify(m)).join(",\n")}\n]\n}\n`);

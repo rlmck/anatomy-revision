@@ -11,6 +11,13 @@ export interface Structure {
   kind: Kind;
   /** 1 is just under the skin, 3 is against the bone, 4 is bone and joint. */
   layer: 1 | 2 | 3 | 4;
+  /** For a nerve or vessel, the one it comes from (or drains into): B is a branch, C the same one under a new name, D a vein draining. */
+  from?: string;
+  how?: "B" | "C" | "D";
+  /** The card about the one it comes from covers it too. */
+  whole?: boolean;
+  /** Centre and size with the branches its card covers. */
+  all?: [x: number, y: number, z: number, r: number];
   /** Centre and size, in metres, in each file it appears in. */
   at: Partial<Record<Pack, [x: number, y: number, z: number, r: number]>>;
 }

@@ -1,4 +1,4 @@
-import type { MoveName } from "./moves";
+import { type MoveName, RIG } from "./moves";
 import { landmarkById, type Pack, type Structure, structureById, structures } from "./structures";
 
 /** Cards about several structures at once, or about where some meet. Everything listed is drawn together. */
@@ -38,7 +38,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "neuro:brainstem": stem,
   "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "s:hypothalamus", "s:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
   "neuro:peripheral-nervous-system": inPack("nerves"),
-  "neuro:brachial-plexus": ["s:roots-brachial-plexus", "s:trunks-brachial-plexus", "s:divisions-brachial-plexus", "s:cords-brachial-plexus"],
+  "neuro:brachial-plexus": ["s:roots-brachial-plexus", "s:upper-trunk", "s:middle-trunk", "s:lower-trunk", "s:divisions-brachial-plexus", "s:posterior-cord"],
   "neuro:dorsal-root": ["s:spinal-roots-dorsal"],
   "neuro:ventral-root": ["s:spinal-roots-ventral"],
   "neuro:lumbar-plexus": ["neuro:femoral-nerve", "neuro:obturator-nerve", "s:genitofemoral-nerve", "s:ilio-inguinal-nerve", "s:iliohypogastric-nerve", "s:lateral-femoral-cutaneous-nerve"],
@@ -58,11 +58,23 @@ const WITH: Record<string, readonly string[]> = {
   "neuro:parietal-lobe": ["neuro:primary-somatosensory-cortex"],
 };
 
+/** What comes off each nerve and vessel, in the order the model lists it. */
+const OFF = new Map<string, Structure[]>();
+for (const s of structures) if (s.from) OFF.set(s.from, [...(OFF.get(s.from) ?? []), s]);
+export const branchesOf = (id: string): readonly Structure[] => OFF.get(id) ?? [];
+/** A nerve with the branches its card covers. */
+export const withBranches = (s: Structure): Structure[] => [s, ...branchesOf(s.id).filter((b) => b.whole).flatMap(withBranches)];
+
 /** The structures a card or a part is about. Empty if there's nothing to point at. */
 export const partsOf = (id: string): Structure[] => {
   const own = structureById.get(id);
-  return [...(own ? [own] : []), ...(WITH[id] ?? GROUPS[id] ?? []).flatMap((x) => structureById.get(x) ?? [])];
+  return [...new Set([...(own ? [own] : []), ...(WITH[id] ?? GROUPS[id] ?? []).flatMap((x) => structureById.get(x) ?? [])].flatMap(withBranches))];
 };
+/** Nerves, but not the lobes and other parts of the brain. */
+export const isNerve = (s: Structure) => s.kind === "nerve" && (!!s.at.nerves || /-nerve$|spinal-cord/.test(s.id));
+export const isVessel = (s: Structure) => (s.kind === "artery" || s.kind === "vein") && !/atrium|ventricle/.test(s.id);
+/** What the nerve and vessel buttons show, name and pick. */
+export const shownBy = (s: Structure, nerves: boolean, vessels: boolean) => (nerves && isNerve(s)) || (vessels && isVessel(s));
 export const onBody = (id: string) => partsOf(id).length > 0 || landmarkById.has(id);
 
 /** The bone each named bump or hollow is on. */
@@ -82,20 +94,20 @@ export const NERVES: Record<string, readonly string[]> = {
   "msk:teres-minor": ["neuro:axillary-nerve"],
   "msk:supraspinatus": ["s:suprascapular-nerve"],
   "msk:infraspinatus": ["s:suprascapular-nerve"],
-  "msk:rotator-cuff": ["s:suprascapular-nerve", "neuro:axillary-nerve", "s:subscapular-nerves"],
-  "msk:subscapularis": ["s:subscapular-nerves"],
-  "msk:teres-major": ["s:subscapular-nerves"],
+  "msk:rotator-cuff": ["s:suprascapular-nerve", "neuro:axillary-nerve", "s:upper-subscapular-nerve", "s:lower-subscapular-nerve"],
+  "msk:subscapularis": ["s:upper-subscapular-nerve", "s:lower-subscapular-nerve"],
+  "msk:teres-major": ["s:lower-subscapular-nerve"],
   "msk:trapezius": ["neuro:accessory-nerve"],
   "msk:serratus-anterior": ["s:long-thoracic-nerve"],
   "msk:rhomboids": ["s:dorsal-scapular-nerve"],
   "msk:levator-scapulae": ["s:dorsal-scapular-nerve"],
   "msk:latissimus-dorsi": ["s:thoracodorsal-nerve"],
-  "msk:pectoralis-major": ["s:pectoral-nerves"],
+  "msk:pectoralis-major": ["s:lateral-pectoral-nerve", "s:medial-pectoral-nerve"],
   "msk:biceps-brachii": ["neuro:musculocutaneous-nerve"],
   "msk:brachialis": ["neuro:musculocutaneous-nerve"],
   "msk:brachioradialis": ["neuro:radial-nerve"],
   "msk:triceps-brachii": ["neuro:radial-nerve"],
-  "msk:supinator": ["neuro:radial-nerve"],
+  "msk:supinator": ["s:deep-branch-radial"],
   "msk:pronator-teres": ["neuro:median-nerve"],
   "msk:wrist-flexors": ["neuro:median-nerve", "neuro:ulnar-nerve"],
   "msk:wrist-extensors": ["neuro:radial-nerve"],
@@ -126,6 +138,40 @@ export const NERVES: Record<string, readonly string[]> = {
   "msk:pelvic-floor": ["s:pudendal-nerve"],
   "cardio:external-intercostals": ["s:intercostal-nerves"],
   "cardio:internal-intercostals": ["s:intercostal-nerves"],
+};
+
+/**
+ * Bones each end of a muscle is on, for muscles the model gives no patch for, so their strands still go with the bones.
+ * near: the groups of bones to look for. rides: the group it moves with, if not the same one. Numbers are from RIG.
+ */
+interface Grip {
+  near: readonly number[];
+  rides?: number;
+  /** Its end stops well short of the bone, as with a muscle that ends in a long band. */
+  far?: boolean;
+  /** Only these bones, where the muscle lies against others that it isn't attached to, and how close to them, in metres. */
+  only?: RegExp;
+  within?: number;
+}
+const on = (...near: number[]): Grip => ({ near });
+export const GRIPS: Record<string, readonly [origin: Grip | null, insertion: Grip | null]> = {
+  "msk:rhomboids": [{ near: [RIG.spine], only: /vertebrae/, within: 0.012 }, null],
+  "msk:latissimus-dorsi": [{ near: [RIG.spine, RIG.still], only: /vertebrae|hip-bone/, within: 0.012 }, on(RIG.humerus)],
+  "msk:teres-major": [null, on(RIG.humerus)],
+  "s:flexor-carpi-radialis": [null, on(RIG.hand)],
+  "s:palmaris-longus": [null, on(RIG.hand)],
+  "s:extensor-carpi-ulnaris": [null, on(RIG.hand)],
+  "s:abductor-pollicis-brevis": [on(RIG.hand), on(RIG.thumb)],
+  "s:flexor-pollicis-brevis": [null, on(RIG.thumb)],
+  "s:opponens-pollicis": [on(RIG.hand), on(RIG.thumb)],
+  "s:psoas-major": [on(RIG.spine), null],
+  "msk:gluteus-minimus": [null, on(RIG.femur)],
+  "msk:tensor-fasciae-latae": [null, { near: [RIG.shank], rides: RIG.femur, far: true }],
+  "msk:piriformis": [null, on(RIG.femur)],
+  "s:adductor-brevis": [on(RIG.still), on(RIG.femur)],
+  "s:pectineus": [null, on(RIG.femur)],
+  "msk:tibialis-posterior": [null, on(RIG.foot)],
+  "msk:fibularis-longus": [null, on(RIG.foot)],
 };
 
 /** The actions on each muscle's card that the skeleton can show, main one first. */

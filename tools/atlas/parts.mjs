@@ -2,6 +2,7 @@
 // Reads the model's own list of objects (made by list.py) and writes parts.json, which build.py and plates.py follow.
 //   node tools/atlas/parts.mjs <list.json> <parts.json>
 import { readFileSync, writeFileSync } from "node:fs";
+import { BRANCHES, NAMES } from "./branches.mjs";
 
 const [listFile, outFile] = process.argv.slice(2);
 const { o: objects } = JSON.parse(readFileSync(listFile, "utf8"));
@@ -146,23 +147,19 @@ s:iliofemoral-ligament|Iliofemoral ligament|Descending part of iliofemoral ligam
 s:flexor-retinaculum-wrist|Flexor retinaculum of the wrist|Flexor retinaculum of wrist
 s:extensor-retinaculum-wrist|Extensor retinaculum of the wrist|Extensor retinaculum of wrist
 s:roots-brachial-plexus|Roots of the brachial plexus|Roots of brachial plexus
-s:trunks-brachial-plexus|Trunks of the brachial plexus|Superior trunk of brachial plexus;Middle trunk of brachial plexus;Inferior trunk of brachial plexus
 s:divisions-brachial-plexus|Divisions of the brachial plexus|~^(Anterior|Posterior) division of .* trunk of brachial plexus
-s:cords-brachial-plexus|Cords of the brachial plexus|~cord of brachial plexus
-neuro:musculocutaneous-nerve|Musculocutaneous nerve|Musculocutaneous nerve;Lateral antebrachial cutaneous nerve
-neuro:axillary-nerve|Axillary nerve|Axillary nerve;Muscular branches of axillary nerve;Superior lateral brachial cutaneous nerve
-neuro:radial-nerve|Radial nerve|Radial nerve;Deep branch of radial nerve;Superficial branch of radial nerve;Muscular branches of radial nerve;Posterior interosseous nerve of forearm;Posterior antebrachial cutaneous nerve;Inferior lateral brachial cutaneous nerve;Dorsal digital branches of radial nerve
-neuro:median-nerve|Median nerve|Median nerve;Muscular branches of median nerve;Anterior interosseous nerve of forearm;Palmar branch of median nerve;Common palmar digital branches of median nerve;Proper palmar digital branches of median nerve
-neuro:ulnar-nerve|Ulnar nerve|Ulnar nerve;Deep branch of ulnar nerve;Superficial branch of ulnar nerve;Muscular branches of ulnar nerve;Dorsal branch of ulnar nerve;Palmar branch of ulnar nerve;Common palmar digital branches of ulnar nerve;Proper palmar digital branches of ulnar nerve;Dorsal digital branches of ulnar nerve
-s:subscapular-nerves|Upper and lower subscapular nerves|Superior subscapular nerve;Inferior subscapular nerve
-s:pectoral-nerves|Medial and lateral pectoral nerves|Medial pectoral nerve;Lateral pectoral nerve
-neuro:femoral-nerve|Femoral nerve|Femoral nerve;Anterior cutaneous branches of femoral nerve;Saphenous nerve;Infrapatellar branch of saphenous nerve;Medial crural cutaneous branches of saphenous nerve
-neuro:obturator-nerve|Obturator nerve|Obturator nerve;Anterior branch of obturator nerve;Posterior branch of obturator nerve
+neuro:musculocutaneous-nerve|Musculocutaneous nerve|Musculocutaneous nerve
+neuro:axillary-nerve|Axillary nerve|Axillary nerve
+neuro:radial-nerve|Radial nerve|Radial nerve
+neuro:median-nerve|Median nerve|Median nerve
+neuro:ulnar-nerve|Ulnar nerve|Ulnar nerve
+neuro:femoral-nerve|Femoral nerve|Femoral nerve
+neuro:obturator-nerve|Obturator nerve|Obturator nerve
 neuro:sciatic-nerve|Sciatic nerve|Sciatic nerve
-neuro:tibial-nerve|Tibial nerve|Tibial nerve;Medial plantar nerve;Lateral plantar nerve;~^(Common|Proper) plantar digital branches
+neuro:tibial-nerve|Tibial nerve|Tibial nerve
 neuro:common-fibular-nerve|Common fibular nerve|Common fibular nerve
-neuro:deep-fibular-nerve|Deep fibular nerve|Deep fibular nerve;Muscular branches of deep fibular nerve;Dorsal digital branches of deep fibular nerve
-s:superficial-fibular-nerve|Superficial fibular nerve|Superficial fibular nerve;Medial dorsal cutaneous nerve of foot;Intermediate dorsal cutaneous nerve of foot;Dorsal digital branches of superficial fibular nerve
+neuro:deep-fibular-nerve|Deep fibular nerve|Deep fibular nerve
+s:superficial-fibular-nerve|Superficial fibular nerve|Superficial fibular nerve
 s:intercostal-nerves|Intercostal nerves|Intercostal nerves
 s:sympathetic-trunk|Sympathetic trunk|Sympathetic trunk;Ganglia of sympathetic trunk
 s:spinal-roots-ventral|Ventral roots|Anterior root of spinal nerve
@@ -235,7 +232,7 @@ neuro:optic-nerve|Optic nerve (II)|Optic nerve (II);Optic chiasm;Optic tract
 s:olfactory-nerve|Olfactory nerve (I)|Olfactory nerve (I)
 neuro:oculomotor-nerve|Oculomotor nerve (III)|Oculomotor nerve (III)
 s:trochlear-nerve|Trochlear nerve (IV)|Trochlear nerve (IV)
-neuro:trigeminal-nerve|Trigeminal nerve (V)|Trigeminal nerve (V);Motor root of trigeminal nerve;Sensory root of trigeminal nerve;Ophthalmic nerve;Maxillary nerve
+neuro:trigeminal-nerve|Trigeminal nerve (V)|Trigeminal nerve (V);Motor root of trigeminal nerve;Sensory root of trigeminal nerve
 s:abducens-nerve|Abducens nerve (VI)|Abducens nerve (VI)
 neuro:facial-nerve|Facial nerve (VII)|Facial nerve (VII)
 neuro:vestibulocochlear-nerve|Vestibulocochlear nerve (VIII)|Vestibulocochlear nerve (VIII)
@@ -328,6 +325,17 @@ for (const [pack, text] of Object.entries(ORGANS))
     const kind = pack === "brain" ? "nerve" : pack === "lungs" ? (/trachea|bronchi|larynx|epiglottis|pharynx/.test(id) ? "airway" : "lung") : /vena|cardiac-veins|right-(atrium|ventricle)|pulmonary-artery/.test(id) ? "vein" : /valve/.test(id) ? "valve" : /papillary/.test(id) ? "muscle" : "artery";
     add(id, name, kind, /ventricles|thalamus|basal|hippo|amyg|corpus|hypothal/.test(id) ? 3 : /valve|papillary/.test(id) ? 3 : 1, pack, objs);
   }
+// The rest of the nerves and vessels, each stretch under its own name. The first two parts of the trigeminal are with the brain.
+for (const { id, name, objects } of BRANCHES) {
+  if (!objects) continue;
+  const objs = objects.flatMap(find);
+  const kind = kindOf(pick.get(objs[0]));
+  add(id, name, kind, /^s:(ophthalmic|maxillary)-nerve$/.test(id) ? 1 : 4, kind !== "nerve" ? "vessels" : /^s:(ophthalmic|maxillary)-nerve$/.test(id) ? "brain" : "nerves", objs);
+}
+for (const s of structs.values()) s.name = NAMES[s.id] ?? s.name;
+const known = new Set([...structs.values()].map((s) => s.id));
+for (const id of Object.keys(NAMES)) if (!known.has(id)) throw new Error(`branches.mjs renames ${id}, which isn't in the app`);
+for (const b of BRANCHES) for (const id of [b.id, b.from]) if (id && !known.has(id)) throw new Error(`branches.mjs names ${id}, which isn't in the app`);
 // Where each muscle starts and ends, as patches on the bone: .or, .o1r … are origins and .er, .e1r … insertions.
 const patches = {};
 const muscleOf = new Map();

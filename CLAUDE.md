@@ -45,7 +45,9 @@ Keep this list true.
 - If `npm run dev` answers "Outdated Optimize Dep" and pages don't load, restart it. Running `tools/days.mjs` alongside may be the cause, as both use Vite's cache.
 - Retaking every picture renames about 30 that haven't really changed, mostly nerves and planes. Pass a regex, or put back the ones you didn't mean to change, so phones don't download them again.
 - Development is on Windows with Git Bash, and Python isn't installed. Write scripts in Node, and name throwaway ones `*.local.mjs`, which git ignores.
-- The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`) and `ENDS` (`tools/atlas/pack.mjs`).
+- The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`), `ENDS` (`tools/atlas/pack.mjs`), and `GRIPS` (`src/atlas/anatomy.ts`), which says what bone a muscle holds when the model doesn't.
+- `tools/atlas/branches.mjs` lists every nerve and vessel, its British name and what it comes from. The atlas shows this as fact, so a new line needs an open source and a second reader, or a dash. How to rebuild after changing it is in `reference/atlas/README.md`.
+- When a joint moves, only bones and the working muscles are shown. A ligament belongs to two bones, so one end would be left behind.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.
 - NCBI and StatPearls pages block scripts. Use the local text, and Europe PMC's API for papers. Don't work around a CAPTCHA. Wikimedia refuses quick downloads, so fetch one at a time.

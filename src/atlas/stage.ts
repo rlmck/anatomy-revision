@@ -36,7 +36,8 @@ export const onLost = (fn: (() => void) | null) => {
 /** What to frame for some structures, looked at from their best side. */
 export function viewOf(id: string, parts: readonly Structure[], place: Place | null): View {
   if (CLOSE[id]) return CLOSE[id];
-  const boxes = parts.map((p) => p.at[(["heart", "lungs", "brain"] as Pack[]).find((k) => place?.packs.includes(k) && p.at[k]) ?? (Object.keys(p.at) as Pack[])[0]!]!);
+  const [head, ...rest] = parts;
+  const boxes = head!.all && rest.every((p) => p.whole) ? [head!.all] : parts.map((p) => p.at[(["heart", "lungs", "brain"] as Pack[]).find((k) => place?.packs.includes(k) && p.at[k]) ?? (Object.keys(p.at) as Pack[])[0]!]!);
   const lo = [0, 1, 2].map((k) => Math.min(...boxes.map((b) => b[k]! - b[3] * 0.8)));
   const hi = [0, 1, 2].map((k) => Math.max(...boxes.map((b) => b[k]! + b[3] * 0.8)));
   const r = boxes.length === 1 ? boxes[0]![3] : Math.hypot(hi[0]! - lo[0]!, hi[1]! - lo[1]!, hi[2]! - lo[2]!) / 2;

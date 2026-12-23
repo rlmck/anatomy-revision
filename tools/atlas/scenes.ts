@@ -402,7 +402,9 @@ export async function shoot(ids: string[]) {
     const png = url(canvas);
     if (extra) v.scene.remove(extra);
     const spots = v.spots();
-    const mine = spots.filter((x) => s.find?.includes(x.id)).sort((a, b) => b.size - a.size)[0];
+    // A nerve's pointer goes on the nerve itself, not on its biggest branch.
+    const own = structureById.get(s.id)?.all && spots.find((x) => x.id === s.id);
+    const mine = own || spots.filter((x) => s.find?.includes(x.id)).sort((a, b) => b.size - a.size)[0];
     const up = v.project([s.view.at[0], s.view.at[1] + 0.01, s.view.at[2]]);
     const here = v.project(s.view.at);
     const end = s.end && v.attachment(...s.end);

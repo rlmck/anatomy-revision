@@ -231,3 +231,50 @@ test("every label in the atlas shows the dot it points with", async ({ page }) =
     expect(hidden, place).toEqual([]);
   }
 });
+
+const kinds = Object.fromEntries((JSON.parse(readFileSync("src/atlas/structures.json", "utf8")).structures as { name: string; kind: string }[]).map((s) => [s.name.replace(/ \(.*\)$/, ""), s.kind]));
+for (const [button, place, allowed] of [["Nerves", "foot", ["nerve"]], ["Nerves", "head", ["nerve"]], ["Blood vessels", "hand", ["artery", "vein"]]] as const)
+  test(`with ${button.toLowerCase()} on, only those are named: ${place}`, async ({ page }) => {
+    await page.goto(`./#/atlas/${place}`);
+    await ready(page);
+    await page.getByRole("button", { name: button, exact: true }).click();
+    const named = async () => (await page.locator(".tag").allTextContents()).map((n) => kinds[n] ?? n);
+    // The labels go while the nerves load, so a picture with none doesn't count.
+    await expect.poll(async () => {
+      const all = await named();
+      return all.length > 4 ? all.filter((k) => !(allowed as readonly string[]).includes(k)) : ["too few"];
+    }, { timeout: BODY_WAIT }).toEqual([]);
+    await page.screenshot({ path: `test-results/screens/atlas-${place}-${button === "Nerves" ? "nerves" : "vessels"}-${test.info().project.name}.png` });
+  });
+
+test("a tap near a nerve picks it, says where it comes from, and leaves the picture where it was", async ({ page, hasTouch }) => {
+  await page.goto("./#/atlas/shoulder");
+  await ready(page);
+  await page.getByRole("button", { name: "Nerves", exact: true }).click();
+  const tag = page.locator(".tag", { hasText: /^Radial nerve$/ });
+  await expect(tag).toBeVisible({ timeout: BODY_WAIT });
+  const dot = async (name: RegExp) => {
+    const i = await page.locator(".tag").evaluateAll((all, n) => all.findIndex((e) => new RegExp(n).test(e.textContent!)), name.source);
+    const box = (await page.locator(".tags svg circle").nth(i).boundingBox())!;
+    return [box.x + box.width / 2, box.y + box.height / 2] as const;
+  };
+  const [x, y] = await dot(/^Radial nerve$/);
+  await (hasTouch ? page.touchscreen.tap(x + 3, y) : page.mouse.click(x + 3, y));
+  await expect(page.locator(".panel .from, .panel .off").first()).toBeVisible();
+  await expect(page).toHaveURL(/atlas\/shoulder\//);
+  await expect(page.locator(".tag.still")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(h1(page)).toHaveText("Shoulder");
+  await expect(page.getByRole("button", { name: "Nerves", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a nerve lists its branches, and each one opens", async ({ page }) => {
+  await page.goto("./#/atlas/nerves/neuro:radial-nerve");
+  await ready(page);
+  await expect(page.locator(".panel .from")).toContainText("Branch of the posterior cord");
+  await page.locator(".panel .off").getByRole("button", { name: "Deep branch of the radial nerve" }).click();
+  await expect(h1(page)).toHaveText("Deep branch of the radial nerve");
+  await expect(page.locator(".panel .from").first()).toContainText("Branch of the radial nerve");
+  await page.locator(".panel .from button", { hasText: "posterior interosseous nerve" }).click();
+  await expect(h1(page)).toHaveText("Posterior interosseous nerve");
+});

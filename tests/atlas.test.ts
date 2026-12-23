@@ -1,7 +1,10 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { Vector3 } from "three";
 import { expect, it } from "vitest";
-import { ACTIONS, boneOf, GROUPS, NERVES, onBody, partsOf, placeOf, PLACES } from "../src/atlas/anatomy";
+import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES } from "../src/atlas/anatomy";
+import { look } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
-import { between, MOVES, RIG, rigs } from "../src/atlas/moves";
+import { between, lean, MOVES, RIG, rigs } from "../src/atlas/moves";
 import { landmarks, structureById, structures } from "../src/atlas/structures";
 import { cardById, cards, topicById } from "../src/content";
 import { find } from "../src/find";
@@ -37,6 +40,56 @@ it("finds a structure or a card from a few letters, a slip or an everyday word",
   expect(find("zzzz")).toEqual([]);
   // What there is to learn comes before what is only drawn.
   expect(find("nerve").slice(0, 8).every((x) => x.kind !== "part")).toBe(true);
+});
+
+it("gives every nerve and vessel a parent of its own kind, and no circles", () => {
+  for (const s of structures) {
+    if (!s.from) continue;
+    const parent = structureById.get(s.from)!;
+    expect(parent, s.id).toBeTruthy();
+    expect(s.how, s.id).toMatch(/^[BCD]$/);
+    expect(isNerve(s) ? isNerve(parent) : isVessel(s) && isVessel(parent), s.id).toBe(true);
+    // Veins drain, and nothing else does.
+    expect(s.how === "D", s.id).toBe(s.kind === "vein");
+    const seen = new Set([s.id]);
+    for (let up: typeof parent | undefined = parent; up; up = structureById.get(up.from ?? "")) {
+      expect(seen.has(up.id), `${s.id} comes from itself`).toBe(false);
+      seen.add(up.id);
+    }
+  }
+  // A card about a nerve still covers its branches, and a branch is only itself.
+  expect(partsOf("neuro:radial-nerve").map((s) => s.id)).toContain("s:posterior-interosseous-nerve");
+  expect(partsOf("s:deep-branch-radial").map((s) => s.id)).toEqual(["s:deep-branch-radial", "s:posterior-interosseous-nerve"]);
+  expect(find("peroneal nerve").map((x) => x.id)).toContain("s:superficial-fibular-nerve");
+  expect(find("lateral antebrachial").map((x) => x.id)).toContain("s:lateral-antebrachial-cutaneous-nerve");
+});
+
+it("leaves nothing behind when a joint moves", () => {
+  const file = readFileSync(`public/atlas/${readdirSync("public/atlas").find((f) => f.startsWith("body-"))}`);
+  const pieces = (JSON.parse(file.subarray(4, 4 + file.readUInt32LE(0)).toString()) as { pieces: [number, number, number][] }).pieces;
+  const ends = new Set(pieces.filter(([, role]) => role).map(([s, role]) => `${structures[s]!.id}/${role}`));
+  for (const [id, moves] of Object.entries(ACTIONS)) {
+    const parts = partsOf(id);
+    const whole = parts.filter((p) => ![1, 2].every((role) => GRIPS[p.id]?.[role - 1] || ends.has(`${p.id}/${role}`))).map((p) => p.id);
+    // A muscle drawn whole only bends with the trunk, so it can't be used for any other joint.
+    if (whole.length) for (const m of moves) expect(m, `${id}: ${whole.join()}`).toMatch(/Trunk/);
+    const shown = look({ place: null, layer: 1, nerves: false, vessels: false, parts, mode: "move", nerveIds: [], whole });
+    for (const [s, role, rig] of pieces) {
+      const l = shown(structures[s]!, role as 0 | 1 | 2, "body");
+      if (rig === RIG.still && !role && (l.solid || l.ghost)) expect(whole.includes(structures[s]!.id) || /hip-bone|skull|acetabular|coccyx|pubic/.test(structures[s]!.id), `${id}: ${structures[s]!.id}`).toBe(true);
+    }
+  }
+});
+
+it("bends the trunk without bending the arms", () => {
+  const [a, b] = [new Vector3(-0.2, 1.3, 0), new Vector3(-0.27, 0.8, 0.03)];
+  const long = a.distanceTo(b);
+  for (const pose of [{ spineX: 55 }, { spineZ: 26 }, { spineY: 34 }]) {
+    const [p, q] = [a, b].map((v) => lean(v.clone(), RIG.humerus, pose)) as [Vector3, Vector3];
+    expect(p.distanceTo(q)).toBeCloseTo(long, 5);
+    expect(p.distanceTo(a)).toBeGreaterThan(0.02);
+    expect(lean(new Vector3(-0.1, 0.5, 0), RIG.femur, pose).toArray()).toEqual([-0.1, 0.5, 0]);
+  }
 });
 
 it("keeps a belly on the bone it lies against", () => {

@@ -80,3 +80,15 @@ Points where the sources disagree, or don't say. No card was left out over any o
 - **Total lung capacity.** "About 6 litres" rests on one source.
 - **Kyphosis.** The sacral curve is named only in an engineering paper.
 - **Erector spinae.** It's a group of many muscles, so its table has no single origin or insertion.
+
+## Nerves and vessels in the atlas
+
+The atlas says what each nerve or vessel comes from or drains into. It says nothing for these, because the sources disagree or none was clear:
+
+- **Fibular veins:** into the posterior tibial veins (Gray's) or the popliteal vein (StatPearls).
+- **Anterior jugular vein:** into the external jugular or the subclavian vein.
+- **Vertebral vein:** into the brachiocephalic vein (Gray's) or the subclavian vein (one StatPearls page).
+- **Accessory hemi-azygos vein:** into the azygos vein, or into the hemi-azygos vein first.
+- **Plantar venous arch:** drains into both the medial and lateral plantar veins.
+- **Dorsal metacarpal, dorsal metatarsal and posterior intercostal arteries:** the first one or two come from somewhere different from the rest.
+- **Circumflex scapular and thoracodorsal veins:** probably into the subscapular vein, as the arteries match, but no source said so directly.

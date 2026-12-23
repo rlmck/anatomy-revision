@@ -18,6 +18,7 @@ const ANKLE = V(-0.0772, 0.0793, -0.0434);
 const SUBTALAR = V(-0.078, 0.055, -0.043);
 const SCAPULA = V(-0.1215, 1.3701, -0.0603);
 const CHEST = V(0, 1.35, -0.02);
+const OUTWARD = V(-0.55, 0, -0.84);
 const COLLAR = V(-0.0113, 1.3952, 0.0316);
 const COLLAR_END = V(-0.1543, 1.4202, -0.0346);
 
@@ -109,7 +110,9 @@ export const mixPose = (a: Pose, b: Pose, t: number): Pose =>
 /** Where every group of bones goes for a pose. */
 export function rigs(p: Pose): Matrix4[] {
   const out = Array.from({ length: RIGS }, () => new Matrix4());
-  const scapula = chain(new Matrix4().makeTranslation(0, (p.scapulaY ?? 0) / 1000, 0), about(CHEST, Y, rad(p.scapulaSlide)), about(SCAPULA, Z, rad(p.scapulaTurn)));
+  // The rib cage isn't round, so a shoulder blade sliding along it also moves out a little, or the ribs would come through.
+  const away = OUTWARD.clone().multiplyScalar(Math.abs(p.scapulaSlide ?? 0) * 0.0008);
+  const scapula = chain(new Matrix4().makeTranslation(away.x, (p.scapulaY ?? 0) / 1000, away.z), about(CHEST, Y, rad(p.scapulaSlide)), about(SCAPULA, Z, rad(p.scapulaTurn)));
   // The collarbone stays joined at both ends: it turns about the breastbone to follow the shoulder blade.
   const from = COLLAR_END.clone().sub(COLLAR).normalize();
   const to = COLLAR_END.clone().applyMatrix4(scapula).sub(COLLAR).normalize();
@@ -135,6 +138,8 @@ export function rigs(p: Pose): Matrix4[] {
   return out;
 }
 
+/** The bones of the arm, which hang from the trunk. */
+const ARM = new Set<number>([RIG.scapula, RIG.humerus, RIG.ulna, RIG.radius, RIG.hand, RIG.thumb, RIG.clavicle]);
 /** The trunk bends as a smooth curve from the top of the pelvis to the base of the neck. The shader does the same sum. */
 export const SPINE = { base: 0.97, length: 0.5, z: -0.03 };
 export function bend(v: Vector3, p: Pose): Vector3 {
@@ -156,3 +161,14 @@ export function bend(v: Vector3, p: Pose): Vector3 {
   const [z, y] = curve(rad(p.spineX), z0);
   return v.set(x0, SPINE.base + y, SPINE.z + z);
 }
+/** Where the shoulders go when the trunk bends. The arms go with them in one piece, because their bones don't bend. */
+export function shoulders(p: Pose): Matrix4 {
+  const at = V(0, 1.36, SPINE.z);
+  const to = bend(at.clone(), p);
+  const [x, y] = [X, Y].map((a) => bend(at.clone().addScaledVector(a, 0.01), p).sub(to).normalize()) as [Vector3, Vector3];
+  // The trunk's own frame is a little skewed where it twists, and a bone can't be.
+  const z = x.clone().cross(y).normalize();
+  return new Matrix4().makeBasis(y.clone().cross(z), y, z).setPosition(to).multiply(new Matrix4().makeTranslation(at.clone().negate()));
+}
+/** Moves a point with the trunk. The legs stay where they are. */
+export const lean = (v: Vector3, rig: number, p: Pose): Vector3 => (ARM.has(rig) ? v.applyMatrix4(shoulders(p)) : rig === RIG.still || rig === RIG.spine ? bend(v, p) : v);

@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { bend, between, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, SPINE } from "./moves";
+import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, shoulders, SPINE } from "./moves";
+import { GRIPS } from "./anatomy";
 import { type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
 
 /** Where the camera is: turned round the body, tipped up or down, looking at a point, with a circle of this radius in view. */
@@ -39,6 +40,8 @@ export interface Spot {
 const KINDS: Kind[] = ["bone", "muscle", "tendon", "cartilage", "ligament", "nerve", "artery", "vein", "lung", "airway", "valve"];
 const FOV = 24;
 const rad = Math.PI / 180;
+/** Milliseconds to glide to where a movement starts. */
+const LEAD = 450;
 
 const LIGHT: Record<Kind, [string, string]> = {
   bone: ["#f1e6cb", "#8f7550"], muscle: ["#d2533c", "#64150f"], tendon: ["#f3ece0", "#9c8871"], cartilage: ["#cfe0e4", "#5f7f8b"], ligament: ["#f0e8d8", "#98836a"],
@@ -62,6 +65,7 @@ const COMMON = /* glsl */ `
   uniform sampler2D uTable;
   uniform mat4 uRig[${RIGS}];
   uniform vec3 uSpine;
+  uniform mat4 uShoulders;
   uniform float uSide;
   uniform float uPairs;
   uniform float uHalf;
@@ -124,7 +128,9 @@ const VERTEX = /* glsl */ `
     p = (rig * vec4(p, 1.0)).xyz;
     n = mat3(rig) * n;
     p.x *= uSide; n.x *= uSide;
-    if (vTable.z < 6 || vTable.z > 9) bendSpine(p, n);
+    // The trunk bends. The arms go with it in one piece, and the legs stay.
+    if (vTable.z == 0 || vTable.z == 10) bendSpine(p, n);
+    else if (vTable.z < 6 || vTable.z > 10) { p = (uShoulders * vec4(p, 1.0)).xyz; n = mat3(uShoulders) * n; }
     vec4 v = viewMatrix * vec4(p, 1.0);
     vN = mat3(viewMatrix) * n;
     vP = v.xyz;
@@ -245,7 +251,7 @@ export class Viewer {
   private frame = 0;
   private last = 0;
   private slow = 0;
-  private moving: { pose: (k: number) => Pose; start: number; strands: Strand[]; loop: boolean } | null = null;
+  private moving: { pose: (k: number) => Pose; lead: Pose | null; start: number; strands: Strand[]; loop: boolean } | null = null;
   /** Stops the movement being shown at a point, 0 to 1, so it can be dragged through by hand. */
   hold: number | null = null;
   /** Inside a page that scrolls, the wheel and an upward swipe belong to the page. */
@@ -280,6 +286,7 @@ export class Viewer {
       uDark: { value: 0 },
       uRig: { value: rigs({}) },
       uSpine: { value: new Vector3() },
+      uShoulders: { value: new Matrix4() },
       uHalf: { value: 0 },
       uBoth: { value: 0 },
       uFat: { value: 0 },
@@ -556,7 +563,7 @@ export class Viewer {
   /** Where a point of the model lands on the canvas. */
   project(p: readonly [number, number, number], rig = 0): [number, number] {
     const v = new Vector3(...p).applyMatrix4((this.shared.uRig!.value as Matrix4[])[rig]!);
-    if (rig < 6 || rig > 9) bend(v, this.pose);
+    lean(v, rig, this.pose);
     v.project(this.camera);
     return [((v.x + 1) / 2) * this.width, ((1 - v.y) / 2) * this.height];
   }
@@ -626,12 +633,15 @@ export class Viewer {
 
     if (this.moving) {
       const m = this.moving;
-      const beat = (performance.now() - m.start) / 1000;
+      const beat = Math.max(0, performance.now() - m.start) / 1000;
       const phase = this.reduced ? 1 : (beat % 3.6) / 3.6;
       // Contract, hold, let go slowly.
       const ease = (x: number) => x * x * (3 - 2 * x);
       const k = this.hold ?? (this.reduced ? 1 : m.loop ? phase : phase < 0.12 ? 0 : phase < 0.45 ? ease((phase - 0.12) / 0.33) : phase < 0.62 ? 1 : 1 - ease((phase - 0.62) / 0.38));
-      this.setPose(m.pose(k));
+      // A movement that starts somewhere else glides there first, so nothing jumps.
+      const near = m.lead && this.hold === null && !this.reduced ? Math.min(1, (performance.now() - m.start + LEAD) / LEAD) : 1;
+      if (near >= 1) m.lead = null;
+      this.setPose(near < 1 ? mixPose(m.lead!, m.pose(k), ease(near)) : m.pose(k));
       this.drawStrands(m.strands, k);
       this.onPlay(k);
       if (!this.reduced && this.hold === null) busy = true;
@@ -659,6 +669,7 @@ export class Viewer {
   private setPose(p: Pose) {
     this.pose = p;
     this.shared.uRig!.value = rigs(p);
+    this.shared.uShoulders!.value = shoulders(p);
     this.shared.uSpine!.value = new Vector3((p.spineX ?? 0) * rad, (p.spineY ?? 0) * rad, (p.spineZ ?? 0) * rad);
   }
 
@@ -680,8 +691,25 @@ export class Viewer {
     }
     const named: Move | null = typeof move === "string" ? MOVES[move] : null;
     const pose = typeof move === "string" ? (k: number) => mixPose(named!.from ?? {}, named!.to, k) : move.pose;
-    this.moving = { pose, loop: typeof move !== "string" && !!move.loop, start: performance.now(), strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
+    this.moving = { pose, lead: this.pose, loop: typeof move !== "string" && !!move.loop, start: performance.now() + LEAD, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
     this.wake();
+  }
+
+  /** The point on some structures that comes closest to another point. */
+  closest(ids: readonly string[], to: readonly [number, number, number]): [number, number, number] | null {
+    const p = new Vector3(...to);
+    let best: Vector3 | null = null;
+    for (const b of this.loaded.values()) {
+      const want = new Set(b.pieces.flatMap(([s, r], i) => (!r && ids.includes(structures[s]!.id) ? [i] : [])));
+      if (!want.size) continue;
+      const v = new Vector3();
+      for (let i = 0; i < b.pos.length; i += 4) {
+        if (!want.has(b.pos[i + 3]!)) continue;
+        v.set(b.pos[i]!, b.pos[i + 1]!, b.pos[i + 2]!).multiplyScalar(b.size / 65535).add(b.lo);
+        if (!best || v.distanceToSquared(p) < best.distanceToSquared(p)) best = v.clone();
+      }
+    }
+    return best && [best.x, best.y, best.z];
   }
 
   /** Points on the model belonging to one role of a structure, with the bone group each rides on. */
@@ -698,6 +726,47 @@ export class Viewer {
     return out;
   }
 
+  private readonly guessed = new Map<string, { p: Vector3; rig: number }[]>();
+  /** One end of a muscle: the patch the model gives, or where its belly comes closest to the bones listed in GRIPS. */
+  private endOf(id: string, role: 1 | 2): { p: Vector3; rig: number }[] {
+    const grip = GRIPS[id]?.[role - 1];
+    if (!grip) return this.points(id, role);
+    const key = `${id}/${role}`;
+    const known = this.guessed.get(key);
+    if (known) return known;
+    const b = this.loaded.get("body");
+    const all = this.points(id, 0);
+    if (!b || !all.length) return [];
+    const belly = all.filter((_, i) => i % Math.ceil(all.length / 500) === 0);
+    const rig = b.pieces.map(([s, r, g]) => (!r && structures[s]!.kind === "bone" && grip.near.includes(g) && (!grip.only || grip.only.test(structures[s]!.id)) ? g : -1));
+    const [lo, hi] = [belly.reduce((a, x) => a.min(x.p), new Vector3(9, 9, 9)).subScalar(0.04), belly.reduce((a, x) => a.max(x.p), new Vector3(-9, -9, -9)).addScalar(0.04)];
+    const bones: { p: Vector3; rig: number }[] = [];
+    for (let i = 0; i < b.pos.length; i += 4) {
+      const g = rig[b.pos[i + 3]!]!;
+      if (g < 0) continue;
+      const p = new Vector3(b.pos[i]!, b.pos[i + 1]!, b.pos[i + 2]!).multiplyScalar(b.size / 65535).add(b.lo);
+      if (grip.far || (p.x > lo.x && p.y > lo.y && p.z > lo.z && p.x < hi.x && p.y < hi.y && p.z < hi.z)) bones.push({ p, rig: g });
+    }
+    if (!bones.length) return [];
+    const near = belly
+      .map((x) => {
+        let [best, d] = [bones[0]!, Infinity];
+        for (const q of bones) {
+          const e = q.p.distanceToSquared(x.p);
+          if (e < d) [best, d] = [q, e];
+        }
+        return { p: x.p, rig: grip.rides ?? best.rig, d: Math.sqrt(d) };
+      })
+      .sort((x, y) => x.d - y.d);
+    const out = near.filter((x, i) => i < 8 || x.d < near[0]!.d + (grip.within ?? 0.003)).map(({ p, rig: g }) => ({ p, rig: g }));
+    this.guessed.set(key, out);
+    return out;
+  }
+  /** Whether a muscle can be drawn as strands, which go with the bones, and not whole, which only bends with the trunk. */
+  pulls(id: string) {
+    return this.endOf(id, 1).length > 0 && this.endOf(id, 2).length > 0;
+  }
+
   /** Where a muscle starts and ends, for the words Origin and Insertion. */
   attachment(id: string, role: 1 | 2): { at: [number, number, number]; rig: number } | null {
     const pts = this.points(id, role);
@@ -708,8 +777,8 @@ export class Viewer {
   }
 
   private makeStrands(id: string, most: number): Strand[] {
-    const from = this.points(id, 1);
-    const to = this.points(id, 2);
+    const from = this.endOf(id, 1);
+    const to = this.endOf(id, 2);
     const belly = this.points(id, 0);
     if (!from.length || !to.length || !belly.length) return [];
     // Spread over the attachment, each as far as possible from those already chosen.
@@ -739,7 +808,9 @@ export class Viewer {
         // The belly goes with the bone it lies against, so it stays on the right side of a joint as it bends.
         return { p: near.p.clone(), rig: this.nearestBone(near.p, between(s.rig, end.rig)) };
       });
-      return { a: s.p, ra: s.rig, b: end.p, rb: end.rig, via, rest: s.p.distanceTo(end.p) };
+      const rest = s.p.distanceTo(end.p);
+      const bulge = via.map((v, i) => Math.max(0.3, v.p.distanceTo(s.p.clone().lerp(end.p, (i + 1) / 3)) / rest));
+      return { a: s.p, ra: s.rig, b: end.p, rb: end.rig, via, rest, bulge };
     });
   }
 
@@ -758,8 +829,7 @@ export class Viewer {
   }
 
   private place(p: Vector3, rig: number) {
-    const v = p.clone().applyMatrix4((this.shared.uRig!.value as Matrix4[])[rig]!);
-    return rig < 6 || rig > 9 ? bend(v, this.pose) : v;
+    return lean(p.clone().applyMatrix4((this.shared.uRig!.value as Matrix4[])[rig]!), rig, this.pose);
   }
 
   private drawStrands(list: Strand[], tight: number) {
@@ -802,8 +872,12 @@ export class Viewer {
     for (const s of list) {
       const a = this.place(s.a, s.ra);
       const b = this.place(s.b, s.rb);
-      const v1 = this.place(s.via[0]!.p, s.via[0]!.rig);
-      const v2 = this.place(s.via[1]!.p, s.via[1]!.rig);
+      // As the ends come together, the middle comes in with them. Left where it was, the strand would curl into a loop.
+      const [v1, v2] = s.via.map((v, i) => {
+        const line = a.clone().lerp(b, (i + 1) / 3);
+        const off = this.place(v.p, v.rig).sub(line);
+        return line.add(off.clampLength(0, s.bulge[i]! * a.distanceTo(b)));
+      }) as [Vector3, Vector3];
       // The cubic that passes through both of the points on the muscle's belly.
       const c1 = a.clone().multiplyScalar(-5 / 6).add(v1.clone().multiplyScalar(3)).add(v2.clone().multiplyScalar(-1.5)).add(b.clone().multiplyScalar(1 / 3));
       const c2 = a.clone().multiplyScalar(1 / 3).add(v1.clone().multiplyScalar(-1.5)).add(v2.clone().multiplyScalar(3)).add(b.clone().multiplyScalar(-5 / 6));
@@ -878,7 +952,7 @@ export class Viewer {
   }
 
   /** The structure under a finger. If it just misses, the nearest one within a few pixels. */
-  pick(x: number, y: number, reach = 9): Structure | null {
+  pick(x: number, y: number, reach = 9, only: (s: Structure) => boolean = () => true): Structure | null {
     const w = reach * 2 + 1;
     const d = this.read(x - reach, y - reach, w, w, 1);
     let best: Structure | null = null;
@@ -888,7 +962,7 @@ export class Viewer {
         const dist = (i - reach) ** 2 + (j - reach) ** 2;
         if (dist >= near || dist > reach * reach) continue;
         const s = this.who(d, (j * w + i) * 4);
-        if (s) [best, near] = [s, dist];
+        if (s && only(s)) [best, near] = [s, dist];
       }
     return best;
   }
@@ -899,8 +973,8 @@ export class Viewer {
     return this.middles(this.read(0, 0, this.width, this.height, scale), scale);
   }
   /** The same without making the page wait for the graphics chip, and a way to ask what's at a point. */
-  async spotsSoon(): Promise<{ spots: Spot[]; near: (x: number, y: number, s: Structure | undefined) => boolean }> {
-    const scale = Math.min(1, 260 / Math.max(this.width, this.height));
+  async spotsSoon(detail = 260): Promise<{ spots: Spot[]; near: (x: number, y: number, s: Structure | undefined) => boolean }> {
+    const scale = Math.min(1, detail / Math.max(this.width, this.height));
     const out = this.trace(0, 0, this.width, this.height, scale);
     const [w, h] = [this.target.width, this.target.height];
     await this.renderer.readRenderTargetPixelsAsync(this.target, 0, 0, w, h, out);
@@ -1047,6 +1121,8 @@ interface Strand {
   rb: number;
   via: { p: Vector3; rig: number }[];
   rest: number;
+  /** How far each point on the belly may stand off the straight line, as a share of its length. */
+  bulge: number[];
 }
 
 /** Colours are mixed as they'll be seen, so they skip three.js's conversion. */

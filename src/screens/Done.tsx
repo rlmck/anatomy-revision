@@ -5,6 +5,7 @@ import { course } from "../pace";
 import { counts, isQuiz, type Session } from "../session";
 import { BodyMap } from "./Map";
 import { Page } from "./Root";
+import { UndoButton } from "./Session";
 import { Checklist } from "./Today";
 
 /** Cards got wrong anywhere, a game or a case included. One that hasn't been met yet will be taught first, so it isn't listed. */
@@ -46,7 +47,7 @@ export function Results({ app }: { app: App }) {
   const more = s.viva || app.chosen().length > 0;
   const again = () => app.again();
   const back = () => app.go(s.viva ? "viva" : "practise");
-  useKeys({ Escape: back, m: more ? again : undefined });
+  useKeys({ Escape: back, m: more ? again : undefined, z: app.canUndo ? () => app.takeBack() : undefined });
   return (
     <Page app={app} name="finish">
       <main>
@@ -65,6 +66,7 @@ export function Results({ app }: { app: App }) {
               <kbd>Esc</kbd>
             </button>
           </div>
+          {app.canUndo && <UndoButton app={app} />}
         </section>
         <BodyMap app={app} before={app.before(s)} />
         <Missed app={app} session={s} />
@@ -84,7 +86,7 @@ export function Done({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("done");
   const again = () => app.begin();
   const home = () => app.go("today");
-  useKeys({ Escape: home, m: again });
+  useKeys({ Escape: home, m: again, z: app.canUndo ? () => app.takeBack() : undefined });
 
   const { coreAtDayStart } = counts(cards, app.records, app.today);
   const core = cards.filter((c) => c.tier === "core");
@@ -111,6 +113,7 @@ export function Done({ app }: { app: App }) {
               Finish for today<kbd>Esc</kbd>
             </button>
           </div>
+          {app.canUndo && <UndoButton app={app} />}
         </section>
         <BodyMap app={app} before={before} />
         <Missed app={app} session={s} />

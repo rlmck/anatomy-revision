@@ -24,7 +24,9 @@ export function useKeys(keys: Record<string, (() => void) | undefined>) {
   // A layout effect, so a key pressed the instant a question appears isn't lost.
   useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      // Ctrl+Z and Cmd+Z take back an answer as well as Z does.
+      const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z";
+      if (e.repeat || ((e.ctrlKey || e.metaKey) && !undo) || e.altKey || e.defaultPrevented) return;
       // The key may have been pressed on a screen that has just gone, and what had focus there no longer matters.
       const target = (e.target as HTMLElement).isConnected ? (e.target as HTMLElement) : document.body;
       // Radio buttons and tick boxes only need Space and the arrows, so letters and Enter still work there.

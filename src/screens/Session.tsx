@@ -2,7 +2,7 @@ import { useRef, useState } from "preact/hooks";
 import { type App, topicName } from "../app";
 import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Cross, Flag, Tick } from "../icons";
+import { Cross, Flag, Tick, Undo } from "../icons";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl } from "../Plate";
 import { type Case, setOf } from "../play";
@@ -39,7 +39,8 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
   const alone = s.steps.length === 1;
   const [n, all] = alone && inCase ? [Math.min(inCase, (step.at ?? 0) + 1), inCase] : [s.pos + 1, s.steps.length];
   const stop = () => app.go(app.screen === "round" ? (HOME[step.kind as keyof typeof HOME] ?? "practise") : "today");
-  useKeys({ Escape: stop, f: step.id && step.kind !== "viva" ? () => app.toggleFlag(step.id) : undefined });
+  const undo = app.canUndo ? () => app.takeBack() : undefined;
+  useKeys({ Escape: stop, z: undo, f: step.id && step.kind !== "viva" ? () => app.toggleFlag(step.id) : undefined });
   return (
     <div class="run-page">
       <header class="run">
@@ -60,9 +61,24 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
             </span>
           </>
         )}
+        {undo && <UndoButton app={app} />}
+        {/* Said aloud, because the question that comes back may look like a new one. */}
+        <span class="sr" role="status">
+          {app.cameBack && "Answer taken back"}
+        </span>
       </header>
-      <Asked key={`${s.pos} ${step.set ?? ""}`} app={app} step={step} />
+      <Asked key={`${s.pos} ${step.set ?? ""} ${app.undone}`} app={app} step={step} />
     </div>
+  );
+}
+
+/** Takes back the last answer, for when a thumb slips. */
+export function UndoButton({ app }: { app: App }) {
+  return (
+    <button type="button" class="undo" onClick={() => app.takeBack()}>
+      <Undo />
+      Undo<kbd>Z</kbd>
+    </button>
   );
 }
 
@@ -144,7 +160,8 @@ export function Art({ card }: { card: Card }) {
 }
 
 function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
-  const [shown, setShown] = useState(false);
+  // After a slip, the answer is already up, so putting it right takes one tap.
+  const [shown, setShown] = useState(app.cameBack);
   const face = useRef<HTMLElement>(null);
   const turning = useRef(false);
   const heading = useFocus<HTMLHeadingElement>(shown);
@@ -169,7 +186,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   const where = step.kind === "new" ? (topic ? `New card, ${lower(topic)}` : "New card") : topic;
   const art = !!pictures[card.id];
   return (
-    <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""}`}>
+    <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""} ${app.cameBack ? "came-back" : ""}`}>
       {/* Tapping anywhere on the card turns it over. The button below does the same for keyboards and screen readers. */}
       <section class="face" ref={face} onClick={shown ? undefined : show}>
         {shown && art && <Art card={card} />}

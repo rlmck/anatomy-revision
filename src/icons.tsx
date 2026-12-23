@@ -21,6 +21,11 @@ const Icon = ({ children }: { children: preact.ComponentChildren }) => (
     {children}
   </svg>
 );
+export const Undo = () => (
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3" />
+  </svg>
+);
 export const Back = () => (
   <Icon>
     <path d="M14.5 5l-7 7 7 7" />

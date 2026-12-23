@@ -41,6 +41,8 @@ nav { view-transition-name: tabs; }
 .btn:active, .chip:active, .round:active, .opts button:not(:disabled):active, .rate button:active { transform: scale(0.97); }
 .card.ask .face article { animation: deal 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes deal { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+.card.came-back .face { animation: come-back 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes come-back { from { opacity: 0.4; transform: translateX(26%) rotate(3deg); } }
 .dealt.knew { box-shadow: inset 0 0 0 4px var(--good); }
 .dealt.missed-it { box-shadow: inset 0 0 0 4px var(--bad); }
 

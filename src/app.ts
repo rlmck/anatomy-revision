@@ -18,6 +18,16 @@ export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number } | "newer" | null;
 
+/** Everything an answer changed, as it was before it. */
+interface Undo {
+  /** Which of the two runs it was in. */
+  of: "session" | "practice";
+  run: Session;
+  /** The cards it counted towards. Undefined for one that hadn't been met. */
+  records: [id: string, rec: Rec | undefined][];
+  played: PlayedMap;
+}
+
 const stepOf = (s: Session | null): Step | null => (s && !s.finished ? (s.steps[s.pos] ?? null) : null);
 
 /** The whole app state in one place. Screens read it and call its methods; it saves and tells them to redraw. */
@@ -36,6 +46,11 @@ export class App {
   args: string[] = [];
   searching = false;
   saveFailed = false;
+  /** Goes up when an answer is taken back, so its question is drawn afresh. */
+  undone = 0;
+  /** True until the question that came back is answered. */
+  cameBack = false;
+  private undo: Undo | null = null;
   private listeners = new Set<() => void>();
 
   constructor(
@@ -165,6 +180,40 @@ export class App {
     return { session: (this.session = s) };
   }
 
+  /** Notes how things stand before an answer, so that it can be taken back. */
+  private note(...ids: string[]) {
+    const run = this.run!;
+    this.undo = { of: run === this.practice ? "practice" : "session", run, records: [...new Set(ids)].map((id) => [id, this.records.get(id)]), played: this.played };
+    this.cameBack = false;
+  }
+
+  /** Whether the last answer on this screen can still be taken back. Not in a game, where a slip hardly counts. */
+  get canUndo() {
+    const now = this.run;
+    return !!this.undo && !!now && ["session", "done", "round", "results"].includes(this.screen) && this.undo.of === (now === this.practice ? "practice" : "session");
+  }
+
+  /** Takes back the last answer: the card goes back to exactly what was saved before it, and its question returns. */
+  takeBack() {
+    if (!this.canUndo) return;
+    const { of, run, records, played } = this.undo!;
+    const back = records.flatMap(([, r]) => r ?? []);
+    const gone = records.filter(([, r]) => !r).map(([id]) => id);
+    for (const r of back) this.records.set(r.id, r);
+    for (const id of gone) this.records.delete(id);
+    this.played = played;
+    this[of] = run;
+    this.undo = null;
+    this.undone++;
+    this.cameBack = true;
+    this.save({ records: back, gone, played, [of]: run });
+    if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
+    else {
+      this.changed();
+      scrollTo(0, 0);
+    }
+  }
+
   get card(): Card | null {
     return this.current ? (cardById.get(this.current.id) ?? null) : null;
   }
@@ -178,6 +227,7 @@ export class App {
       const s = this.ready(buildSession(cards, this.records, this.now(), !!this.finishedToday, Math.random, this.mode));
       if (s.finished) return;
       this.session = s;
+      this.undo = null;
       this.save({ session: s });
       void navigator.storage?.persist?.().catch(() => false);
     }
@@ -188,6 +238,7 @@ export class App {
   setMode(mode: Mode) {
     this.mode = mode;
     const s = this.inProgress;
+    this.undo = null;
     if (s) this.session = this.ready(changeMode(s, mode, cards));
     this.save({ mode, ...(s && { session: this.session! }) });
     this.changed();
@@ -206,6 +257,7 @@ export class App {
   practise(round: Round) {
     const s = buildRound(round, cards, this.records, this.now());
     if (s.finished) return;
+    this.undo = null;
     this.practice = s;
     this.save({ practice: s });
     this.go("round", { replace: this.screen === "results" });
@@ -248,6 +300,7 @@ export class App {
     const step = this.current;
     if (!step || (step.kind !== "review" && step.kind !== "new") || isQuiz(step)) return;
     const was = this.level(step.id);
+    this.note(step.id);
     const rec = review(this.records.get(step.id), step.id, knew, this.now());
     this.records.set(rec.id, rec);
     this.save({ records: [rec], ...this.put(this.advance(this.answered({ right: knew, was }))) });
@@ -257,6 +310,7 @@ export class App {
   pick(id: string) {
     const step = this.current;
     if (!step || !(isQuiz(step) || step.kind === "label") || step.picked) return;
+    this.note(step.id);
     const old = this.records.get(step.id);
     const was = this.level(step.id);
     const right = step.kind === "label" ? names(step.id, id) : id === step.id;
@@ -293,6 +347,7 @@ export class App {
   finishGame(score: Omit<Score, "best">, marks: Mark[]) {
     const step = this.current;
     if (step?.kind !== "game" || step.picked) return;
+    this.undo = null;
     const key = gameKey(step.game!, step.set!);
     const was = this.played[key]?.best;
     const now = step.game === "match" ? score.seconds : score.right;
@@ -310,6 +365,7 @@ export class App {
     const at = step?.at ?? 0;
     if (step?.kind !== "case" || step.picked || step.picks?.[at] !== undefined) return;
     const mark = { id: setOf<Case>(step.set)!.steps[at]!.card, right };
+    this.note(mark.id);
     const records = this.marked([mark], review);
     this.save({ records, ...this.put(this.answered({ at, picks: [...(step.picks ?? []), pick], marks: [...(step.marks ?? []), mark] })) });
     this.changed();
@@ -334,6 +390,7 @@ export class App {
     const step = this.current;
     if (step?.kind !== "viva") return;
     const was = this.level(step.id);
+    this.note(step.id);
     const rec = review(this.records.get(step.id), step.id, right, this.now());
     this.records.set(rec.id, rec);
     this.save({ records: [rec], ...this.put(this.advance(this.answered({ right, was }))) });
@@ -341,6 +398,7 @@ export class App {
   }
 
   private practiseStep(step: Partial<Step>, about: string) {
+    this.undo = null;
     this.practice = { day: this.today, more: false, mode: "mixed", about, filter: this.filter, steps: [{ kind: "case", id: "", side: "term", ...step }], pos: 0, finished: false };
     this.save({ practice: this.practice });
     this.go("round", { replace: this.screen === "round" });
@@ -358,6 +416,7 @@ export class App {
     this.filter = { ...EVERYTHING, deck };
     this.practice = { day: this.today, more: false, mode: "mixed", viva: true, about: `Quiz me: ${decks[deck] ?? "Everything"}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
     if (!steps.length) return;
+    this.undo = null;
     this.save({ practice: this.practice });
     this.go("round", { replace: this.screen === "results" });
   }
@@ -414,6 +473,7 @@ export class App {
     if (!found || found === "newer") return found;
     const records = newer(this.records, found.records);
     for (const r of records) this.records.set(r.id, r);
+    this.undo = null;
     this.flags = [...new Set([...this.flags, ...found.flags])];
     this.save({ records, flags: this.flags });
     this.changed();

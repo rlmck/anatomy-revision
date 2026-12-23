@@ -39,7 +39,7 @@ export function useFacing(): [boolean, (on: boolean) => void] {
 export function VivaScreen({ app, step }: { app: App; step: Step }) {
   const v = setOf<Viva>(step.set)!;
   const card = cardById.get(v.card)!;
-  const [lifted, setLifted] = useState(false);
+  const [lifted, setLifted] = useState(app.cameBack);
   const [facing] = useFacing();
   const [said, setSaid] = useState<number[]>([]);
   const heading = useFocus<HTMLHeadingElement>("viva");

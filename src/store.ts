@@ -16,6 +16,8 @@ export interface Saved {
 
 export interface Change {
   records?: Rec[];
+  /** Cards that hadn't been met before an answer that has been taken back. */
+  gone?: string[];
   flags?: string[];
   session?: Session;
   practice?: Session;
@@ -90,6 +92,7 @@ export class Store {
     if (!this.db) return;
     const tx = this.db.transaction(["cards", "kv"], "readwrite");
     for (const r of change.records ?? []) void tx.objectStore("cards").put(r);
+    for (const id of change.gone ?? []) void tx.objectStore("cards").delete(id);
     for (const k of KEPT) if (change[k]) void tx.objectStore("kv").put(change[k], k);
     // Without this the browser commits only after hearing back from the page, and closing the app first loses the answer.
     tx.commit();

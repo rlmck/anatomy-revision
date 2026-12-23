@@ -6,7 +6,7 @@ import { Next, Tick } from "../icons";
 import { Plate } from "../Plate";
 import { cases, GAME_NAMES, GAMES, gameKey, nextCase, VIVA, vivas } from "../play";
 import { Page } from "./Root";
-import { useFacing } from "./Viva";
+import { useFacing, usePartner } from "./Viva";
 
 /** Every case, by subject. The next one to do is marked, so there's nothing to decide. */
 export function Cases({ app }: { app: App }) {
@@ -101,11 +101,23 @@ export function Games({ app }: { app: App }) {
   );
 }
 
+const TOGETHER = [
+  ["Read it out.", "Both of you can see the question."],
+  ["Lift the cover.", "The model answer is on the asker's side. The other person looks away and talks."],
+  ["Ask why.", "There's a follow-up, with its answer. Then mark what you heard."],
+];
+const ALONE = [
+  ["Say it out loud.", "All of it, in whole sentences. Thinking it isn't the same."],
+  ["Lift the cover.", "Tick off the points you said."],
+  ["Say why.", "There's a follow-up, under a cover of its own. Then mark yourself."],
+];
+
 export function QuizMe({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("quizme");
   const [facing, setFacing] = useFacing();
+  const [partner, setPartner] = usePartner();
   const deck = vivas.some((v) => v.deck === app.filter.deck) ? app.filter.deck : "";
-  const start = () => app.playViva(deck);
+  const start = () => app.playViva(deck, !partner);
   useKeys({ Escape: () => app.go("practise"), Enter: start });
   const choices: [string, string][] = [["", "Everything"], ...Object.entries(decks).filter(([d]) => vivas.some((v) => v.deck === d))];
   return (
@@ -115,17 +127,13 @@ export function QuizMe({ app }: { app: App }) {
           <h1 ref={heading} tabIndex={-1}>
             Quiz me
           </h1>
-          <p class="lede">Practice for a viva, for two people and one screen.</p>
+          <p class="lede">{partner ? "Practice for a viva, for two people and one screen." : "Practice for a viva. Answer out loud, as if someone had asked you. Nothing is recorded."}</p>
           <ol>
-            <li>
-              <b>Read it out.</b> Both of you can see the question.
-            </li>
-            <li>
-              <b>Lift the cover.</b> The model answer is on the asker's side. The other person looks away and talks.
-            </li>
-            <li>
-              <b>Ask why.</b> There's a follow-up, with its answer. Then mark what you heard.
-            </li>
+            {(partner ? TOGETHER : ALONE).map(([b, rest]) => (
+              <li key={b}>
+                <b>{b}</b> {rest}
+              </li>
+            ))}
           </ol>
         </div>
         <div class="set-up">
@@ -138,6 +146,16 @@ export function QuizMe({ app }: { app: App }) {
               </label>
             ))}
           </fieldset>
+          <fieldset class="pools who">
+            <legend>Who's asking?</legend>
+            {([[false, "I'm on my own"], [true, "Someone's with me"]] as const).map(([v, name]) => (
+              <label key={name}>
+                <input type="radio" name="who" checked={partner === v} onChange={() => setPartner(v)} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          {partner && (
           <fieldset class="pools seats">
             <legend>Where are you sitting?</legend>
             {([[false, "Side by side"], [true, "Opposite each other"]] as const).map(([v, name]) => (
@@ -148,6 +166,7 @@ export function QuizMe({ app }: { app: App }) {
             ))}
             {facing && <p class="lede">Lay the phone flat between you. The question turns to face the person answering.</p>}
           </fieldset>
+          )}
           <div class="go">
             <button type="button" class="btn" onClick={start}>
               Start {Math.min(VIVA, vivas.filter((v) => !deck || v.deck === deck).length)} questions<kbd>Enter</kbd>

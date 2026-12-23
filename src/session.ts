@@ -66,6 +66,8 @@ export interface Session {
   label?: boolean;
   /** True for a round of spoken questions. */
   viva?: boolean;
+  /** True when there's nobody else to ask the spoken questions. */
+  solo?: boolean;
   /** True for a round of Mix-ups. */
   mix?: boolean;
   /** What a practice round covers. Missing on a daily session. */

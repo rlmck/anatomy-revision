@@ -193,6 +193,13 @@
 .viva footer { position: sticky; z-index: 2; bottom: 0; margin: -10px -12px -12px; padding: 14px 18px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 22%); }
 .viva .btn { min-height: 60px; border-radius: 30px; }
 
+.points kbd { align-self: center; }
+.points button:has(kbd) { grid-template-columns: 26px 1fr auto; }
+.peep { margin-top: 10px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.peep kbd { color: inherit; }
+.solo .theirs { min-height: 24vh; }
+.said { margin-bottom: 8px; font-weight: 600; text-align: center; }
+
 /* ---------- two alike ---------- */
 .mix-up { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 var(--side); }
 .mix-up h1 { margin-bottom: 14px; font-size: 30px; line-height: 1.14; text-wrap: balance; }

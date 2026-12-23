@@ -247,6 +247,22 @@ for (const theme of ["light", "dark"] as const)
         else await play(page, "keyboard", false);
         await shot(`73-${id}-end`);
       }
+      await page.goto("./#/viva");
+      await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+      await shot("80-quiz-me-alone");
+      await page.keyboard.press("Enter");
+      await shot("81-quiz-me-alone-covered");
+      await page.keyboard.press("Space");
+      await page.keyboard.press("a");
+      await shot("82-quiz-me-alone-lifted");
+      await page.keyboard.press("Space");
+      await page.keyboard.press("2");
+      await expect(page.locator(".count")).toHaveText("2 of 6");
+      await page.keyboard.press("z");
+      await expect(page.getByRole("status").filter({ hasText: "Answer taken back" })).toHaveCount(1);
+      await shot("82-quiz-me-alone-undone");
+      await page.goto("./#/viva");
+      await page.getByRole("radio", { name: "Someone's with me" }).check({ force: true });
       for (const seat of ["Side by side", "Opposite each other"]) {
         const id = seat.split(" ")[0]!.toLowerCase();
         await page.goto("./#/viva");
@@ -267,6 +283,27 @@ for (const theme of ["light", "dark"] as const)
         }
       }
       await shot("83-quiz-me-results");
+    });
+
+    test("Mix-ups", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.goto("./#/practise");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practise");
+      await page.keyboard.press("x");
+      const done = new Set<string>();
+      for (let n = 1; n <= 8; n++) {
+        await expect(page.locator(".count")).toHaveText(`${n} of 8`);
+        if (n === 1) await shot("85-mix-ups-beside");
+        if (n <= 4) await page.keyboard.press("Space");
+        if (n === 1) await shot("86-mix-ups-asking");
+        await page.keyboard.press("1");
+        const right = !!(await page.locator(".verdict .yes").count());
+        if (!done.has(String(right))) await shot(`87-mix-ups-${right ? "right" : "wrong"}`);
+        done.add(String(right));
+        await page.keyboard.press("Enter");
+      }
+      await shot("88-mix-ups-results");
     });
 
     test("the atlas", async ({ page }, info) => {

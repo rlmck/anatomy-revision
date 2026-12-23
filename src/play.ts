@@ -200,7 +200,7 @@ export function dealOrder(set: Order, random: () => number): number[] {
 }
 
 export const VIVA = 6;
-/** Questions for two people: cards met on another day first, then new ones, then whatever was answered today. */
+/** Spoken questions: cards met on another day first, then new ones, then whatever was answered today. */
 export function dealViva(list: readonly Viva[], recs: Records, today: string, random: () => number): Viva[] {
   const place = (v: Viva) => {
     const r = recs.get(v.card);

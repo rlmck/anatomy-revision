@@ -158,6 +158,7 @@ test("a case can be told to somebody using a keyboard and hearing it", async ({ 
 for (const how of ["touch", "keyboard"] as const)
   test(`Quiz me by ${how} keeps the answer covered`, async ({ page, hasTouch }) => {
     await start(page, "viva");
+    await page.getByRole("radio", { name: "Someone's with me" }).check({ force: true });
     const hit = (l: Locator) => (hasTouch ? l.tap() : l.click());
     if (how === "keyboard") await page.keyboard.press("Enter");
     else await hit(page.getByRole("button", { name: /^Start 6 questions/ }));
@@ -189,9 +190,44 @@ for (const how of ["touch", "keyboard"] as const)
     for (const c of saved) expect(vivas.map((v) => v.card)).toContain(c.id);
   });
 
+for (const how of ["touch", "keyboard"] as const)
+  test(`Quiz me on your own by ${how}`, async ({ page, hasTouch }) => {
+    await start(page, "viva");
+    const hit = async (name: string | RegExp, key: string) => {
+      if (how === "keyboard") return page.keyboard.press(key);
+      const b = page.getByRole("button", { name }).last();
+      await (hasTouch ? b.tap() : b.click());
+    };
+    const says = () => page.locator("body").textContent();
+    await hit(/^Start 6 questions/, "Enter");
+    for (let n = 1; n <= 6; n++) {
+      expect(await position(page)).toEqual([n, 6]);
+      const q = (await h1(page).textContent())!;
+      const it = vivas.find((x) => x.q === q)!;
+      for (const secret of [...it.points, it.why.q, it.why.a]) expect(await says()).not.toContain(secret);
+      await hit(/^Lift the cover/, "Space");
+      for (const p of it.points) await expect(page.locator(".points")).toContainText(p);
+      // The follow-up is a question too, so its answer has to be asked for.
+      await expect(page.locator(".why")).toContainText(it.why.q);
+      expect(await says()).not.toContain(it.why.a);
+      await hit(it.points[0]!, "a");
+      await expect(page.locator(".said")).toHaveText(`You said 1 of ${it.points.length}`);
+      await hit(/^Show the answer/, "Space");
+      await expect(page.locator(".why")).toContainText(it.why.a);
+      await expect(page.getByRole("button", { name: "Got it" })).toBeInViewport({ ratio: 1 });
+      await hit(n % 3 ? "Got it" : "Not yet", n % 3 ? "2" : "1");
+    }
+    await expect(h1(page)).toHaveText(/4 of 6 answered well/);
+    expect((await stored(page)).cards).toHaveLength(6);
+    // Another round is for one person too.
+    await page.keyboard.press("m");
+    await expect(page.locator(".solo")).toBeVisible();
+  });
+
 test("opposite each other, the question turns to face the person answering", async ({ page }, info) => {
   test.skip(info.project.name.endsWith("laptop"), "A laptop can't lie flat between two people");
   await start(page, "viva");
+  await page.getByRole("radio", { name: "Someone's with me" }).check({ force: true });
   await page.getByRole("radio", { name: "Opposite each other" }).check({ force: true });
   await page.getByRole("button", { name: /^Start/ }).click();
   const turned = () => page.locator(".theirs").evaluate((e) => getComputedStyle(e).rotate + getComputedStyle(e).transform);

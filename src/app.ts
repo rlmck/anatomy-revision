@@ -466,12 +466,12 @@ export class App {
   playGame(game: GameName, set = nextGame(this.records, this.played, Math.random, game).set) {
     this.practiseStep({ kind: "game", game, set }, `${GAMES[game].name}: ${setOf<GameSet>(set)!.name}`);
   }
-  /** Spoken questions for two people, on one subject or on everything. */
-  playViva(deck = this.filter.deck) {
+  /** Spoken questions, on one subject or on everything, asked by someone else or answered alone. */
+  playViva(deck = this.filter.deck, solo = !!this.practice?.solo) {
     const list: readonly Viva[] = vivas.filter((v) => !deck || v.deck === deck);
     const steps = dealViva(list, this.records, this.today, Math.random).map((v): Step => ({ kind: "viva", id: v.card, set: v.id, side: "term" }));
     this.filter = { ...EVERYTHING, deck };
-    this.practice = { day: this.today, more: false, mode: "mixed", viva: true, about: `Quiz me: ${decks[deck] ?? "Everything"}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
+    this.practice = { day: this.today, more: false, mode: "mixed", viva: true, solo, about: `Quiz me: ${decks[deck] ?? "Everything"}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
     if (!steps.length) return;
     this.undo = null;
     this.save({ practice: this.practice });

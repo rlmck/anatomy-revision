@@ -6,6 +6,7 @@ test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
 for (const how of ["touch", "keyboard"] as const)
   test(`a whole session with motion on, by ${how}`, async ({ page, hasTouch }) => {
+    test.slow(); // several 3D pictures, drawn without a graphics chip
     await open(page);
     await importOld(page, progressFile(cards.filter((c) => c.topic === "shoulder").slice(0, 6), EVENING - 86_400_000));
     await page.getByRole("link", { name: "Today" }).click();

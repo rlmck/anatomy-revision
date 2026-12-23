@@ -205,7 +205,7 @@ test("the map fills in as cards are met and learnt", async ({ page }) => {
   const met = await colourIn(page, body);
   await importOld(page, progressFile(front, EVENING, { last: EVENING - 1000 }));
   await expect.poll(() => colourIn(page, body)).toBeGreaterThan(met + 5);
-  await expect(page.locator('.lab[data-region="Shoulder"]')).toContainText(/^Shoulder(\d+) of \1/);
+  await expect(page.locator('.lab[data-region="Shoulder"]')).toContainText(/^Shoulder(\d+) of \1 met\1 learnt/);
   await expect(h1(page)).toHaveText(`${front.length} of ${core.length} core cards learnt`);
 });
 

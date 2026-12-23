@@ -6,8 +6,6 @@
 .round { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--sheet); color: var(--ink); box-shadow: var(--float); }
 .round .ico { width: 23px; height: 23px; }
 .round[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.round.nerve[aria-pressed="true"] { background: var(--nerve); color: #15242e; }
-.round.artery[aria-pressed="true"] { background: var(--artery); color: #fff; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--rule); border-radius: 22px; background: var(--sheet); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; line-height: 1.2; }
 .chip .ico { color: var(--accent); }
 .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
@@ -74,6 +72,18 @@
 .parts { display: none; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
+.sorts { display: flex; gap: 4px; margin: 8px 0 0; }
+.sorts button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; padding: 4px 0; border: 0; border-radius: 13px; background: none; color: var(--soft); font-size: 14.5px; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.sorts .ico { width: 24px; height: 24px; }
+.sorts [aria-pressed="true"] { background: var(--muscle); color: #fff; }
+.sorts .bones[aria-pressed="true"] { background: #e2d2a4; color: #15242e; }
+.sorts .joints[aria-pressed="true"] { background: var(--joint); }
+.sorts .nerves[aria-pressed="true"] { background: var(--nerve); color: #15242e; }
+.sorts .vessels[aria-pressed="true"] { background: var(--vein); }
+:root[data-theme="dark"] .sorts [aria-pressed="true"] { color: #1a0f0c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sorts [aria-pressed="true"] { color: #1a0f0c; } }
+.depth.peel span { min-height: 46px; }
+.depth.peel :checked + span { background: var(--joint); }
 .peel { margin-top: 10px; }
 .peel legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .peel { display: flex; gap: 6px; }
@@ -109,6 +119,7 @@ button.row[aria-pressed="true"]::after { transform: rotate(135deg); }
   .panel .what { font-size: 18px; margin-top: 6px; }
   .tag { max-width: 210px; font-size: 17px; }
   .whole .tag { max-width: 200px; font-size: 21px; }
+  .sorts button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--paper) 62%, transparent); color: var(--ink); }
   .tag:hover { background: var(--ink); color: var(--paper); }
   .tag.still:hover { background: var(--ink); }
   .stage .back { left: 48px; top: 14px; }
@@ -187,4 +198,4 @@ nav a[aria-current] .ico { stroke-width: 2.1; }
 
 .parts i { width: 9px; height: 9px; border-radius: 50%; background: var(--muscle); }
 .parts i.bone, .parts i.cartilage, .parts i.ligament, .parts i.tendon, .parts i.valve, .parts i.airway { background: #cbb98c; }
-.parts i.nerve { background: var(--nerve); } .parts i.vein { background: var(--vein); } .parts i.lung { background: var(--lung); }
+.parts i.joint { background: var(--joint); } .parts i.nerve { background: var(--nerve); } .parts i.vein { background: var(--vein); } .parts i.lung { background: var(--lung); }

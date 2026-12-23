@@ -1,5 +1,5 @@
 import { type App, describe } from "../app";
-import { cards, decks, topics } from "../content";
+import { type Card, cards, decks, topics } from "../content";
 import { useKeys } from "../hooks";
 import { canLabel } from "../label";
 import { Plate } from "../Plate";
@@ -20,6 +20,11 @@ const WAYS = [
   ["viva", "Quiz me", "topic-brain", "v"],
   ["mix", "Mix-ups", "topic-arm", "x"],
 ] as const;
+
+const metOf = (app: App, all: readonly Card[]) => {
+  const learnt = all.filter((c) => app.learnt(c.id)).length;
+  return `${all.filter((c) => app.level(c.id) > 0).length} of ${all.length} met${learnt ? `, ${learnt} learnt` : ""}`;
+};
 
 export function Practise({ app }: { app: App }) {
   const f = app.filter;
@@ -101,7 +106,7 @@ export function Practise({ app }: { app: App }) {
                     <Plate id={`topic-${t.id}`} alt="" />
                     <span>{t.name}</span>
                     <em>
-                      {all.filter((c) => app.learnt(c.id)).length} of {all.length} learnt
+                      {metOf(app, all)}
                     </em>
                   </label>
                 );

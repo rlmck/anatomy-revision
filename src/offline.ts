@@ -46,3 +46,5 @@ export const hasAsked = () => {
     return false;
   }
 };
+/** Whether one part of the 3D body is on this device. */
+export const stored = async (pack: (typeof packs)[number]) => "caches" in window && !!(await (await caches.open(CACHE)).match(new URL(packUrl(pack), location.href).href));

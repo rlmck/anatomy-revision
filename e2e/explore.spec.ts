@@ -47,7 +47,7 @@ test("layers peel back to the bones", async ({ page }) => {
   await page.goto("./#/atlas/shoulder");
   await ready(page);
   await expect(page.locator(".tag", { hasText: "Subscapularis" })).toHaveCount(0);
-  await page.getByRole("radio", { name: "Bones" }).check({ force: true });
+  await page.getByRole("radio", { name: "Skeleton" }).check({ force: true });
   await expect(page.locator(".tag", { hasText: "Humerus" })).toBeVisible();
   await expect(page.locator(".tag", { hasText: "Deltoid" })).toHaveCount(0);
 });
@@ -115,6 +115,7 @@ test("a card opens over its guide, and its neighbours follow", async ({ page }) 
 
 for (const how of ["touch", "keyboard"] as const)
   test(`a round of Label it by ${how}, with nothing on screen that gives an answer away`, async ({ page, hasTouch }) => {
+    test.slow(); // a dozen 3D pictures, drawn without a graphics chip
     await page.goto("./#/guide/shoulder");
     await expect(h1(page)).toHaveText("Shoulder");
     if (how === "touch") await page.getByRole("button", { name: /^Label it/ }).click();
@@ -127,7 +128,7 @@ for (const how of ["touch", "keyboard"] as const)
       await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
       const tap = (await page.locator(".by-tap").count()) > 0;
       kinds.add(tap ? "tap" : "name");
-      await expect(page.locator(".label-it canvas")).toBeVisible();
+      await expect(page.locator(".label-it .painted")).toBeVisible();
       const before = await page.locator(".label-it").evaluate((e) => {
         const c = e.cloneNode(true) as HTMLElement;
         c.querySelector(".opts")?.remove();
@@ -155,6 +156,7 @@ for (const how of ["touch", "keyboard"] as const)
   });
 
 test("tapping the named part on the picture is right, and tapping another says what it was", async ({ page, hasTouch }) => {
+  test.slow(); // a dozen 3D pictures, drawn without a graphics chip
   const GROUPS: Record<string, string[]> = {
     "msk:quadriceps": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"],
     "msk:hamstrings": ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"],
@@ -233,7 +235,7 @@ test("every label in the atlas shows the dot it points with", async ({ page }) =
 });
 
 const kinds = Object.fromEntries((JSON.parse(readFileSync("src/atlas/structures.json", "utf8")).structures as { name: string; kind: string }[]).map((s) => [s.name.replace(/ \(.*\)$/, ""), s.kind]));
-for (const [button, place, allowed] of [["Nerves", "foot", ["nerve"]], ["Nerves", "head", ["nerve"]], ["Blood vessels", "hand", ["artery", "vein"]]] as const)
+for (const [button, place, allowed] of [["Nerves", "foot", ["nerve"]], ["Nerves", "head", ["nerve"]], ["Blood vessels", "hand", ["artery", "vein"]], ["Muscles", "shoulder", ["muscle", "tendon"]], ["Bones", "hand", ["bone"]]] as const)
   test(`with ${button.toLowerCase()} on, only those are named: ${place}`, async ({ page }) => {
     await page.goto(`./#/atlas/${place}`);
     await ready(page);
@@ -244,10 +246,87 @@ for (const [button, place, allowed] of [["Nerves", "foot", ["nerve"]], ["Nerves"
       const all = await named();
       return all.length > 4 ? all.filter((k) => !(allowed as readonly string[]).includes(k)) : ["too few"];
     }, { timeout: BODY_WAIT }).toEqual([]);
-    await page.screenshot({ path: `test-results/screens/atlas-${place}-${button === "Nerves" ? "nerves" : "vessels"}-${test.info().project.name}.png` });
+    await page.screenshot({ path: `test-results/screens/atlas-${place}-${button.split(" ").at(-1)!.toLowerCase()}-${test.info().project.name}.png` });
   });
 
-test("a tap near a nerve picks it, says where it comes from, and leaves the picture where it was", async ({ page, hasTouch }) => {
+test("joints: the main ones first, the small ones when asked for, and each says which bones meet", async ({ page }) => {
+  await page.goto("./#/atlas/hand");
+  await ready(page);
+  await page.getByRole("button", { name: "Joints", exact: true }).click();
+  const tag = (name: string) => page.locator(".tag", { hasText: name });
+  await expect(tag("Wrist joint")).toBeVisible();
+  await expect(tag("Midcarpal joint")).toHaveCount(0);
+  await expect(tag("Radius")).toHaveCount(0);
+  await page.screenshot({ path: `test-results/screens/atlas-hand-joints-${test.info().project.name}.png` });
+  await page.getByRole("radio", { name: "Small ones too" }).check({ force: true });
+  await expect(tag("Midcarpal joint")).toBeVisible();
+  // Muscles can be picked out along with them.
+  await page.getByRole("button", { name: "Muscles", exact: true }).click();
+  await expect(tag("Flexor carpi radialis")).toBeVisible();
+  await page.getByRole("button", { name: "Muscles", exact: true }).click();
+  await expect(tag("Flexor carpi radialis")).toHaveCount(0);
+  await tag("Wrist joint").click();
+  await expect(h1(page)).toHaveText("Wrist joint");
+  await expect(page.locator(".panel .what")).toContainText("between the radius and");
+  await page.locator(".panel .off").getByRole("button", { name: "Radius" }).click();
+  await expect(h1(page)).toHaveText("Radius");
+  await expect(page.locator(".panel .off").getByRole("button", { name: "Elbow joint" })).toBeVisible();
+});
+
+test("a vessel on the back of the hand is turned to face you", async ({ page }) => {
+  await page.goto("./#/atlas/hand");
+  await ready(page);
+  await page.getByRole("button", { name: "Blood vessels", exact: true }).click();
+  // From the front, the thumb side of the right arm is on the left. From the back it's on the right.
+  await expect(page.locator(".tag.left", { hasText: "Cephalic vein" })).toBeVisible({ timeout: BODY_WAIT });
+  await page.goto("./#/atlas/hand/s:dorsal-metacarpal-arteries");
+  await expect(page.locator(".tag.still", { hasText: "Dorsal metacarpal arteries" })).toBeVisible();
+  await expect(page.locator(".tag.right", { hasText: "Cephalic vein" })).toBeVisible();
+});
+
+test("a part to be named sits in the middle, and can be turned round and put back", async ({ page }) => {
+  await page.addInitScript(() => {
+    let n = 7;
+    Math.random = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  });
+  await page.goto("./#/guide/shoulder");
+  await expect(h1(page)).toHaveText("Shoulder");
+  await page.keyboard.press("l");
+  while (await page.locator(".by-tap").count()) {
+    const now = await page.locator(".count").textContent();
+    await page.keyboard.press("n");
+    await page.keyboard.press("1");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".count")).not.toHaveText(now!);
+  }
+  await expect(page.locator(".canvas.solid")).toBeVisible({ timeout: BODY_WAIT });
+  const box = (await page.locator(".label-it .canvas").boundingBox())!;
+  const off = async () => {
+    const r = (await page.locator(".body3d .pointer .ring").boundingBox())!;
+    return Math.hypot(r.x + r.width / 2 - box.x - box.width / 2, r.y + r.height / 2 - box.y - box.height / 2) / box.width;
+  };
+  await expect.poll(off).toBeLessThan(0.03);
+  const back = page.getByRole("button", { name: "Put it back" });
+  await expect(back).toHaveCount(0);
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 3];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 90, y + 10, { steps: 6 });
+  await page.mouse.up();
+  // Turning isn't answering, and the part stays in the middle.
+  await expect(back).toBeVisible();
+  await expect(page.locator(".verdict h2")).toHaveCount(0);
+  expect(await off()).toBeLessThan(0.05);
+  await page.screenshot({ path: `test-results/screens/label-turned-${test.info().project.name}.png` });
+  await back.click();
+  await expect(back).toHaveCount(0);
+  await page.keyboard.press("ArrowLeft");
+  await expect(back).toBeVisible();
+  await page.keyboard.press("1");
+  await expect(page.locator(".verdict h2")).toBeVisible();
+});
+
+test("a tap near a nerve picks it, says where it comes from, and keeps the others in view", async ({ page, hasTouch }) => {
   await page.goto("./#/atlas/shoulder");
   await ready(page);
   await page.getByRole("button", { name: "Nerves", exact: true }).click();

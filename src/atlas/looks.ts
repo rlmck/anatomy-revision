@@ -1,4 +1,4 @@
-import { isNerve, type Place, withBranches } from "./anatomy";
+import { isNerve, type Place, shownBy, type Sorts, withBranches } from "./anatomy";
 import angles from "./angles.json";
 import { type Pack, type Structure, structureById } from "./structures";
 import type { Look, Role } from "./viewer";
@@ -40,8 +40,8 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
 export interface Show {
   place: Place | null;
   layer: number;
-  nerves: boolean;
-  vessels: boolean;
+  /** The sorts of thing picked out. With none, everything is in full colour. */
+  on: Sorts;
   parts: readonly Structure[];
   mode: Mode;
   nerveIds: readonly string[];
@@ -51,6 +51,7 @@ export interface Show {
   whole?: readonly string[];
 }
 
+export const NONE: Sorts = new Set();
 const HIDDEN: Look = { solid: 0 };
 const PLAIN: Look = { solid: 1 };
 const isMuscle = (s: Structure) => s.kind === "muscle" || s.kind === "tendon";
@@ -64,7 +65,8 @@ export const skeleton =
     !role && pack === "body" && (s.kind === "bone" || (s.kind === "cartilage" && !/articular-disc/.test(s.id)) || /intervertebral-disc|interpubic|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
 
 export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look {
-  const { place, layer, nerves, vessels, parts, mode } = show;
+  const { place, layer, on, parts, mode } = show;
+  const [nerves, vessels, joints] = [on.has("nerves"), on.has("vessels"), on.has("joints")];
   const organ = place && !place.packs.includes("body") ? place : null;
   const picked = new Set(parts.map((p) => p.id));
   const nerve = new Set(mode === "nerve" ? show.nerveIds.flatMap((id) => withBranches(structureById.get(id)!).map((s) => s.id)) : []);
@@ -129,8 +131,14 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
       return layer >= 3 && s.layer < 3 && !(organ.id === "lungs" && s.kind === "airway") && !(organ.id === "brain" && /cerebellum|midbrain|pons|medulla|spinal/.test(s.id)) ? { solid: 0, ghost: 0.42 } : PLAIN;
     }
     if (pack !== "body") return lines(s, pack) ? PLAIN : HIDDEN;
-    if (!isMuscle(s)) return CAPSULE.test(s.id) && layer < 4 ? HIDDEN : PLAIN;
+    if (!isMuscle(s)) {
+      if (CAPSULE.test(s.id) && (layer < 4 || on.size)) return HIDDEN;
+      if (!on.size || shownBy(s, on)) return PLAIN;
+      // Ligaments would cover the joints they hold together. Everything else fades back.
+      if (s.kind === "ligament" && (joints || on.has("bones"))) return HIDDEN;
+      return { solid: 1, faint: 0.55 };
+    }
     if (s.layer < layer) return HIDDEN;
-    return nerves || vessels ? { solid: 0, ghost: 0.5 } : PLAIN;
+    return !on.size || shownBy(s, on) ? PLAIN : { solid: 0, ghost: joints || on.has("bones") ? 0.3 : 0.5 };
   }
 }

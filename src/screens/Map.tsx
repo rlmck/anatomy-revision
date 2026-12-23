@@ -79,6 +79,15 @@ function Lines({ view }: { view: View }) {
   return <svg class="leaders" aria-hidden="true" ref={ref} />;
 }
 
+/** Cards met, which counts from the first evening, and cards learnt, which takes a few days to begin. */
+const Count = ({ all, met, learnt }: { all: number; met: number; learnt: number }) => (
+  <span>
+    {met} of {all} met
+    {learnt > 0 && <span class="and">{learnt} learnt</span>}
+    <span class="sr">. Open the guide.</span>
+  </span>
+);
+
 /** The whole figure, with brain, heart and lungs, pale until its cards are learnt. Every part leads to its guide. */
 export function BodyMap({ app, before, children }: Props) {
   const [view, setView] = useState<View>("front");
@@ -95,10 +104,7 @@ export function BodyMap({ app, before, children }: Props) {
           return (
             <button type="button" class={`lab ${r.side}`} key={r.name} data-region={r.name} style={{ top: `${r[figureFor(r, view)][1] * 100}%` }} onClick={() => open(app, r)}>
               <b>{r.name}</b>
-              <span>
-                {n.learnt} of {n.all}
-                <span class="sr"> learnt. Open the guide.</span>
-              </span>
+              <Count {...n} />
             </button>
           );
         })}
@@ -118,10 +124,7 @@ export function BodyMap({ app, before, children }: Props) {
               <Ring {...n} />
               <span class="say">
                 <b>{r.name}</b>
-                <span>
-                  {n.learnt} of {n.all}
-                  <span class="sr"> learnt. Open the guide.</span>
-                </span>
+                <Count {...n} />
               </span>
             </button>
           );

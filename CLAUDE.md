@@ -47,6 +47,8 @@ Keep this list true.
 - Development is on Windows with Git Bash, and Python isn't installed. Write scripts in Node, and name throwaway ones `*.local.mjs`, which git ignores.
 - The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`), `ENDS` (`tools/atlas/pack.mjs`), and `GRIPS` (`src/atlas/anatomy.ts`), which says what bone a muscle holds when the model doesn't.
 - `tools/atlas/branches.mjs` lists every nerve and vessel, its British name and what it comes from. The atlas shows this as fact, so a new line needs an open source and a second reader, or a dash. How to rebuild after changing it is in `reference/atlas/README.md`.
+- Joints aren't in the 3D model. They're points in `src/atlas/joints.ts`, and the 3D view colours the bone around each one. Their names, types and bones are shown as fact, so a new one needs an open source and a second reader.
+- `src/atlas/labels.ts` says how each Label it picture is taken. The still and the live 3D both use it, so after changing it retake the pictures (`plates.mjs '^[lkahpt]\d$'`).
 - When a joint moves, only bones and the working muscles are shown. A ligament belongs to two bones, so one end would be left behind.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.

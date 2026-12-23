@@ -1,8 +1,12 @@
-import { useRef, useState } from "preact/hooks";
-import { boneOf } from "../atlas/anatomy";
-import { landmarkById } from "../atlas/structures";
-import { Cross } from "../icons";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { boneOf, partsOf } from "../atlas/anatomy";
+import { landmarkById, structureById } from "../atlas/structures";
+import type { View, Viewer } from "../atlas/viewer";
+import { useKeys } from "../hooks";
+import { Cross, Turn, Undo } from "../icons";
 import { names, SCENES, targetOf, targetsIn, THIN } from "../label";
+import { claim } from "../live";
+import { hasAsked, keepAtlas, stored } from "../offline";
 import { Painted, type PaintedApi } from "../Painted";
 import { pictures } from "../Plate";
 
@@ -30,42 +34,219 @@ export const NumbersButton = ({ spots: { numbers, setNumbers } }: { spots: Spots
   </button>
 );
 
-/** A picture with one part to name or to find. Once answered, that part keeps its colour and the rest fades back. */
+/** How much nearer a part to be named is shown, so it's in the middle and easy to make out. */
+const NEARER = 1.45;
+/** The middle of the piece of the still picture to show: as close to the part as it can be without running off the edge. */
+const crop = ([x, y]: readonly [number, number]) => [x, y].map((v) => Math.max(0.5 / NEARER, Math.min(1 - 0.5 / NEARER, v))) as [number, number];
+
+type P3 = [number, number, number];
+interface Live {
+  v: Viewer;
+  /** Where the question starts from, which the button goes back to. */
+  home: View;
+  target: P3 | null;
+  numbers: (P3 | null)[];
+  missed: P3 | null;
+}
+
+/**
+ * A picture with one part to name or to find. It starts as a still, and becomes the 3D body in the same place, which can
+ * be turned and zoomed. A part to be named is brought to the middle. One to be found isn't, because that would show where
+ * it is. Once answered, the part keeps its colour and the rest fades back.
+ */
 export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void }) {
   const paint = useRef<PaintedApi>(null);
   const box = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const ink = useRef<SVGSVGElement>(null);
+  const live = useRef<Live | null>(null);
+  const [solid, setSolid] = useState(false);
+  const [moved, setMoved] = useState(false);
+  const [everMoved, setEverMoved] = useState(false);
   const pic = pictures[scene]!;
-  const [x, y] = targetOf(id, scene)!.at;
+  const at = targetOf(id, scene)!.at;
+  const [x, y] = at;
   // The line leaves the picture on the emptier side, away from the middle of the body.
   const side = x < 0.5 ? "left" : "right";
   const bone = landmarkById.has(id) ? boneOf(id)?.id : undefined;
   const isIt = (part: string) => names(id, part) || part === bone;
   const { numbers, touched, setTouched, number } = spots;
   const press = (e: MouseEvent) => {
-    if (!tap || picked || (e.target as HTMLElement).closest("button")) return;
+    if (!tap || picked || live.current || (e.target as HTMLElement).closest("button")) return;
     const r = box.current!.getBoundingClientRect();
-    const at: [number, number] = [(e.clientX - r.x) / r.width, (e.clientY - r.y) / r.height];
-    const part = paint.current?.at(...at);
+    const where: [number, number] = [(e.clientX - r.x) / r.width, (e.clientY - r.y) / r.height];
+    const part = paint.current?.at(...where);
     if (!part) return;
-    setTouched(at);
+    setTouched(where);
     pick(part);
   };
-  return (
-    <div class="canvas" ref={box} onClick={press} style={{ aspectRatio: `${pic.w} / ${pic.h}` }}>
-      <Painted
-        id={scene}
-        api={paint}
-        label={`${SCENES[scene]!.view}.${tap ? "" : " A pointer marks one part."}`}
-        weight={(part) => (!picked ? 1 : isIt(part) ? 1 : picked === part || (!tap && names(picked, part)) ? 0.55 : 0)}
-        slow={420}
-      />
-      {(!tap || picked) && (
-        <svg class="pointer" viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">
-          <polyline pathLength="1" points={`${side === "left" ? 8 : pic.w - 8},${y * pic.h} ${x * pic.w},${y * pic.h}`} />
-          <circle class="ring" cx={x * pic.w} cy={y * pic.h} r="17" />
-          <circle cx={x * pic.w} cy={y * pic.h} r="6.5" />
-        </svg>
-      )}
+
+  /** Everything drawn over the body follows it round. */
+  const follow = () => {
+    const l = live.current;
+    const el = ink.current;
+    if (!l || !host.current) return;
+    const w = host.current.clientWidth;
+    if (el && l.target) {
+      const [px, py] = l.v.project(l.target);
+      el.setAttribute("viewBox", `0 0 ${w} ${w}`);
+      el.querySelector("polyline")!.setAttribute("points", `${(Math.abs(px / w - 0.5) < 0.1 ? side === "left" : px < w / 2) ? 6 : w - 6},${py} ${px},${py}`);
+      for (const c of el.querySelectorAll("circle")) {
+        c.setAttribute("cx", String(px));
+        c.setAttribute("cy", String(py));
+      }
+    }
+    const put = (e: HTMLElement | null | undefined, p: P3 | null | undefined) => {
+      if (!e || !p) return;
+      const [px, py] = l.v.project(p);
+      e.style.left = `${px}px`;
+      e.style.top = `${py}px`;
+      e.hidden = px < 0 || py < 0 || px > w || py > w;
+    };
+    host.current.querySelectorAll<HTMLElement>(".number").forEach((e, i) => put(e, l.numbers[i]));
+    // Chosen by its number, or before the 3D was ready.
+    put(host.current.querySelector<HTMLElement>(".missed-tap"), l.missed ?? l.numbers[spots.spots.findIndex((s) => s.id === picked)]);
+  };
+  const bodies = (part: string) => new Set(landmarkById.has(part) ? [boneOf(part)!.id] : [part, ...partsOf(part).map((p) => p.id)]);
+  /** Whether what's drawn where a part's pointer is really is that part. One drawing answers for all of them, because each one takes a slow phone a while. */
+  const looking = async (l: Live) => {
+    const { near } = await l.v.spotsSoon(320);
+    return (part: string, p: P3 | null | undefined) => {
+      if (!p) return false;
+      const [px, py] = l.v.project(p);
+      return [...bodies(part)].some((b) => near(px, py, structureById.get(b)));
+    };
+  };
+  /** Once it's still: a pointer to something now on the far side is drawn faint, and so is a number. */
+  const settle = async () => {
+    const l = live.current;
+    if (!l || !host.current) return;
+    follow();
+    const [a, b] = [l.v.where, l.home];
+    // The same direction can be 180 or -180.
+    const now = Math.abs(((((a.az - b.az) % 360) + 540) % 360) - 180) + Math.abs(a.el - b.el) > 2 || Math.abs(a.r / b.r - 1) > 0.03 || a.at.some((v, k) => Math.abs(v - b.at[k]!) > b.r * 0.05);
+    setMoved(now);
+    if (now) setEverMoved(true);
+    const marked = [...host.current.querySelectorAll<HTMLElement>(".number")];
+    if (!marked.length && !ink.current) return;
+    const sees = await looking(l);
+    if (live.current !== l || !l.v.still) return;
+    ink.current?.classList.toggle("behind", !sees(id, l.target));
+    marked.forEach((e, i) => e.classList.toggle("behind", !sees(spots.spots[i]!.id, l.numbers[i])));
+  };
+  const latest = useRef({ follow, settle, pick, picked, tap, setTouched });
+  latest.current = { follow, settle, pick, picked, tap, setTouched };
+
+  const stop = useRef(() => {
+    const l = live.current;
+    live.current = null;
+    if (!l) return;
+    l.v.onRest = l.v.onMove = () => {};
+    l.v.onTap = () => {};
+    l.v.halve(false);
+    l.v.canvas.remove();
+    onGone.current();
+  }).current;
+  const onGone = useRef(() => {});
+  onGone.current = () => host.current && setSolid(false);
+
+  useEffect(() => {
+    let here = true;
+    const start = async () => {
+      // With no signal, or a phone set to save data, the still picture stays unless the body is already on the device.
+      const cheap = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+      if ((cheap || !navigator.onLine) && !(await stored("body"))) return;
+      const [{ onLost, takeViewer }, { LABELS }] = await Promise.all([import("../atlas/stage"), import("../atlas/labels")]);
+      if (!here || !host.current) return;
+      claim(stop);
+      const v = takeViewer(host.current);
+      if (!v) return;
+      const fit = () => host.current && v.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
+      try {
+        await v.load("body");
+      } catch {
+        return v.canvas.remove(); // no signal, so the still picture stays
+      }
+      if (!here || !host.current || v.canvas.parentElement !== host.current) return;
+      const { view, look, halve } = LABELS[scene]!;
+      v.inPage = false;
+      v.onHover = v.onPlay = () => {};
+      v.play([], null);
+      v.both(false);
+      v.mark([]);
+      v.halve(halve, true);
+      v.setLook(look, true);
+      fit();
+      v.fly(view, 0);
+      const w = host.current.clientWidth;
+      const find = (part: string, [px, py]: readonly [number, number]): P3 | null => v.under3(bodies(part), px * w, py * w) ?? landmarkById.get(part)?.at ?? null;
+      const target = find(id, at);
+      const l: Live = { v, home: view, target, numbers: spots.spots.map((s) => find(s.id, s.at)), missed: null };
+      if (!tap && target) {
+        const [cx, cy] = crop(at);
+        const from = v.under(cx * w, cy * w);
+        v.fly({ ...view, r: view.r / NEARER, at: [from.x, from.y, from.z] }, 0);
+        l.home = { ...view, r: view.r / NEARER, at: target };
+        v.fly(l.home, 650);
+      }
+      live.current = l;
+      v.onMove = () => latest.current.follow();
+      v.onRest = () => void latest.current.settle();
+      v.onTap = (px, py) => {
+        const now = latest.current;
+        if (!now.tap || now.picked) return;
+        const s = v.pick(px, py, 10);
+        if (!s) return;
+        l.missed = v.under3(new Set([s.id]), px, py) ?? s.at.body!.slice(0, 3) as P3;
+        now.setTouched([px / w, py / w]);
+        now.pick(s.id);
+      };
+      onLost(() => stop());
+      setMoved(false);
+      setSolid(true);
+      v.wake();
+      if (hasAsked()) void keepAtlas();
+    };
+    void start().catch((e) => console.warn("The still picture will do", e));
+    return () => void (here = false);
+  }, [scene, id, tap]);
+  useEffect(() => {
+    const watch = new ResizeObserver(() => {
+      const [l, h] = [live.current, host.current];
+      if (l && h) l.v.resize(h.clientWidth, h.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
+    });
+    watch.observe(host.current!);
+    return () => {
+      watch.disconnect();
+      stop();
+    };
+  }, []);
+
+  // Once answered, the part keeps its colour. If it has been turned out of sight, the body turns back to show it.
+  useEffect(() => {
+    const l = live.current;
+    if (!l || !solid) return;
+    void import("../atlas/labels").then(({ LABELS }) => {
+      if (live.current !== l) return;
+      const plain = LABELS[scene]!.look;
+      l.v.setLook((s, role, pack) => {
+        const as = plain(s, role, pack);
+        if (!picked || !as.solid) return as;
+        return isIt(s.id) ? { solid: 1, glow: 0.25 } : { solid: 1, faint: picked === s.id || (!tap && names(picked, s.id)) ? 0.4 : 0.86 };
+      });
+      if (picked) void looking(l).then((sees) => live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
+    });
+    follow();
+  }, [picked, solid, scene, id]);
+  useLayoutEffect(() => {
+    if (live.current) void settle();
+  }, [numbers, picked, solid]);
+
+  const turn = (az: number, el = 0) => () => live.current?.v.turn(az, el);
+  useKeys({ ArrowLeft: turn(20), ArrowRight: turn(-20), ArrowUp: turn(0, 12), ArrowDown: turn(0, -12) });
+
+  const dots = (
+    <>
       {tap && picked && !right && touched && (
         <span class="missed-tap" style={{ left: `${touched[0] * 100}%`, top: `${touched[1] * 100}%` }}>
           <Cross />
@@ -76,6 +257,53 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
           {i + 1}
         </button>
       ))}
+    </>
+  );
+  const [cx, cy] = crop(at);
+  return (
+    <div class={`canvas ${solid ? "solid" : ""}`} ref={box} onClick={press} style={{ aspectRatio: `${pic.w} / ${pic.h}` }}>
+      <div class="frame">
+        <div class="flat" style={tap ? {} : { transform: `scale(${NEARER}) translate(${(0.5 - cx) * 100}%, ${(0.5 - cy) * 100}%)` }}>
+          <Painted
+            id={scene}
+            api={paint}
+            label={`${SCENES[scene]!.view}.${tap ? "" : " A pointer marks one part."}`}
+            weight={(part) => (!picked ? 1 : isIt(part) ? 1 : picked === part || (!tap && names(picked, part)) ? 0.55 : 0)}
+            slow={420}
+          />
+          {!solid && (!tap || picked) && (
+            <svg class="pointer" viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">
+              <polyline pathLength="1" points={`${side === "left" ? 8 : pic.w - 8},${y * pic.h} ${x * pic.w},${y * pic.h}`} />
+              <circle class="ring" cx={x * pic.w} cy={y * pic.h} r="17" />
+              <circle cx={x * pic.w} cy={y * pic.h} r="6.5" />
+            </svg>
+          )}
+          {!solid && dots}
+        </div>
+      </div>
+      <div class="body3d" ref={host}>
+        {solid && (!tap || picked) && (
+          <svg class="pointer" ref={ink} aria-hidden="true">
+            <polyline pathLength="1" />
+            <circle class="ring" r="12" />
+            <circle r="4.6" />
+          </svg>
+        )}
+        {solid && dots}
+      </div>
+      {solid && (
+        <div class="turns">
+          {!everMoved && !picked && <span class="hint">Drag to turn</span>}
+          {moved && (
+            <button type="button" class="round" onClick={() => live.current?.v.fly(live.current.home, 600)} aria-label="Put it back" title="Put it back">
+              <Undo />
+            </button>
+          )}
+          <button type="button" class="round" onClick={() => live.current?.v.fly({ ...live.current.v.where, az: live.current.v.where.az + 180 }, 900)} aria-label="Turn round to the other side" title="Turn round">
+            <Turn />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

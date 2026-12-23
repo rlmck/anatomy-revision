@@ -4,17 +4,16 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 
 ## Unfinished
 
-1. **Muscles and bones as choices in the atlas,** beside nerves and blood vessels. From the learner.
-2. **Joints named in the atlas.** From the learner.
-3. **The rest of real use on the learner's phone and laptop.** The first feedback came back on 23 December and is items 1 and 2 and what was fixed that day. Still to check: installing, aeroplane mode, the status bar in dark mode, Safari, and how long a session really takes. Fix what comes back first.
-4. **First save for offline is slow.** About 75 seconds on the live site for 408 files, fetched one at a time. Until it finishes, the app won't work offline.
-5. **More cases:** 16 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 6, neuro and cardio 5 each.
-6. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
-7. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
-8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
-9. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
-10. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
-11. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
+1. **The rest of real use on the learner's phone and laptop.** Two rounds of feedback came back on 23 December, and both have been dealt with. Still to check: installing, aeroplane mode, the status bar in dark mode, Safari, how long a session really takes, and how smoothly Label it turns in 3D on the phone. Fix what comes back first.
+2. **Progress that doesn't show on the body map.** 125 of the 313 core cards, and 14 of the first 20, are in topics with no place on the map, such as movement words, tissues and the nervous system. They count in Guides and Progress, but the map doesn't change. The owner was asked and chose only to show cards met. Raise it again if the learner still finds progress stuck.
+3. **First save for offline is slow.** About 75 seconds on the live site for 408 files, fetched one at a time. Until it finishes, the app won't work offline.
+4. **More cases:** 21 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 11, neuro and cardio 5 each, so do those two next. The learner loves the cases, and climbing.
+5. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
+6. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
+7. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
+8. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
+9. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
+10. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
 
 ## Gaps in core topics
 
@@ -22,8 +21,8 @@ There's no target for the number of cards. 341 is enough before the course, and 
 
 1. **Spinal cord and tracts:** no card on any tract. Corticospinal tract, dorsal columns, spinothalamic tract.
 2. **Reflexes:** the knee jerk is the only one. Ankle jerk (a case already asks about it), biceps reflex, triceps reflex.
-3. **Elbow, forearm and hand:** nothing says which muscles bend the fingers. Flexor digitorum superficialis, flexor digitorum profundus.
-4. **Shoulder:** two of the joints that move the shoulder blade are missing, and so are the words for how it turns. Sternoclavicular joint, scapulothoracic joint, upward rotation, downward rotation.
+3. **Elbow, forearm and hand:** nothing says which muscles bend the fingers, or what a finger pulley is, though a case is about one. Flexor digitorum superficialis, flexor digitorum profundus.
+4. **Shoulder:** two of the joints that move the shoulder blade are missing, and so are the words for how it turns. Sternoclavicular joint (named in the atlas, but with no card), scapulothoracic joint, upward rotation, downward rotation.
 5. **Wrist:** no names for its side-to-side movements, and the scaphoid is the only carpal bone. Radial deviation, ulnar deviation, lunate, pisiform, hamate, trapezium.
 6. **Brain:** nothing on the basal ganglia.
 
@@ -41,6 +40,7 @@ Not counted as gaps: the waiting topics on types of bone, bone structure, blood,
 - **The last small wording edits to the 10 newest cases** weren't read a third time, and not every recording of those cases was watched.
 - **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, lateral or medial cord of the brachial plexus, anterior interosseous artery, bursae, or anything inside the eye or ear. Those cards show words.
 - **The 131 newly named nerve and vessel parts** had their relationships read twice, but where each one sits was only checked by its position in the model, not against a labelled plate one by one.
+- **The 40 joints in the atlas** aren't in the model. Each point was measured halfway between the two bones and looked at, but not compared with a labelled plate one by one. Their names, types and bones were read twice.
 - **The model's joint capsule and the ligament at the front of the ankle (ATFL)** look rough close up. The rotator cuff picture from behind hides subscapularis.
 
 ## Parked ideas

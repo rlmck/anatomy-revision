@@ -31,7 +31,7 @@
 .case footer { display: flex; gap: 10px; }
 .case .btn { min-height: 60px; border-radius: 30px; }
 .case .btn + .btn, .case .btn:has(+ .btn), .game .btn + .btn, .game .btn:has(+ .btn) { flex: 1; width: auto; padding: 0 8px; font-size: 17px; white-space: nowrap; }
-.case .canvas { position: relative; width: min(100%, 50vh); margin: 0 auto; touch-action: manipulation; }
+.case .canvas { position: relative; width: min(100%, 50vh); margin: 0 auto 52px; touch-action: manipulation; }
 .case .painted { opacity: 1; }
 .case.by-tap .words > .text { align-self: center; display: flex; align-items: center; gap: 8px; }
 
@@ -327,7 +327,7 @@
   .case .opts .is-other { min-height: 48px; }
   .case:not(.opening, .answered, .by-tap) .look { display: grid; }
   .case .look .mover { width: 100%; }
-  .case .canvas { width: min(100%, calc(100vh - 110px)); }
+  .case .canvas { width: min(100%, calc(100vh - 162px)); }
   .case .words { justify-content: center; padding: 10px 0; }
   .case-title { font-size: 46px; }
   .notes .story, .notes .more { font-size: 20px; }

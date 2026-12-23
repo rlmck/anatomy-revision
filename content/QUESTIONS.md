@@ -92,3 +92,11 @@ The atlas says what each nerve or vessel comes from or drains into. It says noth
 - **Plantar venous arch:** drains into both the medial and lateral plantar veins.
 - **Dorsal metacarpal, dorsal metatarsal and posterior intercostal arteries:** the first one or two come from somewhere different from the rest.
 - **Circumflex scapular and thoracodorsal veins:** probably into the subscapular vein, as the arteries match, but no source said so directly.
+
+## Joints in the atlas
+
+The atlas gives each joint's type. It says nothing for these three, because the sources disagree:
+
+- **Thumb knuckle (first metacarpophalangeal joint):** a hinge, or condyloid.
+- **Sacroiliac joint:** synovial, or part synovial and part fibrous.
+- **Calcaneocuboid joint:** a saddle joint, or condyloid.

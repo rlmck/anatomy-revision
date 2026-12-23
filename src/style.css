@@ -20,6 +20,7 @@
   --nerve: #e6b92f; --nerve-rest: #fbf3d6; --nerve-met: #f3d983;
   --artery: #cb4630; --artery-rest: #fae0d5; --artery-met: #ee9d88;
   --vein: #3f7cc0; --vein-rest: #dce9f6; --vein-met: #97bee5;
+  --joint: #17806f;
   --lung: #dd9196; --lung-rest: #f9e3e2; --lung-met: #efbcbf;
   --airway: #f3e3b4; --airway-rest: #fbfaf5; --airway-met: #f6eed4;
   --accent: #ab3a26; --btn: #b23c28; --on-btn: #ffffff;
@@ -45,6 +46,7 @@
   --nerve: #e3b838; --nerve-rest: #45442f; --nerve-met: #94802f;
   --artery: #ec7a5f; --artery-rest: #50393a; --artery-met: #a35747;
   --vein: #74aae2; --vein-rest: #2b4358; --vein-met: #46719e;
+  --joint: #55c4af;
   --lung: #df9196; --lung-rest: #4d3a40; --lung-met: #8a5a60;
   --airway: #eadfc4; --airway-rest: #4b545a; --airway-met: #9a9480;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;
@@ -67,6 +69,7 @@
   --nerve: #e3b838; --nerve-rest: #45442f; --nerve-met: #94802f;
   --artery: #ec7a5f; --artery-rest: #50393a; --artery-met: #a35747;
   --vein: #74aae2; --vein-rest: #2b4358; --vein-met: #46719e;
+  --joint: #55c4af;
   --lung: #df9196; --lung-rest: #4d3a40; --lung-met: #8a5a60;
   --airway: #eadfc4; --airway-rest: #4b545a; --airway-met: #9a9480;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;

@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Vector3 } from "three";
 import { expect, it } from "vitest";
-import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES } from "../src/atlas/anatomy";
-import { look } from "../src/atlas/looks";
+import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, type Sort } from "../src/atlas/anatomy";
+import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
+import { look, NONE } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
 import { between, lean, MOVES, RIG, rigs } from "../src/atlas/moves";
 import { landmarks, structureById, structures } from "../src/atlas/structures";
@@ -73,7 +74,7 @@ it("leaves nothing behind when a joint moves", () => {
     const whole = parts.filter((p) => ![1, 2].every((role) => GRIPS[p.id]?.[role - 1] || ends.has(`${p.id}/${role}`))).map((p) => p.id);
     // A muscle drawn whole only bends with the trunk, so it can't be used for any other joint.
     if (whole.length) for (const m of moves) expect(m, `${id}: ${whole.join()}`).toMatch(/Trunk/);
-    const shown = look({ place: null, layer: 1, nerves: false, vessels: false, parts, mode: "move", nerveIds: [], whole });
+    const shown = look({ place: null, layer: 1, on: NONE, parts, mode: "move", nerveIds: [], whole });
     for (const [s, role, rig] of pieces) {
       const l = shown(structures[s]!, role as 0 | 1 | 2, "body");
       if (rig === RIG.still && !role && (l.solid || l.ghost)) expect(whole.includes(structures[s]!.id) || /hip-bone|skull|acetabular|coccyx|pubic/.test(structures[s]!.id), `${id}: ${structures[s]!.id}`).toBe(true);
@@ -116,4 +117,36 @@ it("colours the map in as cards are met and learnt", () => {
   }
   expect(met("msk:deltoid")).toBe(0.5);
   expect(REGIONS.every((r) => r.topics.every((t) => topicById.has(t)))).toBe(true);
+});
+
+it("gives every joint its bones, a place to point at and a type that has a card", () => {
+  expect(new Set(JOINTS.map((j) => j.id)).size).toBe(JOINTS.length);
+  for (const j of JOINTS) {
+    expect(j.id.startsWith("j:") ? !cardById.has(j.id) && !!j.what : cardById.has(j.id) && !j.what, j.id).toBe(true);
+    if (j.type) {
+      expect(cardById.get(j.type)?.topic, j.id).toBe("jointclass");
+      // The words and the card they lead to agree.
+      expect(j.what!.toLowerCase(), j.id).toContain(cardById.get(j.type)!.term.toLowerCase().replace(/ joint$/, ""));
+    }
+    for (const b of [...j.bones, ...(j.clear ?? [])]) expect(structureById.has(b), `${j.id}: ${b}`).toBe(true);
+    for (const [x, , , r] of j.at) expect(x <= 0 && Math.abs(r) < 0.04, j.id).toBe(true);
+    expect(placeOf(j.id), j.id).toBeTruthy();
+    expect(find(j.name).map((f) => f.id), j.id).toContain(j.id);
+  }
+  expect(JOINTS.filter((j) => !j.small).length).toBeGreaterThan(18);
+  expect(pointsOf(JOINTS, [0, 1, 0]).length).toBe(MOST_POINTS);
+  // Every joint with a card about where bones meet is there to be found.
+  for (const id of Object.keys(GROUPS)) if (/-joint$/.test(id)) expect(jointById.has(id), id).toBe(true);
+});
+
+it("fades back whatever isn't picked out", () => {
+  const place = PLACES.find((p) => p.id === "shoulder")!;
+  const see = (...on: Sort[]) => (id: string) => look({ place, layer: 1, on: new Set(on), parts: [], mode: "place", nerveIds: [] })(structureById.get(id)!, 0, "body");
+  expect(see()("msk:deltoid")).toEqual({ solid: 1 });
+  expect(see("muscles")("msk:deltoid")).toEqual({ solid: 1 });
+  expect(see("muscles")("msk:humerus").faint).toBeGreaterThan(0.4);
+  expect(see("bones")("msk:humerus")).toEqual({ solid: 1 });
+  expect(see("bones")("msk:deltoid").solid).toBe(0);
+  expect(see("joints")("s:acromioclavicular-ligament").solid).toBe(0);
+  expect(see("bones", "muscles")("msk:humerus")).toEqual(see("bones", "muscles")("msk:deltoid"));
 });

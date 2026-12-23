@@ -14,6 +14,7 @@
 .lab b { display: block; width: min-content; min-width: 74px; font: 500 18px/1.12 var(--serif); }
 .lab.right b { margin-left: auto; }
 .lab > span { color: var(--soft); }
+.body-map .and { display: block; }
 .map .turn { position: absolute; right: 0; bottom: 0; }
 @media (max-width: 899px) { .bodies[data-showing="front"] [data-view="back"], .bodies[data-showing="back"] [data-view="front"] { display: none; } }
 .organs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }

@@ -1,4 +1,5 @@
 import type { Place } from "./anatomy";
+import { jointById, viewOfJoint } from "./joints";
 import { ANGLES } from "./looks";
 import { landmarkById, type Pack, type Structure } from "./structures";
 import { type View, Viewer } from "./viewer";
@@ -36,6 +37,8 @@ export const onLost = (fn: (() => void) | null) => {
 /** What to frame for some structures, looked at from their best side. */
 export function viewOf(id: string, parts: readonly Structure[], place: Place | null): View {
   if (CLOSE[id]) return CLOSE[id];
+  const joint = jointById.get(id);
+  if (joint) return viewOfJoint(joint);
   const [head, ...rest] = parts;
   const boxes = head!.all && rest.every((p) => p.whole) ? [head!.all] : parts.map((p) => p.at[(["heart", "lungs", "brain"] as Pack[]).find((k) => place?.packs.includes(k) && p.at[k]) ?? (Object.keys(p.at) as Pack[])[0]!]!);
   const lo = [0, 1, 2].map((k) => Math.min(...boxes.map((b) => b[k]! - b[3] * 0.8)));

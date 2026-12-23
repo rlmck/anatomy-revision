@@ -1,8 +1,9 @@
 // Every still picture the app shows, and how to take it. The same viewer draws them as draws the live atlas.
 import { boneOf, NERVES, onBody, partsOf, type Place, PLACES, placeById, placeOf } from "../../src/atlas/anatomy";
-import { look, skeleton, type Mode, type Show } from "../../src/atlas/looks";
+import { look, NONE, skeleton, type Mode, type Show } from "../../src/atlas/looks";
 import { MOTIONS, poseAt } from "../../src/atlas/motions";
 import { type Pose, RIG, rigs } from "../../src/atlas/moves";
+import { LABELS } from "../../src/atlas/labels";
 import { MARK_CLEAR, POINTER, viewOf, viewOfMark, WHOLE } from "../../src/atlas/stage";
 import { landmarkById, landmarks, packs, type Pack, type Structure, structureById, structures } from "../../src/atlas/structures";
 import { BoxGeometry, ConeGeometry, CylinderGeometry, Quaternion, SphereGeometry, TubeGeometry, CatmullRomCurve3, Vector3, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, type Scene as World } from "three";
@@ -42,7 +43,7 @@ export interface Scene {
   /** Also save where a pointer can go for every card in view. */
   label?: boolean;
 }
-const base: Show = { place: null, layer: 1, nerves: false, vessels: false, parts: [], mode: "place", nerveIds: [] };
+const base: Show = { place: null, layer: 1, on: NONE, parts: [], mode: "place", nerveIds: [] };
 const scene = (id: string, view: View, show: Partial<Show>, extra: Partial<Scene> = {}): Scene => ({ id, w: 720, h: 600, view, look: look({ ...base, ...show }), ...extra });
 const ofPlace = (p: Place): View => ({ at: p.at, r: p.r, az: p.az, el: p.el ?? 0 });
 
@@ -58,58 +59,6 @@ const DROP: Record<string, RegExp> = {
 };
 /** Where a pointer goes when the middle of the part would be next to something else. */
 const AIM: Record<string, Record<string, [number, number]>> = { h5: { "msk:metacarpals": [0.497, 0.45] } };
-const LABELS: { id: string; view: View; layer: number; clear?: string[]; look: Scene["look"]; halve?: boolean }[] = [];
-/** `one` draws a single leg, and `under` leaves out whatever is centred above that height, for looking up at the sole. `arm` draws one arm and nothing else. */
-const label = (id: string, view: Partial<View> & Pick<View, "at" | "r">, layer: number, off: RegExp = /capsule/, { one = false, under = 9, arm = false } = {}) => {
-  const plain = look({ ...base, place: placeById.get("shoulder")!, layer });
-  LABELS.push({ id, view: { az: 0, el: 0, ...view }, layer, halve: one, look: (s, role, pack) => (off.test(s.id) || (s.at.body && s.at.body[1] > under) || /interosseous-membrane-of-forearm/.test(s.id) || (s.at.body && (arm ? Math.abs(s.at.body[0]) < 0.15 : view.at[1] < 1 && Math.abs(s.at.body[0]) > 0.19)) ? { solid: 0 } : plain(s, role, pack)) });
-};
-const SHOULDER: [number, number, number] = [-0.115, 1.335, -0.02];
-label("l1", { at: SHOULDER, r: 0.17, az: 180 }, 1);
-label("l2", { at: [-0.105, 1.355, -0.02], r: 0.15, az: 180 }, 2);
-label("l3", { at: SHOULDER, r: 0.17, az: 0 }, 1);
-label("l4", { at: [-0.13, 1.35, -0.02], r: 0.12, az: -8 }, 3, /ribs|sternum|costal|intercostal|transversus|thoracic-vert|supraspinous|ligamenta|disc|intervertebral|levatores|rotatores|multifidus|semispinalis|diaphragm|longus-col|scalenes|splenius/);
-label("l5", { at: [-0.15, 1.34, -0.02], r: 0.2, az: -90 }, 1);
-label("l6", { at: [-0.12, 1.36, -0.02], r: 0.13, az: 180 }, 4);
-label("l7", { at: [-0.11, 1.36, -0.02], r: 0.13, az: 0 }, 4);
-label("t1", { at: [-0.09, 0.7, 0], r: 0.25, az: 0 }, 1);
-label("t2", { at: [-0.09, 0.73, 0], r: 0.26, az: 180 }, 1);
-label("t3", { at: [-0.095, 0.86, 0], r: 0.13, az: 180 }, 2);
-label("t4", { at: [-0.095, 0.86, 0], r: 0.13, az: 180 }, 3);
-label("t5", { at: [-0.1, 0.75, 0], r: 0.27, az: -90 }, 1);
-label("t6", { at: [-0.08, 0.8, 0], r: 0.21, az: 0 }, 4);
-label("t7", { at: [-0.08, 0.84, 0], r: 0.17, az: 180 }, 4);
-const ONE = { one: true };
-const STRAPS = /capsule|retinaculum/;
-label("k1", { at: [-0.085, 0.475, 0], r: 0.16, az: 0 }, 1, STRAPS, ONE);
-label("k2", { at: [-0.085, 0.475, 0], r: 0.16, az: 180 }, 1, STRAPS, ONE);
-label("k3", { at: [-0.085, 0.435, 0], r: 0.075, az: 0 }, 4, STRAPS, ONE);
-label("k4", { at: [-0.085, 0.435, 0], r: 0.07, az: 180 }, 4, STRAPS, ONE);
-label("k5", { at: [-0.085, 0.475, 0], r: 0.16, az: -90 }, 1, STRAPS, ONE);
-label("k6", { at: [-0.085, 0.475, 0], r: 0.16, az: 90 }, 1, STRAPS, ONE);
-label("a1", { at: [-0.09, 0.22, 0.02], r: 0.23, az: -14 }, 1, STRAPS, ONE);
-label("a2", { at: [-0.085, 0.22, 0], r: 0.23, az: -142 }, 1, STRAPS, ONE);
-label("a3", { at: [-0.085, 0.22, 0.03], r: 0.23, az: -90 }, 1, STRAPS, ONE);
-label("a4", { at: [-0.085, 0.24, 0], r: 0.22, az: 180 }, 3, STRAPS, ONE);
-label("a5", { at: [-0.085, 0.06, 0.02], r: 0.108, az: -90 }, 4, STRAPS, ONE);
-label("a6", { at: [-0.085, 0.06, 0.02], r: 0.112, az: 90 }, 4, STRAPS, ONE);
-label("a7", { at: [-0.095, 0.02, 0.03], r: 0.13, az: 180, el: -80 }, 1, STRAPS, { one: true, under: 0.13 });
-const ARM = { one: true, arm: true };
-const PALM = /capsule|retinaculum|palmar-aponeurosis|superficial-transverse|fibrous-sheath/;
-label("h1", { at: [-0.2, 1.12, 0], r: 0.17, az: 0 }, 1, STRAPS, ARM);
-label("h2", { at: [-0.2, 1.12, 0], r: 0.17, az: 180 }, 1, STRAPS, ARM);
-label("h3", { at: [-0.245, 0.925, 0], r: 0.155, az: 0 }, 1, PALM, ARM);
-label("h4", { at: [-0.225, 1.04, 0], r: 0.11, az: -110 }, 3, STRAPS, ARM);
-label("h5", { at: [-0.272, 0.8, 0.02], r: 0.115, az: 0 }, 4, STRAPS, ARM);
-label("h6", { at: [-0.215, 1.07, 0], r: 0.09, az: 180 }, 4, STRAPS, ARM);
-label("h7", { at: [-0.215, 1.07, 0], r: 0.09, az: 35 }, 4, STRAPS, ARM);
-label("p1", { at: [0, 0.91, 0], r: 0.17, az: 0 }, 4);
-label("p2", { at: [0, 0.91, 0], r: 0.17, az: 180 }, 4);
-label("p3", { at: [-0.03, 0.96, 0], r: 0.19, az: 0 }, 3, /capsule|abdominis|oblique|pyramidalis|costal|diaphragm|intercostal|transversus|inguinal/);
-label("p4", { at: [-0.08, 0.9, 0], r: 0.135, az: -90 }, 4, /capsule|femur|femoral-lig|sacrotuberous|sacrospinous/);
-label("p5", { at: [0, 0.88, 0], r: 0.14, az: 180, el: -70 }, 3, /capsule/, { under: 1 });
-label("p6", { at: [-0.09, 0.88, 0], r: 0.16, az: -90 }, 2, /capsule|abdominis|oblique|pyramidalis/);
-label("p7", { at: [-0.09, 0.88, 0], r: 0.16, az: -90 }, 3, /capsule|abdominis|oblique|pyramidalis/);
 
 /* ---------- covers and ideas ---------- */
 const bones = skeleton({});
@@ -290,7 +239,7 @@ export function scenes(): Scene[] {
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
   out.push(...ideas(), ...covers(), ...motions());
-  for (const l of LABELS) out.push(scene(l.id, l.view, { place: placeById.get("shoulder")!, layer: l.layer, ...(l.clear && { clear: l.clear }) }, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
+  for (const [id, l] of Object.entries(LABELS)) out.push(scene(id, l.view, {}, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
 }
 

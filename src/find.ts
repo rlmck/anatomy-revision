@@ -1,3 +1,4 @@
+import { JOINTS } from "./atlas/joints";
 import { landmarks, structures } from "./atlas/structures";
 import { cardById, cards, topicById, topics } from "./content";
 
@@ -22,12 +23,21 @@ const ALSO: Record<string, string> = {
   "neuro:common-fibular-nerve": "peroneal", "neuro:deep-fibular-nerve": "peroneal", "msk:fibularis-longus": "peroneus longus", "cardio:blood-pressure": "bp", "cardio:oxygen-saturation": "sats spo2", "found:active-range-of-motion": "arom", "found:passive-range-of-motion": "prom",
 };
 
-/** Other names in use for nerves and vessels, so a search by either finds them. */
+/** Other names in use for nerves, vessels and joints, so a search by either finds them. */
 const OTHER: [RegExp, string][] = [
   [/cutaneous nerve of the forearm|vein of the forearm/, "antebrachial"],
   [/cutaneous nerve of the arm/, "brachial"],
   [/cutaneous nerve of the thigh/, "femoral"],
   [/fibular/i, "peroneal"],
+  [/^Metacarpophalangeal/, "mcp"],
+  [/^Proximal interphalangeal/, "pip"],
+  [/^Distal interphalangeal/, "dip"],
+  [/^Metatarsophalangeal/, "mtp"],
+  [/^Carpometacarpal/, "cmc base of thumb"],
+  [/^Temporomandibular/, "tmj jaw"],
+  [/^Facet/, "zygapophyseal"],
+  [/^Sternocostal/, "sternochondral"],
+  [/^Tarsometatarsal/, "lisfranc"],
   [/Profunda brachii/, "deep brachial"],
   [/Profunda femoris/, "deep femoral"],
   [/Coeliac/, "celiac"],
@@ -64,6 +74,7 @@ function build(): Entry[] {
   for (const t of topics) add({ id: t.id, name: t.name, about: `Guide, ${cards.filter((c) => c.topic === t.id).length} cards`, kind: "topic", deck: t.deck }, t.short, 0.2);
   for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
   for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", -6.5); // things to learn come before things only drawn
+  for (const j of JOINTS) if (!cardById.has(j.id)) add({ id: j.id, name: j.name, about: j.what!, kind: "part" }, "", -6.5);
   return out;
 }
 

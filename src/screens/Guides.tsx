@@ -68,7 +68,7 @@ export function Guides({ app }: { app: App }) {
                         <b>{t.name}</b>
                         <Ring {...n} />
                         <span class="sr">
-                          {n.learnt} of {n.all} learnt
+                          {n.met} of {n.all} met{n.learnt > 0 && `, ${n.learnt} learnt`}
                         </span>
                       </a>
                     </li>

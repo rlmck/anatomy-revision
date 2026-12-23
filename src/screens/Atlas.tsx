@@ -1,19 +1,34 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
-import { ACTIONS, boneOf, branchesOf, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, withBranches } from "../atlas/anatomy";
-import { look, type Mode } from "../atlas/looks";
+import { ACTIONS, boneOf, branchesOf, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
+import { type Joint, jointById, JOINTS, pointsOf } from "../atlas/joints";
+import { look, type Mode, NONE } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
-import { POINTER, MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
+import { CLOSE, POINTER, MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
 import { landmarkById, landmarks, type Pack, type Structure, structureById } from "../atlas/structures";
 import type { Viewer } from "../atlas/viewer";
 import { cardById, topicById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Alone, Back, Book, Drop, Glass, Nerve, Turn } from "../icons";
+import { Alone, Back, Bone, Book, Drop, Glass, JointIcon, Muscle, Nerve, Turn } from "../icons";
 import { Plate } from "../Plate";
 import { Page } from "./Root";
 
 const KIND: Record<string, string> = { bone: "Bone", muscle: "Muscle", tendon: "Tendon or fascia", cartilage: "Cartilage", ligament: "Ligament", nerve: "Nervous system", artery: "Artery", vein: "Vein", lung: "Lung", airway: "Airway", valve: "Heart valve" };
 const KIND_OF: Record<string, string> = { "cardio:right-atrium": "Heart chamber", "cardio:left-atrium": "Heart chamber", "cardio:right-ventricle": "Heart chamber", "cardio:left-ventricle": "Heart chamber" };
+
+/** The switches, in the order they're read. */
+const SORTS: readonly [sort: Sort, name: string, says: string, icon: () => preact.JSX.Element][] = [
+  ["muscles", "Muscles", "Muscles", Muscle],
+  ["bones", "Bones", "Bones", Bone],
+  ["joints", "Joints", "Joints", JointIcon],
+  ["nerves", "Nerves", "Nerves", Nerve],
+  ["vessels", "Vessels", "Blood vessels", Drop],
+];
+const inView = (on: Sorts) => {
+  const names = SORTS.filter(([s]) => on.has(s)).map(([, name]) => name.toLowerCase());
+  const all = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "");
+  return all ? `${all[0]!.toUpperCase()}${all.slice(1)} in view` : "In view";
+};
 
 interface Tag {
   id: string;
@@ -28,6 +43,8 @@ interface Tag {
 
 const SHORT: Record<string, string> = { "neuro:primary-somatosensory-cortex": "Sensory cortex", "neuro:primary-motor-cortex": "Motor cortex" };
 const short = (s: string, id = "") => SHORT[id] ?? s.replace(/ \(.*\)$/, "").replace(/^(Upper|Lower) and .*? (?=\w+$)/, "");
+/** Where a word too long for a label can be split. */
+const split = (s: string) => s.replace(/(carpo|tarso|Temporo)(phalangeal|mandibular)/, "$1\u00ad$2");
 
 interface Label { id: string; name: string; x: number; y: number; side?: "left" | "right" }
 
@@ -78,14 +95,18 @@ function arrange(list: Label[], width: number, top: number, bottom: number, wide
   let shown = list;
   for (;;) {
     const out = lay(shown);
-    // The least important of the hidden ones goes first, then everything is laid out again.
-    const hidden = shown.filter((q) => !fixed(q) && out.some((l) => over(l, l.side, l.ty, q) && Math.abs(q.y - l.ty) < tall(l) / 2 + 3));
-    if (!hidden.length) return out;
-    shown = shown.filter((l) => l !== hidden.at(-1));
+    // Where a word covers a dot, the less important of the two goes, starting from the end of the list. Then everything is laid out again.
+    const goes = shown.flatMap((q, i) => (fixed(q) ? [] : out.filter((l) => over(l, l.side, l.ty, q) && Math.abs(q.y - l.ty) < tall(l) / 2 + 3).map((l) => Math.max(i, shown.findIndex((s) => s.id === l.id)))));
+    if (!goes.length) return out;
+    const last = Math.max(...goes);
+    shown = shown.filter((_, i) => i !== last);
   }
 }
 
-/** Nerves and vessels are picked and named among each other, without the camera going anywhere. */
+/** The name of a part or a joint. */
+const called = (id: string) => structureById.get(id)?.name ?? jointById.get(id)?.name ?? "";
+
+/** Nerves and vessels are picked and named among each other. The body turns to show each one, but stays where it is. */
 const isLine = (s: Structure | undefined) => !!s && (isNerve(s) || isVessel(s));
 /** "Branch of the" and so on, for one or several. */
 const COMES: Record<string, [one: string, many: string]> = { B: ["Branch of the", "Branches of the"], C: ["Continues from the", "Continue from the"], D: ["Drains into the", "Drain into the"] };
@@ -108,35 +129,39 @@ export function Atlas({ app }: { app: App }) {
   const [state, setState] = useState<"opening" | "ready" | "none" | "failed">("opening");
   const [tags, setTags] = useState<Tag[]>([]);
   const [layer, setLayer] = useState(1);
-  const [nerves, setNerves] = useState(false);
-  const [vessels, setVessels] = useState(false);
+  const [on, setOn] = useState<Sorts>(NONE);
+  const [deep, setDeep] = useState(false);
   const [mode, setMode] = useState<Mode>("place");
   const [move, setMove] = useState<MoveName | null>(null);
   const [turned, setTurned] = useState(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [seen, setSeen] = useState<string[]>([]);
   const [again, setAgain] = useState(0);
+  const [, setLoads] = useState(0);
   const heading = useFocus<HTMLHeadingElement>(`${placeId}/${partId}`);
 
   const actions = (picked && ACTIONS[picked]) || [];
   const nerveIds = (picked && NERVES[picked]) || [];
   const region = !!place?.packs.includes("body");
+  const joint: Joint | undefined = picked ? jointById.get(picked) : undefined;
   const line = !mark && parts.length > 0 && parts.every(isLine);
   // Picked in a region, a nerve or vessel stays among the others there. One opened by its address switches its own kind on.
   const stays = region && line;
-  const showNerves = nerves || (stays && parts.some(isNerve));
-  const showVessels = vessels || (stays && parts.some(isVessel));
+  const shown: Sorts = new Set([...on, ...(stays && parts.some(isNerve) ? (["nerves"] as const) : []), ...(stays && parts.some(isVessel) ? (["vessels"] as const) : [])]);
   /** What gets named and picked first: only what's switched on, if anything is. */
-  const [askNerves, askVessels] = region ? [showNerves, showVessels] : [placeId === "nerves", placeId === "vessels"];
-  const asked = askNerves || askVessels;
+  const asks: Sorts = region ? shown : placeId === "nerves" || placeId === "vessels" ? new Set([placeId]) : NONE;
+  const asked = asks.size > 0;
+  const kinds = [...shown].sort().join();
+  /** The joints to point out: the main ones, and the small ones too if asked for. */
+  const joints = region && !picked && on.has("joints") ? JOINTS.filter((j) => deep || !j.small) : [];
 
   // A new place starts whole, and a new part starts among its neighbours.
   const last = useRef("");
   if (last.current !== `${placeId}`) {
     last.current = `${placeId}`;
     if (layer !== 1) setLayer(1);
-    if (nerves) setNerves(false);
-    if (vessels) setVessels(false);
+    if (on.size) setOn(NONE);
+    if (deep) setDeep(false);
   }
   const lastPart = useRef<string | null>(null);
   if (lastPart.current !== picked) {
@@ -177,7 +202,7 @@ export function Atlas({ app }: { app: App }) {
   }, [viewer, box, placeId, picked]);
 
   // What to load. The first thing opened is the body, and everything else follows once that's on screen.
-  const need = [...new Set<Pack>([...(place?.packs ?? ["body" as const]), "body", ...(showNerves || mode === "nerve" ? (["nerves", "brain"] as const) : []), ...(showVessels ? (["vessels"] as const) : [])])];
+  const need = [...new Set<Pack>([...(place?.packs ?? ["body" as const]), "body", ...(shown.has("nerves") || mode === "nerve" ? (["nerves", "brain"] as const) : []), ...(shown.has("vessels") ? (["vessels"] as const) : [])])];
   useEffect(() => {
     if (!viewer) return;
     let here = true;
@@ -185,6 +210,7 @@ export function Atlas({ app }: { app: App }) {
       .then(() => {
         if (!here) return;
         setState("ready");
+        setLoads((n) => n + 1);
         app.keepAtlas();
       })
       .catch((e) => {
@@ -197,18 +223,29 @@ export function Atlas({ app }: { app: App }) {
   useEffect(() => {
     if (!viewer) return;
     viewer.halve(place?.id === "brain" && layer === 2 && !parts.length);
-    viewer.setLook(look({ place, layer, nerves: showNerves, vessels: showVessels, parts: mark ? [boneOf(picked!)!] : parts, mode, nerveIds, whole: mode === "move" ? parts.filter((p) => !viewer.pulls(p.id)).map((p) => p.id) : [], ...(mark && { clear: MARK_CLEAR[picked!] ?? [] }) }), mode === "move");
-  }, [viewer, placeId, picked, layer, showNerves, showVessels, mode, state]);
+    viewer.setLook(look({ place, layer, on: shown, parts: mark ? [boneOf(picked!)!] : parts, mode, nerveIds, whole: mode === "move" ? parts.filter((p) => !viewer.pulls(p.id)).map((p) => p.id) : [], ...(mark ? { clear: MARK_CLEAR[picked!] ?? [] } : joint && { clear: joint.clear ?? [] }) }), mode === "move");
+    viewer.mark(mode === "move" ? [] : joint ? joint.at : pointsOf(joints, place?.at));
+  }, [viewer, placeId, picked, layer, kinds, deep, mode, state]);
 
   // Where to look from. Turning it round goes to the opposite side.
   const first = useRef(true);
-  const was = useRef({ placeId, stays, turned });
+  const was = useRef({ placeId, stays, turned, found: "" });
+  /** A nerve or vessel that's ready to be turned to. What covers it depends on everything else in view, so its best side is looked for when it's picked. */
+  const found = viewer && line && !CLOSE[picked!] && (region || placeId === "nerves" || placeId === "vessels") && state === "ready" && parts.every((p) => (Object.keys(p.at) as Pack[]).some((k) => viewer.has(k))) ? picked! : "";
   useEffect(() => {
     if (!viewer || !box.w) return;
     const before = was.current;
-    was.current = { placeId, stays, turned };
+    was.current = { placeId, stays, turned, found };
+    const seek = !!found && before.found !== found;
+    const ids = new Set(parts.map((p) => p.id));
     if (!first.current && before.placeId === placeId && (stays || (before.stays && !picked))) {
-      if (before.turned !== turned) viewer.fly({ ...viewer.where, az: viewer.where.az + 180 }, 950);
+      if (seek) viewer.fly(viewer.best(ids, viewer.where), 950);
+      else if (before.turned !== turned) viewer.fly({ ...viewer.where, az: viewer.where.az + 180 }, 950);
+      return;
+    }
+    if (seek && !stays) {
+      viewer.fly(viewer.best(ids, viewOf(picked!, parts, place)), first.current ? 0 : 950);
+      first.current = false;
       return;
     }
     const view = (picked && !stays && (mark ? viewOfMark(picked) : viewOf(picked, parts, place))) || (place ? { at: place.at, r: place.r * (innerWidth < 900 && !place.packs.includes("body") && place.r < 0.5 ? 1.22 : 1), ...(place.r > 0.5 && { wide: 0.62 }), az: place.az, el: place.el ?? 0 } : WHOLE);
@@ -216,7 +253,7 @@ export function Atlas({ app }: { app: App }) {
     const to = m ? { ...view, r: Math.max(view.r * 1.5, 0.26), az: m.az ?? 0, el: m.el ?? 0 } : mode === "nerve" ? { ...view, r: Math.max(view.r * 1.25, 0.16) } : view;
     viewer.fly({ ...to, az: to.az + (turned ? 180 : 0) }, first.current ? 0 : 950);
     first.current = false;
-  }, [viewer, placeId, picked, turned, move, mode === "nerve", !!box.w]);
+  }, [viewer, placeId, picked, turned, move, mode === "nerve", !!box.w, found]);
 
   useEffect(() => {
     if (!viewer || state !== "ready") return;
@@ -239,6 +276,8 @@ export function Atlas({ app }: { app: App }) {
 
   /* ---------- labels ---------- */
 
+  /** Every joint that can be seen, for taps. */
+  const dots = useRef<{ id: string; x: number; y: number }[]>([]);
   useEffect(() => {
     if (!viewer) return;
     const wide = innerWidth >= 900;
@@ -254,6 +293,7 @@ export function Atlas({ app }: { app: App }) {
         if (a) pins.push({ id: `pin-${role}`, name, ...a });
       }
     if (picked && !mark && !line && mode === "place" && POINTER[picked]) pins.push({ id: picked, name: short(card?.term ?? structureById.get(picked)?.name ?? "", picked), at: POINTER[picked], rig: 0 });
+    else if (joint) pins.push({ id: joint.id, name: short(card?.term ?? joint.name), at: joint.at[0]!.slice(0, 3) as [number, number, number], rig: 0 });
     if (mark && picked) pins.push({ id: picked, name: mark.name, at: mark.at, rig: 0 });
     // The word points to where the nerve comes closest to the muscle, which is only known once the nerves have loaded.
     const pinNerves = () => {
@@ -288,20 +328,26 @@ export function Atlas({ app }: { app: App }) {
         const { spots, near } = await viewer.spotsSoon(asked || line ? 620 : 260);
         // If it moved off in the meantime, this runs again when it stops.
         if (turn !== turns || !viewer.still) return;
-        const inView = spots.filter((q) => (asked ? shownBy(structureById.get(q.id)!, askNerves, askVessels) : true) && q.size > (asked || line ? 0.00016 : 0.0012) && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
+        const inView = spots.filter((q) => (asked ? shownBy(structureById.get(q.id)!, asks) || parts.some((x) => x.id === q.id) : true) && q.size > (asked || line ? 0.00016 : 0.0012) && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
         // In a region, a nerve at the edge of the picture belongs to the part of the body next door, so it's listed last and not labelled.
         const { at, r } = viewer.where;
         const [cx, cy] = viewer.project(at);
         const reach = Math.abs(viewer.project([at[0], at[1] + r, at[2]])[1] - cy);
         const central = (q: { x: number; y: number }) => !region || !asked || Math.hypot((q.x - cx) * 1.5, q.y - cy) < reach;
-        if (!picked) setSeen([...inView].sort((a, b) => Number(central(b)) - Number(central(a))).map((q) => q.id));
+        // A joint is in view if what's drawn there is one of its own bones.
+        dots.current = joints.flatMap((j) => j.at.map((p) => viewer.project([p[0], p[1], p[2]])).filter(([x, y]) => x > 10 && x < right - 10 && y > top - 8 && y < bottom - 4 && j.bones.some((b) => near(x, y, structureById.get(b)))).map(([x, y]) => ({ id: j.id, x, y })));
+        const meets = joints.flatMap((j) => dots.current.find((d) => d.id === j.id && central(d)) ?? []);
+        if (!picked) setSeen([...meets.map((d) => d.id), ...[...inView].sort((a, b) => Number(central(b)) - Number(central(a))).map((q) => q.id)]);
         const from = structureById.get(picked ?? "")?.from;
         // What was picked comes first, then its own parts, then what it comes from and what comes off it.
         const rank = (id: string) => (id === picked ? 5 : parts.some((x) => x.id === id) ? 4 : line && (id === from || structureById.get(id)!.from === picked) ? 3 : picked && !stays ? 0 : cardById.has(id) ? 2 : 1);
         const chosen = inView.filter((q) => rank(q.id) > (central(q) ? 0 : 2)).sort((a, b) => rank(b.id) - rank(a.id) || b.size - a.size);
-        list = chosen.slice(0, picked && !line ? 4 : wide ? 14 : 9).map((q) => ({ id: q.id, name: short(structureById.get(q.id)!.name, q.id), x: q.x, y: q.y }));
+        const room = picked && !line ? 4 : wide ? 14 : 9;
+        list = [...meets.map((d) => ({ ...d, name: short(called(d.id)) })), ...chosen.map((q) => ({ id: q.id, name: short(called(q.id), q.id), x: q.x, y: q.y }))].slice(0, room);
         if (layer === 4 && region && !picked && !asked)
+          // The biggest bones, then the landmarks, then the rest.
           list = [
+            ...list.slice(0, 6),
             ...landmarks
               .filter((l) => cardById.has(l.id))
               .sort((a, b) => away(a.at, place.at) - away(b.at, place.at))
@@ -313,8 +359,8 @@ export function Atlas({ app }: { app: App }) {
                 const facing = l.n[0] * Math.sin(az) + l.n[2] * Math.cos(az) > -0.1;
                 return facing && x > 20 && x < right - 20 && y > top && y < bottom && near(x, y, boneOf(l.id)) ? [{ id: l.id, name: l.name, x, y }] : [];
               }),
-            ...list,
-          ].slice(0, wide ? 14 : 9);
+            ...list.slice(6),
+          ].slice(0, wide ? 14 : 11);
       }
       setTags(arrange(list, right, top, bottom, wide));
       tagsRef.current?.classList.remove("moving");
@@ -336,14 +382,14 @@ export function Atlas({ app }: { app: App }) {
       turns = -1e9;
       viewer.onRest = viewer.onMove = () => {};
     };
-  }, [viewer, state, placeId, picked, layer, showNerves, showVessels, mode, move, box]);
+  }, [viewer, state, placeId, picked, layer, kinds, deep, mode, move, box]);
 
   /* ---------- touch and keys ---------- */
 
   const open = (id: string, here = true) => {
     const to = place && !place.packs.includes("body") ? place : (placeOf(id) ?? place);
     // Something at the edge of this region is still opened here, so the camera doesn't wander off.
-    app.go("atlas", { args: [(place && place.packs.includes("body") && (structureById.get(id)?.at.body || (here && asked && shownBy(structureById.get(id)!, askNerves, askVessels))) ? place : to)?.id ?? "shoulder", id], replace: !!picked });
+    app.go("atlas", { args: [(place && place.packs.includes("body") && (structureById.get(id)?.at.body || landmarkById.has(id) || jointById.has(id) || (here && asked && structureById.has(id) && shownBy(structureById.get(id)!, asks))) ? place : to)?.id ?? "shoulder", id], replace: !!picked });
   };
   const goPlace = (id: string) => app.go("atlas", { args: [id] });
   useEffect(() => {
@@ -351,7 +397,7 @@ export function Atlas({ app }: { app: App }) {
     viewer.onTap = (x, y) => {
       if (state !== "ready") return;
       // Nerves and vessels are thin, so when they're on, one near the finger is chosen before a bone right under it.
-      const s = (asked && viewer.pick(x, y, 20, (q) => shownBy(q, askNerves, askVessels))) || viewer.pick(x, y);
+      const s = (asked && viewer.pick(x, y, 20, (q) => shownBy(q, asks))) || viewer.pick(x, y);
       if (!place) {
         if (!s) return;
         const near = PLACES.filter((q) => q.label).map((q) => {
@@ -360,10 +406,13 @@ export function Atlas({ app }: { app: App }) {
         });
         return goPlace(near.reduce((a, b) => (b.d < a.d ? b : a)).q.id);
       }
-      if (s && s.id !== picked) open(s.id);
+      const far = (d: { x: number; y: number }) => Math.hypot(d.x - x, d.y - y);
+      const dot = joints.length ? dots.current.reduce<(typeof dots.current)[number] | null>((a, d) => (far(d) < (a ? far(a) : 24) ? d : a), null) : null;
+      if (dot) open(dot.id);
+      else if (s && s.id !== picked) open(s.id);
       else if (!s && picked) app.go("atlas", { args: [place.id], replace: true });
     };
-  }, [viewer, state, placeId, picked, layer, showNerves, showVessels, seen]);
+  }, [viewer, state, placeId, picked, layer, kinds, deep, seen]);
 
   const up = () => (picked ? app.go("atlas", { args: [place!.id] }) : place ? app.go("atlas") : app.go("today"));
   const spin = (az: number, el = 0) => () => viewer?.turn(az, el);
@@ -372,7 +421,7 @@ export function Atlas({ app }: { app: App }) {
 
   const card = picked ? cardById.get(picked) : undefined;
   const structure = picked ? structureById.get(picked) : undefined;
-  const title = card?.term ?? mark?.name ?? structure?.name ?? place?.name ?? "Atlas";
+  const title = card?.term ?? mark?.name ?? joint?.name ?? structure?.name ?? place?.name ?? "Atlas";
   const topic = card ? topicById.get(card.topic) : undefined;
   const moving = mode === "move" && !!move;
   // Some muscles have only one end marked on the model, so only that one gets its word.
@@ -382,6 +431,19 @@ export function Atlas({ app }: { app: App }) {
   const onwards = off.filter((s) => s.how === "C");
   const branches = off.filter((s) => s.how !== "C");
   const go = (id: string) => open(id, seen.includes(id));
+  /** The bones that meet at a joint, or the joints a bone is part of. */
+  const meets = joint ? joint.bones : structure?.kind === "bone" ? JOINTS.filter((j) => j.bones.includes(structure.id)).map((j) => j.id) : [];
+  const flick = (sort: Sort) => {
+    const next = new Set(on);
+    if (!next.delete(sort)) next.add(sort);
+    setOn(next);
+    // With the muscles peeled away there would be none to pick out.
+    if (next.has("muscles") && layer === 4) setLayer(1);
+  };
+  const peel = (n: number) => {
+    setLayer(n);
+    if (n === 4 && on.has("muscles")) setOn(new Set([...on].filter((s) => s !== "muscles")));
+  };
   // Origin and insertion are shown together, so going from one to the other keeps them.
   const row = useRef("");
   const choose = (m: Mode, from = "") => {
@@ -417,11 +479,11 @@ export function Atlas({ app }: { app: App }) {
                   const style = { top: `${t.ty}px`, [t.side]: `${t.side === "left" ? t.tx : box.w - t.tx}px` };
                   return t.id.startsWith("pin-") || t.id === picked || nerveIds.includes(t.id) ? (
                     <span key={t.id} data-tag={i} class={`tag ${t.side} still ${t.id}`} style={style}>
-                      {t.name}
+                      {split(t.name)}
                     </span>
                   ) : (
                     <button key={t.id} data-tag={i} type="button" class={`tag ${t.side}`} style={style} onClick={() => (t.id.startsWith("place-") ? goPlace(t.id.slice(6)) : open(t.id))}>
-                      {t.name}
+                      {split(t.name)}
                     </button>
                   );
                 })}
@@ -441,16 +503,7 @@ export function Atlas({ app }: { app: App }) {
                   <Alone />
                 </button>
               )}
-              {!picked && place?.packs.includes("body") && (
-                <>
-                  <button type="button" class="round nerve" aria-pressed={nerves} onClick={() => setNerves(!nerves)} aria-label="Nerves" title="Nerves">
-                    <Nerve />
-                  </button>
-                  <button type="button" class="round artery" aria-pressed={vessels} onClick={() => setVessels(!vessels)} aria-label="Blood vessels" title="Blood vessels">
-                    <Drop />
-                  </button>
-                </>
-              )}
+
             </div>
           )}
           {(state === "none" || state === "failed") && (
@@ -493,12 +546,33 @@ export function Atlas({ app }: { app: App }) {
               <h1 ref={heading} tabIndex={-1}>
                 {place.name}
               </h1>
-              {place.peel.length > 0 && (
+              {region && (
+                <div class="sorts" role="group" aria-label="Pick out">
+                  {SORTS.map(([sort, name, says, Icon]) => (
+                    <button key={sort} type="button" class={sort} aria-pressed={on.has(sort)} aria-label={says} onClick={() => flick(sort)}>
+                      <Icon />
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {on.has("joints") && (
+                <fieldset class="peel depth">
+                  <legend>Which joints</legend>
+                  {[false, true].map((all) => (
+                    <label key={String(all)}>
+                      <input type="radio" name="depth" checked={deep === all} onChange={() => setDeep(all)} />
+                      <span>{all ? "Small ones too" : "Main joints"}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              )}
+              {place.peel.length > 0 && (!on.has("joints") || on.has("muscles")) && (
                 <fieldset class="peel">
                   <legend>Peel back</legend>
                   {place.peel.map(([n, name]) => (
                     <label key={n}>
-                      <input type="radio" name="layer" checked={layer === n} onChange={() => setLayer(n)} />
+                      <input type="radio" name="layer" checked={layer === n} onChange={() => peel(n)} />
                       <span>
                         <Glass n={place.peel.findIndex(([x]) => x === n)} of={place.peel.length} />
                         {name}
@@ -509,13 +583,13 @@ export function Atlas({ app }: { app: App }) {
               )}
               {seen.length > 0 && (
                 <div class="parts">
-                  <h2>{askNerves && askVessels ? "Nerves and vessels in view" : askNerves ? "Nerves in view" : askVessels ? "Vessels in view" : "In view"}</h2>
+                  <h2>{inView(asks)}</h2>
                   <ul>
                     {seen.slice(0, 40).map((id) => (
                       <li key={id}>
                         <button type="button" onClick={() => open(id)}>
-                          <i class={structureById.get(id)!.kind} />
-                          {short(structureById.get(id)!.name, id)}
+                          <i class={structureById.get(id)?.kind ?? "joint"} />
+                          {short(called(id), id)}
                         </button>
                       </li>
                     ))}
@@ -537,7 +611,7 @@ export function Atlas({ app }: { app: App }) {
               <h1 ref={heading} tabIndex={-1} data-long={title.length > 22 || undefined}>
                 {title}
               </h1>
-              <p class="what">{card ? card.definition : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
+              <p class="what">{card ? card.definition : joint ? `${joint.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
               {parent && (
                 <p class="from">
                   {comes(structure!)}{" "}
@@ -562,6 +636,20 @@ export function Atlas({ app }: { app: App }) {
                       <li key={s.id}>
                         <button type="button" class="chip" onClick={() => go(s.id)}>
                           {short(s.name)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {meets.length > 0 && (
+                <div class="off">
+                  <h2>{joint ? "Bones that meet here" : "Its joints"}</h2>
+                  <ul>
+                    {meets.map((id) => (
+                      <li key={id}>
+                        <button type="button" class="chip" onClick={() => go(id)}>
+                          {short(cardById.get(id)?.term ?? called(id))}
                         </button>
                       </li>
                     ))}
@@ -603,6 +691,14 @@ export function Atlas({ app }: { app: App }) {
               )}
               {card && !card.origin && <p class="more">{card.explanation}</p>}
               {!card && <p class="more">There's no card on this one. It's here for the full picture.</p>}
+              {!card && joint?.type && (
+                <div class="links">
+                  <button type="button" class="chip" data-deck="msk" onClick={() => app.go("guide", { args: [cardById.get(joint.type!)!.topic, joint.type!] })}>
+                    <Book />
+                    {topicById.get(cardById.get(joint.type)!.topic)!.name} guide
+                  </button>
+                </div>
+              )}
               {topic && (
                 <div class="links">
                   <button type="button" class="chip" data-deck={topic.deck} onClick={() => app.go("guide", { args: [topic.id, card!.id] })}>

@@ -1329,5 +1329,417 @@
       "from": ["cardio:vein", "cardio:pulmonary-artery"],
       "src": ["https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"]
     }
+  },
+  {
+    "id": "case:small-hold",
+    "deck": "msk",
+    "title": "The pop on the small hold",
+    "who": "Robin, 29, climbs indoors three times a week",
+    "pic": "topic-arm",
+    "story": "Two days ago Robin was hanging from a tiny edge with the fingers sharply bent when a foot slipped. There was a loud pop in the left ring finger. Now the palm side of the finger is sore and swollen near its base. There's no cut, the finger looks straight and its feeling is normal. Robin can still bend the middle and end joints.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "What has most likely been hurt?",
+        "options": [
+          { "t": "The tendon that straightens the finger", "why": "That runs along the back of the finger. Robin is sore on the palm side." },
+          { "t": "The median nerve, in the palm", "why": "A nerve injury would change the feeling, and Robin's is normal." },
+          { "t": "A pulley over a tendon", "ok": true, "why": "The A2 pulley, near the base of the finger, is the one climbers hurt most." }
+        ],
+        "short": "A2 pulley",
+        "say": "Pulleys are tough bands along the palm side of each finger. They hold the flexor tendons close to the bone, like the rings on a fishing rod. Of all climbing injuries, this is one of the most common.",
+        "card": "msk:tendon",
+        "pic": "found:palmar",
+        "from": ["msk:tendon", "neuro:median-nerve", "found:palmar"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9344739/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5025579/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/"]
+      },
+      {
+        "h": "Why it gave way",
+        "more": "Robin shows you the grip. The middle joint of the finger is bent to a right angle, and the end joint is pushed flat.",
+        "q": "Why is this grip so hard on the pulley?",
+        "options": [
+          { "t": "The tendon strains to lift off the bone", "ok": true, "why": "The pulley has to hold it in, so the sharper the bend, the bigger the load." },
+          { "t": "The wrist flexors pull on the ends of the fingers", "why": "They end at the wrist and palm, so they don't move the finger joints." },
+          { "t": "Bending the finger lets the tendon go slack", "why": "The tendon is pulling hard, or Robin would have fallen off." }
+        ],
+        "short": "A sharp bend",
+        "say": "Climbers call this a crimp. It can load the A2 pulley many times more than an open hand does. A foot that slips adds a sudden jolt.",
+        "card": "found:flexion",
+        "pic": "found:flexion",
+        "from": ["found:flexion", "msk:wrist-flexors", "msk:tendon"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9344739/"]
+      },
+      {
+        "h": "What kind of work",
+        "q": "Just before the slip, Robin was hanging still. What were the finger muscles doing?",
+        "options": [
+          { "t": "Shortening while they pulled", "why": "That would bend the fingers further. This is a concentric contraction." },
+          { "t": "Pulling hard without changing length", "ok": true, "why": "Nothing moved, so this was an isometric contraction." },
+          { "t": "Lengthening while they pulled", "why": "That happens when the grip is slowly forced open. This is an eccentric contraction." }
+        ],
+        "short": "Isometric contraction",
+        "say": "A muscle can pull very hard with no movement at all. So holding still on a small edge isn't a rest for the fingers.",
+        "card": "msk:isometric-contraction",
+        "pic": "msk:isometric-contraction",
+        "from": ["msk:isometric-contraction", "msk:concentric-contraction", "msk:eccentric-contraction"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "What would make you think that more than one pulley has gone?",
+        "options": [
+          { "t": "The fingertip goes numb when the finger bends", "why": "That would point to a nerve. A pulley doesn't carry feeling." },
+          { "t": "The wrist drops when Robin holds the arm out", "why": "That's a sign of a radial nerve injury, higher up the arm." },
+          { "t": "A cord stands out as the finger bends", "ok": true, "why": "With the bands gone, nothing holds the tendon in, so it stands out like the string of a bow." }
+        ],
+        "short": "Bowstringing",
+        "say": "One torn pulley may not show this clearly. It usually takes two, such as A2 and A4. An X-ray can't show a pulley, but it's used to rule out a broken bone. Ultrasound or MRI shows the pulley.",
+        "card": "msk:tendon",
+        "from": ["msk:tendon", "neuro:radial-nerve"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5025579/"]
+      },
+      {
+        "h": "What next",
+        "more": "An ultrasound scan shows a complete tear of the A2 pulley and nothing else.",
+        "q": "What treatment would you expect?",
+        "options": [
+          { "t": "A splint, then a slow return", "ok": true, "why": "One torn pulley usually does well without an operation." },
+          { "t": "An operation to rebuild the pulley", "why": "That's mainly for when several have gone, or when this treatment hasn't worked." },
+          { "t": "Tape, and back to climbing this week", "why": "Tape takes away only a little of the load, so a fresh tear still needs protecting." }
+        ],
+        "short": "Protect, then load",
+        "say": "A usual plan is up to two weeks of keeping the finger still, then movement and gradual strengthening with a ring or tape round the finger. Getting back to full climbing takes about three months.",
+        "card": "msk:tendon",
+        "from": ["msk:tendon"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9344739/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5025579/"]
+      }
+    ],
+    "end": { "t": "A pop and pain on the palm side of a finger, after a hard pull on a small edge, makes you think of a pulley. If a teenager who climbs has a sore finger, think of the growth plate too. It's often mistaken for this.", "from": ["msk:tendon", "found:palmar"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9344739/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12821603/"] }
+  },
+  {
+    "id": "case:inner-elbow",
+    "deck": "msk",
+    "title": "The ache after training",
+    "who": "Theo, 41, has just bought a hangboard",
+    "pic": "topic-musclefunc",
+    "story": "For two months the inner side of Theo's right elbow has ached. It crept up after Theo added finger hangs and extra pull-ups to three evenings of climbing a week. Gripping hurts, and so does turning a stiff door handle. There was no injury, and the elbow moves fully.",
+    "steps": [
+      {
+        "h": "Which muscles",
+        "q": "Which muscles start at the sore spot?",
+        "options": [
+          { "t": "The ones that straighten the elbow", "why": "That's triceps, which ends on the olecranon at the back." },
+          { "t": "The ones that bend the wrist forwards", "ok": true, "why": "They share a tendon at the medial epicondyle, on the inner side." },
+          { "t": "The ones that bend the wrist back", "why": "They start on the outer side. That's the sore spot in tennis elbow." }
+        ],
+        "short": "Wrist flexors",
+        "say": "This looks like golfer's elbow, which climbers get too. The shared tendon has been loaded faster than it could adapt.",
+        "card": "msk:wrist-flexors",
+        "pic": "msk:wrist-flexors",
+        "from": ["msk:wrist-flexors", "msk:medial-epicondyle", "msk:wrist-extensors", "msk:tennis-elbow", "msk:triceps-brachii", "msk:olecranon"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-78902/"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "You resist each movement with your own hand. Apart from bending the wrist forwards, which should hurt?",
+        "options": [
+          { "t": "Turning the palm down", "ok": true, "why": "Pronator teres does this, and it starts at the same bony bump." },
+          { "t": "Turning the palm up", "why": "That's supinator and biceps, which don't start on the inner side." },
+          { "t": "Straightening the elbow", "why": "That's mainly triceps, at the back." }
+        ],
+        "short": "Resisted pronation",
+        "say": "Pain when you resist this, or when you resist bending the wrist, fits golfer's elbow. It also explains the door handle.",
+        "card": "msk:pronator-teres",
+        "pic": "msk:pronator-teres",
+        "from": ["msk:pronator-teres", "msk:supinator", "msk:biceps-brachii", "msk:triceps-brachii", "msk:wrist-flexors"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/"]
+      },
+      {
+        "h": "Which nerve",
+        "more": "Theo mentions that the little finger sometimes tingles after a long session.",
+        "q": "Which nerve do you need to check?",
+        "options": [
+          { "t": "The radial nerve", "why": "It supplies the muscles that straighten the elbow, wrist and fingers." },
+          { "t": "The median nerve", "why": "It supplies most of the forearm flexors, but tingling in the little finger points elsewhere." },
+          { "t": "The ulnar nerve", "ok": true, "why": "It supplies the little finger side of the hand." }
+        ],
+        "short": "Ulnar nerve",
+        "say": "It runs just behind the medial epicondyle. About one in five people with golfer's elbow have trouble with this nerve too. Check the feeling in the little and ring fingers, and the strength of the small hand muscles. If the tingling stays, or the hand gets weak, Theo should see a GP.",
+        "card": "neuro:ulnar-nerve",
+        "pic": "neuro:ulnar-nerve",
+        "from": ["neuro:ulnar-nerve", "neuro:radial-nerve", "neuro:median-nerve", "msk:medial-epicondyle"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/", "https://www.nhs.uk/symptoms/pins-and-needles/"]
+      },
+      {
+        "h": "What next",
+        "more": "Feeling and strength in the hand are normal, and the tingling hasn't come back.",
+        "q": "What would you suggest first?",
+        "options": [
+          { "t": "Give up climbing, because the tendon is worn out", "why": "Most people improve with treatment, so there's no need to stop for good." },
+          { "t": "Have a steroid injection, then train as before", "why": "It can ease the pain for some weeks, but the benefit doesn't last and the pain may be more likely to come back." },
+          { "t": "Do less of what hurts, and strengthen the forearm", "ok": true, "why": "Easing the load and then building it up again is the usual start." }
+        ],
+        "short": "Ease the load, then build",
+        "say": "Leave out the hangboard for now, and look at how quickly the training went up. More than nine in ten people improve without surgery.",
+        "card": "msk:medial-epicondyle",
+        "pic": "msk:medial-epicondyle",
+        "from": ["msk:medial-epicondyle", "msk:wrist-flexors"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/"]
+      },
+      {
+        "h": "Which exercise",
+        "more": "Later on, Theo rests the forearm on a table, palm up, with the hand over the edge and holding a small weight.",
+        "q": "Which of these is eccentric work for the sore muscles?",
+        "options": [
+          { "t": "Letting the hand sink slowly towards the floor", "ok": true, "why": "The wrist flexors lengthen while they control the weight." },
+          { "t": "Curling the hand up towards the ceiling", "why": "They shorten as they lift, so this is concentric." },
+          { "t": "Holding the hand level and still", "why": "Their length doesn't change, so this is isometric." }
+        ],
+        "short": "Lowering slowly",
+        "say": "Slow lowering is often used for a long-standing sore tendon. Holding still and lifting have a place in the programme too.",
+        "card": "msk:eccentric-contraction",
+        "from": ["msk:eccentric-contraction", "msk:concentric-contraction", "msk:isometric-contraction", "msk:wrist-flexors"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/"]
+      }
+    ],
+    "end": { "t": "Pain on the inner elbow with gripping is often golfer's elbow: overloaded wrist flexors and pronator teres, sore where they start. Always check the ulnar nerve, because it runs right behind.", "from": ["msk:medial-epicondyle", "msk:wrist-flexors", "msk:pronator-teres", "neuro:ulnar-nerve"], "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22355/"] }
+  },
+  {
+    "id": "case:high-reach",
+    "deck": "msk",
+    "title": "The high reach",
+    "who": "Asha, 36, likes steep, overhanging walls",
+    "pic": "topic-shoulder",
+    "story": "Asha's right shoulder has been sore for five weeks, and there was no injury. It hurts to reach for a high hold, and to lie on that side at night. When Asha lifts the arm out to the side, the pain comes on about halfway up and eases near the top.",
+    "steps": [
+      {
+        "h": "Which muscle",
+        "q": "Seen from behind, tap the muscle whose tendon is most likely to be sore.",
+        "tap": { "scene": "l2", "id": "msk:supraspinatus" },
+        "short": "Supraspinatus",
+        "say": "It helps to lift the arm out to the side, and its tendon passes under the acromion on the way to the humerus. Pain in the middle of the lift often comes from around this tendon, though no single test can prove it.",
+        "card": "msk:supraspinatus",
+        "from": ["msk:supraspinatus", "msk:acromion", "msk:greater-tubercle"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"]
+      },
+      {
+        "h": "What it does",
+        "q": "It's one of the four rotator cuff muscles. What do they do together as Asha pulls on a hold?",
+        "options": [
+          { "t": "Keep the ball centred in its socket", "ok": true, "why": "They hold the head of the humerus steady while bigger muscles move the arm." },
+          { "t": "Lift the shoulder blade towards the ear", "why": "That's levator scapulae and the upper part of trapezius." },
+          { "t": "Pull the arm down and back", "why": "That's mainly latissimus dorsi, the big muscle in a pull-up." }
+        ],
+        "short": "Steady the ball",
+        "say": "The socket is shallow, so the shoulder relies on these muscles. When they tire, the ball isn't held as well.",
+        "card": "msk:rotator-cuff",
+        "pic": "msk:rotator-cuff",
+        "from": ["msk:rotator-cuff", "msk:glenoid-fossa", "msk:levator-scapulae", "msk:trapezius", "msk:latissimus-dorsi"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"]
+      },
+      {
+        "h": "What to test",
+        "more": "Asha's elbow is tucked in at the side and bent, with the forearm pointing forwards.",
+        "q": "You want to test infraspinatus. Which way should Asha push against your hand?",
+        "options": [
+          { "t": "Inwards, towards the belly", "why": "That's medial rotation, which tests subscapularis." },
+          { "t": "Upwards, towards the shoulder", "why": "That bends the elbow, so it tests biceps and brachialis." },
+          { "t": "Outwards, away from the belly", "ok": true, "why": "That's lateral rotation, which infraspinatus does with teres minor." }
+        ],
+        "short": "Resisted lateral rotation",
+        "say": "Compare it with the other side. If it's weak, ask whether pain is stopping the push, because that's common and isn't the same as a torn tendon.",
+        "card": "msk:infraspinatus",
+        "pic": "msk:infraspinatus",
+        "from": ["msk:infraspinatus", "msk:subscapularis", "msk:teres-minor", "msk:biceps-brachii", "msk:brachialis", "found:lateral-rotation"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"]
+      },
+      {
+        "h": "Which muscle",
+        "more": "When Asha pushes against a wall, the inner edge of the right shoulder blade lifts off the ribs.",
+        "q": "Which muscle would you suspect first?",
+        "options": [
+          { "t": "Rhomboids", "why": "They help to anchor that edge, but they pull it back. A push works the muscle that pulls it forwards." },
+          { "t": "Serratus anterior", "ok": true, "why": "It holds the shoulder blade against the ribs." },
+          { "t": "Pectoralis major", "why": "It pulls on the arm, and doesn't attach to the shoulder blade." }
+        ],
+        "short": "Serratus anterior",
+        "say": "It also turns the shoulder blade upwards as the arm goes up. Many people with no pain have an uneven shoulder blade, so this may not be the cause. If the edge sticks out a lot, think of the long thoracic nerve, which supplies this muscle.",
+        "card": "msk:serratus-anterior",
+        "pic": "msk:serratus-anterior",
+        "from": ["msk:serratus-anterior", "msk:rhomboids", "msk:pectoralis-major"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10324350/"]
+      },
+      {
+        "h": "What next",
+        "q": "Asha asks for a scan to find out exactly what's wrong. What do you say?",
+        "options": [
+          { "t": "Yes, because this much pain means a tear", "why": "Pain doesn't tell you that. Nor was there an injury." },
+          { "t": "No, just keep the arm still until it settles", "why": "Stopping all movement can slow things down." },
+          { "t": "Exercise first, because a scan can mislead", "ok": true, "why": "It can show changes that have nothing to do with the pain." }
+        ],
+        "short": "Exercise first",
+        "say": "In one study of top climbers with no shoulder pain, scans showed changes in the rotator cuff tendons in eight out of ten shoulders. Start with exercises for the cuff and shoulder blade, and ease off the high, steep moves. Expect it to take months.",
+        "card": "msk:rotator-cuff",
+        "from": ["msk:rotator-cuff", "msk:supraspinatus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8842184/", "https://www.nhs.uk/conditions/shoulder-pain/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"]
+      }
+    ],
+    "end": { "t": "Shoulder pain that builds up without an injury, and hurts halfway through a lift, often comes from the rotator cuff. Exercise is the main treatment. It's different if the pain follows a fall, the arm can't be moved or feels numb, or the joint is hot and swollen. Then Asha would need to be seen urgently.", "from": ["msk:rotator-cuff", "msk:supraspinatus"], "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/", "https://www.nhs.uk/conditions/shoulder-pain/"] }
+  },
+  {
+    "id": "case:off-the-wall",
+    "deck": "msk",
+    "title": "Off the top of the wall",
+    "who": "Luca, 24, missed the last hold",
+    "pic": "topic-ankle",
+    "story": "You're at a climbing centre when Luca falls from the top of the bouldering wall, about four metres up. Luca twists in the air and lands standing up, heels first, on the hard floor at the edge of the mat. Luca is now lying down, awake and talking. The left heel is agony, and it's already swelling.",
+    "steps": [
+      {
+        "h": "Which bone",
+        "q": "Tap the bone you're most worried about.",
+        "tap": { "scene": "a5", "id": "msk:calcaneus" },
+        "short": "Calcaneus",
+        "say": "A hard landing on the heel drives the talus down into the calcaneus. Falling from a height is the most common way to break it.",
+        "card": "msk:calcaneus",
+        "from": ["msk:calcaneus", "msk:talus"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/"]
+      },
+      {
+        "h": "What to check",
+        "q": "Luca wants to get up. Where else must you ask about pain first?",
+        "options": [
+          { "t": "The lower back", "ok": true, "why": "The force of the landing travels up the legs and into the spine." },
+          { "t": "The collarbone", "why": "That usually breaks in a fall onto the shoulder. Luca landed standing up." },
+          { "t": "The wrist", "why": "That's more likely after landing on an outstretched hand." }
+        ],
+        "short": "The lower back",
+        "say": "Someone who breaks a heel this way can also break a lumbar vertebra. Luca should stay lying down while you ask about the neck and head, the other heel, the knees and the hips too.",
+        "card": "msk:lumbar-vertebrae",
+        "pic": "msk:lumbar-vertebrae",
+        "from": ["msk:lumbar-vertebrae", "msk:scaphoid", "msk:clavicle"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/", "https://www.nice.org.uk/guidance/ng41/chapter/Recommendations"]
+      },
+      {
+        "h": "What next",
+        "more": "The middle of Luca's lower back is very sore. Luca can feel and move both feet.",
+        "q": "What do you do now?",
+        "options": [
+          { "t": "Drive Luca to hospital in your car", "why": "Getting to the car and sitting in it would move a back that may be broken." },
+          { "t": "Ask Luca to bend forwards, to test the back", "why": "You already have enough to go on, and moving could make it worse." },
+          { "t": "Call 999, and keep Luca still", "ok": true, "why": "Back pain after a fall like this could be a broken spine." }
+        ],
+        "short": "999, and stay still",
+        "say": "Normal feeling and movement don't rule out a broken bone in the back. Keep the head steady, and don't move the leg. Tell the crew how far Luca fell. Tell them at once if the legs go numb or weak, or the toes turn blue or white.",
+        "card": "neuro:spinal-cord",
+        "pic": "neuro:spinal-cord",
+        "from": ["neuro:spinal-cord", "msk:lumbar-vertebrae"],
+        "src": ["https://www.sja.org.uk/first-aid-advice/spinal-injury/", "https://www.nice.org.uk/guidance/ng41/chapter/Recommendations", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/", "https://www.nhs.uk/conditions/broken-leg/"]
+      },
+      {
+        "h": "Which movement",
+        "more": "The back was only bruised. The heel was broken, and needed an operation. Three months on, Luca is allowed to walk without crutches, but rough ground is hard.",
+        "q": "Which movement do you expect to be stiffest?",
+        "options": [
+          { "t": "Bending the toes up and down", "why": "Those joints are at the far end of the foot, away from the break." },
+          { "t": "Turning the sole in and out", "ok": true, "why": "That happens mostly at the subtalar joint, just above the bone that broke." },
+          { "t": "Bending and straightening the knee", "why": "The knee wasn't hurt." }
+        ],
+        "short": "Inversion and eversion",
+        "say": "About three in four broken heels run into the subtalar joint, between the talus and the calcaneus. It lets the foot tilt to suit the ground, so stiffness shows up on a rough path.",
+        "card": "msk:subtalar-joint",
+        "move": "inversion",
+        "from": ["msk:subtalar-joint", "found:inversion", "found:eversion", "msk:talus", "msk:calcaneus"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/"]
+      },
+      {
+        "h": "Which tendon",
+        "more": "Luca's left calf has become thin and weak.",
+        "q": "The calf muscles need to get strong again. Tap the tendon they pull on.",
+        "tap": { "scene": "a2", "id": "msk:achilles-tendon" },
+        "short": "Achilles tendon",
+        "say": "Gastrocnemius and soleus lift the heel by pulling on the calcaneus, the bone that broke. So this work is built up step by step as the bone heals.",
+        "card": "msk:achilles-tendon",
+        "from": ["msk:achilles-tendon", "msk:gastrocnemius", "msk:soleus", "msk:calcaneus"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/"]
+      }
+    ],
+    "end": { "t": "Falls cause many of the serious injuries in bouldering, and the ankle is hurt most often. Most of those are sprains. But after a heavy landing on the heels, think of the calcaneus, then think of the spine.", "from": ["msk:calcaneus", "msk:lumbar-vertebrae"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12312403/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502181/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18765/"] }
+  },
+  {
+    "id": "case:heel-hook",
+    "deck": "msk",
+    "title": "The heel hook",
+    "who": "Mina, 31, was close to the top",
+    "pic": "topic-knee",
+    "story": "Yesterday Mina hooked the right heel over a hold at waist height and pulled hard with the leg. Something snapped on the outer side of the knee, and it hurt at once. Mina limped home. Today the knee is sore on the outer side but isn't swollen, and Mina can bend and straighten it.",
+    "steps": [
+      {
+        "h": "Which muscle",
+        "q": "A heel hook works by bending the knee hard. Tap the outer one of the muscles that do this.",
+        "tap": { "scene": "k2", "id": "msk:biceps-femoris" },
+        "short": "Biceps femoris",
+        "say": "The hamstrings bend the knee. Biceps femoris is the one on the outer side, and it ends on the head of the fibula, close to where Mina is sore. Press the bone there. If it's very sore, Mina needs an X-ray, in case a piece has been pulled off.",
+        "card": "msk:biceps-femoris",
+        "from": ["msk:biceps-femoris", "msk:hamstrings"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23933/"]
+      },
+      {
+        "h": "Which structure",
+        "more": "With the knee slightly bent, you steady the thigh and gently push the ankle inwards, towards the other leg. That brings back the pain.",
+        "q": "Which ligament does this stretch?",
+        "options": [
+          { "t": "The medial collateral ligament", "why": "It's on the inner side, and it's stretched by pushing the ankle outwards." },
+          { "t": "The anterior cruciate ligament", "why": "It's inside the knee. You'd test it by drawing the tibia forwards." },
+          { "t": "The lateral collateral ligament", "ok": true, "why": "It's on the outer side, and it resists a varus force like this one." }
+        ],
+        "short": "LCL",
+        "say": "It runs from the femur to the head of the fibula. In a small study of nine climbers hurt by a heel hook, five had strained it. Compare how far each knee opens. If this one gives more, Mina needs to see a knee specialist soon, because a torn-off ligament is best repaired within about two weeks.",
+        "card": "msk:lcl",
+        "pic": "msk:lcl",
+        "from": ["msk:lcl", "msk:mcl", "msk:acl", "found:varus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23933/"]
+      },
+      {
+        "h": "What else is there",
+        "q": "A long band of fascia crosses the outer side of the knee too, and a heel hook can strain it. Tap it.",
+        "tap": { "scene": "k5", "id": "msk:iliotibial-band" },
+        "short": "Iliotibial band",
+        "say": "It ends on the outer side of the tibia, just below the knee. The snap may be this band jumping over the bony bump on the femur.",
+        "card": "msk:iliotibial-band",
+        "from": ["msk:iliotibial-band"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7262864/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "One nerve winds round the fibula just below the sore area. What would you ask Mina to do, to check it?",
+        "options": [
+          { "t": "Point the foot and curl the toes", "why": "The tibial nerve does this, and it runs down the back of the knee." },
+          { "t": "Lift the foot and toes up", "ok": true, "why": "The common fibular nerve does this, and it's just under the skin here." },
+          { "t": "Straighten the knee against your hand", "why": "That's quadriceps, supplied by the femoral nerve at the front of the thigh." }
+        ],
+        "short": "Common fibular nerve",
+        "say": "A bad injury to the outer side of the knee can stretch this nerve and leave a foot drop. Check the feeling on the top of the foot as well. If Mina can't lift the foot, that needs checking urgently.",
+        "card": "neuro:common-fibular-nerve",
+        "pic": "neuro:common-fibular-nerve",
+        "from": ["neuro:common-fibular-nerve", "neuro:tibial-nerve", "neuro:femoral-nerve", "msk:quadriceps", "msk:lcl"],
+        "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23933/"]
+      },
+      {
+        "h": "What next",
+        "more": "The fibula isn't sore to press. The foot is strong, the feeling is normal, and the knee is as steady as the other one.",
+        "q": "What's the plan?",
+        "options": [
+          { "t": "Build up the hamstrings, and add heel hooks last", "ok": true, "why": "That's the move that hurt it, so it comes back once the leg is strong." },
+          { "t": "Arrange an operation to tighten the ligament", "why": "That's for a knee that's badly unstable, and this one is steady." },
+          { "t": "Keep the leg straight in a brace for three months", "why": "A steady knee doesn't need that, and it would get stiff and weak." }
+        ],
+        "short": "Strengthen, then hook",
+        "say": "Let it settle first. In the study of nine climbers, eight did well without surgery. If the knee swells, locks or gives way, it needs another look and probably a scan, because the meniscus can tear in the same move.",
+        "card": "msk:hamstrings",
+        "pic": "msk:hamstrings",
+        "from": ["msk:hamstrings", "msk:lateral-meniscus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/"]
+      }
+    ],
+    "end": { "t": "Several things cross the outer side of the knee: a hamstring tendon, a ligament, a band of fascia and a nerve. A heel hook can hurt more than one of them, so test each in turn.", "from": ["msk:biceps-femoris", "msk:lcl", "msk:iliotibial-band", "neuro:common-fibular-nerve"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262864/"] }
   }
 ]

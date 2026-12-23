@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { cards } from "../src/content";
 import { DAY } from "../src/dates";
 import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn, THIN } from "../src/label";
+import { LABELS } from "../src/atlas/labels";
 import { landmarkById } from "../src/atlas/structures";
 import { pictures } from "../src/Plate";
 import { buildRound, EVERYTHING } from "../src/practice";
@@ -94,4 +95,8 @@ it("makes a practice round of only what can be pointed to", () => {
   expect(s.steps.length).toBeGreaterThan(8);
   expect(s.steps.every((x) => x.kind === "label" && canLabel(x.id))).toBe(true);
   expect(labelSteps(["found:supine"], 4, random())).toEqual([]);
+});
+
+it("can show every picture in 3D", () => {
+  expect(Object.keys(LABELS).sort()).toEqual(Object.keys(SCENES).sort());
 });

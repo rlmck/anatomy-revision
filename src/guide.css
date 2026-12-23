@@ -147,6 +147,22 @@
 @media (max-width: 899px) { .label-it .canvas { margin-left: calc(50% - min(50% + var(--side), 27vh)); } .label-it.by-name .canvas { margin-left: calc(50% - min(50% + var(--side), 23vh)); } }
 .by-tap:not(.answered) .canvas { cursor: pointer; }
 .painted { display: block; width: 100%; height: auto; }
+.canvas .frame, .canvas .flat { position: relative; width: 100%; height: 100%; }
+.canvas .painted { transition: opacity 0.2s; }
+.canvas .frame, .canvas .body3d { overflow: hidden; }
+/* The buttons sit under the picture, so they never cover a part or a number. Their space is kept while the picture is a still. */
+.label-it .canvas { margin-bottom: 52px; }
+.canvas .body3d { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.canvas .body3d .gl { position: absolute; inset: 0; transition: none; }
+.canvas.solid .body3d { opacity: 1; pointer-events: auto; }
+.canvas.solid .flat .painted { opacity: 0; }
+.canvas .turns { position: absolute; top: calc(100% + 5px); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 10px; animation: appear 0.3s; cursor: auto; }
+.canvas .turns .hint { margin: 0; color: var(--soft); font-size: 16px; }
+.canvas .turns .round { width: 44px; height: 44px; }
+.body3d .pointer polyline { stroke-width: 2.2; }
+.body3d .pointer circle { stroke-width: 2; }
+.body3d .pointer .ring { stroke-width: 2.2; }
+.body3d .behind { opacity: 0.4; }
 .pointer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .pointer polyline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 1; animation: draw 0.4s ease-out; }
 .pointer circle { fill: var(--ink); stroke: var(--sheet); stroke-width: 2.5; animation: appear 0.15s 0.3s backwards; }
@@ -233,7 +249,7 @@
   .shut { right: 18px; top: 18px; }
 
   .label-it { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 420px); grid-template-rows: auto auto 1fr; gap: 0 64px; padding: 0 48px 30px; }
-  .label-it .canvas, .by-name .canvas { grid-column: 1; grid-row: 1 / 4; width: min(100%, calc(100vh - 100px)); margin: 0 auto; align-self: center; }
+  .label-it .canvas, .by-name .canvas { grid-column: 1; grid-row: 1 / 4; width: min(100%, calc(100vh - 152px)); margin: 0 auto 52px; align-self: center; }
   .ask-label { grid-column: 2; padding-top: 9vh; }
   .ask-label h1 { font-size: 50px; }
   .ask-label .view { margin-top: 10px; font-size: 18px; }

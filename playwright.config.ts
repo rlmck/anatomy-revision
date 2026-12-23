@@ -6,10 +6,13 @@ const common = { browserName: "chromium" as const, baseURL: "http://localhost:41
 // GitHub's machines have four cores and no graphics chip, so the 3D body draws slowly there. They get longer, and do less at once.
 const slow = !!process.env.CI;
 
+// On the owner's Windows computer the graphics chip draws the body, as it does on a real phone. Without this, several browsers draw it in software at once and time out.
+const chip = !slow && process.platform === "win32" ? { launchOptions: { args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] } } : {};
+
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  workers: slow ? 2 : 12,
+  workers: slow ? 2 : 8, // twelve take just as long, and each test waits longer for its turn
   timeout: slow ? 150_000 : 30_000,
   expect: { timeout: slow ? 20_000 : 5_000 },
   reporter: [["list"]],
@@ -17,7 +20,7 @@ export default defineConfig({
   globalTeardown: "./e2e/gallery.ts",
   webServer: { command: "npx vite build && node e2e/server.mjs", url: "http://localhost:4179/anatomy-revision/", reuseExistingServer: false, timeout: 60_000 },
   projects: [
-    { name: "phone", use: { ...common, viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true } },
-    { name: "laptop", use: { ...common, viewport: { width: 1280, height: 800 } } },
+    { name: "phone", use: { ...common, ...chip, viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true } },
+    { name: "laptop", use: { ...common, ...chip, viewport: { width: 1280, height: 800 } } },
   ],
 });

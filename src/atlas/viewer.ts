@@ -1,7 +1,8 @@
-import { BufferAttribute, BufferGeometry, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
+import { BufferAttribute, BufferGeometry, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, shoulders, SPINE } from "./moves";
 import { GRIPS } from "./anatomy";
+import { MOST_POINTS } from "./joints";
 import { type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
 
 /** Where the camera is: turned round the body, tipped up or down, looking at a point, with a circle of this radius in view. */
@@ -71,6 +72,8 @@ const COMMON = /* glsl */ `
   uniform float uHalf;
   uniform float uBoth;
   uniform float uFat;
+  uniform vec4 uJoints[${MOST_POINTS}];
+  uniform int uJointCount;
   uniform vec3 uLo;
   uniform float uSize;
   in vec4 aPos;
@@ -109,6 +112,7 @@ const VERTEX = /* glsl */ `
   out vec2 vAt;
   flat out vec4 vState;
   flat out ivec3 vTable;
+  out float vJoint;
   void main() {
     int piece = int(aPos.w + 0.5);
     vState = texelFetch(uState, ivec2(piece, 0), 0);
@@ -118,6 +122,15 @@ const VERTEX = /* glsl */ `
     if (seen < 0.004 || (uHalf > 0.5 && (uHalf > 1.5 ? uSide < 0.0 : uSide > 0.0) && float(piece) < uPairs)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     vec3 p = uLo + aPos.xyz / 65535.0 * uSize;
     vec3 n = unfold(aAtt.xy);
+    // How far this is from the nearest joint, where 1 is the edge of its colour. Only bone and cartilage take it.
+    vJoint = 9.0;
+    if (vTable.x == 0 || vTable.x == 3)
+      for (int i = 0; i < uJointCount; i++) {
+        vec4 j = uJoints[i];
+        // A bone in the midline has both of a pair of joints on it.
+        vec3 q = float(piece) < uPairs ? p : vec3(-abs(p.x), p.yz);
+        vJoint = min(vJoint, length((q - j.xyz) * vec3(1.0, j.w < 0.0 ? 2.6 : 1.0, 1.0)) / abs(j.w));
+      }
     // A piece being peeled away lifts off as it goes.
     p += n * (1.0 - vState.r) * (vTable.y == 0 && uGhosts < 0.5 ? 0.012 : 0.0);
     if (vTable.y > 0) p += n * 0.0009;
@@ -146,6 +159,7 @@ const FRAGMENT = /* glsl */ `
   uniform vec3 uPaper;
   uniform vec3 uOrigin;
   uniform vec3 uInsertion;
+  uniform vec3 uJoint;
   uniform vec3 uRim;
   uniform float uGhosts;
   uniform float uDark;
@@ -155,6 +169,7 @@ const FRAGMENT = /* glsl */ `
   in vec2 vAt;
   flat in vec4 vState;
   flat in ivec3 vTable;
+  in float vJoint;
   out vec4 color;
   float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
   void main() {
@@ -196,6 +211,7 @@ const FRAGMENT = /* glsl */ `
     float grey = dot(c, vec3(0.3, 0.55, 0.15));
     vec3 back = mix(mix(vec3(grey), c, 0.22), uPaper, uDark > 0.5 ? 0.62 : 0.6);
     if (uGlass < 0.5) c = mix(c, back, vState.a);
+    c = mix(c, uJoint * mix(0.6, 1.12, lit), 0.88 * smoothstep(1.04, 0.86, vJoint));
     c = mix(c, c * 1.12 + 0.05, vState.b * (0.4 + 0.6 * pow(1.0 - facing, 1.5)));
     // In a still picture, what's pushed back is see-through instead, so it suits a page of any colour.
     float a = uGlass > 0.5 ? 1.0 - 0.74 * vState.a : 1.0;
@@ -210,11 +226,12 @@ const PICK = /* glsl */ `
   flat in vec4 vState;
   flat in float vPiece;
   uniform float uPack;
+  uniform float uSide;
   out vec4 color;
   void main() {
     if (vState.r < 0.5) discard;
     float p = floor(vPiece + 0.5) + 1.0;
-    color = vec4(mod(p, 256.0) / 255.0, (floor(p / 256.0) + uPack * 8.0) / 255.0, 0.0, 1.0);
+    color = vec4(mod(p, 256.0) / 255.0, (floor(p / 256.0) + uPack * 8.0) / 255.0, uSide < 0.0 ? 1.0 : 0.0, 1.0);
   }
 `;
 
@@ -282,6 +299,9 @@ export class Viewer {
       uPaper: { value: new Color() },
       uOrigin: { value: new Color() },
       uInsertion: { value: new Color() },
+      uJoint: { value: new Color() },
+      uJoints: { value: Array.from({ length: MOST_POINTS }, () => new Vector4()) },
+      uJointCount: { value: 0 },
       uRim: { value: new Color() },
       uDark: { value: 0 },
       uRig: { value: rigs({}) },
@@ -307,6 +327,7 @@ export class Viewer {
     this.shared.uRim!.value = dark ? rgb("#cfe0ea") : rgb("#4a6272");
     this.shared.uOrigin!.value = rgb(css.getPropertyValue("--origin").trim() || "#b3261a");
     this.shared.uInsertion!.value = rgb(css.getPropertyValue("--insertion").trim() || "#2563b0");
+    this.shared.uJoint!.value = rgb(css.getPropertyValue("--joint").trim() || "#1c8c7c");
     this.shared.uKind!.value = [...KINDS.map((k) => LIGHT[k][0]), ...BRAIN.map((b) => b[1])].map((c) => rgb(c).multiplyScalar(dark ? 0.94 : 1));
     this.shared.uShade!.value = [...KINDS.map((k) => LIGHT[k][1]), ...BRAIN.map((b) => b[2])].map((c) => rgb(c).multiplyScalar(dark ? 0.8 : 1));
     this.wake();
@@ -395,6 +416,14 @@ export class Viewer {
   /** Takes away the nearer half of anything that comes in pairs, to show the inner surface of the other, or takes away the other. */
   halve(on: boolean, other = false) {
     this.shared.uHalf!.value = on ? (other ? 2 : 1) : 0;
+    this.wake();
+  }
+
+  /** Colours the ends of the bones round these points, each with how far the colour spreads. */
+  mark(points: readonly (readonly [number, number, number, number])[]) {
+    const all = this.shared.uJoints!.value as Vector4[];
+    points.forEach((p, i) => all[i]?.set(...p));
+    this.shared.uJointCount!.value = Math.min(points.length, MOST_POINTS);
     this.wake();
   }
 
@@ -537,7 +566,7 @@ export class Viewer {
   }
 
   /** The point in the plane being looked at that is under a pixel. */
-  private under(x: number, y: number) {
+  under(x: number, y: number) {
     const k = this.scale();
     const { right, up } = this.axes();
     const cx = (this.width + this.pad.left - this.pad.right) / 2;
@@ -566,6 +595,101 @@ export class Viewer {
     lean(v, rig, this.pose);
     v.project(this.camera);
     return [((v.x + 1) / 2) * this.width, ((1 - v.y) / 2) * this.height];
+  }
+
+  /**
+   * The side some structures are best seen from, with everything else drawn as it is about to be. The angle asked for wins
+   * unless another shows a good deal more, so the body doesn't spin for nothing. If they'd still be out at the edge, or
+   * out of the picture, it looks nearer to them.
+   */
+  best(ids: ReadonlySet<string>, from: View): View {
+    const kept = this.view;
+    const eased = [...this.state.values()].map((st) => {
+      const now = st.now;
+      st.now = st.to;
+      this.upload(st);
+      return [st, now] as const;
+    });
+    const scale = Math.min(1, 150 / Math.max(this.width, this.height));
+    // Of a pair, the one on the side being looked at.
+    const left = from.at[0] > 0.03 ? 1 : 0;
+    const [x0, x1, y0, y1] = [this.pad.left, this.width - this.pad.right, this.pad.top, this.height - this.pad.bottom];
+    const count = (v: View) => {
+      this.view = v;
+      const d = this.read(0, 0, this.width, this.height, scale);
+      const w = this.target.width;
+      let [n, sx, sy] = [0, 0, 0];
+      for (let i = 0; i < d.length; i += 4) {
+        const s = this.who(d, i);
+        if (!s || !ids.has(s.id) || (d[i + 2]! ? 1 : 0) !== left) continue;
+        const [x, y] = [((i / 4) % w) / scale, this.height - Math.floor(i / 4 / w) / scale];
+        if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+        n++;
+        sx += x;
+        sy += y;
+      }
+      return { v, n, x: sx / (n || 1), y: sy / (n || 1) };
+    };
+    const seen = Array.from({ length: 12 }, (_, i) => ({ ...count({ ...from, az: from.az + i * 30 }), bias: i ? 1 : 1.3 }));
+    const most = (a: (typeof seen)[number], b: (typeof seen)[number]) => (b.n * b.bias > a.n * a.bias ? b : a);
+    let top = seen.reduce(most);
+    top = [-24, 24].map((el) => ({ ...count({ ...top.v, el: Math.max(-60, Math.min(60, top.v.el + el)) }), bias: 0.5 })).reduce(most, { ...top, bias: 1 });
+    this.view = kept;
+    for (const [st, now] of eased) {
+      st.now = now;
+      this.upload(st);
+    }
+    this.aim(kept);
+    if (!top.n) return from;
+    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    const off = Math.hypot((top.x - cx) / (x1 - x0), (top.y - cy) / (y1 - y0));
+    if (off < 0.3) return top.v;
+    const goal = this.goal;
+    this.goal = top.v;
+    const to = this.under(cx + (top.x - cx) * 0.8, cy + (top.y - cy) * 0.8);
+    this.goal = goal;
+    return { ...top.v, at: [to.x, to.y, to.z] };
+  }
+
+  /** The point on the surface of some structures that's under a pixel, in the view being flown to. */
+  under3(ids: ReadonlySet<string>, x: number, y: number): [number, number, number] | null {
+    this.aim(this.goal);
+    const from = this.camera.position.clone();
+    const ray = new Vector3((x / this.width) * 2 - 1, 1 - (y / this.height) * 2, 0.5).unproject(this.camera).sub(from).normalize();
+    this.aim(this.view);
+    const half = this.shared.uHalf!.value as number;
+    const flip = [new Vector3(1, 1, 1), new Vector3(-1, 1, 1)];
+    let near = Infinity;
+    const [a, b, c, e1, e2, p, q, t] = Array.from({ length: 8 }, () => new Vector3()) as [Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector3];
+    for (const l of this.loaded.values())
+      l.pieces.forEach(([s, role], i) => {
+        if (role || !ids.has(structures[s]!.id)) return;
+        for (const side of [1, -1]) {
+          if (i < l.pairs ? half === (side < 0 ? 2 : 1) : side < 0) continue;
+          const get = (v: Vector3, k: number) => v.set(l.pos[k * 4]!, l.pos[k * 4 + 1]!, l.pos[k * 4 + 2]!).multiplyScalar(l.size / 65535).add(l.lo).multiply(flip[side < 0 ? 1 : 0]!);
+          for (let k = l.starts[i]!; k < l.starts[i + 1]!; k += 3) {
+            get(a, l.idx[k]!);
+            get(b, l.idx[k + 1]!);
+            get(c, l.idx[k + 2]!);
+            e1.subVectors(b, a);
+            e2.subVectors(c, a);
+            p.crossVectors(ray, e2);
+            const det = e1.dot(p);
+            if (Math.abs(det) < 1e-12) continue;
+            t.subVectors(from, a);
+            const u = t.dot(p) / det;
+            if (u < 0 || u > 1) continue;
+            q.crossVectors(t, e1);
+            const w = ray.dot(q) / det;
+            if (w < 0 || u + w > 1) continue;
+            const d = e2.dot(q) / det;
+            if (d > 0 && d < near) near = d;
+          }
+        }
+      });
+    if (near === Infinity) return null;
+    from.addScaledVector(ray, near);
+    return [from.x, from.y, from.z];
   }
 
   /* ---------- drawing ---------- */

@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { MOTIONS } from "./atlas/motions";
 import type { Viewer } from "./atlas/viewer";
 import { Pause, Play } from "./icons";
+import { claim } from "./live";
 import { reduced } from "./motion";
 import { hasAsked, keepAtlas } from "./offline";
 import { pictures, Plate } from "./Plate";
 
-/** Only one of these can be live at a time, because there's one 3D view. The last one started has it. */
-let stopLast: (() => void) | null = null;
 
 /**
  * A movement: a still picture until it's played, then the 3D skeleton doing it. It can be dragged through with the
@@ -36,17 +35,17 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     try {
       const [{ takeViewer }, { skeleton }, { poseAt }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
       if (!host.current) return;
-      stopLast?.();
+      claim(stop);
       const v = takeViewer(host.current);
       if (!v) return setState("failed");
       viewer.current = v;
-      stopLast = stop;
       v.inPage = true;
       v.onTap = v.onHover = v.onRest = v.onMove = () => {};
       v.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
       await v.load("body");
       if (viewer.current !== v) return;
       v.halve(false);
+      v.mark([]);
       v.both(!!m.both);
       v.setLook(skeleton(m), true);
       v.fly({ ...m.view }, 0);

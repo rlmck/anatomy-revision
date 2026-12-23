@@ -1,3 +1,4 @@
+import { jointById } from "./joints";
 import { type MoveName, RIG } from "./moves";
 import { landmarkById, type Pack, type Structure, structureById, structures } from "./structures";
 
@@ -68,13 +69,17 @@ export const withBranches = (s: Structure): Structure[] => [s, ...branchesOf(s.i
 /** The structures a card or a part is about. Empty if there's nothing to point at. */
 export const partsOf = (id: string): Structure[] => {
   const own = structureById.get(id);
-  return [...new Set([...(own ? [own] : []), ...(WITH[id] ?? GROUPS[id] ?? []).flatMap((x) => structureById.get(x) ?? [])].flatMap(withBranches))];
+  return [...new Set([...(own ? [own] : []), ...(WITH[id] ?? GROUPS[id] ?? jointById.get(id)?.bones ?? []).flatMap((x) => structureById.get(x) ?? [])].flatMap(withBranches))];
 };
 /** Nerves, but not the lobes and other parts of the brain. */
 export const isNerve = (s: Structure) => s.kind === "nerve" && (!!s.at.nerves || /-nerve$|spinal-cord/.test(s.id));
 export const isVessel = (s: Structure) => (s.kind === "artery" || s.kind === "vein") && !/atrium|ventricle/.test(s.id);
-/** What the nerve and vessel buttons show, name and pick. */
-export const shownBy = (s: Structure, nerves: boolean, vessels: boolean) => (nerves && isNerve(s)) || (vessels && isVessel(s));
+/** What can be picked out in a region, each with a switch of its own. */
+export type Sort = "muscles" | "bones" | "joints" | "nerves" | "vessels";
+export type Sorts = ReadonlySet<Sort>;
+/** Whether something is of a sort that's switched on. Joints aren't structures, so they're looked after separately. */
+export const shownBy = (s: Structure, on: Sorts) =>
+  (on.has("muscles") && (s.kind === "muscle" || s.kind === "tendon")) || (on.has("bones") && s.kind === "bone") || (on.has("nerves") && isNerve(s)) || (on.has("vessels") && isVessel(s));
 export const onBody = (id: string) => partsOf(id).length > 0 || landmarkById.has(id);
 
 /** The bone each named bump or hollow is on. */
@@ -241,7 +246,7 @@ export interface Place {
   /** Where its label points on the whole figure. The organs are chosen from a row of their own. */
   label?: { at: [number, number, number]; side: "left" | "right" };
 }
-const MUSCLES: Place["peel"] = [[1, "Surface"], [2, "Under"], [3, "Deep"], [4, "Bones"]];
+const MUSCLES: Place["peel"] = [[1, "Surface"], [2, "Under"], [3, "Deep"], [4, "Skeleton"]];
 
 export const PLACES: readonly Place[] = [
   { id: "head", name: "Head and neck", topics: ["cranial"], packs: ["body"], at: [0, 1.57, 0.01], r: 0.17, az: -28, peel: MUSCLES, label: { at: [-0.05, 1.6, 0.07], side: "left" } },
@@ -271,7 +276,7 @@ export function placeOf(id: string): Place | undefined {
     const packs = Object.keys(parts[0].at);
     return placeById.get(packs.includes("heart") ? "heart" : packs.includes("lungs") ? "lungs" : packs.includes("brain") && !/accessory|vagus|spinal-cord/.test(id) ? "brain" : packs.includes("vessels") ? "vessels" : "nerves");
   }
-  const at = mark?.at ?? parts[0]?.at.body;
+  const at = mark?.at ?? jointById.get(id)?.at[0] ?? parts[0]?.at.body;
   if (!at) return undefined;
   const parts0 = PLACES.filter((p) => p.label);
   const gap = (p: Place) => {

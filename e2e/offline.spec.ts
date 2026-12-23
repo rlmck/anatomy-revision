@@ -66,8 +66,8 @@ test.describe(() => {
   await page.goto("./#/guide/shoulder");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shoulder");
   await page.keyboard.press("l");
-  await expect(page.locator(".label-it canvas")).toBeVisible();
-  await expect.poll(() => colourIn(page, ".label-it canvas")).toBeGreaterThan(30);
+  await expect(page.locator(".label-it .painted")).toBeVisible();
+  await expect.poll(() => colourIn(page, ".label-it .painted")).toBeGreaterThan(30);
   // Nobody has opened the atlas yet, so it says why it can't be shown and offers the pictures.
   await page.goto("./#/atlas/shoulder");
   await expect(page.getByRole("alert")).toContainText("needs a connection the first time");

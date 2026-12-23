@@ -57,3 +57,38 @@ test("screens grow out of what was tapped, and nothing moves with reduced motion
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
   expect((await grew()).length).toBe(n);
 });
+
+test("an answer flying into its group in Sort it never catches a tap", async ({ page }) => {
+  await open(page);
+  await page.goto("./#/games");
+  await page.getByRole("button", { name: "Play Sort it" }).click();
+  await expect(page.locator(".tray .item")).toBeVisible();
+  // Nothing can be touched until the screen has finished arriving.
+  await page.waitForFunction(() => {
+    const r = document.querySelector(".tray .item")!.getBoundingClientRect();
+    return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(".item");
+  });
+  const caught = await page.evaluate(async () => {
+    let flights = 0;
+    let caught = 0;
+    for (let n = 0; n < 5; n++) {
+      document.querySelectorAll<HTMLElement>(".bin button")[n % 2]!.click();
+      await new Promise((r) => setTimeout(r, 40));
+      for (const chip of document.querySelectorAll<HTMLElement>(".sorted")) {
+        for (const a of chip.getAnimations().filter((a) => a.id === "glide")) {
+          flights++;
+          a.pause();
+          for (let at = 0; at < 340; at += 20) {
+            a.currentTime = at;
+            const r = chip.getBoundingClientRect();
+            const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            if (top && chip.contains(top)) caught++;
+          }
+          a.finish();
+        }
+      }
+    }
+    return { flights: flights > 0, caught };
+  });
+  expect(caught).toEqual({ flights: true, caught: 0 });
+});

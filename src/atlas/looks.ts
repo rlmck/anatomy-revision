@@ -1,6 +1,6 @@
 import { isNerve, type Place, shownBy, type Sorts, withBranches } from "./anatomy";
 import angles from "./angles.json";
-import { type Pack, type Structure, structureById } from "./structures";
+import { type Pack, SKULL, type Structure, structureById } from "./structures";
 import type { Look, Role } from "./viewer";
 
 /**
@@ -26,8 +26,11 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "cardio:bronchi": { az: 0, clear: ["s:right-upper-lobe", "s:right-middle-lobe", "s:right-lower-lobe", "s:left-upper-lobe", "s:left-lower-lobe"] },
   ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata", "s:pons"].map((id) => [id, { az: -90 }])),
   ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "neuro:hypoglossal-nerve", "s:olfactory-nerve", "s:trochlear-nerve", "s:abducens-nerve", "s:glossopharyngeal-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"].map((id) => [id, { az: -60, clear: CORTEX }])),
+  "s:parietal-bones": { az: -90 },
+  // Deep inside the skull, so the rest of it turns to glass.
+  ...Object.fromEntries(([["s:sphenoid-bone", -30], ["s:ethmoid-bone", -45], ["s:palatine-bones", -45], ["s:vomer", -60], ["s:inferior-nasal-conchae", -45]] as const).map(([id, az]) => [id, { az, clear: [...SKULL, "s:nasal-cartilages"] }])),
   // These run on the inside of the jaw.
-  ...Object.fromEntries(["s:mandibular-nerve", "s:buccal-nerve", "s:lingual-nerve", "s:inferior-alveolar-nerve", "s:mental-nerve", "s:nerve-to-mylohyoid"].map((id) => [id, { az: -60, clear: ["s:skull", "s:mandible"] }])),
+  ...Object.fromEntries(["s:mandibular-nerve", "s:buccal-nerve", "s:lingual-nerve", "s:inferior-alveolar-nerve", "s:mental-nerve", "s:nerve-to-mylohyoid"].map((id) => [id, { az: -60, clear: SKULL }])),
   "neuro:spinal-cord": { az: 180, clear: SPINE },
   "neuro:cauda-equina": { az: 180, clear: SPINE },
   "s:spinal-roots-dorsal": { az: 180, clear: SPINE },
@@ -133,6 +136,8 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
     if (pack !== "body") return lines(s, pack) ? PLAIN : HIDDEN;
     if (!isMuscle(s)) {
       if (CAPSULE.test(s.id) && (layer < 4 || on.size)) return HIDDEN;
+      // The front of the nose is cartilage. With the bones picked out it's taken off, to show the opening behind it.
+      if (s.id === "s:nasal-cartilages" && on.has("bones")) return HIDDEN;
       if (!on.size || shownBy(s, on)) return PLAIN;
       // Ligaments would cover the joints they hold together. Everything else fades back.
       if (s.kind === "ligament" && (joints || on.has("bones"))) return HIDDEN;

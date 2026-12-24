@@ -5,7 +5,7 @@ import { MOTIONS, poseAt } from "../../src/atlas/motions";
 import { type Pose, RIG, rigs } from "../../src/atlas/moves";
 import { LABELS } from "../../src/atlas/labels";
 import { MARK_CLEAR, POINTER, viewOf, viewOfMark, WHOLE } from "../../src/atlas/stage";
-import { landmarkById, landmarks, packs, type Pack, type Structure, structureById, structures } from "../../src/atlas/structures";
+import { landmarkById, landmarks, packs, type Pack, SKULL, type Structure, structureById, structures } from "../../src/atlas/structures";
 import { BoxGeometry, ConeGeometry, CylinderGeometry, Quaternion, SphereGeometry, TubeGeometry, CatmullRomCurve3, Vector3, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, type Scene as World } from "three";
 import { type Look, type Role, type View, Viewer } from "../../src/atlas/viewer";
 import { cards } from "../../src/content";
@@ -83,7 +83,7 @@ const lit = (id: string, ids: string[], view: View, extra: Partial<Scene> & { mo
   return scene(id, view, { parts, mode, clear, layer: parts[0]!.layer, ...(place && { place: placeById.get(place)! }) }, rest);
 };
 /** With some of the bones in front taken right away. */
-const bare = (s: Scene, off: RegExp): Scene => ({ ...s, look: (x, role, pack) => (off.test(x.id) ? { solid: 0 } : s.look(x, role, pack)) });
+const bare = (s: Scene, off: readonly string[]): Scene => ({ ...s, look: (x, role, pack) => (off.includes(x.id) ? { solid: 0 } : s.look(x, role, pack)) });
 const kind = (pack: Pack, k: string) => structures.filter((s) => s.at[pack] && s.kind === k).map((s) => s.id);
 const ideas = (): Scene[] => {
   const torso = V3([0, 1.27, 0], 0.5, -34, 12);
@@ -144,7 +144,7 @@ const ideas = (): Scene[] => {
     lit("msk:cartilaginous-joint", ["msk:intervertebral-disc"], V3([0, 1.04, -0.03], 0.1, -40)),
     lit("msk:synovial-joint", ["msk:femur", "msk:tibia", "msk:patella", "msk:medial-meniscus", "msk:lateral-meniscus"], V3([-0.075, 0.44, -0.02], 0.09, 30)),
     lit("msk:hinge-joint", ["msk:humerus", "msk:ulna"], V3([-0.217, 1.11, -0.035], 0.075, 0)),
-    bare(lit("msk:pivot-joint", ["msk:atlas", "msk:axis"], V3([0, 1.52, -0.012], 0.055, 150, 48)), /skull|mandible|hyoid/),
+    bare(lit("msk:pivot-joint", ["msk:atlas", "msk:axis"], V3([0, 1.52, -0.012], 0.055, 150, 48)), [...SKULL, "s:nasal-cartilages", "s:hyoid"]),
     lit("msk:ball-and-socket-joint", ["msk:hip-bone", "msk:femur"], V3([-0.09, 0.86, 0], 0.1, -30)),
     lit("msk:condyloid-joint", ["msk:radius", "msk:scaphoid", "s:lunate-bone"], V3([-0.255, 0.855, 0.02], 0.06, 0)),
     lit("msk:saddle-joint", ["s:trapezium-bone"], V3([-0.275, 0.83, 0.03], 0.05, -20), { mark: [-0.285, 0.839, 0.033] }),

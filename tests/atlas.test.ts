@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Vector3 } from "three";
 import { expect, it } from "vitest";
-import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, type Sort } from "../src/atlas/anatomy";
+import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort } from "../src/atlas/anatomy";
 import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
 import { look, NONE } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
 import { between, lean, MOVES, RIG, rigs } from "../src/atlas/moves";
-import { landmarks, structureById, structures } from "../src/atlas/structures";
+import { landmarks, SKULL, structureById, structures } from "../src/atlas/structures";
 import { cardById, cards, topicById } from "../src/content";
 import { find } from "../src/find";
 import { pictures } from "../src/Plate";
@@ -30,6 +30,21 @@ it("has a place and a picture for every card on the body", () => {
       expect(placeOf(c.id), c.id).toBeTruthy();
       expect(pictures[c.id], c.id).toBeTruthy();
     }
+});
+
+it("has every bone of the skull, each on its own and found by searching", () => {
+  const all = find("skull", 40).map((x) => x.id);
+  for (const id of SKULL) {
+    expect(structureById.get(id)?.kind, id).toBe("bone");
+    expect(all, id).toContain(id);
+    expect(placeOf(id)?.id, id).toBe("head");
+  }
+  // Pairs count twice: 8 in the cranium and 14 in the face.
+  const count = (group: string) => SKULL.map((id) => skullBone(id)!).filter((b) => b.group === group).reduce((n, b) => n + (b.what.startsWith("A pair") ? 2 : 1), 0);
+  expect([count("cranium"), count("face")]).toEqual([8, 14]);
+  // The front of the nose isn't bone.
+  expect(structureById.get("s:nasal-cartilages")?.kind).toBe("cartilage");
+  expect(find("cheekbone")[0]?.id).toBe("s:zygomatic-bones");
 });
 
 it("finds a structure or a card from a few letters, a slip or an everyday word", () => {
@@ -80,7 +95,7 @@ it("leaves nothing behind when a joint moves", () => {
     const shown = look({ place: null, layer: 1, on: NONE, parts, mode: "move", nerveIds: [], whole });
     for (const [s, role, rig] of pieces) {
       const l = shown(structures[s]!, role as 0 | 1 | 2, "body");
-      if (rig === RIG.still && !role && (l.solid || l.ghost)) expect(whole.includes(structures[s]!.id) || /hip-bone|skull|acetabular|coccyx|pubic/.test(structures[s]!.id), `${id}: ${structures[s]!.id}`).toBe(true);
+      if (rig === RIG.still && !role && (l.solid || l.ghost)) expect(whole.includes(structures[s]!.id) || /hip-bone|acetabular|coccyx|pubic/.test(structures[s]!.id), `${id}: ${structures[s]!.id}`).toBe(true);
     }
   }
 });

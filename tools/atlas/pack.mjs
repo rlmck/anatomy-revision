@@ -66,6 +66,7 @@ const RIGS = [
   [7, /^(Tibia|Fibula|Patella)\b|meniscus/],
   [8, /^Talus/],
   [9, /^(Calcaneus|Navicular|Cuboid|.*cuneiform)|metatarsal bone|finger of foot|Sesamoid/],
+  [10, /^(Parietal|Temporal|Zygomatic|Nasal|Lacrimal|Palatine|Inferior nasal concha) bone|^(Nasal septal|Lateral process of nasal|Major alar)/],
   [10, /^(Vertebra|Atlas|Axis|Intervertebral|Nucleus|.*rib\b|.*rib\.|Manubrium|Body of sternum|Xiphoid|Costal|.*bone$|Mandible|Maxilla|Vomer|Upper|Lower|Sacrum)/],
 ];
 const parentOf = new Map(JSON.parse(readFileSync(listFile, "utf8")).o.map((o) => [o[0], o[2]]));

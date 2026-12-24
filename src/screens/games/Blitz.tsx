@@ -5,7 +5,7 @@ import { useKeys } from "../../hooks";
 import { Cross, Tick } from "../../icons";
 import { reduced } from "../../motion";
 import { type Claim, dealClaims, type Pairs } from "../../play";
-import type { Mark } from "../../session";
+import type { Mark, Said } from "../../session";
 import { bestOf, Frame, type GameProps } from "./index";
 
 const MINUTE = 60;
@@ -17,7 +17,7 @@ export function Blitz({ app, step, set, finish }: GameProps<Pairs>) {
   // Dealt again when it runs out, never the same claim twice running.
   const deck = useRef<Claim[]>(useMemo(() => dealClaims(set, Math.random), []));
   const [at, setAt] = useState(0);
-  const [marks, setMarks] = useState<(Mark & { truth: string })[]>([]);
+  const [marks, setMarks] = useState<(Mark & Said)[]>([]);
   const [last, setLast] = useState<{ right: boolean; truth: string; n: number; side: 1 | -1 } | null>(null);
   const [lean, setLean] = useState(0);
   const [clockless, setClockless] = useClockless();
@@ -29,7 +29,7 @@ export function Blitz({ app, step, set, finish }: GameProps<Pairs>) {
   const card = useRef<HTMLDivElement>(null);
   const best = bestOf(app, step);
 
-  const stop = (all = marks) => finish({ right: all.filter((m) => m.right).length, all: all.length, put: [...new Set(all.filter((m) => !m.right).map((m) => m.truth))] }, all.map(({ id, right }) => ({ id, right })));
+  const stop = (all = marks) => finish({ right: all.filter((m) => m.right).length, all: all.length, put: [], said: all.map(({ t, ok, right, truth }) => ({ t, ok, right, truth })) }, all.map(({ id, right }) => ({ id, right })));
   const out = left <= 0 && started && !clockless;
   useEffect(() => {
     if (out && !over) stop();
@@ -38,7 +38,7 @@ export function Blitz({ app, step, set, finish }: GameProps<Pairs>) {
   const say = (yes: boolean, from?: DOMRect) => {
     if (over || out) return;
     const right = yes === claim.ok;
-    const all = [...marks, { id: claim.card, right, truth: claim.truth }];
+    const all = [...marks, { id: claim.card, right, t: claim.t, ok: claim.ok, truth: claim.truth }];
     fly(card.current, yes ? 1 : -1, from);
     setLast({ right, truth: claim.truth, n: all.length, side: yes ? 1 : -1 });
     setMarks(all);

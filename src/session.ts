@@ -54,6 +54,15 @@ export interface Score {
   best?: boolean;
   /** What was got wrong, put right. */
   put: string[];
+  /** Blitz only: every claim in the order it was answered. Missing on games finished before this was kept. */
+  said?: Said[];
+}
+/** A claim in Blitz, whether it was true, and whether it was called rightly. */
+export interface Said {
+  t: string;
+  ok: boolean;
+  right: boolean;
+  truth: string;
 }
 
 export interface Session {

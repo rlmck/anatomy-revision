@@ -3,8 +3,9 @@ import { useEffect, useRef } from "preact/hooks";
 import type { App } from "../../app";
 import { clock } from "../../clock";
 import { useFocus, useKeys } from "../../hooks";
+import { Cross, Tick } from "../../icons";
 import { type GameSet, GAMES, gameKey, type Order, type Pairs, setOf, type Sort } from "../../play";
-import type { Mark, Score, Step } from "../../session";
+import type { Mark, Said, Score, Step } from "../../session";
 import { Blitz } from "./Blitz";
 import { InOrder } from "./InOrder";
 import { Match } from "./Match";
@@ -51,6 +52,7 @@ export function Frame({ app, step, set, title = set.ask, aside, children, name }
         <div class="verdict" role="status">
           {over && <Result score={step.score!} game={step.game!} />}
         </div>
+        {over && step.score!.said && <Claims said={step.score!.said} />}
         {over && <EndButtons app={app} step={step} />}
       </div>
     </main>
@@ -59,7 +61,7 @@ export function Frame({ app, step, set, title = set.ask, aside, children, name }
 
 function Result({ score: { right, all, seconds, best, put }, game }: { score: Score; game: Step["game"] }) {
   const slips = all - right;
-  const how = game === "blitz" ? `${right} right${slips ? `, ${slips} not` : ""}` : slips ? `${slips} ${slips === 1 ? "slip" : "slips"}` : "Not one slip";
+  const how = game === "blitz" ? `${right} right${slips ? `, ${slips} wrong` : ""}` : slips ? `${slips} ${slips === 1 ? "slip" : "slips"}` : "Not one slip";
   return (
     <>
       <h2 class="yes">{seconds !== undefined ? clock(seconds) : how}</h2>
@@ -75,6 +77,36 @@ function Result({ score: { right, all, seconds, best, put }, game }: { score: Sc
         </ul>
       )}
     </>
+  );
+}
+
+/** Every claim again, with whether it was true and whether it was called rightly. The wrong ones come first. */
+function Claims({ said }: { said: Said[] }) {
+  return (
+    <div class="claims">
+      {[false, true].map((right) => {
+        const list = said.filter((c) => c.right === right);
+        return list.length > 0 && (
+          <section key={String(right)} class={right ? "yes" : "no"}>
+            <h3>{right ? "You got right" : "You got wrong"}</h3>
+            <ul>
+              {list.map((c, i) => (
+                <li key={i}>
+                  {right ? <Tick /> : <Cross />}
+                  <div>
+                    <p>{c.t}</p>
+                    <p class="so">
+                      <b>{right ? (c.ok ? "True." : "False.") : c.ok ? "You said false, but it's true." : "You said true, but it's false."}</b>
+                      {!c.ok && ` ${c.truth}`}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 

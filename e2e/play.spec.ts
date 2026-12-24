@@ -112,6 +112,32 @@ test("Blitz stops after a minute, and a pause in another app doesn't use it up",
   await expect(page.locator(".blitz.answered .verdict h2")).toContainText("right");
 });
 
+test("Blitz ends by saying which claims were right and which were wrong", async ({ page }) => {
+  await start(page, "games");
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "No clock" }).click();
+  const claims: { t: string; right: boolean }[] = [];
+  for (let n = 1; n <= 12; n++) {
+    await expect(page.locator(".blitz .hint")).toContainText(`${n} `);
+    const t = (await page.locator(".claim:not(.ghost) p").textContent())!;
+    await page.keyboard.press("2"); // True, every time
+    if (n < 12) claims.push({ t, right: (await page.locator(".telling p").textContent()) === "Right" });
+    else claims.push({ t, right: (await page.locator(".claims .yes li p:first-child").allTextContents()).at(-1) === t });
+  }
+  const check = async () => {
+    for (const [side, right] of [["yes", true], ["no", false]] as const) {
+      const mine = claims.filter((c) => c.right === right).map((c) => c.t);
+      expect(await page.locator(`.claims .${side} li p:first-child`).allTextContents()).toEqual(mine);
+      for (const so of await page.locator(`.claims .${side} .so b`).allTextContents()) expect(so).toBe(right ? "True." : "You said true, but it's false.");
+    }
+    await expect(page.locator(".verdict h2")).toContainText(`${claims.filter((c) => c.right).length} right`);
+  };
+  await check();
+  await page.reload();
+  await expect(page.locator(".claims")).toBeVisible();
+  await check();
+});
+
 for (const how of ["touch", "keyboard"] as const)
   test(`a patient case by ${how}, stopped halfway`, async ({ page, hasTouch }) => {
     await start(page, "cases");

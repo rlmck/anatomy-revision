@@ -170,7 +170,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
       if (!here || !host.current || v.canvas.parentElement !== host.current) return;
       const { view, look, halve } = LABELS[scene]!;
       v.inPage = false;
-      v.onHover = v.onPlay = () => {};
+      v.onPlay = () => {};
       v.play([], null);
       v.both(false);
       v.mark([]);

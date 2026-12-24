@@ -257,7 +257,7 @@ export class Viewer {
   private readonly loading = new Map<Pack, Promise<void>>();
   private readonly materials: ShaderMaterial[] = [];
   private readonly shared: Record<string, { value: unknown }>;
-  private state = new Map<Pack, { now: Float32Array; to: Float32Array; texture: DataTexture }>();
+  private state = new Map<Pack, { now: Float32Array; to: Float32Array; texture: DataTexture; table: DataTexture }>();
   private look: (s: Structure, role: Role, pack: Pack) => Look = () => ({ solid: 1 });
   private view: View;
   private goal: View;
@@ -373,7 +373,7 @@ export class Viewer {
       t.magFilter = t.minFilter = NearestFilter;
       t.needsUpdate = true;
     }
-    this.state.set(pack, { now: new Float32Array(n * 4), to: new Float32Array(n * 4), texture });
+    this.state.set(pack, { now: new Float32Array(n * 4), to: new Float32Array(n * 4), texture, table: tableTexture });
     const lo = new Vector3(...head.lo);
     const starts = new Uint32Array(n + 1).fill(idx.length);
     for (let i = idx.length - 3; i >= 0; i -= 3) starts[pos[idx[i]! * 4 + 3]!] = i;
@@ -802,11 +802,7 @@ export class Viewer {
   /** Bends the joint the way the muscle does, with its line of pull drawn from its origin to its insertion. */
   play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; loop?: boolean } | null) {
     this.hold = null;
-    if (this.strands) {
-      this.scene.remove(this.strands);
-      this.strands.geometry.dispose();
-      this.strands = null;
-    }
+    this.dropStrands();
     if (!move) {
       this.moving = null;
       this.setPose({});
@@ -817,6 +813,14 @@ export class Viewer {
     const pose = typeof move === "string" ? (k: number) => mixPose(named!.from ?? {}, named!.to, k) : move.pose;
     this.moving = { pose, lead: this.pose, loop: typeof move !== "string" && !!move.loop, start: performance.now() + LEAD, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
     this.wake();
+  }
+
+  private dropStrands() {
+    if (!this.strands) return;
+    this.scene.remove(this.strands);
+    this.strands.geometry.dispose();
+    (this.strands.material as ShaderMaterial).dispose();
+    this.strands = null;
   }
 
   /** The point on some structures that comes closest to another point. */
@@ -1154,7 +1158,6 @@ export class Viewer {
   /* ---------- hands and keys ---------- */
 
   onTap: (x: number, y: number) => void = () => {};
-  onHover: (x: number, y: number) => void = () => {};
   private listeners: [string, (e: never) => void][] = [];
   private touch() {
     const down = new Map<number, Vector2>();
@@ -1179,10 +1182,7 @@ export class Viewer {
     on("pointermove", (e) => {
       const was = down.get(e.pointerId);
       const p = local(e);
-      if (!was) {
-        if (e.pointerType === "mouse") this.onHover(p.x, p.y);
-        return;
-      }
+      if (!was) return;
       const [dx, dy] = [p.x - was.x, p.y - was.y];
       moved += Math.abs(dx) + Math.abs(dy);
       if (moved < 7) return;
@@ -1231,8 +1231,16 @@ export class Viewer {
     this.dead = true;
     cancelAnimationFrame(this.frame);
     for (const [n, fn] of this.listeners) this.canvas.removeEventListener(n, fn as EventListener);
-    this.parts.traverse((m) => m instanceof Mesh && (m.geometry.dispose(), (m.material as ShaderMaterial).dispose()));
-    for (const s of this.state.values()) s.texture.dispose();
+    this.dropStrands();
+    for (const m of this.parts.children as Mesh[]) {
+      m.geometry.dispose();
+      (m.material as ShaderMaterial).dispose();
+      (m.userData.pick as ShaderMaterial | null)?.dispose();
+    }
+    for (const s of this.state.values()) {
+      s.texture.dispose();
+      s.table.dispose();
+    }
     this.target.dispose();
     this.renderer.dispose();
   }

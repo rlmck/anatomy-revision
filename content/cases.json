@@ -609,8 +609,8 @@
         "h": "What you'd find",
         "q": "You hold Marek's hand still while Marek pushes against you. Which push should bring on the pain?",
         "options": [
-          { "t": "Bending the wrist back", "ok": true, "why": "That works the wrist extensors, which start at the sore spot." },
-          { "t": "Bending the wrist forwards", "why": "That works the wrist flexors, which start on the inner side of the elbow." },
+          { "t": "Bending the wrist back", "ok": true, "why": "That works the wrist extensors, the muscles overloaded in tennis elbow." },
+          { "t": "Bending the wrist forwards", "why": "That works the wrist flexors. They'd hurt on the inner side of the elbow." },
           { "t": "Straightening the elbow", "why": "That's mainly triceps, which attaches to the olecranon." }
         ],
         "short": "Resisted wrist extension",
@@ -765,7 +765,7 @@
       },
       {
         "h": "Which position",
-        "q": "Winifred's left foot has flopped so that the toes point out to the side. What's the word for how the leg has turned?",
+        "q": "Winifred's left foot has flopped so that the toes point out to the side. What's the word for the position the leg is in?",
         "options": [
           { "t": "Abduction", "why": "That would be the whole leg moved out to the side, not turned." },
           { "t": "Medial rotation", "why": "That would turn the toes in, towards the other foot." },
@@ -794,7 +794,7 @@
       },
       {
         "h": "After the operation",
-        "more": "The hip is mended the next day. You now work on the ward, and the team says that Winifred is well enough to move.",
+        "more": "Winifred has an operation to mend the hip, and it goes well. You're now seeing Winifred on the ward.",
         "q": "When should Winifred first get out of bed?",
         "options": [
           { "t": "The day after surgery", "ok": true, "why": "That's the national advice, unless there's a medical or surgical reason not to." },
@@ -926,8 +926,8 @@
         "h": "Which structure",
         "q": "Pressure on which structure would explain all of this?",
         "options": [
-          { "t": "One sciatic nerve", "why": "That could cause pain down one leg. It wouldn't affect both legs and the bladder." },
-          { "t": "The lumbar plexus on one side", "why": "It supplies the front and inner thigh. Femi's trouble is in both legs and the saddle area." },
+          { "t": "The sciatic nerve", "why": "That could cause pain down one leg. It wouldn't affect both legs and the bladder." },
+          { "t": "The lumbar plexus", "why": "It supplies the front and inner thigh. Femi's trouble is in both legs and the saddle area." },
           { "t": "The cauda equina", "ok": true, "why": "It's the bundle of roots for both legs, the saddle area, the bladder and the bowel." }
         ],
         "short": "Cauda equina",
@@ -1172,7 +1172,7 @@
     "title": "The morning after surgery",
     "who": "Alan, 67, had a bowel operation yesterday",
     "pic": "topic-volume",
-    "story": "Alan has a long cut down the middle of the belly, and is slumped low in the bed. Pain relief is working well at rest, but a deep breath hurts, so Alan takes small ones: about 22 a minute. The finger clip reads 94% without extra oxygen. The nurse knows both numbers, has checked Alan over, and is happy for Alan to get up with you.",
+    "story": "Alan has a long cut down the middle of the belly, and is slumped low in the bed. Pain relief is working well at rest, but a deep breath hurts, so Alan takes small ones: about 22 a minute. The finger clip reads 94% without extra oxygen. The nurse knows both numbers and has checked Alan over.",
     "steps": [
       {
         "h": "Which volume",
@@ -1213,7 +1213,7 @@
           { "t": "Leave Alan to rest, and come back in two days", "why": "The first days are when the chest needs help most." }
         ],
         "short": "Up and out of bed",
-        "say": "Ask Alan first. Check the blood pressure, pain relief, drips and drains. If there's an epidural, check that both legs feel normal and are strong before standing. Then take it in stages, and stop if Alan feels faint.",
+        "say": "The nurse is happy for Alan to get up with you, but ask Alan first. Check the blood pressure, pain relief, drips and drains. If there's an epidural, check that both legs feel normal and are strong before standing. Then take it in stages, and stop if Alan feels faint.",
         "card": "cardio:oxygen-saturation",
         "pic": "found:vertical-axis",
         "from": ["cardio:alveoli", "cardio:oxygen-saturation"],
@@ -1254,7 +1254,7 @@
         "q": "You're worried about a clot. In what kind of vessel?",
         "options": [
           { "t": "An artery", "why": "A blocked artery usually makes a leg cold and pale, not warm and swollen." },
-          { "t": "A deep vein", "ok": true, "why": "Blood can't drain back up the leg, so it swells." },
+          { "t": "A vein", "ok": true, "why": "Blood can't drain back up the leg, so it swells." },
           { "t": "A capillary", "why": "Capillaries are tiny. Blocking a few wouldn't swell a whole calf." }
         ],
         "short": "Deep vein thrombosis",

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { cases, decide, open, presser, test } from "./helpers";
+import { cases, decide, open, presser, test, tap } from "./helpers";
 
 interface Fact { t: string }
 interface Condition { id: string; name: string; pic: string; case?: string; what: Fact; tells: Fact[]; tests: Fact[]; flags: Fact[]; grades: { fig?: string; list: { h: string; t: string }[] }; treat: Fact[]; stages: { h: string; ex: { x: string; d?: string }[] }[] }
@@ -53,7 +53,7 @@ test("every condition says all it should, with its sources", async ({ page }) =>
   }
 });
 
-test("a condition never gives away a case that hasn't been done", async ({ page }) => {
+test("a condition never gives away a case that hasn't been done", async ({ page, hasTouch }) => {
   test.slow();
   const c = list.find((x) => x.case)!;
   const it = cases.find((x) => x.id === c.case)!;
@@ -73,9 +73,9 @@ test("a condition never gives away a case that hasn't been done", async ({ page 
     await decide(page, press);
     await press("next");
   }
-  await page.locator(".chip.about").click();
+  await tap(page.locator(".chip.about"), hasTouch);
   await expect(h1(page)).toHaveText(c.name);
-  await page.getByRole("button", { name: it.title }).click();
+  await tap(page.getByRole("button", { name: it.title }), hasTouch);
   await expect(page.locator(".case:not(.answered)")).toBeVisible();
   await page.goBack();
   await page.goBack();

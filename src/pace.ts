@@ -28,10 +28,11 @@ export function course(total: number, learnt: number, notStartedAtDayStart: numb
     return { lead, rest: learnt >= total ? "A short session now and then keeps it fresh." : "A little most days keeps it growing." };
   }
   const count = days === 1 ? "1 day to 11 January" : `${days} days to 11 January`;
+  if (learnt >= total) return { lead: `${count}, and you know the whole core set.`, rest: "A short session now and then keeps it fresh." };
   if (notStartedAtDayStart === 0) return { lead: `${count}, and you've met every core card.`, rest: `${know} Reviews will firm up the rest.` };
   const rate = newPerDay(notStartedAtDayStart, today);
   const left = Math.max(1, daysBetween(today, LAST_NEW_CARD) + 1);
-  if (rate * left >= notStartedAtDayStart)
+  if (today <= LAST_NEW_CARD && rate * left >= notStartedAtDayStart)
     return { lead: `${count}, and you're on course.`, rest: `${know} ${rate === 1 ? "One new one" : `${rate} new ones`} a day covers ${learnt === 0 ? "them" : "the rest"} by 9 January.` };
   return { lead: `${count}.`, rest: `${know} The most useful ones come first, so every session counts.` };
 }

@@ -53,6 +53,16 @@ it("doesn't hand out the day's new cards twice", () => {
   expect(kinds(buildSession(cards, recs, T + 1000, true, random())).new).toBe(3); // up to the daily 20
 });
 
+it("goes back to a full mixed session after a change of mind", () => {
+  const cards = make(100);
+  const s = buildSession(cards, started(cards.slice(0, 30), 9), T, false, random());
+  const back = changeMode(changeMode(s, "cards", cards, random()), "mixed", cards, random(), 3);
+  expect(kinds(back)).toMatchObject({ label: 3, quiz: 4, game: 1, case: 1 });
+  // Extra time may have mix-ups in place of a case.
+  const mix = { ...s, steps: s.steps.map((x) => (x.kind === "case" ? { ...x, kind: "mix" as const, id: "c:1" } : x)) };
+  expect(kinds(changeMode(changeMode(mix, "quiz", cards, random()), "mixed", cards, random()))).not.toHaveProperty("case");
+});
+
 it("always has something to offer once a card has been met", () => {
   const cards = make(20);
   const s = buildSession(cards, started(cards, 1), T, false, random());

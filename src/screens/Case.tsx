@@ -11,7 +11,8 @@ import { type Case, type CaseStep, setOf } from "../play";
 import type { Step } from "../session";
 import { scrollTop } from "../shell";
 import { nameOf } from "./Label";
-import { lower, sourceName } from "./Session";
+import { lower } from "../words";
+import { sourceName } from "./Session";
 import { NumbersButton, Spot, useSpots } from "./Spot";
 
 /** A patient, one decision at a time. What was decided at each step is kept, and joins up at the end. */

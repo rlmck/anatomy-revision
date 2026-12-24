@@ -6,7 +6,7 @@ import { Cross, Tick } from "../icons";
 import { facing } from "../mixups";
 import { pictures, Plate } from "../Plate";
 import type { Step } from "../session";
-import { lower } from "./Session";
+import { lower } from "../words";
 
 /** Two things that are easily confused, side by side with the difference that matters. Then a clue: which one is it? */
 export function MixUpScreen({ app, step }: { app: App; step: Step }) {

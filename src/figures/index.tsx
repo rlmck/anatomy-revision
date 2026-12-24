@@ -696,7 +696,6 @@ function Wrappings({ at }: { at?: number }) {
 }
 
 const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
-export const figureNames = Object.keys(FIGURES);
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {
   const [id, at] = name.split(":");

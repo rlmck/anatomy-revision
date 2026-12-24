@@ -8,9 +8,17 @@ import { Frame, type GameProps } from "./index";
 
 /** One thing at a time, sent to the group it belongs in. A wrong one still lands where it should, marked, so the finished groups are always right. */
 export function SortIt({ app, step, set, finish }: GameProps<Sort>) {
-  const items = useMemo(() => dealSort(set, app.records, Math.random), []);
+  // A game that's already over shows what was dealt in it.
+  const items = useMemo(() => {
+    const all = [...set.items];
+    const was = (step.marks ?? []).flatMap((m) => {
+      const i = all.findIndex((x) => x.card === m.id);
+      return i < 0 ? [] : all.splice(i, 1);
+    });
+    return was.length && was.length === step.marks!.length ? was : dealSort(set, app.records, Math.random);
+  }, []);
   const [at, setAt] = useState(0);
-  const [wrong, setWrong] = useState<number[]>([]);
+  const [wrong, setWrong] = useState<number[]>(() => (step.marks ?? []).flatMap((m, i) => (m.right ? [] : [i])));
   const [said, setSaid] = useState<{ right: boolean; bin: number; n: number } | null>(null);
   const [aim, setAim] = useState<number | null>(null);
   const over = !!step.picked;

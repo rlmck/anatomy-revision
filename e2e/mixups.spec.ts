@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { cards, DAY, EVENING, importOld, open, position, progressFile, stored, test } from "./helpers";
+import { cards, DAY, EVENING, importOld, open, position, progressFile, stored, tap, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
@@ -11,7 +11,7 @@ for (const how of ["touch", "keyboard"] as const)
     const hit = async (name: string | RegExp, key: string) => {
       if (how === "keyboard") return page.keyboard.press(key);
       const b = page.getByRole("button", { name });
-      await (hasTouch ? b.tap() : b.click());
+      await tap(b, hasTouch);
     };
     await hit(/^Mix-ups/, "x");
     let right = 0;
@@ -33,7 +33,7 @@ for (const how of ["touch", "keyboard"] as const)
         await hit(/^Cover them/, "Space");
       }
       if (how === "keyboard") await page.keyboard.press(n % 2 ? "1" : "ArrowRight");
-      else await (hasTouch ? page.locator(".which button").nth((n + 1) % 2).tap() : page.locator(".which button").nth((n + 1) % 2).click());
+      else await tap(page.locator(".which button").nth((n + 1) % 2), hasTouch);
       await expect(page.locator(".verdict h2")).toBeVisible();
       right += await page.locator(".verdict .yes").count();
       await hit(/^(Next|Finish)/, "Enter");

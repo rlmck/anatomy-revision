@@ -18,32 +18,38 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
   const slider = useRef<HTMLInputElement>(null);
   const viewer = useRef<Viewer | null>(null);
   const [state, setState] = useState<"still" | "loading" | "playing" | "held" | "failed">("still");
+  /** Counts up when it's started or stopped, so a start still waiting for the 3D code knows it's no longer wanted. */
+  const turn = useRef(0);
   const still = m.cards?.[at] ?? m.cards?.[1] ?? `move-${id}`;
 
-  const stop = () => {
+  const stop = useRef(() => {
+    turn.current++;
     const v = viewer.current;
-    if (!v) return;
     viewer.current = null;
-    v.onRest = v.onMove = v.onPlay = () => {};
-    v.play([], null);
-    v.both(false);
-    v.canvas.remove();
+    if (v) {
+      v.onRest = v.onMove = v.onPlay = () => {};
+      v.play([], null);
+      v.both(false);
+      v.canvas.remove();
+    }
     if (host.current) setState("still");
-  };
+  }).current;
   const start = async (hold = reduced()) => {
+    const mine = ++turn.current;
     setState("loading");
     try {
-      const [{ takeViewer }, { skeleton }, { poseAt }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
-      if (!host.current) return;
+      const [{ onLost, takeViewer }, { skeleton }, { poseAt }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
+      if (!host.current || mine !== turn.current) return;
       claim(stop);
       const v = takeViewer(host.current);
       if (!v) return setState("failed");
       viewer.current = v;
+      onLost(stop);
       v.inPage = true;
-      v.onTap = v.onHover = v.onRest = v.onMove = () => {};
+      v.onTap = v.onRest = v.onMove = () => {};
       v.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
       await v.load("body");
-      if (viewer.current !== v) return;
+      if (mine !== turn.current) return;
       v.halve(false);
       v.mark([]);
       v.both(!!m.both);
@@ -59,6 +65,8 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       void keepAtlas();
     } catch (e) {
       console.warn(e);
+      if (mine !== turn.current) return;
+      stop();
       setState("failed");
     }
   };

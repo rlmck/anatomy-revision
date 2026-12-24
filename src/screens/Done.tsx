@@ -10,10 +10,11 @@ import { Checklist } from "./Today";
 
 /** Cards got wrong anywhere, a game or a case included. One that hasn't been met yet will be taught first, so it isn't listed. */
 const missedIn = (app: App, s: Session) =>
-  [...new Set(s.steps.flatMap((x) => [...(x.right === false && (x.kind !== "mix" || app.records.has(x.id)) ? [x.id] : []), ...(x.marks ?? []).filter((m) => !m.right && app.records.has(m.id)).map((m) => m.id)]))].map((id) => cardById.get(id)!);
+  [...new Set(s.steps.flatMap((x) => [...(x.right === false && (x.kind !== "mix" || app.records.has(x.id)) ? [x.id] : []), ...(x.marks ?? []).filter((m) => !m.right && app.records.has(m.id)).map((m) => m.id)]))].flatMap((id) => cardById.get(id) ?? []);
 
 function Missed({ app, session }: { app: App; session: Session }) {
   const missed = missedIn(app, session);
+  const slipped = session.steps.some((x) => x.right === false || x.marks?.some((m) => !m.right));
   return (
     <section class="review">
       {missed.length ? (
@@ -31,8 +32,8 @@ function Missed({ app, session }: { app: App; session: Session }) {
         </>
       ) : (
         <>
-          <h2>Nothing missed</h2>
-          <p class="lede">You got every one. They'll come back further apart from now on.</p>
+          <h2>{slipped ? "Nothing to go over" : "Nothing missed"}</h2>
+          <p class="lede">{slipped ? "What you missed is on cards you haven't met yet. They'll be taught before they're asked again." : "You got every one. They'll come back further apart from now on."}</p>
         </>
       )}
     </section>

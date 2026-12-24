@@ -1,8 +1,8 @@
 // Content rules that must hold before anything ships. Run: node scripts/check-content.mjs
 // Exits 1 if any rule fails.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
-const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"));
+const read = (f, each) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"), each);
 const cards = read("cards.json");
 const unchecked = read("unchecked.json");
 const { decks, topics } = read("topics.json");
@@ -61,14 +61,35 @@ for (const c of cards) {
 }
 for (const [t, n] of perTopic) if (n < 6) fail("topic has under 6 cards", `${t} (${n})`);
 
+const waiting = new Set();
 for (const c of unchecked.cards) {
   if (live.has(c.id)) fail("card is both checked and unchecked", c.id);
+  if (waiting.has(c.id)) fail("duplicate id", c.id);
+  waiting.add(c.id);
   if (c.source) fail("card has a source, so belongs in cards.json", c.id);
 }
+
+// Saved progress is keyed on ids, so one that has been live can never go. content/ids.json lists them all.
+const idFile = new URL("../content/ids.json", import.meta.url);
+if (process.argv.includes("--ids")) writeFileSync(idFile, `${JSON.stringify([...new Set([...read("ids.json"), ...live])].sort(), null, 1)}\n`);
+const ever = new Set(read("ids.json"));
+for (const id of ever) if (!live.has(id) && !waiting.has(id)) fail("card id has gone, and saved progress goes with it", id);
+for (const id of live) if (!ever.has(id)) fail("new card isn't in ids.json. Run: node scripts/check-content.mjs --ids", id);
+
+// The commonest American spellings. "Meter" and "center" are left to a reader, because names use them.
+const AMERICAN = /\b(hemo\w+|esophag\w+|fibers?|color\w*|gray|celiac|edema|anemia|ischemi\w+|hematoma|orthopedic\w*|pediatric\w*|tumors?|labor|(?:pneumat|stabil|mobil|general|organ|recogn|local|minim|maxim)iz\w+|analyz\w+|paralyz\w+)\b/gi;
+for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "topics"])
+  read(`${f}.json`, (k, v) => {
+    // Addresses, and the names of papers and pages, are left as they were published.
+    if (typeof v === "string" && k !== "n" && !v.startsWith("https:")) for (const [w] of v.matchAll(AMERICAN)) fail("American spelling", `${f}.json: ${w}`);
+    return v;
+  });
 
 // Guides say only what checked cards say, so every sentence names the cards it comes from.
 const guides = read("guides.json");
 const pictures = JSON.parse(readFileSync(new URL("../src/plates.json", import.meta.url), "utf8"));
+const motions = readFileSync(new URL("../src/atlas/motions.ts", import.meta.url), "utf8");
+const hasMove = (where, id) => id && !motions.includes(`id: "${id}"`) && !motions.includes(`"${id}":`) && !motions.includes(`${id}:`) && fail("movement doesn't exist", `${where}: ${id}`);
 for (const t of topics) if (!guides[t.id]) fail("topic has no guide", t.id);
 for (const [topic, g] of Object.entries(guides)) {
   if (!topicDeck.has(topic)) fail("guide for an unknown topic", topic);
@@ -85,6 +106,8 @@ for (const [topic, g] of Object.entries(guides)) {
   for (const m of g.mix) for (const id of [m.a, m.b]) if (!live.has(id)) fail("mix-up isn't a live card", `${topic}: ${id}`);
   const drawn = readFileSync(new URL("../src/figures/index.tsx", import.meta.url), "utf8").match(/const FIGURES[^\n]+/)[0];
   for (const name of [g.figure, ...g.together.steps.map((s) => s.fig)]) if (name && !drawn.includes(`${name.split(":")[0]}:`)) fail("guide drawing doesn't exist", `${topic}: ${name}`);
+  for (const s of g.together.steps) hasMove(`${topic}: ${s.h}`, s.move);
+  for (const m of g.mix) if (!m.t?.trim()) fail("guide has an empty sentence", topic);
   for (const s of g.together.steps) if (!s.pic && !s.move && !s.fig) fail("guide step has nothing to look at", `${topic}: ${s.h}`);
   for (const s of g.together.steps) if (s.pic && !pictures[s.pic]) fail("guide picture doesn't exist", `${topic}: ${s.pic}`);
   if (g.big.length < 2 || g.physio.length < 2 || !g.mix.length || g.together.steps.length < 2) fail("guide is missing a part", topic);
@@ -120,7 +143,6 @@ const hasPicture = (where, id) => id && !pictures[id] && fail("picture doesn't e
 let longest = 0;
 let asked = 0;
 const places = [0, 0, 0, 0];
-const motions = readFileSync(new URL("../src/atlas/motions.ts", import.meta.url), "utf8");
 for (const c of cases) {
   isSet(c, "case");
   for (const k of ["title", "who", "story", "pic"]) if (!c[k]?.trim()) fail("case is missing a part", `${c.id}: ${k}`);
@@ -133,7 +155,7 @@ for (const c of cases) {
     sourced(where, s);
     isLive(where, s.card);
     hasPicture(where, s.pic);
-    if (s.move && !motions.includes(`id: "${s.move}"`) && !motions.includes(`"${s.move}":`) && !motions.includes(`${s.move}:`)) fail("movement doesn't exist", `${where}: ${s.move}`);
+    hasMove(where, s.move);
     if (!s.options === !s.tap) fail("step needs options or a picture to tap, not both", where);
     if (s.tap && !pictures[s.tap.scene]?.targets?.[s.tap.id]) fail("nothing to tap there", `${where}: ${s.tap.id} in ${s.tap.scene}`);
     if (!s.options) return;
@@ -216,8 +238,10 @@ for (const m of mixups) {
   if (m.clues?.length !== 2 || m.clues.some((l) => l.length < 2)) fail("mix-up needs two clues for each side", where);
   const all = m.clues.flat().map(same);
   if (new Set(all).size !== all.length) fail("clue appears twice", where);
-  // A clue can share a word with both names, but not with only one of them.
+  // A clue can share a word with both names, but not with only one of them. A short name, such as ACL, counts as a whole word.
   [m.a, m.b].forEach((id, i) => {
+    const name = (x) => same(cards.find((c) => c.id === x)?.term ?? "").split(" ").filter((w) => w.length > 1 && w.length < 5 && !["of", "the", "and"].includes(w));
+    for (const s of m.clues[i]) if (same(s).split(" ").some((w) => name(id).includes(w) && !name(i ? m.a : m.b).includes(w))) fail("clue gives away the answer", `${where}: ${s}`);
     const [own, other] = [id, i ? m.a : m.b].map((x) => words(cards.find((c) => c.id === x)?.term ?? "").map((w) => w.slice(0, 5)));
     for (const s of m.clues[i]) if (words(s).some((w) => own.includes(w.slice(0, 5)) && !other.includes(w.slice(0, 5)))) fail("clue gives away the answer", `${where}: ${s}`);
   });
@@ -239,6 +263,9 @@ for (const c of conditions) {
   if (c.case && !cases.some((x) => x.id === c.case)) fail("condition names a case that doesn't exist", `${c.id}: ${c.case}`);
   if (!c.cards.length) fail("condition names no card", c.id);
   for (const id of c.cards) isLive(c.id, id);
+  // The case is a puzzle, so its answer can't name it.
+  const title = cases.find((x) => x.id === c.case)?.title;
+  if (title && JSON.stringify(c).includes(title)) fail("condition names its case", `${c.id}: ${title}`);
   if (c.grades.fig && !gradeDrawings.includes(`  ${c.grades.fig}: {`)) fail("grade drawing doesn't exist", `${c.id}: ${c.grades.fig}`);
   if (c.stages.map((s) => s.h).join() !== "Early,Middle,Late") fail("condition needs an early, a middle and a late stage", c.id);
   if (c.tells.length < 2 || c.tests.length < 2 || !c.flags.length || c.treat.length < 2 || c.grades.list.length < 2) fail("condition is missing a part", c.id);

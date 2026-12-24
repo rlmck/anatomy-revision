@@ -20,8 +20,11 @@ export function Search({ app }: { app: App }) {
   const box = useRef<HTMLDialogElement>(null);
   const found = useMemo(() => find(text), [text]);
   useLayoutEffect(() => {
-    box.current!.showModal();
+    const dialog = box.current!;
+    dialog.showModal();
     input.current!.focus();
+    // Closed properly, so that focus goes back to where it was.
+    return () => dialog.close();
   }, []);
   useEffect(() => document.getElementById(`found-${at}`)?.scrollIntoView({ block: "nearest" }), [at]);
   const close = () => app.search(false);

@@ -4,6 +4,7 @@ import { useKeys } from "../../hooks";
 import { Cross } from "../../icons";
 import { Plate } from "../../Plate";
 import { dealOrder, type Order } from "../../play";
+import { lower } from "../../words";
 import { Frame, type GameProps } from "./index";
 
 /** Steps in a muddle. The next one is tapped, or dragged up to the gap, and joins the line. */
@@ -12,7 +13,8 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
   const over = !!step.picked;
   const all = set.steps.length;
   const [placed, setPlaced] = useState(0);
-  const [missed, setMissed] = useState<number[]>([]);
+  // A game that's already over shows what was missed in it.
+  const [missed, setMissed] = useState<number[]>(() => (step.marks ?? []).flatMap((m, i) => (m.right ? [] : [i])));
   const [wrong, setWrong] = useState<number | null>(null);
   const [aim, setAim] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -67,7 +69,7 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
             )}
           </ol>
           {!over && (
-            <div class="waiting" role="group" aria-label="Still to place">
+            <div class="waiting" data-quick="" role="group" aria-label="Still to place">
               {left.map((i, n) => (
                 <button
                   type="button"
@@ -86,9 +88,8 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
         </div>
       </div>
       <p class="sr" role="status">
-        {wrong !== null ? `Not ${low(set.steps[wrong]!.t)} yet.` : at ? `${set.steps[at - 1]!.t} is number ${at}.` : ""}
+        {wrong !== null ? `Not ${lower(set.steps[wrong]!.t)} yet.` : at ? `${set.steps[at - 1]!.t} is number ${at}.` : ""}
       </p>
     </Frame>
   );
 }
-const low = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));

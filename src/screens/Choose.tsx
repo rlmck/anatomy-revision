@@ -83,12 +83,13 @@ export function Games({ app }: { app: App }) {
               </header>
               <ul>
                 {GAMES[g].sets.map((s) => {
-                  const best = app.played[gameKey(g, s.id)]?.best;
+                  const played = app.played[gameKey(g, s.id)];
+                  const best = g === "match" || g === "blitz" ? played?.best : undefined;
                   return (
                     <li key={s.id} data-deck={s.deck}>
                       <button type="button" onClick={() => app.playGame(g, s.id)}>
                         <span>{s.name}</span>
-                        {best !== undefined && <em>{g === "match" ? `Best ${clock(best)}` : g === "blitz" ? `Best ${best}` : "Played"}</em>}
+                        {played && <em>{best === undefined ? "Played" : `Best ${g === "match" ? clock(best) : best}`}</em>}
                         <Next />
                       </button>
                     </li>

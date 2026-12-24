@@ -27,6 +27,11 @@ describe("course wording", () => {
       expect(lead + rest).not.toMatch(/January|days? to/);
     }
   });
+  it("never promises a day that has gone, and says so when everything is known", () => {
+    expect(course(313, 200, 5, "2027-01-09").rest).toContain("by 9 January");
+    expect(course(313, 200, 5, "2027-01-10").rest).not.toContain("9 January");
+    expect(course(313, 313, 0, "2027-01-05").lead).toBe("6 days to 11 January, and you know the whole core set.");
+  });
   it("never says anything about being behind", () => {
     for (const day of ["2026-12-23", "2027-01-05", "2027-01-10", "2027-02-01"])
       for (const left of [0, 50, 300]) {

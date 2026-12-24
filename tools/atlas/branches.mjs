@@ -229,7 +229,7 @@ D|s:dorsal-venous-arch-foot|s:dorsal-metatarsal-veins|Dorsal metatarsal veins|Do
   return { how: how.replace("+", ""), whole: how.startsWith("+"), from: from === "-" ? null : from, id, name, objects: objects?.split(";") ?? null };
 });
 
-/** British names for what the model calls something else. */
+/** The usual British names for what the model calls something else. */
 export const NAMES = {
   "s:subclavian-nerve": "Nerve to subclavius",
   "s:medial-brachial-cutaneous-nerve": "Medial cutaneous nerve of the arm",
@@ -239,4 +239,11 @@ export const NAMES = {
   "s:deep-brachial-artery": "Profunda brachii artery",
   "s:deep-femoral-artery": "Profunda femoris artery",
   "s:deep-femoral-vein": "Profunda femoris vein",
+  "s:bucinator": "Buccinator",
+  "s:rectus-posterior-major-capitis": "Rectus capitis posterior major",
+  "s:rectus-posterior-minor-capitis": "Rectus capitis posterior minor",
+  "s:rectus-anterior-capitis": "Rectus capitis anterior",
+  "s:rectus-lateralis-capitis": "Rectus capitis lateralis",
+  "s:obliquus-inferior-capitis": "Obliquus capitis inferior",
+  "s:obliquus-superior-capitis": "Obliquus capitis superior",
 };

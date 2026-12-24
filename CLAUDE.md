@@ -12,7 +12,7 @@ Keep this list true.
 - `npm run check`: typecheck, unit tests, content rules, production build.
 - `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. About 3 minutes. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
 - `npm run e2e:webkit`: the main journeys in the engine Safari uses. About 2 minutes. Not run by GitHub, and not needed for every push. Run it after changing anything Safari may treat differently. Needs `npx playwright install webkit` once.
-- `node scripts/check-content.mjs`: content rules only, including the guides.
+- `node scripts/check-content.mjs`: content rules only, including the guides. After adding live cards, run it once with `--ids` to add them to `content/ids.json`, which is how it knows if an id is ever changed or lost.
 - `node tools/days.mjs [--days]`: plays the real app code through every evening from 23 December to the course, with seven made-up learners. Says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
 
@@ -37,6 +37,8 @@ Keep this list true.
 - The pace is on purpose: meet every core card once by 9 January, even though fewer stick. Sessions stay at about 15 minutes.
 - The figure for the whole app on Progress (`src/whole.ts`) counts every card, case, game set, mix-up and condition as worth the same. A card is half done when met and done when learnt, a mix-up once it's been shown side by side, and a condition once all its parts have been opened. Totals come from the content. Guides and Quiz me aren't counted, because they're about the same cards.
 - Best times, finished cases (`played`), mix-up history (`mixed`) and opened conditions (`read`) are saved on the device but aren't in the progress file, whose format hasn't changed.
+- Windows open at the same time keep in step. Each one reads the saved progress in again when another saves (`catchUp` in `src/app.ts`), so anything new that's saved must be read back in `take`.
+- A quick second tap in the same place is ignored if a different button is now there, so that a double tap never answers a question unread (`src/motion.ts`). Mark a place where fast taps are wanted `data-quick`. In browser tests, use `tap` from `e2e/helpers.ts`.
 - Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
 - The page itself never scrolls. `#app` is the only thing that does, so use `box` and `scrollTop` from `src/shell.ts`, not `window`. Nothing should scroll by a few pixels: mark a picture `data-give="N"` and it gives up to N pixels of height if that makes the screen fit.
 - Android's strip below the tabs takes its colour from the manifest, so there are two (light and dark), picked in `src/theme.ts`. Their `theme_color` must match `--bar` in `src/style.css`.
@@ -59,7 +61,7 @@ Keep this list true.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.
 - NCBI and StatPearls pages block scripts. Use the local text, and Europe PMC's API for papers. Don't work around a CAPTCHA. Wikimedia refuses quick downloads, so fetch one at a time.
-- The live site takes over a minute to save itself for offline on a first visit. Wait for "Ready to use with no signal" in About before testing offline.
+- The live site takes a while to save itself for offline on a first visit. Wait for "Ready to use with no signal" in About before testing offline.
 
 # Content rules
 - Only checked cards go in `content/cards.json`. The rest wait in `content/unchecked.json`, which the app never loads. A topic needs 6 checked cards before it goes live.

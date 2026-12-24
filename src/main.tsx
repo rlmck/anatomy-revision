@@ -20,5 +20,6 @@ const app = new App(await Store.open());
 await app.start();
 startShell();
 render(<Root app={app} />, document.getElementById("app")!);
-// The main screens can be drawn again from what's saved. The others may be showing something that isn't, such as a round's results.
-keepUpdated(() => !app.searching && ["today", "practice", "progress", "guides", "about"].includes(app.screen));
+// These screens can be drawn again from what's saved. The others may be showing something that isn't, such as a round's
+// results, or a progress file that's just been chosen and is still being read in.
+keepUpdated(() => !app.searching && ["today", "practice", "guides", "about"].includes(app.screen));

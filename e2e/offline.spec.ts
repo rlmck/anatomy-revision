@@ -1,10 +1,10 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, installed, oldProgress, play, position, presser, publish, startGame, stored, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, importOld, installed, oldProgress, play, position, presser, publish, startGame, stored, tap, test } from "./helpers";
 
-test("works with the network off after one visit", async ({ page, context }) => {
+test("works with the network off after one visit", async ({ page, context, hasTouch }) => {
   test.setTimeout(test.info().timeout * 4); // every case, picture by picture
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT });
   await context.setOffline(true);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
@@ -38,7 +38,7 @@ test("works with the network off after one visit", async ({ page, context }) => 
   expect(names).toHaveLength(cases.length);
   for (const name of names) {
     await page.goto("./#/cases");
-    await page.locator(".case-list button", { hasText: name }).click();
+    await tap(page.locator(".case-list button", { hasText: name }), hasTouch);
     const press = presser(page, "keyboard", false);
     while (!(await page.locator(".summing-up").count())) {
       await decide(page, press);

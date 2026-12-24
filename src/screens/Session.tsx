@@ -8,13 +8,12 @@ import { pictures, Plate, plateUrl } from "../Plate";
 import { type Case, setOf } from "../play";
 import { isQuiz, type Step } from "../session";
 import { scrollTop } from "../shell";
+import { lower } from "../words";
 import { CaseScreen } from "./Case";
 import { GameScreen } from "./games";
 import { LabelIt } from "./Label";
 import { MixUpScreen } from "./MixUp";
 import { VivaScreen } from "./Viva";
-
-export const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 /** Big enough to feel like an atlas, small enough that the longest word still fits its column. */
 function termSize(term: string) {
@@ -70,7 +69,7 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
           {app.cameBack && "Answer taken back"}
         </span>
       </header>
-      <Asked key={`${s.pos} ${step.set ?? ""} ${app.undone}`} app={app} step={step} />
+      <Asked key={`${s.pos} ${step.id} ${step.set ?? ""} ${app.drawn}`} app={app} step={step} />
     </div>
   );
 }

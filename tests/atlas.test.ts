@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Vector3 } from "three";
 import { expect, it } from "vitest";
-import { ACTIONS, boneOf, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort } from "../src/atlas/anatomy";
+import { ACTIONS, boneOf, filesFor, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort } from "../src/atlas/anatomy";
 import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
 import { look, NONE } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
@@ -30,6 +30,21 @@ it("has a place and a picture for every card on the body", () => {
       expect(placeOf(c.id), c.id).toBeTruthy();
       expect(pictures[c.id], c.id).toBeTruthy();
     }
+});
+
+it("loads the files that everything picked is in, wherever it's opened", () => {
+  const inFiles = (id: string, place: (typeof PLACES)[number]) => {
+    const files = filesFor(place, partsOf(id));
+    for (const p of partsOf(id)) expect(files.some((f) => p.at[f]), `${id} in ${place.id}: ${p.id}`).toBe(true);
+    return files;
+  };
+  for (const place of PLACES) for (const id of [...structures.map((s) => s.id), ...Object.keys(GROUPS)]) inFiles(id, place);
+  const at = (id: string) => PLACES.find((p) => p.id === id)!;
+  expect(inFiles("msk:carpal-tunnel", at("hand"))).toEqual(["body", "nerves"]);
+  expect(inFiles("s:coeliac-trunk", at("heart"))).toContain("vessels");
+  // Nothing more than it has to.
+  expect(filesFor(at("shoulder"), partsOf("msk:deltoid"))).toEqual(["body"]);
+  expect(filesFor(null, [])).toEqual(["body"]);
 });
 
 it("has every bone of the skull, each on its own and found by searching", () => {
@@ -155,6 +170,9 @@ it("gives every joint its bones, a place to point at and a type that has a card"
   }
   expect(JOINTS.filter((j) => !j.small).length).toBeGreaterThan(18);
   expect(pointsOf(JOINTS, [0, 1, 0]).length).toBe(MOST_POINTS);
+  // They're the joints' own points, which is how the atlas knows which ones are coloured in.
+  const all = new Set(JOINTS.flatMap((j) => j.at));
+  expect(pointsOf(JOINTS, [0, 1, 0]).every((p) => all.has(p))).toBe(true);
   // Every joint with a card about where bones meet is there to be found. The shoulder blade only slides on the ribs, so it isn't one.
   for (const id of Object.keys(GROUPS)) if (/-joint$/.test(id) && id !== "msk:scapulothoracic-joint") expect(jointById.has(id), id).toBe(true);
 });

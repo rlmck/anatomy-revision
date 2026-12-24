@@ -37,7 +37,7 @@ export async function open(page: Page, at = EVENING) {
 /** Installed and running from the stored copy, as on every visit after the first. */
 export async function installed(page: Page) {
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT });
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
@@ -130,6 +130,22 @@ export const progressFile = (list: { id: string }[], at: number, change: Record<
     flags: [],
   });
 
+/**
+ * Taps, or clicks if there's no touch, as a person would. A second tap in the same place within half a second is a double tap, and the app won't let one
+ * press two different buttons, so this waits a moment first.
+ */
+const lastTap = new WeakMap<Page, { x: number; y: number; at: number }>();
+export async function tap(l: Locator, hasTouch = true) {
+  await l.scrollIntoViewIfNeeded(); // which also waits until it has stopped moving
+  const b = (await l.boundingBox())!;
+  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+  const last = lastTap.get(l.page());
+  const left = last && Math.hypot(x - last.x, y - last.y) < 60 ? last.at + 600 - Date.now() : 0;
+  if (left > 0) await l.page().waitForTimeout(left);
+  await (hasTouch ? l.tap() : l.click());
+  lastTap.set(l.page(), { x, y, at: Date.now() });
+}
+
 type Press = ((name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>) & { how: "touch" | "keyboard"; hasTouch: boolean };
 
 /** Answers by touch or by keyboard, using only that. */
@@ -147,7 +163,7 @@ export function presser(page: Page, how: "touch" | "keyboard", hasTouch: boolean
     numbers: page.getByRole("button", { name: "Choose by number" }),
     spot: page.getByRole("button", { name: "Spot 2", exact: true }),
   };
-  return Object.assign((name: keyof typeof find) => (hasTouch ? find[name].tap() : find[name].click()), { how, hasTouch });
+  return Object.assign((name: keyof typeof find) => tap(find[name], hasTouch), { how, hasTouch });
 }
 
 /** Starts a game by its number, once the list is there to hear the key. */
@@ -162,7 +178,7 @@ export async function play(page: Page, how: "touch" | "keyboard", hasTouch: bool
   // Which game it is can only be told once it's on the page.
   await expect(page.locator(".game")).toBeVisible();
   const over = page.locator(".game.answered .verdict h2");
-  const hit = (l: Locator) => (hasTouch ? l.tap() : l.click());
+  const hit = (l: Locator) => tap(l, hasTouch);
   if (await page.locator(".game.match").count()) {
     for (let left = await page.locator(".cell.a").count(); left > 0; left--) {
       const a = page.locator(".cell.a:not(.paired)").first();

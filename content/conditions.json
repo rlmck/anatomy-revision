@@ -42,6 +42,9 @@
   "shoulderOut": {"n":"StatPearls: shoulder dislocation","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20596/"},
   "cuffSyn": {"n":"StatPearls: rotator cuff syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28653/"},
   "quinolone": {"n":"StatPearls: quinolone antibiotics","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28156/"},
+  "mhra": {"n":"MHRA: fluoroquinolone antibiotics","u":"https://www.gov.uk/drug-safety-update/fluoroquinolone-antibiotics-must-now-only-be-prescribed-when-other-commonly-recommended-antibiotics-are-inappropriate"},
+  "niceOa": {"n":"NICE: managing osteoarthritis, a summary","u":"https://www.nice.org.uk/guidance/ng226/resources/visual-summary-on-the-management-of-osteoarthritis-pdf-11251842157"},
+  "nhsBack": {"n":"NHS Greater Glasgow and Clyde: low back pain","u":"https://rightdecisions.scot.nhs.uk/ggc-msk-index/lumbar-spine/management/management/"},
   "dvt": {"n":"StatPearls: deep vein thrombosis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20298/"},
   "wells": {"n":"StatPearls: risk factors for deep vein thrombosis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20300/"},
   "axspa": {"n":"StatPearls: spondyloarthritis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28915/"},
@@ -1253,9 +1256,10 @@
      ]
     },
     {
-     "t": "Ask about recent antibiotics. Ciprofloxacin and others like it can damage this tendon. If they're still taking one, they need to speak to the prescriber or a pharmacist today, and stop loading the tendon.",
+     "t": "Ask about recent antibiotics. Ciprofloxacin and others like it can damage this tendon. If they're still taking one, UK advice is to stop it, contact the doctor straight away and rest the tendon.",
      "src": [
       "quinolone",
+      "mhra",
       "ach"
      ]
     },
@@ -1520,8 +1524,9 @@
      ]
     },
     {
-     "t": "A brace, anti-inflammatory medicine or a steroid injection can ease pain. Joint replacement is for when the rest has stopped working.",
+     "t": "Of the medicines, an anti-inflammatory gel comes first. If it isn't enough, tablets may be an option, with another medicine to protect the stomach. A steroid injection can help for a short time. NICE says not to offer a brace routinely. Joint replacement is an option when symptoms seriously affect daily life and the rest hasn't helped enough or isn't suitable.",
      "src": [
+      "niceOa",
       "oa"
      ]
     }
@@ -1775,9 +1780,10 @@
      ]
     },
     {
-     "t": "Hands-on treatment is an option too: 11 of the 14 recommend spinal manipulation for chronic pain.",
+     "t": "Hands-on treatment is an option too: 11 of the 14 recommend spinal manipulation for chronic pain. NHS advice is to use it only alongside exercise.",
      "src": [
-      "backGuides"
+      "backGuides",
+      "nhsBack"
      ]
     },
     {

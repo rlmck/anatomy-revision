@@ -1,6 +1,6 @@
 # Changes to the cards
 
-Each of the first 341 live cards was checked against its source by one reader and then again by a second. 221 were reworded or corrected and 120 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
+Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
 Another 33 were added on 24 December, listed near the end. That makes 386 live cards: 313 core and 73 extras.
 
@@ -622,20 +622,20 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `msk:false-ribs`
 
 - Answer, before: Ribs 8–10, which join the sternum indirectly through the cartilage above
-- Answer, now: Ribs 8–10, whose cartilage joins the cartilage of the rib above instead of reaching the sternum itself
+- Answer, now: Ribs 8–10, whose cartilage joins that of the rib above
 - Explanation, before: Ribs 11 and 12 are sometimes counted as false ribs too.
 - Explanation, now: Some books call all of ribs 8 to 12 false, and treat 11 and 12 (floating) as a group within them. In these cards, false means 8 to 10 only.
-- Why: Books disagree on whether false ribs are 8 to 10 or 8 to 12. The definition now describes only what ribs 8 to 10 do, which is right either way, and the explanation states both ways of counting.
+- Why: Books disagree on whether false ribs are 8 to 10 or 8 to 12. The definition now describes only what ribs 8 to 10 do, which is right either way, and the explanation states both ways of counting. Later shortened, because it was the longest answer whenever it was offered.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526023/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK560739/)
 
 ### Floating ribs
 `msk:floating-ribs`
 
 - Answer, before: Ribs 11 and 12, which do not attach to the sternum at all
-- Answer, now: Ribs 11 and 12, so named because their front ends are free and join neither the sternum nor another rib
+- Answer, now: Ribs 11 and 12, whose front ends join neither the sternum nor another rib
 - Explanation, before: Their front ends are free in the muscles of the abdominal wall.
 - Explanation, now: Their front ends finish in the muscles of the abdominal wall. Some books count them among the false ribs too.
-- Why: Some books also call ribs 11 and 12 false, so the old wording could fairly be answered with 'false ribs'. The definition now rests on the free front ends that give these ribs their name, and the explanation mentions the other way of counting.
+- Why: Some books also call ribs 11 and 12 false, so the old wording could fairly be answered with 'false ribs'. The definition now rests on the free front ends that give these ribs their name, and the explanation mentions the other way of counting. Later the words that explained the name were cut, because they gave it away.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526023/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK560739/)
 
 ### Lordosis
@@ -742,6 +742,13 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 
 ## Shoulder
 
+### Glenohumeral joint
+`msk:glenohumeral-joint`
+
+- Answer, before: Ball-and-socket joint between the humerus and the scapula
+- Answer, now: Ball-and-socket joint between the upper arm bone and the shoulder blade
+- Why: No factual error. 'Humerus' is inside 'glenohumeral', so the bones now go by their everyday names.
+
 ### Acromioclavicular joint
 `msk:acromioclavicular-joint`
 
@@ -804,8 +811,8 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `msk:rhomboids`
 
 - Answer, before: Muscles between the spine and scapula that squeeze the shoulder blades together
-- Answer, now: Muscles under trapezius that run from the spine to the scapula and squeeze the shoulder blades together
-- Why: The old definition also described the middle fibres of trapezius. Added 'under trapezius' so only the rhomboids fit. No factual error.
+- Answer, now: Muscle pair under trapezius that runs from the spine to the scapula and squeezes the shoulder blades together
+- Why: The old definition also described the middle fibres of trapezius. Added 'under trapezius' so only the rhomboids fit. No factual error. Later put in the singular, because this was often the only plural answer.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534856/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482410/)
 
 ### Levator scapulae
@@ -902,10 +909,10 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `msk:carpal-tunnel`
 
 - Answer, before: Channel at the front of the wrist formed by the carpal bones and a ligament
-- Answer, now: Channel at the front of the wrist that carries the median nerve and nine flexor tendons
+- Answer, now: Space at the front of the wrist that carries the median nerve and nine flexor tendons
 - Explanation, before: It carries the median nerve and nine flexor tendons.
 - Explanation, now: The carpal bones form its floor and the flexor retinaculum its roof. Pressure on the median nerve here causes numbness and tingling in the thumb, index, middle and half of the ring finger.
-- Why: The definition gave away the term ('carpal bones'). Swapped contents into the definition, named the ligament and added the clinical link. No factual error.
+- Why: The definition gave away the term ('carpal bones'). Swapped contents into the definition, named the ligament and added the clinical link. No factual error. 'Channel' means much the same as 'tunnel', so it now says 'space'.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545198/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK448179/)
 
 ### Thenar muscles
@@ -981,9 +988,11 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 ### Hip adductors
 `msk:hip-adductors`
 
+- Answer, before: Inner thigh muscles that bring the leg towards the midline
+- Answer, now: Inner thigh muscle group that brings the leg towards the midline
 - Explanation, before: Adductor magnus, longus and brevis, pectineus and gracilis. Mainly obturator nerve.
 - Explanation, now: Adductor magnus, longus and brevis, pectineus and gracilis. Mostly supplied by the obturator nerve, though pectineus usually gets the femoral nerve.
-- Why: Facts were right. Added the main exception to the obturator nerve.
+- Why: Facts were right. Added the main exception to the obturator nerve. The answer was put in the singular, because this was sometimes the only plural one.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK534842/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482445/)
 
 ### Sartorius
@@ -1304,13 +1313,20 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `neuro:neuromuscular-junction`
 
 - Answer, before: Synapse between a motor neuron and a muscle fibre
-- Answer, now: Meeting point where a motor axon releases acetylcholine to trigger contraction
+- Answer, now: Where a motor axon releases acetylcholine to trigger contraction
 - Explanation, before: Acetylcholine crosses it to trigger muscle contraction.
 - Explanation, now: It is a synapse between a motor neuron and a skeletal muscle fibre. In myasthenia gravis, antibodies usually attack the acetylcholine receptors here, which causes muscle weakness.
-- Why: 'Neuron' and 'muscle' in the definition spelled out 'neuromuscular'. It now names the chemical that is released, and the explanation says what the junction connects and adds a clinical link.
+- Why: 'Neuron' and 'muscle' in the definition spelled out 'neuromuscular'. It now names the chemical that is released, and the explanation says what the junction connects and adds a clinical link. Later 'meeting point' was cut, because it means 'junction'.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470413/)
 
 ## Brain
+
+### Meninges
+`neuro:meninges`
+
+- Answer, before: Three membranes covering the brain and spinal cord
+- Answer, now: Three-layered covering of the brain and spinal cord
+- Why: No factual error. Put in the singular, because this was usually the only plural answer.
 
 ### Cerebrum
 `neuro:cerebrum`
@@ -1692,10 +1708,10 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `cardio:coronary-arteries`
 
 - Answer, before: Arteries that supply the heart muscle itself
-- Answer, now: Vessels that bring blood to the heart muscle itself
+- Answer, now: Blood supply of the heart muscle itself
 - Explanation, before: They branch from the aorta just above the aortic valve. Blockage causes a heart attack.
 - Explanation, now: They branch from the aorta just above the aortic valve. A blockage can cause a heart attack.
-- Why: 'Blockage causes a heart attack' was too absolute, so it now says 'can cause'. The definition also used the word 'arteries' from the term, so it now says 'vessels'.
+- Why: 'Blockage causes a heart attack' was too absolute, so it now says 'can cause'. The definition also used the word 'arteries' from the term, so it now says 'vessels'. Later 'vessels' was cut, because this was the only plural answer.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470522/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554618/)
 
 ## Conduction and ECG
@@ -1734,10 +1750,10 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 `cardio:purkinje-fibres`
 
 - Answer, before: Fibres that spread the signal rapidly through the ventricle walls
-- Answer, now: Fine branches that spread the heartbeat signal quickly through the walls of the ventricles
+- Answer, now: Last part of the heart's wiring, which spreads the signal quickly through the walls of the ventricles
 - Explanation, before: They make the ventricles contract from the apex upwards, squeezing blood out.
 - Explanation, now: The ventricles then contract almost together, from the apex (the bottom tip) upwards, squeezing blood out.
-- Why: The definition began with 'Fibres', which is in the term. The explanation now says the ventricles contract almost together, and explains 'apex'.
+- Why: The definition began with 'Fibres', which is in the term. The explanation now says the ventricles contract almost together, and explains 'apex'. Later put in the singular, because this was often the only plural answer.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK541098/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470256/)
 
 ### Electrocardiogram
@@ -2292,14 +2308,14 @@ One older card changed as well: the knee jerk now offers the ankle jerk as a wro
 - Spine, ribs and axial skeleton: Axial skeleton, Appendicular skeleton, Cervical vertebrae, Thoracic vertebrae, Lumbar vertebrae, Sacrum, Axis, Spinous process, Sternum
 - Upper limb bones: Clavicle, Scapula, Acromion, Coracoid process, Humerus, Greater tubercle, Radius, Ulna, Olecranon, Medial epicondyle, Scaphoid
 - Pelvis and lower limb bones: Ilium, Pubis, Acetabulum, Femur, Greater trochanter, Patella, Fibula, Medial malleolus, Lateral malleolus, Talus, Calcaneus, Metatarsals
-- Shoulder: Glenohumeral joint, Rotator cuff, Subscapularis, Serratus anterior, Latissimus dorsi, Pectoralis major
+- Shoulder: Rotator cuff, Subscapularis, Serratus anterior, Latissimus dorsi, Pectoralis major
 - Elbow, forearm and hand: Brachialis, Triceps brachii
 - Hip and thigh: Gluteus maximus, Tensor fasciae latae, Rectus femoris, Quadriceps
 - Knee: Medial meniscus, Lateral meniscus, ACL, MCL, LCL, Biceps femoris
 - Ankle and foot: Subtalar joint
 - Nervous system divisions: Central nervous system, Somatic nervous system, Afferent, Efferent, Grey matter, White matter
 - Neurons and signalling: Myelin, Action potential
-- Brain: Frontal lobe, Parietal lobe, Temporal lobe, Occipital lobe, Primary somatosensory cortex, Thalamus, Meninges
+- Brain: Frontal lobe, Parietal lobe, Temporal lobe, Occipital lobe, Primary somatosensory cortex, Thalamus
 - Spinal cord and tracts: Lower motor neuron
 - Cranial nerves: Optic nerve, Vagus nerve, Accessory nerve
 - Plexuses and peripheral nerves: Tibial nerve

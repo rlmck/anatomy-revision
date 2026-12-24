@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, startGame, stored, test } from "./helpers";
+import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, startGame, stored, tap, test } from "./helpers";
 
 const vivas = JSON.parse(readFileSync("content/viva.json", "utf8")) as { q: string; points: string[]; why: { q: string; a: string }; card: string }[];
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -46,7 +46,7 @@ for (const how of ["touch", "keyboard"] as const)
       await page.reload();
       await expect(page.locator(".game.answered .verdict h2")).toBeVisible();
       if (how === "keyboard") await page.keyboard.press("m");
-      else await page.getByRole("button", { name: "Another round" }).click();
+      else await tap(page.getByRole("button", { name: "Another round" }), hasTouch);
       await expect(page.locator(".game:not(.answered)")).toBeVisible();
       await play(page, how, !!hasTouch);
       if (how === "keyboard") await press("next");
@@ -184,7 +184,7 @@ for (const how of ["touch", "keyboard"] as const)
   test(`Quiz me by ${how} keeps the answer covered`, async ({ page, hasTouch }) => {
     await start(page, "viva");
     await page.getByRole("radio", { name: "Someone's with me" }).check({ force: true });
-    const hit = (l: Locator) => (hasTouch ? l.tap() : l.click());
+    const hit = (l: Locator) => tap(l, hasTouch);
     if (how === "keyboard") await page.keyboard.press("Enter");
     else await hit(page.getByRole("button", { name: /^Start 6 questions/ }));
     const button = (name: string) => page.getByRole("button", { name, exact: false }).last();
@@ -221,7 +221,7 @@ for (const how of ["touch", "keyboard"] as const)
     const hit = async (name: string | RegExp, key: string) => {
       if (how === "keyboard") return page.keyboard.press(key);
       const b = page.getByRole("button", { name }).last();
-      await (hasTouch ? b.tap() : b.click());
+      await tap(b, hasTouch);
     };
     const says = () => page.locator("body").textContent();
     await hit(/^Start 6 questions/, "Enter");

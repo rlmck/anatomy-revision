@@ -21,7 +21,9 @@ export function takeViewer(host: HTMLElement): Viewer | null {
     // Phones take the graphics memory back from an app left in the background.
     canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
+      viewer?.dispose();
       viewer = null;
+      canvas.remove();
       lost?.();
     });
   }
@@ -29,6 +31,9 @@ export function takeViewer(host: HTMLElement): Viewer | null {
   viewer.theme();
   return viewer;
 }
+// The figure's colours are read from the page, so they're read again when the phone goes dark or light.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => viewer?.theme());
+
 let lost: (() => void) | null = null;
 export const onLost = (fn: (() => void) | null) => {
   lost = fn;

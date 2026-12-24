@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
-import { ACTIONS, boneOf, branchesOf, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, skullBone, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
+import { ACTIONS, boneOf, branchesOf, filesFor, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, skullBone, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
 import { type Joint, jointById, JOINTS, pointsOf } from "../atlas/joints";
 import { look, type Mode, NONE } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
@@ -103,6 +103,9 @@ function arrange(list: Label[], width: number, top: number, bottom: number, wide
   }
 }
 
+/** What's missing when some files won't load. The nerves of the head are with the brain. */
+const missing = (files: readonly Pack[]) => (files.every((p) => p === "nerves" || p === "brain") ? "The nerves" : files.every((p) => p === "vessels") ? "The blood vessels" : "Some parts");
+
 /** The name of a part or a joint. */
 const called = (id: string) => structureById.get(id)?.name ?? jointById.get(id)?.name ?? "";
 
@@ -137,6 +140,9 @@ export function Atlas({ app }: { app: App }) {
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [seen, setSeen] = useState<string[]>([]);
   const [again, setAgain] = useState(0);
+  /** Files that wouldn't load, though there's a body to look at without them. */
+  const [lacking, setLacking] = useState<Pack[]>([]);
+  const [tries, setTries] = useState(0);
   const [, setLoads] = useState(0);
   const heading = useFocus<HTMLHeadingElement>(`${placeId}/${partId}`);
 
@@ -177,7 +183,14 @@ export function Atlas({ app }: { app: App }) {
     if (!v) return setState("none");
     v.inPage = false;
     setViewer(v);
-    onLost(() => setAgain((n) => n + 1));
+    // A new view starts from nothing: the files are read again, and then everything is drawn and named again.
+    onLost(() => {
+      first.current = true;
+      setViewer(null);
+      setState("opening");
+      setTags([]);
+      setAgain((n) => n + 1);
+    });
     const measure = () => setBox({ w: stage.current?.clientWidth ?? 0, h: stage.current?.clientHeight ?? 0 });
     const watch = new ResizeObserver(measure);
     watch.observe(stage.current!);
@@ -186,7 +199,7 @@ export function Atlas({ app }: { app: App }) {
     return () => {
       watch.disconnect();
       v.onRest = v.onMove = v.onPlay = () => {};
-      v.onTap = v.onHover = () => {};
+      v.onTap = () => {};
       v.play([], null);
       onLost(null);
     };
@@ -202,23 +215,27 @@ export function Atlas({ app }: { app: App }) {
   }, [viewer, box, placeId, picked]);
 
   // What to load. The first thing opened is the body, and everything else follows once that's on screen.
-  const need = [...new Set<Pack>([...(place?.packs ?? ["body" as const]), "body", ...(shown.has("nerves") || mode === "nerve" ? (["nerves", "brain"] as const) : []), ...(shown.has("vessels") ? (["vessels"] as const) : [])])];
+  const need = filesFor(place, parts, [...(shown.has("nerves") || mode === "nerve" ? (["nerves", "brain"] as const) : []), ...(shown.has("vessels") ? (["vessels"] as const) : [])]);
   useEffect(() => {
     if (!viewer) return;
     let here = true;
-    Promise.all(need.map((p) => viewer.load(p)))
-      .then(() => {
-        if (!here) return;
-        setState("ready");
-        setLoads((n) => n + 1);
-        app.keepAtlas();
-      })
-      .catch((e) => {
-        console.warn(e);
-        if (here) setState("failed");
-      });
+    setLacking([]);
+    void Promise.allSettled(need.map((p) => viewer.load(p))).then((got) => {
+      if (!here) return;
+      const lost = need.filter((_, i) => got[i]!.status === "rejected");
+      if (lost.length) console.warn("Couldn't load", lost.join());
+      else app.keepAtlas();
+      // Without the place's own files there's nothing to see. Without the rest, there is.
+      setState((place?.packs ?? ["body"]).some((p) => lost.includes(p)) ? "failed" : "ready");
+      setLacking(lost);
+      setLoads((n) => n + 1);
+    });
     return () => void (here = false);
-  }, [viewer, need.join()]);
+  }, [viewer, need.join(), tries]);
+  const retry = () => {
+    if (state === "failed") setState("opening");
+    setTries((n) => n + 1);
+  };
 
   useEffect(() => {
     if (!viewer) return;
@@ -325,17 +342,21 @@ export function Atlas({ app }: { app: App }) {
           return { id: q.id, name: q.name, x, y };
         });
       } else {
-        const { spots, near } = await viewer.spotsSoon(asked || line ? 620 : 260);
+        // The phone can take the graphics away before it answers.
+        const found = await viewer.spotsSoon(asked || line ? 620 : 260).catch(() => null);
         // If it moved off in the meantime, this runs again when it stops.
-        if (turn !== turns || !viewer.still) return;
+        if (!found || turn !== turns || !viewer.still) return;
+        const { spots, near } = found;
         const inView = spots.filter((q) => (asked ? shownBy(structureById.get(q.id)!, asks) || parts.some((x) => x.id === q.id) : true) && q.size > (asked || line ? 0.00016 : 0.0012) && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
         // In a region, a nerve at the edge of the picture belongs to the part of the body next door, so it's listed last and not labelled.
         const { at, r } = viewer.where;
         const [cx, cy] = viewer.project(at);
         const reach = Math.abs(viewer.project([at[0], at[1] + r, at[2]])[1] - cy);
         const central = (q: { x: number; y: number }) => !region || !asked || Math.hypot((q.x - cx) * 1.5, q.y - cy) < reach;
-        // A joint is in view if what's drawn there is one of its own bones.
-        dots.current = joints.flatMap((j) => j.at.map((p) => viewer.project([p[0], p[1], p[2]])).filter(([x, y]) => x > 10 && x < right - 10 && y > top - 8 && y < bottom - 4 && j.bones.some((b) => near(x, y, structureById.get(b)))).map(([x, y]) => ({ id: j.id, x, y })));
+        // A joint is in view if it's coloured in, and what's drawn there is one of its own bones.
+        const coloured = new Set(pointsOf(joints, place.at));
+        const behind = Math.cos((viewer.where.az * Math.PI) / 180) < 0;
+        dots.current = joints.filter((j) => !j.front || !behind).flatMap((j) => j.at.filter((p) => coloured.has(p)).map((p) => viewer.project([p[0], p[1], p[2]])).filter(([x, y]) => x > 10 && x < right - 10 && y > top - 8 && y < bottom - 4 && j.bones.some((b) => near(x, y, structureById.get(b)))).map(([x, y]) => ({ id: j.id, x, y })));
         const meets = joints.flatMap((j) => dots.current.find((d) => d.id === j.id && central(d)) ?? []);
         if (!picked) setSeen([...meets.map((d) => d.id), ...[...inView].sort((a, b) => Number(central(b)) - Number(central(a))).map((q) => q.id)]);
         const from = structureById.get(picked ?? "")?.from;
@@ -387,7 +408,9 @@ export function Atlas({ app }: { app: App }) {
   /* ---------- touch and keys ---------- */
 
   const open = (id: string, here = true) => {
-    const to = place && !place.packs.includes("body") ? place : (placeOf(id) ?? place);
+    // A branch that isn't in an organ's own files is shown where it's among its neighbours, not floating beside the organ.
+    const [first] = partsOf(id);
+    const to = place && !region && (!first || [...place.packs, "body" as const].some((p) => first.at[p])) ? place : (placeOf(id) ?? place);
     // Something at the edge of this region is still opened here, so the camera doesn't wander off.
     app.go("atlas", { args: [(place && place.packs.includes("body") && (structureById.get(id)?.at.body || landmarkById.has(id) || jointById.has(id) || (here && asked && structureById.has(id) && shownBy(structureById.get(id)!, asks))) ? place : to)?.id ?? "shoulder", id], replace: !!picked });
   };
@@ -414,7 +437,7 @@ export function Atlas({ app }: { app: App }) {
     };
   }, [viewer, state, placeId, picked, layer, kinds, deep, seen]);
 
-  const up = () => (picked ? app.go("atlas", { args: [place!.id] }) : place ? app.go("atlas") : app.go("today"));
+  const up = () => (picked ? app.go("atlas", { args: [place!.id], replace: true }) : place ? app.go("atlas") : app.go("today"));
   const spin = (az: number, el = 0) => () => viewer?.turn(az, el);
   const zoom = (by: number) => () => viewer?.zoom(by);
   useKeys({ Escape: up, ArrowLeft: spin(20), ArrowRight: spin(-20), ArrowUp: spin(0, 12), ArrowDown: spin(0, -12), "+": zoom(0.8), "=": zoom(0.8), "-": zoom(1.25), t: () => setTurned((x) => !x) });
@@ -424,8 +447,8 @@ export function Atlas({ app }: { app: App }) {
   const title = card?.term ?? mark?.name ?? joint?.name ?? structure?.name ?? place?.name ?? "Atlas";
   const topic = card ? topicById.get(card.topic) : undefined;
   const moving = mode === "move" && !!move;
-  // Some muscles have only one end marked on the model, so only that one gets its word.
-  const ends = useMemo(() => (moving && viewer ? [1, 2].filter((r) => parts.some((p) => viewer.attachment(p.id, r as 1 | 2))) : []), [moving, viewer, picked]);
+  // Some muscles have only one end marked on the model, or neither, so only what's marked gets its word and can be shown.
+  const ends = useMemo(() => (viewer && state === "ready" && card?.action ? [1, 2].filter((r) => parts.some((p) => viewer.attachment(p.id, r as 1 | 2))) : []), [viewer, state, picked]);
   const parent = structureById.get(structure?.from ?? "");
   const off = picked ? branchesOf(picked) : [];
   const onwards = off.filter((s) => s.how === "C");
@@ -511,7 +534,7 @@ export function Atlas({ app }: { app: App }) {
             <div class="sorry" role="alert">
               <p>{state === "none" ? "This browser can't show the 3D body. The guides have pictures of every part." : "The 3D body couldn't be loaded. It needs a connection the first time, and then works offline."}</p>
               {state === "failed" ? (
-                <button type="button" class="btn" onClick={() => location.reload()}>
+                <button type="button" class="btn" onClick={retry}>
                   Try again
                 </button>
               ) : (
@@ -519,6 +542,14 @@ export function Atlas({ app }: { app: App }) {
                   Open the guides
                 </button>
               )}
+            </div>
+          )}
+          {state === "ready" && lacking.length > 0 && (
+            <div class="sorry short" role="alert">
+              <p>{missing(lacking)} couldn't be loaded. They need a connection the first time.</p>
+              <button type="button" class="chip" onClick={retry}>
+                Try again
+              </button>
             </div>
           )}
         </div>
@@ -675,12 +706,12 @@ export function Atlas({ app }: { app: App }) {
                 <ul class="rows">
                   {card.origin && (
                     <li>
-                      <Row name="Origin" text={card.origin} kind="origin" on={mode === "attach"} press={() => choose("attach", "origin")} />
+                      <Row name="Origin" text={card.origin} kind="origin" on={mode === "attach"} press={ends.includes(1) ? () => choose("attach", "origin") : undefined} />
                     </li>
                   )}
                   {card.insertion && (
                     <li>
-                      <Row name="Insertion" text={card.insertion} kind="insertion" on={mode === "attach"} press={() => choose("attach", "insertion")} />
+                      <Row name="Insertion" text={card.insertion} kind="insertion" on={mode === "attach"} press={ends.includes(2) ? () => choose("attach", "insertion") : undefined} />
                     </li>
                   )}
                   {card.action && (

@@ -47,9 +47,11 @@ test("a pair mixed up in a quiz is the first one shown, and taking that answer b
   await open(page);
   await importOld(page, progressFile(cards.filter((c) => c.topic === "movement"), EVENING, { due: EVENING + 9 * DAY }));
   const wrong = async () => {
-    await page.goto("./#/practice");
-    await page.getByRole("radio", { name: "Foundations" }).check({ force: true });
+    // Only movements, because a plane mixed up with an axis is never shown: their definitions name them.
+    await page.goto("./#/guide/movement");
+    await expect(h1(page)).toHaveText("Movements");
     await page.keyboard.press("q");
+    await expect(page.locator(".quiz")).toBeVisible();
     // Whichever is wrong: the names on screen say which pair it was.
     for (;;) {
       await page.keyboard.press("1");

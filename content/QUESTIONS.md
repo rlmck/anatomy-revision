@@ -26,7 +26,7 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Names for the hip and knee joints.** The cards use acetabulofemoral and tibiofemoral. Coxofemoral and femorotibial are also in print. Which does the course prefer?
 
-**How much of the femoral head the hip socket covers.** Sources give 40% to about half, more with the labrum, and the card used to say almost the whole head. It now says only that the socket is deep.
+**How much of the femoral head the hip socket covers.** Sources disagree. One StatPearls page says almost the whole head, another about 40%, and others about half, more with the labrum. The card used to say almost the whole head, and now says only that the socket is deep.
 
 ## From the patient cases
 

@@ -927,7 +927,7 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 - Answer, now: Ball-and-socket joint where the thigh bone meets the pelvis
 - Explanation, before: Much deeper and more stable than the shoulder, so it dislocates far less often.
 - Explanation, now: Often just called the hip joint. Its socket, the acetabulum, is deep, and a rim of cartilage (the labrum) makes it deeper still, so the joint is stable. The shoulder's socket is shallow, so it dislocates more often.
-- Why: Facts were right. Reworded so the comparison with the shoulder matches what the sources say. Later given its anatomical name, which the old answer would have given away. 'Almost the whole femoral head' was cut, because sources put the socket's cover at 40% to about half.
+- Why: Facts were right. Reworded so the comparison with the shoulder matches what the sources say. Later given its anatomical name, which the old answer would have given away. 'Almost the whole femoral head' was cut, because sources disagree on how much the socket covers.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470555/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK459125/). For the name: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10688570/). For the labrum: [StatPearls](https://www.statpearls.com/point-of-care/32220)
 
 ### Iliopsoas

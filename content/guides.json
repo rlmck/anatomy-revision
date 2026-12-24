@@ -83,7 +83,7 @@
 "movement": {
   "big": [
     {"t":"Most movements are one half of a pair, and the other half undoes it.","from":["found:flexion","found:extension","found:abduction","found:adduction"]},
-    {"t":"The same few words cover most of the body. The forearm, the foot, the shoulder blade and the thumb move in ways of their own, so they have their own words.","from":["found:supination","found:pronation","found:dorsiflexion","found:inversion","found:protraction","found:opposition"]}
+    {"t":"The same few words cover most of the body. The forearm, the wrist, the thumb, the foot and the shoulder blade move in ways of their own, so they have their own words.","from":["found:supination","found:pronation","found:radial-deviation","found:dorsiflexion","found:inversion","found:protraction","found:opposition"]}
   ],
   "figure": "movements",
   "groups": [
@@ -91,8 +91,9 @@
     {"name":"Away and back","t":"Measured from the midline of the body, or from the middle finger when it's the fingers that move.","from":["found:abduction","found:adduction"],"cards":["found:abduction","found:adduction"]},
     {"name":"Turning and circling","t":"A limb can turn around its own length, or sweep round in a circle.","from":["found:medial-rotation","found:lateral-rotation","found:circumduction"],"cards":["found:medial-rotation","found:lateral-rotation","found:circumduction"]},
     {"name":"The forearm and thumb","t":"Turning the palm over, and bringing the thumb across to meet a finger.","from":["found:supination","found:pronation","found:opposition"],"cards":["found:supination","found:pronation","found:opposition"]},
+    {"name":"The wrist","t":"It bends and straightens like other joints. It also tilts sideways, and each tilt is named after the forearm bone on that side.","from":["found:radial-deviation","found:ulnar-deviation","found:flexion","found:extension"],"cards":["found:radial-deviation","found:ulnar-deviation"]},
     {"name":"The ankle and foot","t":"The first pair tips the foot up and down. The second turns the sole in and out.","from":["found:dorsiflexion","found:plantarflexion","found:inversion","found:eversion"],"cards":["found:dorsiflexion","found:plantarflexion","found:inversion","found:eversion"]},
-    {"name":"The shoulder blade","t":"Up, down, forwards and back. The jaw can slide forwards and back too.","from":["found:elevation","found:depression","found:protraction","found:retraction"],"cards":["found:elevation","found:depression","found:protraction","found:retraction"]}
+    {"name":"The shoulder blade","t":"Up, down, forwards and back, and it can turn on the ribs too. The jaw can slide forwards and back as well.","from":["found:elevation","found:depression","found:protraction","found:retraction","found:upward-rotation","found:downward-rotation"],"cards":["found:elevation","found:depression","found:protraction","found:retraction","found:upward-rotation","found:downward-rotation"]}
   ],
   "together": { "name": "Joints with words of their own", "steps": [
     {"h":"The forearm","t":"In pronation the radius crosses over the ulna. In supination it uncrosses.","from":["found:pronation","found:supination"],"move":"pronation"},
@@ -103,14 +104,18 @@
     {"h":"Ankle sprains","t":"Most happen when the foot rolls into inversion.","from":["found:inversion"]},
     {"h":"Heel walking and tiptoes","t":"Walking on the heels shows dorsiflexion. Standing on tiptoes shows plantarflexion.","from":["found:dorsiflexion","found:plantarflexion"]},
     {"h":"Pincer grip","t":"It depends on opposition, at the joint at the base of the thumb.","from":["found:opposition"]},
-    {"h":"Names in notes","t":"Medial and lateral rotation are also called internal and external rotation.","from":["found:medial-rotation","found:lateral-rotation"]}
+    {"h":"Names in notes","t":"Medial and lateral rotation are also called internal and external rotation.","from":["found:medial-rotation","found:lateral-rotation"]},
+    {"h":"Reaching overhead","t":"Watch the shoulder blade as well as the arm. It has to rotate upwards as the arm goes up.","from":["found:upward-rotation"]}
   ],
   "mix": [
     {"a":"found:abduction","b":"found:adduction","t":"Abduction takes the limb away. Adduction adds it back."},
     {"a":"found:supination","b":"found:pronation","t":"You hold soup in supination. Pronation turns the palm down."},
     {"a":"found:dorsiflexion","b":"found:plantarflexion","t":"Dorsiflexion brings the top of the foot up to the shin. Plantarflexion points the foot down."},
     {"a":"found:inversion","b":"found:eversion","t":"Inversion turns the soles in to face each other. Eversion turns them out."},
-    {"a":"found:circumduction","b":"found:lateral-rotation","t":"Circumduction draws a circle with the far end. Rotation spins the limb on the spot."}
+    {"a":"found:circumduction","b":"found:lateral-rotation","t":"Circumduction draws a circle with the far end. Rotation spins the limb on the spot."},
+    {"a":"found:radial-deviation","b":"found:ulnar-deviation","t":"Radial deviation tilts the hand towards the thumb. Ulnar deviation tilts it towards the little finger, and goes further."},
+    {"a":"found:upward-rotation","b":"found:downward-rotation","t":"In upward rotation the bottom corner of the shoulder blade swings out. In downward rotation it swings back in."},
+    {"a":"found:upward-rotation","b":"found:elevation","t":"Upward rotation turns the shoulder blade. Elevation lifts it, as in a shrug."}
   ]
 },
 "region": {
@@ -317,6 +322,36 @@
     {"a":"msk:spinous-process","b":"msk:transverse-process","t":"Spinous points backwards. Transverse points out to the side."}
   ]
 },
+"skull": {
+  "big": [
+    {"t":"The skull does two jobs. It's a case for the brain, with a face built on the front for seeing, smelling, breathing and eating.","from":["msk:frontal-bone","msk:parietal-bones","msk:ethmoid-bone","msk:inferior-nasal-conchae","msk:mandible"]},
+    {"t":"Its bones lock together at sutures, which hardly move. Only the lower jaw swings free.","from":["msk:fibrous-joint","msk:parietal-bones","msk:mandible"]}
+  ],
+  "groups": [
+    {"name":"The shell of the cranium","t":"One in front, one behind, and two pairs for the roof and sides.","from":["msk:frontal-bone","msk:parietal-bones","msk:temporal-bones","msk:occipital-bone"],"cards":["msk:frontal-bone","msk:parietal-bones","msk:temporal-bones","msk:occipital-bone"]},
+    {"name":"Hidden in the middle","t":"One holds the pituitary gland. The other lets the nerves of smell through, and is part of the cranium even though you'd meet it inside the nose.","from":["msk:sphenoid-bone","msk:ethmoid-bone"],"cards":["msk:sphenoid-bone","msk:ethmoid-bone"]},
+    {"name":"The shape of the face","t":"Cheeks, both jaws and the ridge of the nose. These take the knocks.","from":["msk:zygomatic-bones","msk:maxilla","msk:mandible","msk:nasal-bones"],"cards":["msk:zygomatic-bones","msk:maxilla","msk:mandible","msk:nasal-bones"]},
+    {"name":"Inside the nose, mouth and eye sockets","t":"Thin plates and curls. They divide the nose, warm the air, finish the roof of the mouth and help drain tears.","from":["msk:vomer","msk:inferior-nasal-conchae","msk:palatine-bones","msk:lacrimal-bones"],"cards":["msk:vomer","msk:inferior-nasal-conchae","msk:palatine-bones","msk:lacrimal-bones"]}
+  ],
+  "together": { "name": "Find them on your own head", "steps": [
+    {"h":"Start at the forehead","t":"That's the frontal bone. It carries on back over each eye, as the roof of the socket.","from":["msk:frontal-bone"],"pic":"msk:frontal-bone"},
+    {"h":"Out to the cheeks","t":"The zygomatic bones stick out here, which is why they're often broken.","from":["msk:zygomatic-bones"],"pic":"msk:zygomatic-bones"},
+    {"h":"Back to the jaw joint","t":"Put a finger just in front of each ear, then open and close your mouth. The mandible is moving on the temporal bones.","from":["msk:mandible","msk:temporal-bones"],"pic":"msk:mandible"},
+    {"h":"Behind the ear","t":"The bump is the mastoid process of the temporal bone. Sternocleidomastoid pulls on it.","from":["msk:temporal-bones"],"pic":"msk:temporal-bones"},
+    {"h":"Round to the back","t":"This is the occipital bone, where trapezius starts. Underneath it, out of reach, the skull rests on the atlas.","from":["msk:occipital-bone"],"pic":"msk:occipital-bone"}
+  ] },
+  "physio": [
+    {"h":"A sore, clicking jaw","t":"Jaw exercises and massage are part of a physiotherapist's work.","from":["msk:mandible"]},
+    {"h":"Why neck and head go together","t":"Trapezius starts on the occipital bone, and sternocleidomastoid attaches to the temporal bone. Both neck muscles hold on to the skull.","from":["msk:occipital-bone","msk:temporal-bones"]},
+    {"h":"After a fall onto the face","t":"A flattened or numb cheek, or trouble opening the mouth, can mean a broken cheekbone.","from":["msk:zygomatic-bones"]},
+    {"h":"A blow to the side of the head","t":"At the temples, where the sphenoid's wings reach the side of the head, the skull is thin and an artery runs just inside. A hard blow there can cause bleeding inside the skull.","from":["msk:sphenoid-bone"]},
+    {"h":"Clear fluid from the nose","t":"After a blow it can mean a serious head injury. Call 999 or go to A&E.","from":["msk:ethmoid-bone"]}
+  ],
+  "mix": [
+    {"a":"msk:maxilla","b":"msk:mandible","t":"The maxillae are the upper jaw, fixed in place. The mandible is the lower jaw, and it moves."},
+    {"a":"msk:sphenoid-bone","b":"msk:ethmoid-bone","t":"The sphenoid is the butterfly in the skull base. The ethmoid sits further forward, between the eye sockets."}
+  ]
+},
 "upperbone": {
   "big": [
     {"t":"The collarbone is the strut that links the arm's bones to the trunk.","from":["msk:clavicle"]},
@@ -327,7 +362,7 @@
     {"name":"The upper arm","t":"One long bone, with a big bump at the top for three of the cuff muscles.","from":["msk:humerus","msk:greater-tubercle"],"cards":["msk:humerus","msk:greater-tubercle"]},
     {"name":"The elbow","t":"Three bumps you can feel: one at the back and one on each side.","from":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"],"cards":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"]},
     {"name":"The forearm","t":"Radius on the thumb side, ulna on the little finger side.","from":["msk:radius","msk:ulna"],"cards":["msk:radius","msk:ulna"]},
-    {"name":"The wrist and hand","t":"The carpal bone most worth knowing, and the bones of the palm.","from":["msk:scaphoid","msk:metacarpals"],"cards":["msk:scaphoid","msk:metacarpals"]}
+    {"name":"The wrist and hand","t":"Five of the small carpal bones, and the five long bones of the palm. The scaphoid is the one that breaks most often.","from":["msk:scaphoid","msk:lunate","msk:pisiform","msk:trapezium","msk:hamate","msk:metacarpals"],"cards":["msk:scaphoid","msk:metacarpals","msk:lunate","msk:pisiform","msk:trapezium","msk:hamate"]}
   ],
   "together": { "name": "From the chest to the hand", "steps": [
     {"h":"A strut","t":"The clavicle links the sternum to the scapula.","from":["msk:clavicle"],"pic":"msk:clavicle"},
@@ -340,12 +375,15 @@
     {"h":"Snuffbox tenderness","t":"It suggests a scaphoid fracture, which can heal badly because its blood supply is poor.","from":["msk:scaphoid"]},
     {"h":"Broken humerus","t":"The radial nerve runs in a groove round the shaft, so test it.","from":["msk:humerus"]},
     {"h":"The funny bone","t":"It's the ulnar nerve, behind the medial epicondyle.","from":["msk:medial-epicondyle"]},
-    {"h":"Boxer's fracture","t":"A break in the neck of the 5th metacarpal, from punching something hard.","from":["msk:metacarpals"]}
+    {"h":"Boxer's fracture","t":"A break in the neck of the 5th metacarpal, from punching something hard.","from":["msk:metacarpals"]},
+    {"h":"Pain at the base of the thumb","t":"Think of osteoarthritis in the joint between the trapezium and the thumb.","from":["msk:trapezium"]},
+    {"h":"Sore palm from a bat or golf club","t":"The hook of the hamate can break.","from":["msk:hamate"]}
   ],
   "mix": [
     {"a":"msk:radius","b":"msk:ulna","t":"Radius is on the thumb side and rotates. Ulna is on the little finger side and makes the point of the elbow."},
     {"a":"msk:medial-epicondyle","b":"msk:lateral-epicondyle","t":"Wrist flexors start on the medial side. Most wrist extensors start on the lateral side."},
-    {"a":"msk:acromion","b":"msk:coracoid-process","t":"The acromion is the tip of the shoulder. The coracoid is the hook at the front."}
+    {"a":"msk:acromion","b":"msk:coracoid-process","t":"The acromion is the tip of the shoulder. The coracoid is the hook at the front."},
+    {"a":"msk:pisiform","b":"msk:hamate","t":"Both are on the little finger side. The pisiform sits in a tendon in the near row. The hamate is in the far row and has a hook."}
   ]
 },
 "lowerbone": {
@@ -386,7 +424,7 @@
     {"t":"A big ball sits against a shallow socket, so muscles do much of the holding. Four small ones, the rotator cuff, keep the ball centred while large ones swing the arm. The shoulder blade moves too, gliding over the ribs.","from":["msk:glenohumeral-joint","msk:glenoid-fossa","msk:rotator-cuff","msk:deltoid","msk:scapula"]}
   ],
   "groups": [
-    {"name":"The joints","t":"One gives the shoulder its range. The other links the collarbone to the tip of the shoulder blade.","from":["msk:glenohumeral-joint","msk:acromioclavicular-joint"],"cards":["msk:glenohumeral-joint","msk:acromioclavicular-joint"]},
+    {"name":"The joints","t":"One gives the shoulder most of its reach. Two sit at the ends of the collarbone. The fourth is the shoulder blade sliding on the ribs, which isn't a true joint.","from":["msk:glenohumeral-joint","msk:acromioclavicular-joint","msk:sternoclavicular-joint","msk:scapulothoracic-joint"],"cards":["msk:glenohumeral-joint","msk:acromioclavicular-joint","msk:sternoclavicular-joint","msk:scapulothoracic-joint"]},
     {"name":"The rotator cuff","t":"Three on the back of the shoulder blade and one on the front. Remember them as SITS.","from":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"],"cards":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"]},
     {"name":"Muscles that swing the arm","t":"These all pull on the humerus. Deltoid lifts it, and the other three can bring it back in and turn it inwards.","from":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"],"cards":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"]},
     {"name":"Muscles that move the shoulder blade","t":"They hold and steer the scapula, the base the arm works from.","from":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"],"cards":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"]}
@@ -406,18 +444,20 @@
   "mix": [
     {"a":"msk:teres-major","b":"msk:teres-minor","t":"Minor is in the cuff and turns the arm out. Major isn't, and turns it in."},
     {"a":"msk:infraspinatus","b":"msk:subscapularis","t":"Back of the shoulder blade turns the arm out. Front turns it in."},
-    {"a":"msk:supraspinatus","b":"msk:infraspinatus","t":"Above the ridge of the shoulder blade lifts the arm. Below it turns the arm out."}
+    {"a":"msk:supraspinatus","b":"msk:infraspinatus","t":"Above the ridge of the shoulder blade lifts the arm. Below it turns the arm out."},
+    {"a":"msk:sternoclavicular-joint","b":"msk:acromioclavicular-joint","t":"They're at opposite ends of the collarbone: the sternoclavicular at the breastbone, the acromioclavicular at the tip of the shoulder."}
   ]
 },
 "arm": {
   "big": [
-    {"t":"The elbow bends and straightens. The forearm turns the palm over. The wrist sets the hand.","from":["msk:brachialis","msk:triceps-brachii","msk:supinator","msk:wrist-flexors"]},
+    {"t":"The elbow bends and straightens. The forearm turns the palm over. The wrist sets the hand, and long muscles in the forearm bend the fingers.","from":["msk:brachialis","msk:triceps-brachii","msk:supinator","msk:wrist-flexors","msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]},
     {"t":"Look for pairs that work against each other: benders in front of the upper arm and a straightener behind, a muscle to turn the palm up and one to turn it down, wrist flexors from the inner elbow and wrist extensors from the outer.","from":["msk:biceps-brachii","msk:triceps-brachii","msk:supinator","msk:pronator-teres","msk:wrist-flexors","msk:wrist-extensors"]}
   ],
   "groups": [
     {"name":"Bending and straightening the elbow","t":"Three bend it and one straightens it.","from":["msk:brachialis","msk:biceps-brachii","msk:brachioradialis","msk:triceps-brachii"],"cards":["msk:biceps-brachii","msk:brachialis","msk:brachioradialis","msk:triceps-brachii"]},
     {"name":"Turning the palm","t":"One turns it up, the other turns it down. Biceps helps turn it up, and is the stronger when the elbow is bent.","from":["msk:supinator","msk:biceps-brachii","msk:pronator-teres"],"cards":["msk:supinator","msk:pronator-teres"]},
     {"name":"Moving the wrist","t":"Two groups, named by what they do, starting on opposite sides of the elbow.","from":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"],"cards":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"]},
+    {"name":"Bending the fingers","t":"Two muscles, one in front of the other. The front one bends the middle joints, and the deep one bends the tips.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"],"cards":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]},
     {"name":"The wrist and thumb","t":"A channel for the median nerve, and the thumb muscles, most of which it supplies.","from":["msk:carpal-tunnel","msk:thenar-muscles"],"cards":["msk:carpal-tunnel","msk:thenar-muscles"]}
   ],
   "together": { "name": "Bending, turning, straightening", "steps": [
@@ -429,13 +469,15 @@
     {"h":"Tennis elbow","t":"Pain at the lateral epicondyle from overloaded wrist extensors. Even lifting a cup can hurt.","from":["msk:tennis-elbow"]},
     {"h":"Carpal tunnel syndrome","t":"The median nerve is squeezed at the wrist, giving numbness and tingling from the thumb to half of the ring finger.","from":["msk:carpal-tunnel"]},
     {"h":"Look at the thumb pad","t":"The thenar muscles can waste in severe carpal tunnel syndrome.","from":["msk:thenar-muscles"]},
-    {"h":"Wrist drop","t":"Radial nerve damage stops the wrist extensors working.","from":["msk:wrist-extensors"]}
+    {"h":"Wrist drop","t":"Radial nerve damage stops the wrist extensors working.","from":["msk:wrist-extensors"]},
+    {"h":"A cut or caught finger","t":"Test both finger flexors. If the tip won't bend, suspect flexor digitorum profundus.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]}
   ],
   "mix": [
     {"a":"msk:biceps-brachii","b":"msk:brachialis","t":"Biceps bends the elbow and turns the palm up. Brachialis only bends, and is the main one."},
     {"a":"msk:supinator","b":"msk:pronator-teres","t":"Supinator turns the palm up. Pronator teres turns it down."},
     {"a":"msk:wrist-flexors","b":"msk:wrist-extensors","t":"Flexors start on the medial side of the elbow. Extensors start on or near the lateral side."},
-    {"a":"msk:brachioradialis","b":"msk:wrist-extensors","t":"They share the radial nerve, but brachioradialis bends the elbow and doesn't cross the wrist."}
+    {"a":"msk:brachioradialis","b":"msk:wrist-extensors","t":"They share the radial nerve, but brachioradialis bends the elbow and doesn't cross the wrist."},
+    {"a":"msk:flexor-digitorum-superficialis","b":"msk:flexor-digitorum-profundus","t":"Superficialis is in front and bends the middle joints. Profundus is deeper and bends the fingertips."}
   ]
 },
 "hip": {
@@ -624,7 +666,7 @@
   "groups": [
     {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum"],"cards":["neuro:cerebrum","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
     {"name":"Two strips either side of a groove","t":"The one in front moves you. The one behind feels.","from":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"],"cards":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"]},
-    {"name":"Deeper and lower","t":"A relay, a coordinator, and the stalk that joins it all to the spinal cord.","from":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"],"cards":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"]},
+    {"name":"Deeper and lower","t":"A relay, the groups of cells that help movement start, a coordinator, and the stalk that joins it all to the spinal cord.","from":["neuro:thalamus","neuro:basal-ganglia","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"],"cards":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata","neuro:basal-ganglia"]},
     {"name":"What protects it","t":"Three membranes and a cushion of fluid.","from":["neuro:meninges","neuro:cerebrospinal-fluid"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid"]}
   ],
   "together": { "name": "Moving your right hand", "steps": [
@@ -637,13 +679,15 @@
     {"h":"Stroke","t":"Damage to one side of the motor cortex affects the other side of the body.","from":["neuro:primary-motor-cortex","neuro:cerebrum"]},
     {"h":"Cerebellar damage","t":"Clumsy movement and tremor appear on the same side as the damage.","from":["neuro:cerebellum"]},
     {"h":"Losing part of what you see","t":"The occipital lobe may be damaged even though the eyes are fine.","from":["neuro:occipital-lobe"]},
-    {"h":"Lumbar puncture","t":"It takes a sample of cerebrospinal fluid.","from":["neuro:cerebrospinal-fluid"]}
+    {"h":"Lumbar puncture","t":"It takes a sample of cerebrospinal fluid.","from":["neuro:cerebrospinal-fluid"]},
+    {"h":"Parkinson's disease","t":"The basal ganglia lose their dopamine. Look for slow movement, stiffness and a tremor at rest.","from":["neuro:basal-ganglia"]}
   ],
   "mix": [
     {"a":"neuro:primary-motor-cortex","b":"neuro:primary-somatosensory-cortex","t":"Motor is in front of the central sulcus and moves. Somatosensory is behind it and feels."},
     {"a":"neuro:cerebrum","b":"neuro:cerebellum","t":"Cerebrum is the large part above. Cerebellum is the small part that coordinates."},
     {"a":"neuro:brainstem","b":"neuro:medulla-oblongata","t":"The brainstem is midbrain, pons and medulla. The medulla is its lowest part."},
-    {"a":"neuro:frontal-lobe","b":"neuro:parietal-lobe","t":"Frontal plans and moves. Parietal handles touch and body position."}
+    {"a":"neuro:frontal-lobe","b":"neuro:parietal-lobe","t":"Frontal plans and moves. Parietal handles touch and body position."},
+    {"a":"neuro:basal-ganglia","b":"neuro:cerebellum","t":"The basal ganglia help start movement. The cerebellum coordinates it and keeps you balanced."}
   ]
 },
 "spinal": {
@@ -654,7 +698,8 @@
   "groups": [
     {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
     {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:ventral-root","neuro:spinal-nerve"]},
-    {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]}
+    {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]},
+    {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
   ],
   "together": { "name": "Through the cord, seen from above", "steps": [
     {"h":"In at the back","t":"The dorsal root brings sensation. Its swelling holds the sensory cell bodies.","from":["neuro:dorsal-root"],"fig":"cord:0"},
@@ -665,12 +710,14 @@
     {"h":"A surgical emergency","t":"Numbness around the saddle area, or bladder or bowel problems, can be a warning sign of cauda equina syndrome.","from":["neuro:cauda-equina"]},
     {"h":"Upper motor neuron signs","t":"Weakness with spasticity, brisk reflexes and a Babinski sign.","from":["neuro:upper-motor-neuron"]},
     {"h":"Lower motor neuron signs","t":"Weakness that's floppy, with wasting, reduced reflexes and twitching.","from":["neuro:lower-motor-neuron"]},
-    {"h":"Which one is it?","t":"Stiff and brisk points up, to the brain or cord. Floppy and quiet points down, towards the nerve.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]}
+    {"h":"Which one is it?","t":"Stiff and brisk points up, to the brain or cord. Floppy and quiet points down, towards the nerve.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]},
+    {"h":"Half the cord damaged","t":"Below the injury, movement and position sense are lost on the same side of the body. Pain and temperature are lost on the opposite side.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
   ],
   "mix": [
     {"a":"neuro:dorsal-root","b":"neuro:ventral-root","t":"Dorsal is at the back and sensory. Ventral is at the front and motor."},
     {"a":"neuro:upper-motor-neuron","b":"neuro:lower-motor-neuron","t":"Upper: spasticity and brisk reflexes. Lower: floppy, wasted and twitching."},
-    {"a":"neuro:spinal-cord","b":"neuro:cauda-equina","t":"The cord ends at about L1 to L2. The cauda equina is the bundle of roots below."}
+    {"a":"neuro:spinal-cord","b":"neuro:cauda-equina","t":"The cord ends at about L1 to L2. The cauda equina is the bundle of roots below."},
+    {"a":"neuro:dorsal-columns","b":"neuro:spinothalamic-tract","t":"Dorsal columns carry fine touch, vibration and position, and cross in the medulla. The spinothalamic tract carries pain and temperature, and crosses in the cord."}
   ]
 },
 "cranial": {
@@ -741,6 +788,7 @@
   ],
   "groups": [
     {"name":"The shortcut","t":"A pathway, a reflex that uses it, and the best-known example.","from":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"],"cards":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"]},
+    {"name":"Three more to tap","t":"One at the heel and two at the elbow. Each checks a different level of the spinal cord.","from":["neuro:ankle-jerk","neuro:biceps-reflex","neuro:triceps-reflex"],"cards":["neuro:ankle-jerk","neuro:biceps-reflex","neuro:triceps-reflex"]},
     {"name":"Mapping a nerve root","t":"Each root supplies an area of skin and a group of muscles. Neighbouring areas of skin overlap.","from":["neuro:dermatome","neuro:myotome"],"cards":["neuro:dermatome","neuro:myotome"]},
     {"name":"Knowing where you are","t":"Sensors in muscles, tendons and joints.","from":["neuro:proprioception"],"cards":["neuro:proprioception"]}
   ],
@@ -752,7 +800,7 @@
     {"h":"The kick","t":"The quadriceps contracts and the lower leg swings up.","from":["neuro:knee-jerk","neuro:stretch-reflex"],"fig":"reflex:4"}
   ] },
   "physio": [
-    {"h":"Which level am I testing?","t":"The knee jerk mainly tests L3 and L4.","from":["neuro:knee-jerk"]},
+    {"h":"Which level am I testing?","t":"Biceps tests C5 and C6, and triceps mainly C7. The knee mainly tests L3 and L4, and the ankle mainly S1.","from":["neuro:biceps-reflex","neuro:triceps-reflex","neuro:knee-jerk","neuro:ankle-jerk"]},
     {"h":"Brisk or quiet?","t":"Brisk reflexes suggest an upper motor neuron problem, and reduced ones a lower motor neuron problem.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]},
     {"h":"Checking a root","t":"Test its skin and its movement. For C6 try the skin of the thumb, for C5 try lifting the arm out.","from":["neuro:dermatome","neuro:myotome"]},
     {"h":"After an ankle sprain","t":"Proprioception can be poorer, so rehab often includes balance work.","from":["neuro:proprioception"]}
@@ -760,7 +808,8 @@
   "mix": [
     {"a":"neuro:dermatome","b":"neuro:myotome","t":"A dermatome is skin. A myotome is muscle."},
     {"a":"neuro:reflex-arc","b":"neuro:stretch-reflex","t":"The arc is the pathway. The stretch reflex is one response that uses it."},
-    {"a":"neuro:stretch-reflex","b":"neuro:proprioception","t":"A stretch reflex is automatic. Proprioception is a sense of where you are."}
+    {"a":"neuro:stretch-reflex","b":"neuro:proprioception","t":"A stretch reflex is automatic. Proprioception is a sense of where you are."},
+    {"a":"neuro:biceps-reflex","b":"neuro:triceps-reflex","t":"Biceps bends the elbow and tests C5 and C6. Triceps straightens it and tests mainly C7."}
   ]
 },
 "heart": {

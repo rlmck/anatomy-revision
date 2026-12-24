@@ -282,7 +282,7 @@ test("the skull comes apart into its bones, with the cartilage of the nose taken
   await expect(tag("Mandible")).toBeVisible();
   await page.screenshot({ path: `test-results/screens/atlas-head-skeleton-${test.info().project.name}.png` });
   await tag("Frontal bone").click();
-  await expect(page.locator(".panel .what")).toHaveText("One of the 8 bones of the cranium.");
+  await expect(page.locator(".panel .what")).toHaveText(cards.find((c) => c.id === "msk:frontal-bone")!.definition);
   await page.locator(".panel .off").getByRole("button", { name: "Sphenoid bone" }).click();
   await expect(h1(page)).toHaveText("Sphenoid bone");
   await expect(page.locator(".tag.still", { hasText: "Sphenoid bone" })).toBeVisible();

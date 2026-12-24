@@ -11,6 +11,7 @@ type Spot = [x: number, y: number];
 
 /** Topics counted in each part of the figure. The label sits beside it, with a line to the spot given for each side. */
 export const REGIONS: readonly (Region & { front: Spot; back: Spot; side: "left" | "right" })[] = [
+  { name: "Head", topics: ["skull"], front: [0.47, 0.055], back: [0.47, 0.05], side: "left" },
   { name: "Shoulder", topics: ["shoulder"], front: [0.748, 0.205], back: [0.749, 0.205], side: "right" },
   { name: "Trunk", topics: ["trunk", "axial"], front: [0.45, 0.33], back: [0.44, 0.3], side: "left" },
   { name: "Arm and hand", topics: ["arm", "upperbone"], front: [0.85, 0.41], back: [0.847, 0.42], side: "right" },

@@ -38,7 +38,7 @@ s:flexor-carpi-radialis|Flexor carpi radialis|Flexor carpi radialis
 s:flexor-carpi-ulnaris|Flexor carpi ulnaris|Humeral head of flexor carpi ulnaris;Ulnar head of flexor carpi ulnaris
 s:palmaris-longus|Palmaris longus|Palmaris longus muscle
 s:extensor-carpi-ulnaris|Extensor carpi ulnaris|Humeral head of extensor carpi ulnaris;Ulnar head of extensor carpi ulnaris
-s:flexor-digitorum-superficialis|Flexor digitorum superficialis|Humero-ulnar head of flexor digitorum superficialis;Radial head of flexor digitorum superficialis
+msk:flexor-digitorum-superficialis|Flexor digitorum superficialis|Humero-ulnar head of flexor digitorum superficialis;Radial head of flexor digitorum superficialis
 s:flexor-pollicis-brevis|Flexor pollicis brevis|Superficial head of flexor pollicis brevis;Deep head of flexor pollicis brevis
 s:adductor-pollicis|Adductor pollicis|Oblique head of adductor pollicis;Transverse head of adductor pollicis
 s:iliacus|Iliacus|Iliacus muscle
@@ -121,21 +121,21 @@ msk:true-ribs|True ribs (1 to 7)|First rib;Second rib;Third rib;Fourth rib;Fifth
 msk:false-ribs|False ribs (8 to 10)|Eighth rib;Ninth rib;Tenth rib
 msk:floating-ribs|Floating ribs (11 and 12)|Eleventh rib;Twelfth rib
 s:costal-cartilages|Costal cartilages|~^Costal cartilage
-s:frontal-bone|Frontal bone|Frontal bone
-s:parietal-bones|Parietal bones|Parietal bone
-s:occipital-bone|Occipital bone|Occipital bone
-s:temporal-bones|Temporal bones|Temporal bone
-s:sphenoid-bone|Sphenoid bone|Sphenoid bone
-s:ethmoid-bone|Ethmoid bone|Ethmoid bone
-s:maxilla|Maxillae|Maxilla;~^Upper .*(incisor|canine|premolar|molar)
-s:zygomatic-bones|Zygomatic bones|Zygomatic bone
-s:nasal-bones|Nasal bones|Nasal bone
-s:lacrimal-bones|Lacrimal bones|Lacrimal bone
-s:palatine-bones|Palatine bones|Palatine bone
-s:vomer|Vomer|Vomer
-s:inferior-nasal-conchae|Inferior nasal conchae|Inferior nasal concha bone
+msk:frontal-bone|Frontal bone|Frontal bone
+msk:parietal-bones|Parietal bones|Parietal bone
+msk:occipital-bone|Occipital bone|Occipital bone
+msk:temporal-bones|Temporal bones|Temporal bone
+msk:sphenoid-bone|Sphenoid bone|Sphenoid bone
+msk:ethmoid-bone|Ethmoid bone|Ethmoid bone
+msk:maxilla|Maxillae|Maxilla;~^Upper .*(incisor|canine|premolar|molar)
+msk:zygomatic-bones|Zygomatic bones|Zygomatic bone
+msk:nasal-bones|Nasal bones|Nasal bone
+msk:lacrimal-bones|Lacrimal bones|Lacrimal bone
+msk:palatine-bones|Palatine bones|Palatine bone
+msk:vomer|Vomer|Vomer
+msk:inferior-nasal-conchae|Inferior nasal conchae|Inferior nasal concha bone
 s:nasal-cartilages|Nasal cartilages|Nasal septal cartilage;Lateral process of nasal septal cartilage;Major alar cartilage
-s:mandible|Mandible|Mandible;~^Lower .*(incisor|canine|premolar|molar)
+msk:mandible|Mandible|Mandible;~^Lower .*(incisor|canine|premolar|molar)
 s:hyoid|Hyoid bone|Hyoid bone
 cardio:larynx|Larynx|Thyroid cartilage;Cricoid cartilage
 cardio:trachea|Trachea|Trachea
@@ -235,7 +235,7 @@ s:pons|Pons|Pons
 neuro:medulla-oblongata|Medulla oblongata|Medulla oblongata;Pyramid of medulla oblongata;Olive
 neuro:thalamus|Thalamus|Thalamus
 s:hypothalamus|Hypothalamus|Hypothalamus;Mamillary body
-s:basal-ganglia|Basal ganglia|Caudate nucleus;Putamen;Globus pallidus
+neuro:basal-ganglia|Basal ganglia|Caudate nucleus;Putamen;Globus pallidus
 s:hippocampus|Hippocampus|Hippocampus;Fornix
 s:amygdala|Amygdala|Amygdaloid body
 s:corpus-callosum|Corpus callosum|Corpus callosum
@@ -353,7 +353,7 @@ for (const b of BRANCHES) for (const id of [b.id, b.from]) if (id && !known.has(
 const patches = {};
 const muscleOf = new Map();
 for (const s of structs.values()) if (s.pack === "body") for (const n of s.objects) muscleOf.set(base(n), s.id);
-const ALSO = { "Biceps brachii muscle": "msk:biceps-brachii", "Biceps femoris muscle": "msk:biceps-femoris", "Triceps brachii muscle": "msk:triceps-brachii", "Deltoid muscle": "msk:deltoid", "Pectoralis major muscle": "msk:pectoralis-major", "Trapezius muscle": "msk:trapezius", "Iliopsoas muscle": ["s:iliacus", "s:psoas-major"], "Quadriceps femoris muscle": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Patellar ligament": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Pronator teres": "msk:pronator-teres", "Flexor carpi ulnaris": "s:flexor-carpi-ulnaris", "Extensor carpi ulnaris": "s:extensor-carpi-ulnaris", "Triceps surae muscle": ["msk:gastrocnemius", "msk:soleus"], "Common extensor tendon": ["s:extensor-carpi-radialis-brevis", "s:extensor-digitorum", "s:extensor-digiti-minimi", "s:extensor-carpi-ulnaris"], "Common flexor tendon": ["s:flexor-carpi-radialis", "s:palmaris-longus", "s:flexor-carpi-ulnaris", "s:flexor-digitorum-superficialis", "msk:pronator-teres"], "Rhomboid muscles": "msk:rhomboids", "Erector spinae": ["s:iliocostalis", "s:longissimus", "s:spinalis"], "Flexor digitorum superficialis": "s:flexor-digitorum-superficialis", "Adductor pollicis": "s:adductor-pollicis", "Levator ani": "msk:pelvic-floor", "Masseter": "s:masseter", "Calcaneal tendon": ["msk:gastrocnemius", "msk:soleus"], "Hamstrings": "msk:biceps-femoris" };
+const ALSO = { "Biceps brachii muscle": "msk:biceps-brachii", "Biceps femoris muscle": "msk:biceps-femoris", "Triceps brachii muscle": "msk:triceps-brachii", "Deltoid muscle": "msk:deltoid", "Pectoralis major muscle": "msk:pectoralis-major", "Trapezius muscle": "msk:trapezius", "Iliopsoas muscle": ["s:iliacus", "s:psoas-major"], "Quadriceps femoris muscle": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Patellar ligament": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Pronator teres": "msk:pronator-teres", "Flexor carpi ulnaris": "s:flexor-carpi-ulnaris", "Extensor carpi ulnaris": "s:extensor-carpi-ulnaris", "Triceps surae muscle": ["msk:gastrocnemius", "msk:soleus"], "Common extensor tendon": ["s:extensor-carpi-radialis-brevis", "s:extensor-digitorum", "s:extensor-digiti-minimi", "s:extensor-carpi-ulnaris"], "Common flexor tendon": ["s:flexor-carpi-radialis", "s:palmaris-longus", "s:flexor-carpi-ulnaris", "msk:flexor-digitorum-superficialis", "msk:pronator-teres"], "Rhomboid muscles": "msk:rhomboids", "Erector spinae": ["s:iliocostalis", "s:longissimus", "s:spinalis"], "Flexor digitorum superficialis": "msk:flexor-digitorum-superficialis", "Adductor pollicis": "s:adductor-pollicis", "Levator ani": "msk:pelvic-floor", "Masseter": "s:masseter", "Calcaneal tendon": ["msk:gastrocnemius", "msk:soleus"], "Hamstrings": "msk:biceps-femoris" };
 const loose = [];
 for (const o of real) {
   const m = /^(.*)\.([oe])\d*r$/.exec(o[0]);

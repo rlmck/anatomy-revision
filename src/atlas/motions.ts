@@ -35,6 +35,8 @@ export const MOTIONS: Record<string, Motion> = {
   inversion: { view: V([-0.078, 0.09, 0.02], 0.15, 4), from: { subtalar: -18 }, to: { subtalar: 28 }, ends: ["Eversion", "Inversion"], cards: ["found:eversion", "found:inversion"] },
   elevation: { view: V([-0.09, 1.36, -0.03], 0.23, 180), from: { scapulaY: -8 }, to: { scapulaY: 34 }, ends: ["Depression", "Elevation"], cards: ["found:depression", "found:elevation"] },
   protraction: { view: V([-0.07, 1.36, 0], 0.23, 205, 30), from: { scapulaSlide: -9 }, to: { scapulaSlide: 15 }, ends: ["Retraction", "Protraction"], cards: ["found:retraction", "found:protraction"] },
+  "shoulder-blade-turn": { view: V([-0.13, 1.33, -0.03], 0.26, 180), from: {}, to: { shoulderZ: -62, scapulaTurn: -32 }, ends: ["Downward rotation", "Upward rotation"], cards: ["found:downward-rotation", "found:upward-rotation"] },
+  "wrist-tilt": { view: V([-0.262, 0.83, 0.02], 0.13), from: { wristZ: 32 }, to: { wristZ: -20 }, ends: ["Ulnar deviation", "Radial deviation"], cards: ["found:ulnar-deviation", "found:radial-deviation"] },
   "lateral-flexion": { view: V([-0.04, 1.27, 0], 0.5), from: {}, to: { spineZ: 26 }, ends: ["Upright", "Lateral flexion"], cards: [null, "found:lateral-flexion"] },
   opposition: { view: V([-0.262, 0.8, 0.03], 0.12, 12), from: {}, to: { thumb: 75 }, ends: ["Thumb out", "Opposition"], cards: [null, "found:opposition"] },
   circumduction: { view: V([-0.3, 1.14, 0.12], 0.55, -10, 8), from: { shoulderZ: -38, shoulderX: -14 }, to: { shoulderZ: 28, shoulderX: 30 }, ends: ["Start of the circle", "Back round"], loop: true, cards: [null, "found:circumduction"] },

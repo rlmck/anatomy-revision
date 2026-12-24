@@ -45,6 +45,6 @@ const files = data.files as unknown as Record<Pack, [name: string, bytes: number
 export const packUrl = (p: Pack) => `${import.meta.env.BASE_URL}atlas/${files[p][0]}`;
 export const packs = Object.keys(files) as Pack[];
 /** The bones of the skull. Pairs count twice, which makes 8 in the cranium and 14 in the face. */
-export const CRANIUM = ["s:frontal-bone", "s:parietal-bones", "s:temporal-bones", "s:occipital-bone", "s:sphenoid-bone", "s:ethmoid-bone"];
-export const FACE = ["s:nasal-bones", "s:lacrimal-bones", "s:zygomatic-bones", "s:maxilla", "s:palatine-bones", "s:inferior-nasal-conchae", "s:vomer", "s:mandible"];
+export const CRANIUM = ["msk:frontal-bone", "msk:parietal-bones", "msk:temporal-bones", "msk:occipital-bone", "msk:sphenoid-bone", "msk:ethmoid-bone"];
+export const FACE = ["msk:nasal-bones", "msk:lacrimal-bones", "msk:zygomatic-bones", "msk:maxilla", "msk:palatine-bones", "msk:inferior-nasal-conchae", "msk:vomer", "msk:mandible"];
 export const SKULL = [...CRANIUM, ...FACE];

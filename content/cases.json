@@ -1741,5 +1741,1638 @@
       }
     ],
     "end": { "t": "Several things cross the outer side of the knee: a hamstring tendon, a ligament, a band of fascia and a nerve. A heel hook can hurt more than one of them, so test each in turn.", "from": ["msk:biceps-femoris", "msk:lcl", "msk:iliotibial-band", "neuro:common-fibular-nerve"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262864/"] }
+  },
+  {
+    "id": "case:coat-sleeve",
+    "deck": "msk",
+    "title": "The coat sleeve",
+    "who": "Nadia, 54, has type 2 diabetes",
+    "pic": "topic-shoulder",
+    "story": "Nadia's left shoulder began to ache four months ago. There was no injury, and Nadia feels well. At first it hurt most at night. Now it won't go as far as it used to either, and getting an arm into a coat sleeve or reaching for a seat belt is a struggle.",
+    "steps": [
+      {
+        "h": "What to check",
+        "more": "With the elbow tucked in at the side and bent, Nadia can only turn the arm outwards a little way.",
+        "q": "Is it the joint or the muscles that's holding the arm back? Which test tells you most?",
+        "options": [
+          { "t": "Turn the arm out for Nadia, while it's relaxed", "ok": true, "why": "This is the passive range. It shows how far the joint will go without any help from the muscles." },
+          { "t": "Ask Nadia to push outwards against your hand", "why": "That tests how strong the muscles are, not how far the joint can go." },
+          { "t": "Ask Nadia to turn the arm out again, but faster", "why": "That's still the active range, so you'd learn nothing new." }
+        ],
+        "short": "The passive range",
+        "say": "Active range is how far Nadia can move the joint. Passive range is how far you can move it. Compare the two, then compare both with the other shoulder.",
+        "card": "found:passive-range-of-motion",
+        "move": "rotation",
+        "from": ["found:passive-range-of-motion", "found:active-range-of-motion", "found:lateral-rotation"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3785028/"]
+      },
+      {
+        "h": "What it means",
+        "more": "You turn the arm out gently, and it stops at the same early point. Nadia's right arm goes much further.",
+        "q": "Which of these fits best?",
+        "options": [
+          { "t": "A rotator cuff tendon has torn", "why": "Nadia might not be able to turn the arm out alone, but you often still could." },
+          { "t": "The shoulder joint has stiffened", "ok": true, "why": "The joint stops at the same place whoever moves it." },
+          { "t": "The axillary nerve is injured", "why": "That makes muscles weak. It doesn't stop you from moving the arm." }
+        ],
+        "short": "A stiff joint",
+        "say": "When someone can't move a joint but you can, think of a muscle, a tendon or a nerve. When neither of you can, think of the joint.",
+        "card": "msk:glenohumeral-joint",
+        "pic": "msk:glenohumeral-joint",
+        "from": ["msk:glenohumeral-joint", "found:passive-range-of-motion", "msk:rotator-cuff", "neuro:axillary-nerve", "msk:infraspinatus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3826176/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741880/"]
+      },
+      {
+        "h": "Which structure",
+        "more": "An X-ray shows no arthritis, and the joint is in place.",
+        "q": "Which part of the shoulder has most likely thickened and tightened?",
+        "options": [
+          { "t": "The glenoid labrum", "why": "That's the rim of cartilage that makes the socket deeper." },
+          { "t": "The hyaline cartilage", "why": "It covers the ends of the bones. When it wears thin, that's osteoarthritis." },
+          { "t": "The joint capsule", "ok": true, "why": "It wraps the whole joint, so when it shrinks, every movement gets smaller." }
+        ],
+        "short": "The joint capsule",
+        "say": "This is frozen shoulder, also called adhesive capsulitis. The front of the capsule tightens most, so turning the arm outwards is hit hardest. An X-ray is often used to rule out arthritis or a joint that's out of place, because either can stop the same movement.",
+        "card": "msk:joint-capsule",
+        "pic": "msk:joint-capsule",
+        "from": ["msk:joint-capsule", "msk:glenoid-fossa", "msk:hyaline-cartilage", "found:lateral-rotation"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3785028/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741880/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17206/"]
+      },
+      {
+        "h": "What to expect",
+        "q": "Nadia asks how long this will last. What's the honest answer?",
+        "options": [
+          { "t": "It should clear up in six weeks with daily exercise", "why": "Exercise helps, but it isn't that quick." },
+          { "t": "It usually eases, but can take months or years", "ok": true, "why": "The pain tends to ease first, and the stiffness later." },
+          { "t": "It will stay like this unless you have an operation", "why": "Most people get better without one." }
+        ],
+        "short": "Slow, but it eases",
+        "say": "Don't promise a full recovery. In one study, about four years after it began, six in ten people had a normal or nearly normal shoulder. Most of the others had mild or moderate symptoms.",
+        "card": "msk:joint-capsule",
+        "from": ["msk:joint-capsule"],
+        "src": ["https://www.nhs.uk/conditions/frozen-shoulder/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785028/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741880/"]
+      },
+      {
+        "h": "What next",
+        "more": "The shoulder still wakes Nadia most nights.",
+        "q": "Which first plan would you suggest?",
+        "options": [
+          { "t": "Ease the pain, and keep moving gently", "ok": true, "why": "Once the pain settles, Nadia can start to win back the lost movement." },
+          { "t": "Rest it in a sling until the pain has gone", "why": "Gentle movement is part of the treatment, so don't take it away." },
+          { "t": "Stretch it hard every day, through the pain", "why": "It's too sore for that now. In one trial, people pushed past the pain did worse two years later." }
+        ],
+        "short": "Calm it, then stretch it",
+        "say": "If simple pain relief isn't enough, a steroid injection into the joint can calm things for a while, which makes the exercises easier. It can push blood sugar up for several days, so with diabetes, Nadia should talk it through with the GP first. Trials disagree about how firmly to stretch once the pain has eased, so be guided by how the shoulder reacts.",
+        "card": "msk:glenohumeral-joint",
+        "from": ["msk:glenohumeral-joint", "msk:joint-capsule"],
+        "src": ["https://www.nhs.uk/conditions/frozen-shoulder/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366387/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741880/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125935/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8046676/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9446203/"]
+      }
+    ],
+    "end": { "t": "When active and passive movement are both lost, and turning the arm outwards is worst, think of the capsule. Frozen shoulder is more common in people with diabetes. In a large UK trial, an operation wasn't clearly better than a steroid injection and physiotherapy. If a sore shoulder comes with a fever or feeling unwell, or began with a fall, that needs an urgent GP appointment or NHS 111.", "from": ["msk:joint-capsule", "found:passive-range-of-motion", "found:lateral-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5366387/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125935/", "https://www.nhs.uk/symptoms/shoulder-pain/"] }
+  },
+  {
+    "id": "case:kitchen-doorway",
+    "deck": "neuro",
+    "title": "Stuck at the kitchen door",
+    "who": "Edwin, 73, has had Parkinson's disease for nine years",
+    "pic": "topic-alignment",
+    "story": "You're visiting Edwin at home. Edwin walks well enough along the hall, then stops dead at the kitchen doorway, as if both feet were glued to the floor. It passes after a few seconds. Last week it ended in a fall, though Edwin wasn't hurt. When Edwin sits still, the right hand shakes.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Which part of the brain causes most of the trouble with movement in Parkinson's disease?",
+        "options": [
+          { "t": "The cerebellum", "why": "It coordinates movement and balance. Damage there makes movement clumsy, but it isn't the main problem in Parkinson's disease." },
+          { "t": "The basal ganglia", "ok": true, "why": "They help movements start and run smoothly, and Parkinson's disease upsets them." },
+          { "t": "The primary motor cortex", "why": "It sends the orders to move. Damage there leaves the opposite side of the body weak, and Edwin isn't weak." }
+        ],
+        "short": "Basal ganglia",
+        "say": "The basal ganglia lie deep in the brain. In Parkinson's disease, the cells that supply them with a chemical called dopamine die off. Movements that used to run by themselves, like walking, get slower, smaller and harder to start.",
+        "pic": "neuro:cerebrum",
+        "card": "neuro:basal-ganglia",
+        "from": ["neuro:basal-ganglia", "neuro:cerebellum", "neuro:primary-motor-cortex"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4913065/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585979/"]
+      },
+      {
+        "h": "What you'd find",
+        "more": "Edwin sits and relaxes. You bend and straighten the right elbow, slowly at first and then faster.",
+        "q": "Which of these would fit Parkinson's disease?",
+        "options": [
+          { "t": "Stiff both ways, at any speed", "ok": true, "why": "This is rigidity. The speed makes no difference to it." },
+          { "t": "Stiffer one way, and more so at speed", "why": "This is spasticity. It comes from upper motor neuron damage, such as a stroke." },
+          { "t": "Loose both ways, at any speed", "why": "Floppy muscles suggest lower motor neuron damage." }
+        ],
+        "short": "Rigidity",
+        "say": "Rigidity can feel like bending a lead pipe. Sometimes it gives in small jerks, like a cogwheel. To tell it from spasticity, move the limb both ways, at more than one speed.",
+        "pic": "msk:biceps-brachii",
+        "card": "neuro:upper-motor-neuron",
+        "from": ["neuro:upper-motor-neuron", "neuro:lower-motor-neuron", "neuro:basal-ganglia"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8071570/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/"]
+      },
+      {
+        "h": "What next",
+        "more": "Edwin freezes in the doorway again, holding the door frame. You're close by.",
+        "q": "What do you say?",
+        "options": [
+          { "t": "\"Quick, one big push and you're through.\"", "why": "Feeling rushed can bring on freezing." },
+          { "t": "\"Keep going, and tell me about your week.\"", "why": "Doing two things at once is another common trigger. Edwin needs to think about the step." },
+          { "t": "\"Stop there. Now: one, two, three, step.\"", "ok": true, "why": "Stopping takes the pressure off. The count then gives Edwin a signal to move on." }
+        ],
+        "short": "Stop, then a cue",
+        "say": "A signal that helps someone step is called a cue. It can be a count, a beat, or something to step over, such as a line on the floor. What works varies from person to person, so try a few with Edwin and practise the best one.",
+        "card": "neuro:basal-ganglia",
+        "from": ["neuro:basal-ganglia"],
+        "src": ["https://www.parkinsons.org.uk/information/symptoms/motor/freezing", "https://www.bradfordhospitals.nhs.uk/wp-content/uploads/2024/02/Freezing-in-Parkinsons.pdf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726031/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9306676/"]
+      },
+      {
+        "h": "Why",
+        "more": "You put a strip of bright tape on the floor. Edwin steps over it and into the kitchen with no trouble.",
+        "q": "What's the best explanation?",
+        "options": [
+          { "t": "The tape gave Edwin's legs a rest", "why": "Tired legs weren't the problem. Edwin walked well along the hall." },
+          { "t": "The step was now done on purpose", "ok": true, "why": "Edwin has most trouble with movement that should run by itself. A target makes the step deliberate." },
+          { "t": "The tape was easier to feel underfoot", "why": "Edwin stepped over the tape without touching it. It worked by being seen." }
+        ],
+        "short": "A target to aim for",
+        "say": "The thinking is that a deliberate step leans less on the most damaged parts of the basal ganglia. Cues help while they're there, but the effect tends to fade when they're taken away, so the tape should stay down.",
+        "card": "neuro:basal-ganglia",
+        "from": ["neuro:basal-ganglia"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9306676/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8678920/"]
+      },
+      {
+        "h": "What next",
+        "more": "The freezing is worst when the next tablets are nearly due. A neighbour has told Edwin to give the tablets up for a few days, so the body can reset.",
+        "q": "What's your advice?",
+        "options": [
+          { "t": "Try it, as long as someone stays in the house", "why": "Company doesn't make it safe. A sudden stop can cause a dangerous reaction." },
+          { "t": "Halve the tablets for now, and see how it goes", "why": "Any change in dose is for the Parkinson's specialist to make." },
+          { "t": "Take them on time, and ring the Parkinson's team", "ok": true, "why": "Stopping suddenly is dangerous, and the team needs to hear about the pattern." }
+        ],
+        "short": "Never stop suddenly",
+        "say": "Stopping suddenly could leave Edwin hardly able to move, or set off a rare and serious reaction. Check that no doses have been missed already. If they have, make that call straight away. Getting worse as a dose runs out is called wearing off, and freezing is more common then. If Edwin ever goes into hospital, the tablets still need to come at the usual times.",
+        "card": "neuro:basal-ganglia",
+        "from": ["neuro:basal-ganglia"],
+        "src": ["https://www.nice.org.uk/guidance/ng71/resources/parkinsons-disease-in-adults-pdf-1837629189061", "https://www.parkinsons.org.uk/information/symptoms/motor/freezing"]
+      }
+    ],
+    "end": { "t": "Freezing in a doorway is a problem with starting and keeping movement going, not with strength. Find a cue that works, clear the clutter on both sides of the door, and offer Parkinson's physiotherapy for balance. Freezing and past falls both make another fall more likely, so ask about dizziness on standing up too.", "from": ["neuro:basal-ganglia"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10726031/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585979/", "https://www.nice.org.uk/guidance/ng71/resources/parkinsons-disease-in-adults-pdf-1837629189061"] }
+  },
+  {
+    "id": "case:gym-circuit",
+    "deck": "cardio",
+    "title": "Halfway round the circuit",
+    "who": "Bev, 61, new to the gym class",
+    "pic": "topic-trunk",
+    "story": "You're helping at a gym class. Bev did the chest press, and is now on the exercise bike. Ten minutes in, Bev stops and holds the middle of the chest. It feels like a heavy weight, and it's spreading down the left arm. Bev looks grey and sweaty, and has never been told of a heart problem.",
+    "steps": [
+      {
+        "h": "What next",
+        "q": "You have a phone in your pocket. What do you do first?",
+        "options": [
+          { "t": "Slow the bike down, and see if the feeling settles", "why": "Any pedalling keeps the heart working. Bev needs to stop." },
+          { "t": "Stop, sit Bev down, and call 999", "ok": true, "why": "Chest pain that spreads to the arm, with sweating, is a 999 call." },
+          { "t": "Sit Bev down, and book a GP visit for today", "why": "Sitting is right, but this can't wait for a GP." }
+        ],
+        "short": "Stop, sit, 999",
+        "say": "The floor is best, with the knees bent and the back supported. A chair will do. Exercise makes the heart muscle need more oxygen, and rest brings that down. Stay with Bev, and don't let Bev drive to A&E.",
+        "card": "cardio:heart-rate",
+        "pic": "place-heart",
+        "from": ["cardio:heart-rate", "cardio:myocardium", "cardio:coronary-arteries"],
+        "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://www.nhs.uk/conditions/angina/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7536817/"]
+      },
+      {
+        "h": "While you wait",
+        "more": "The ambulance is on its way. Bev is awake and talking.",
+        "q": "What can you offer Bev?",
+        "options": [
+          { "t": "An aspirin, if Bev isn't allergic", "ok": true, "why": "The NHS advice is 300 mg. Ask about allergy first." },
+          { "t": "A puff of someone's angina spray", "why": "It's a prescribed medicine, for someone who already has angina and their own spray." },
+          { "t": "A slow walk to a cooler room", "why": "Walking makes the heart work harder. Keep Bev where Bev is." }
+        ],
+        "short": "Aspirin, 300 mg",
+        "say": "Ask Bev to chew it slowly. If there isn't any, stay with Bev and send someone else to look. Send someone for the gym's defibrillator too, in case Bev collapses. Later, an ECG can show signs of a heart attack.",
+        "card": "cardio:electrocardiogram",
+        "pic": "cardio:systole",
+        "from": ["cardio:electrocardiogram", "cardio:coronary-arteries"],
+        "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://www.sja.org.uk/first-aid-advice/heart-attack/", "https://www.sja.org.uk/first-aid-advice/cpr/", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/ask-the-experts/why-take-aspirin-for-heart-attack"]
+      },
+      {
+        "h": "What it could be",
+        "more": "\"It's only a pulled muscle,\" says Bev. \"I must have overdone the chest press.\"",
+        "q": "What points away from a pulled pectoralis major?",
+        "options": [
+          { "t": "The pain started during exercise", "why": "A pulled muscle can start then too." },
+          { "t": "The pain is on the front of the chest", "why": "That's just where pectoralis major is, so it fits both." },
+          { "t": "Bev has gone grey and sweaty", "ok": true, "why": "A pulled muscle doesn't usually do that. A heart attack can." }
+        ],
+        "short": "Grey and sweaty",
+        "say": "Muscle pain often changes with how you move or sit. A chest that's sore to press makes the heart less likely, but it doesn't rule it out. You don't have to be sure. Suspecting it is enough to call 999.",
+        "card": "msk:pectoralis-major",
+        "pic": "msk:pectoralis-major",
+        "from": ["msk:pectoralis-major", "cardio:myocardium"],
+        "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/chest-pain", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4316553/"]
+      },
+      {
+        "h": "Which vessel",
+        "q": "If this is a heart attack, which vessel is blocked?",
+        "options": [
+          { "t": "The aorta", "why": "It carries blood to the whole body. The vessels that feed the heart muscle branch from it." },
+          { "t": "A coronary artery", "ok": true, "why": "These bring blood to the heart muscle itself." },
+          { "t": "A pulmonary vein", "why": "It brings blood back from the lungs to the left atrium." }
+        ],
+        "short": "Coronary artery",
+        "say": "It's usually a blood clot that blocks it. The muscle beyond the clot, the myocardium, is short of oxygen, and that hurts.",
+        "card": "cardio:coronary-arteries",
+        "pic": "cardio:coronary-arteries",
+        "from": ["cardio:coronary-arteries", "cardio:myocardium", "cardio:aorta", "cardio:pulmonary-vein"],
+        "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10886642/"]
+      },
+      {
+        "h": "Why",
+        "q": "Nothing is wrong with Bev's arm. Why does it hurt?",
+        "options": [
+          { "t": "The blocked artery sends branches to the arm", "why": "Coronary arteries supply the heart, not the arm." },
+          { "t": "The heart swells and presses on the arm's nerves", "why": "The nerves to the arm start in the neck, and the heart doesn't press on them." },
+          { "t": "Signals from heart and arm meet in the spinal cord", "ok": true, "why": "The brain can't tell quite where the pain began." }
+        ],
+        "short": "Shared wiring",
+        "say": "This is called referred pain. Sensory fibres from the heart enter the upper chest part of the spinal cord, where some from the arm come in too. Pain in the jaw, neck or arm can be the heart, so ask what else has changed.",
+        "card": "neuro:spinal-cord",
+        "pic": "neuro:spinal-cord",
+        "from": ["neuro:spinal-cord", "neuro:afferent", "neuro:brachial-plexus", "cardio:coronary-arteries"],
+        "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222672/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10886642/"]
+      }
+    ],
+    "end": { "t": "Chest pressure that spreads, with sweating or grey skin, is a heart attack until someone proves it isn't. Stop, sit down, call 999, and offer aspirin if there's no allergy. If Bev stops responding and isn't breathing normally, start CPR and use the defibrillator.", "from": ["cardio:coronary-arteries", "cardio:myocardium"], "src": ["https://www.nhs.uk/conditions/heart-attack/", "https://www.sja.org.uk/first-aid-advice/cpr/"] }
+  },
+  {
+    "id": "case:postal-round",
+    "deck": "msk",
+    "title": "The postal round",
+    "who": "Colm, 49, delivers the post on foot",
+    "pic": "topic-ankle",
+    "story": "Colm's right heel has been sore for three months. The first few steps out of bed are the worst. It eases as Colm gets going, then aches again by the end of the day. It hurts underneath, towards the inner side. There was no injury, and Colm feels well.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "more": "Squeezing the heel bone from both sides doesn't hurt. Pressing under it, towards the inner side, does.",
+        "q": "This is the sole of the foot. Near the heel, tap the soft tissue that's most likely to be the trouble.",
+        "tap": { "scene": "a7", "id": "msk:plantar-fascia" },
+        "short": "Plantar fascia",
+        "say": "It runs from the heel bone to the toes, and it's sorest where it starts. A painful squeeze would have made you think of the bone instead.",
+        "card": "msk:plantar-fascia",
+        "from": ["msk:plantar-fascia", "msk:calcaneus", "found:plantar"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27291/"]
+      },
+      {
+        "h": "Why",
+        "more": "Two weeks before the pain began, Colm's round got longer. Most of it is on pavement.",
+        "q": "Why might that matter?",
+        "options": [
+          { "t": "The fascia had more load than it was used to", "ok": true, "why": "It holds up the arch, so it works each time the foot takes weight." },
+          { "t": "The heel bone has cracked under the load", "why": "It can, after a lot more walking, but then squeezing the bone usually hurts." },
+          { "t": "The ankle joint has worn out from the miles", "why": "That would hurt at the ankle, not under the heel." }
+        ],
+        "short": "Too much, too soon",
+        "say": "Being 40 to 60, spending long hours on your feet and carrying extra weight all make this more likely. So does a sudden jump in exercise on hard ground.",
+        "card": "msk:plantar-fascia",
+        "pic": "found:plantar",
+        "from": ["msk:plantar-fascia", "msk:calcaneus"],
+        "src": ["https://www.nhs.uk/conditions/plantar-fasciitis/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3687890/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8693231/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27291/"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "Which gentle test puts a stretch on the sore tissue?",
+        "options": [
+          { "t": "Curling the toes down towards the sole", "why": "That does the opposite, and takes the pull off." },
+          { "t": "Bending the toes up towards the shin", "ok": true, "why": "The fascia winds round the ball of the foot and pulls tight." },
+          { "t": "Turning the sole in to face the other foot", "why": "That's inversion, which stretches the outer side of the ankle." }
+        ],
+        "short": "The windlass mechanism",
+        "say": "The arch rises as the fascia tightens. If this brings on the heel pain, it fits. If it doesn't, that proves nothing: in one study, two out of three people with this problem felt no pain on the test.",
+        "card": "msk:windlass-mechanism",
+        "pic": "msk:windlass-mechanism",
+        "from": ["msk:windlass-mechanism", "found:inversion", "msk:atfl"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13878039/"]
+      },
+      {
+        "h": "What else it could be",
+        "q": "Which of these would make you think of a nerve instead?",
+        "options": [
+          { "t": "Pain at the back of the heel", "why": "That points to the Achilles tendon." },
+          { "t": "Pain that eases with walking", "why": "That fits the fascia, and it's just what Colm has." },
+          { "t": "Burning and tingling in the sole", "ok": true, "why": "The tibial nerve gives the sole its feeling, and it can be squeezed at the inner ankle." }
+        ],
+        "short": "Burning and tingling",
+        "say": "The tibial nerve passes behind the inner ankle in a narrow space called the tarsal tunnel. Trouble there can be mistaken for trouble with the fascia. Colm's feeling is normal. If the foot tingled or went numb, Colm would need to see a GP.",
+        "card": "neuro:tibial-nerve",
+        "pic": "neuro:tibial-nerve",
+        "from": ["neuro:tibial-nerve", "msk:achilles-tendon", "msk:medial-malleolus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8693231/", "https://www.nhs.uk/symptoms/foot-pain/heel-pain/", "https://www.nhs.uk/conditions/plantar-fasciitis/"]
+      },
+      {
+        "h": "What next",
+        "q": "Which plan would you start with?",
+        "options": [
+          { "t": "A steroid injection, then the full round again", "why": "That's for heels that don't settle with simpler care." },
+          { "t": "Stretches, taping and breaks from standing", "ok": true, "why": "A best practice guide starts with these for everyone." },
+          { "t": "An operation to release the sore tissue", "why": "Few people need one." }
+        ],
+        "short": "Stretch, tape, ease the load",
+        "say": "To stretch it, Colm pulls the toes up, the same move as your test. In trials, stretching and taping both eased the first steps in the short term. Strengthening is worth adding: in one trial it eased pain faster than stretching. Cushioned shoes help, and so does not walking barefoot.",
+        "card": "msk:plantar-fascia",
+        "from": ["msk:plantar-fascia", "msk:windlass-mechanism"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877/", "https://www.nhs.uk/conditions/plantar-fasciitis/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27289/"]
+      }
+    ],
+    "end": { "t": "Pain under the heel that's worst on the first steps is usually the plantar fascia. Pain at the back of the heel makes you think of the Achilles tendon, and tingling makes you think of a nerve. Most people get better, but it's often slow.", "from": ["msk:plantar-fascia", "msk:achilles-tendon", "neuro:tibial-nerve"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "https://www.nhs.uk/symptoms/foot-pain/heel-pain/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8693231/"] }
+  },
+  {
+    "id": "case:burning-arm",
+    "deck": "neuro",
+    "title": "The burning arm",
+    "who": "Carmen, 46, works at a desk with two screens",
+    "pic": "topic-upperbone",
+    "story": "For ten days Carmen has had a burning pain that starts at the right side of the neck. It shoots down the outer side of the arm and forearm to the thumb, which tingles. Tipping the head back and to the right sets it off. The left arm is fine.",
+    "steps": [
+      {
+        "h": "Which root",
+        "q": "Which nerve root usually supplies the skin that tingles?",
+        "options": [
+          { "t": "C6", "ok": true, "why": "It covers the outer forearm and the thumb." },
+          { "t": "C7", "why": "Its usual area is the middle finger." },
+          { "t": "C8", "why": "Its usual area is the little finger side of the hand." }
+        ],
+        "short": "C6",
+        "say": "An area of skin supplied by one root is its dermatome. Ask Carmen to trace the pain and tingling with a finger, right to the end. Neighbouring areas overlap, so it's a strong clue and not proof.",
+        "pic": "neuro:brachial-plexus",
+        "card": "neuro:dermatome",
+        "from": ["neuro:dermatome"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7788378/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"]
+      },
+      {
+        "h": "Which muscle",
+        "more": "You rest a thumb on the tendon in the crease of the elbow, and tap your thumb. The jerk is smaller on the right than on the left.",
+        "q": "Tap the muscle that this reflex tests. It also turns the palm up.",
+        "tap": { "scene": "h1", "id": "msk:biceps-brachii" },
+        "short": "Biceps",
+        "say": "The biceps reflex tests C5 and C6. A weaker one on the painful side, with tingling in the thumb, points to C6. A normal reflex wouldn't rule it out.",
+        "card": "neuro:biceps-reflex",
+        "from": ["neuro:biceps-reflex", "msk:biceps-brachii", "neuro:dermatome"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7788378/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11971784/"]
+      },
+      {
+        "h": "Which place",
+        "q": "Where does this root leave the spine?",
+        "options": [
+          { "t": "Between C4 and C5", "why": "The C5 root leaves here." },
+          { "t": "Between C5 and C6", "ok": true, "why": "In the neck, C1 to C7 each leave just above the bone they're named after." },
+          { "t": "Between C6 and C7", "why": "The C7 root leaves here." }
+        ],
+        "short": "Between C5 and C6",
+        "say": "There are eight pairs of neck nerves but only seven neck bones. So C8 leaves below C7, and from there down each nerve leaves below its own bone. A bulging disc or bony wear can narrow the opening and squeeze the root.",
+        "pic": "msk:cervical-vertebrae",
+        "card": "msk:intervertebral-foramen",
+        "from": ["msk:intervertebral-foramen", "msk:cervical-vertebrae", "neuro:spinal-nerve", "msk:intervertebral-disc"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12662699/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5523477/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"]
+      },
+      {
+        "h": "What else",
+        "q": "A friend tells Carmen it must be carpal tunnel syndrome. Which finding fits the neck and not the wrist?",
+        "options": [
+          { "t": "Tingling in the thumb and index finger", "why": "Either one can cause this." },
+          { "t": "Symptoms that wake Carmen at night", "why": "This leans towards the wrist. Carpal tunnel syndrome is often worse at night." },
+          { "t": "Weakness when bending the elbow", "ok": true, "why": "Biceps gets C5 and C6 through another nerve, and nothing at the wrist can weaken it." }
+        ],
+        "short": "Weak elbow bending",
+        "say": "The median nerve doesn't supply biceps. A squeeze at the wrist can only weaken muscles beyond it, such as those at the base of the thumb. Pain that starts in the neck, and comes on when the head tips back and to the sore side, also points to a root.",
+        "pic": "neuro:musculocutaneous-nerve",
+        "card": "neuro:musculocutaneous-nerve",
+        "from": ["neuro:musculocutaneous-nerve", "msk:biceps-brachii", "neuro:median-nerve", "msk:carpal-tunnel", "msk:thenar-muscles"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11764257/"]
+      },
+      {
+        "h": "What next",
+        "more": "The elbow is only slightly weak, and no weaker than last week. Carmen feels well, with no fever, weight loss, injury or past cancer. Both hands are nimble, and walking, bladder and bowels are normal.",
+        "q": "What would you suggest first?",
+        "options": [
+          { "t": "Keep gently active, and check again soon", "ok": true, "why": "Most people improve without a scan or an operation." },
+          { "t": "Rest the neck and arm until it stops hurting", "why": "Complete rest isn't recommended. Gentle movement and exercise are." },
+          { "t": "Get a scan first, and don't exercise until then", "why": "Most people don't need one, because it often doesn't change the treatment." }
+        ],
+        "short": "Keep moving",
+        "say": "Most people start to improve within 6 weeks, and many are much better by 12. Write down the strength and the reflex, so you can spot a change. Local rules differ: some NHS leaflets send any new arm weakness to A&E, so check yours before Carmen goes home.",
+        "card": "neuro:spinal-nerve",
+        "from": ["neuro:spinal-nerve", "neuro:myotome"],
+        "src": ["https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK35-Cervical-Radiculopathy.pdf", "https://norfolkandwaveneycommunityhealth.nhs.uk/msk/self-help/neck/cervical-radiculopathy/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-19244/"]
+      }
+    ],
+    "end": { "t": "Pain from the neck to the thumb, a weaker biceps reflex and a weak elbow bend point to the C6 root. Refer Carmen urgently if the arm gets weaker or the pain is too much to bear. New trouble with walking, clumsy hands, or a change in the bladder or bowels could mean the spinal cord is squeezed, and that means A&E.", "from": ["neuro:dermatome", "neuro:biceps-reflex", "neuro:spinal-cord"], "src": ["https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653", "https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK35-Cervical-Radiculopathy.pdf", "https://northeast.devonformularyguidance.nhs.uk/referral-guidance/northern-locality/musculoskeletal/cervical-spine"] }
+  },
+  {
+    "id": "case:three-pillows",
+    "deck": "cardio",
+    "title": "Three pillows",
+    "who": "Walter, 78, wants stronger legs",
+    "pic": "topic-gas",
+    "story": "You visit Walter at home to start leg exercises. Over two weeks the stairs have become a struggle, and Walter now sleeps on three pillows, because lying flat makes it hard to breathe. Walter's slippers are tight. Both ankles are puffy, and your thumb leaves a dent. Walter had a heart attack three years ago.",
+    "steps": [
+      {
+        "h": "Which chamber",
+        "q": "You suspect that the heart isn't pumping well. Which chamber would best explain the breathlessness?",
+        "options": [
+          { "t": "The left ventricle", "ok": true, "why": "It has to pump on the blood that comes from the lungs. If it can't keep up, that blood waits." },
+          { "t": "The right ventricle", "why": "It pumps blood to the lungs. When it struggles, blood backs up in the body instead." },
+          { "t": "The right atrium", "why": "It takes in blood from the body, on the other side of the lungs." }
+        ],
+        "short": "Left ventricle",
+        "say": "This picture suggests heart failure. It doesn't mean that the heart is about to stop. It means that it can't pump blood round the body as well as it should. A heart attack is one cause.",
+        "card": "cardio:left-ventricle",
+        "pic": "cardio:left-ventricle",
+        "from": ["cardio:left-ventricle", "cardio:right-ventricle", "cardio:right-atrium", "cardio:pulmonary-circulation"],
+        "src": ["https://www.nhs.uk/conditions/heart-failure/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10298585/"]
+      },
+      {
+        "h": "Where it backs up",
+        "q": "Pressure builds in the left atrium behind it. Which vessels feel that pressure next?",
+        "options": [
+          { "t": "The coronary arteries", "why": "They branch from the aorta, which is beyond the left ventricle." },
+          { "t": "The venae cavae", "why": "They open into the right atrium, on the other side of the heart." },
+          { "t": "The pulmonary veins", "ok": true, "why": "They empty into the left atrium, so its pressure passes straight back." }
+        ],
+        "short": "Pulmonary veins",
+        "say": "From there the pressure reaches the capillaries round the alveoli. Fluid is pushed out into the lungs, and breathing gets harder.",
+        "card": "cardio:pulmonary-vein",
+        "pic": "cardio:pulmonary-vein",
+        "from": ["cardio:pulmonary-vein", "cardio:left-atrium", "cardio:coronary-arteries", "cardio:inferior-vena-cava", "cardio:superior-vena-cava", "cardio:alveoli", "cardio:capillary"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10298585/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12105485/"]
+      },
+      {
+        "h": "Why",
+        "q": "Why does Walter breathe more easily propped up?",
+        "options": [
+          { "t": "The body needs far less oxygen sitting up", "why": "It needs about the same either way. What changes is where the blood sits." },
+          { "t": "More blood stays in the legs and belly", "ok": true, "why": "So less comes back to a heart that's already struggling." },
+          { "t": "The heart beats faster to clear the lungs", "why": "Sitting up eases the load. It doesn't work by driving the heart harder." }
+        ],
+        "short": "Less blood coming back",
+        "say": "This is thought to be the main reason. Lie flat, and blood shifts from the legs and belly up to the chest. A healthy heart copes with the extra. Walter's may not. Ask everyone with breathlessness how many pillows they use, and whether that's changed.",
+        "card": "cardio:pulmonary-circulation",
+        "pic": "found:vertical-axis",
+        "from": ["cardio:pulmonary-circulation", "cardio:left-ventricle", "cardio:heart-rate"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12105485/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13395967/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10604032/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9997819/"]
+      },
+      {
+        "h": "Why both",
+        "q": "Why would a heart problem swell both ankles, and not just one?",
+        "options": [
+          { "t": "Veins from both legs lead to the same side of the heart", "ok": true, "why": "When pressure backs up there, both legs feel it." },
+          { "t": "The arteries to both feet get blocked at the same time", "why": "A blocked artery starves a leg of blood. It doesn't fill it with fluid." },
+          { "t": "Fluid from the lungs drains down into both of the legs", "why": "There's no such path. The lungs drain to the left side of the heart." }
+        ],
+        "short": "One shared route",
+        "say": "Leg blood goes up the inferior vena cava to the right atrium. When the heart can't keep up, blood backs up in the leg veins, and fluid is forced out into the tissues. One swollen, sore calf would make you think of a clot instead, and that needs checking urgently.",
+        "card": "cardio:inferior-vena-cava",
+        "pic": "cardio:inferior-vena-cava",
+        "from": ["cardio:inferior-vena-cava", "cardio:right-atrium", "cardio:vein", "cardio:artery", "cardio:pulmonary-vein"],
+        "src": ["https://bhf.org.uk/informationsupport/heart-matters-magazine/medical/ask-the-experts/swollen-ankles", "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"]
+      },
+      {
+        "h": "What next",
+        "more": "The bathroom scales say that Walter is 2 kg heavier than three days ago. Sitting in the chair, Walter can talk in full sentences, and the lips are a normal colour. There's no chest pain, and no frothy pink phlegm.",
+        "q": "What do you do?",
+        "options": [
+          { "t": "Start gentle leg exercises, and weigh Walter again next week", "why": "A sudden gain like this is likely to be fluid. It needs treating before a new exercise plan." },
+          { "t": "Ring the GP surgery now, and ask for an urgent appointment", "ok": true, "why": "Breathless lying down, with a sudden weight gain, needs help today." },
+          { "t": "Tell Walter to drink much less, and rest with both feet up", "why": "Walter needs to be seen. Any limit on drinks is for the team to set." }
+        ],
+        "short": "GP, urgently",
+        "say": "Use NHS 111 if you can't get through. Report the pillows, the ankles, the stairs and the weight, with dates. Tell Walter to call 999 for severe trouble breathing, chest pain, blue or grey lips, or passing out.",
+        "card": "cardio:cardiac-output",
+        "pic": "cardio:systole",
+        "from": ["cardio:left-ventricle", "cardio:hypoxia", "cardio:cardiac-output"],
+        "src": ["https://www.nhs.uk/conditions/heart-failure/", "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/heart-failure-monitoring", "https://bhf.org.uk/informationsupport/heart-matters-magazine/medical/ask-the-experts/heart-failure-weight-gain", "https://www.nhs.uk/symptoms/chest-pain/"]
+      }
+    ],
+    "end": { "t": "Extra pillows, two swollen ankles and a sudden weight gain are worth asking about in anyone who's breathless. Get it looked at first. Once Walter is well enough, exercise is part of the treatment, through cardiac rehabilitation.", "from": ["cardio:left-ventricle", "cardio:pulmonary-vein", "cardio:inferior-vena-cava"], "src": ["https://www.nhs.uk/conditions/heart-failure/", "https://www.nice.org.uk/guidance/qs9/chapter/Quality-statement-6-Cardiac-rehabilitation"] }
+  },
+  {
+    "id": "case:wet-rock",
+    "deck": "msk",
+    "title": "Wet rock",
+    "who": "Zoe, 26, climbs outdoors most weekends",
+    "pic": "topic-upperbone",
+    "story": "Yesterday, at the bottom of a climb, Zoe slipped on wet rock and landed on an outstretched right hand. The wrist is a little swollen on the thumb side, and gripping hurts. Zoe thinks it's a sprain, and wants to climb again on Saturday.",
+    "steps": [
+      {
+        "h": "Which bone",
+        "more": "You press along the end of the radius, and it isn't sore. You press into the small hollow at the base of the thumb, and Zoe pulls away. The fingers are warm, with normal feeling and movement.",
+        "q": "Which bone are you most worried about?",
+        "options": [
+          { "t": "The ulna", "why": "It ends on the little finger side of the wrist, away from the soreness." },
+          { "t": "The scaphoid", "ok": true, "why": "It lies under that hollow, on the thumb side of the wrist." },
+          { "t": "The lunate", "why": "It's a wrist bone too, but it sits nearer the middle, next to the scaphoid." }
+        ],
+        "short": "Scaphoid",
+        "say": "The hollow is called the anatomical snuffbox. Of the small bones in the wrist, the scaphoid is the one that breaks most often. Pushing gently along the thumb towards the wrist often hurts too. The same fall can break the end of the radius, so always check both.",
+        "card": "msk:scaphoid",
+        "pic": "msk:scaphoid",
+        "from": ["msk:scaphoid", "msk:radius", "msk:ulna", "msk:lunate"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12755959/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18977/"]
+      },
+      {
+        "h": "What next",
+        "q": "What should Zoe do today?",
+        "options": [
+          { "t": "Go and have the wrist X-rayed", "ok": true, "why": "Soreness in that hollow after a fall is enough to need one." },
+          { "t": "Strap it, and rest until Saturday", "why": "If it's broken, it would go untreated, and it may not heal." },
+          { "t": "Start gentle wrist stretches", "why": "A wrist that may be broken needs keeping still until you know." }
+        ],
+        "short": "X-ray today",
+        "say": "Send Zoe to a minor injuries unit or A&E, with a note of where it's sore. Keep the wrist still on the way. The hospital will take several views, because this bone is hard to see.",
+        "card": "msk:scaphoid",
+        "from": ["msk:scaphoid"],
+        "src": ["https://www.dgft.nhs.uk/wp-content/uploads/2026/10/Hand-Wrist-Pain-v1.7.pdf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12755959/", "https://www.nice.org.uk/guidance/ng38/resources/noncomplex-fractures-pdf-2988787606981"]
+      },
+      {
+        "h": "What it means",
+        "more": "The X-ray shows no break. Zoe has been given a splint, and rings to ask what that means.",
+        "q": "What do you say?",
+        "options": [
+          { "t": "It isn't broken, so use the hand as normal", "why": "A clear first X-ray can't promise that." },
+          { "t": "It must be a torn ligament, so book surgery", "why": "The X-ray doesn't show that either, and nobody has looked for one yet." },
+          { "t": "It could still be broken, so keep the splint on", "ok": true, "why": "A new break in this bone may not show at first." }
+        ],
+        "short": "Still suspect a break",
+        "say": "Roughly two to three in ten of these breaks don't show on the first X-rays. An MRI scan is the best way to find out, or a CT scan if that isn't possible. Zoe should be seen again in a fracture clinic, usually within a week.",
+        "card": "msk:scaphoid",
+        "pic": "msk:scaphoid",
+        "from": ["msk:scaphoid"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12755959/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/", "https://www.leedsth.nhs.uk/patients/resources/suspected-scaphoid-fracture-advice/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/"]
+      },
+      {
+        "h": "Why it matters",
+        "q": "What makes a missed break in this bone so serious?",
+        "options": [
+          { "t": "The broken ends can press on the radial nerve", "why": "That nerve is more at risk higher up, where it winds round the humerus." },
+          { "t": "Part of the bone can lose its blood supply", "ok": true, "why": "The break can cut off the end nearest the forearm." },
+          { "t": "The pieces can join too fast and lock the wrist", "why": "The trouble is the opposite. This bone heals slowly, or not at all." }
+        ],
+        "short": "A poor blood supply",
+        "say": "Most of its blood comes in near the middle and flows back towards the forearm. A break across the middle can cut that off. Then the bone may not join, part of it may die, and the wrist can become arthritic.",
+        "card": "msk:scaphoid",
+        "pic": "msk:scaphoid",
+        "from": ["msk:scaphoid", "msk:humerus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/"]
+      },
+      {
+        "h": "What a physio does",
+        "more": "The MRI shows a crack across the middle of the bone, still in line. Zoe's wrist is put in a cast, which leaves the fingers free.",
+        "q": "With the clinic's go-ahead, what should Zoe work on now?",
+        "options": [
+          { "t": "Hanging from the fingertips for a few seconds", "why": "That's a very heavy load on a bone that's still broken." },
+          { "t": "Bending the wrist to and fro inside the cast", "why": "The cast is there to keep that part still." },
+          { "t": "Opening the hand, then making a full fist", "ok": true, "why": "Early finger movement is part of the treatment." }
+        ],
+        "short": "Keep the fingers moving",
+        "say": "The cast is often on for six to ten weeks. Once the clinic is happy that the bone has healed, you help Zoe get back wrist movement, then strength. Climbing comes last: go by healing, pain and strength, not just the date. Smoking slows healing, so ask about it.",
+        "card": "msk:scaphoid",
+        "from": ["msk:scaphoid"],
+        "src": ["https://leaflets.ekhuft.nhs.uk/scaphoid-fracture/html/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31423/"]
+      }
+    ],
+    "end": { "t": "After a fall onto the hand, soreness in the hollow at the base of the thumb means a broken scaphoid until that's been ruled out. A clear first X-ray doesn't rule it out.", "from": ["msk:scaphoid"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12755959/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/"] }
+  },
+  {
+    "id": "case:stairs-push",
+    "deck": "neuro",
+    "title": "The order picker",
+    "who": "Dev, 37, picks orders in a warehouse",
+    "pic": "topic-lowerbone",
+    "story": "Dev's lower back began to ache two weeks ago. Now there's a sharp pain down the back of the left thigh and calf, and coughing makes it shoot. On the stairs, the left foot doesn't push off as it should. The right leg feels normal.",
+    "steps": [
+      {
+        "h": "Which root",
+        "more": "You touch both feet lightly with cotton wool. Dev feels less along the outer edge of the left foot.",
+        "q": "Which nerve root usually supplies that skin?",
+        "options": [
+          { "t": "L4", "why": "Its usual area is the inner calf and ankle." },
+          { "t": "L5", "why": "Its usual area is the outer calf and the top of the foot." },
+          { "t": "S1", "ok": true, "why": "The outer edge of the foot is its usual area." }
+        ],
+        "short": "S1",
+        "say": "Pain that runs down the leg from a squeezed root is often called sciatica. The S1 root feeds into the sciatic nerve, which is why the pain follows the back of the leg.",
+        "pic": "neuro:sciatic-nerve",
+        "card": "neuro:dermatome",
+        "from": ["neuro:dermatome", "neuro:sciatic-nerve"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5523470/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11070185/", "https://www.nhs.uk/conditions/sciatica/"]
+      },
+      {
+        "h": "Which muscle",
+        "more": "With a hand on the wall, Dev does ten heel raises on the right leg but only three on the left.",
+        "q": "Tap the muscle that lifts the heel and also helps to bend the knee.",
+        "tap": { "scene": "a2", "id": "msk:gastrocnemius" },
+        "short": "Gastrocnemius",
+        "say": "Gastrocnemius gets S1 and S2 through the tibial nerve. Standing on one leg makes it lift the whole body, so compare the two sides this way.",
+        "card": "msk:gastrocnemius",
+        "from": ["msk:gastrocnemius", "neuro:tibial-nerve", "found:plantarflexion"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC2978791/"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "You test the reflexes in both legs. Which result would fit with the rest?",
+        "options": [
+          { "t": "A weaker knee jerk on the left", "why": "The knee jerk mainly tests L3 and L4." },
+          { "t": "A weaker ankle jerk on the left", "ok": true, "why": "The ankle jerk tests S1, and a squeezed root makes a reflex weaker." },
+          { "t": "A brisker ankle jerk on the left", "why": "It's the right root. But brisk reflexes come from upper motor neuron damage, higher up." }
+        ],
+        "short": "Weaker ankle jerk",
+        "say": "Skin, muscle and reflex now all point to one root. You won't always find all three. A normal ankle jerk doesn't rule out a squeezed S1.",
+        "pic": "msk:achilles-tendon",
+        "card": "neuro:ankle-jerk",
+        "from": ["neuro:ankle-jerk", "neuro:knee-jerk", "neuro:upper-motor-neuron", "neuro:lower-motor-neuron"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11070185/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998970/"]
+      },
+      {
+        "h": "Why",
+        "more": "The likeliest cause is the disc between L5 and S1, bulging backwards and to the left.",
+        "q": "Why does it usually catch the S1 root and not the L5 root?",
+        "options": [
+          { "t": "S1 crosses the back of this disc on its way down", "ok": true, "why": "L5 is already on its way out to the side, so it usually escapes." },
+          { "t": "S1 is the softer root, so it gets hurt more easily", "why": "What matters is where each root runs. L5 is often squeezed too, by the disc above." },
+          { "t": "S1 leaves the spine through the gap beside this disc", "why": "That's L5. Low down, each root leaves below the bone it's named after." }
+        ],
+        "short": "The root passing by",
+        "say": "Most discs bulge backwards and to one side, where the ligaments give least support. That's just where the next root down is passing. A bulge further out to the side can catch L5 instead.",
+        "pic": "msk:intervertebral-disc",
+        "card": "msk:intervertebral-disc",
+        "from": ["msk:intervertebral-disc", "msk:intervertebral-foramen", "msk:lumbar-vertebrae"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11070185/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733765/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662699/"]
+      },
+      {
+        "h": "What next",
+        "more": "You've asked about the other leg, the saddle area, the bladder, bowels and sexual function, and about cancer, fever, weight loss and injury. There's nothing to worry you, and the calf isn't getting weaker.",
+        "q": "Dev asks how to get over this. What do you say?",
+        "options": [
+          { "t": "Stay in bed until the leg stops hurting", "why": "Long spells of lying down are best avoided. Moving may hurt, but it isn't harmful." },
+          { "t": "Hold off exercise until there's been a scan", "why": "A scan isn't a routine first step for sciatica, and there's no need to wait for one." },
+          { "t": "Carry on as normally as you can, and move often", "ok": true, "why": "Keeping going, with gentle exercise, can speed up recovery." }
+        ],
+        "short": "Keep going",
+        "say": "It usually gets better in a few weeks to a few months. Work out with Dev which jobs at the warehouse are manageable for now. Tell Dev which changes mean A&E. Count the heel raises again at each visit, so you'd notice if the calf got weaker.",
+        "card": "neuro:sciatic-nerve",
+        "from": ["neuro:sciatic-nerve", "msk:gastrocnemius", "neuro:cauda-equina"],
+        "src": ["https://www.nhs.uk/conditions/sciatica/", "https://www.nice.org.uk/guidance/ng59/chapter/recommendations", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4893951/", "https://csp.org.uk/node/1344913"]
+      }
+    ],
+    "end": { "t": "A numb outer foot, fewer heel raises and a weak ankle jerk point to S1, usually from the disc between L5 and S1. Keep Dev moving. If the calf is getting weaker, arrange an urgent specialist opinion. Pain or weakness in both legs, a numb saddle area, or new trouble with the bladder, bowels or sex means A&E.", "from": ["neuro:dermatome", "neuro:ankle-jerk", "msk:gastrocnemius", "msk:intervertebral-disc", "neuro:cauda-equina"], "src": ["https://www.nhs.uk/conditions/sciatica/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11070185/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24478/", "https://csp.org.uk/node/1344913"] }
+  },
+  {
+    "id": "case:first-stand",
+    "deck": "cardio",
+    "title": "The first time up",
+    "who": "Ivy, 82, six days on the ward",
+    "pic": "topic-position",
+    "story": "Ivy has been in bed for most of six days with a chest infection, and hasn't been drinking much. The nurse is happy for Ivy to get up with you. Ivy sits up and stands straight away. Within half a minute Ivy goes pale, says \"It's all going grey\", and starts to sway. There's no chest pain.",
+    "steps": [
+      {
+        "h": "What next",
+        "q": "The bed is right behind Ivy. What do you do?",
+        "options": [
+          { "t": "Hold Ivy steady until the feeling passes", "why": "Ivy could faint in your arms. Staying upright is what's causing it." },
+          { "t": "Walk Ivy to the chair by the window", "why": "That's more time on two feet, and further from the bed." },
+          { "t": "Help Ivy back down onto the bed", "ok": true, "why": "Sitting or lying down brings the blood back to the brain." }
+        ],
+        "short": "Back down",
+        "say": "Lie Ivy flat if sitting isn't enough. Call the nurse, and stay close. If Ivy passes out, has chest pain, gets short of breath, or doesn't pick up once lying down, use the emergency buzzer. A clot in the lung can make someone faint too.",
+        "card": "cardio:blood-pressure",
+        "pic": "found:supine",
+        "from": ["cardio:blood-pressure"],
+        "src": ["https://www.kentcht.nhs.uk/leaflet/postural-hypotension/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688312/", "https://www.nhs.uk/conditions/pulmonary-embolism/"]
+      },
+      {
+        "h": "Where it went",
+        "q": "When you stand, roughly half a litre of blood shifts downwards. Where does most of it settle?",
+        "options": [
+          { "t": "In the veins of the legs and belly", "ok": true, "why": "They have thin, stretchy walls, and gravity fills them." },
+          { "t": "In the arteries of the legs and feet", "why": "Strong walls let them cope with high pressure, so they stretch much less." },
+          { "t": "In the chambers of the heart", "why": "The heart gets less blood when you stand, not more." }
+        ],
+        "short": "Leg and belly veins",
+        "say": "Usually you don't notice. Within seconds, the sympathetic nerves speed up the heart and tighten the blood vessels.",
+        "card": "cardio:vein",
+        "pic": "cardio:vein",
+        "from": ["cardio:vein", "cardio:artery", "neuro:sympathetic-nervous-system"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12747448/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688312/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26349/"]
+      },
+      {
+        "h": "Why",
+        "q": "Less blood gets back to Ivy's heart. What does that cut first?",
+        "options": [
+          { "t": "The heart rate", "why": "It usually goes up, to try to make up for the loss." },
+          { "t": "The stroke volume", "ok": true, "why": "A ventricle that fills less has less to push out with each beat." },
+          { "t": "The respiratory rate", "why": "This is about blood coming back to the heart. The breathing doesn't set it." }
+        ],
+        "short": "Stroke volume",
+        "say": "Heart rate times stroke volume is cardiac output. If the rate can't make up the difference, output and blood pressure fall, and too little blood reaches the brain. Days in bed and too little to drink both make it more likely.",
+        "card": "cardio:stroke-volume",
+        "pic": "cardio:systole",
+        "from": ["cardio:stroke-volume", "cardio:cardiac-output", "cardio:heart-rate", "cardio:blood-pressure", "cardio:respiratory-rate"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8688312/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12747448/", "https://www.kentcht.nhs.uk/leaflet/postural-hypotension/"]
+      },
+      {
+        "h": "Which reading",
+        "more": "Later Ivy feels well. The nurse takes the blood pressure after five minutes lying flat, and again in the first minute of standing. Lying down, it's 138/78.",
+        "q": "Which standing reading confirms your idea?",
+        "options": [
+          { "t": "132/80", "why": "The top number is down by 6, which is a small change." },
+          { "t": "122/74", "why": "That's down by 16 and 4. It isn't enough to count." },
+          { "t": "112/72", "ok": true, "why": "The top number is down by 26. A fall of 20 or more counts." }
+        ],
+        "short": "A fall of 20 or more",
+        "say": "This is postural hypotension, also called orthostatic hypotension. Take it lying, in the first minute of standing, and again at three minutes. A top number under 90 on standing also counts, and so does a fall of 10 in the bottom one if there are symptoms.",
+        "card": "cardio:blood-pressure",
+        "pic": "cardio:radial-pulse",
+        "from": ["cardio:blood-pressure", "cardio:systole", "cardio:diastole"],
+        "src": ["https://rcp.ac.uk/media/sctbtzbo/fffap_lying-and-standing-bp-procedure-jul-2025.pdf", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26349/"]
+      },
+      {
+        "h": "Next time",
+        "more": "The team knows about the reading, and is looking at Ivy's fluids and medicines. They're happy for Ivy to try again.",
+        "q": "What gives Ivy the best chance this time?",
+        "options": [
+          { "t": "Sit on the edge first, and work the ankles", "ok": true, "why": "A minute sitting gives the body time, and the calf muscles push blood back up." },
+          { "t": "Stand up quickly, before the dizziness starts", "why": "Speed makes it worse. The body gets less time to catch up." },
+          { "t": "Rest in bed until next week, then try again", "why": "More days in bed make this more likely, not less." }
+        ],
+        "short": "In stages",
+        "say": "March the feet, then stand holding on, with a second person and a chair behind. Wait, and ask how it feels before the first step. Sit straight down if it comes back. Test the blood pressure again until it's settled.",
+        "card": "msk:soleus",
+        "pic": "msk:soleus",
+        "from": ["cardio:vein", "msk:soleus", "msk:gastrocnemius"],
+        "src": ["https://www.uhliverpool.nhs.uk/patients-and-visitors/patient-leaflets/postural-hypotension-pi-2158pdf", "https://www.kentcht.nhs.uk/leaflet/postural-hypotension/", "https://rcp.ac.uk/media/sctbtzbo/fffap_lying-and-standing-bp-procedure-jul-2025.pdf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688312/"]
+      }
+    ],
+    "end": { "t": "Dizzy on standing and better lying down: think blood pressure, and sit the person down first. Check it lying and standing, tell the team, and go up in stages. It can end in a fall, so ask about it before anyone gets up.", "from": ["cardio:blood-pressure", "cardio:vein", "cardio:stroke-volume"], "src": ["https://rcp.ac.uk/media/sctbtzbo/fffap_lying-and-standing-bp-procedure-jul-2025.pdf", "https://www.kentcht.nhs.uk/leaflet/postural-hypotension/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688312/"] }
+  },
+  {
+    "id": "case:grabbed-shirt",
+    "deck": "msk",
+    "title": "Last minute of the match",
+    "who": "Lewis, 23, plays on the wing",
+    "pic": "topic-arm",
+    "story": "In Saturday's match Lewis grabbed another player's shirt, and it was torn out of the right hand. It's now Monday. The ring finger is swollen and sore on the palm side, near the tip. There's no cut. Lewis can close the hand, but that fingertip stays straight.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "What has most likely been hurt?",
+        "options": [
+          { "t": "The flexor digitorum superficialis tendon", "why": "That one stops at the middle bone of the finger, so it can't bend the tip." },
+          { "t": "The flexor digitorum profundus tendon", "ok": true, "why": "It's the only tendon that goes far enough to bend the fingertip." },
+          { "t": "The extensor tendon to the fingertip", "why": "That runs along the back and straightens the tip. Lewis can't bend it." }
+        ],
+        "short": "Flexor digitorum profundus",
+        "say": "Lewis was gripping hard when the finger was forced straight, and the tendon was pulled off the end bone. It's often called jersey finger, and it's most common in the ring finger.",
+        "card": "msk:flexor-digitorum-profundus",
+        "from": ["msk:flexor-digitorum-profundus", "msk:flexor-digitorum-superficialis", "msk:tendon"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8178112/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10332531/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/"]
+      },
+      {
+        "h": "What to test",
+        "q": "How do you test that tendon without any help from the other one?",
+        "options": [
+          { "t": "Hold the middle joint straight, and ask for the tip to bend", "ok": true, "why": "With that joint held, only profundus can move the tip." },
+          { "t": "Hold the other fingers straight, and ask for this one to bend", "why": "That leaves the middle joint free, so another tendon can do the bending." },
+          { "t": "Hold the whole hand flat, and ask for the wrist to bend", "why": "That tests the wrist flexors. It says nothing about the finger." }
+        ],
+        "short": "The fingertip on its own",
+        "say": "Ask Lewis to try gently, and don't pull against it. Try the same finger on the left hand, so you know what's normal. The tip of the injured finger doesn't move at all.",
+        "card": "msk:flexor-digitorum-profundus",
+        "from": ["msk:flexor-digitorum-profundus", "msk:flexor-digitorum-superficialis", "msk:wrist-flexors"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8178112/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10332531/"]
+      },
+      {
+        "h": "What it means",
+        "more": "Next you hold the other three fingers out straight and ask Lewis to bend the ring finger. Its middle joint bends well.",
+        "q": "What does that tell you?",
+        "options": [
+          { "t": "The injured tendon is still partly attached", "why": "This test doesn't use that tendon, so it can't tell you." },
+          { "t": "The end joint of the finger has gone stiff", "why": "This test looks at the middle joint, not the end one." },
+          { "t": "Flexor digitorum superficialis still works", "ok": true, "why": "It bends the middle joint, and this test picks it out." }
+        ],
+        "short": "Superficialis is working",
+        "say": "The four profundus tendons are linked, so holding the other fingers straight stops profundus from helping. So this finger still bends, just not at the tip.",
+        "card": "msk:flexor-digitorum-superficialis",
+        "from": ["msk:flexor-digitorum-superficialis", "msk:flexor-digitorum-profundus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10332531/"]
+      },
+      {
+        "h": "Which nerve",
+        "more": "A nerve injury could stop a fingertip bending too, so you check.",
+        "q": "Which nerve usually works profundus in the ring and little fingers?",
+        "options": [
+          { "t": "The median nerve", "why": "It supplies the other half, for the index and middle fingers." },
+          { "t": "The ulnar nerve", "ok": true, "why": "It supplies the half of the muscle on the little finger side." },
+          { "t": "The radial nerve", "why": "It works the muscles that straighten the wrist and fingers." }
+        ],
+        "short": "Ulnar nerve",
+        "say": "Lewis can bend the tip of the little finger, and the feeling in the hand is normal. If the nerve were the trouble, you'd expect the little finger to be weak too. So this is the tendon.",
+        "card": "neuro:ulnar-nerve",
+        "pic": "neuro:ulnar-nerve",
+        "from": ["neuro:ulnar-nerve", "neuro:median-nerve", "neuro:radial-nerve", "msk:flexor-digitorum-profundus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10793125/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21818/"]
+      },
+      {
+        "h": "What next",
+        "q": "What does Lewis need?",
+        "options": [
+          { "t": "A hand surgery team, urgently", "ok": true, "why": "The torn end can slip back into the hand and stick there." },
+          { "t": "Tape to the next finger, for six weeks", "why": "Tape can't put a tendon back on the bone." },
+          { "t": "Exercises for the fingertip, from today", "why": "Exercise can't join the tendon to the bone again." }
+        ],
+        "short": "A hand surgeon, soon",
+        "say": "Ring the hand unit or send Lewis to A&E today. Most complete tears need an operation, the sooner the better. Results are good when it's done within about ten days, and two have already gone. An X-ray looks for a piece of bone pulled off with the tendon. Afterwards come a splint and careful hand therapy, with about two to three months away from contact sport.",
+        "card": "msk:tendon",
+        "from": ["msk:tendon", "msk:flexor-digitorum-profundus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8178112/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13062336/", "https://www.dgft.nhs.uk/wp-content/uploads/2026/10/Hand-Wrist-Pain-v1.7.pdf"]
+      }
+    ],
+    "end": { "t": "A finger can bend at the middle joint and still have lost its deep tendon. After a grab like this, hold the middle joint straight and ask for the tip to bend. If it can't, it needs a hand surgeon within days, not weeks.", "from": ["msk:flexor-digitorum-profundus", "msk:flexor-digitorum-superficialis"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8178112/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13062336/"] }
+  },
+  {
+    "id": "case:shirt-buttons",
+    "deck": "neuro",
+    "title": "The shirt buttons",
+    "who": "Hilda, 68, plays the piano for a choir",
+    "pic": "topic-movement",
+    "story": "Over the past six months Hilda's hands have grown clumsy. Buttons take an age, the piano is full of wrong notes, and the fingers of both hands tingle. Hilda has also started to sway when walking, and holds the rail on the stairs. Hilda blames old age.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Trouble in which one place could explain the hands and the walking?",
+        "options": [
+          { "t": "The cerebellum, at the back of the brain", "why": "That could make the hands clumsy and the walking unsteady. It wouldn't make the fingers tingle." },
+          { "t": "The spinal cord, in the neck", "ok": true, "why": "Signals for the arms and the legs all pass through here." },
+          { "t": "The cauda equina, in the lower back", "why": "It serves the legs, bladder and bowel. It has nothing to do with the hands." }
+        ],
+        "short": "Spinal cord in the neck",
+        "say": "With age, worn discs, spurs of bone and thickened ligaments can narrow the canal and squeeze the cord. It's called degenerative cervical myelopathy. It often creeps up over months, and the neck may not hurt at all.",
+        "pic": "neuro:spinal-cord",
+        "card": "neuro:spinal-cord",
+        "from": ["neuro:spinal-cord", "neuro:cerebellum", "neuro:cauda-equina", "msk:cervical-vertebrae", "msk:intervertebral-disc"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6074604/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10783125/"]
+      },
+      {
+        "h": "Which pathway",
+        "more": "Hilda's eyes are closed. You move one big toe up or down, and Hilda often gets the direction wrong. Hilda can still tell sharp from blunt.",
+        "q": "Which pathway in the cord carries the sense that's failing?",
+        "options": [
+          { "t": "Corticospinal tract", "why": "It carries orders to move, down from the brain." },
+          { "t": "Spinothalamic tract", "why": "It carries pain and temperature. Hilda can still feel sharp things." },
+          { "t": "Dorsal columns", "ok": true, "why": "They carry position sense, vibration and fine touch." }
+        ],
+        "short": "Dorsal columns",
+        "say": "The dorsal columns run up the back of the cord. Knowing where your joints are without looking is proprioception. When it fails, the brain has a poor idea of where the feet are, which is one reason Hilda sways.",
+        "card": "neuro:dorsal-columns",
+        "from": ["neuro:dorsal-columns", "neuro:corticospinal-tract", "neuro:spinothalamic-tract", "neuro:proprioception"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10783125/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277610/"]
+      },
+      {
+        "h": "What you'd find",
+        "q": "The corticospinal tract is squeezed as well. Which signs would fit in Hilda's legs?",
+        "options": [
+          { "t": "Brisk knee jerks, and a big toe that bends up", "ok": true, "why": "These are upper motor neuron signs. The orders are cut off above the leg's own nerves." },
+          { "t": "Weak knee jerks, and thigh muscles that twitch", "why": "These are lower motor neuron signs. The nerves from the cord to the legs are healthy." },
+          { "t": "Normal knee jerks, and stiffness at any speed", "why": "This is closer to Parkinson's disease, which affects the basal ganglia and not this tract." }
+        ],
+        "short": "Upper motor neuron signs",
+        "say": "Below the squeeze you get brisk reflexes, spasticity and a Babinski sign. Around the level of the squeeze, roots can be caught too, so the small hand muscles may waste. Early on, all this can be hard to find, and a normal test doesn't rule it out.",
+        "pic": "neuro:upper-motor-neuron",
+        "card": "neuro:corticospinal-tract",
+        "from": ["neuro:corticospinal-tract", "neuro:upper-motor-neuron", "neuro:lower-motor-neuron", "neuro:knee-jerk", "neuro:basal-ganglia"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11289551/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6074604/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8071570/"]
+      },
+      {
+        "h": "Why",
+        "more": "Hilda was told it's carpal tunnel syndrome in both wrists, and has worn splints for two months.",
+        "q": "Which part of the story can't be put down to the wrists?",
+        "options": [
+          { "t": "The tingling fingers on both hands", "why": "Two squeezed median nerves could do this." },
+          { "t": "The trouble with small buttons", "why": "Numb fingertips and a weak thumb could do this." },
+          { "t": "The need to hold on to the rail", "ok": true, "why": "No nerve in the hand can make someone unsteady on the stairs." }
+        ],
+        "short": "The unsteady walk",
+        "say": "This mix-up is common. In one small study of people who'd had surgery for a squeezed cord, 43% were first told it was carpal tunnel syndrome, and the diagnosis took over two years on average. When both hands tingle, always ask about walking, and test the legs.",
+        "pic": "msk:carpal-tunnel",
+        "card": "msk:carpal-tunnel",
+        "from": ["msk:carpal-tunnel", "neuro:median-nerve", "msk:thenar-muscles"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6074604/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/"]
+      },
+      {
+        "h": "What next",
+        "more": "It has all come on slowly. Hilda's bladder and bowels are normal.",
+        "q": "What do you do?",
+        "options": [
+          { "t": "Arrange an urgent specialist referral today", "ok": true, "why": "Damage to the cord is often permanent, so the wait matters." },
+          { "t": "Teach balance exercises and review in six weeks", "why": "Exercise can't take the pressure off the cord, and this would lose six weeks." },
+          { "t": "Try some gentle manipulation of the neck first", "why": "Never do this here. It could injure the cord further." }
+        ],
+        "short": "Refer urgently",
+        "say": "Send it through the GP or the local spinal service. Hilda needs an MRI scan of the neck and a spinal surgeon's opinion. An operation can stop it getting worse, and people do best when it's treated within about six months of the first symptoms. Until then, help Hilda to stay safe on the stairs.",
+        "pic": "msk:cervical-vertebrae",
+        "card": "neuro:spinal-cord",
+        "from": ["neuro:spinal-cord", "msk:cervical-vertebrae"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6074604/", "https://northeast.devonformularyguidance.nhs.uk/referral-guidance/northern-locality/musculoskeletal/cervical-spine"]
+      }
+    ],
+    "end": { "t": "Clumsy hands with unsteady walking means the spinal cord in the neck until shown otherwise. Look for upper motor neuron signs in the legs, and refer urgently. If the walking or the hands get worse quickly, or there's new trouble with the bladder or bowels, Hilda needs A&E.", "from": ["neuro:spinal-cord", "neuro:upper-motor-neuron", "neuro:corticospinal-tract"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6074604/", "https://northeast.devonformularyguidance.nhs.uk/referral-guidance/northern-locality/musculoskeletal/cervical-spine"] }
+  },
+  {
+    "id": "case:shop-windows",
+    "deck": "cardio",
+    "title": "Shop windows",
+    "who": "Ken, 66, has smoked since school",
+    "pic": "topic-ankle",
+    "story": "Ken has been sent to you for calf cramp. It comes on in the right calf after about 200 metres, or sooner on a hill. Ken stands still and looks in a shop window, and in two or three minutes it's gone. Then the next 200 metres bring it back. There's no pain in bed, and both feet look healthy.",
+    "steps": [
+      {
+        "h": "Which muscle",
+        "q": "Ken grips the big muscle just under the skin, the one with two heads. Tap it.",
+        "tap": { "scene": "a2", "id": "msk:gastrocnemius" },
+        "short": "Gastrocnemius",
+        "say": "It pushes the heel up at every step, with soleus underneath. The harder they work, the more oxygen they need, which is why a hill brings the pain on sooner.",
+        "card": "msk:gastrocnemius",
+        "pic": "msk:gastrocnemius",
+        "from": ["msk:gastrocnemius", "msk:soleus"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8280597/"]
+      },
+      {
+        "h": "What it could be",
+        "q": "Which cause fits the way this pain comes and goes?",
+        "options": [
+          { "t": "A clot in a deep vein of the calf", "why": "That tends to throb and swell. It doesn't switch off when you stop for two minutes." },
+          { "t": "A squeezed nerve root in the lower back", "why": "That can hurt on walking too, but it usually takes sitting or bending forward to ease it." },
+          { "t": "A narrowed artery supplying the leg", "ok": true, "why": "At rest enough blood gets through. On the move the muscle needs more than it can get." }
+        ],
+        "short": "Narrowed artery",
+        "say": "This is intermittent claudication. Fatty deposits narrow the arteries to the leg, which is called peripheral arterial disease. The same distance each time, gone after a short stand, is the pattern to listen for.",
+        "card": "cardio:artery",
+        "pic": "cardio:artery",
+        "from": ["cardio:artery", "cardio:vein", "neuro:spinal-nerve", "msk:gastrocnemius"],
+        "src": ["https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/intermittent-claudication", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7101166/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841052/", "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"]
+      },
+      {
+        "h": "What to check",
+        "q": "What would you check next in Ken's legs?",
+        "options": [
+          { "t": "The pulses at the groin, knee and foot", "ok": true, "why": "A weak or missing one suggests that less blood is getting past." },
+          { "t": "The knee jerks on the left and right", "why": "They test nerve roots, mainly L3 and L4. Useful if you suspected the back." },
+          { "t": "The strength of the calf in a heel raise", "why": "Worth knowing for later, but it won't tell you about the blood supply." }
+        ],
+        "short": "Pulses",
+        "say": "Compare both sides. The GP or vascular team can then compare the blood pressure at the ankle with the arm. Where it hurts is only a rough guide to where the narrowing is, so check them all.",
+        "card": "found:popliteal",
+        "pic": "found:popliteal",
+        "from": ["cardio:artery", "found:popliteal", "found:femoral", "neuro:knee-jerk", "cardio:blood-pressure"],
+        "src": ["https://www.nice.org.uk/guidance/cg147/chapter/1-Guidance", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232424/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23609/"]
+      },
+      {
+        "h": "Which treatment",
+        "more": "Tests confirm it. Ken asks what will help, apart from stopping smoking.",
+        "q": "What does NICE say to offer first?",
+        "options": [
+          { "t": "Shorter walks that stop before any pain", "why": "It's a natural idea, but NICE advises walking on into the pain, then resting." },
+          { "t": "A supervised exercise programme", "ok": true, "why": "About two hours a week for three months is the usual shape of it." },
+          { "t": "Bypass surgery on the narrowed artery", "why": "It's for severe cases, when less drastic treatment hasn't worked or isn't suitable." }
+        ],
+        "short": "Supervised exercise",
+        "say": "Ken walks until the calf hurts a lot, rests until it goes, and starts again. The pain is unpleasant, but it's the plan. Ken's heart arteries may be narrowed too, so chest pain means stop and call 999.",
+        "card": "msk:soleus",
+        "pic": "move-tiptoe",
+        "from": ["cardio:artery", "msk:soleus", "cardio:coronary-arteries"],
+        "src": ["https://www.nice.org.uk/guidance/cg147/chapter/1-Guidance", "https://111.wales.nhs.uk/encyclopaedia/P/article/Peripheralarterialdisease(PAD)?locale=en", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/intermittent-claudication", "https://www.nhs.uk/conditions/angina/"]
+      },
+      {
+        "h": "When to call",
+        "q": "Which change should send Ken to hospital as an emergency?",
+        "options": [
+          { "t": "The calf hurts sooner on a steep hill", "why": "A hill asks more of the muscle, so that's the same pattern as before." },
+          { "t": "The calf hurts a lot during the exercise class", "why": "That's expected, as long as it goes with rest." },
+          { "t": "The foot suddenly turns cold, pale and numb", "ok": true, "why": "Blood to the leg may have been cut off. That needs help at once." }
+        ],
+        "short": "Cold, pale, numb",
+        "say": "That's 999. Pain in the foot at rest is a warning too, above all at night, eased by hanging the leg out of bed. So is a sore that won't heal. Those need a GP or NHS 111 the same day.",
+        "card": "cardio:artery",
+        "pic": "found:distal",
+        "from": ["cardio:artery", "cardio:capillary"],
+        "src": ["https://www.ncepod.org.uk/2025ali/Risking%20Life%20and%20Limb_Patient_Leaflet.pdf", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/intermittent-claudication", "https://111.wales.nhs.uk/encyclopaedia/P/article/Peripheralarterialdisease(PAD)?locale=en", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232424/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27004/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11650098/"]
+      }
+    ],
+    "end": { "t": "Calf pain that comes on at the same distance and goes when you stand still points to the blood supply, so check the pulses. Supervised walking is a treatment. Pain at rest, or a foot that's suddenly cold and pale, can't wait.", "from": ["cardio:artery", "msk:gastrocnemius"], "src": ["https://www.nice.org.uk/guidance/cg147/chapter/1-Guidance", "https://www.ncepod.org.uk/2025ali/Risking%20Life%20and%20Limb_Patient_Leaflet.pdf", "https://111.wales.nhs.uk/encyclopaedia/P/article/Peripheralarterialdisease(PAD)?locale=en"] }
+  },
+  {
+    "id": "case:sock-drawer",
+    "deck": "msk",
+    "title": "Socks and stairs",
+    "who": "Pauline, 67, sings in a choir",
+    "pic": "topic-lowerbone",
+    "story": "For ten months Pauline has had an ache in the right groin. It sometimes spreads down the thigh to the knee. Walking and stairs bring it on. Pulling on the right sock has become hard work. The leg is stiff for about ten minutes each morning. There's been no fall, no tingling or numbness, and Pauline feels well.",
+    "steps": [
+      {
+        "h": "Where it comes from",
+        "q": "Where is the pain most likely to start?",
+        "options": [
+          { "t": "In the gluteal tendons", "why": "They hurt on the outer side of the hip, and lying on that side is often the worst." },
+          { "t": "In a nerve in the lower back", "why": "That often brings numbness, tingling or a weak muscle, and Pauline has none of these." },
+          { "t": "In the hip joint", "ok": true, "why": "Pain from the joint is usually felt in the groin, and can spread as far as the knee." }
+        ],
+        "short": "The hip joint",
+        "say": "The joint is deep, at the level of the groin, not at the bony bump on the outer side. This story fits osteoarthritis. If someone has knee pain and the knee looks fine, check the hip.",
+        "card": "msk:hip-joint",
+        "pic": "msk:hip-joint",
+        "from": ["msk:hip-joint", "msk:greater-trochanter", "msk:gluteus-medius", "msk:hyaline-cartilage", "neuro:dermatome"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4590943/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10234389/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998970/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5859208/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616384/"]
+      },
+      {
+        "h": "What to test",
+        "more": "Pauline lies on the back. You bend the right hip and knee to right angles, so the shin is level.",
+        "q": "You want to test medial rotation of the hip. Which way do you move the foot?",
+        "options": [
+          { "t": "Outwards, away from the other leg", "ok": true, "why": "As the foot goes out, the thigh bone turns in." },
+          { "t": "Inwards, across the other leg", "why": "As the foot goes in, the thigh bone turns out. That's lateral rotation." },
+          { "t": "Upwards, towards the ceiling", "why": "That straightens the knee and doesn't turn the hip." }
+        ],
+        "short": "Foot out, thigh in",
+        "say": "Compare it with the left hip. Pauline's right hip turns in much less, and it brings back the groin pain. Losing this movement makes osteoarthritis of the hip more likely, though no single test proves it.",
+        "card": "found:medial-rotation",
+        "from": ["found:medial-rotation", "found:lateral-rotation", "msk:hip-joint", "msk:femur"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7583647/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13743882/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590943/"]
+      },
+      {
+        "h": "What next",
+        "q": "Pauline asks for an X-ray, to be sure. What do you say?",
+        "options": [
+          { "t": "You need one before you start any exercise", "why": "Exercise doesn't depend on what an X-ray shows." },
+          { "t": "You don't need one, because the story fits", "ok": true, "why": "NICE says it can be diagnosed without a scan when the story is typical." },
+          { "t": "You need one to show how bad the pain is", "why": "X-ray changes are a poor guide to how much it hurts." }
+        ],
+        "short": "No X-ray needed",
+        "say": "NICE looks for three things: an age of 45 or over, joint pain that comes with activity, and morning stiffness of half an hour or less. Pauline has all three. If the stiffness lasted much longer, the hip was hot and swollen, it got worse fast, or there was weight loss, you'd look for another cause.",
+        "card": "msk:hip-joint",
+        "from": ["msk:hip-joint"],
+        "src": ["https://www.nice.org.uk/guidance/qs87/chapter/quality-statement-1-diagnosis", "https://www.nice.org.uk/guidance/ng226/chapter/rationale-and-impact", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7583647/"]
+      },
+      {
+        "h": "Why",
+        "q": "Pauline worries that exercise will wear the hip out faster. What do you say?",
+        "options": [
+          { "t": "It grows new cartilage, so the hip will be cured", "why": "Exercise helps pain and movement, but it isn't a cure." },
+          { "t": "It does wear the joint, so rest it when you can", "why": "NICE says that exercise is safe for joints like this one." },
+          { "t": "It's safe for the joint, and it can ease the pain", "ok": true, "why": "It may ache more at first, but it helps if you stick with it." }
+        ],
+        "short": "Safe, and worth it",
+        "say": "NICE says to offer exercise to everyone with osteoarthritis, planned round what each person needs. Being supervised is likely to help more than being handed a sheet.",
+        "card": "msk:hyaline-cartilage",
+        "from": ["msk:hyaline-cartilage", "msk:synovial-joint"],
+        "src": ["https://www.nice.org.uk/guidance/ng226/chapter/rationale-and-impact", "https://www.nice.org.uk/guidance/ng226/resources/visual-summary-on-the-management-of-osteoarthritis-pdf-11251842157"]
+      },
+      {
+        "h": "Which muscle",
+        "more": "Stairs matter most to Pauline, so you start with step-ups.",
+        "q": "Seen from behind, tap the main muscle that pushes the hip straight on each step.",
+        "tap": { "scene": "t2", "id": "msk:gluteus-maximus" },
+        "short": "Gluteus maximus",
+        "say": "It's the main muscle that extends the hip, with help from the hamstrings. If Pauline is overweight, losing some weight helps as well. If the hip still limits daily life after all this, ask about seeing a surgeon. NICE says that age alone shouldn't rule out a new hip.",
+        "card": "msk:gluteus-maximus",
+        "from": ["msk:gluteus-maximus", "found:extension", "msk:hamstrings"],
+        "src": ["https://www.nice.org.uk/guidance/ng226/resources/visual-summary-on-the-management-of-osteoarthritis-pdf-11251842157"]
+      }
+    ],
+    "end": { "t": "Groin pain with a hip that won't turn in makes you think of the joint. Pain on the outer side makes you think of the gluteal tendons. Pain with tingling or numbness down the leg makes you think of the back. A hip that's hot and swollen, or painful in someone who's feverish and unwell, needs urgent help from a GP or NHS 111. Severe pain after a fall, or a leg that can't take weight, means 999 or A&E.", "from": ["msk:hip-joint", "msk:gluteus-medius", "neuro:dermatome", "found:medial-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10234389/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998970/", "https://www.nhs.uk/symptoms/hip-pain/"] }
+  },
+  {
+    "id": "case:missed-cup",
+    "deck": "neuro",
+    "title": "The cup that kept moving",
+    "who": "Graham, 62, five days after a stroke",
+    "pic": "topic-movement",
+    "story": "Graham is on the stroke unit and keen to get going. Reaching for a cup, the right hand overshoots, and it shakes more the closer it gets. Walking with your support, Graham takes uneven steps with the feet wide apart, and veers to the right. When you test each arm and leg against your hand, all four are strong.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "Where is the damage most likely to be?",
+        "options": [
+          { "t": "The left primary motor cortex", "why": "That would make the right side weak, and it's strong." },
+          { "t": "The left half of the cerebellum", "why": "That would show in the left arm and leg." },
+          { "t": "The right half of the cerebellum", "ok": true, "why": "It coordinates the right arm and leg." }
+        ],
+        "short": "Right side of the cerebellum",
+        "say": "The cerebellum makes movement smooth and accurate. When it's damaged, the muscles stay strong but don't work together well. The word for this is ataxia.",
+        "pic": "neuro:cerebellum",
+        "card": "neuro:cerebellum",
+        "from": ["neuro:cerebellum", "neuro:primary-motor-cortex", "found:ipsilateral"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10354692/"]
+      },
+      {
+        "h": "Why",
+        "q": "Most strokes in the cerebrum affect the opposite side of the body. Why does this one affect the same side?",
+        "options": [
+          { "t": "Its signals go straight to the right arm and leg", "why": "They go up to the thalamus and cortex first, and cross on the way." },
+          { "t": "Its signals cross over, then cross back", "ok": true, "why": "Two crossings bring them back to the side they started on." },
+          { "t": "The right cortex is what moves the right arm", "why": "The right cortex mostly moves the left side." }
+        ],
+        "short": "Two crossings",
+        "say": "The right half of the cerebellum talks to the left motor cortex, and the left motor cortex moves the right side. So a problem here is ipsilateral, which means on the same side.",
+        "pic": "neuro:primary-motor-cortex",
+        "card": "found:ipsilateral",
+        "from": ["found:ipsilateral", "neuro:cerebellum", "neuro:primary-motor-cortex", "neuro:medulla-oblongata"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10354692/"]
+      },
+      {
+        "h": "What to test",
+        "more": "Graham is lying on the bed with both legs out straight.",
+        "q": "Which test checks how well the right leg is coordinated?",
+        "options": [
+          { "t": "Sliding the right heel down the left shin", "ok": true, "why": "Watch for a heel that wobbles or slips off the shin." },
+          { "t": "Pushing the right foot down against your hand", "why": "That tests strength in the calf." },
+          { "t": "Tapping just below the right kneecap", "why": "That tests a reflex, the knee jerk." }
+        ],
+        "short": "Heel to shin",
+        "say": "Do both legs and compare. For the arm, ask Graham to touch your finger, then the nose, and back again. Then ask for quick turns of the hand, palm up and palm down. Slow, uneven turns fit the same problem.",
+        "pic": "msk:tibia",
+        "card": "neuro:cerebellum",
+        "from": ["neuro:cerebellum", "neuro:tibial-nerve", "neuro:knee-jerk", "found:supination"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10354692/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9662151/"]
+      },
+      {
+        "h": "What doesn't fit",
+        "q": "Which new finding would make you look for something besides poor coordination?",
+        "options": [
+          { "t": "The right hand misses the light switch", "why": "Misjudging the distance is part of the same problem." },
+          { "t": "The steps are long, then short, then long", "why": "Uneven steps are typical of damage to the cerebellum." },
+          { "t": "The right arm can't push back against you", "ok": true, "why": "That's weakness, and Graham was strong before." }
+        ],
+        "short": "New weakness",
+        "say": "Test strength before coordination, because a weak arm can look clumsy too. New weakness could mean another stroke, so tell the ward team straight away.",
+        "pic": "neuro:upper-motor-neuron",
+        "card": "neuro:upper-motor-neuron",
+        "from": ["neuro:upper-motor-neuron", "neuro:cerebellum", "neuro:primary-motor-cortex"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10354692/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9662151/", "https://www.nhs.uk/conditions/stroke/symptoms/"]
+      },
+      {
+        "h": "What next",
+        "more": "Graham can stand without holding on for a few seconds, then starts to sway.",
+        "q": "Where would you start?",
+        "options": [
+          { "t": "Reaching while standing at a firm rail, with you close by", "ok": true, "why": "It practises balance itself, with something to grab and someone near." },
+          { "t": "Leg presses on a machine, until the swaying has stopped", "why": "Graham's legs are already strong. Balance is what needs the practice." },
+          { "t": "Standing in the middle of the gym with eyes closed", "why": "That's a big step up, with nothing to hold if Graham sways." }
+        ],
+        "short": "Balance practice, made safe",
+        "say": "Practise the real task, often, and make it harder only as Graham gets steadier. Ask the ward team first how much help Graham needs, and check the risk of falls.",
+        "card": "neuro:cerebellum",
+        "from": ["neuro:cerebellum"],
+        "src": ["https://www.strokeguideline.org/chapter/motor-recovery-and-physical-effects-of-stroke/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9648943/"]
+      }
+    ],
+    "end": { "t": "Clumsy but strong points to the cerebellum, and the signs are on the same side as the damage. The cerebellum can swell in the first week after a stroke. If Graham becomes drowsy or hard to wake, use the emergency call bell at once.", "from": ["neuro:cerebellum", "found:ipsilateral"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10354692/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12230214/"] }
+  },
+  {
+    "id": "case:stairs-breath",
+    "deck": "cardio",
+    "title": "Out of breath at the top",
+    "who": "Shirley, 64, lives in a house with steep stairs",
+    "pic": "topic-region",
+    "story": "Shirley has COPD, a long-term lung disease. It's been steady for months, with no new cough or phlegm. But Shirley rushes the stairs to get them over with, then stands at the top gasping. On the flat, friends of the same age now walk faster. At rest today the finger clip reads 95%.",
+    "steps": [
+      {
+        "h": "Which volume",
+        "q": "In COPD, some small airways close early on the way out, and air gets stuck behind them. Which volume does that raise?",
+        "options": [
+          { "t": "Vital capacity", "why": "That's the most you can breathe out after a full breath in. Trapped air can't be breathed out." },
+          { "t": "Tidal volume", "why": "That's the air in one normal breath. It doesn't count what stays behind." },
+          { "t": "Residual volume", "ok": true, "why": "It's the air still in the lungs after breathing out as hard as possible." }
+        ],
+        "short": "Residual volume",
+        "say": "This is called air trapping. The lungs have also lost some of their spring, so they don't push air out as well. Shirley starts each breath with lungs that are already too full.",
+        "card": "cardio:residual-volume",
+        "pic": "cardio:left-lung",
+        "from": ["cardio:residual-volume", "cardio:vital-capacity", "cardio:tidal-volume", "cardio:expiration", "cardio:bronchioles"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11227310/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3998207/"]
+      },
+      {
+        "h": "Why",
+        "q": "Why does rushing the stairs make it worse?",
+        "options": [
+          { "t": "The climb squeezes the lungs smaller", "why": "It's the opposite. The lungs get fuller as Shirley climbs." },
+          { "t": "Quick breaths leave less time to breathe out", "ok": true, "why": "The next breath in starts before the last one has fully left." },
+          { "t": "The diaphragm stops while the legs work hard", "why": "It keeps working. But overfull lungs flatten it, so each pull does less." }
+        ],
+        "short": "No time to empty",
+        "say": "A little more air is trapped with each breath, so the chest gets fuller and there's less room for the next breath in. It's called dynamic hyperinflation. Rest gives the lungs time to empty.",
+        "card": "cardio:expiration",
+        "pic": "cardio:diaphragm",
+        "from": ["cardio:expiration", "cardio:inspiration", "cardio:diaphragm", "cardio:respiratory-rate"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC2707802/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6330798/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227310/"]
+      },
+      {
+        "h": "What it does",
+        "more": "You show Shirley how to breathe in through the nose, then out slowly through nearly closed lips, as if whistling.",
+        "q": "What do the nearly closed lips do?",
+        "options": [
+          { "t": "Hold the airways open for longer", "ok": true, "why": "They push back gently on the air going out, and that pressure helps stop small airways closing." },
+          { "t": "Make the breath in much stronger", "why": "They work on the breath out. The breath in is through the nose." },
+          { "t": "Add more oxygen to each breath", "why": "The air is the same. What changes is how slowly it leaves." }
+        ],
+        "short": "Airways held open",
+        "say": "This is pursed-lip breathing. It slows the breathing down and gives more time to breathe out. It helps some people more than others, so let Shirley try it. Keep the breath out long and easy.",
+        "card": "cardio:bronchioles",
+        "pic": "cardio:bronchi",
+        "from": ["cardio:bronchioles", "cardio:expiration", "cardio:respiratory-rate"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11227310/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7748318/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6330798/"]
+      },
+      {
+        "h": "Which muscle",
+        "more": "At the top of the stairs, Shirley leans forward with both forearms on a chest of drawers.",
+        "q": "Now that the arms are propped, a muscle that usually pulls the arm across the body can help to lift the ribs. Tap it.",
+        "tap": { "scene": "l3", "id": "msk:pectoralis-major" },
+        "short": "Pectoralis major",
+        "say": "It runs between the ribs and the arm. With the arm fixed, it can pull on the ribs. Leaning forward also pushes the belly up under the flattened diaphragm, which helps it back to its dome shape.",
+        "card": "msk:pectoralis-major",
+        "from": ["msk:pectoralis-major", "cardio:accessory-muscles-of-breathing", "cardio:diaphragm"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6330798/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10292785/"]
+      },
+      {
+        "h": "What next",
+        "more": "The new breathing helps. But Shirley has given up walking to the shops, for fear of getting breathless.",
+        "q": "What do you suggest next?",
+        "options": [
+          { "t": "Sleeping downstairs and resting the lungs", "why": "Doing less makes the muscles weaker, and then everyday jobs leave Shirley more breathless." },
+          { "t": "A referral for pulmonary rehabilitation", "ok": true, "why": "NICE advises it for people with steady COPD who are slowed down by breathlessness." },
+          { "t": "Oxygen at home to use on the stairs", "why": "Oxygen treats a low oxygen level, and nothing here shows that Shirley has one. It doesn't treat breathlessness by itself." }
+        ],
+        "short": "Pulmonary rehabilitation",
+        "say": "It's a course of at least six weeks, with exercise set for each person and teaching about COPD. Stronger muscles use oxygen better, so the same stairs take less breath. Getting out of breath in the class is normal, and part of how it works.",
+        "card": "cardio:oxygen-saturation",
+        "pic": "topic-movement",
+        "from": ["cardio:oxygen-saturation", "cardio:hypoxia"],
+        "src": ["https://www.nice.org.uk/guidance/qs10/chapter/quality-statement-4-pulmonary-rehabilitation-for-stable-copd-and-exercise-limitation", "https://www.asthmaandlung.org.uk/living-with/keeping-active/pulmonary-rehabilitation", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227310/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10292785/", "https://www.asthmaandlung.org.uk/blog/advice-support/monthly-myth-busting-getting-out-breath-isnt-always-bad-your-lungs"]
+      }
+    ],
+    "end": { "t": "In COPD, breathing out is often the hard part. Slow it down, lean and rest, then build fitness. If Shirley is ever more breathless than usual, that needs an urgent GP appointment or NHS 111. Severe trouble breathing, blue or grey lips or sudden confusion is 999.", "from": ["cardio:expiration", "cardio:residual-volume", "cardio:hypoxia"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11227310/", "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/"] }
+  },
+  {
+    "id": "case:crooked-smile",
+    "deck": "neuro",
+    "title": "The crooked smile",
+    "who": "Yusra, 33, a primary school teacher",
+    "pic": "topic-system",
+    "story": "Two days ago Yusra saw in the mirror that the left side of the face had dropped, and called 999. The hospital team checked carefully, ruled out a stroke and started steroid tablets. Today you're helping in clinic. Yusra still can't smile, shut the eye or raise the eyebrow on the left. Both arms are strong and speech is clear.",
+    "steps": [
+      {
+        "h": "What first",
+        "q": "Yusra feels silly for calling 999. What do you say?",
+        "options": [
+          { "t": "A GP appointment that day would have been enough", "why": "A GP can't rule out a stroke quickly enough." },
+          { "t": "It was right, because it could have been a stroke", "ok": true, "why": "A face that drops has to be checked in hospital, straight away." },
+          { "t": "It's only a stroke if an arm is weak as well", "why": "A stroke doesn't always show every sign." }
+        ],
+        "short": "999 was right",
+        "say": "Remember FAST. Face: has one side dropped? Arms: can both be lifted and held up? Speech: is it slurred? Time to call 999. Do it for any one of these.",
+        "pic": "neuro:cerebrum",
+        "card": "neuro:cerebrum",
+        "from": ["neuro:cerebrum", "neuro:facial-nerve"],
+        "src": ["https://www.nhs.uk/conditions/stroke/symptoms/", "https://www.nhs.uk/conditions/bells-palsy/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9662151/"]
+      },
+      {
+        "h": "Which nerve",
+        "more": "Touch feels the same on both cheeks, and there are no blisters in or around the ear.",
+        "q": "Which nerve would explain all of Yusra's weak movements?",
+        "options": [
+          { "t": "Facial nerve", "ok": true, "why": "It supplies the muscles for smiling, closing the eyes and raising the eyebrows." },
+          { "t": "Trigeminal nerve", "why": "It's for feeling in the face and for chewing." },
+          { "t": "Oculomotor nerve", "why": "It moves the eye and helps to open the lid. It doesn't work the smile." }
+        ],
+        "short": "Facial nerve",
+        "say": "This is cranial nerve VII. When it stops working on one side and no cause is found, it's called Bell's palsy. Blisters by the ear would point to shingles instead, and need a doctor that day. It also carries taste from the front of the tongue, so food may taste odd.",
+        "pic": "neuro:facial-nerve",
+        "card": "neuro:facial-nerve",
+        "from": ["neuro:facial-nerve", "neuro:trigeminal-nerve", "neuro:oculomotor-nerve"],
+        "src": ["https://www.nhs.uk/conditions/bells-palsy/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4982354/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835628/"]
+      },
+      {
+        "h": "Why",
+        "q": "A stroke in the cerebrum usually leaves the forehead working. Why?",
+        "options": [
+          { "t": "Both halves of the brain send it signals", "ok": true, "why": "If one half is damaged, the other can still raise the eyebrows." },
+          { "t": "It has a separate nerve from the smile", "why": "The facial nerve does both, which is why Yusra has lost both." },
+          { "t": "It can move without any nerve signals", "why": "Every muscle you move on purpose needs its nerve." }
+        ],
+        "short": "Signals from both halves",
+        "say": "The lower face mostly listens to the opposite half of the brain. Yusra's trouble is in the nerve itself, past the point where the signals join, so the whole side is weak. This is a clue and not proof: a few strokes weaken the forehead too. Never use it to decide against 999.",
+        "pic": "neuro:primary-motor-cortex",
+        "card": "neuro:lower-motor-neuron",
+        "from": ["neuro:facial-nerve", "neuro:cerebrum", "neuro:lower-motor-neuron", "neuro:upper-motor-neuron"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4982354/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608613/"]
+      },
+      {
+        "h": "What to protect",
+        "q": "Which part of Yusra most needs protecting over the next few weeks?",
+        "options": [
+          { "t": "The jaw, because the chewing muscles are weak", "why": "The trigeminal nerve works those, and it's fine." },
+          { "t": "The eye, because its surface could dry out", "ok": true, "why": "The lid can't close to keep it moist and covered." },
+          { "t": "The tongue, because it can't move out of the way", "why": "The hypoglossal nerve moves the tongue, and it's fine." }
+        ],
+        "short": "The left eye",
+        "say": "A dry eye can be damaged for good. Check that Yusra has drops and ointment, and tape to hold the lid shut at night. If nobody has given any, sort it out with the doctor today. New eye pain or blurred sight needs an eye casualty check within 24 hours.",
+        "pic": "neuro:facial-nerve",
+        "card": "neuro:facial-nerve",
+        "from": ["neuro:facial-nerve", "neuro:trigeminal-nerve", "neuro:hypoglossal-nerve"],
+        "src": ["https://www.nhs.uk/conditions/bells-palsy/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822850/", "https://www.facialpalsy.org.uk/support/patient-guides/initial-advice-and-guidance/", "https://www.bristolft.nhs.uk/health-information-and-advice/bells-palsy-what-expect-and-when-seek-help-southmead"]
+      },
+      {
+        "h": "What next",
+        "q": "Yusra asks for exercises to bring the smile back faster. What do you suggest?",
+        "options": [
+          { "t": "Big, strong smiles against a finger, ten times an hour", "why": "Forcing a weak face won't speed up healing, and may make things worse." },
+          { "t": "A home machine that makes the muscles twitch", "why": "Electrical stimulation isn't advised for a face like this." },
+          { "t": "No face exercises for now, while the nerve recovers", "ok": true, "why": "Movement comes back as the nerve heals. Pushing doesn't hurry it." }
+        ],
+        "short": "Let the nerve recover",
+        "say": "This is unlike most of physiotherapy, so explain why. Care for the eye, finish the tablets and give it time. If it's no better after 3 weeks, Yusra should go back to the GP. If exercises are needed later, a physiotherapist who specialises in facial palsy should guide them.",
+        "card": "neuro:facial-nerve",
+        "from": ["neuro:facial-nerve"],
+        "src": ["https://www.facialpalsy.org.uk/support/patient-guides/initial-advice-and-guidance/", "https://csp.org.uk/node/1347948", "https://www.nhs.uk/conditions/bells-palsy/"]
+      }
+    ],
+    "end": { "t": "If one side of the face drops, call 999 first, whatever the forehead does. Once a stroke is ruled out, a weak forehead points to the facial nerve. Steroids for Bell's palsy work better when started within 72 hours, and most people improve within 6 months.", "from": ["neuro:facial-nerve", "neuro:cerebrum"], "src": ["https://www.nhs.uk/conditions/stroke/symptoms/", "https://www.nhs.uk/conditions/bells-palsy/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4982354/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835628/"] }
+  },
+  {
+    "id": "case:sudden-stab",
+    "deck": "cardio",
+    "title": "The stab in the waiting room",
+    "who": "Jonas, 21, a tall, thin student who smokes",
+    "pic": "topic-gas",
+    "story": "Jonas has come to your small clinic about a sore wrist. Sitting in the waiting room, Jonas suddenly gets a sharp pain on the right side of the chest and can't get a full breath. It's worse on breathing in. There's been no knock, no cough, no wheeze and no fever.",
+    "steps": [
+      {
+        "h": "What next",
+        "q": "Jonas is in pain and short of breath. Who do you call?",
+        "options": [
+          { "t": "Jonas's GP, for a visit this afternoon", "why": "Sudden chest pain with breathlessness can't wait for a visit." },
+          { "t": "A friend, to drive Jonas to A&E", "why": "Jonas could get worse on the way, with nobody there who can treat it." },
+          { "t": "999, for an ambulance straight away", "ok": true, "why": "Sudden chest pain with breathlessness needs hospital now, whatever the cause turns out to be." }
+        ],
+        "short": "999",
+        "say": "Stay with Jonas, who can sit in whatever way makes breathing easiest. This isn't the time for breathing exercises. Ring 999 again at once if Jonas gets worse, faints or turns blue or grey.",
+        "card": "cardio:hypoxia",
+        "pic": "cardio:left-ventricle",
+        "from": ["cardio:hypoxia"],
+        "src": ["https://www.nhs.uk/symptoms/chest-pain/", "https://www.asthmaandlung.org.uk/conditions/pneumothorax-collapsed-lung"]
+      },
+      {
+        "h": "What's wrong",
+        "more": "The ambulance is on its way.",
+        "q": "Several things can cause this. Which one fits Jonas best?",
+        "options": [
+          { "t": "Air between the lung and the chest wall", "ok": true, "why": "It typically starts suddenly, at rest, and is commonest in tall, thin young people. Smoking adds to the risk." },
+          { "t": "Infected fluid filling the alveoli", "why": "A chest infection usually brings a cough and a fever, and doesn't start in a second." },
+          { "t": "Tight muscle round the bronchioles", "why": "That's asthma. You'd expect a wheeze and a tight chest, not a stab on one side." }
+        ],
+        "short": "Pneumothorax",
+        "say": "Pneumo means air, and thorax means chest. The usual cause is thought to be a tiny weak spot bursting on the lung's surface. If air keeps leaking in and can't get out, it can squash the heart and lungs. A clot in the lung or a heart problem can hurt like this too, so nobody can be sure without tests in hospital.",
+        "card": "cardio:right-lung",
+        "pic": "cardio:right-lung",
+        "from": ["cardio:right-lung", "cardio:pleura", "cardio:alveoli", "cardio:bronchioles"],
+        "src": ["https://www.asthmaandlung.org.uk/conditions/pneumothorax-collapsed-lung", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8212556/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7125821/", "https://www.nhs.uk/conditions/chest-infection/", "https://www.nhs.uk/conditions/asthma/", "https://www.nhs.uk/conditions/pulmonary-embolism/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29403/"]
+      },
+      {
+        "h": "What you'd find",
+        "more": "While you wait, you watch the chest and a colleague listens to it.",
+        "q": "If it's a large leak, what would the right side be like, next to the left?",
+        "options": [
+          { "t": "Moving more, with louder breath sounds", "why": "Less air is going in and out on that side, not more." },
+          { "t": "Moving less, with quieter breath sounds", "ok": true, "why": "The shrunken lung fills poorly, and there's air between it and the stethoscope." },
+          { "t": "Moving the same, with a loud wheeze", "why": "A wheeze comes from narrow airways. That isn't the trouble here." }
+        ],
+        "short": "Less movement, less sound",
+        "say": "Always compare one side with the other. Tapping on that side can sound more hollow too. But a small leak may give no signs at all, so a normal-looking chest doesn't rule it out.",
+        "card": "cardio:inspiration",
+        "pic": "cardio:external-intercostals",
+        "from": ["cardio:inspiration", "cardio:pleura", "cardio:external-intercostals"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7125821/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8212556/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7123486/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29403/"]
+      },
+      {
+        "h": "Why",
+        "q": "Air has leaked between the two layers of pleura. Why does the lung shrink?",
+        "options": [
+          { "t": "The diaphragm lets go of the lung", "why": "It isn't fixed to the lung. It works by making the chest bigger." },
+          { "t": "The bronchi close and shut the air out", "why": "They stay open. In fact, air goes down them and out through the leak." },
+          { "t": "The lung is stretchy, and springs inwards", "ok": true, "why": "Lower pressure in the pleura normally holds it out against the chest wall. Air spoils that." }
+        ],
+        "short": "It springs inwards",
+        "say": "Think of a stretched balloon. The lung always pulls inwards, and the low pressure round it keeps it open. Once air gets in, that hold is lost and the lung shrinks away from the ribs.",
+        "card": "cardio:pleura",
+        "pic": "cardio:inspiration",
+        "from": ["cardio:pleura", "cardio:diaphragm", "cardio:bronchi", "cardio:expiration"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13782770/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7125821/"]
+      },
+      {
+        "h": "What to avoid",
+        "more": "In hospital, an X-ray shows a pneumothorax. The team is deciding whether to drain the air.",
+        "q": "For now, which of these could make it worse?",
+        "options": [
+          { "t": "Breathing out against a PEP device", "ok": true, "why": "PEP is positive expiratory pressure. It raises the pressure in the airways, which could push more air through the leak." },
+          { "t": "Breathing extra oxygen through a mask", "why": "The team may choose this. Extra oxygen may help the body absorb the trapped air." },
+          { "t": "Sitting up in a chair and breathing normally", "why": "Quiet breathing doesn't push extra pressure into the airways, as PEP does." }
+        ],
+        "short": "A PEP device",
+        "say": "Physios often use PEP to clear mucus, but an undrained pneumothorax is a reason not to. Small leaks can heal without a drain. Others need the air drawn off with a needle or a chest drain.",
+        "card": "cardio:pleura",
+        "pic": "cardio:trachea",
+        "from": ["cardio:expiration", "cardio:pleura", "cardio:oxygen-saturation"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6620562/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12362146/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/", "https://www.asthmaandlung.org.uk/conditions/pneumothorax-collapsed-lung", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27372/"]
+      }
+    ],
+    "end": { "t": "Sudden chest pain on one side with breathlessness is a 999 call, even in someone young and well. Afterwards, Jonas shouldn't fly until the doctors say it has fully healed, and is advised not to scuba dive. Stopping smoking makes another one less likely.", "from": ["cardio:pleura", "cardio:right-lung"], "src": ["https://www.asthmaandlung.org.uk/conditions/pneumothorax-collapsed-lung", "https://www.nhs.uk/symptoms/chest-pain/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102440/"] }
+  },
+  {
+    "id": "case:climbing-tingle",
+    "deck": "neuro",
+    "title": "The long shifts",
+    "who": "Owen, 45, runs a bakery",
+    "pic": "topic-position",
+    "story": "Owen had a stomach bug two weeks ago. On Friday both feet began to tingle. By Monday the legs felt weak, and today, Wednesday, Owen had to haul up your clinic stairs by the rail. Now the fingertips tingle too. Owen blames long shifts and hopes for some leg exercises.",
+    "steps": [
+      {
+        "h": "Which place",
+        "more": "Both legs are weak and floppy. You tap below each kneecap, and neither leg kicks.",
+        "q": "Where does this suggest the trouble is?",
+        "options": [
+          { "t": "In the motor cortex", "why": "That tends to make reflexes brisk, and usually affects one side." },
+          { "t": "In the nerves to the limbs", "ok": true, "why": "Floppy weakness, tingling and lost reflexes all fit." },
+          { "t": "In the leg muscles", "why": "Muscle trouble alone wouldn't make the feet and fingers tingle." }
+        ],
+        "short": "Peripheral nerves",
+        "say": "Weakness that climbs over days, with tingling and lost reflexes, suggests Guillain-Barré syndrome. It often follows an infection. Pressure on the spinal cord or its roots can look similar, so ask about back pain, the saddle area, bladder and bowels.",
+        "pic": "neuro:peripheral-nervous-system",
+        "card": "neuro:lower-motor-neuron",
+        "from": ["neuro:lower-motor-neuron", "neuro:upper-motor-neuron", "neuro:peripheral-nervous-system", "neuro:knee-jerk", "neuro:cauda-equina"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/", "https://www.nhs.uk/conditions/guillain-barre-syndrome/"]
+      },
+      {
+        "h": "What next",
+        "more": "As you talk, Owen has to stop for breath in the middle of each sentence.",
+        "q": "What do you do?",
+        "options": [
+          { "t": "Call 999 and stay with Owen", "ok": true, "why": "Breathing can fail quickly, so Owen needs to be in hospital now." },
+          { "t": "Phone the GP for a visit later today", "why": "The spreading weakness already needs hospital today. Breathlessness makes it a 999 call." },
+          { "t": "Let Owen rest, then test the legs again", "why": "Rest won't stop this, and more tests only lose time." }
+        ],
+        "short": "999, straight away",
+        "say": "Say what you've found and how fast it has spread. Call a colleague over, and don't let Owen walk back down the stairs. Leg exercises can wait.",
+        "pic": "cardio:inspiration",
+        "card": "cardio:inspiration",
+        "from": ["cardio:inspiration", "neuro:lower-motor-neuron"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/", "https://www.nhs.uk/conditions/guillain-barre-syndrome/", "https://www.nhs.uk/symptoms/shortness-of-breath/", "https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653"]
+      },
+      {
+        "h": "Which nerve",
+        "q": "The weakness could reach the main muscle for breathing in. Which nerve supplies it?",
+        "options": [
+          { "t": "Vagus nerve", "why": "It carries signals to the lungs, but doesn't work this muscle." },
+          { "t": "Accessory nerve", "why": "It supplies sternocleidomastoid and trapezius." },
+          { "t": "Phrenic nerve", "ok": true, "why": "It comes from C3 to C5 and supplies the diaphragm." }
+        ],
+        "short": "Phrenic nerve",
+        "say": "It's a peripheral nerve like those in the legs, so the same illness can damage it. If the diaphragm weakens, Owen can't take a full breath or cough well. About 1 in 5 people with this illness need a ventilator for a while.",
+        "pic": "cardio:diaphragm",
+        "card": "neuro:phrenic-nerve",
+        "from": ["neuro:phrenic-nerve", "cardio:diaphragm", "neuro:vagus-nerve", "neuro:accessory-nerve"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5488563/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119990/"]
+      },
+      {
+        "h": "Why",
+        "more": "Tests show that Owen's immune system is stripping the myelin from the nerves.",
+        "q": "Why would that stop the knee jerk?",
+        "options": [
+          { "t": "The brain can no longer send the order to kick", "why": "A reflex doesn't wait for an order from the brain." },
+          { "t": "Signals round the loop are slowed or blocked", "ok": true, "why": "Without myelin, they arrive late, or don't arrive at all." },
+          { "t": "The tendon has gone slack and can't be stretched", "why": "The tendon is fine. The nerves that report the stretch aren't." }
+        ],
+        "short": "Signals slowed or blocked",
+        "say": "A reflex needs a fast message in to the spinal cord and a fast one back out. Myelin gives axons that speed. In another form of the illness, the axon itself is damaged.",
+        "pic": "neuro:knee-jerk",
+        "card": "neuro:myelin",
+        "from": ["neuro:myelin", "neuro:axon", "neuro:reflex-arc", "neuro:stretch-reflex", "neuro:knee-jerk"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11272278/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4576316/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/"]
+      },
+      {
+        "h": "What to watch",
+        "more": "Owen is now on a ward, and the breathing is being checked every few hours.",
+        "q": "Which measurement best shows whether the breathing muscles are getting weaker?",
+        "options": [
+          { "t": "The oxygen level, read from a clip on the end of a finger", "why": "It often stays normal until late, so it can falsely reassure." },
+          { "t": "The air left in the lungs after breathing out hard", "why": "That's residual volume. A simple blowing test can't measure it." },
+          { "t": "The most Owen can blow out after a full breath in", "ok": true, "why": "It takes strong muscles to fill the chest and empty it, so it falls as they weaken." }
+        ],
+        "short": "Vital capacity",
+        "say": "Repeat it and watch the trend. A falling number needs the doctors at once. Some people don't feel breathless even when their breathing is failing, so don't rely on asking.",
+        "pic": "topic-volume",
+        "card": "cardio:vital-capacity",
+        "from": ["cardio:vital-capacity", "cardio:residual-volume", "cardio:diaphragm"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092332/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13604004/"]
+      }
+    ],
+    "end": { "t": "Tingling and weakness that climb both legs over days, with lost reflexes, need checking in hospital the same day. Call 999 for trouble breathing, swallowing or speaking. Most people walk again within 6 months, and physiotherapy may help on the way.", "from": ["neuro:lower-motor-neuron", "neuro:phrenic-nerve", "neuro:myelin"], "src": ["https://www.nhs.uk/conditions/guillain-barre-syndrome/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/", "https://www.nhs.uk/symptoms/shortness-of-breath/", "https://111.wales.nhs.uk/guillainbarresyndrome/?locale=en", "https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653"] }
+  },
+  {
+    "id": "case:daily-cough",
+    "deck": "cardio",
+    "title": "The cough that never clears",
+    "who": "Fern, 48, works in a garden centre",
+    "pic": "topic-axial",
+    "story": "Fern has coughed up phlegm every day for years, and has had four chest infections since last winter. A scan has now shown why: some of Fern's airways are damaged, and wider than they should be. The hospital has sent Fern to you to learn how to clear the chest.",
+    "steps": [
+      {
+        "h": "Which structure",
+        "q": "The widened airways are the ones that branch from the trachea into each lung. What are they called?",
+        "options": [
+          { "t": "Bronchioles", "why": "These are the small airways further down. They lead to the air sacs." },
+          { "t": "Bronchi", "ok": true, "why": "They keep branching into smaller and smaller airways." },
+          { "t": "Alveoli", "why": "These are the air sacs at the very end, where gases are swapped." }
+        ],
+        "short": "Bronchi",
+        "say": "The condition is called bronchiectasis. The second half of the word means stretching or widening. The change is usually permanent, but the symptoms can be managed.",
+        "card": "cardio:bronchi",
+        "pic": "cardio:bronchi",
+        "from": ["cardio:bronchi", "cardio:bronchioles", "cardio:alveoli"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9488863/", "https://www.nhs.uk/conditions/bronchiectasis/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10156028/"]
+      },
+      {
+        "h": "Why",
+        "q": "Everyone makes some mucus. Why does it stay in Fern's lungs?",
+        "options": [
+          { "t": "The damaged lining can't sweep it up", "ok": true, "why": "Tiny hairs called cilia normally carry it up towards the throat. Here they don't work well." },
+          { "t": "The epiglottis stops it getting out", "why": "That flap covers the larynx during swallowing. It isn't what holds mucus in the lungs." },
+          { "t": "The alveoli are too full to soak it up", "why": "That isn't how it's cleared. It's carried up the airways, then swallowed or coughed out." }
+        ],
+        "short": "Cilia can't clear it",
+        "say": "Mucus that stays put lets germs grow. Infection then damages the airways more, and they clear even less. Clearing the chest is a way to break into that circle.",
+        "card": "cardio:bronchi",
+        "pic": "cardio:trachea",
+        "from": ["cardio:bronchi", "cardio:epiglottis", "cardio:alveoli", "cardio:larynx", "cardio:trachea"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11211698/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5378048/", "https://www.cuh.nhs.uk/patient-information/bronchiectasis-and-physiotherapy/"]
+      },
+      {
+        "h": "What it does",
+        "more": "You teach Fern the active cycle of breathing techniques: gentle breathing, then a few slow, deep breaths with a short hold, then a huff.",
+        "q": "What are the deep breaths for?",
+        "options": [
+          { "t": "To cool the airways so that the mucus thickens", "why": "Thicker mucus would be harder to move." },
+          { "t": "To shrink the airways back to their normal width", "why": "Breathing exercises can't undo the widening." },
+          { "t": "To get air in behind the mucus and loosen it", "ok": true, "why": "Air can reach blocked parts through tiny side channels between the airways." }
+        ],
+        "short": "Air behind the mucus",
+        "say": "Go back to gentle breathing between the stages, so that Fern doesn't get tired or wheezy. A change of position may help as well. Choose it with each person, because lying head down doesn't suit everyone.",
+        "card": "cardio:inspiration",
+        "pic": "cardio:right-lung",
+        "from": ["cardio:inspiration", "cardio:bronchi", "cardio:alveoli"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7902008/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9875756/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6326298/", "https://www.cuh.nhs.uk/patient-information/airway-clearance-active-cycle-of-breathing-technique-acbt/"]
+      },
+      {
+        "h": "Which muscles",
+        "more": "The huff is a quick breath out through an open mouth, as if steaming up a mirror.",
+        "q": "Which muscles give the huff its push?",
+        "options": [
+          { "t": "The abdominal muscles", "ok": true, "why": "They squeeze the belly, which helps drive the air out." },
+          { "t": "The external intercostals", "why": "They lift the ribs, which draws air in." },
+          { "t": "The scalenes in the neck", "why": "They lift the top two ribs to help a breath in." }
+        ],
+        "short": "Abdominals",
+        "say": "Quiet breathing out needs no muscle work, but a forced breath does. The internal intercostals help too. The moving air drags mucus up to the bigger airways, ready to cough out. A huff should be firm but not violent, as too hard a huff can make Fern wheeze.",
+        "card": "cardio:expiration",
+        "pic": "cardio:internal-intercostals",
+        "from": ["cardio:expiration", "cardio:internal-intercostals", "cardio:external-intercostals", "cardio:accessory-muscles-of-breathing", "msk:transversus-abdominis"],
+        "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9875756/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7902008/", "https://www.cuh.nhs.uk/patient-information/airway-clearance-active-cycle-of-breathing-technique-acbt/"]
+      },
+      {
+        "h": "What next",
+        "more": "A month later, Fern rings you. There's been more phlegm than usual for two days, and it's darker. Fern is a bit more breathless, and this morning saw two small streaks of blood. Fern can talk in full sentences, and has no chest pain.",
+        "q": "What do you tell Fern to do?",
+        "options": [
+          { "t": "Double the huffs, and ring again next week", "why": "Extra clearing can help in a flare-up. But with blood and more breathlessness, a week is too long to wait." },
+          { "t": "Get an urgent GP appointment or call 111", "ok": true, "why": "It looks like a flare-up. Being more breathless and coughing up streaks of blood both need urgent advice." },
+          { "t": "Call 999 and wait for an ambulance", "why": "That's for more than a few streaks of blood, or severe trouble breathing. Fern has neither." }
+        ],
+        "short": "GP or 111, today",
+        "say": "If Fern has a written plan for flare-ups, follow it. A phlegm sample helps the team choose the right treatment. Explain when it becomes 999, and if the blood keeps coming back, look again at how Fern clears the chest.",
+        "card": "cardio:hypoxia",
+        "pic": "cardio:larynx",
+        "from": ["cardio:bronchi", "cardio:hypoxia"],
+        "src": ["https://www.nhs.uk/conditions/bronchiectasis/", "https://www.asthmaandlung.org.uk/conditions/bronchiectasis/flare-ups", "https://www.asthmaandlung.org.uk/living-with/airway-clearance-when-you-have-lung-condition", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6326298/", "https://www.nth.nhs.uk/resources/bronchiectasis-and-exacerbations-or-flare-ups/"]
+      }
+    ],
+    "end": { "t": "In bronchiectasis, widened airways can't clear their own mucus, so Fern clears it every day, even when well. More phlegm, a change in its colour, more breathlessness or streaks of blood need urgent advice. More blood than that, or severe trouble breathing, is 999.", "from": ["cardio:bronchi"], "src": ["https://www.nhs.uk/conditions/bronchiectasis/", "https://www.cuh.nhs.uk/patient-information/bronchiectasis-and-physiotherapy/", "https://www.asthmaandlung.org.uk/conditions/bronchiectasis/flare-ups"] }
   }
 ]

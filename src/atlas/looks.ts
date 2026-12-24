@@ -18,6 +18,8 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   // Better chosen by eye: deep parts that are always partly covered.
   "msk:rectus-abdominis": { az: 0, clear: ["msk:external-oblique", "msk:internal-oblique", "msk:transversus-abdominis"] },
   "msk:plantar-fascia": { az: 180 },
+  // From the palm, where its hook is.
+  "msk:hamate": { az: 12, clear: ["msk:pisiform"] },
   "neuro:median-nerve": { az: -8 },
   "neuro:femoral-nerve": { az: -10 },
   "neuro:obturator-nerve": { az: 0 },
@@ -26,9 +28,9 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "cardio:bronchi": { az: 0, clear: ["s:right-upper-lobe", "s:right-middle-lobe", "s:right-lower-lobe", "s:left-upper-lobe", "s:left-lower-lobe"] },
   ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata", "s:pons"].map((id) => [id, { az: -90 }])),
   ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "neuro:hypoglossal-nerve", "s:olfactory-nerve", "s:trochlear-nerve", "s:abducens-nerve", "s:glossopharyngeal-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"].map((id) => [id, { az: -60, clear: CORTEX }])),
-  "s:parietal-bones": { az: -90 },
+  "msk:parietal-bones": { az: -90 },
   // Deep inside the skull, so the rest of it turns to glass.
-  ...Object.fromEntries(([["s:sphenoid-bone", -30], ["s:ethmoid-bone", -45], ["s:palatine-bones", -45], ["s:vomer", -60], ["s:inferior-nasal-conchae", -45]] as const).map(([id, az]) => [id, { az, clear: [...SKULL, "s:nasal-cartilages"] }])),
+  ...Object.fromEntries(([["msk:sphenoid-bone", -30], ["msk:ethmoid-bone", -45], ["msk:palatine-bones", -45], ["msk:vomer", -60], ["msk:inferior-nasal-conchae", -45]] as const).map(([id, az]) => [id, { az, clear: [...SKULL, "s:nasal-cartilages"] }])),
   // These run on the inside of the jaw.
   ...Object.fromEntries(["s:mandibular-nerve", "s:buccal-nerve", "s:lingual-nerve", "s:inferior-alveolar-nerve", "s:mental-nerve", "s:nerve-to-mylohyoid"].map((id) => [id, { az: -60, clear: SKULL }])),
   "neuro:spinal-cord": { az: 180, clear: SPINE },
@@ -37,7 +39,7 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "s:spinal-roots-ventral": { az: 0, clear: [...SPINE, ...CHEST_WALL] },
   "cardio:epiglottis": { az: -60, clear: ["cardio:larynx", "cardio:pharynx"] },
   "s:midbrain": { az: -90, clear: [...CORTEX, "neuro:optic-nerve", "s:olfactory-nerve"] },
-  "neuro:thalamus": { az: -90, clear: [...CORTEX, "s:basal-ganglia", "s:ventricles"] },
+  "neuro:thalamus": { az: -90, clear: [...CORTEX, "neuro:basal-ganglia", "s:ventricles"] },
 };
 
 export interface Show {

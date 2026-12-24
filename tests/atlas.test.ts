@@ -44,7 +44,7 @@ it("has every bone of the skull, each on its own and found by searching", () => 
   expect([count("cranium"), count("face")]).toEqual([8, 14]);
   // The front of the nose isn't bone.
   expect(structureById.get("s:nasal-cartilages")?.kind).toBe("cartilage");
-  expect(find("cheekbone")[0]?.id).toBe("s:zygomatic-bones");
+  expect(find("cheekbone")[0]?.id).toBe("msk:zygomatic-bones");
 });
 
 it("finds a structure or a card from a few letters, a slip or an everyday word", () => {
@@ -155,8 +155,8 @@ it("gives every joint its bones, a place to point at and a type that has a card"
   }
   expect(JOINTS.filter((j) => !j.small).length).toBeGreaterThan(18);
   expect(pointsOf(JOINTS, [0, 1, 0]).length).toBe(MOST_POINTS);
-  // Every joint with a card about where bones meet is there to be found.
-  for (const id of Object.keys(GROUPS)) if (/-joint$/.test(id)) expect(jointById.has(id), id).toBe(true);
+  // Every joint with a card about where bones meet is there to be found. The shoulder blade only slides on the ribs, so it isn't one.
+  for (const id of Object.keys(GROUPS)) if (/-joint$/.test(id) && id !== "msk:scapulothoracic-joint") expect(jointById.has(id), id).toBe(true);
 });
 
 it("fades back whatever isn't picked out", () => {

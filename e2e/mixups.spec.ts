@@ -1,13 +1,12 @@
 import { expect, type Page } from "@playwright/test";
-import { cards, DAY, EVENING, importOld, open, position, progressFile, stored, tap, test } from "./helpers";
+import { cards, DAY, EVENING, importOld, open, position, progressFile, stored, subject, tap, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 for (const how of ["touch", "keyboard"] as const)
   test(`a round of Mix-ups by ${how}`, async ({ page, hasTouch }) => {
     await open(page);
-    await page.goto("./#/practice");
-    await expect(h1(page)).toHaveText("Practice");
+    await subject(page, "A bit of everything");
     const hit = async (name: string | RegExp, key: string) => {
       if (how === "keyboard") return page.keyboard.press(key);
       const b = page.getByRole("button", { name });

@@ -408,3 +408,5 @@
   .quiz-me main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 72px; align-items: start; }
   .seats { display: none; }
 }
+.game-list header > div { flex: 1; }
+.game-list header > .ico { width: 30px; height: 30px; color: var(--accent); }

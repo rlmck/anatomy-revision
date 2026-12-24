@@ -144,13 +144,19 @@ export async function tap(l: Locator, hasTouch = true) {
   lastTap.set(page, Date.now());
 }
 
-/** Practice keeps the topics in view on a laptop, and one tap away on a phone. */
+/** From any page, to one subject's page in Practice. */
+export async function subject(page: Page, name: "Musculoskeletal" | "Neuro" | "Cardiorespiratory" | "Foundations" | "A bit of everything") {
+  await page.goto("./#/practice");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
+  await page.locator(".quarters a", { hasText: name }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+}
+
+/** Ticks one topic, on a subject's page in Practice or above the list of games. */
 export async function pickTopic(page: Page, name: RegExp) {
-  const list = page.getByRole("button", { name: /(Choose|Change) topics$/ });
-  const phone = !!(await list.count());
-  if (phone) await list.click();
+  await page.getByRole("button", { name: /(Choose|Change) (topics|cards)$/ }).click();
   await page.getByRole("checkbox", { name }).check({ force: true });
-  if (phone) await page.getByRole("button", { name: /^Use / }).click();
+  await page.getByRole("button", { name: /^Use / }).click();
 }
 
 type Press = ((name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>) & { how: "touch" | "keyboard"; hasTouch: boolean };

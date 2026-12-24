@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, pickTopic, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, test } from "./helpers";
+import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, pickTopic, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, subject, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const go = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).click();
@@ -127,25 +127,23 @@ for (const how of ["touch", "keyboard"] as const)
   test(`a round on chosen topics, by ${how}`, async ({ page, hasTouch }) => {
     await open(page);
     await go(page, "Practice");
+    await expect(h1(page)).toHaveText("Practice");
     const topic = page.getByRole("checkbox", { name: /^Heart structure/ });
     if (how === "touch") {
       const tap = async (l: ReturnType<Page["locator"]>) => (hasTouch ? l.tap({ force: true }) : l.click({ force: true }));
-      await tap(page.getByRole("radio", { name: "Cardiorespiratory" }));
+      await tap(page.locator(".quarters a", { hasText: "Cardiorespiratory" }));
       await pickTopic(page, /^Heart structure/);
       await tap(page.getByRole("button", { name: "Flashcards" }));
     } else {
-      await page.getByRole("radio", { name: "Everything" }).focus();
-      for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
-      const list = page.getByRole("button", { name: "Choose topics" });
-      const phone = !!(await list.count());
-      if (phone) {
-        await list.focus();
-        await page.keyboard.press("Enter");
-      }
+      await page.keyboard.press("3");
+      await expect(h1(page)).toHaveText("Cardiorespiratory");
+      await page.getByRole("button", { name: "Choose cards" }).focus();
+      await page.keyboard.press("Enter");
       await topic.focus();
       await page.keyboard.press("Space");
       await expect(topic).toBeChecked();
-      if (phone) await page.keyboard.press("Escape");
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       await page.keyboard.press("c");
     }
     const heart = cards.filter((c) => c.topic === "heart");
@@ -170,8 +168,7 @@ for (const how of ["touch", "keyboard"] as const)
 
 test("another round of a quiz keeps the same choices", async ({ page }) => {
   await open(page);
-  await go(page, "Practice");
-  await page.getByRole("radio", { name: "Neuro" }).check({ force: true });
+  await subject(page, "Neuro");
   await page.keyboard.press("q");
   const press = presser(page, "keyboard", false);
   await answer(page, press);
@@ -220,12 +217,14 @@ test("the map fills in as cards are met and learnt", async ({ page }) => {
 
 test("weak spots and flagged cards can be gone over, and say so when there are none", async ({ page }) => {
   await open(page);
-  await go(page, "Practice");
+  await subject(page, "A bit of everything");
   for (const [name, says] of [
     ["Weak spots", "No weak spots here yet"],
     ["Flagged", "No flagged cards yet"],
   ] as const) {
+    await page.getByRole("button", { name: /(Choose|Change) cards$/ }).click();
     await page.getByRole("radio", { name }).check({ force: true });
+    await page.getByRole("button", { name: "Done" }).click();
     await expect(page.locator("main").getByRole("status")).toContainText(says);
     await expect(page.getByRole("button", { name: "Flashcards" })).toBeDisabled();
   }
@@ -248,8 +247,7 @@ test("weak spots and flagged cards can be gone over, and say so when there are n
 
 test("the topic isn't shown when the word is what's being asked for", async ({ page }) => {
   await open(page);
-  await go(page, "Practice");
-  await page.getByRole("radio", { name: "Musculoskeletal" }).check({ force: true });
+  await subject(page, "Musculoskeletal");
   await pickTopic(page, /^Knee/);
   await page.keyboard.press("c");
   let asked = 0;
@@ -289,9 +287,9 @@ for (const scheme of ["light", "dark"] as const)
       await open(page);
       await matches();
       expect(await brightness())[scheme === "dark" ? "toBeLessThan" : "toBeGreaterThan"](scheme === "dark" ? 60 : 200);
-      for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"]) {
-        await go(page, "Practice");
-        await page.getByRole("radio", { name: deck }).check({ force: true });
+      for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"] as const) {
+        await subject(page, deck);
+        await matches();
         await page.keyboard.press("c");
         await matches();
         await page.keyboard.press("Escape");

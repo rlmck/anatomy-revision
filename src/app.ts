@@ -44,6 +44,9 @@ const AWAY = 3 * HOUR;
 
 const stepOf = (s: Session | null): Step | null => (s && !s.finished ? (s.steps[s.pos] ?? null) : null);
 
+/** Practice on every subject at once, in an address. */
+export const ALL = "all";
+
 /** Part of an address in plain letters. One that's been cut short or mistyped is left as it is. */
 const decoded = (s: string) => {
   try {
@@ -194,6 +197,12 @@ export class App {
     if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
     if (screen === "condition" && !conditionById.has(args[0] ?? "")) screen = "conditions";
     if (screen === "joint" && !jointById.has(args[0] ?? "")) screen = "guides";
+    if (screen === "practice") {
+      // One page for each subject, and one for everything. A subject opened afresh starts with all of its cards.
+      args.length = args[0] === ALL || decks[args[0] ?? ""] ? 1 : 0;
+      const deck = args[0] === ALL ? "" : args[0];
+      if (deck !== undefined && deck !== this.filter.deck) this.filter = { ...EVERYTHING, deck };
+    }
     if (screen === "atlas" && args[0] && !placeById.has(args[0])) args.length = 0;
     if (screen === "session" && !stepOf(this.session)) screen = "today";
     if (screen === "done" && !this.finishedToday) screen = "today";
@@ -542,17 +551,18 @@ export class App {
     this.afterMove();
   }
 
-  /** True when a game was started from Practice itself, so that leaving it goes back there and not to the list of games. */
-  private fromPractice = false;
-  /** Where leaving a round leads. */
-  get home(): Screen {
-    const kind = this.current?.kind;
-    if (kind === "game") return this.fromPractice ? "practice" : "games";
-    return kind === "case" ? "cases" : kind === "viva" ? "viva" : "practice";
+  /** The page of Practice for the subject chosen, or the one for everything. */
+  toPractice(replace = false) {
+    this.go("practice", { args: [this.filter.deck || ALL], replace });
+  }
+  /** Leaving a round leads back to where rounds of its kind are chosen. */
+  leave(replace = false, kind = this.current?.kind) {
+    const home = kind === "game" ? "games" : kind === "case" ? "cases" : kind === "viva" ? "viva" : null;
+    if (home) this.go(home, { replace });
+    else this.toPractice(replace);
   }
 
   private practiseStep(step: Partial<Step>, about: string) {
-    if (this.screen !== "round") this.fromPractice = this.screen === "practice";
     this.undo = null;
     this.drawn++;
     this.practice = { day: this.today, more: false, mode: "mixed", about, filter: this.filter, steps: [{ kind: "case", id: "", side: "term", ...step }], pos: 0, finished: false };
@@ -588,11 +598,10 @@ export class App {
   next() {
     const step = this.current;
     if (!step?.picked) return;
-    const home = this.home;
     // A game or a case on its own already ended with what was missed, so it goes back to where it was chosen.
     if (this.screen === "round" && (step.kind === "game" || step.kind === "case")) {
       this.save(this.put(this.advance(this.run!)));
-      return this.go(home, { replace: true });
+      return this.leave(true, step.kind);
     }
     this.save(this.put(this.advance(this.run!)));
     this.afterMove();

@@ -2,7 +2,7 @@ import type { ComponentChildren, ComponentType } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
 import { conditionById } from "../conditions";
-import { cardById, topicById } from "../content";
+import { cardById, decks, topicById } from "../content";
 import { jointById } from "../jointPages";
 import { useApp, useKeys, useUpdate } from "../hooks";
 import { AtlasIcon, Book, PracticeIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
@@ -74,7 +74,7 @@ function Atlas({ app }: { app: App }) {
 export function Root({ app }: { app: App }) {
   useApp(app);
   // A question or a guide takes the colour of its subject, right up into the phone's status bar.
-  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || ((app.screen === "condition" || app.screen === "joint") && "msk") || "";
+  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || (app.screen === "practice" && decks[app.args[0] ?? ""] && app.args[0]) || ((app.screen === "condition" || app.screen === "joint") && "msk") || "";
   useLayoutEffect(() => {
     if (deck) document.documentElement.dataset.deck = deck;
     else delete document.documentElement.dataset.deck;
@@ -93,7 +93,7 @@ export function Root({ app }: { app: App }) {
   const inSession = asking(app.screen);
   useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });
-  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : app.screen === "joint" ? `${jointById.get(app.args[0]!)!.name} joint` : TITLES[app.screen]} · Anatomy revision`;
+  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "practice" && decks[app.args[0] ?? ""] ? `Practice: ${decks[app.args[0]!]}` : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : app.screen === "joint" ? `${jointById.get(app.args[0]!)!.name} joint` : TITLES[app.screen]} · Anatomy revision`;
   return (
     <>
       {app.saveFailed && (

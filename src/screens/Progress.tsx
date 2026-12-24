@@ -7,6 +7,7 @@ import { EVERYTHING } from "../practice";
 import { ENOUGH, missedMost, strengths, weakSpots } from "../progress";
 import { BodyMap, MapKey } from "./Map";
 import { Page } from "./Root";
+import { WholeApp } from "./WholeApp";
 
 const MISSED_SHOWN = 6;
 const SHADE = { "Needs work": "weak", "Getting there": "fair", Strong: "good" };
@@ -27,8 +28,9 @@ export function Progress({ app }: { app: App }) {
   return (
     <Page app={app} name="progress">
       <main>
+        <WholeApp app={app} />
         <div class="whole">
-          <h1>{learnt === core.length ? `All ${core.length} core cards learnt` : learnt ? `${learnt} of ${core.length} core cards learnt` : started ? "A good start" : "Nothing here yet"}</h1>
+          <h2>{learnt === core.length ? `All ${core.length} core cards learnt` : learnt ? `${learnt} of ${core.length} core cards learnt` : started ? "A good start" : "The body map"}</h2>
           <p class="lede">
             {started
               ? "Colour deepens when you've met a card, and fills in once you've recalled it on two different days. Tap a part to open its guide."

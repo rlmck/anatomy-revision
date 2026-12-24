@@ -1,6 +1,6 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { App } from "../app";
-import { type Condition, conditionById, conditions, type Fact, sourceOf } from "../conditions";
+import { type Condition, conditionById, conditions, type Fact, sourceOf, type Tab, TABS } from "../conditions";
 import { cardById } from "../content";
 import { GradeDrawing } from "../figures/grades";
 import { useFocus, useKeys } from "../hooks";
@@ -62,9 +62,6 @@ export function Conditions({ app }: { app: App }) {
     </Page>
   );
 }
-
-const TABS = ["Signs", "Tests", "Grade", "Treat", "Rehab"] as const;
-type Tab = (typeof TABS)[number];
 
 const Facts = ({ all, class: name = "" }: { all: Fact[]; class?: string }) => (
   <ul class={`facts ${name}`}>
@@ -223,6 +220,7 @@ export function ConditionPage({ app, id }: { app: App; id: string }) {
   const c = conditionById.get(id)!;
   const heading = useFocus<HTMLHeadingElement>(id);
   const [tab, setTab] = useState<Tab>("Signs");
+  useEffect(() => app.opened(id, tab), [id, tab]);
   const pick = (t: Tab) => {
     setTab(t);
     scrollTop();

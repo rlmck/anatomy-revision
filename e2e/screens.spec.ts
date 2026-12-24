@@ -139,7 +139,7 @@ for (const theme of ["light", "dark"] as const)
       await page.clock.setSystemTime(STAGE_1_LATER + 600_000);
       await importOld(page, progressFile(cards, STAGE_1_LATER, { last: STAGE_1_LATER + 540_000 }));
       await page.evaluate(() => document.getElementById("app")!.scrollTo(0, 0));
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^All \d+ core cards learnt$/);
+      await expect(page.locator(".whole h2")).toHaveText(/^All \d+ core cards learnt$/);
       await shot("28-progress-finished");
       await go("Today");
       await shot("29-today-all-learnt");

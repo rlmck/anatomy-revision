@@ -368,5 +368,6 @@
 "topic-trunk": {"f":"e627799878.avif","w":720,"h":600},
 "topic-upperbone": {"f":"724254bd55.avif","w":720,"h":600},
 "topic-vessel": {"f":"271214b37a.avif","w":720,"h":600},
-"topic-volume": {"f":"704e4a737e.avif","w":720,"h":600}
+"topic-volume": {"f":"704e4a737e.avif","w":720,"h":600},
+"whole-spine": {"f":"3af657e456.avif","w":160,"h":800,"whole":true}
 }

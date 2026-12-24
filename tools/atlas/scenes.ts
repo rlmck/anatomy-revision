@@ -61,6 +61,7 @@ const DROP: Record<string, RegExp> = {
 const AIM: Record<string, Record<string, [number, number]>> = { h5: { "msk:metacarpals": [0.497, 0.45] } };
 
 /* ---------- covers and ideas ---------- */
+const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "s:coccyx", "msk:intervertebral-disc"];
 const bones = skeleton({});
 /** From the side, only the near limbs, so a pose isn't muddled by the far ones staying straight. */
 const V3 = (at: View["at"], r: number, az = 0, el = 0): View => ({ at, r, az, el });
@@ -91,7 +92,6 @@ const ideas = (): Scene[] => {
   const arm = V3([-0.17, 1.14, 0], 0.42);
   const lying = { w: 480, h: 860, whole: true, both: true };
   const couch = (z: number): Mark[] => [{ kind: "couch", at: [0, 0.86, z], size: [0.7, 1.9, 0.035] }];
-  const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "s:coccyx"];
   const heart = placeById.get("heart")!;
   const of = (id: string, card: string, view: Partial<View> = {}, mark = forCard(card).mark): Scene => ({ ...forCard(card), id, view: { ...forCard(card).view, ...view }, mark });
   return [
@@ -241,6 +241,9 @@ export function scenes(): Scene[] {
   const figure = { w: 560, h: 1300, map: true };
   const whole = { ...WHOLE, r: 0.372, wide: 1 };
   out.push(scene("body-front", whole, {}, figure), scene("body-back", { ...whole, az: 180 }, {}, figure));
+  // The spine on its own, which fills from the bottom up on Progress.
+  const spine = (s: Structure, role: Role, pack: Pack): Look => ({ solid: !role && pack === "body" && SPINE.includes(s.id) ? 1 : 0 });
+  out.push(scene("whole-spine", { at: [0, 1.2, -0.042], r: 0.372, az: -90, el: 0, wide: 0.2 }, {}, { w: 160, h: 800, look: spine, whole: true }));
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
   out.push(...ideas(), ...covers(), ...motions());

@@ -49,5 +49,5 @@ Not counted as gaps: the waiting topics on types of bone, bone structure, blood,
 ## Parked ideas
 
 - **Keeping the phone and laptop in step automatically.** The owner would like it one day. It needs a database and some kind of sign-in, so it's a decision for them.
-- **Putting best times, finished cases and mix-ups in the progress file.** Left out because the file format wasn't to change.
+- **Putting best times, finished cases, mix-ups and read conditions in the progress file.** Left out because the file format wasn't to change. Until then, the whole-app figure on Progress can differ between the phone and the laptop.
 - **Teaching fewer cards more thoroughly before the course.** Tried in simulation: more were learnt (145 to 170), but only 227 to 267 were met.

@@ -1,11 +1,12 @@
 import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
-import { conditionById } from "./conditions";
+import { conditionById, type Tab } from "./conditions";
 import { DAY, dayKey } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
 import { choosePairs, MIX, type MixedMap, mixedUp, mixSteps, mixWorks } from "./mixups";
 import { type Level, levelOf } from "./progress";
+import { partKey, type Whole, wholeApp } from "./whole";
 import { type Case, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setOf, type Viva, vivas } from "./play";
 import { isLearnt, quizFirst, quizRight, type Rec, review, slip } from "./schedule";
 import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mark, type Mode, type Score, type Session, type Step } from "./session";
@@ -48,6 +49,8 @@ export class App {
   played: PlayedMap = {};
   /** Which pairs of cards have been taken for each other, and how often. */
   mixed: MixedMap = {};
+  /** Which parts of which conditions have been opened. */
+  read: string[] = [];
   /** Kept while the app is open, so coming back from a round finds the same choices. */
   filter: Filter = EVERYTHING;
   screen: Screen = "today";
@@ -80,6 +83,7 @@ export class App {
     this.mode = saved.mode;
     this.played = saved.played;
     this.mixed = saved.mixed ?? this.alreadyMixed();
+    this.read = saved.read;
     this.saveFailed = !this.store.saves;
     addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => (this.follow(), scrollTop((history.state as { y?: number } | null)?.y)), null, "back")));
     // Left open overnight, the page would otherwise still show yesterday.
@@ -529,6 +533,19 @@ export class App {
   }
 
   level = (id: string): Level => levelOf(this.records.get(id), this.now());
+
+  /** How much of everything in the app has been done. */
+  get whole(): Whole {
+    return wholeApp(this.level, this.played, this.mixed, this.read);
+  }
+
+  /** Notes that a part of a condition's page has been opened. Nothing on screen depends on it, so nothing is redrawn. */
+  opened(condition: string, part: Tab) {
+    const key = partKey(condition, part);
+    if (this.read.includes(key)) return;
+    this.read = [...this.read, key];
+    this.save({ read: this.read });
+  }
 
   /** Each card's level before a finished session or round. */
   before(s: Session): (id: string) => Level {

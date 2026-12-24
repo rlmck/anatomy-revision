@@ -14,7 +14,7 @@ test("progress saved by the first release survives, and its half-done session ca
   await expect(page.getByText(`You're on ${stage1.session!.pos + 1} of ${stage1.session!.steps.length}.`)).toBeVisible();
 
   await go(page, "Progress");
-  await expect(h1(page)).toHaveText(`${stage1.cards.filter((c) => c.recallDays >= 2).length} of ${core.length} core cards learnt`);
+  await expect(page.locator(".whole h2")).toHaveText(`${stage1.cards.filter((c) => c.recallDays >= 2).length} of ${core.length} core cards learnt`);
   await expect(page.locator(".flagged li")).toHaveCount(stage1.flags!.length);
 
   await go(page, "Today");
@@ -206,7 +206,7 @@ test("the map fills in as cards are met and learnt", async ({ page }) => {
   await importOld(page, progressFile(front, EVENING, { last: EVENING - 1000 }));
   await expect.poll(() => colourIn(page, body)).toBeGreaterThan(met + 5);
   await expect(page.locator('.lab[data-region="Shoulder"]')).toContainText(/^Shoulder(\d+) of \1 met\1 learnt/);
-  await expect(h1(page)).toHaveText(`${front.length} of ${core.length} core cards learnt`);
+  await expect(page.locator(".whole h2")).toHaveText(`${front.length} of ${core.length} core cards learnt`);
 });
 
 test("weak spots and flagged cards can be practised, and say so when there are none", async ({ page }) => {
@@ -301,3 +301,29 @@ for (const scheme of ["light", "dark"] as const)
       await matches();
     });
   });
+
+test("Progress says how much of the whole app is done, and what's been done is still counted after a reload", async ({ page }) => {
+  await open(page);
+  await go(page, "Progress");
+  await expect(h1(page)).toHaveText("0% of the whole app done");
+  await importOld(page, progressFile(cards, EVENING));
+  const all = Number(/(\d+)%/.exec((await h1(page).textContent())!)![1]);
+  expect(all).toBeGreaterThan(40);
+  expect(all).toBeLessThan(100);
+  const row = (name: string) => page.locator(".whole-app li").filter({ hasText: name });
+  await expect(row("Cards")).toContainText(`${cards.length} of ${cards.length} met, ${cards.length} learnt`);
+
+  // A condition counts once every part of it has been opened, and not before.
+  await row("Conditions").getByRole("button").click();
+  await page.locator(".cover").first().click();
+  for (const part of ["Tests", "Grade", "Treat"]) await page.getByRole("button", { name: part }).click();
+  await go(page, "Progress");
+  await expect(row("Conditions")).toContainText("0 of");
+  await row("Conditions").getByRole("button").click();
+  await page.locator(".cover").first().click();
+  await page.getByRole("button", { name: "Rehab" }).click();
+  await go(page, "Progress");
+  await expect(row("Conditions")).toContainText("1 of");
+  await page.reload();
+  await expect(row("Conditions")).toContainText("1 of");
+});

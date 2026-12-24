@@ -35,7 +35,8 @@ Keep this list true.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.
 - The 353 checked cards are enough before the course. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic (listed in `BACKLOG.md`). New cases matter more, because clinical reasoning matters most.
 - The pace is on purpose: meet every core card once by 9 January, even though fewer stick. Sessions stay at about 15 minutes.
-- Best times, finished cases (`played`) and mix-up history (`mixed`) are saved on the device but aren't in the progress file, whose format hasn't changed.
+- The figure for the whole app on Progress (`src/whole.ts`) counts every card, case, game set, mix-up and condition as worth the same. A card is half done when met and done when learnt, a mix-up once it's been shown side by side, and a condition once all its parts have been opened. Totals come from the content. Guides and Quiz me aren't counted, because they're about the same cards.
+- Best times, finished cases (`played`), mix-up history (`mixed`) and opened conditions (`read`) are saved on the device but aren't in the progress file, whose format hasn't changed.
 - Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
 - The page itself never scrolls. `#app` is the only thing that does, so use `box` and `scrollTop` from `src/shell.ts`, not `window`. Nothing should scroll by a few pixels: mark a picture `data-give="N"` and it gives up to N pixels of height if that makes the screen fit.
 - Android's strip below the tabs takes its colour from the manifest, so there are two (light and dark), picked in `src/theme.ts`. Their `theme_color` must match `--bar` in `src/style.css`.

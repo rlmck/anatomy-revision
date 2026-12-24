@@ -1,5 +1,9 @@
 import json from "../content/conditions.json";
 
+/** The parts of a condition's page. It counts as read once all of them have been opened. */
+export const TABS = ["Signs", "Tests", "Grade", "Treat", "Rehab"] as const;
+export type Tab = (typeof TABS)[number];
+
 /** Something a condition's page says. `src` names the pages it was checked against: scripts/check-content.mjs makes sure they exist. */
 export interface Fact {
   t: string;

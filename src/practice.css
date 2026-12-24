@@ -97,16 +97,16 @@
 .picker footer { display: grid; grid-template-columns: 1fr 1.7fr; gap: 10px; padding: 10px var(--side) calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
 .picker footer .btn { padding: 0 10px; }
 
-.which { margin-bottom: 26px; }
-.which legend { margin-bottom: 9px; font: 500 21px/1.2 var(--serif); }
-.which { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.which label { position: relative; }
-.which input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.which label > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 4px 16px; border: 2px solid transparent; border-radius: 16px; background: var(--tile, var(--paper)); font-size: 16px; font-weight: 600; }
-.which em { color: var(--soft); font-size: 15px; font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; }
-.which :checked + span { border-color: var(--accent); background: var(--tint, var(--paper)); }
-.which :checked + span em { color: inherit; }
-.which :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.which-cards { margin-bottom: 26px; }
+.which-cards legend { margin-bottom: 9px; font: 500 21px/1.2 var(--serif); }
+.which-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.which-cards label { position: relative; }
+.which-cards input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.which-cards label > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 4px 16px; border: 2px solid transparent; border-radius: 16px; background: var(--tile, var(--paper)); font-size: 16px; font-weight: 600; }
+.which-cards em { color: var(--soft); font-size: 15px; font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; }
+.which-cards :checked + span { border-color: var(--accent); background: var(--tint, var(--paper)); }
+.which-cards :checked + span em { color: inherit; }
+.which-cards :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- pages reached from here ---------- */
 .head { display: flex; align-items: center; gap: 12px; }
@@ -122,7 +122,7 @@
   .quarters .every { width: 100px; height: 100px; margin: -50px; font-size: 18px; }
 }
 @media (max-width: 340px) {
-  .picks, .which { grid-template-columns: minmax(0, 1fr); }
+  .picks, .which-cards { grid-template-columns: minmax(0, 1fr); }
   .subjects span { font-size: 11px; }
   .quarters b { font-size: 17.5px; }
   .quarters > [data-deck] > span { font-size: 14px; }
@@ -172,7 +172,7 @@
   .picks label:has(:checked):hover { border-color: var(--accent); }
   .picker { inset: 0; width: min(900px, 100vw - 80px); height: min(700px, 100vh - 80px); margin: auto; border-radius: 26px; }
   .picker .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .picker .which { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .picker .which-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .picker footer { grid-template-columns: 180px 260px; justify-content: end; }
 }
 @media (min-width: 900px) and (max-width: 1140px) {

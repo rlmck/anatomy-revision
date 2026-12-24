@@ -109,7 +109,7 @@ function Picker({ app, close, cards: which }: { app: App; close: () => void; car
       </header>
       <div class="body">
         {which && (
-          <fieldset class="which">
+          <fieldset class="which-cards">
             <legend>Which cards?</legend>
             {POOLS.map(([id, says]) => (
               <label key={id}>

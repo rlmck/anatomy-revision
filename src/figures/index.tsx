@@ -838,7 +838,59 @@ function Renew({ at }: { at?: number }) {
   );
 }
 
-const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, longbone: LongBone, renew: Renew, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+/** One action potential, as a trace of the voltage above the two gates in the membrane that cause it. */
+const STAGES = [
+  { card: "neuro:resting-membrane-potential", name: "Rest", d: "M58 146 H116", t: "Both gates are shut. The inside is negative." },
+  { card: "neuro:depolarisation", name: "Depolarisation", d: "M116 146 C132 145 138 137 143 126 L168 34 Q171 25 174 34", t: "Sodium gates open and sodium rushes in. The inside turns positive." },
+  { card: "neuro:repolarisation", name: "Repolarisation", d: "M174 34 L207 146", t: "Sodium stops coming in. Potassium gates open and potassium flows out." },
+  { card: "neuro:hyperpolarisation", name: "Hyperpolarisation", d: "M207 146 C213 170 232 169 250 158 C266 148 280 146 352 146", t: "Potassium gates are slow to shut, so the voltage dips below resting level." },
+] as const;
+function Impulse() {
+  const [k, setK] = useState(0);
+  const gates = [
+    { x: 118, name: "Sodium", kind: "sodium", open: k === 1 },
+    { x: 248, name: "Potassium", kind: "potassium", open: k >= 2 },
+  ];
+  return (
+    <>
+      <h2>One action potential</h2>
+      <svg viewBox="0 0 360 322" role="img" aria-label={`The voltage inside a nerve cell over time, above the gates in its membrane. ${STAGES[k]!.name}. ${STAGES[k]!.t}`}>
+        <path class="rule" d="M58 14 V180" />
+        <path class="lead" d="M58 65 H352" stroke-dasharray="2 5" />
+        <path class="lead" d="M58 126 H352" stroke-dasharray="2 5" />
+        <Words x={50} y={70} end>0</Words>
+        <Words x={50} y={151} end>−70</Words>
+        <Words x={50} y={24} end>mV</Words>
+        <Words x={352} y={119} end>Threshold</Words>
+        <g class="volts">
+          {STAGES.map((s, i) => (
+            <path key={s.card} class={on(i === k)} d={s.d} />
+          ))}
+        </g>
+        <path class="wall" d="M10 232 H350 V262 H10 Z" />
+        <Words x={12} y={222}>Outside</Words>
+        <Words x={12} y={282}>Inside</Words>
+        {gates.map((g) => (
+          <g key={g.name} class={`gate ${g.kind} ${g.open ? "open" : ""}`}>
+            <path class="mouth" d={`M${g.x - 9} 230 h18 v34 h-18 Z`} />
+            <path class="door left" d={`M${g.x - 20} 226 h20 v42 h-20 Z`} />
+            <path class="door right" d={`M${g.x} 226 h20 v42 h-20 Z`} />
+            {[0, 1, 2].map((i) => (
+              <circle key={i} cx={g.x + (g.open ? 0 : i * 15 - 15)} cy={g.kind === "sodium" ? 214 : 280} r="5" style={{ animationDelay: `${i * 0.4}s` }} />
+            ))}
+            <Words x={g.x} y={312} mid strong={g.open}>{g.name}</Words>
+          </g>
+        ))}
+      </svg>
+      <p class="says" aria-live="polite">
+        <b>{STAGES[k]!.name}.</b> {STAGES[k]!.t}
+      </p>
+      <Chips label="Stage" all={STAGES.map((s, i) => [String(i), s.name] as const)} value={String(k)} pick={(v) => setK(Number(v))} />
+    </>
+  );
+}
+
+const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, longbone: LongBone, renew: Renew, system: SystemTree, neuron: Neuron, impulse: Impulse, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {
   const [id, at] = name.split(":");

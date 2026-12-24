@@ -151,5 +151,8 @@
   {"a":"msk:osteoblast","b":"msk:osteoclast","clues":[["It makes new bone","It can end up walled in"],["It breaks down old bone","It's large, with many nuclei"]]},
   {"a":"msk:diaphysis","b":"msk:epiphysis","clues":[["It's the shaft","Its walls are thick compact bone"],["It's the rounded end","Cartilage covers its joint surface"]]},
   {"a":"msk:compact-bone","b":"msk:spongy-bone","clues":[["It's built from osteons","It forms the hard outer layer"],["It's a lattice of struts","It's also called trabecular"]]},
-  {"a":"msk:red-bone-marrow","b":"msk:yellow-bone-marrow","clues":[["It makes blood cells","It fills the skeleton at birth"],["It's mostly fat","It fills most of the shaft in adults"]]}
+  {"a":"msk:red-bone-marrow","b":"msk:yellow-bone-marrow","clues":[["It makes blood cells","It fills the skeleton at birth"],["It's mostly fat","It fills most of the shaft in adults"]]},
+  {"a":"neuro:repolarisation","b":"neuro:hyperpolarisation","clues":[["The voltage falls from its peak","It brings the inside back to negative"],["The voltage dips below its resting level","It happens because potassium channels are slow to close"]]},
+  {"a":"neuro:schwann-cell","b":"neuro:satellite-cell","clues":[["It makes myelin","It wraps part of an axon"],["It wraps the cell bodies in a ganglion","It doesn't make myelin"]]},
+  {"a":"neuro:axon-hillock","b":"neuro:axon-terminal","t":"The hillock is where a signal starts. The terminal is where it's handed on.","clues":[["Incoming signals are added up here","It joins the cell body"],["It releases neurotransmitter","It holds vesicles"]]}
 ]

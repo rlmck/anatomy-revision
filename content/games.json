@@ -701,6 +701,7 @@
         { "card": "neuro:resting-membrane-potential", "t": "The cell rests, negative inside" },
         { "card": "neuro:depolarisation", "t": "Sodium rushes in" },
         { "card": "neuro:repolarisation", "t": "Potassium flows out" },
+        { "card": "neuro:hyperpolarisation", "t": "The voltage dips below resting, then settles" },
         { "card": "neuro:neurotransmitter", "t": "The signal reaches the end of the axon, and calcium flows in" },
         { "card": "neuro:neurotransmitter", "t": "A chemical is released into the gap" },
         { "card": "neuro:neurotransmitter", "t": "Receptors on the next cell respond" }

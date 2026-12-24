@@ -433,5 +433,50 @@
     "points": ["It carries blood that's low in oxygen", "It runs from the right ventricle to the lungs", "It's still an artery, because it leads away from the heart"],
     "why": { "q": "Which vessels are the other way round?", "a": "The pulmonary veins. They bring blood rich in oxygen back to the left atrium." },
     "from": ["cardio:pulmonary-artery", "cardio:artery", "cardio:vein", "cardio:pulmonary-vein", "cardio:right-ventricle"]
+  },
+  {
+    "id": "viva:axon-structure",
+    "deck": "neuro",
+    "card": "neuro:axon",
+    "q": "Describe an axon, from its start to its far end.",
+    "points": ["It leaves the cell body at the axon hillock", "It's one long fibre, often wrapped in myelin", "The gaps in the myelin are the nodes of Ranvier", "It ends at axon terminals, which hold vesicles of neurotransmitter"],
+    "why": { "q": "Why does myelin have gaps?", "a": "The signal jumps from one gap to the next, so it travels faster than it would along a bare axon." },
+    "from": ["neuro:axon", "neuro:axon-hillock", "neuro:cell-body", "neuro:myelin", "neuro:node-of-ranvier", "neuro:axon-terminal"]
+  },
+  {
+    "id": "viva:action-potential",
+    "deck": "neuro",
+    "card": "neuro:action-potential",
+    "q": "How does a signal travel along an axon, and what happens in the membrane?",
+    "points": ["At rest, the inside is negative, at about −70 mV", "Depolarisation: at threshold, sodium channels open and sodium rushes in", "Repolarisation: sodium stops coming in, and potassium flows out", "Hyperpolarisation: it dips below resting level, then settles"],
+    "why": { "q": "How does it move faster in an axon with myelin?", "a": "It jumps from one node of Ranvier to the next. That's saltatory conduction." },
+    "from": ["neuro:action-potential", "neuro:resting-membrane-potential", "neuro:depolarisation", "neuro:repolarisation", "neuro:hyperpolarisation", "neuro:saltatory-conduction", "neuro:node-of-ranvier"]
+  },
+  {
+    "id": "viva:synapse",
+    "deck": "neuro",
+    "card": "neuro:synapse",
+    "q": "What happens at a synapse?",
+    "points": ["An action potential reaches the axon terminal, and calcium flows in", "Vesicles release neurotransmitter into the synaptic cleft", "It crosses the gap and acts on receptors on the next cell"],
+    "why": { "q": "Which side is presynaptic?", "a": "The axon terminal, because it comes before the gap. The cell with the receptors is postsynaptic." },
+    "from": ["neuro:synapse", "neuro:axon-terminal", "neuro:synaptic-cleft", "neuro:neurotransmitter"]
+  },
+  {
+    "id": "viva:nmj",
+    "deck": "neuro",
+    "card": "neuro:neuromuscular-junction",
+    "q": "What happens at a neuromuscular junction?",
+    "points": ["An action potential reaches the end of a motor neuron", "It releases acetylcholine into the gap", "Acetylcholine attaches to receptors on the muscle fibre, which contracts", "An enzyme breaks the acetylcholine down, so the signal is brief"],
+    "why": { "q": "Why does myasthenia gravis make muscles weak?", "a": "Antibodies usually attack the acetylcholine receptors, so the signal doesn't get through properly." },
+    "from": ["neuro:neuromuscular-junction", "neuro:acetylcholine", "neuro:axon-terminal", "neuro:synaptic-cleft"]
+  },
+  {
+    "id": "viva:neurotransmitter",
+    "deck": "neuro",
+    "card": "neuro:neurotransmitter",
+    "q": "What does a neurotransmitter do? Name some.",
+    "points": ["It carries a signal across a synapse, from one cell to the next", "Acetylcholine makes skeletal muscle contract", "Glutamate mostly makes the next cell more likely to fire, and GABA less likely", "Dopamine is another"],
+    "why": { "q": "Which cell helps clear up what's left over?", "a": "The astrocyte, a support cell in the brain and spinal cord." },
+    "from": ["neuro:neurotransmitter", "neuro:acetylcholine", "neuro:astrocyte"]
   }
 ]

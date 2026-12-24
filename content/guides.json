@@ -701,21 +701,22 @@
   ]
 },
 "cell": {
+  "figure": "impulse",
   "big": [
     {"t":"A nerve cell is a one-way wire: signals come in at the branches and leave down one long fibre.","from":["neuro:dendrite","neuro:axon"]},
     {"t":"The signal is an electrical impulse that either fires fully or not at all. At the end of the fibre it has to be handed on, to another nerve cell or to a muscle.","from":["neuro:action-potential","neuro:synapse","neuro:neuromuscular-junction"]}
   ],
   "groups": [
-    {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin","neuro:cell-body"],"cards":["neuro:neuron","neuro:dendrite","neuro:cell-body","neuro:axon","neuro:myelin","neuro:node-of-ranvier"]},
-    {"name":"The support cells","t":"Two make myelin: one in the peripheral nerves, one in the brain and cord. The third looks after the nerve cells round it.","from":["neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte"],"cards":["neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte"]},
-    {"name":"The signal","t":"Brief and all or nothing. The cell starts out negative inside, sodium rushes in, then potassium flows out and resets it.","from":["neuro:action-potential","neuro:resting-membrane-potential","neuro:depolarisation","neuro:repolarisation"],"cards":["neuro:resting-membrane-potential","neuro:action-potential","neuro:depolarisation","neuro:repolarisation"]},
-    {"name":"Handing it on","t":"A synapse passes the signal to the next cell. When that cell is a muscle fibre, it has its own name.","from":["neuro:synapse","neuro:neuromuscular-junction"],"cards":["neuro:synapse","neuro:neurotransmitter","neuro:neuromuscular-junction"]}
+    {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat. New signals start at the hillock and are handed on at the terminal.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin","neuro:cell-body","neuro:axon-hillock","neuro:axon-terminal"],"cards":["neuro:neuron","neuro:dendrite","neuro:cell-body","neuro:axon-hillock","neuro:axon","neuro:axon-terminal","neuro:myelin","neuro:node-of-ranvier"]},
+    {"name":"The support cells","t":"Two make myelin: one in the peripheral nerves, one in the brain and cord. The other two look after the nerve cells round them.","from":["neuro:glial-cell","neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte","neuro:satellite-cell"],"cards":["neuro:glial-cell","neuro:astrocyte","neuro:oligodendrocyte","neuro:schwann-cell","neuro:satellite-cell"]},
+    {"name":"The signal","t":"Brief and all or nothing. The cell starts out negative inside, sodium rushes in, then potassium flows out. It dips a little too low before it settles.","from":["neuro:action-potential","neuro:resting-membrane-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation"],"cards":["neuro:resting-membrane-potential","neuro:action-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation","neuro:saltatory-conduction"]},
+    {"name":"Handing it on","t":"A synapse passes the signal to the next cell, across a tiny gap. When that cell is a muscle fibre, the synapse has its own name and always uses the same chemical.","from":["neuro:synapse","neuro:neuromuscular-junction","neuro:synaptic-cleft","neuro:acetylcholine"],"cards":["neuro:synapse","neuro:synaptic-cleft","neuro:neurotransmitter","neuro:neuromuscular-junction","neuro:acetylcholine"]}
   ],
   "together": { "name": "Following one signal", "steps": [
     {"h":"It comes in","t":"Dendrites receive signals and pass them to the cell body.","from":["neuro:dendrite","neuro:neuron"],"fig":"neuron:0"},
-    {"h":"It fires","t":"Once threshold is reached, an action potential sets off along the axon.","from":["neuro:action-potential","neuro:axon"],"fig":"neuron:1"},
-    {"h":"It speeds along","t":"Myelin, a fatty coat, makes it travel faster. The signal jumps from gap to gap.","from":["neuro:myelin","neuro:node-of-ranvier"],"fig":"neuron:2"},
-    {"h":"It's handed on","t":"At a muscle, the axon releases acetylcholine, which triggers contraction.","from":["neuro:neuromuscular-junction"],"fig":"neuron:3"}
+    {"h":"It fires","t":"Signals are added up at the axon hillock. Once threshold is reached, an action potential sets off along the axon.","from":["neuro:axon-hillock","neuro:action-potential","neuro:axon"],"fig":"neuron:1"},
+    {"h":"It speeds along","t":"Myelin, a fatty coat, makes it travel faster. The signal jumps from gap to gap, which is saltatory conduction.","from":["neuro:myelin","neuro:node-of-ranvier","neuro:saltatory-conduction"],"fig":"neuron:2"},
+    {"h":"It's handed on","t":"At a muscle, the axon terminal releases acetylcholine, which triggers contraction.","from":["neuro:axon-terminal","neuro:neuromuscular-junction","neuro:acetylcholine"],"fig":"neuron:3"}
   ] },
   "physio": [
     {"h":"Multiple sclerosis","t":"Myelin is lost in the central nervous system.","from":["neuro:myelin"]},
@@ -728,7 +729,9 @@
     {"a":"neuro:synapse","b":"neuro:neuromuscular-junction","t":"A synapse is where a nerve cell passes its signal on. A neuromuscular junction is the synapse between a motor neuron and muscle."},
     {"a":"neuro:neuron","b":"neuro:axon","t":"The neuron is the whole cell. The axon is one part of it."},
     {"a":"neuro:schwann-cell","b":"neuro:oligodendrocyte","t":"Both make myelin. Schwann cells work in the peripheral nerves, oligodendrocytes in the brain and spinal cord."},
-    {"a":"neuro:depolarisation","b":"neuro:repolarisation","t":"First sodium rushes in and the cell fires. Then potassium flows out and resets it."}
+    {"a":"neuro:depolarisation","b":"neuro:repolarisation","t":"First sodium rushes in and the cell fires. Then potassium flows out and resets it."},
+    {"a":"neuro:repolarisation","b":"neuro:hyperpolarisation","t":"Repolarisation is the fall back to negative. Hyperpolarisation is the small dip below resting level that follows."},
+    {"a":"neuro:schwann-cell","b":"neuro:satellite-cell","t":"Both are in the peripheral nervous system. Schwann cells wrap the axon, satellite cells wrap the cell body."}
   ]
 },
 "brain": {

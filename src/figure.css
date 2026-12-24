@@ -85,6 +85,15 @@
 .sheath path { fill: none; stroke: #ecd487; stroke-width: 22; } .ganglion { fill: #ecd487; }
 :root[data-theme="dark"] .cord .white { fill: #e9dfc2; } :root[data-theme="dark"] .sheath path { stroke: #7d6a2c; } :root[data-theme="dark"] .ganglion { fill: #7d6a2c; }
 
+/* one action potential, and the gates that make it */
+.impulse .volts path { fill: none; stroke: var(--edge); stroke-width: 3; stroke-linecap: round; } .impulse .volts .off { opacity: 1; } .impulse .volts .on { stroke: var(--accent); stroke-width: 6; }
+.impulse .wall { fill: #e6b92f; opacity: 0.55; } .impulse .mouth { fill: var(--paper); }
+.impulse .sodium circle, .impulse .sodium .door { fill: var(--sway); } .impulse .potassium circle, .impulse .potassium .door { fill: var(--sense); }
+.impulse .door { transition: transform 0.35s; } .impulse .open .left { transform: translateX(-9px); } .impulse .open .right { transform: translateX(9px); }
+.impulse .open circle { animation: ion-in 1.2s linear infinite; } .impulse .potassium.open circle { animation-name: ion-out; }
+@keyframes ion-in { from { transform: none; } to { transform: translateY(66px); } }
+@keyframes ion-out { from { transform: none; } to { transform: translateY(-66px); } }
+
 /* damage to one of the two motor neurons */
 .lesion .brain, .lesion .column { fill: var(--pinkish); opacity: 0.4; } .lesion .split { fill: none; stroke: var(--soft); stroke-width: 2; }
 .lesion .column { fill: var(--clay); }

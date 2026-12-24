@@ -28,6 +28,7 @@ function clean(raw: unknown, now: number): Rec | null {
     last: Math.min(r.last, now),
     ...(number(r.at, 1) ? { at: Math.min(r.at!, now) } : {}),
     ...(r.nudged === true ? { nudged: true } : {}),
+    ...(r.slipped === true ? { slipped: true } : {}),
   };
 }
 
@@ -53,7 +54,7 @@ export function readProgress(text: string, now: number): Read {
 
 /**
  * The incoming records that should replace what's here. The latest full answer wins. When both devices share that one,
- * the latest right quiz answer decides, since a guess shouldn't outrank a real recall.
+ * the latest answer in a quiz or a game decides, since a guess shouldn't outrank a real recall.
  */
 export function newer(current: ReadonlyMap<string, Rec>, incoming: readonly Rec[]): Rec[] {
   return incoming.filter((r) => {

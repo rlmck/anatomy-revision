@@ -32,12 +32,6 @@ export function refreshAtlas() {
     // No storage, so nothing to refresh.
   }
 }
-export async function atlasStored() {
-  if (!("caches" in window)) return false;
-  const cache = await caches.open(CACHE);
-  const have = new Set((await cache.keys()).map((r) => r.url));
-  return packs.every((p) => have.has(new URL(packUrl(p), location.href).href));
-}
 /** Whether the 3D body has been opened on this device before. */
 export const hasAsked = () => {
   try {

@@ -29,7 +29,7 @@
       "say": "{b} is {a}.",
       "pairs": [
         { "card": "found:flexion", "a": "flexion", "b": "bending the elbow", "also": ["bending the trunk to the side", "bringing the foot up towards the shin", "pointing the foot down", "touching thumb to fingertip"] },
-        { "card": "found:extension", "a": "extension", "b": "straightening the knee", "also": ["pointing the foot down"] },
+        { "card": "found:extension", "a": "extension", "b": "straightening the knee", "also": ["pointing the foot down", "bringing the foot up towards the shin"] },
         { "card": "found:abduction", "a": "abduction", "b": "lifting the arm out to the side" },
         { "card": "found:dorsiflexion", "a": "dorsiflexion", "b": "bringing the foot up towards the shin" },
         { "card": "found:plantarflexion", "a": "plantarflexion", "b": "pointing the foot down" },
@@ -132,8 +132,8 @@
         { "card": "neuro:temporal-lobe", "a": "temporal lobe", "b": "makes sense of sound", "also": ["makes sense of what you see"] },
         { "card": "neuro:occipital-lobe", "a": "occipital lobe", "b": "makes sense of what you see" },
         { "card": "neuro:cerebellum", "a": "cerebellum", "b": "coordinates movement and balance", "also": ["plans movement", "makes sense of touch and body position"] },
-        { "card": "neuro:thalamus", "a": "thalamus", "b": "passes sensory signals to the cortex" },
-        { "card": "neuro:medulla-oblongata", "a": "medulla", "b": "controls breathing and heart rate", "also": ["passes sensory signals to the cortex"] },
+        { "card": "neuro:thalamus", "a": "thalamus", "b": "relays almost every sense, but not smell" },
+        { "card": "neuro:medulla-oblongata", "a": "medulla", "b": "controls breathing and heart rate" },
         { "card": "neuro:cerebrospinal-fluid", "a": "cerebrospinal fluid", "b": "cushions the brain and spinal cord" },
         { "card": "neuro:spinal-cord", "a": "spinal cord", "b": "ends at about L1 to L2" }
       ]
@@ -634,7 +634,7 @@
       "ask": "In anatomical position, start at the midline and work out",
       "steps": [
         { "card": "msk:sternum", "t": "Sternum", "pic": "msk:sternum" },
-        { "card": "msk:scapula", "t": "Medial border of the scapula", "pic": "msk:scapula" },
+        { "card": "msk:scapula", "t": "Edge of the scapula the rhomboids attach to", "pic": "msk:scapula" },
         { "card": "msk:glenoid-fossa", "t": "Glenoid fossa", "pic": "msk:glenoid-fossa" },
         { "card": "msk:greater-tubercle", "t": "Greater tubercle", "pic": "msk:greater-tubercle" },
         { "card": "msk:deltoid", "t": "Outer edge of deltoid", "pic": "msk:deltoid" }

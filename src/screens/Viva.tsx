@@ -57,11 +57,15 @@ export function VivaScreen({ app, step }: { app: App; step: Step }) {
   const [why, setWhy] = useState(app.cameBack);
   const [said, setSaid] = useState<number[]>([]);
   const heading = useFocus<HTMLHeadingElement>("viva");
-  // The button that showed it has gone, so focus goes to what it showed.
+  // The button that showed each of them has gone, so focus goes to what it showed.
   const because = useRef<HTMLParagraphElement>(null);
   useLayoutEffect(() => {
     if (why && !app.cameBack) because.current?.focus();
   }, [why]);
+  const answer = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (lifted && !app.cameBack) answer.current?.focus({ preventScroll: true });
+  }, [lifted]);
   const lift = () => {
     if (solo && lifted) return setWhy(true);
     setLifted(!lifted);
@@ -89,7 +93,7 @@ export function VivaScreen({ app, step }: { app: App; step: Step }) {
               </button>
             )}
             {facing && !solo && <p class="again">{v.q}</p>}
-            <h2>{solo ? "Tick what you said" : "Listen for"}</h2>
+            <h2 ref={answer} tabIndex={-1}>{solo ? "Tick what you said" : "Listen for"}</h2>
             <ul class="points">
               {v.points.map((p, i) => (
                 <li key={p}>

@@ -80,9 +80,22 @@ it("doesn't bring the same facts back in another game the next evening", () => {
   }
 });
 
+it("chooses cases and games about cards that have been met", () => {
+  for (const c of cases.slice(0, 6)) expect(nextCase(met(cardsIn(c)), {})).toSatisfy((id: string) => cardsIn(cases.find((x) => x.id === id)!).every((x) => cardsIn(c).includes(x)));
+  for (const s of sorts.slice(0, 6)) {
+    const { set } = nextGame(met(cardsIn(s)), {}, random(), "sort");
+    const known = (id: string) => new Set(cardsIn(sorts.find((x) => x.id === id)!).filter((x) => cardsIn(s).includes(x))).size;
+    expect(known(set)).toBeGreaterThan(0);
+  }
+});
+
 it("asks aloud about cards met on another day before anything else", () => {
   const v = vivas[2]!;
   expect(dealViva(vivas, met([v.card]), "2026-12-23", random())[0]!.card).toBe(v.card);
+  // One answered today waits until last.
+  const some = vivas.slice(0, 7);
+  const today = new Map([[v.card, review(undefined, v.card, true, T)]]);
+  for (let seed = 1; seed < 20; seed++) expect(dealViva(some, today, "2026-12-23", random(seed)).map((x) => x.card)).not.toContain(v.card);
   expect(new Set(dealViva(vivas, new Map(), "2026-12-23", random())).size).toBe(Math.min(6, vivas.length));
 });
 
@@ -90,7 +103,10 @@ it("brings a slip in a game back tomorrow without undoing what was learnt", () =
   const rec = { ...review(undefined, "x", true, T - 20 * DAY), due: T + 12 * DAY, learnt: true } as Rec;
   const after = slip(rec, T);
   expect(after.due).toBe(T + DAY);
-  expect({ ...after, due: 0, wrong: 0, at: 0 }).toEqual({ ...rec, due: 0, wrong: 0, at: 0 });
+  expect({ ...after, due: 0, wrong: 0, at: 0 }).toEqual({ ...rec, due: 0, wrong: 0, at: 0, slipped: true });
+  // One that was due already stays due.
+  expect(slip({ ...rec, due: T - DAY }, T).due).toBe(T - DAY);
+  expect(quizRight(after, T + 1)).not.toHaveProperty("slipped");
   expect(quizRight(rec, T).due).toBeGreaterThanOrEqual(rec.due);
 });
 

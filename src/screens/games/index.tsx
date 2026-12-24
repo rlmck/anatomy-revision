@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { App } from "../../app";
 import { clock } from "../../clock";
 import { useFocus, useKeys } from "../../hooks";
@@ -20,7 +20,7 @@ export interface GameProps<S extends GameSet> {
 
 export function GameScreen({ app, step }: { app: App; step: Step }) {
   const set = setOf<GameSet>(step.set)!;
-  const props = { app, step, finish: (...args: Parameters<GameProps<Pairs>["finish"]>) => app.finishGame(...args) };
+  const props = { app, step, finish: (...args: Parameters<GameProps<Pairs>["finish"]>) => app.finishGame(step, ...args) };
   if (step.game === "match") return <Match {...props} set={set as Pairs} />;
   if (step.game === "blitz") return <Blitz {...props} set={set as Pairs} />;
   if (step.game === "sort") return <SortIt {...props} set={set as Sort} />;
@@ -114,15 +114,21 @@ function EndButtons({ app, step }: { app: App; step: Step }) {
   const next = () => app.next();
   const alone = app.screen === "round";
   const again = () => app.playGame(step.game!);
+  // A Blitz ends between two quick taps, and these buttons land where True and False were. The keys are different ones.
+  const [ready, setReady] = useState(step.game !== "blitz");
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 700);
+    return () => clearTimeout(t);
+  }, []);
   useKeys({ Enter: next, " ": next, m: alone ? again : undefined });
   return (
     <footer>
       {alone && (
-        <button type="button" class="btn" onClick={again}>
+        <button type="button" class="btn" disabled={!ready} onClick={again}>
           Another round<kbd>M</kbd>
         </button>
       )}
-      <button type="button" class={`btn ${alone ? "quiet" : ""}`} onClick={next}>
+      <button type="button" class={`btn ${alone ? "quiet" : ""}`} disabled={!ready} onClick={next}>
         {alone ? "Back to games" : app.run!.pos + 1 === app.run!.steps.length ? "Finish" : "Next"}
         <kbd>Enter</kbd>
       </button>

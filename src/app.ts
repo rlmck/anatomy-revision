@@ -1,7 +1,8 @@
+import { flushSync } from "preact/compat";
 import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
 import { conditionById, type Tab } from "./conditions";
-import { DAY, dayKey } from "./dates";
+import { DAY, dayKey, HOUR } from "./dates";
 import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
 import { choosePairs, MIX, type MixedMap, mixedUp, mixSteps, mixWorks } from "./mixups";
@@ -9,7 +10,7 @@ import { type Level, levelOf } from "./progress";
 import { partKey, type Whole, wholeApp } from "./whole";
 import { type Case, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setOf, type Viva, vivas } from "./play";
 import { isLearnt, quizFirst, quizRight, type Rec, review, slip } from "./schedule";
-import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, type Mark, type Mode, type Score, type Session, type Step } from "./session";
+import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, labelSlots, type Mark, type Mode, type Score, type Session, type Step } from "./session";
 import type { Change, Store } from "./store";
 import { keepAtlas } from "./offline";
 import { change as animate } from "./motion";
@@ -20,7 +21,7 @@ import { exportText, newer, readProgress } from "./transfer";
 const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva"] as const;
 export type Screen = (typeof SCREENS)[number];
 
-export type ImportResult = { brought: number; kept: number } | "newer" | null;
+export type ImportResult = { brought: number; kept: number; flagged: number } | "newer" | null;
 
 /** Everything an answer changed, as it was before it. */
 interface Undo {
@@ -36,7 +37,19 @@ interface Undo {
 /** "Another 10 minutes" doesn't bring back a case done within this long. */
 const STALE = 6 * DAY;
 
+/** A session left on a question this long, into another day, is over. */
+const AWAY = 3 * HOUR;
+
 const stepOf = (s: Session | null): Step | null => (s && !s.finished ? (s.steps[s.pos] ?? null) : null);
+
+/** Part of an address in plain letters. One that's been cut short or mistyped is left as it is. */
+const decoded = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
 
 /** The whole app state in one place. Screens read it and call its methods; it saves and tells them to redraw. */
 export class App {
@@ -58,8 +71,8 @@ export class App {
   args: string[] = [];
   searching = false;
   saveFailed = false;
-  /** Goes up when an answer is taken back, so its question is drawn afresh. */
-  undone = 0;
+  /** Goes up when an answer is taken back or a round begins, so the question is drawn afresh even if it's the same one. */
+  drawn = 0;
   /** True until the question that came back is answered. */
   private returned: Session | null = null;
   get cameBack() {
@@ -74,22 +87,54 @@ export class App {
   ) {}
 
   async start() {
-    const saved = await this.store.load();
+    this.take(await this.store.load());
+    this.filter = this.practice?.filter ?? EVERYTHING;
+    this.saveFailed = !this.store.saves;
+    this.store.onOther(() => void this.catchUp());
+    addEventListener("hashchange", () => {
+      if (this.screen === "atlas" && location.hash.startsWith("#/atlas")) return this.follow();
+      animate(() => this.follow(), null, "back", () => scrollTop((history.state as { y?: number } | null)?.y));
+    });
+    // Left open overnight, the page would otherwise still show yesterday.
+    let left = this.now();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") left = this.now();
+      else if (this.screen === "session" && !this.inProgress && this.now() - left > AWAY) this.go("today", { replace: true });
+      else this.changed();
+    });
+    this.follow();
+  }
+
+  private take(saved: Awaited<ReturnType<Store["load"]>>) {
     this.records = saved.records;
     this.flags = saved.flags;
     this.session = this.usable(saved.session);
     this.practice = this.usable(saved.practice);
-    this.filter = this.practice?.filter ?? EVERYTHING;
     this.mode = saved.mode;
     this.played = saved.played;
     this.mixed = saved.mixed ?? this.alreadyMixed();
     this.read = saved.read;
-    this.saveFailed = !this.store.saves;
-    addEventListener("hashchange", () => (this.screen === "atlas" && location.hash.startsWith("#/atlas") ? this.follow() : animate(() => (this.follow(), scrollTop((history.state as { y?: number } | null)?.y)), null, "back")));
-    // Left open overnight, the page would otherwise still show yesterday.
-    document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && this.changed());
-    this.follow();
   }
+
+  /** Another window has saved something. Without reading it in, the next answer here would write over it. */
+  private async catchUp() {
+    try {
+      // Anything answered here while that was being read has been saved since, so it's read again.
+      for (let saves = -1; saves !== this.saves; ) {
+        saves = this.saves;
+        const saved = await this.store.load();
+        if (saves === this.saves) this.take(saved);
+      }
+    } catch (e) {
+      return console.warn("Couldn't read what another window saved", e);
+    }
+    this.undo = null;
+    // Its question may have been answered over there.
+    if (["session", "done", "round", "results"].includes(this.screen)) this.follow();
+    else this.changed();
+  }
+  /** How many times this window has saved. */
+  private saves = 0;
 
   subscribe(fn: () => void) {
     this.listeners.add(fn);
@@ -97,10 +142,16 @@ export class App {
   }
 
   private changed() {
+    // A finish screen belongs to its day.
+    if (this.screen === "done" && !this.finishedToday) {
+      this.screen = "today";
+      history.replaceState(null, "", "#/");
+    }
     for (const fn of this.listeners) fn();
   }
 
   private save(change: Change) {
+    this.saves++;
     this.store.save(change).catch((e) => {
       console.error(e);
       this.saveFailed = true;
@@ -117,7 +168,12 @@ export class App {
 
   /** A saved session is only good if every card, case and game in it is still in the app. */
   private usable(s: Session | null): Session | null {
-    return s && Array.isArray(s.steps) && s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene)) && (!x.set || !!setOf(x.set)) && (!x.pair || mixWorks(x))) ? s : null;
+    if (!s || !Array.isArray(s.steps) || !s.steps.every((x) => (!x.id || cardById.has(x.id)) && (!x.scene || !!targetOf(x.id, x.scene)) && (!x.set || !!setOf(x.set)) && (!x.pair || mixWorks(x)))) return null;
+    // A case half done may have been given more steps since, or fewer.
+    const now = stepOf(s);
+    if (now?.kind !== "case" || !now.set) return s;
+    const [at, all] = [now.at ?? 0, setOf<Case>(now.set)!.steps.length];
+    return (now.picked ? at === all : at < all) ? s : null;
   }
 
   /** On the first visit with Mix-ups, the last session and round say what's been mixed up so far. */
@@ -127,7 +183,7 @@ export class App {
   }
 
   private follow() {
-    const [name, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    const [name, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decoded);
     let screen = SCREENS.find((s) => s === name) ?? "today";
     if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
     if (screen === "condition" && !conditionById.has(args[0] ?? "")) screen = "conditions";
@@ -163,7 +219,8 @@ export class App {
 
   search(on: boolean) {
     this.searching = on;
-    this.changed();
+    // Drawn at once, or the first letters of a quick typist would be taken for the page's own shortcuts.
+    flushSync(() => this.changed());
   }
 
   /** Once the atlas has been opened, the rest of it is fetched in the background so that all of it works offline. */
@@ -203,8 +260,8 @@ export class App {
   }
 
   /** Puts back the changed session or round, and says what to save. */
-  private put(s: Session): Change {
-    if (this.run === this.practice) return { practice: (this.practice = s) };
+  private put(s: Session, run = this.run): Change {
+    if (run === this.practice) return { practice: (this.practice = s) };
     return { session: (this.session = s) };
   }
 
@@ -232,7 +289,7 @@ export class App {
     this.mixed = mixed;
     this[of] = run;
     this.undo = null;
-    this.undone++;
+    this.drawn++;
     this.returned = run;
     this.save({ records: back, gone, played, mixed, [of]: run });
     if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
@@ -275,7 +332,7 @@ export class App {
     this.mode = mode;
     const s = this.inProgress;
     this.undo = null;
-    if (s) this.session = this.ready(changeMode(s, mode, cards));
+    if (s) this.session = this.ready(changeMode(s, mode, cards, Math.random, labelSlots(cards.filter((c) => this.records.has(c.id)))));
     this.save({ mode, ...(s && { session: this.session! }) });
     this.changed();
   }
@@ -327,8 +384,7 @@ export class App {
     return this.ready({ ...s, pos, finished: pos >= s.steps.length });
   }
 
-  private answered(step: Partial<Step>): Session {
-    const s = this.run!;
+  private answered(step: Partial<Step>, s = this.run!): Session {
     return { ...s, steps: s.steps.map((x, i) => (i === s.pos ? { ...x, ...step } : x)) };
   }
 
@@ -413,18 +469,23 @@ export class App {
     return { played: this.played };
   }
 
-  /** The end of a game. Says whether it was the best yet. */
-  finishGame(score: Omit<Score, "best">, marks: Mark[], mixed: [string, string][] = []) {
-    const step = this.current;
-    if (step?.kind !== "game" || step.picked) return;
+  /**
+   * The end of a game. Says whether it was the best yet. A game ends a moment after its last move, and the learner may
+   * have left by then, so the result goes to the run the game was in and not to whatever is showing.
+   */
+  finishGame(step: Step, score: Omit<Score, "best">, marks: Mark[], mixed: [string, string][] = []) {
+    const runs = [this.run, this.practice, this.session];
+    const run = runs.find((r) => stepOf(r) === step) ?? runs.find((r) => stepOf(r)?.game === step.game && stepOf(r)?.set === step.set);
+    if (!run || stepOf(run)!.kind !== "game" || stepOf(run)!.picked) return;
     this.undo = null;
     const key = gameKey(step.game!, step.set!);
     const was = this.played[key]?.best;
-    const now = step.game === "match" ? score.seconds : score.right;
+    // Without the clock there's no time to beat, and a Blitz is as long as it takes.
+    const now = step.game === "match" ? score.seconds : score.calm ? undefined : score.right;
     const better = now !== undefined && (was === undefined || (step.game === "match" ? now < was : now > was));
     const records = this.marked(marks, slip);
     // The first go is a mark to beat, not a record.
-    const put = this.put(this.answered({ picked: "done", marks, score: { ...score, ...(better && was !== undefined && { best: true }) } }));
+    const put = this.put(this.answered({ picked: "done", marks, score: { ...score, ...(better && was !== undefined && { best: true }) } }, run), run);
     this.save({ records, ...this.confused(mixed), ...this.done(key, better ? now : was), ...put });
     this.changed();
   }
@@ -469,6 +530,7 @@ export class App {
 
   private practiseStep(step: Partial<Step>, about: string) {
     this.undo = null;
+    this.drawn++;
     this.practice = { day: this.today, more: false, mode: "mixed", about, filter: this.filter, steps: [{ kind: "case", id: "", side: "term", ...step }], pos: 0, finished: false };
     this.save({ practice: this.practice });
     this.go("round", { replace: this.screen === "round" });
@@ -476,7 +538,7 @@ export class App {
   playCase(set = nextCase(this.records, this.played, this.current?.set)) {
     this.practiseStep({ kind: "case", set }, setOf<Case>(set)!.title);
   }
-  playGame(game: GameName, set = nextGame(this.records, this.played, Math.random, game).set) {
+  playGame(game: GameName, set = nextGame(this.records, this.played, Math.random, game, this.screen === "round" ? this.current?.set : undefined).set) {
     this.practiseStep({ kind: "game", game, set }, `${GAMES[game].name}: ${setOf<GameSet>(set)!.name}`);
   }
   /** Spoken questions, on one subject or on everything, asked by someone else or answered alone. */
@@ -565,17 +627,22 @@ export class App {
     const records = newer(this.records, found.records);
     for (const r of records) this.records.set(r.id, r);
     this.undo = null;
-    this.flags = [...new Set([...this.flags, ...found.flags])];
-    this.save({ records, flags: this.flags });
+    const flags = [...new Set([...this.flags, ...found.flags])];
+    // Cards this version doesn't have are kept, in case a later one does, but there's nothing to show for them.
+    const here = (list: readonly { id: string }[]) => list.filter((r) => cardById.has(r.id)).length;
+    const flagged = here(flags.map((id) => ({ id }))) - here(this.flags.map((id) => ({ id })));
+    this.flags = flags;
+    this.save({ records, flags });
     this.changed();
-    return { brought: records.length, kept: found.records.length - records.length };
+    return { brought: here(records), kept: here(found.records) - here(records), flagged };
   }
 }
 
 /** "Knee", "Shoulder and hip", "Neuro", "Weak spots in cardiorespiratory". */
 export function describe(f: Filter): string {
   const names = f.topics.map((t) => topicById.get(t)?.name ?? t);
-  const region = PLACES.find((r) => r.topics.length === names.length && r.topics.every((t) => f.topics.includes(t)));
+  // One topic goes by its own name, which says more than the part of the body it's in.
+  const region = names.length > 1 && PLACES.find((r) => r.topics.length === names.length && r.topics.every((t) => f.topics.includes(t)));
   const where = region ? region.name : names.length > 2 ? `${names.length} topics` : names.length ? names.join(" and ") : (decks[f.deck] ?? "");
   const what = { all: "", weak: "Weak spots", flagged: "Flagged cards" }[f.pool];
   return what && where ? `${what}: ${where}` : what || where || "Everything";

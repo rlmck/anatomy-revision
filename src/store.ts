@@ -53,7 +53,11 @@ export const MIGRATIONS: Upgrade[] = [
 ];
 
 export class Store {
-  private constructor(private readonly db: Db | null) {}
+  private constructor(
+    private readonly db: Db | null,
+    /** Other windows of the app on this device. Each keeps its own copy of everything, so they tell each other when it changes. */
+    private others: BroadcastChannel | null = null,
+  ) {}
 
   /** Falls back to memory if the browser won't store anything, so a session can still be done. */
   static async open(name = "anatomy-revision", migrations = MIGRATIONS): Promise<Store> {
@@ -65,7 +69,7 @@ export class Store {
         // Another tab has a newer version of the app: let go, so it isn't left waiting.
         blocking: (_from, _to, e) => (e.target as IDBDatabase).close(),
       });
-      return new Store(db);
+      return new Store(db, "BroadcastChannel" in globalThis ? new BroadcastChannel(name) : null);
     } catch (e) {
       console.warn("Progress can't be saved in this browser", e);
       return new Store(null);
@@ -78,6 +82,13 @@ export class Store {
 
   close() {
     this.db?.close();
+    this.others?.close();
+    this.others = null;
+  }
+
+  /** Calls `fn` whenever another window has saved something. */
+  onOther(fn: () => void) {
+    this.others?.addEventListener("message", fn);
   }
 
   async load(): Promise<Saved> {
@@ -106,5 +117,6 @@ export class Store {
     // Without this the browser commits only after hearing back from the page, and closing the app first loses the answer.
     tx.commit();
     await tx.done;
+    this.others?.postMessage("saved");
   }
 }

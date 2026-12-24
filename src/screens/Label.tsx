@@ -6,7 +6,8 @@ import { useFocus, useKeys } from "../hooks";
 import { Cross, Tick } from "../icons";
 import { SCENES } from "../label";
 import type { Step } from "../session";
-import { FlagButton, lower } from "./Session";
+import { lower } from "../words";
+import { FlagButton } from "./Session";
 import { NumbersButton, Spot, useSpots } from "./Spot";
 
 export const nameOf = (id: string) => cardById.get(id)?.term ?? structureById.get(id)?.name ?? "";

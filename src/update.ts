@@ -1,3 +1,4 @@
+import { HOUR } from "./dates";
 import { refreshAtlas } from "./offline";
 
 /** "ready" once every file is stored and the app works with the network off. */
@@ -55,7 +56,8 @@ async function unlessInSession(go: () => Promise<void>) {
 
 /** Switches to the new version. Every answer was saved as it was given, so nothing is lost. */
 export async function refresh() {
-  if (update === "refreshing") return;
+  if (update === "refreshing" || asked) return;
+  asked = true;
   const ran = await unlessInSession(() => {
     setUpdate("refreshing");
     reg?.waiting?.postMessage({ type: "SKIP_WAITING" });
@@ -63,8 +65,11 @@ export async function refresh() {
     setTimeout(() => location.reload(), 5000);
     return new Promise<void>(() => {});
   });
+  asked = false;
   if (!ran) setUpdate("busy");
 }
+/** True from the tap until it's known whether another window is in a session, so that a second tap isn't taken for one. */
+let asked = false;
 
 /**
  * Called before anything is drawn. If a new version is already stored, the app opens straight into it. Without this, an app
@@ -91,6 +96,8 @@ export async function openNewest() {
   }
 }
 
+let wait = 30_000;
+
 /** Shows the message once a new version is stored. Called for every new version, so a failed download doesn't hide the next one. */
 function watch(sw: ServiceWorker | null) {
   if (!sw) return;
@@ -102,7 +109,13 @@ function watch(sw: ServiceWorker | null) {
       else void lookForUpdate(); // the first visit, which has only just stored this version
     }
     // Files already fetched are kept, so the next look carries on from there.
-    else if (sw.state === "redundant" && !reg?.installing && !reg?.waiting) setCheck("failed");
+    else if (sw.state === "redundant" && !reg?.installing) {
+      setCheck(reg?.waiting ? "none" : "failed");
+      // Until the first version is stored nothing works offline, so that one is tried again without being asked.
+      // Less and less often, because a phone with no room left would fetch the files again every time.
+      if (offline !== "ready") setTimeout(() => void look().catch(() => {}), wait);
+      wait = Math.min(wait * 4, HOUR);
+    }
   });
 }
 
@@ -122,7 +135,22 @@ export async function lookForUpdate() {
   }
 }
 
-const HOUR = 3_600_000;
+/** Takes note of the stored version, which is a new one if the first was never stored in full. */
+function follow(r: ServiceWorkerRegistration) {
+  if (reg === r) return;
+  reg = r;
+  r.addEventListener("updatefound", () => watch(r.installing));
+  watch(r.installing);
+  if (r.waiting && navigator.serviceWorker.controller) setUpdate("waiting");
+}
+
+/** Registering again does nothing if there's a stored version, and starts afresh if a first visit was cut short and there's none. */
+async function look() {
+  if (!navigator.onLine) return;
+  follow(await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL, updateViaCache: "none" }));
+  await lookForUpdate();
+}
+
 /**
  * Fetches new versions in the background. One is switched on by a tap, when the app is opened, or on coming back to it.
  * `canSwitch` says whether the screen has nothing on it that a reload would lose.
@@ -131,29 +159,26 @@ export function keepUpdated(canSwitch: () => boolean) {
   if (!("serviceWorker" in navigator)) return;
   if (import.meta.env.DEV) return set("unavailable");
   const sw = navigator.serviceWorker;
-  // Nothing to reload for on a first visit, when no version was in charge before.
-  if (sw.controller) sw.addEventListener("controllerchange", () => location.reload(), { once: true });
-  const look = () => {
-    if (navigator.onLine) void lookForUpdate();
-  };
-  sw.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL, updateViaCache: "none" }).then(
-    (r) => {
-      reg = r;
-      r.addEventListener("updatefound", () => watch(r.installing));
-      watch(r.installing);
-      if (r.waiting && sw.controller) setUpdate("waiting");
-      look();
-      // A phone app can stay open for days, and a laptop window can stay in front for hours.
-      setInterval(look, HOUR);
-      addEventListener("online", look);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState !== "visible") return;
-        if (r.waiting && update !== "none" && canSwitch()) void refresh();
-        else look();
-      });
-    },
-    () => set("unavailable"),
-  );
+  // Nothing to reload for on a first visit, when the version that takes charge is the one already showing.
+  let first = !sw.controller;
+  sw.addEventListener("controllerchange", () => {
+    if (!first) location.reload();
+    first = false;
+  });
+  const again = () => void look().catch((e) => console.warn("Couldn't look for a newer version", e));
+  void sw.getRegistration().then((r) => {
+    // Known from the start, so that a version already waiting is offered even with no signal.
+    if (r) follow(r);
+    return look();
+  }).catch(() => offline !== "ready" && set("unavailable"));
+  // A phone app can stay open for days, and a laptop window can stay in front for hours.
+  setInterval(again, HOUR);
+  addEventListener("online", again);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (reg?.waiting && update !== "none" && canSwitch()) void refresh();
+    else again();
+  });
   refreshAtlas();
   void sw.ready.then(() => set("ready"));
 }

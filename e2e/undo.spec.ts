@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, DAY, decide, EVENING, importOld, open, position, presser, progressFile, stored, test } from "./helpers";
+import { answer, cards, DAY, decide, EVENING, importOld, open, position, presser, progressFile, stored, tap, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const byId = (list: { id: string }[]) => [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -14,7 +14,7 @@ for (const how of ["touch", "keyboard"] as const)
   test(`a slip on a flashcard is taken back by ${how}, for a new card and an old one`, async ({ page, hasTouch }) => {
     await open(page);
     const press = presser(page, how, !!hasTouch);
-    const back = () => (how === "keyboard" ? page.keyboard.press("z") : hasTouch ? undo(page).tap() : undo(page).click());
+    const back = () => (how === "keyboard" ? page.keyboard.press("z") : tap(undo(page), hasTouch));
     await importOld(page, progressFile(cards.filter((c) => c.topic === "knee").slice(0, 2), EVENING - 80 * DAY));
     await page.getByRole("link", { name: "Today" }).click();
     await page.getByRole("button", { name: /^Start today/ }).click();

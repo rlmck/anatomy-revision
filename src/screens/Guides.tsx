@@ -6,7 +6,7 @@ import { Figure } from "../figures";
 import { type GuideText, guides } from "../guides";
 import { useFocus, useKeys } from "../hooks";
 import { AtlasIcon, Back } from "../icons";
-import { canLabel, SCENES } from "../label";
+import { canLabel } from "../label";
 import { change } from "../motion";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
@@ -15,7 +15,7 @@ import { strengths } from "../progress";
 import { CardSheet, Level } from "./CardSheet";
 import { ConditionLinks } from "./Conditions";
 import { Page } from "./Root";
-import { lower } from "./Session";
+import { lower } from "../words";
 
 const inTopic = (id: string) => cards.filter((c) => c.topic === id);
 const tally = (app: App, id: string) => {
@@ -107,7 +107,7 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
   const heading = useFocus<HTMLHeadingElement>(topic.id);
   const n = tally(app, topic.id);
   const strength = strengths([topic], cards, app.records)[0]!;
-  const label = list.some((c) => canLabel(c.id) && Object.keys(SCENES).length);
+  const label = list.some((c) => canLabel(c.id));
   const place = PLACES.find((p) => p.topics[0] === topic.id) ?? PLACES.find((p) => p.topics.includes(topic.id));
   const filter = { ...EVERYTHING, deck: topic.deck, topics: [topic.id] };
   const cardsRound = () => app.practiseFrom(filter, "cards");
@@ -115,8 +115,8 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
   const labelRound = () => app.practiseFrom(filter, "label");
   useKeys(open ? {} : { Escape: () => app.go("guides"), c: cardsRound, q: quizRound, l: label ? labelRound : undefined });
   useEffect(() => {
-    if (asked?.topic === topic.id) setOpen(asked);
-  }, [app.args[1]]);
+    setOpen(asked?.topic === topic.id ? asked : null);
+  }, [app.args]); // a new list every time the address changes, so asking for the same card again opens it again
 
   const show = (c: Card, from: Element | null) => change(() => setOpen(c), from, "card");
   const shut = () => {
@@ -124,8 +124,7 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
     change(() => {
       setOpen(null);
       if (app.args[1]) history.replaceState(null, "", `#/guide/${topic.id}`);
-    }, null, "shut");
-    if (last) document.querySelector<HTMLElement>(`[data-card="${last.id}"] .tile`)?.focus({ preventScroll: true });
+    }, null, "shut", () => last && document.querySelector<HTMLElement>(`[data-card="${last.id}"] .tile`)?.focus({ preventScroll: true }));
   };
   if (!g) return null;
   const steps = g.together.steps;

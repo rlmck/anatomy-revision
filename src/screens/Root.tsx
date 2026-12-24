@@ -1,10 +1,11 @@
 import type { ComponentChildren, ComponentType } from "preact";
-import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
 import { conditionById } from "../conditions";
 import { cardById, topicById } from "../content";
 import { useApp, useKeys, useUpdate } from "../hooks";
 import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
+import { box } from "../shell";
 import { matchStatusBar } from "../theme";
 import { holdUpdates, refresh } from "../update";
 import { About } from "./About";
@@ -43,9 +44,26 @@ const asking = (s: Screen) => s === "session" || s === "round";
 let AtlasScreen: ComponentType<{ app: App }> | null = null;
 const loadAtlas = () => import("./Atlas").then((m) => (AtlasScreen = m.Atlas));
 function Atlas({ app }: { app: App }) {
-  const [, ready] = useState(false);
-  useEffect(() => void (AtlasScreen ?? loadAtlas().then(() => ready(true))), []);
-  return AtlasScreen ? <AtlasScreen app={app} /> : <Page app={app} name="atlas-page whole">{null}</Page>;
+  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  useEffect(() => void (AtlasScreen ?? loadAtlas().then(() => setState("ready"), () => setState("failed"))), []);
+  if (AtlasScreen) return <AtlasScreen app={app} />;
+  return (
+    <Page app={app} name="atlas-page whole">
+      {state === "failed" && (
+        <main>
+          <div class="stage">
+            <div class="sorry" role="alert">
+              <p>The atlas couldn't be loaded. It needs a connection until the app has saved itself.</p>
+              {/* A browser may remember that the code failed, so only a new page is sure to ask again. */}
+              <button type="button" class="btn" onClick={() => location.reload()}>
+                Try again
+              </button>
+            </div>
+          </div>
+        </main>
+      )}
+    </Page>
+  );
 }
 
 export function Root({ app }: { app: App }) {
@@ -57,6 +75,16 @@ export function Root({ app }: { app: App }) {
     else delete document.documentElement.dataset.deck;
     matchStatusBar();
   }, [deck]);
+  // Most screens move focus to their own heading. For the others, the tab that was pressed has gone and focus with it.
+  const opened = useRef(app.screen);
+  useLayoutEffect(() => {
+    if (opened.current === app.screen) return;
+    opened.current = app.screen;
+    const heading = document.activeElement === document.body && box.querySelector("h1");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }, [app.screen]);
   const inSession = asking(app.screen);
   useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });

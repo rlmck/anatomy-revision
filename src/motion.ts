@@ -26,18 +26,43 @@ addEventListener(
   true,
 );
 
+// A double tap where one button gives way to another would press both: show an answer and rate it, or move on and answer
+// the next question unread. The second tap only counts if it's on the same button, as in a quick game of Blitz, or in the
+// same data-quick, where one choice slides up as another is taken. The browser's own count of taps isn't used, because
+// Chrome on Android may not keep one.
+const DOUBLE_MS = 400;
+const DOUBLE_PX = 40;
+let pressed = { on: null as Element | null, at: -DOUBLE_MS, x: 0, y: 0 };
+addEventListener(
+  "click",
+  (e) => {
+    const button = (e.target as Element).closest("a, button, label, .face, [role=button]");
+    const on = button?.closest("[data-quick]") ?? button;
+    // A key, a screen reader or the app itself gives no count of taps, and never presses twice by accident.
+    if (!on || !e.detail) return;
+    const twice = e.timeStamp - pressed.at < DOUBLE_MS && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < DOUBLE_PX;
+    if (twice && on !== pressed.on) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    } else pressed = { on, at: e.timeStamp, x: e.clientX, y: e.clientY };
+  },
+  true,
+);
+
 /**
  * Changes what's on screen with one flowing movement. The thing that was tapped, `from`, turns into the part of the
  * new screen marked data-grow. The browser takes a picture of the old screen and moves between the two, so nothing
  * has to be drawn twice. Where that isn't supported, or motion is turned down, the change is instant.
+ * `after` runs once the new screen is in place, for anything that depends on its size or what's on it.
  */
-export function change(update: () => void, from?: Element | null, kind = "") {
+export function change(update: () => void, from?: Element | null, kind = "", after?: () => void) {
   let done = false;
   const now = () => {
     if (done) return;
     done = true;
     if (putOff === now) putOff = null;
     flushSync(update);
+    after?.();
   };
   settle();
   if (still.matches || !canChange || document.visibilityState !== "visible") return now();
@@ -54,8 +79,10 @@ export function change(update: () => void, from?: Element | null, kind = "") {
   t.ready.catch(() => {});
   t.updateCallbackDone.catch((e: unknown) => console.error(e));
   void t.finished.finally(() => {
-    if (moving === t) moving = null;
-    if (document.documentElement.dataset.move === kind) delete document.documentElement.dataset.move;
+    // By now another one may have begun, even one of the same kind.
+    if (moving !== t) return;
+    moving = null;
+    delete document.documentElement.dataset.move;
   });
 }
 

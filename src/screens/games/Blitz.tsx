@@ -29,7 +29,7 @@ export function Blitz({ app, step, set, finish }: GameProps<Pairs>) {
   const card = useRef<HTMLDivElement>(null);
   const best = bestOf(app, step);
 
-  const stop = (all = marks) => finish({ right: all.filter((m) => m.right).length, all: all.length, put: [], said: all.map(({ t, ok, right, truth }) => ({ t, ok, right, truth })) }, all.map(({ id, right }) => ({ id, right })));
+  const stop = (all = marks) => finish({ right: all.filter((m) => m.right).length, all: all.length, put: [], ...(clockless && { calm: true }), said: all.map(({ t, ok, right, truth }) => ({ t, ok, right, truth })) }, all.map(({ id, right }) => ({ id, right })));
   const out = left <= 0 && started && !clockless;
   useEffect(() => {
     if (out && !over) stop();

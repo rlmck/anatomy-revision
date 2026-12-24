@@ -37,11 +37,13 @@ export function useKeys(keys: Record<string, (() => void) | undefined>) {
     const onKey = (e: KeyboardEvent) => {
       // Ctrl+Z and Cmd+Z take back an answer as well as Z does.
       const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z";
+      // Search covers the page, and its keys are its own.
+      if (document.querySelector("dialog.search[open]")) return;
       if (e.repeat || ((e.ctrlKey || e.metaKey) && !undo) || e.altKey || e.defaultPrevented) return;
       // The key may have been pressed on a screen that has just gone, and what had focus there no longer matters.
       const target = (e.target as HTMLElement).isConnected ? (e.target as HTMLElement) : document.body;
       // Radio buttons and tick boxes only need Space and the arrows, so letters and Enter still work there.
-      if (target.closest("textarea, select, input:not([type=radio], [type=checkbox])") || (e.key === " " && target.closest("input"))) return;
+      if (target.closest("textarea, select, input:not([type=radio], [type=checkbox])") || ((e.key === " " || e.key.startsWith("Arrow")) && target.closest("input"))) return;
       if ((e.key === "Enter" || e.key === " ") && target.closest("a, button, summary")) return;
       const run = latest.current[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!run) return;

@@ -59,6 +59,9 @@ const plain = (s: string) =>
     // American spellings find the British ones.
     .replace(/hemo/g, "haemo")
     .replace(/\besoph/g, "oesoph")
+    .replace(/fiber/g, "fibre")
+    .replace(/\bcenter/g, "centre")
+    .replace(/\bgray\b/g, "grey")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
@@ -86,11 +89,15 @@ function build(): Entry[] {
 function near(a: string, b: string): boolean {
   if (a.length < 5) return false;
   const w = b.slice(0, a.length + 1);
+  let before: number[] = [];
   let prev = Array.from({ length: w.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const row = [i];
-    for (let j = 1; j <= w.length; j++) row.push(Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === w[j - 1] ? 0 : 1)));
-    prev = row;
+    for (let j = 1; j <= w.length; j++) {
+      const swapped = i > 1 && j > 1 && a[i - 1] === w[j - 2] && a[i - 2] === w[j - 1] ? before[j - 2]! + 1 : Infinity;
+      row.push(Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === w[j - 1] ? 0 : 1), swapped));
+    }
+    [before, prev] = [prev, row];
   }
   return Math.min(...prev.slice(-3)) <= (a.length > 8 ? 2 : 1);
 }
@@ -103,14 +110,19 @@ function fit(word: string, e: Entry): number {
   if (e.also.split(" ").some((n) => n.startsWith(word))) return 7;
   if (word.length > 2 && e.name.includes(word)) return 5;
   if (names.some((n) => near(word, n))) return 4;
-  return word.length > 2 && ` ${e.text}`.includes(` ${word}`) ? 2 : 0;
+  // "C5" says as much as a long word does.
+  return (word.length > 2 || /\d/.test(word)) && ` ${e.text}`.includes(` ${word}`) ? 2 : 0;
 }
+
+const SMALL = new Set(["a", "and", "in", "of", "the", "to"]);
 
 export function find(query: string, limit = 24): Found[] {
   index ??= build();
   const q = plain(query);
   if (!q) return [];
-  const words = q.split(" ");
+  const all = q.split(" ");
+  const some = all.filter((w) => !SMALL.has(w));
+  const words = some.length ? some : all;
   return index
     .flatMap((e) => {
       const fits = words.map((w) => fit(w, e));

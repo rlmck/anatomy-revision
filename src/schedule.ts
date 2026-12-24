@@ -21,8 +21,10 @@ export interface Rec {
   started: string;
   /** Set when a right quiz answer has already moved this due date, so it can't be moved twice. */
   nudged?: boolean;
-  /** When it was last answered right in a quiz, if that was later than `last`. */
+  /** When it was last answered right in a quiz, or missed in a game, if that was later than `last`. */
   at?: number;
+  /** Set when that last answer was a miss in a game. */
+  slipped?: boolean;
 }
 
 const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: false, enable_short_term: false });
@@ -42,7 +44,9 @@ const toFsrs = (r: Rec): FsrsCard => ({
 /** A recall answer, or a missed quiz question. Counts in full. */
 export function review(rec: Rec | undefined, id: string, knew: boolean, now: number): Rec {
   const today = dayKey(now);
-  const c = scheduler.next(rec ? toFsrs(rec) : createEmptyCard(new Date(now)), new Date(now), knew ? Rating.Good : Rating.Again).card;
+  // A clock that ran fast and was then put right can leave an answer dated in the future, which the scheduler refuses.
+  const at = new Date(Math.max(now, rec?.last ?? now));
+  const c = scheduler.next(rec ? toFsrs(rec) : createEmptyCard(at), at, knew ? Rating.Good : Rating.Again).card;
   const newDay = knew && rec?.lastRecall !== today;
   return {
     id,
@@ -64,10 +68,11 @@ export function review(rec: Rec | undefined, id: string, knew: boolean, now: num
 /** A right multiple-choice answer could be luck. It moves the due date a little and never counts towards learnt. */
 export function quizRight(rec: Rec, now: number): Rec {
   // Once per due date, so a lucky run can't push a card away. When it comes round again it can move again.
-  if (rec.nudged && !isDue(rec, dayKey(now))) return { ...rec, right: rec.right + 1, at: now };
+  const { slipped: _, ...was } = rec;
+  if (rec.nudged && !isDue(rec, dayKey(now))) return { ...was, right: rec.right + 1, at: now };
   const push = Math.round(rec.interval * 0.2);
   const due = isDue(rec, dayKey(now)) ? now + Math.max(1, push) * DAY : rec.due + push * DAY;
-  return { ...rec, due, right: rec.right + 1, nudged: true, at: now };
+  return { ...was, due, right: rec.right + 1, nudged: true, at: now };
 }
 
 /** A card met for the first time as a quiz question, and got right. It counts as met and comes back the next day. */
@@ -78,7 +83,7 @@ export function quizFirst(id: string, now: number): Rec {
 
 /** A slip in a quick game, which could be a finger rather than a gap. It comes back tomorrow, and what was learnt stands. */
 export function slip(rec: Rec, now: number): Rec {
-  return { ...rec, due: Math.min(rec.due, now + DAY), wrong: rec.wrong + 1, at: now };
+  return { ...rec, due: Math.min(rec.due, now + DAY), wrong: rec.wrong + 1, at: now, slipped: true };
 }
 
 /** When it was last answered in any way. */

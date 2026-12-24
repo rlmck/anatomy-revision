@@ -80,7 +80,7 @@ async function live(l) {
         n.game = `${step.game}/${step.set}`;
         took(cost.game[step.game]);
         const marks = play.cardsIn(play.setOf(step.set)).map((id) => ({ id, right: random() < l.good + 0.05 }));
-        app.finishGame({ right: marks.filter((m) => m.right).length, all: marks.length, put: [] }, marks);
+        app.finishGame(step, { right: marks.filter((m) => m.right).length, all: marks.length, put: [] }, marks);
         app.next();
       } else if (step.kind === "case") {
         const c = play.setOf(step.set);

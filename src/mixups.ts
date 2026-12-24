@@ -2,6 +2,7 @@ import json from "../content/mixups.json";
 import { cardById } from "./content";
 import { DAY } from "./dates";
 import { guides } from "./guides";
+import { hidden } from "./quiz";
 import { recallNow } from "./schedule";
 import { type Records, shuffle, type Step } from "./session";
 
@@ -39,6 +40,13 @@ export function facing(key: string | undefined) {
   return { a, b, t: own?.t ?? inGuides.get(key!) ?? "", clues: own?.clues ?? ([[a.definition], [b.definition]] as Pair["clues"]) };
 }
 
+/** Which sides can be asked about. A definition with a word of its own name in it, that the other name hasn't got, gives itself away. */
+function fair(key: string): (0 | 1)[] {
+  const { a, b } = facing(key)!;
+  if (written.has(key)) return [0, 1];
+  return ([0, 1] as const).filter((side) => hidden(side ? b : a, [side ? a : b], "definition") > 0);
+}
+
 /** Adds one to a pair's count. */
 export const mixedUp = (mixed: MixedMap, a: string, b: string, now: number): MixedMap => {
   const key = pairKey(a, b);
@@ -48,7 +56,7 @@ export const mixedUp = (mixed: MixedMap, a: string, b: string, now: number): Mix
 export const MIX = 4;
 /** Chooses the pairs: what has really been mixed up, then what's been met and is fading. No card is in two of them. */
 export function choosePairs(recs: Records, mixed: MixedMap, now: number, random: () => number, most = MIX): string[] {
-  const keys = new Set([...written.keys(), ...Object.keys(mixed).filter((k) => mixed[k]!.n > 0 && facing(k))]);
+  const keys = new Set([...written.keys(), ...Object.keys(mixed).filter((k) => mixed[k]!.n > 0 && facing(k) && fair(k).length)]);
   const score = (key: string) => {
     const { a, b } = facing(key)!;
     const met = [a, b].flatMap((c) => recs.get(c.id) ?? []);
@@ -80,11 +88,12 @@ export function mixSteps(pairs: readonly string[], random: () => number): Step[]
   const again: Step[] = [];
   const first = pairs.map((pair) => {
     const { clues } = facing(pair)!;
-    const side = random() < 0.5 ? 0 : 1;
+    const sides = fair(pair);
+    const side = sides[Math.floor(random() * sides.length)]!;
     const clue = Math.floor(random() * clues[side].length);
-    // Either side can come up again, as long as there's another clue for it.
-    const next = clues[side].length > 1 && random() < 0.4 ? side : side ? 0 : 1;
-    again.push(step(pair, next, next === side ? 1 - clue : Math.floor(random() * clues[next].length), false));
+    // Either side can come up again, as long as there's another clue for it, or the other side would be too easy.
+    const next = sides.length < 2 || (clues[side].length > 1 && random() < 0.4) ? side : side ? 0 : 1;
+    again.push(step(pair, next, next === side ? (clue + 1) % clues[side].length : Math.floor(random() * clues[next].length), false));
     return step(pair, side, clue, true);
   });
   return [...first, ...shuffle(again, random)];

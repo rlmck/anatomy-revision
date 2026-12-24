@@ -34,6 +34,18 @@ it("starts with what has really been mixed up, even a pair nobody has written ab
   }
 });
 
+it("never asks a side whose own definition names it", () => {
+  // "Brain lobe that processes vision" can only be the lobe, but the cerebellum's side is fair.
+  const lobe = mixedUp({}, "neuro:occipital-lobe", "neuro:cerebellum", T);
+  for (let seed = 1; seed < 30; seed++) {
+    const [pair] = choosePairs(new Map(), lobe, T, random(seed), 1);
+    expect(pair).toBe(key("neuro:occipital-lobe", "neuro:cerebellum"));
+    for (const s of mixSteps([pair!], random(seed))) expect(s.id).toBe("neuro:cerebellum");
+  }
+  // "Vertical plane" and "axis running front to back" both name themselves, so that pair isn't used at all.
+  expect(choosePairs(new Map(), mixedUp({}, "found:sagittal-plane", "found:sagittal-axis", T), T, random(), 200)).not.toContain(key("found:sagittal-plane", "found:sagittal-axis"));
+});
+
 it("prefers cards that have been met, and leaves a pair alone for a few days once seen", () => {
   const recs = new Map<string, Rec>(cards.filter((c) => c.topic === "knee").map((c) => [c.id, review(undefined, c.id, true, T - 9 * DAY)]));
   const first = choosePairs(recs, {}, T, random());

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { DAY } from "../src/dates";
-import { quizRight, type Rec, review } from "../src/schedule";
+import { quizRight, type Rec, review, slip } from "../src/schedule";
 import { exportText, newer, readProgress } from "../src/transfer";
 
 const T = new Date(2026, 11, 23, 19).getTime();
@@ -12,7 +12,7 @@ const merge = (mine: Rec[], text: string) => {
 const known = (id: string, day: number) => review(undefined, id, true, T + day * DAY);
 
 it("comes back exactly as it went out", () => {
-  const records = [known("msk:femur", 0), quizRight(known("msk:tibia", 0), T + DAY), review(known("msk:ulna", 0), "msk:ulna", false, T + 3 * DAY)];
+  const records = [known("msk:femur", 0), quizRight(known("msk:tibia", 0), T + DAY), review(known("msk:ulna", 0), "msk:ulna", false, T + 3 * DAY), slip(known("msk:talus", 0), T + 3 * DAY)];
   expect(readProgress(exportText(records, ["msk:femur"], T + 4 * DAY), T + 5 * DAY)).toEqual({ records, flags: ["msk:femur"] });
 });
 

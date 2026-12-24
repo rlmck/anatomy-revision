@@ -1,10 +1,10 @@
 import { expect } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, test } from "./helpers";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, tap, test } from "./helpers";
 
 test("one tap from opening the app to the first question", async ({ page, hasTouch }) => {
   await open(page);
   const start = page.getByRole("button", { name: "Start today's session" });
-  await (hasTouch ? start.tap() : start.click());
+  await tap(start, hasTouch);
   await expect(page.getByRole("button", { name: "Show answer" })).toBeInViewport();
   expect(await position(page)).toEqual([1, expect.any(Number)]);
 });

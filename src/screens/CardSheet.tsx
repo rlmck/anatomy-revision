@@ -47,11 +47,12 @@ export function CardSheet({ app, card, list, open, close }: { app: App; card: Ca
       }}
       onClick={(e) => e.target === e.currentTarget && close()}
       onKeyDown={(e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
-        if (e.key === "f") app.toggleFlag(card.id);
+        if (e.key.toLowerCase() === "f" && !e.repeat) app.toggleFlag(card.id);
       }}
-      onTouchStart={(e) => (start.current = [e.touches[0]!.clientX, e.touches[0]!.clientY])}
+      onTouchStart={(e) => (start.current = e.touches.length > 1 ? null : [e.touches[0]!.clientX, e.touches[0]!.clientY])}
       onTouchEnd={(e) => {
         const s = start.current;
         const t = e.changedTouches[0]!;

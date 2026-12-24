@@ -15,14 +15,12 @@
 :root {
   /* A pale printed ground with the figure in flesh tones. Colour carries meaning: muscle, nerve, artery, vein. */
   --paper: #e9f1f6; --sheet: #ffffff; --ink: #15242e; --soft: #465a66; --rule: #bfced7; --edge: #6d818d;
-  --rest: #fae0d5; --flesh: #f6d9cf; --line: #6d5a55; --line-soft: #93a5af; --tendon: #dbe7ed; --bone: #efe6cc; --skin: #f8ece3;
-  --muscle: #cb4630; --muscle-rest: #fae0d5; --muscle-met: #ee9d88;
-  --nerve: #e6b92f; --nerve-rest: #fbf3d6; --nerve-met: #f3d983;
-  --artery: #cb4630; --artery-rest: #fae0d5; --artery-met: #ee9d88;
-  --vein: #3f7cc0; --vein-rest: #dce9f6; --vein-met: #97bee5;
+  --flesh: #f6d9cf; --line: #6d5a55; --line-soft: #93a5af;
+  --muscle: #cb4630;
+  --nerve: #e6b92f;
+  --vein: #3f7cc0;
   --joint: #17806f;
-  --lung: #dd9196; --lung-rest: #f9e3e2; --lung-met: #efbcbf;
-  --airway: #f3e3b4; --airway-rest: #fbfaf5; --airway-met: #f6eed4;
+  --lung: #dd9196;
   --accent: #ab3a26; --btn: #b23c28; --on-btn: #ffffff;
   --focus: #1f5fae; --mid: #a87400; --good: #17633f; --good-fill: #d6efdf; --bad: #a13120; --bad-fill: #fbe0d9;
   --serif: "STIX Two Text", Georgia, serif;
@@ -43,14 +41,12 @@
 [data-deck="cardio"] { --accent: #235590; --btn: #285f9f; --on-btn: #ffffff; }
 :root[data-theme="dark"] {
   --paper: #12222e; --sheet: #1b3040; --ink: #eaf0f2; --soft: #abbcc6; --rule: #33495a; --edge: #7f94a1;
-  --rest: #50393a; --flesh: #573c39; --line: #b09a92; --line-soft: #6d808c; --tendon: #35495a; --bone: #5b5a50; --skin: #33343a;
-  --muscle: #ec7a5f; --muscle-rest: #50393a; --muscle-met: #a35747;
-  --nerve: #e3b838; --nerve-rest: #45442f; --nerve-met: #94802f;
-  --artery: #ec7a5f; --artery-rest: #50393a; --artery-met: #a35747;
-  --vein: #74aae2; --vein-rest: #2b4358; --vein-met: #46719e;
+  --flesh: #573c39; --line: #b09a92; --line-soft: #6d808c;
+  --muscle: #ec7a5f;
+  --nerve: #e3b838;
+  --vein: #74aae2;
   --joint: #55c4af;
-  --lung: #df9196; --lung-rest: #4d3a40; --lung-met: #8a5a60;
-  --airway: #eadfc4; --airway-rest: #4b545a; --airway-met: #9a9480;
+  --lung: #df9196;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;
   --focus: #9cc4f0; --mid: #e3b838; --good: #7fd0a6; --good-fill: #1c4636; --bad: #f0a08e; --bad-fill: #4a2723;
   --bar: #1b3040; --lifted: #36546a;
@@ -67,14 +63,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
   --paper: #12222e; --sheet: #1b3040; --ink: #eaf0f2; --soft: #abbcc6; --rule: #33495a; --edge: #7f94a1;
-  --rest: #50393a; --flesh: #573c39; --line: #b09a92; --line-soft: #6d808c; --tendon: #35495a; --bone: #5b5a50; --skin: #33343a;
-  --muscle: #ec7a5f; --muscle-rest: #50393a; --muscle-met: #a35747;
-  --nerve: #e3b838; --nerve-rest: #45442f; --nerve-met: #94802f;
-  --artery: #ec7a5f; --artery-rest: #50393a; --artery-met: #a35747;
-  --vein: #74aae2; --vein-rest: #2b4358; --vein-met: #46719e;
+  --flesh: #573c39; --line: #b09a92; --line-soft: #6d808c;
+  --muscle: #ec7a5f;
+  --nerve: #e3b838;
+  --vein: #74aae2;
   --joint: #55c4af;
-  --lung: #df9196; --lung-rest: #4d3a40; --lung-met: #8a5a60;
-  --airway: #eadfc4; --airway-rest: #4b545a; --airway-met: #9a9480;
+  --lung: #df9196;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;
   --focus: #9cc4f0; --mid: #e3b838; --good: #7fd0a6; --good-fill: #1c4636; --bad: #f0a08e; --bad-fill: #4a2723;
   --bar: #1b3040; --lifted: #36546a;
@@ -283,7 +277,6 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
 
 /* A phone on its side: short, so the artwork gives way to the words. */
 @media (max-width: 899px) and (max-height: 500px) {
-  
   .question { padding-top: 0; }
 }
 
@@ -321,11 +314,11 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
   .finish .summary, .finish .review { grid-column: 1; }
   .finish .go { position: static; margin-top: 28px; padding: 0; }
 
-  .practise main { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 80px; align-items: start; max-width: 1200px; padding: 20px 48px 40px; }
+  .practise main { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; gap: 0 80px; align-items: start; max-width: 1200px; padding: 20px 48px 40px; }
   .practise h1, .resume, .choose, .practise .go { grid-column: 1; }
   .practise h1 { font-size: 46px; }
   .practise .go { margin-top: 30px; }
-  .picks { grid-column: 2; grid-row: 1 / 5; margin-top: 34px; }
+  .picks { grid-column: 2; grid-row: 1 / 8; margin-top: 34px; }
 
   .progress main { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 0 64px; align-items: start; max-width: 1360px; padding: 10px 48px 60px; }
   .progress h1 { font-size: 40px; }
@@ -336,7 +329,7 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
   .progress .whole h2 { margin-top: 6px; font-size: 32px; }
   .progress .detail { grid-column: 2; }
   .topics .m { width: 130px; padding: 0 18px; }
-  @media (min-height: 780px) { .whole { position: sticky; top: 70px; } }
+  @media (min-height: 780px) { .progress .whole { position: sticky; top: 70px; } }
 }
 
 /* Wide enough for the gap in the header, so nothing below has to move. */
@@ -354,4 +347,14 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
   .top, .guide .top { position: sticky; z-index: 4; top: 0; background: var(--paper); }
   .home main { min-height: 0; }
   .home main, .practise main, .progress main, .finish main { padding-bottom: 20px; }
+  /* They come after the verdict, which no longer has to leave room for them. */
+  .answered footer { order: 4; }
+}
+@media (max-width: 899px) and (max-height: 560px) {
+  .answered .verdict, .label-it.answered { padding-bottom: 16px; }
+}
+/* Half of a split screen: too narrow for the tabs to share a line with the rest. */
+@media (max-width: 599px) and (max-height: 560px) {
+  .top { flex-wrap: wrap; }
+  nav { order: 9; width: 100%; justify-content: space-between; }
 }

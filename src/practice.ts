@@ -45,7 +45,7 @@ export function buildRound({ from, filter, mode, about }: Round, cards: readonly
     const r = recs.get(c.id);
     if (!r) return [1, c.rank ?? 1e4];
     // Something missed today is still a weak spot today, so only a right answer sends those to the back.
-    const settled = dayKey(lastSeen(r)) === today && (!weak || r.lastRecall === today || r.at !== undefined);
+    const settled = dayKey(lastSeen(r)) === today && (!weak || r.lastRecall === today || (r.at !== undefined && !r.slipped));
     if (settled) return [3, lastSeen(r)];
     return weak ? [0, 0] : [isDue(r, today) ? 0 : 2, recallNow(r, now)];
   };

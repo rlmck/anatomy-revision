@@ -1,7 +1,8 @@
-export const DAY = 86_400_000;
+export const HOUR = 3_600_000;
+export const DAY = 24 * HOUR;
 
 /** A study day runs from 4 am to 4 am, so a session just after midnight still belongs to the evening before. */
-const DAY_STARTS = 4 * 3_600_000;
+const DAY_STARTS = 4 * HOUR;
 
 /** The study day as YYYY-MM-DD in local time. These strings sort in date order. */
 export function dayKey(time: number): string {

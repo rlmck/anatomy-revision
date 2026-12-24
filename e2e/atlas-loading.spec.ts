@@ -62,7 +62,8 @@ test("the atlas picks up where it was when the phone takes the graphics back", a
 });
 
 test.describe(() => {
-  test.use({ expected: /ERR_FAILED/ });
+  // The service worker would fetch them out of the test's sight.
+  test.use({ expected: /ERR_FAILED/, serviceWorkers: "block" });
   test("if only the nerves won't load, the body stays and they can be asked for again", async ({ page }) => {
     let signal = false;
     await page.route(/\/nerves-\w+\.bin/, (r) => (signal ? r.continue() : r.abort()));

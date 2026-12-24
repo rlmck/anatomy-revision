@@ -36,13 +36,13 @@ export function Practise({ app }: { app: App }) {
   const open = (screen: (typeof WAYS)[number][0]) => (screen === "mix" ? app.playMix() : app.go(screen));
   useKeys({ c: chosen.length ? start("cards") : undefined, q: chosen.length ? start("quiz") : undefined, l: toLabel ? start("label") : undefined, Enter: going ? carryOn : undefined, ...Object.fromEntries(WAYS.map(([screen, , , key]) => [key, () => open(screen)])) });
 
-  // A part of the body can bring topics with it. Otherwise topics appear once a subject is chosen.
-  const shown = topics.filter((t) => (f.deck ? t.deck === f.deck : f.topics.includes(t.id)));
+  // Topics appear once a subject is chosen.
+  const shown = topics.filter((t) => t.deck === f.deck);
   const toggle = (id: string) => app.setFilter({ topics: f.topics.includes(id) ? f.topics.filter((t) => t !== id) : [...f.topics, id] });
   const n = Math.min(ROUND, chosen.length);
   const count =
     chosen.length > 0
-      ? `${n === chosen.length ? (n === 1 ? "1 card" : `${n} cards`) : `${n} of ${chosen.length} cards`}: ${describe(f)}`
+      ? `${n === chosen.length ? (n === 1 ? "1 card" : `${n} cards`) : `${n} of ${chosen.length} cards`}: ${describe(f)}${toLabel && toLabel < n ? `. ${toLabel} to label` : ""}`
       : f.pool === "flagged"
         ? app.flags.length
           ? "None of your flagged cards are here."
@@ -55,7 +55,8 @@ export function Practise({ app }: { app: App }) {
         {going && (
           <p class="resume">
             <span>
-              {going.about}, {going.pos + 1} of {going.steps.length}
+              {going.about}
+              {going.steps.length > 1 && `, ${going.pos + 1} of ${going.steps.length}`}
             </span>
             <button type="button" class="text" onClick={carryOn}>
               Carry on

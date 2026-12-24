@@ -51,6 +51,8 @@ export interface Score {
   all: number;
   /** For a game against the clock. */
   seconds?: number;
+  /** Blitz without the clock, which can't be compared with a minute of it. */
+  calm?: boolean;
   best?: boolean;
   /** What was got wrong, put right. */
   put: string[];
@@ -200,22 +202,27 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
 function asking(s: Session, cards: readonly Card[], mode: Mode, random: Random): Session {
   const byId = new Map(cards.map((c) => [c.id, c]));
   const steps = s.steps.map((x, i): Step => {
-    if (i < s.pos || isRound(x)) return x;
+    if (i < s.pos || isRound(x) || x.kind === "mix") return x;
     const { ask: _, options: __, ...card } = x;
     return mode === "quiz" ? { ...card, ask: "quiz", ...question(byId.get(x.id)!, cards, random) } : card;
   });
   return { ...s, steps };
 }
 
-/** Changes how a session asks. What's been answered stays, and the rest is asked the new way. */
-export function changeMode(s: Session, mode: Mode, cards: readonly Card[], random: Random = Math.random): Session {
+/** Changes how a session asks. What's been answered stays, and the rest is asked the new way. `labels` is how many Label it questions a mixed one has. */
+export function changeMode(s: Session, mode: Mode, cards: readonly Card[], random: Random = Math.random, labels = 0): Session {
   // A question already answered but not yet moved on from is left as it is.
   const from = s.pos + (s.steps[s.pos]?.picked ? 1 : 0);
   const done = s.steps.slice(0, from);
   let rest = s.steps.slice(from);
   if (mode === "mixed") {
-    if (!s.steps.some(isRound)) for (let i = 0; i < Math.min(QUIZ, s.steps.length); i++) rest.push({ kind: "quiz", id: "", side: "term" });
-    rest.push(...ENDING.filter((e) => !s.steps.some((x) => x.kind === e.kind)));
+    const add = (kind: Step["kind"], n: number) => rest.push(...Array.from({ length: n }, (): Step => ({ kind, id: "", side: "term" })));
+    if (!s.steps.some(isRound)) {
+      add("label", labels);
+      add("quiz", Math.min(QUIZ, s.steps.length));
+    }
+    // Mix-ups are there in place of a case.
+    rest.push(...ENDING.filter((e) => !s.steps.some((x) => x.kind === e.kind || (x.kind === "mix" && e.kind === "case"))));
   } else {
     // The quiz round goes, unless its questions are all that's left. Then they're asked the new way.
     const cardsLeft = rest.filter((x) => !isRound(x));
@@ -259,7 +266,7 @@ export function chooseLabels(s: Session, cards: readonly Card[], recs: Records, 
   const steps = s.steps.flatMap((x): Step[] => (x.kind !== "label" ? [x] : chosen[i] ? [chosen[i++]!] : []));
   return { ...s, steps, finished: s.pos >= steps.length };
 }
-const labelSlots = (met: readonly Card[]) => {
+export const labelSlots = (met: readonly Card[]) => {
   const n = met.filter((c) => canLabel(c.id)).length;
   return n >= 3 ? Math.min(LABELS, n) : 0;
 };

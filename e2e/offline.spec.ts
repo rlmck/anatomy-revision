@@ -4,7 +4,7 @@ import { answer, BODY_WAIT, cards, cases, colourIn, DAY, decide, EVENING, import
 test("works with the network off after one visit", async ({ page, context }) => {
   test.setTimeout(test.info().timeout * 4); // every case, picture by picture
   await page.goto("./#/about");
-  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT }); // 350 files to save
+  await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT });
   await context.setOffline(true);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");

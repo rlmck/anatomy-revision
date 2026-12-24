@@ -116,7 +116,7 @@ export function Progress({ app }: { app: App }) {
                   ))}
                 </ul>
               ) : (
-                <p class="lede">Nothing to show. Every card you've missed has since been learnt.</p>
+                <p class="lede">{cards.some((c) => app.records.get(c.id)?.wrong) ? "Nothing to show. Every card you've missed has since been learnt." : "Nothing missed yet."}</p>
               )}
               {weak.length > 0 && (
                 <div class="pair">
@@ -147,7 +147,7 @@ function Flagged({ app }: { app: App }) {
       await navigator.clipboard.writeText(flagged.map((c) => `${c.term}: ${c.definition}`).join("\n"));
       setCopied("Copied.");
     } catch {
-      setCopied("Couldn't copy. Select the list and copy it by hand.");
+      setCopied("This browser wouldn't copy it. Take a screenshot instead.");
     }
   };
   return (
@@ -211,8 +211,8 @@ function Move({ app }: { app: App }) {
     if (r === "newer") return setResult("That file is from a newer version. Open the app here while online so it can update, then try again.");
     setText("");
     setResult(
-      r.brought || !r.kept
-        ? `Brought in ${cardsWord(r.brought)}.${r.kept ? ` ${cardsWord(r.kept)} already had the same or a more recent answer here, so ${r.kept === 1 ? "it was" : "they were"} left alone.` : ""}`
+      r.brought || r.flagged || !r.kept
+        ? `Brought in ${r.brought || !r.flagged ? cardsWord(r.brought) : `${r.flagged} ${r.flagged === 1 ? "flag" : "flags"}`}.${r.kept ? ` ${cardsWord(r.kept)} already had the same or a more recent answer here, so ${r.kept === 1 ? "it was" : "they were"} left alone.` : ""}`
         : "Everything in that file is already here.",
     );
   };

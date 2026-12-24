@@ -131,5 +131,12 @@
   {"a":"msk:adductor-longus","b":"msk:adductor-magnus","clues":[["The one most often hurt in a groin strain","It forms the inner edge of the femoral triangle"],["Part of it also extends the hip","The femoral artery passes through a gap in it"]]},
   {"a":"msk:gracilis","b":"msk:sartorius","t":"Both end at the pes anserinus. Gracilis runs straight down the inner thigh and brings the leg in. Sartorius crosses the front of the thigh and takes it out to the side.","clues":[["It brings the leg towards the midline","The obturator nerve supplies it"],["It moves the leg out to the side","The femoral nerve supplies it"]]},
   {"a":"msk:plantar-fascia","b":"msk:spring-ligament","clues":[["It runs from the heel to the toes","Wear in it can cause heel pain"],["It holds up the head of the talus","It ends on the navicular"]]},
-  {"a":"neuro:deep-fibular-nerve","b":"neuro:superficial-fibular-nerve","clues":[["Injury to it can cause foot drop","It supplies tibialis anterior"],["It supplies fibularis longus and brevis","It gives feeling to most of the top of the foot"]]}
+  {"a":"neuro:deep-fibular-nerve","b":"neuro:superficial-fibular-nerve","clues":[["Injury to it can cause foot drop","It supplies tibialis anterior"],["It supplies fibularis longus and brevis","It gives feeling to most of the top of the foot"]]},
+  {"a":"msk:long-bone","b":"msk:short-bone","clues":[["It has a shaft and two ends","The femur is one"],["It's roughly a cube","The carpals are this type"]]},
+  {"a":"msk:flat-bone","b":"msk:irregular-bone","clues":[["It's a thin plate","The sternum is one"],["Its shape fits no other group","A vertebra is one"]]},
+  {"a":"msk:sesamoid-bone","b":"msk:short-bone","clues":[["It sits inside a tendon","The patella is one"],["It's roughly a cube","The lunate is one"]]},
+  {"a":"msk:osteoblast","b":"msk:osteoclast","clues":[["It makes new bone","It can end up walled in"],["It breaks down old bone","It's large, with many nuclei"]]},
+  {"a":"msk:diaphysis","b":"msk:epiphysis","clues":[["It's the shaft","Its walls are thick compact bone"],["It's the rounded end","Cartilage covers its joint surface"]]},
+  {"a":"msk:compact-bone","b":"msk:spongy-bone","clues":[["It's built from osteons","It forms the hard outer layer"],["It's a lattice of struts","It's also called trabecular"]]},
+  {"a":"msk:red-bone-marrow","b":"msk:yellow-bone-marrow","clues":[["It makes blood cells","It fills the skeleton at birth"],["It's mostly fat","It fills most of the shaft in adults"]]}
 ]

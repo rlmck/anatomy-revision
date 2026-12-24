@@ -163,3 +163,9 @@ The atlas gives each joint's type. It says nothing for these three, because the 
 - **What counts as fascia.** Some sources call the epimysium and aponeuroses deep fascia, and some keep them separate.
 - **Myofascial release.** One review found it eases long-term low back pain, from only eight trials.
 - **Which toe or ankle movement tightens the plantar fascia.** One StatPearls page says bending the ankle up. Two say bending the toes up, which the card uses.
+
+## Bone
+
+- **Which type the hip bone is.** Gray's calls it flat. Many modern lists call it irregular. The app doesn't say.
+- **Whether sesamoid bones are a type of their own.** Gray's puts them with the short bones. StatPearls lists them as a fifth type, which the app follows, while saying the name is about where they sit.
+- **Whether the pisiform is a sesamoid bone or a carpal.** It's both in some lists, so no question asks which type it is.

@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. That makes 386 live cards: 313 core and 73 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day. That makes 402 live cards: 313 core and 89 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2294,6 +2294,29 @@ Nineteen cards that had been waiting were rewritten from open sources to fill ga
 - Mandible (`msk:mandible`): The lower jaw, the only bone of the skull that moves freely. [en.wikisource.org](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Skull), [NHS](https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/)
 
 One older card changed as well: the knee jerk now offers the ankle jerk as a wrong answer.
+
+## Added later on 24 December 2026
+
+Sixteen cards on the hand, inner thigh, knee and foot, all extras, to match topics in the course's own material. Twelve had been waiting and were rewritten from open sources. The triquetrum, trapezoid, capitate and spring ligament were written new. Each had a second reader, with nine small corrections made afterwards.
+
+- Lumbricals (`msk:lumbricals`): Slim hand muscles that start on tendons, and bend the knuckles while straightening the joints beyond. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24484/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-19591/)
+- Palmar interossei (`msk:palmar-interossei`): Small hand muscles that draw the fingers together. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26548/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23637/)
+- Dorsal interossei (`msk:dorsal-interossei`): Small hand muscles that spread the fingers apart. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20666/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23637/)
+- Triquetrum (`msk:triquetrum`): Carpal bone on the little finger side of the wrist, just behind the pisiform. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18977/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8226417/)
+- Trapezoid (`msk:trapezoid`): Wedge-shaped carpal bone at the base of the index finger's metacarpal. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12333780/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10949045/)
+- Capitate (`msk:capitate`): The largest carpal bone, in the centre of the wrist. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18977/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32561/)
+- Adductor magnus (`msk:adductor-magnus`): The largest inner thigh muscle, with one part that works like a hamstring. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17186/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17189/)
+- Adductor longus (`msk:adductor-longus`): The inner thigh muscle most often injured in a groin strain. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17189/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32251/)
+- Adductor brevis (`msk:adductor-brevis`): Inner thigh muscle that lies between the two branches of the obturator nerve. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26089/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32251/)
+- Pectineus (`msk:pectineus`): Flat, four-sided muscle at the top of the inner thigh that brings the leg in and helps bend the hip. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32250/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21681/)
+- Gracilis (`msk:gracilis`): Long, thin inner thigh muscle, the only one of the adductor group that crosses the knee. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22380/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32251/)
+- Pes anserinus (`msk:pes-anserinus`): Shared attachment of three muscles on the inner side of the top of the shin bone. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27061/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22380/)
+- Popliteus (`msk:popliteus`): Small muscle behind the knee that unlocks it from fully straight. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27434/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24167/)
+- Medial longitudinal arch (`msk:medial-longitudinal-arch`): The higher of the two curves that run along the length of the foot, on the big toe side. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-35886/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-149120/)
+- Spring ligament (`msk:spring-ligament`): Band from the calcaneus to the navicular that holds up the head of the talus. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-35886/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7151198/)
+- Superficial fibular nerve (`neuro:superficial-fibular-nerve`): Nerve that supplies the muscles on the outer side of the lower leg, which turn the sole outwards. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29693/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32240/)
+
+Five older cards changed as well. The lunate's answer now adds "where it meets the radius", so that it can't be taken for the triquetrum. The scaphoid, pisiform, trapezium and hamate now say which row of the wrist they're in.
 
 ## Checked and left as they were
 

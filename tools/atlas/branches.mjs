@@ -66,12 +66,12 @@ B|neuro:tibial-nerve|s:medial-sural-cutaneous-nerve
 +B|s:lateral-plantar-nerve|s:digital-branches-lateral-plantar|Digital branches of the lateral plantar nerve|Common plantar digital branches of lateral plantar nerve;Proper plantar digital branches of lateral plantar nerve
 B|neuro:common-fibular-nerve|s:sural-communicating-branch-of-common-fibular-nerve
 B|neuro:common-fibular-nerve|neuro:deep-fibular-nerve
-B|neuro:common-fibular-nerve|s:superficial-fibular-nerve
+B|neuro:common-fibular-nerve|neuro:superficial-fibular-nerve
 +B|neuro:deep-fibular-nerve|s:muscular-branches-deep-fibular|Muscular branches of the deep fibular nerve|Muscular branches of deep fibular nerve
 +B|neuro:deep-fibular-nerve|s:dorsal-digital-deep-fibular|Dorsal digital branches of the deep fibular nerve|Dorsal digital branches of deep fibular nerve
-+B|s:superficial-fibular-nerve|s:medial-dorsal-cutaneous-nerve|Medial dorsal cutaneous nerve of the foot|Medial dorsal cutaneous nerve of foot
-+B|s:superficial-fibular-nerve|s:intermediate-dorsal-cutaneous-nerve|Intermediate dorsal cutaneous nerve of the foot|Intermediate dorsal cutaneous nerve of foot
-+B|s:superficial-fibular-nerve|s:dorsal-digital-superficial-fibular|Dorsal digital branches of the superficial fibular nerve|Dorsal digital branches of superficial fibular nerve
++B|neuro:superficial-fibular-nerve|s:medial-dorsal-cutaneous-nerve|Medial dorsal cutaneous nerve of the foot|Medial dorsal cutaneous nerve of foot
++B|neuro:superficial-fibular-nerve|s:intermediate-dorsal-cutaneous-nerve|Intermediate dorsal cutaneous nerve of the foot|Intermediate dorsal cutaneous nerve of foot
++B|neuro:superficial-fibular-nerve|s:dorsal-digital-superficial-fibular|Dorsal digital branches of the superficial fibular nerve|Dorsal digital branches of superficial fibular nerve
 +B|neuro:trigeminal-nerve|s:ophthalmic-nerve|Ophthalmic nerve (V1)|Ophthalmic nerve
 +B|neuro:trigeminal-nerve|s:maxillary-nerve|Maxillary nerve (V2)|Maxillary nerve
 +B|neuro:trigeminal-nerve|s:mandibular-nerve|Mandibular nerve (V3)|Anterior division of mandibular nerve;Posterior division of mandibular nerve

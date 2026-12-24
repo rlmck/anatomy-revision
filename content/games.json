@@ -320,8 +320,9 @@
         { "card": "msk:rectus-femoris", "t": "Rectus femoris", "g": 0 },
         { "card": "msk:sartorius", "t": "Sartorius", "g": 0 },
         { "card": "msk:quadriceps", "t": "Vastus medialis", "g": 0 },
-        { "card": "msk:hip-adductors", "t": "Adductor longus", "g": 1 },
-        { "card": "neuro:obturator-nerve", "t": "Gracilis", "g": 1 },
+        { "card": "msk:adductor-longus", "t": "Adductor longus", "g": 1 },
+        { "card": "msk:adductor-brevis", "t": "Adductor brevis", "g": 1 },
+        { "card": "msk:gracilis", "t": "Gracilis", "g": 1 },
         { "card": "msk:soleus", "t": "Soleus", "g": 2 },
         { "card": "msk:gastrocnemius", "t": "Gastrocnemius", "g": 2 },
         { "card": "msk:tibialis-posterior", "t": "Tibialis posterior", "g": 2 },
@@ -541,6 +542,23 @@
         { "card": "msk:lacrimal-bones", "t": "Lacrimal bones", "g": 1 },
         { "card": "msk:nasal-bones", "t": "Nasal bones", "g": 1 },
         { "card": "msk:inferior-nasal-conchae", "t": "Inferior nasal conchae", "g": 1 }
+      ]
+    },
+    {
+      "id": "sort:carpal",
+      "deck": "msk",
+      "name": "Two rows of the wrist",
+      "ask": "Which row of carpal bones is it in?",
+      "groups": ["Nearer the forearm", "Nearer the fingers"],
+      "items": [
+        { "card": "msk:scaphoid", "t": "Scaphoid", "g": 0 },
+        { "card": "msk:lunate", "t": "Lunate", "g": 0 },
+        { "card": "msk:triquetrum", "t": "Triquetrum", "g": 0 },
+        { "card": "msk:pisiform", "t": "Pisiform", "g": 0 },
+        { "card": "msk:trapezium", "t": "Trapezium", "g": 1 },
+        { "card": "msk:trapezoid", "t": "Trapezoid", "g": 1 },
+        { "card": "msk:capitate", "t": "Capitate", "g": 1 },
+        { "card": "msk:hamate", "t": "Hamate", "g": 1 }
       ]
     }
   ],

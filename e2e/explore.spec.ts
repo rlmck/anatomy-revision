@@ -160,7 +160,7 @@ test("tapping the named part on the picture is right, and tapping another says w
   const GROUPS: Record<string, string[]> = {
     "msk:quadriceps": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"],
     "msk:hamstrings": ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"],
-    "msk:hip-adductors": ["s:adductor-longus", "s:adductor-brevis", "s:adductor-magnus", "s:pectineus", "s:gracilis"],
+    "msk:hip-adductors": ["msk:adductor-longus", "msk:adductor-brevis", "msk:adductor-magnus", "msk:pectineus", "msk:gracilis"],
     "msk:iliopsoas": ["s:iliacus", "s:psoas-major"],
   };
   const plates = JSON.parse(readFileSync("src/plates.json", "utf8")) as Record<string, { targets?: Record<string, [number, number]> }>;

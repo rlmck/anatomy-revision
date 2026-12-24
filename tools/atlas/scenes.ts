@@ -148,7 +148,7 @@ const ideas = (): Scene[] => {
     lit("msk:ball-and-socket-joint", ["msk:hip-bone", "msk:femur"], V3([-0.09, 0.86, 0], 0.1, -30)),
     lit("msk:condyloid-joint", ["msk:radius", "msk:scaphoid", "msk:lunate"], V3([-0.255, 0.855, 0.02], 0.06, 0)),
     lit("msk:saddle-joint", ["msk:trapezium"], V3([-0.275, 0.83, 0.03], 0.05, -20), { mark: [-0.285, 0.839, 0.033] }),
-    lit("msk:plane-joint", ["s:capitate-bone", "msk:hamate", "s:trapezoid-bone", "msk:scaphoid", "msk:lunate", "s:triquetrum-bone", "msk:trapezium"], V3([-0.26, 0.835, 0.02], 0.06, 0)),
+    lit("msk:plane-joint", ["msk:capitate", "msk:hamate", "msk:trapezoid", "msk:scaphoid", "msk:lunate", "msk:triquetrum", "msk:trapezium"], V3([-0.26, 0.835, 0.02], 0.06, 0)),
     lit("msk:lordosis", ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:lumbar-vertebrae"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
     lit("msk:kyphosis", ["msk:thoracic-vertebrae", "msk:sacrum"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
     of("msk:tennis-elbow", "msk:wrist-extensors", { r: 0.13, at: [-0.235, 1.07, -0.02] }, landmarkById.get("msk:lateral-epicondyle")!.at),

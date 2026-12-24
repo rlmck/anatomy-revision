@@ -362,7 +362,7 @@
     {"name":"The upper arm","t":"One long bone, with a big bump at the top for three of the cuff muscles.","from":["msk:humerus","msk:greater-tubercle"],"cards":["msk:humerus","msk:greater-tubercle"]},
     {"name":"The elbow","t":"Three bumps you can feel: one at the back and one on each side.","from":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"],"cards":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"]},
     {"name":"The forearm","t":"Radius on the thumb side, ulna on the little finger side.","from":["msk:radius","msk:ulna"],"cards":["msk:radius","msk:ulna"]},
-    {"name":"The wrist and hand","t":"Five of the small carpal bones, and the five long bones of the palm. The scaphoid is the one that breaks most often.","from":["msk:scaphoid","msk:lunate","msk:pisiform","msk:trapezium","msk:hamate","msk:metacarpals"],"cards":["msk:scaphoid","msk:metacarpals","msk:lunate","msk:pisiform","msk:trapezium","msk:hamate"]}
+    {"name":"The wrist and hand","t":"Eight carpal bones in two rows of four, and the five long bones of the palm. From the thumb side, the row nearer the forearm is scaphoid, lunate, triquetrum and pisiform. The row nearer the fingers is trapezium, trapezoid, capitate and hamate.","from":["msk:scaphoid","msk:lunate","msk:triquetrum","msk:pisiform","msk:trapezium","msk:trapezoid","msk:capitate","msk:hamate","msk:metacarpals"],"cards":["msk:scaphoid","msk:lunate","msk:triquetrum","msk:pisiform","msk:trapezium","msk:trapezoid","msk:capitate","msk:hamate","msk:metacarpals"]}
   ],
   "together": { "name": "From the chest to the hand", "steps": [
     {"h":"A strut","t":"The clavicle links the sternum to the scapula.","from":["msk:clavicle"],"pic":"msk:clavicle"},
@@ -383,7 +383,8 @@
     {"a":"msk:radius","b":"msk:ulna","t":"Radius is on the thumb side and rotates. Ulna is on the little finger side and makes the point of the elbow."},
     {"a":"msk:medial-epicondyle","b":"msk:lateral-epicondyle","t":"Wrist flexors start on the medial side. Most wrist extensors start on the lateral side."},
     {"a":"msk:acromion","b":"msk:coracoid-process","t":"The acromion is the tip of the shoulder. The coracoid is the hook at the front."},
-    {"a":"msk:pisiform","b":"msk:hamate","t":"Both are on the little finger side. The pisiform sits in a tendon in the near row. The hamate is in the far row and has a hook."}
+    {"a":"msk:pisiform","b":"msk:hamate","t":"Both are on the little finger side. The pisiform sits in a tendon in the near row. The hamate is in the far row and has a hook."},
+    {"a":"msk:trapezium","b":"msk:trapezoid","t":"The trapezium is under the thumb. The trapezoid is next to it, under the index finger."}
   ]
 },
 "lowerbone": {
@@ -458,7 +459,8 @@
     {"name":"Turning the palm","t":"One turns it up, the other turns it down. Biceps helps turn it up, and is the stronger when the elbow is bent.","from":["msk:supinator","msk:biceps-brachii","msk:pronator-teres"],"cards":["msk:supinator","msk:pronator-teres"]},
     {"name":"Moving the wrist","t":"Two groups, named by what they do, starting on opposite sides of the elbow.","from":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"],"cards":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"]},
     {"name":"Bending the fingers","t":"Two muscles, one in front of the other. The front one bends the middle joints, and the deep one bends the tips.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"],"cards":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]},
-    {"name":"The wrist and thumb","t":"A channel for the median nerve, and the thumb muscles, most of which it supplies.","from":["msk:carpal-tunnel","msk:thenar-muscles"],"cards":["msk:carpal-tunnel","msk:thenar-muscles"]}
+    {"name":"The wrist and thumb","t":"A channel for the median nerve, and the thumb muscles, most of which it supplies.","from":["msk:carpal-tunnel","msk:thenar-muscles"],"cards":["msk:carpal-tunnel","msk:thenar-muscles"]},
+    {"name":"Small muscles of the hand","t":"One set bends the knuckles with the fingers straight. The other two draw the fingers together and spread them apart. The ulnar nerve supplies all but two of these small muscles.","from":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"],"cards":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"]}
   ],
   "together": { "name": "Bending, turning, straightening", "steps": [
     {"h":"Bend","t":"Brachialis is the main flexor, whichever way the palm faces. Biceps helps.","from":["msk:brachialis","msk:biceps-brachii","msk:synergist"],"move":"curl"},
@@ -470,14 +472,16 @@
     {"h":"Carpal tunnel syndrome","t":"The median nerve is squeezed at the wrist, giving numbness and tingling from the thumb to half of the ring finger.","from":["msk:carpal-tunnel"]},
     {"h":"Look at the thumb pad","t":"The thenar muscles can waste in severe carpal tunnel syndrome.","from":["msk:thenar-muscles"]},
     {"h":"Wrist drop","t":"Radial nerve damage stops the wrist extensors working.","from":["msk:wrist-extensors"]},
-    {"h":"A cut or caught finger","t":"Test both finger flexors. If the tip won't bend, suspect flexor digitorum profundus.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]}
+    {"h":"A cut or caught finger","t":"Test both finger flexors. If the tip won't bend, suspect flexor digitorum profundus.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]},
+    {"h":"Spread your fingers","t":"Ask the person to spread them while you resist. Weakness can point to the ulnar nerve.","from":["msk:dorsal-interossei"]}
   ],
   "mix": [
     {"a":"msk:biceps-brachii","b":"msk:brachialis","t":"Biceps bends the elbow and turns the palm up. Brachialis only bends, and is the main one."},
     {"a":"msk:supinator","b":"msk:pronator-teres","t":"Supinator turns the palm up. Pronator teres turns it down."},
     {"a":"msk:wrist-flexors","b":"msk:wrist-extensors","t":"Flexors start on the medial side of the elbow. Extensors start on or near the lateral side."},
     {"a":"msk:brachioradialis","b":"msk:wrist-extensors","t":"They share the radial nerve, but brachioradialis bends the elbow and doesn't cross the wrist."},
-    {"a":"msk:flexor-digitorum-superficialis","b":"msk:flexor-digitorum-profundus","t":"Superficialis is in front and bends the middle joints. Profundus is deeper and bends the fingertips."}
+    {"a":"msk:flexor-digitorum-superficialis","b":"msk:flexor-digitorum-profundus","t":"Superficialis is in front and bends the middle joints. Profundus is deeper and bends the fingertips."},
+    {"a":"msk:palmar-interossei","b":"msk:dorsal-interossei","t":"Palmar draws the fingers together. Dorsal spreads them apart."}
   ]
 },
 "hip": {
@@ -489,7 +493,8 @@
     {"name":"The joint","t":"A ball and socket, like the shoulder but much deeper.","from":["msk:hip-joint"],"cards":["msk:hip-joint"]},
     {"name":"The buttock","t":"Three gluteals, large to small and outside to in, with piriformis deep among them. The last card is the sign that two of them are weak.","from":["msk:gluteus-maximus","msk:gluteus-medius","msk:gluteus-minimus","msk:piriformis","msk:trendelenburg-sign"],"cards":["msk:gluteus-maximus","msk:gluteus-medius","msk:gluteus-minimus","msk:piriformis","msk:trendelenburg-sign"]},
     {"name":"The front","t":"Muscles that bend the hip, and the four-part group that straightens the knee.","from":["msk:iliopsoas","msk:sartorius","msk:rectus-femoris","msk:quadriceps"],"cards":["msk:iliopsoas","msk:sartorius","msk:rectus-femoris","msk:quadriceps"]},
-    {"name":"The side and inner thigh","t":"A small muscle that tightens a long band, and the group that brings the leg in.","from":["msk:tensor-fasciae-latae","msk:iliotibial-band","msk:hip-adductors"],"cards":["msk:tensor-fasciae-latae","msk:iliotibial-band","msk:hip-adductors"]},
+    {"name":"The side","t":"A small muscle that tightens a long band.","from":["msk:tensor-fasciae-latae","msk:iliotibial-band"],"cards":["msk:tensor-fasciae-latae","msk:iliotibial-band"]},
+    {"name":"The inner thigh","t":"Five muscles that bring the leg in. Magnus is the largest, gracilis reaches past the knee, and pectineus mainly has a different nerve from the rest.","from":["msk:hip-adductors","msk:adductor-magnus","msk:gracilis","msk:pectineus"],"cards":["msk:hip-adductors","msk:adductor-longus","msk:adductor-brevis","msk:adductor-magnus","msk:pectineus","msk:gracilis"]},
     {"name":"The back","t":"Three muscles that bend the knee. Most of the group also extends the hip.","from":["msk:hamstrings"],"cards":["msk:hamstrings"]}
   ],
   "together": { "name": "Standing on one leg", "steps": [
@@ -501,13 +506,15 @@
     {"h":"Trendelenburg sign","t":"It points to weak abductors on the standing leg, not on the side that drops.","from":["msk:trendelenburg-sign"]},
     {"h":"Getting out of a chair","t":"Gluteus maximus powers standing up, stairs and running.","from":["msk:gluteus-maximus"]},
     {"h":"Buttock pain with sciatica","t":"The sciatic nerve usually passes just below piriformis, which may irritate it.","from":["msk:piriformis"]},
-    {"h":"Two-joint muscles","t":"Rectus femoris crosses the hip and the knee, so it bends one and straightens the other.","from":["msk:rectus-femoris"]}
+    {"h":"Two-joint muscles","t":"Rectus femoris crosses the hip and the knee, so it bends one and straightens the other.","from":["msk:rectus-femoris"]},
+    {"h":"A strain in the groin","t":"Kicking and quick changes of direction can cause it. Adductor longus is the one most often hurt.","from":["msk:adductor-longus"]}
   ],
   "mix": [
     {"a":"msk:gluteus-medius","b":"msk:gluteus-maximus","t":"Medius lifts the leg out and levels the pelvis. Maximus extends the hip."},
     {"a":"msk:quadriceps","b":"msk:hamstrings","t":"Quadriceps straightens the knee from the front. Hamstrings bend it from the back."},
     {"a":"msk:iliopsoas","b":"msk:rectus-femoris","t":"Both bend the hip. Only rectus femoris also straightens the knee."},
-    {"a":"msk:tensor-fasciae-latae","b":"msk:sartorius","t":"TFL turns the thigh in. Sartorius turns it out."}
+    {"a":"msk:tensor-fasciae-latae","b":"msk:sartorius","t":"TFL turns the thigh in. Sartorius turns it out."},
+    {"a":"msk:adductor-longus","b":"msk:adductor-magnus","t":"Longus is the one most often strained. Magnus is the largest, and part of it works like a hamstring."}
   ]
 },
 "knee": {
@@ -519,7 +526,8 @@
     {"name":"The joints","t":"The main one is where the thigh bone meets the shin bone. The other is behind the kneecap.","from":["msk:knee-joint","msk:patellofemoral-joint"],"cards":["msk:knee-joint","msk:patellofemoral-joint"]},
     {"name":"The pads","t":"One on each side. The inner one is tied to the MCL, so it moves less and tears more.","from":["msk:medial-meniscus","msk:lateral-meniscus"],"cards":["msk:medial-meniscus","msk:lateral-meniscus"]},
     {"name":"The ligaments","t":"Two stop the shin sliding, forwards or back. Two resist it being pushed sideways.","from":["msk:acl","msk:pcl","msk:mcl","msk:lcl"],"cards":["msk:acl","msk:pcl","msk:mcl","msk:lcl"]},
-    {"name":"The hamstrings","t":"One on the outer side and two on the inner, one on top of the other.","from":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"],"cards":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"]}
+    {"name":"The hamstrings","t":"One on the outer side and two on the inner, one on top of the other.","from":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"],"cards":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"]},
+    {"name":"Inside and behind","t":"Three tendons meet on the inner side of the shin bone. Behind the joint, a small muscle unlocks it.","from":["msk:pes-anserinus","msk:popliteus"],"cards":["msk:pes-anserinus","msk:popliteus"]}
   ],
   "together": { "name": "Bending, straightening and staying put", "steps": [
     {"h":"Straighten","t":"Quadriceps does it, with the patella improving its leverage.","from":["msk:quadriceps","msk:patella"],"move":"straighten"},
@@ -550,7 +558,7 @@
     {"name":"The joints and a ligament","t":"The ligament is the one most often sprained.","from":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"],"cards":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"]},
     {"name":"The calf","t":"Two big muscles, one tendon, and a deep one that holds up the arch.","from":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"],"cards":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"]},
     {"name":"The front and outer side","t":"One lifts and turns in. The other turns out.","from":["msk:tibialis-anterior","msk:fibularis-longus"],"cards":["msk:tibialis-anterior","msk:fibularis-longus"]},
-    {"name":"Under the foot","t":"A thick band that supports the arch.","from":["msk:plantar-fascia"],"cards":["msk:plantar-fascia"]}
+    {"name":"Under the foot","t":"The inner arch, and two things that help hold it up: a thick band along the sole and a short ligament under the talus.","from":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"],"cards":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"]}
   ],
   "together": { "name": "Up, down and side to side", "steps": [
     {"h":"Lift","t":"Tibialis anterior brings the foot up at the ankle.","from":["msk:tibialis-anterior","msk:talocrural-joint"],"move":"lift-foot"},
@@ -568,7 +576,8 @@
     {"a":"msk:gastrocnemius","b":"msk:soleus","t":"Gastrocnemius has two heads and crosses the knee. Soleus lies under it and doesn't."},
     {"a":"msk:tibialis-anterior","b":"msk:tibialis-posterior","t":"Both turn the sole in. Anterior lifts the foot, posterior helps point it."},
     {"a":"msk:talocrural-joint","b":"msk:subtalar-joint","t":"The talocrural joint tips the foot up and down. The subtalar joint turns it in and out."},
-    {"a":"msk:tibialis-posterior","b":"msk:fibularis-longus","t":"Tibialis posterior turns the sole in. Fibularis longus turns it out. Both support the arch."}
+    {"a":"msk:tibialis-posterior","b":"msk:fibularis-longus","t":"Tibialis posterior turns the sole in. Fibularis longus turns it out. Both support the arch."},
+    {"a":"msk:plantar-fascia","b":"msk:spring-ligament","t":"The plantar fascia runs from the heel to the toes. The spring ligament is short, from the calcaneus to the navicular."}
   ]
 },
 "trunk": {
@@ -758,7 +767,7 @@
     {"name":"The networks","t":"C5 to T1 for the arm. L1 to L4, then L4 to S4, for the leg.","from":["neuro:brachial-plexus","neuro:lumbar-plexus","neuro:sacral-plexus"],"cards":["neuro:brachial-plexus","neuro:lumbar-plexus","neuro:sacral-plexus"]},
     {"name":"The arm","t":"The five branches of the brachial plexus.","from":["neuro:brachial-plexus"],"cards":["neuro:musculocutaneous-nerve","neuro:axillary-nerve","neuro:radial-nerve","neuro:median-nerve","neuro:ulnar-nerve"]},
     {"name":"The thigh","t":"Front, inside and back.","from":["neuro:femoral-nerve","neuro:obturator-nerve","neuro:sciatic-nerve"],"cards":["neuro:femoral-nerve","neuro:obturator-nerve","neuro:sciatic-nerve"]},
-    {"name":"Below the knee","t":"The sciatic nerve splits in two, and one of those splits again.","from":["neuro:sciatic-nerve","neuro:deep-fibular-nerve"],"cards":["neuro:tibial-nerve","neuro:common-fibular-nerve","neuro:deep-fibular-nerve"]},
+    {"name":"Below the knee","t":"The sciatic nerve splits in two, and one of those splits again: a deep branch for the front of the shin and a superficial one for the outer side.","from":["neuro:sciatic-nerve","neuro:common-fibular-nerve","neuro:deep-fibular-nerve","neuro:superficial-fibular-nerve"],"cards":["neuro:tibial-nerve","neuro:common-fibular-nerve","neuro:deep-fibular-nerve","neuro:superficial-fibular-nerve"]},
     {"name":"Breathing","t":"From the neck to the diaphragm.","from":["neuro:phrenic-nerve"],"cards":["neuro:phrenic-nerve"]}
   ],
   "together": { "name": "From the spine to the foot", "steps": [
@@ -778,7 +787,8 @@
     {"a":"neuro:median-nerve","b":"neuro:ulnar-nerve","t":"Median takes most forearm flexors and the thumb pad. Ulnar takes most small hand muscles."},
     {"a":"neuro:femoral-nerve","b":"neuro:obturator-nerve","t":"Femoral is the front of the thigh. Obturator is the inner side."},
     {"a":"neuro:tibial-nerve","b":"neuro:common-fibular-nerve","t":"Tibial goes to the calf and points the foot. Common fibular winds round the outside and helps lift it."},
-    {"a":"neuro:musculocutaneous-nerve","b":"neuro:radial-nerve","t":"Musculocutaneous bends the elbow. Radial straightens it."}
+    {"a":"neuro:musculocutaneous-nerve","b":"neuro:radial-nerve","t":"Musculocutaneous bends the elbow. Radial straightens it."},
+    {"a":"neuro:deep-fibular-nerve","b":"neuro:superficial-fibular-nerve","t":"The deep one lifts the foot. The superficial one turns the sole outwards."}
   ]
 },
 "reflex": {

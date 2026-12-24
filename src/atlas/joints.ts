@@ -27,7 +27,7 @@ type At = Joint["at"][number];
 
 const FINGERS = ["msk:metacarpals", "s:phalanges-hand"];
 const TOES = ["msk:metatarsals", "s:phalanges-foot"];
-const CARPALS = ["msk:scaphoid", "msk:lunate", "s:triquetrum-bone", "msk:pisiform", "msk:trapezium", "s:trapezoid-bone", "s:capitate-bone", "msk:hamate"];
+const CARPALS = ["msk:scaphoid", "msk:lunate", "msk:triquetrum", "msk:pisiform", "msk:trapezium", "msk:trapezoid", "msk:capitate", "msk:hamate"];
 const SPINE = ["msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae"];
 const same = (r: number, pts: readonly [number, number, number][]): At[] => pts.map((p) => [...p, r]);
 
@@ -37,7 +37,7 @@ export const JOINTS: readonly Joint[] = [
   { id: "msk:acromioclavicular-joint", name: "Acromioclavicular joint", bones: ["msk:clavicle", "msk:scapula"], at: [[-0.1514, 1.4152, -0.0361, 0.013]], view: { r: 0.06, az: -20, el: 25 } },
   { id: "msk:sternoclavicular-joint", name: "Sternoclavicular joint", bones: ["msk:clavicle", "msk:sternum"], at: [[-0.0183, 1.3944, 0.0392, 0.015]], view: { r: 0.075, az: -5 } },
   { id: "j:elbow", name: "Elbow joint", what: "Hinge joint between the humerus and the radius and ulna", type: "msk:hinge-joint", bones: ["msk:humerus", "msk:ulna", "msk:radius"], at: [[-0.223, 1.096, -0.035, 0.022]], view: { r: 0.075, az: 0 } },
-  { id: "j:wrist", name: "Wrist joint", what: "Condyloid joint between the radius and the first row of carpal bones", type: "msk:condyloid-joint", bones: ["msk:radius", "msk:scaphoid", "msk:lunate", "s:triquetrum-bone"], at: [[-0.2655, 0.8595, 0.0165, 0.016]], view: { r: 0.06, az: 0 } },
+  { id: "j:wrist", name: "Wrist joint", what: "Condyloid joint between the radius and the first row of carpal bones", type: "msk:condyloid-joint", bones: ["msk:radius", "msk:scaphoid", "msk:lunate", "msk:triquetrum"], at: [[-0.2655, 0.8595, 0.0165, 0.016]], view: { r: 0.06, az: 0 } },
   { id: "j:thumb-base", name: "Carpometacarpal joint of the thumb", what: "Saddle joint between the trapezium and the first metacarpal", type: "msk:saddle-joint", bones: ["msk:trapezium", "msk:metacarpals"], at: [[-0.2864, 0.8423, 0.0276, 0.0105]], view: { r: 0.05, az: -20 } },
   { id: "j:knuckles", name: "Metacarpophalangeal joints (knuckles)", what: "Condyloid joints between the metacarpals and the first bones of the fingers", type: "msk:condyloid-joint", bones: FINGERS, at: same(0.0095, [[-0.2746, 0.7706, 0.0389], [-0.2958, 0.7691, 0.0386], [-0.2551, 0.7753, 0.0391], [-0.2372, 0.7824, 0.0417]]), view: { r: 0.075, az: 180 } },
   { id: "j:finger-middle", name: "Proximal interphalangeal joints", what: "Hinge joints in the middle of each finger", type: "msk:hinge-joint", bones: ["s:phalanges-hand"], at: same(0.0075, [[-0.2814, 0.7323, 0.0625], [-0.3093, 0.7351, 0.0553], [-0.2569, 0.7384, 0.0603], [-0.2335, 0.7521, 0.0586]]), view: { r: 0.07, az: 180, el: -20 } },
@@ -45,7 +45,7 @@ export const JOINTS: readonly Joint[] = [
   { id: "j:proximal-radioulnar", name: "Proximal radioulnar joint", what: "Pivot joint where the head of the radius turns against the ulna", type: "msk:pivot-joint", small: true, bones: ["msk:radius", "msk:ulna"], at: [[-0.2282, 1.0838, -0.0318, 0.011]], view: { r: 0.06, az: 0 } },
   { id: "j:distal-radioulnar", name: "Distal radioulnar joint", what: "Pivot joint where the lower end of the radius turns round the ulna", type: "msk:pivot-joint", small: true, bones: ["msk:radius", "msk:ulna"], at: [[-0.2551, 0.8662, 0.016, 0.0095]], view: { r: 0.05, az: 0 } },
   { id: "j:midcarpal", name: "Midcarpal joint", what: "Joint between the two rows of carpal bones", small: true, bones: CARPALS, at: same(0.0085, [[-0.2611, 0.8479, 0.0195], [-0.2745, 0.847, 0.021], [-0.25, 0.846, 0.021]]), view: { r: 0.045, az: 0 } },
-  { id: "j:carpometacarpal", name: "Carpometacarpal joints of the fingers", what: "Plane joints between the carpal bones and the metacarpals", type: "msk:plane-joint", small: true, bones: ["s:trapezoid-bone", "s:capitate-bone", "msk:hamate", "msk:metacarpals"], at: same(0.0075, [[-0.2669, 0.834, 0.0185], [-0.2769, 0.835, 0.0197], [-0.256, 0.8333, 0.0194], [-0.2489, 0.835, 0.0239]]), view: { r: 0.05, az: 180 } },
+  { id: "j:carpometacarpal", name: "Carpometacarpal joints of the fingers", what: "Plane joints between the carpal bones and the metacarpals", type: "msk:plane-joint", small: true, bones: ["msk:trapezoid", "msk:capitate", "msk:hamate", "msk:metacarpals"], at: same(0.0075, [[-0.2669, 0.834, 0.0185], [-0.2769, 0.835, 0.0197], [-0.256, 0.8333, 0.0194], [-0.2489, 0.835, 0.0239]]), view: { r: 0.05, az: 180 } },
   { id: "j:thumb-knuckle", name: "Metacarpophalangeal joint of the thumb", what: "Joint between the first metacarpal and the first bone of the thumb", small: true, bones: FINGERS, at: [[-0.3142, 0.8133, 0.0487, 0.0095]], view: { r: 0.05, az: -30 } },
   { id: "j:thumb-end", name: "Interphalangeal joint of the thumb", what: "Hinge joint between the two bones of the thumb", type: "msk:hinge-joint", small: true, bones: ["s:phalanges-hand"], at: [[-0.3248, 0.7881, 0.062, 0.008]], view: { r: 0.05, az: -30 } },
   /* head and trunk */

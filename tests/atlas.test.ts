@@ -96,7 +96,7 @@ it("gives every nerve and vessel a parent of its own kind, and no circles", () =
   // A card about a nerve still covers its branches, and a branch is only itself.
   expect(partsOf("neuro:radial-nerve").map((s) => s.id)).toContain("s:posterior-interosseous-nerve");
   expect(partsOf("s:deep-branch-radial").map((s) => s.id)).toEqual(["s:deep-branch-radial", "s:posterior-interosseous-nerve"]);
-  expect(find("peroneal nerve").map((x) => x.id)).toContain("s:superficial-fibular-nerve");
+  expect(find("peroneal nerve").map((x) => x.id)).toContain("neuro:superficial-fibular-nerve");
   expect(find("lateral antebrachial").map((x) => x.id)).toContain("s:lateral-antebrachial-cutaneous-nerve");
 });
 

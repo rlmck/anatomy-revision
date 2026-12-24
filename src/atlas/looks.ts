@@ -20,6 +20,8 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "msk:plantar-fascia": { az: 180 },
   // From the palm, where its hook is.
   "msk:hamate": { az: 12, clear: ["msk:pisiform"] },
+  // From the palm, with the tendons and lumbricals in front of them turned to glass.
+  "msk:palmar-interossei": { az: 0, clear: ["msk:lumbricals", "msk:flexor-digitorum-profundus", "msk:flexor-digitorum-superficialis", "s:adductor-pollicis", "s:flexor-pollicis-longus", "s:palmar-aponeurosis", "s:flexor-digiti-minimi-hand", "s:opponens-digiti-minimi-hand", "s:abductor-digiti-minimi-hand"] },
   "neuro:median-nerve": { az: -8 },
   "neuro:femoral-nerve": { az: -10 },
   "neuro:obturator-nerve": { az: 0 },

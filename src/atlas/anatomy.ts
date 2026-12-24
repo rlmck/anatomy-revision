@@ -3,7 +3,7 @@ import { type MoveName, RIG } from "./moves";
 import { CRANIUM, FACE, landmarkById, type Pack, SKULL, type Structure, structureById, structures } from "./structures";
 
 /** Cards about several structures at once, or about where some meet. Everything listed is drawn together. */
-const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "s:capitate-bone", "msk:hamate", "msk:lunate", "msk:pisiform", "msk:trapezium", "s:trapezoid-bone", "s:triquetrum-bone"];
+const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "msk:capitate", "msk:hamate", "msk:lunate", "msk:pisiform", "msk:trapezium", "msk:trapezoid", "msk:triquetrum"];
 const legs = ["msk:hip-bone", "msk:femur", "msk:patella", "msk:tibia", "msk:fibula", "msk:talus", "msk:calcaneus", "msk:metatarsals", "s:phalanges-foot", "s:cuneiforms", "s:cuboid-bone", "s:navicular-bone", "s:sesamoids-foot"];
 const lobes = ["neuro:frontal-lobe", "neuro:primary-motor-cortex", "neuro:parietal-lobe", "neuro:primary-somatosensory-cortex", "neuro:temporal-lobe", "neuro:occipital-lobe", "s:insula", "s:limbic-lobe"];
 const stem = ["s:midbrain", "s:pons", "neuro:medulla-oblongata"];
@@ -17,10 +17,12 @@ export const GROUPS: Record<string, readonly string[]> = {
   "msk:wrist-flexors": ["s:flexor-carpi-radialis", "s:flexor-carpi-ulnaris", "s:palmaris-longus"],
   "msk:wrist-extensors": ["s:extensor-carpi-radialis-longus", "s:extensor-carpi-radialis-brevis", "s:extensor-carpi-ulnaris"],
   "msk:thenar-muscles": ["s:abductor-pollicis-brevis", "s:flexor-pollicis-brevis", "s:opponens-pollicis"],
+  "msk:pes-anserinus": ["msk:sartorius", "msk:gracilis", "msk:semitendinosus"],
+  "msk:medial-longitudinal-arch": ["msk:calcaneus", "msk:talus", "s:navicular-bone", "s:cuneiforms", "msk:metatarsals"],
   "msk:carpal-tunnel": ["s:flexor-retinaculum-wrist", "neuro:median-nerve"],
   "msk:hip-joint": ["msk:hip-bone", "msk:femur"],
   "msk:iliopsoas": ["s:iliacus", "s:psoas-major"],
-  "msk:hip-adductors": ["s:adductor-longus", "s:adductor-brevis", "s:adductor-magnus", "s:pectineus", "s:gracilis"],
+  "msk:hip-adductors": ["msk:adductor-longus", "msk:adductor-brevis", "msk:adductor-magnus", "msk:pectineus", "msk:gracilis"],
   "msk:quadriceps": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"],
   "msk:hamstrings": ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"],
   "msk:knee-joint": ["msk:femur", "msk:tibia", "msk:patella", "msk:medial-meniscus", "msk:lateral-meniscus"],
@@ -133,7 +135,16 @@ export const NERVES: Record<string, readonly string[]> = {
   "msk:gluteus-minimus": ["s:superior-gluteal-nerve"],
   "msk:tensor-fasciae-latae": ["s:superior-gluteal-nerve"],
   "msk:piriformis": ["s:nerve-to-piriformis"],
+  "msk:lumbricals": ["neuro:median-nerve", "neuro:ulnar-nerve"],
+  "msk:palmar-interossei": ["neuro:ulnar-nerve"],
+  "msk:dorsal-interossei": ["neuro:ulnar-nerve"],
   "msk:hip-adductors": ["neuro:obturator-nerve"],
+  "msk:adductor-longus": ["neuro:obturator-nerve"],
+  "msk:adductor-brevis": ["neuro:obturator-nerve"],
+  "msk:adductor-magnus": ["neuro:obturator-nerve", "neuro:sciatic-nerve"],
+  "msk:pectineus": ["neuro:femoral-nerve"],
+  "msk:gracilis": ["neuro:obturator-nerve"],
+  "msk:popliteus": ["neuro:tibial-nerve"],
   "msk:sartorius": ["neuro:femoral-nerve"],
   "msk:rectus-femoris": ["neuro:femoral-nerve"],
   "msk:quadriceps": ["neuro:femoral-nerve"],
@@ -145,7 +156,7 @@ export const NERVES: Record<string, readonly string[]> = {
   "msk:soleus": ["neuro:tibial-nerve"],
   "msk:tibialis-posterior": ["neuro:tibial-nerve"],
   "msk:tibialis-anterior": ["neuro:deep-fibular-nerve"],
-  "msk:fibularis-longus": ["s:superficial-fibular-nerve"],
+  "msk:fibularis-longus": ["neuro:superficial-fibular-nerve"],
   "msk:rectus-abdominis": ["s:intercostal-nerves"],
   "msk:external-oblique": ["s:intercostal-nerves"],
   "msk:internal-oblique": ["s:intercostal-nerves", "s:iliohypogastric-nerve", "s:ilio-inguinal-nerve"],
@@ -184,8 +195,8 @@ export const GRIPS: Record<string, readonly [origin: Grip | null, insertion: Gri
   "msk:gluteus-minimus": [null, on(RIG.femur)],
   "msk:tensor-fasciae-latae": [null, { near: [RIG.shank], rides: RIG.femur, far: true }],
   "msk:piriformis": [null, on(RIG.femur)],
-  "s:adductor-brevis": [on(RIG.still), on(RIG.femur)],
-  "s:pectineus": [null, on(RIG.femur)],
+  "msk:adductor-brevis": [on(RIG.still), on(RIG.femur)],
+  "msk:pectineus": [null, on(RIG.femur)],
   "msk:tibialis-posterior": [null, on(RIG.foot)],
   "msk:fibularis-longus": [null, on(RIG.foot)],
 };
@@ -221,6 +232,11 @@ export const ACTIONS: Record<string, readonly MoveName[]> = {
   "msk:tensor-fasciae-latae": ["flexHip", "abductHip", "medialHip"],
   "msk:piriformis": ["lateralHip"],
   "msk:hip-adductors": ["adductHip"],
+  "msk:adductor-longus": ["adductHip"],
+  "msk:adductor-brevis": ["adductHip"],
+  "msk:adductor-magnus": ["adductHip", "extendHip"],
+  "msk:pectineus": ["adductHip", "flexHip"],
+  "msk:gracilis": ["adductHip", "flexKnee"],
   "msk:sartorius": ["flexHip", "abductHip", "lateralHip", "flexKnee"],
   "msk:rectus-femoris": ["extendKnee", "flexHip"],
   "msk:quadriceps": ["extendKnee"],

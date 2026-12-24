@@ -49,7 +49,7 @@ msk:gluteus-minimus|Gluteus minimus|Gluteus minimus muscle
 msk:tensor-fasciae-latae|Tensor fasciae latae|Tensor fasciae latae
 msk:iliotibial-band|Iliotibial band|Iliotibial tract
 msk:piriformis|Piriformis|Piriformis muscle
-s:adductor-magnus|Adductor magnus|Adductor magnus;(Adductor minimus)
+msk:adductor-magnus|Adductor magnus|Adductor magnus;(Adductor minimus)
 msk:sartorius|Sartorius|Sartorius muscle
 msk:rectus-femoris|Rectus femoris|Rectus femoris muscle
 s:vastus-lateralis|Vastus lateralis|Vastus lateralis muscle
@@ -172,7 +172,7 @@ neuro:sciatic-nerve|Sciatic nerve|Sciatic nerve
 neuro:tibial-nerve|Tibial nerve|Tibial nerve
 neuro:common-fibular-nerve|Common fibular nerve|Common fibular nerve
 neuro:deep-fibular-nerve|Deep fibular nerve|Deep fibular nerve
-s:superficial-fibular-nerve|Superficial fibular nerve|Superficial fibular nerve
+neuro:superficial-fibular-nerve|Superficial fibular nerve|Superficial fibular nerve
 s:intercostal-nerves|Intercostal nerves|Intercostal nerves
 s:sympathetic-trunk|Sympathetic trunk|Sympathetic trunk;Ganglia of sympathetic trunk
 s:spinal-roots-ventral|Ventral roots|Anterior root of spinal nerve

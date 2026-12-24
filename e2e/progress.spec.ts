@@ -192,7 +192,7 @@ test("a part of the body opens its guide, and practice starts from there", async
   await page.getByRole("button", { name: "Flashcards" }).click();
   await expect(page.locator(".where")).toContainText("New card");
   await page.keyboard.press("Escape");
-  await expect(page.locator(".resume")).toContainText("Knee, 1 of 11");
+  await expect(page.locator(".resume")).toContainText(`Knee, 1 of ${Math.min(12, cards.filter((c) => c.topic === "knee").length)}`);
   await go(page, "Progress");
   await page.getByRole("button", { name: /^Brain/ }).click();
   await expect(h1(page)).toHaveText("Brain");

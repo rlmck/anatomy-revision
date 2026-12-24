@@ -6,7 +6,7 @@ import { CRANIUM, FACE, landmarkById, type Pack, SKULL, type Structure, structur
 const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "msk:capitate", "msk:hamate", "msk:lunate", "msk:pisiform", "msk:trapezium", "msk:trapezoid", "msk:triquetrum"];
 const legs = ["msk:hip-bone", "msk:femur", "msk:patella", "msk:tibia", "msk:fibula", "msk:talus", "msk:calcaneus", "msk:metatarsals", "s:phalanges-foot", "s:cuneiforms", "s:cuboid-bone", "s:navicular-bone", "s:sesamoids-foot"];
 const lobes = ["neuro:frontal-lobe", "neuro:primary-motor-cortex", "neuro:parietal-lobe", "neuro:primary-somatosensory-cortex", "neuro:temporal-lobe", "neuro:occipital-lobe", "s:insula", "s:limbic-lobe"];
-const stem = ["s:midbrain", "s:pons", "neuro:medulla-oblongata"];
+const stem = ["neuro:midbrain", "neuro:pons", "neuro:medulla-oblongata"];
 const inPack = (p: Pack) => structures.filter((s) => s.at[p]).map((s) => s.id);
 
 export const GROUPS: Record<string, readonly string[]> = {
@@ -40,7 +40,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "found:femoral": ["msk:femur"],
   "neuro:cerebrum": lobes,
   "neuro:brainstem": stem,
-  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "s:hypothalamus", "neuro:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
+  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "neuro:hypothalamus", "neuro:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
   "neuro:peripheral-nervous-system": inPack("nerves"),
   "neuro:brachial-plexus": ["s:roots-brachial-plexus", "s:upper-trunk", "s:middle-trunk", "s:lower-trunk", "s:divisions-brachial-plexus", "s:posterior-cord"],
   "neuro:dorsal-root": ["s:spinal-roots-dorsal"],

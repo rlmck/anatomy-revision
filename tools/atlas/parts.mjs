@@ -230,26 +230,26 @@ neuro:occipital-lobe|Occipital lobe|@Occipital lobe
 s:insula|Insula|@Insula;~insula
 s:limbic-lobe|Cingulate gyrus|@Limbic lobe;~^Cingulate;Subparietal sulcus;Parieto-occipital sulcus;Central sulcus
 neuro:cerebellum|Cerebellum|@Cerebellum
-s:midbrain|Midbrain|Midbrain;Base of peduncle;Superior colliculus;Inferior colliculus
-s:pons|Pons|Pons
+neuro:midbrain|Midbrain|Midbrain;Base of peduncle;Superior colliculus;Inferior colliculus
+neuro:pons|Pons|Pons
 neuro:medulla-oblongata|Medulla oblongata|Medulla oblongata;Pyramid of medulla oblongata;Olive
 neuro:thalamus|Thalamus|Thalamus
-s:hypothalamus|Hypothalamus|Hypothalamus;Mamillary body
+neuro:hypothalamus|Hypothalamus|Hypothalamus;Mamillary body
 neuro:basal-ganglia|Basal ganglia|Caudate nucleus;Putamen;Globus pallidus
 s:hippocampus|Hippocampus|Hippocampus;Fornix
 s:amygdala|Amygdala|Amygdaloid body
 s:corpus-callosum|Corpus callosum|Corpus callosum
-s:ventricles|Ventricles|Lateral ventricle;Third ventricle;Fourth ventricle;Aqueduct of midbrain
+neuro:brain-ventricles|Ventricles|Lateral ventricle;Third ventricle;Fourth ventricle;Aqueduct of midbrain
 s:pituitary|Pituitary gland|Adenohypophysis;Neurohypophysis
 neuro:optic-nerve|Optic nerve (II)|Optic nerve (II);Optic chiasm;Optic tract
-s:olfactory-nerve|Olfactory nerve (I)|Olfactory nerve (I)
+neuro:olfactory-nerve|Olfactory nerve (I)|Olfactory nerve (I)
 neuro:oculomotor-nerve|Oculomotor nerve (III)|Oculomotor nerve (III)
-s:trochlear-nerve|Trochlear nerve (IV)|Trochlear nerve (IV)
+neuro:trochlear-nerve|Trochlear nerve (IV)|Trochlear nerve (IV)
 neuro:trigeminal-nerve|Trigeminal nerve (V)|Trigeminal nerve (V);Motor root of trigeminal nerve;Sensory root of trigeminal nerve
-s:abducens-nerve|Abducens nerve (VI)|Abducens nerve (VI)
+neuro:abducens-nerve|Abducens nerve (VI)|Abducens nerve (VI)
 neuro:facial-nerve|Facial nerve (VII)|Facial nerve (VII)
 neuro:vestibulocochlear-nerve|Vestibulocochlear nerve (VIII)|Vestibulocochlear nerve (VIII)
-s:glossopharyngeal-nerve|Glossopharyngeal nerve (IX)|Glossopharyngeal nerve (IX)
+neuro:glossopharyngeal-nerve|Glossopharyngeal nerve (IX)|Glossopharyngeal nerve (IX)
 neuro:vagus-nerve|Vagus nerve (X)|Vagus nerve (X)
 neuro:accessory-nerve|Accessory nerve (XI)|Accessory nerve (XI)
 neuro:hypoglossal-nerve|Hypoglossal nerve (XII)|Hypoglossal nerve (XII)

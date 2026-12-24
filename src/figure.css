@@ -64,6 +64,12 @@
 .sheath path { fill: none; stroke: #ecd487; stroke-width: 22; } .ganglion { fill: #ecd487; }
 :root[data-theme="dark"] .cord .white { fill: #e9dfc2; } :root[data-theme="dark"] .sheath path { stroke: #7d6a2c; } :root[data-theme="dark"] .ganglion { fill: #7d6a2c; }
 
+/* damage to one of the two motor neurons */
+.lesion .brain, .lesion .column { fill: var(--pinkish); opacity: 0.4; } .lesion .split { fill: none; stroke: var(--soft); stroke-width: 2; }
+.lesion .column { fill: var(--clay); }
+.lesion .belly { fill: var(--sway); opacity: 0.8; } .lesion .belly.slack { opacity: 0.45; }
+.lesion .cut { fill: none; stroke: var(--ink); stroke-width: 6; }
+
 /* the knee jerk */
 .reflex .thigh { stroke-width: 22; } .reflex .shin .bone { stroke-width: 20; }
 .reflex .cap { fill: var(--clay); stroke: var(--clay-line); stroke-width: 2; }
@@ -117,6 +123,7 @@
 .tree, .tree ul { margin: 0; padding: 0; list-style: none; }
 .tree { display: grid; gap: 12px; margin-top: 14px; }
 .tree ul { display: grid; gap: 10px; margin: 10px 0 0 14px; padding-left: 18px; border-left: 3px solid var(--btn); }
+.tree-note { margin-top: 14px; color: var(--soft); }
 .tree ul li { position: relative; } .tree ul li::before { content: ""; position: absolute; left: -18px; top: 27px; width: 18px; height: 3px; background: var(--btn); }
 .node { display: block; padding: 11px 15px 12px; border-radius: 16px; background: var(--sheet); } .node b { display: block; font: 600 19px/1.25 var(--serif); } .node span { display: block; color: var(--soft); font-size: 16px; line-height: 1.35; }
 

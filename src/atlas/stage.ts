@@ -87,6 +87,8 @@ export const CLOSE: Record<string, View> = {
   "neuro:accessory-nerve": { at: [-0.04, 1.47, -0.03], r: 0.14, az: -100, el: 0 },
   "neuro:vagus-nerve": { at: [0, 1.38, 0], r: 0.24, az: -35, el: 0 },
   "neuro:vestibulocochlear-nerve": { at: [-0.0143, 1.5793, -0.0104], r: 0.028, az: -70, el: -5 },
+  ...Object.fromEntries(["neuro:midbrain", "neuro:pons", "neuro:hypothalamus"].map((id) => [id, { at: [0, 1.6, -0.01] as View["at"], r: 0.075, az: -90, el: 0 }])),
+  ...Object.fromEntries(["neuro:trochlear-nerve", "neuro:abducens-nerve"].map((id) => [id, { at: [-0.012, 1.597, 0.014] as View["at"], r: 0.06, az: -60, el: 0 }])),
   "neuro:lumbar-plexus": { at: [-0.04, 0.93, 0], r: 0.22, az: 0, el: 0 },
   "neuro:sacral-plexus": { at: [-0.04, 0.86, 0], r: 0.2, az: 180, el: 0 },
   ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve"].map((id) => [id, { at: [-0.01, 1.602, 0.012] as View["at"], r: 0.07, az: -60, el: -12 }])),

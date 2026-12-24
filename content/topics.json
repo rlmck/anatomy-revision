@@ -28,6 +28,7 @@
   {"id":"cranial","deck":"neuro","name":"Cranial nerves","short":"cranial nerves"},
   {"id":"nerve","deck":"neuro","name":"Plexuses and peripheral nerves","short":"nerves"},
   {"id":"reflex","deck":"neuro","name":"Reflexes, dermatomes and myotomes","short":"reflexes"},
+  {"id":"neurosign","deck":"neuro","name":"Signs of nerve damage","short":"nerve damage"},
   {"id":"heart","deck":"cardio","name":"Heart structure","short":"heart"},
   {"id":"conduction","deck":"cardio","name":"Conduction and ECG","short":"heart rhythm"},
   {"id":"haemo","deck":"cardio","name":"Cardiac cycle and blood pressure","short":"blood pressure"},

@@ -620,12 +620,13 @@
     {"name":"What it does","t":"Both of these are parts of the peripheral system.","from":["neuro:somatic-nervous-system","neuro:autonomic-nervous-system"],"cards":["neuro:somatic-nervous-system","neuro:autonomic-nervous-system"]},
     {"name":"Two settings for the automatic part","t":"One speeds the heart up, the other slows it down.","from":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"],"cards":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"]},
     {"name":"Which way the signal goes","t":"Named from the point of view of the brain and cord.","from":["neuro:afferent","neuro:efferent"],"cards":["neuro:afferent","neuro:efferent"]},
-    {"name":"What it looks like inside","t":"Cell bodies look grey. Myelin makes axons look white.","from":["neuro:grey-matter","neuro:white-matter"],"cards":["neuro:grey-matter","neuro:white-matter"]}
+    {"name":"What it looks like inside","t":"Cell bodies look grey. Myelin makes axons look white.","from":["neuro:grey-matter","neuro:white-matter"],"cards":["neuro:grey-matter","neuro:white-matter"]},
+    {"name":"Words for clusters and bundles","t":"The name changes with where you are. Outside the brain and cord, cell bodies cluster in a ganglion and axons bundle into a nerve. Inside, those are a nucleus and a tract.","from":["neuro:ganglion","neuro:tract"],"cards":["neuro:ganglion","neuro:tract"]}
   ],
   "together": { "name": "A signal in, a signal out", "steps": [
     {"h":"In","t":"Afferent nerves carry sensation towards the centre.","from":["neuro:afferent"],"pic":"neuro:afferent"},
     {"h":"Centre","t":"The brain and spinal cord, protected by the skull, the vertebrae and the meninges.","from":["neuro:central-nervous-system"],"pic":"neuro:central-nervous-system"},
-    {"h":"Out","t":"Efferent nerves carry instructions away, for example to muscle.","from":["neuro:efferent","neuro:somatic-nervous-system"],"pic":"neuro:efferent"}
+    {"h":"Out","t":"Efferent nerves carry instructions away: to skeletal muscle in the somatic system, and to glands, the heart and smooth muscle in the autonomic one.","from":["neuro:efferent"],"pic":"neuro:efferent"}
   ] },
   "physio": [
     {"h":"Counting nerves","t":"There are 12 pairs of cranial nerves and 31 pairs of spinal nerves.","from":["neuro:peripheral-nervous-system"]},
@@ -637,7 +638,8 @@
     {"a":"neuro:afferent","b":"neuro:efferent","t":"Afferent arrives. Efferent exits."},
     {"a":"neuro:sympathetic-nervous-system","b":"neuro:parasympathetic-nervous-system","t":"Sympathetic is fight or flight. Parasympathetic is rest and digest."},
     {"a":"neuro:somatic-nervous-system","b":"neuro:autonomic-nervous-system","t":"Somatic is voluntary, and what you feel. Autonomic runs by itself."},
-    {"a":"neuro:grey-matter","b":"neuro:white-matter","t":"Grey is mainly cell bodies. White is mainly myelinated axons."}
+    {"a":"neuro:grey-matter","b":"neuro:white-matter","t":"Grey is mainly cell bodies. White is mainly myelinated axons."},
+    {"a":"neuro:ganglion","b":"neuro:tract","t":"A ganglion is a cluster of cell bodies, outside the brain and cord. A tract is a bundle of axons, inside them."}
   ]
 },
 "cell": {
@@ -646,25 +648,29 @@
     {"t":"The signal is an electrical impulse that either fires fully or not at all. At the end of the fibre it has to be handed on, to another nerve cell or to a muscle.","from":["neuro:action-potential","neuro:synapse","neuro:neuromuscular-junction"]}
   ],
   "groups": [
-    {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin"],"cards":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin"]},
-    {"name":"The signal","t":"Brief and all or nothing.","from":["neuro:action-potential"],"cards":["neuro:action-potential"]},
-    {"name":"Handing it on","t":"A synapse passes the signal to the next cell. When that cell is a muscle fibre, it has its own name.","from":["neuro:synapse","neuro:neuromuscular-junction"],"cards":["neuro:synapse","neuro:neuromuscular-junction"]}
+    {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin","neuro:cell-body"],"cards":["neuro:neuron","neuro:dendrite","neuro:cell-body","neuro:axon","neuro:myelin","neuro:node-of-ranvier"]},
+    {"name":"The support cells","t":"Two make myelin: one out in the limbs, one in the brain and cord. The third looks after the nerve cells round it.","from":["neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte"],"cards":["neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte"]},
+    {"name":"The signal","t":"Brief and all or nothing. The cell starts out negative inside, sodium rushes in, then potassium flows out and resets it.","from":["neuro:action-potential","neuro:resting-membrane-potential","neuro:depolarisation","neuro:repolarisation"],"cards":["neuro:resting-membrane-potential","neuro:action-potential","neuro:depolarisation","neuro:repolarisation"]},
+    {"name":"Handing it on","t":"A synapse passes the signal to the next cell. When that cell is a muscle fibre, it has its own name.","from":["neuro:synapse","neuro:neuromuscular-junction"],"cards":["neuro:synapse","neuro:neurotransmitter","neuro:neuromuscular-junction"]}
   ],
   "together": { "name": "Following one signal", "steps": [
     {"h":"It comes in","t":"Dendrites receive signals and pass them to the cell body.","from":["neuro:dendrite","neuro:neuron"],"fig":"neuron:0"},
     {"h":"It fires","t":"Once threshold is reached, an action potential sets off along the axon.","from":["neuro:action-potential","neuro:axon"],"fig":"neuron:1"},
-    {"h":"It speeds along","t":"Myelin, a fatty coat, makes it travel faster.","from":["neuro:myelin"],"fig":"neuron:2"},
+    {"h":"It speeds along","t":"Myelin, a fatty coat, makes it travel faster. The signal jumps from gap to gap.","from":["neuro:myelin","neuro:node-of-ranvier"],"fig":"neuron:2"},
     {"h":"It's handed on","t":"At a muscle, the axon releases acetylcholine, which triggers contraction.","from":["neuro:neuromuscular-junction"],"fig":"neuron:3"}
   ] },
   "physio": [
     {"h":"Multiple sclerosis","t":"Myelin is lost in the central nervous system.","from":["neuro:myelin"]},
     {"h":"Myasthenia gravis","t":"Antibodies usually attack the acetylcholine receptors at the junction, so muscles are weak.","from":["neuro:neuromuscular-junction"]},
+    {"h":"Can a nerve grow back?","t":"In a limb it often can, because Schwann cells guide the axon. In the brain and spinal cord, damaged axons hardly regrow.","from":["neuro:schwann-cell"]},
     {"h":"Very long wires","t":"The longest axons run in the sciatic nerve and can be over a metre.","from":["neuro:axon"]}
   ],
   "mix": [
     {"a":"neuro:dendrite","b":"neuro:axon","t":"Dendrites bring signals in. The axon takes them away."},
     {"a":"neuro:synapse","b":"neuro:neuromuscular-junction","t":"A synapse is where a nerve cell passes its signal on. A neuromuscular junction is the synapse between a motor neuron and muscle."},
-    {"a":"neuro:neuron","b":"neuro:axon","t":"The neuron is the whole cell. The axon is one part of it."}
+    {"a":"neuro:neuron","b":"neuro:axon","t":"The neuron is the whole cell. The axon is one part of it."},
+    {"a":"neuro:schwann-cell","b":"neuro:oligodendrocyte","t":"Both make myelin. Schwann cells work in the peripheral nerves, oligodendrocytes in the brain and spinal cord."},
+    {"a":"neuro:depolarisation","b":"neuro:repolarisation","t":"First sodium rushes in and the cell fires. Then potassium flows out and resets it."}
   ]
 },
 "brain": {
@@ -673,10 +679,12 @@
     {"t":"The cerebrum is the largest part, with four lobes to know on each side. Under it sit the cerebellum, which smooths movement, and the brainstem, which keeps you breathing.","from":["neuro:cerebrum","neuro:cerebellum","neuro:brainstem","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]}
   ],
   "groups": [
-    {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum"],"cards":["neuro:cerebrum","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
+    {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see. A thin, folded layer of grey matter covers them all.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum","neuro:cerebral-cortex"],"cards":["neuro:cerebrum","neuro:cerebral-cortex","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
     {"name":"Two strips either side of a groove","t":"The one in front moves you. The one behind feels.","from":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"],"cards":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"]},
-    {"name":"Deeper and lower","t":"A relay, the groups of cells that help movement start, a coordinator, and the stalk that joins it all to the spinal cord.","from":["neuro:thalamus","neuro:basal-ganglia","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata"],"cards":["neuro:thalamus","neuro:cerebellum","neuro:brainstem","neuro:medulla-oblongata","neuro:basal-ganglia"]},
-    {"name":"What protects it","t":"Three membranes and a cushion of fluid.","from":["neuro:meninges","neuro:cerebrospinal-fluid"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid"]}
+    {"name":"Two areas for language","t":"Usually both on the left. One helps to produce speech, the other makes sense of words.","from":["neuro:broca-s-area","neuro:wernicke-s-area"],"cards":["neuro:broca-s-area","neuro:wernicke-s-area"]},
+    {"name":"Deep inside","t":"A relay for the senses, a small area that keeps the body steady, and groups of cells that help movement start.","from":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"],"cards":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"]},
+    {"name":"Underneath","t":"A coordinator, and the stalk that joins the brain to the spinal cord. From the top, the stalk goes midbrain, pons, medulla.","from":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"],"cards":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"]},
+    {"name":"What protects and feeds it","t":"Three membranes, a cushion of fluid with the spaces that make it, and a ring of arteries underneath.","from":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles","neuro:circle-of-willis"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles","neuro:circle-of-willis"]}
   ],
   "together": { "name": "Moving your right hand", "steps": [
     {"h":"Plan","t":"The frontal lobe handles planning and decisions.","from":["neuro:frontal-lobe"],"pic":"neuro:frontal-lobe"},
@@ -687,6 +695,7 @@
   "physio": [
     {"h":"Stroke","t":"Damage to one side of the motor cortex affects the other side of the body.","from":["neuro:primary-motor-cortex","neuro:cerebrum"]},
     {"h":"Cerebellar damage","t":"Clumsy movement and tremor appear on the same side as the damage.","from":["neuro:cerebellum"]},
+    {"h":"Trouble with words","t":"Slow, broken speech with fairly good understanding points to Broca's area. Easy speech that makes little sense points to Wernicke's.","from":["neuro:broca-s-area","neuro:wernicke-s-area"]},
     {"h":"Losing part of what you see","t":"The occipital lobe may be damaged even though the eyes are fine.","from":["neuro:occipital-lobe"]},
     {"h":"Lumbar puncture","t":"It takes a sample of cerebrospinal fluid.","from":["neuro:cerebrospinal-fluid"]},
     {"h":"Parkinson's disease","t":"The basal ganglia lose their dopamine. Look for slow movement, stiffness and a tremor at rest.","from":["neuro:basal-ganglia"]}
@@ -696,7 +705,9 @@
     {"a":"neuro:cerebrum","b":"neuro:cerebellum","t":"Cerebrum is the large part above. Cerebellum is the small part that coordinates."},
     {"a":"neuro:brainstem","b":"neuro:medulla-oblongata","t":"The brainstem is midbrain, pons and medulla. The medulla is its lowest part."},
     {"a":"neuro:frontal-lobe","b":"neuro:parietal-lobe","t":"Frontal plans and moves. Parietal handles touch and body position."},
-    {"a":"neuro:basal-ganglia","b":"neuro:cerebellum","t":"The basal ganglia help start movement. The cerebellum coordinates it and keeps you balanced."}
+    {"a":"neuro:basal-ganglia","b":"neuro:cerebellum","t":"The basal ganglia help start movement. The cerebellum coordinates it and keeps you balanced."},
+    {"a":"neuro:broca-s-area","b":"neuro:wernicke-s-area","t":"Broca's is in the frontal lobe and helps you produce speech. Wernicke's is in the temporal lobe and helps you understand it."},
+    {"a":"neuro:thalamus","b":"neuro:hypothalamus","t":"The thalamus passes on signals from the senses. The hypothalamus controls temperature, hunger and hormones."}
   ]
 },
 "spinal": {
@@ -706,8 +717,8 @@
   ],
   "groups": [
     {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
-    {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:ventral-root","neuro:spinal-nerve"]},
-    {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"]},
+    {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:dorsal-root-ganglion","neuro:ventral-root","neuro:spinal-nerve"]},
+    {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle. In the cord, the lower one starts in the anterior horn.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"]},
     {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
   ],
   "together": { "name": "Through the cord, seen from above", "steps": [
@@ -726,19 +737,21 @@
     {"a":"neuro:dorsal-root","b":"neuro:ventral-root","t":"Dorsal is at the back and sensory. Ventral is at the front and motor."},
     {"a":"neuro:upper-motor-neuron","b":"neuro:lower-motor-neuron","t":"Upper: spasticity and brisk reflexes. Lower: floppy, wasted and twitching."},
     {"a":"neuro:spinal-cord","b":"neuro:cauda-equina","t":"The cord ends at about L1 to L2. The cauda equina is the bundle of roots below."},
-    {"a":"neuro:dorsal-columns","b":"neuro:spinothalamic-tract","t":"Dorsal columns carry fine touch, vibration and position, and cross in the medulla. The spinothalamic tract carries pain and temperature, and crosses in the cord."}
+    {"a":"neuro:dorsal-columns","b":"neuro:spinothalamic-tract","t":"Dorsal columns carry fine touch, vibration and position, and cross in the medulla. The spinothalamic tract carries pain and temperature, and crosses in the cord."},
+    {"a":"neuro:dorsal-root-ganglion","b":"neuro:anterior-horn","t":"The ganglion is beside the cord and holds sensory cell bodies. The anterior horn is inside the cord and holds motor ones."}
   ]
 },
 "cranial": {
   "big": [
-    {"t":"There are twelve pairs of cranial nerves, and these eight are the ones to learn first.","from":["neuro:peripheral-nervous-system","neuro:optic-nerve","neuro:vagus-nerve"]},
+    {"t":"There are twelve pairs of cranial nerves, numbered roughly from front to back.","from":["neuro:peripheral-nervous-system","neuro:optic-nerve","neuro:vagus-nerve"]},
     {"t":"Most come from the brainstem. Each has a number as well as a name, and several can be tested with something simple, like a smile or a shrug.","from":["neuro:brainstem","neuro:facial-nerve","neuro:accessory-nerve"]}
   ],
   "groups": [
-    {"name":"Eyes","t":"One to see, one to move the eyes and narrow the pupil.","from":["neuro:optic-nerve","neuro:oculomotor-nerve"],"cards":["neuro:optic-nerve","neuro:oculomotor-nerve"]},
+    {"name":"Nose","t":"The first one, for smell.","from":["neuro:olfactory-nerve"],"cards":["neuro:olfactory-nerve"]},
+    {"name":"Eyes","t":"One to see and three to move the eyes. Nerve III does most of the moving, and IV and VI work one muscle each.","from":["neuro:optic-nerve","neuro:oculomotor-nerve","neuro:trochlear-nerve","neuro:abducens-nerve"],"cards":["neuro:optic-nerve","neuro:oculomotor-nerve","neuro:trochlear-nerve","neuro:abducens-nerve"]},
     {"name":"Face","t":"One mainly for feeling, one for expression.","from":["neuro:trigeminal-nerve","neuro:facial-nerve"],"cards":["neuro:trigeminal-nerve","neuro:facial-nerve"]},
     {"name":"Ears","t":"Hearing and balance in one nerve.","from":["neuro:vestibulocochlear-nerve"],"cards":["neuro:vestibulocochlear-nerve"]},
-    {"name":"Throat, neck and beyond","t":"One wanders all the way to the gut. The others move the neck, shoulders and tongue.","from":["neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"],"cards":["neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"]}
+    {"name":"Throat, neck and beyond","t":"One tastes and helps you swallow, and one wanders all the way to the gut. The others move the neck, shoulders and tongue.","from":["neuro:glossopharyngeal-nerve","neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"],"cards":["neuro:glossopharyngeal-nerve","neuro:vagus-nerve","neuro:accessory-nerve","neuro:hypoglossal-nerve"]}
   ],
   "together": { "name": "Checking nerves from top to bottom", "steps": [
     {"h":"Read a chart","t":"Tests the optic nerve, II.","from":["neuro:optic-nerve"],"pic":"neuro:optic-nerve"},
@@ -749,13 +762,16 @@
   "physio": [
     {"h":"Bell's palsy","t":"One side of the face droops, because the facial nerve is damaged.","from":["neuro:facial-nerve"]},
     {"h":"Down and out","t":"An eye in that position, with a droopy lid and wide pupil, suggests nerve III.","from":["neuro:oculomotor-nerve"]},
+    {"h":"Double vision on the stairs","t":"If it's worse when looking down, think of nerve IV.","from":["neuro:trochlear-nerve"]},
     {"h":"A spinning feeling","t":"Vertigo can come from the vestibulocochlear nerve.","from":["neuro:vestibulocochlear-nerve"]},
     {"h":"Weak shrug","t":"The accessory nerve supplies trapezius and sternocleidomastoid.","from":["neuro:accessory-nerve"]}
   ],
   "mix": [
     {"a":"neuro:trigeminal-nerve","b":"neuro:facial-nerve","t":"Trigeminal feels the face and chews. Facial moves the face."},
     {"a":"neuro:optic-nerve","b":"neuro:oculomotor-nerve","t":"Optic is for vision. Oculomotor works most of the eye muscles."},
-    {"a":"neuro:vagus-nerve","b":"neuro:accessory-nerve","t":"Vagus is X and wanders to the heart, lungs and gut. Accessory is XI and works the neck and shoulders."}
+    {"a":"neuro:vagus-nerve","b":"neuro:accessory-nerve","t":"Vagus is X and wanders to the heart, lungs and gut. Accessory is XI and works the neck and shoulders."},
+    {"a":"neuro:trochlear-nerve","b":"neuro:abducens-nerve","t":"Trochlear is IV and turns the eye down when it's looking in. Abducens is VI and turns the eye out."},
+    {"a":"neuro:glossopharyngeal-nerve","b":"neuro:hypoglossal-nerve","t":"Glossopharyngeal is IX: taste and feeling at the back of the tongue. Hypoglossal is XII: it moves the tongue."}
   ]
 },
 "nerve": {
@@ -800,11 +816,11 @@
     {"name":"The shortcut","t":"A pathway, a reflex that uses it, and the best-known example.","from":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"],"cards":["neuro:reflex-arc","neuro:stretch-reflex","neuro:knee-jerk"]},
     {"name":"Three more to tap","t":"One at the heel and two at the elbow. Each checks a different level of the spinal cord.","from":["neuro:ankle-jerk","neuro:biceps-reflex","neuro:triceps-reflex"],"cards":["neuro:ankle-jerk","neuro:biceps-reflex","neuro:triceps-reflex"]},
     {"name":"Mapping a nerve root","t":"Each root supplies an area of skin and a group of muscles. Neighbouring areas of skin overlap.","from":["neuro:dermatome","neuro:myotome"],"cards":["neuro:dermatome","neuro:myotome"]},
-    {"name":"Knowing where you are","t":"Sensors in muscles, tendons and joints.","from":["neuro:proprioception"],"cards":["neuro:proprioception"]}
+    {"name":"Knowing where you are","t":"Sensors in muscles, tendons and joints. The spindle reports length, and the Golgi tendon organ reports force.","from":["neuro:proprioception","neuro:muscle-spindle","neuro:golgi-tendon-organ"],"cards":["neuro:proprioception","neuro:muscle-spindle","neuro:golgi-tendon-organ"]}
   ],
   "together": { "name": "The knee jerk, step by step", "steps": [
     {"h":"The tap","t":"It lands just below the kneecap and stretches the quadriceps.","from":["neuro:knee-jerk"],"fig":"reflex:0"},
-    {"h":"The sensor","t":"Muscle spindles inside the muscle notice the stretch.","from":["neuro:stretch-reflex"],"fig":"reflex:1"},
+    {"h":"The sensor","t":"Muscle spindles inside the muscle notice the stretch.","from":["neuro:stretch-reflex","neuro:muscle-spindle"],"fig":"reflex:1"},
     {"h":"In","t":"A sensory neuron carries the signal to the spinal cord.","from":["neuro:reflex-arc"],"fig":"reflex:2"},
     {"h":"Out","t":"A motor neuron carries the answer back.","from":["neuro:reflex-arc"],"fig":"reflex:3"},
     {"h":"The kick","t":"The quadriceps contracts and the lower leg swings up.","from":["neuro:knee-jerk","neuro:stretch-reflex"],"fig":"reflex:4"}
@@ -819,7 +835,37 @@
     {"a":"neuro:dermatome","b":"neuro:myotome","t":"A dermatome is skin. A myotome is muscle."},
     {"a":"neuro:reflex-arc","b":"neuro:stretch-reflex","t":"The arc is the pathway. The stretch reflex is one response that uses it."},
     {"a":"neuro:stretch-reflex","b":"neuro:proprioception","t":"A stretch reflex is automatic. Proprioception is a sense of where you are."},
-    {"a":"neuro:biceps-reflex","b":"neuro:triceps-reflex","t":"Biceps bends the elbow and tests C5 and C6. Triceps straightens it and tests mainly C7."}
+    {"a":"neuro:biceps-reflex","b":"neuro:triceps-reflex","t":"Biceps bends the elbow and tests C5 and C6. Triceps straightens it and tests mainly C7."},
+    {"a":"neuro:muscle-spindle","b":"neuro:golgi-tendon-organ","t":"The spindle is inside the muscle and senses stretch. The Golgi tendon organ is where muscle meets tendon and senses force."}
+  ]
+},
+"neurosign": {
+  "big": [
+    {"t":"When a nerve pathway is damaged, the signs tell you where to look.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:ataxia"]},
+    {"t":"Two nerve cells in a row carry each command to a muscle. Damage to the upper one tends to leave the muscle stiff, with brisk reflexes. Damage to the lower one leaves it floppy, wasted and quiet.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:spasticity","neuro:hypotonia"]}
+  ],
+  "groups": [
+    {"name":"Stiff and brisk","t":"Four signs that point to the upper motor neuron, in the brain or spinal cord.","from":["neuro:spasticity","neuro:hyperreflexia","neuro:clonus","neuro:babinski-sign"],"cards":["neuro:spasticity","neuro:hyperreflexia","neuro:clonus","neuro:babinski-sign"]},
+    {"name":"Floppy or flickering","t":"Two that can point to the lower motor neuron, especially with weakness and wasting.","from":["neuro:hypotonia","neuro:fasciculation"],"cards":["neuro:hypotonia","neuro:fasciculation"]},
+    {"name":"Clumsy and unsteady","t":"Most often this comes from the cerebellum.","from":["neuro:ataxia"],"cards":["neuro:ataxia"]},
+    {"name":"After a spinal cord injury","t":"One is a stage that passes. The other is the pattern when half the cord is damaged.","from":["neuro:spinal-shock","neuro:brown-sequard-syndrome"],"cards":["neuro:spinal-shock","neuro:brown-sequard-syndrome"]}
+  ],
+  "together": { "name": "Where is the damage?", "steps": [
+    {"h":"Two nerve cells in a row","t":"The upper one runs from the brain down the cord. The lower one runs from the cord to the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"fig":"lesion:0"},
+    {"h":"Damage to the upper one","t":"The lower one still works, but the brain can't hold it back. The muscle is weak but stiff, and its reflexes are brisk.","from":["neuro:upper-motor-neuron","neuro:hyperreflexia","neuro:spasticity"],"fig":"lesion:1"},
+    {"h":"Damage to the lower one","t":"Nothing gets through. The muscle is floppy, wastes away and may twitch, and its reflexes are reduced.","from":["neuro:lower-motor-neuron","neuro:hypotonia","neuro:fasciculation"],"fig":"lesion:2"}
+  ] },
+  "physio": [
+    {"h":"Slowly, then quickly","t":"Move the limb at two speeds. If it's stiffer when you go faster, that's spasticity.","from":["neuro:spasticity"]},
+    {"h":"Beats at the ankle","t":"Bend the foot up briskly and keep up the pressure. Repeated beats are clonus.","from":["neuro:clonus"]},
+    {"h":"Floppy doesn't rule it out","t":"Soon after a spinal cord injury the limbs can be floppy, even though stiffness follows later.","from":["neuro:spinal-shock"]},
+    {"h":"When a twitch matters","t":"By itself it's rarely serious. With weakness and wasting it needs looking into.","from":["neuro:fasciculation"]}
+  ],
+  "mix": [
+    {"a":"neuro:spasticity","b":"neuro:hypotonia","t":"Spasticity is too much tone, and it grows with speed. Hypotonia is too little."},
+    {"a":"neuro:hyperreflexia","b":"neuro:clonus","t":"Hyperreflexia is one jerk that's too big. Clonus is a run of beats while you hold the stretch."},
+    {"a":"neuro:clonus","b":"neuro:fasciculation","t":"Clonus is a run of beats you set off by stretching. A fasciculation is a small flicker at rest."},
+    {"a":"neuro:spinal-shock","b":"neuro:brown-sequard-syndrome","t":"Spinal shock fades over days to weeks. Brown-Séquard syndrome is a pattern: some signs on one side, some on the other."}
   ]
 },
 "heart": {

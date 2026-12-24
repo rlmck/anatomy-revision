@@ -244,13 +244,17 @@ const SystemTree = () => (
     <ul class="tree">
       <Branch id="neuro:central-nervous-system" />
       <Branch id="neuro:peripheral-nervous-system">
-        <Branch id="neuro:somatic-nervous-system" />
+        <Branch id="neuro:somatic-nervous-system">
+          <Branch id="neuro:afferent" />
+          <Branch id="neuro:efferent" />
+        </Branch>
         <Branch id="neuro:autonomic-nervous-system">
           <Branch id="neuro:sympathetic-nervous-system" />
           <Branch id="neuro:parasympathetic-nervous-system" />
         </Branch>
       </Branch>
     </ul>
+    <p class="tree-note">The autonomic system carries signals both ways too. It's usually split by what it does instead.</p>
   </>
 );
 
@@ -347,6 +351,48 @@ function Reflex({ at }: { at?: number }) {
       </Words>
       <Words x={150} y={206} end strong={s === 1}>
         Muscle spindle
+      </Words>
+    </svg>
+  );
+}
+
+/** The two nerve cells that carry a command to a muscle, and what happens when each one is cut. */
+function Lesion({ at }: { at?: number }) {
+  const upper = "M146 58 C150 92 158 110 172 128 C182 142 176 168 174 190";
+  const lower = "M178 200 C206 214 226 226 242 246 C256 264 262 280 272 292";
+  const [first, second] = [at === 1, at === 2];
+  const cut = first ? [175, 166] : second ? [236, 238] : null;
+  return (
+    <svg viewBox="0 0 360 360" role="img" aria-label="An upper motor neuron runs from the brain, crosses over, and goes down the spinal cord. There it meets a lower motor neuron, which runs out to a muscle.">
+      <path class="brain" d="M92 66 C78 38 104 14 134 18 C152 4 192 4 206 18 C238 14 260 40 246 66 C246 90 214 98 190 92 L186 118 H154 L150 92 C124 98 94 90 92 66 Z" />
+      <path class="brain split" d="M170 14 V88" />
+      <path class="column" d="M154 118 H186 V340 H154 Z" />
+      <path class={`belly ${first ? "tight" : second ? "slack" : ""}`} d={second ? "M262 284 C286 282 306 304 326 336 C300 328 274 312 262 284 Z" : "M258 284 C292 268 328 300 332 342 C296 344 262 322 258 284 Z"} />
+      <Flow d={upper} kind="sense" live={!first} show={!first} />
+      <circle class={`body sense ${on(!first)}`} cx="146" cy="58" r="7" />
+      <Flow d={lower} kind="motor" live={!first && !second} show={!second} />
+      <circle class={`body motor ${on(!second)}`} cx="178" cy="200" r="7" />
+      {cut && <path class="cut" d={`M${cut[0]! - 13} ${cut[1]! - 13} l26 26 m0 -26 l-26 26`} />}
+      <Words x={262} y={44} strong={at === 0}>
+        Brain
+      </Words>
+      <Words x={142} y={150} end strong={at === 0 || first}>
+        Upper motor
+      </Words>
+      <Words x={142} y={167} end strong={at === 0 || first}>
+        neuron
+      </Words>
+      <Words x={142} y={300} end>
+        Spinal cord
+      </Words>
+      <Words x={246} y={206} strong={at === 0 || second}>
+        Lower motor
+      </Words>
+      <Words x={246} y={223} strong={at === 0 || second}>
+        neuron
+      </Words>
+      <Words x={252} y={336} end strong={first || second}>
+        {first ? "Stiff" : second ? "Floppy" : "Muscle"}
       </Words>
     </svg>
   );
@@ -695,7 +741,7 @@ function Wrappings({ at }: { at?: number }) {
   );
 }
 
-const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {
   const [id, at] = name.split(":");

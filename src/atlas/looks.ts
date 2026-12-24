@@ -13,6 +13,7 @@ export type Mode = "place" | "alone" | "attach" | "move" | "nerve";
 const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:sternum", "s:costal-cartilages", "cardio:internal-intercostals", "s:innermost-intercostal", "s:transversus-thoracis", "msk:transversus-abdominis"];
 const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "msk:intervertebral-disc", "s:coccyx", "s:ligamenta-flava", "s:supraspinous-ligament", "s:interspinous-ligaments"];
 const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "s:insula", "s:limbic-lobe"];
+const DEEP = ["neuro:basal-ganglia", "neuro:thalamus", "s:hippocampus", "s:amygdala", "s:corpus-callosum", "neuro:brain-ventricles", "neuro:optic-nerve", "neuro:olfactory-nerve", "neuro:oculomotor-nerve", "neuro:trochlear-nerve", "neuro:trigeminal-nerve", "neuro:abducens-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"];
 export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   ...(angles as unknown as Record<string, { az: number; clear?: string[] }>),
   // Better chosen by eye: deep parts that are always partly covered.
@@ -28,8 +29,8 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "cardio:pulmonary-vein": { az: 180 },
   "cardio:diaphragm": { az: -25, clear: CHEST_WALL },
   "cardio:bronchi": { az: 0, clear: ["s:right-upper-lobe", "s:right-middle-lobe", "s:right-lower-lobe", "s:left-upper-lobe", "s:left-lower-lobe"] },
-  ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata", "s:pons"].map((id) => [id, { az: -90 }])),
-  ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "neuro:hypoglossal-nerve", "s:olfactory-nerve", "s:trochlear-nerve", "s:abducens-nerve", "s:glossopharyngeal-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"].map((id) => [id, { az: -60, clear: CORTEX }])),
+  ...Object.fromEntries(["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:cerebellum", "neuro:medulla-oblongata"].map((id) => [id, { az: -90 }])),
+  ...Object.fromEntries(["neuro:optic-nerve", "neuro:oculomotor-nerve", "neuro:trigeminal-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "neuro:hypoglossal-nerve", "neuro:olfactory-nerve", "neuro:trochlear-nerve", "neuro:abducens-nerve", "neuro:glossopharyngeal-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"].map((id) => [id, { az: -60, clear: CORTEX }])),
   "msk:parietal-bones": { az: -90 },
   // Deep inside the skull, so the rest of it turns to glass.
   ...Object.fromEntries(([["msk:sphenoid-bone", -30], ["msk:ethmoid-bone", -45], ["msk:palatine-bones", -45], ["msk:vomer", -60], ["msk:inferior-nasal-conchae", -45]] as const).map(([id, az]) => [id, { az, clear: [...SKULL, "s:nasal-cartilages"] }])),
@@ -40,8 +41,11 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "s:spinal-roots-dorsal": { az: 180, clear: SPINE },
   "s:spinal-roots-ventral": { az: 0, clear: [...SPINE, ...CHEST_WALL] },
   "cardio:epiglottis": { az: -60, clear: ["cardio:larynx", "cardio:pharynx"] },
-  "s:midbrain": { az: -90, clear: [...CORTEX, "neuro:optic-nerve", "s:olfactory-nerve"] },
-  "neuro:thalamus": { az: -90, clear: [...CORTEX, "neuro:basal-ganglia", "s:ventricles"] },
+  // Deep in the middle, so everything round them turns to glass.
+  "neuro:midbrain": { az: -90, clear: [...CORTEX, ...DEEP, "neuro:cerebellum"] },
+  "neuro:pons": { az: -90, clear: [...CORTEX, ...DEEP, "neuro:cerebellum"] },
+  "neuro:hypothalamus": { az: -90, clear: [...CORTEX, ...DEEP, "neuro:cerebellum"] },
+  "neuro:thalamus": { az: -90, clear: [...CORTEX, "neuro:basal-ganglia", "neuro:brain-ventricles"] },
 };
 
 export interface Show {

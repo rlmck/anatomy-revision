@@ -110,11 +110,13 @@
       "ask": "What is it for?",
       "say": "The {a} nerve is for {b}.",
       "pairs": [
+        { "card": "neuro:olfactory-nerve", "a": "olfactory", "b": "smelling" },
         { "card": "neuro:optic-nerve", "a": "optic", "b": "seeing" },
         { "card": "neuro:oculomotor-nerve", "a": "oculomotor", "b": "moving the eye" },
         { "card": "neuro:trigeminal-nerve", "a": "trigeminal", "b": "feeling in the face" },
         { "card": "neuro:facial-nerve", "a": "facial", "b": "smiling" },
         { "card": "neuro:vestibulocochlear-nerve", "a": "vestibulocochlear", "b": "hearing and balance" },
+        { "card": "neuro:glossopharyngeal-nerve", "a": "glossopharyngeal", "b": "tasting at the back of the tongue" },
         { "card": "neuro:vagus-nerve", "a": "vagus", "b": "slowing the heart", "also": ["moving the tongue"] },
         { "card": "neuro:accessory-nerve", "a": "accessory", "b": "shrugging the shoulders" },
         { "card": "neuro:hypoglossal-nerve", "a": "hypoglossal", "b": "moving the tongue" }
@@ -357,13 +359,28 @@
       "ask": "Which motor neuron does it usually point to?",
       "groups": ["Upper motor neuron", "Lower motor neuron"],
       "items": [
-        { "card": "neuro:upper-motor-neuron", "t": "Brisk reflexes", "g": 0 },
-        { "card": "neuro:upper-motor-neuron", "t": "Spasticity", "g": 0 },
-        { "card": "neuro:upper-motor-neuron", "t": "Big toe bends up when the sole is stroked", "g": 0 },
+        { "card": "neuro:hyperreflexia", "t": "Brisk reflexes", "g": 0 },
+        { "card": "neuro:spasticity", "t": "Stiffness that grows when you move the limb faster", "g": 0 },
+        { "card": "neuro:clonus", "t": "Repeated beats at the ankle", "g": 0 },
+        { "card": "neuro:babinski-sign", "t": "Big toe bends up when the sole is stroked", "g": 0 },
         { "card": "neuro:lower-motor-neuron", "t": "Floppy weakness", "g": 1 },
         { "card": "neuro:lower-motor-neuron", "t": "Muscle wasting", "g": 1 },
         { "card": "neuro:lower-motor-neuron", "t": "Reduced reflexes", "g": 1 },
-        { "card": "neuro:lower-motor-neuron", "t": "Muscles that twitch", "g": 1 }
+        { "card": "neuro:fasciculation", "t": "Muscles that twitch", "g": 1 }
+      ]
+    },
+    {
+      "id": "sort:brown-sequard",
+      "deck": "neuro",
+      "name": "Half the cord is damaged",
+      "ask": "Below the injury, which side is affected?",
+      "groups": ["Same side as the damage", "Opposite side"],
+      "items": [
+        { "card": "neuro:corticospinal-tract", "t": "Strength", "g": 0 },
+        { "card": "neuro:dorsal-columns", "t": "Feeling a tuning fork", "g": 0 },
+        { "card": "neuro:dorsal-columns", "t": "Knowing which way a toe is moved", "g": 0 },
+        { "card": "neuro:spinothalamic-tract", "t": "Feeling a pinprick as sharp", "g": 1 },
+        { "card": "neuro:spinothalamic-tract", "t": "Telling hot from cold", "g": 1 }
       ]
     },
     {
@@ -630,6 +647,20 @@
         { "card": "neuro:reflex-arc", "t": "A motor neuron signals back" },
         { "card": "neuro:stretch-reflex", "t": "Quadriceps contracts" },
         { "card": "neuro:knee-jerk", "t": "The lower leg kicks" }
+      ]
+    },
+    {
+      "id": "order:nerve-signal",
+      "deck": "neuro",
+      "name": "One nerve signal",
+      "ask": "Follow one signal to the next cell",
+      "steps": [
+        { "card": "neuro:resting-membrane-potential", "t": "The cell rests, negative inside" },
+        { "card": "neuro:depolarisation", "t": "Sodium rushes in" },
+        { "card": "neuro:repolarisation", "t": "Potassium flows out" },
+        { "card": "neuro:neurotransmitter", "t": "Calcium flows into the end of the axon" },
+        { "card": "neuro:neurotransmitter", "t": "A chemical is released into the gap" },
+        { "card": "neuro:neurotransmitter", "t": "It acts on receptors on the next cell" }
       ]
     },
     {

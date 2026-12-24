@@ -85,7 +85,7 @@ test("choices stay with their subject, and another one starts afresh", async ({ 
   await subject(page, "Musculoskeletal");
   await expect(line(page)).toContainText("Knee");
   await subject(page, "Neuro");
-  await expect(line(page)).toContainText("All 7 topics");
+  await expect(line(page)).toContainText(`All ${new Set(cards.filter((c) => c.deck === "neuro").map((c) => c.topic)).size} topics`);
   // On the board nothing has been chosen, so its keys are about everything.
   await page.goto("./#/practice");
   await expect(h1(page)).toHaveText("Practice");

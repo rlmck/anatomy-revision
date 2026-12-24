@@ -14,7 +14,7 @@
     "card": "msk:rotator-cuff",
     "q": "Name the four rotator cuff muscles. What do they do together?",
     "points": ["Supraspinatus and infraspinatus", "Teres minor and subscapularis", "Together they hold the head of the humerus in its socket"],
-    "why": { "q": "Why does the shoulder need them more than the hip does?", "a": "The shoulder's socket is shallow. The hip's is deep and holds almost the whole femoral head." },
+    "why": { "q": "Why does the shoulder need them more than the hip does?", "a": "The shoulder's socket is shallow. The hip's is deep, so the joint itself is more stable." },
     "from": ["msk:rotator-cuff", "msk:glenoid-fossa", "msk:hip-joint"]
   },
   {
@@ -274,7 +274,7 @@
     "id": "viva:hip-shoulder",
     "deck": "msk",
     "card": "msk:hip-joint",
-    "q": "Compare the hip joint with the shoulder joint.",
+    "q": "Compare the acetabulofemoral (hip) joint with the glenohumeral (shoulder) joint.",
     "points": ["Both are ball-and-socket joints", "The hip's socket is deep, so it's stable", "The shoulder's socket is shallow, so it moves more"],
     "why": { "q": "Which one dislocates more often, and which way does it usually go?", "a": "The shoulder, usually forwards." },
     "from": ["msk:hip-joint", "msk:glenohumeral-joint", "msk:glenoid-fossa", "msk:acetabulum", "msk:ball-and-socket-joint"]

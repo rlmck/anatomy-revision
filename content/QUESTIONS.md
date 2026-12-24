@@ -24,6 +24,10 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Circumduction.** I found no usable source for the order many courses teach (flexion, abduction, extension, adduction), so the card describes the cone shape instead.
 
+**Names for the hip and knee joints.** The cards use acetabulofemoral and tibiofemoral. Coxofemoral and femorotibial are also in print. Which does the course prefer?
+
+**How much of the femoral head the hip socket covers.** Sources give 40% to about half, more with the labrum, and the card used to say almost the whole head. It now says only that the socket is deep.
+
 ## From the patient cases
 
 **The uneven pulse.** The case says to contact the GP surgery the same day about a new, irregular pulse of 110 in someone who feels well. The NHS page says to see a GP, with no timescale, and to call 999 if there are other symptoms. Same day, and holding off the class, are clinical judgement. What would the course or a local service say?

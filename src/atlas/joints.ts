@@ -60,8 +60,8 @@ export const JOINTS: readonly Joint[] = [
   { id: "j:costotransverse", name: "Costotransverse joints", what: "Plane joints between the upper ten ribs and the transverse processes of the thoracic vertebrae", type: "msk:plane-joint", small: true, bones: ["msk:true-ribs", "msk:false-ribs", "msk:thoracic-vertebrae"], at: same(0.009, [[-0.0341, 1.2993, -0.0816], [-0.0325, 1.4428, -0.033], [-0.0301, 1.43, -0.042], [-0.0317, 1.4114, -0.0583], [-0.0344, 1.3873, -0.0702], [-0.0357, 1.3569, -0.0761], [-0.0353, 1.3309, -0.0834], [-0.0321, 1.2688, -0.0807], [-0.0333, 1.2378, -0.0758], [-0.0356, 1.2072, -0.0693]]), view: { r: 0.075, az: 180, at: [-0.02, 1.3, -0.08] } },
   { id: "j:sacrococcygeal", name: "Sacrococcygeal joint", what: "Cartilaginous joint between the sacrum and the coccyx", type: "msk:cartilaginous-joint", small: true, bones: ["msk:sacrum", "s:coccyx"], at: [[0, 0.8636, -0.0792, 0.013]], view: { r: 0.08, az: 180 } },
   /* hip and leg */
-  { id: "msk:hip-joint", name: "Hip joint", bones: ["msk:hip-bone", "msk:femur"], at: [[-0.079, 0.869, 0.002, 0.03]], view: { r: 0.1, az: -10 } },
-  { id: "msk:knee-joint", name: "Knee joint", bones: ["msk:femur", "msk:tibia", "msk:patella"], at: [[-0.07, 0.432, -0.024, 0.036]], view: { r: 0.09, az: -20 } },
+  { id: "msk:hip-joint", name: "Acetabulofemoral joint (hip)", bones: ["msk:hip-bone", "msk:femur"], at: [[-0.077, 0.873, 0.002, 0.03]], view: { r: 0.1, az: -10 } },
+  { id: "msk:knee-joint", name: "Tibiofemoral joint (knee)", bones: ["msk:femur", "msk:tibia"], at: [[-0.05, 0.426, -0.024, 0.026], [-0.086, 0.432, -0.024, 0.026]], view: { r: 0.09, az: -20 } },
   { id: "msk:patellofemoral-joint", name: "Patellofemoral joint", bones: ["msk:patella", "msk:femur"], at: [[-0.0838, 0.4561, 0.0027, 0.018]], view: { r: 0.07, az: -60 } },
   { id: "msk:talocrural-joint", name: "Talocrural joint (ankle)", bones: ["msk:tibia", "msk:fibula", "msk:talus"], at: [[-0.076, 0.0825, -0.032, 0.022]], view: { r: 0.07, az: -12 } },
   { id: "msk:subtalar-joint", name: "Subtalar joint", bones: ["msk:talus", "msk:calcaneus"], at: [[-0.08, 0.055, -0.042, 0.02]], view: { r: 0.06, az: -90 } },

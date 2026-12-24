@@ -1,0 +1,90 @@
+/* Pulse: the paper of a heart trace, with a beat for every right answer. */
+:root { --ecg: #fdf1ec; --ecg-fine: #f6d5ca; --ecg-bold: #eeb4a4; --ecg-ink: #15242e; }
+:root[data-theme="dark"] { --ecg: #2a1a1f; --ecg-fine: #40262b; --ecg-bold: #5e3639; --ecg-ink: #f6cdbf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ecg: #2a1a1f; --ecg-fine: #40262b; --ecg-bold: #5e3639; --ecg-ink: #f6cdbf; } }
+
+.strip {
+  position: relative; height: 96px; overflow: hidden; border-radius: 6px; background-color: var(--ecg);
+  background-image: linear-gradient(var(--ecg-bold) 1px, transparent 1px), linear-gradient(90deg, var(--ecg-bold) 1px, transparent 1px), linear-gradient(var(--ecg-fine) 1px, transparent 1px), linear-gradient(90deg, var(--ecg-fine) 1px, transparent 1px);
+  background-size: 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+}
+.strip svg { position: absolute; inset: 6px 0; width: 100%; height: calc(100% - 12px); overflow: visible; }
+.strip path { fill: none; stroke: var(--ecg-ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.strip > i { position: absolute; top: 70%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--muscle); }
+
+/* The way in, on Practice. */
+.pulse-door { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 0 14px 0 18px; border: 0; border-radius: 18px; background: var(--ecg); color: var(--ink); text-align: left; overflow: hidden; }
+.pulse-door .strip { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.pulse-door .strip svg { left: 44%; width: 40%; }
+.pulse-door > span { position: relative; display: grid; flex: 1; line-height: 1.2; }
+.pulse-door b { font: 600 23px/1.1 var(--serif); }
+.pulse-door > span > span { font-size: 15.5px; }
+.pulse-door em { position: relative; padding: 9px 18px; border-radius: 20px; background: var(--ink); color: var(--paper); font-style: normal; font-weight: 600; }
+.pulse-door kbd { position: relative; }
+
+/* Before and after. */
+.pulse main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
+.pulse h1 { margin: 2px 0 6px; font-size: 52px; }
+.pulse .strip { margin-top: 16px; }
+.versus h2 { margin-top: 16px; font-size: 21px; }
+.versus h2 b { margin-left: 4px; font-weight: 600; }
+.versus h2 + .strip { margin-top: 6px; }
+.versus:has(h2) .strip { height: 78px; }
+.rules { margin: 18px 0 0; padding: 0; list-style: none; }
+.rules li { padding: 9px 0; line-height: 1.35; }
+.pulse .go { margin-top: 18px; }
+.pulse .go p { margin: 10px 0; font-size: 16px; line-height: 1.35; white-space: pre-line; }
+.pulse .so { margin-top: 14px; font: 500 21px/1.3 var(--serif); }
+.notice-line { margin-top: 12px; font-weight: 600; }
+.again { margin-top: 26px; }
+.again h2 { font-size: 25px; }
+.again ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.again li { display: grid; grid-template-columns: 108px 1fr; gap: 16px; align-items: center; padding: 6px 0; }
+.again b { display: block; font: 500 21px/1.2 var(--serif); }
+.again li span { color: var(--soft); font-size: 16px; }
+
+.pulse .beside { display: none; }
+.lit { position: relative; aspect-ratio: 6 / 5; }
+.lit[hidden] { display: block; visibility: hidden; }
+.lit .pic { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pulse-run .lit .pic { -webkit-mask: linear-gradient(transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.again .lit { border-radius: 14px; overflow: hidden; }
+.lit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lit circle { fill: none; stroke: var(--paper); stroke-width: 11; }
+.lit circle + circle { stroke: var(--ink); stroke-width: 5; }
+
+/* The minute itself: nothing but the picture, the names and the trace. */
+.pulse-run { display: flex; flex-direction: column; height: 100dvh; max-width: 900px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) var(--side) calc(14px + env(safe-area-inset-bottom)); }
+.pulse-top { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 10px 8px; }
+.pulse-top .strip { grid-column: 1 / -1; height: 104px; }
+.pulse-top p { grid-row: 2; font: 500 40px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.pulse-top .left { grid-column: 1; color: var(--soft); }
+.pulse-top .score { grid-column: 3; text-align: right; }
+.pulse-run h1 { grid-column: 2; grid-row: 2; font-size: 23px; text-align: center; }
+.pulse-run .look { position: relative; flex: 1; min-height: 0; margin: 6px calc(var(--side) * -1) 10px; }
+.pulse-run .lit { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; }
+.count-in { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font: 500 150px/1 var(--serif); animation: count-in 1s ease-out; }
+@keyframes count-in { from { transform: scale(1.25); opacity: 0; } 18% { transform: none; opacity: 1; } }
+.names { grid-template-columns: 1fr 1fr; }
+.names button { min-height: 76px; padding: 8px 14px; font-size: 18px; font-weight: 600; line-height: 1.2; hyphens: auto; }
+.names .is-other { display: flex !important; opacity: 0.45; }
+.out .look { opacity: 0.35; }
+
+@media (min-width: 900px) {
+  .pulse main { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 0 88px; align-items: start; max-width: 1200px; padding: 24px 48px 40px; }
+  .pulse h1 { font-size: 68px; }
+  .pulse .tell + .go { grid-column: 1; }
+  .pulse .beside { display: block; grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; }
+  .again { margin-top: 28px; }
+  .again li { grid-template-columns: 150px 1fr; }
+  .names button { min-height: 64px; }
+}
+/* A phone on its side: the names go beside the picture. */
+@media (max-height: 560px) {
+  .pulse-run { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 20px; }
+  .pulse-top { grid-column: 1 / -1; }
+  .pulse-top .strip { height: 46px; }
+    .pulse-run .look { grid-column: 1; grid-row: 2; margin: 6px 0 0; }
+  .pulse-run .names { grid-column: 2; align-content: start; }
+  .names button { min-height: 60px; }
+}

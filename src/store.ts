@@ -2,6 +2,7 @@ import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type St
 import type { Rec } from "./schedule";
 import type { PlayedMap } from "./play";
 import type { MixedMap } from "./mixups";
+import type { PulseSaved } from "./pulse";
 import type { Mode, Session } from "./session";
 
 export interface Saved {
@@ -17,6 +18,8 @@ export interface Saved {
   mixed: MixedMap | null;
   /** Which parts of which conditions have been opened. */
   read: string[];
+  /** Every go at Pulse, and the scores that were sent to this device. Null until it's first played. */
+  pulse: PulseSaved | null;
 }
 
 export interface Change {
@@ -30,8 +33,9 @@ export interface Change {
   played?: PlayedMap;
   mixed?: MixedMap;
   read?: string[];
+  pulse?: PulseSaved;
 }
-const KEPT = ["flags", "session", "practice", "mode", "played", "mixed", "read"] as const;
+const KEPT = ["flags", "session", "practice", "mode", "played", "mixed", "read", "pulse"] as const;
 
 interface Schema extends DBSchema {
   cards: { key: string; value: Rec };
@@ -92,9 +96,9 @@ export class Store {
   }
 
   async load(): Promise<Saved> {
-    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed", played: {}, mixed: null, read: [] };
+    if (!this.db) return { records: new Map(), flags: [], session: null, practice: null, mode: "mixed", played: {}, mixed: null, read: [], pulse: null };
     const tx = this.db.transaction(["cards", "kv"]);
-    const [cards, flags, session, practice, mode, played, mixed, read] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
+    const [cards, flags, session, practice, mode, played, mixed, read, pulse] = await Promise.all([tx.objectStore("cards").getAll(), ...KEPT.map((k) => tx.objectStore("kv").get(k))] as const);
     return {
       records: new Map(cards.map((r) => [r.id, r])),
       flags: (flags as string[] | undefined) ?? [],
@@ -104,6 +108,7 @@ export class Store {
       played: (played as PlayedMap | undefined) ?? {},
       mixed: (mixed as MixedMap | undefined) ?? null,
       read: (read as string[] | undefined) ?? [],
+      pulse: (pulse as PulseSaved | undefined) ?? null,
     };
   }
 

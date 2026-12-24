@@ -40,6 +40,40 @@ for (const theme of ["light", "dark"] as const)
   test.describe(theme, () => {
     test.use({ colorScheme: theme, contextOptions: { reducedMotion: "reduce" } });
 
+    test("the daily game", async ({ page }, info) => {
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page, EVENING + 2 * DAY);
+      await page.goto("./#/pulse");
+      await expect(page.getByRole("button", { name: "Start the clock" })).toBeEnabled();
+      await shot("70-pulse");
+      await page.keyboard.press("Enter");
+      await page.clock.runFor(3100);
+      await expect(page.locator(".count-in")).toHaveCount(0);
+      await shot("71-pulse-playing");
+      for (const key of ["1", "2", "3", "1", "2", "3", "4", "1"]) {
+        await page.keyboard.press(key);
+        await page.clock.runFor(2100);
+      }
+      await page.keyboard.press("1");
+      await shot("72-pulse-answered");
+      await page.clock.runFor(62_000);
+      await expect(page.locator(".again")).toBeVisible();
+      await shot("73-pulse-score");
+      const code = await page.evaluate(() => new Promise<string>((done) => {
+        const open = indexedDB.open("anatomy-revision");
+        open.onsuccess = () => {
+          const get = open.result.transaction("kv").objectStore("kv").get("pulse");
+          get.onsuccess = () => {
+            open.result.close();
+            done(Object.values(get.result.days as Record<string, { sum: string }>)[0]!.sum);
+          };
+        };
+      }));
+      await page.goto(`./#/pulse/2026-12-25/${code}zz_0f0h0k1n0m0j11${"0h".repeat(9)}`.replace("_", "z"));
+      await expect(page.getByRole("heading", { name: "Them" })).toBeVisible();
+      await shot("74-pulse-compared");
+    });
+
     test("first visit, questions, quiz and finish", async ({ page }, info) => {
       const shot = (name: string) => look(page, name, info.project.name, theme);
       const press = presser(page, "keyboard", false);

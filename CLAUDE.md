@@ -46,6 +46,9 @@ Keep this list true.
 - A new version waits for a tap on "Update ready, tap to refresh", or switches itself on when the app is opened or returned to on a main screen. The app asks `version.json`, which is never stored, for the newest version on opening, on return, every hour and in About. The message never shows during a session, and one window can't refresh another that's in the middle of one (`src/update.ts`).
 - The 3D body and every picture of it come from Z-Anatomy, under CC BY-SA 4.0. Anything made from it carries that licence, and About must credit it.
 
+- Pulse, the daily game (`src/pulse.ts`), has no server. Each device works out the day's questions from the date and `content/pulse.json` alone, so two scores can be compared. A list there that has started must never change, not even its order, and nor may the dealing in `deal`. To add pictures, add a whole new list dated at least two weeks ahead, so every device has updated by then. `tests/pulse.test.ts` holds each list's fingerprint.
+- A Pulse score is sent as a link that holds only when each answer came and whether it was right. Goes and scores are saved on the device (`pulse`), aren't in the progress file, and don't count in the whole-app figure. The clock runs even if the app is closed, or the answers could be looked up.
+
 # Gotchas
 - `check`, `e2e` and `e2e:webkit` all write to `dist/`, and both e2e runs use port 4179. Run them one after another.
 - If `npm run dev` answers "Outdated Optimize Dep" and pages don't load, restart it. Running `tools/days.mjs` alongside may be the cause, as both use Vite's cache.
@@ -64,6 +67,7 @@ Keep this list true.
 - The live site takes a while to save itself for offline on a first visit. Wait for "Ready to use with no signal" in About before testing offline.
 
 # Content rules
+- In `content/pulse.json` each line is what to ask, the card, then at least three names that are wrong for its picture. Look at the picture first: a name mustn't be partly right, such as a part of what's lit up or the whole it belongs to.
 - Only checked cards go in `content/cards.json`. The rest wait in `content/unchecked.json`, which the app never loads. A topic needs 6 checked cards before it goes live.
 - Never mark a card's `source` without opening that source and confirming the fact. An unchecked card stays `null`. A different subagent then does a second read.
 - Never open OpenStax or sites that republish it: its terms bar use with AI. Other textbooks are copyrighted, so don't copy their wording or figures.

@@ -16,6 +16,7 @@ import { ConditionPage, Conditions } from "./Conditions";
 import { Guide, Guides } from "./Guides";
 import { Practice } from "./Practice";
 import { Progress } from "./Progress";
+import { Pulse } from "./Pulse";
 import { Search } from "./Search";
 import { SessionScreen } from "./Session";
 import { Today } from "./Today";
@@ -37,6 +38,7 @@ const TITLES: Record<Screen, string> = {
   condition: "Condition",
   games: "Games",
   viva: "Quiz me",
+  pulse: "Pulse",
 };
 const asking = (s: Screen) => s === "session" || s === "round";
 
@@ -111,6 +113,7 @@ export function Root({ app }: { app: App }) {
       {app.screen === "condition" && <ConditionPage key={app.args[0]} app={app} id={app.args[0]!} />}
       {app.screen === "games" && <Games app={app} />}
       {app.screen === "viva" && <QuizMe app={app} />}
+      {app.screen === "pulse" && <Pulse app={app} />}
       {app.searching && <Search app={app} />}
     </>
   );
@@ -136,7 +139,7 @@ const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
   ["guides", "Guides", Book, ["guide"]],
-  ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva"]],
+  ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva", "pulse"]],
   ["progress", "Progress", ProgressIcon, []],
 ];
 

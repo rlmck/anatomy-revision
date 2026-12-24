@@ -14,6 +14,7 @@ import { EVERYTHING } from "../practice";
 import { strengths } from "../progress";
 import { CardSheet, Level } from "./CardSheet";
 import { ConditionLinks } from "./Conditions";
+import { JointLink } from "./Joint";
 import { Page } from "./Root";
 import { lower } from "../words";
 
@@ -183,6 +184,7 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
             </button>
           )}
         </section>
+        <JointLink app={app} topic={topic.id} />
         {g.figure && (
           <section class="figure">
             <Figure name={g.figure} />

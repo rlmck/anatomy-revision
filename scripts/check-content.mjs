@@ -78,7 +78,7 @@ for (const id of live) if (!ever.has(id)) fail("new card isn't in ids.json. Run:
 
 // The commonest American spellings. "Meter" and "center" are left to a reader, because names use them.
 const AMERICAN = /\b(hemo\w+|esophag\w+|fibers?|color\w*|gray|celiac|edema|anemia|ischemi\w+|hematoma|orthopedic\w*|pediatric\w*|tumors?|labor|(?:pneumat|stabil|mobil|general|organ|recogn|local|minim|maxim)iz\w+|analyz\w+|paralyz\w+)\b/gi;
-for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "topics"])
+for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "topics"])
   read(`${f}.json`, (k, v) => {
     // Addresses, and the names of papers and pages, are left as they were published.
     if (typeof v === "string" && k !== "n" && !v.startsWith("https:")) for (const [w] of v.matchAll(AMERICAN)) fail("American spelling", `${f}.json: ${w}`);
@@ -279,6 +279,55 @@ for (const c of conditions) {
 }
 for (const k of Object.keys(refs)) if (!cited.has(k)) fail("condition source is never used", k);
 
+/* ---------- joints in full ---------- */
+
+const { sources: jointRefs, list: joints } = read("joints.json");
+const jointCited = new Set();
+for (const [k, v] of Object.entries(jointRefs)) {
+  if (!v.n?.trim() || !/^https:\/\/\S+$/.test(v.u ?? "")) fail("joint source needs a name and a web address", k);
+  if (/openstax/i.test(v.u)) fail("source not allowed by CLAUDE.md", k);
+}
+for (const j of joints) {
+  const says = (where, f, text) => {
+    if (!text?.trim()) fail("joint has an empty sentence", where);
+    if (!f.src?.length) fail("joint fact names no source", `${where}: ${text}`);
+    for (const k of f.src ?? []) jointRefs[k] ? jointCited.add(k) : fail("joint source doesn't exist", `${where}: ${k}`);
+    if (f.card) isLive(where, f.card);
+  };
+  if (!/^joint:[a-z-]+$/.test(j.id)) fail("joint id should start with joint:", j.id);
+  if (!topicDeck.has(j.topic)) fail("joint for an unknown topic", j.id);
+  if (!pictures[j.pic]) fail("joint picture doesn't exist", `${j.id}: ${j.pic}`);
+  says(j.id, j.what, j.what.t);
+  for (const c of j.chapters) {
+    const where = `${j.id}, ${c.tab}`;
+    for (const f of [c.intro, c.note]) if (f) says(where, f, f.t);
+    for (const b of c.blocks) {
+      if (b.rows) {
+        for (const r of b.rows) {
+          if (r.c.length !== b.cols.length) fail("joint table row has the wrong number of cells", `${where}: ${r.h}`);
+          for (const x of [r.h, ...r.c]) says(where, r, x);
+        }
+        continue;
+      }
+      if (!["all", "text"].includes(b.hide)) fail("joint list doesn't say what to cover", where);
+      if (b.move) hasMove(where, b.move);
+      if (b.pic && !pictures[b.pic]) fail("joint picture doesn't exist", `${where}: ${b.pic}`);
+      if (b.pic && !(b.view && b.alt)) fail("joint picture needs a view and a description", `${where}: ${b.pic}`);
+      if (b.pic && b.hide !== "all") fail("numbers on a joint picture would be named while covered", `${where}: ${b.pic}`);
+      for (const x of b.items) {
+        says(where, x, x.t);
+        // Names of pages are left as published, but these are names of parts.
+        for (const [w] of (x.n ?? "").matchAll(AMERICAN)) fail("American spelling", `joints.json: ${w}`);
+        if (!x.n?.trim()) fail("joint has an empty sentence", where);
+        if (x.pin && (!b.pic || x.pin.length !== 2 || x.pin.some((v) => !(v > 0.02 && v < 0.98)))) fail("number isn't on its picture", `${where}: ${x.n}`);
+        // The words round a picture stay up when its answers are covered.
+        if (b.hide === "all") for (const s of [b.h, b.view, b.alt, b.prompt]) if (s?.toLowerCase().includes(x.n.toLowerCase())) fail("joint picture's words give away an answer", `${where}: "${x.n}" in "${s}"`);
+      }
+    }
+  }
+}
+for (const k of Object.keys(jointRefs)) if (!jointCited.has(k)) fail("joint source is never used", k);
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 
@@ -290,5 +339,5 @@ for (const [rule, list] of rules) {
 }
 console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
-console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups, ${conditions.length} conditions.`);
+console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups, ${conditions.length} conditions, ${joints.length} joint${joints.length === 1 ? "" : "s"} in full.`);
 console.log("✓ Content checks pass");

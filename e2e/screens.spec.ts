@@ -287,6 +287,22 @@ for (const theme of ["light", "dark"] as const)
       }
     });
 
+    test("a joint in full, open and covered", async ({ page }, info) => {
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.goto("./#/guide/knee");
+      await page.locator(".in-full").scrollIntoViewIfNeeded();
+      await shot("67-joint-link");
+      for (let n = 1; n <= 8; n++) {
+        await page.goto(`./#/joint/joint:knee/${n}`);
+        await expect(page.locator("h2")).toBeVisible();
+        await shot(`68-joint-${n}`);
+        await page.getByRole("button", { name: "Cover the answers" }).click();
+        await shot(`68-joint-${n}-covered`);
+      }
+    });
+
     test("games and Quiz me", async ({ page }, info) => {
       test.slow();
       const shot = (name: string) => look(page, name, info.project.name, theme);

@@ -1,0 +1,303 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import type { App } from "../app";
+import { cardById } from "../content";
+import { useFocus, useKeys } from "../hooks";
+import { AtlasIcon, Back, Next } from "../icons";
+import { type Chapter, jointById, joints, jointSources, type ListBlock, type TableBlock } from "../jointPages";
+import { Mover } from "../Mover";
+import { pictures, Plate } from "../Plate";
+import { scrollTop } from "../shell";
+import { Sources } from "./Conditions";
+import { Page } from "./Root";
+
+/** What's covered, and what has been uncovered since. A covered answer isn't on the page at all, so nothing can read it out. */
+interface Cover {
+  on: boolean;
+  shown: ReadonlySet<string>;
+  show: (key: string) => void;
+}
+
+function List({ b, at: key, cover }: { b: ListBlock; at: string; cover: Cover }) {
+  const [picked, setPicked] = useState(-1);
+  const list = useRef<HTMLOListElement>(null);
+  const hidden = (i: number) => cover.on && !cover.shown.has(`${key}.${i}`);
+  const pick = (i: number) => {
+    if (hidden(i)) cover.show(`${key}.${i}`);
+    else if (picked === i) return setPicked(-1);
+    setPicked(i);
+  };
+  useEffect(() => setPicked(-1), [cover.on]);
+  /** The numbers can sit closer together than a fingertip, so a tap goes to the nearest one, whichever button it landed on. */
+  const nearest = (e: MouseEvent) => {
+    const pins = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(".pin")];
+    const far = (p: HTMLElement) => {
+      const r = p.getBoundingClientRect();
+      return Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY);
+    };
+    // The keyboard presses a button without a place.
+    const hit = e.detail === 0 ? (e.target as HTMLElement).closest<HTMLElement>(".pin") : pins.sort((a, b) => far(a) - far(b)).find((p) => far(p) < 32);
+    if (!hit) return;
+    const i = Number(hit.dataset.i);
+    pick(i);
+    list.current?.children[i]?.scrollIntoView({ block: "nearest" });
+  };
+  const p = b.pic ? pictures[b.pic] : undefined;
+  const numbered = !!p || b.hide === "all";
+  return (
+    <section class={`knowing ${p || b.move ? "drawn" : ""}`}>
+      {b.h && <h3>{b.h}</h3>}
+      {cover.on && b.prompt && <p class="by">{b.prompt}</p>}
+      {b.move && <Mover id={b.move} label={b.label!} />}
+      {p && (
+        <figure>
+          <div class="chart" onClick={nearest} style={{ aspectRatio: `${p.w} / ${p.h}`, "--shape": p.w / p.h }}>
+            <Plate id={b.pic!} alt={b.alt!} eager />
+            {b.items.map(
+              (x, i) =>
+                x.pin && (
+                  <button
+                    type="button"
+                    key={i}
+                    class="pin"
+                    style={{ left: `${x.pin[0] * 100}%`, top: `${x.pin[1] * 100}%` }}
+                    aria-pressed={picked === i}
+                    aria-label={hidden(i) ? `Number ${i + 1}, show the answer` : `Number ${i + 1}, ${x.n}`}
+                    data-i={i}
+                    data-quick
+                  >
+                    <i>{i + 1}</i>
+                  </button>
+                ),
+            )}
+          </div>
+          <figcaption>{b.view}</figcaption>
+        </figure>
+      )}
+      <ol ref={list}>
+        {b.items.map((x, i) => {
+          const body = (
+            <>
+              {numbered && <i>{i + 1}</i>}
+              <span>
+                {(!hidden(i) || b.hide === "text") && <b>{x.n}</b>}
+                {hidden(i) ? <span class="veil">{b.hide === "text" ? "Show" : "Show the answer"}</span> : <span>{x.t}</span>}
+              </span>
+            </>
+          );
+          return (
+            <li key={i} class={numbered ? undefined : "plain"}>
+              {x.pin || cover.on ? (
+                <button type="button" data-quick aria-pressed={x.pin ? picked === i : undefined} onClick={() => pick(i)}>
+                  {body}
+                </button>
+              ) : (
+                <div>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function Table({ b, at: key, cover }: { b: TableBlock; at: string; cover: Cover }) {
+  return (
+    <section class="compare">
+      {b.h && <h3>{b.h}</h3>}
+      {/* The roles are spelt out because on a phone each row is laid out as a block, which would lose them. */}
+      <table role="table" class={b.cols.length > 2 ? "wide" : undefined}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell" />
+            {b.cols.map((c) => (
+              <th key={c} role="columnheader" scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {b.rows.map((r, i) => {
+            const hidden = cover.on && !cover.shown.has(`${key}.${i}`);
+            const show = () => cover.show(`${key}.${i}`);
+            return (
+              <tr key={r.h} role="row" class={hidden ? "hidden" : undefined} onClick={hidden ? show : undefined}>
+                <th role="rowheader" scope="row">
+                  {r.h}
+                  {hidden && (
+                    <button type="button" data-quick class="veil" onClick={show}>
+                      Show<span class="sr"> {r.h}</span>
+                    </button>
+                  )}
+                </th>
+                {r.c.map((c, n) => (
+                  <td key={n} role="cell" data-col={b.cols[n]}>
+                    {hidden ? <span class="blank" /> : c}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+const sizeOf = (b: ListBlock | TableBlock) => ("rows" in b ? b.rows : b.items).length;
+
+function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
+  const [on, setOn] = useState(false);
+  const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
+  const cover: Cover = { on, shown, show: (key) => setShown((s) => new Set(s).add(key)) };
+  const all = c.blocks.reduce((n, b) => n + sizeOf(b), 0);
+  const cardIds = [...new Set(c.blocks.flatMap((b) => ("rows" in b ? b.rows : b.items).flatMap((x) => x.card ?? [])))];
+  const flip = () => {
+    setShown(new Set());
+    setOn(!on);
+  };
+  useKeys({ c: flip });
+  return (
+    <>
+      <div class="chapter-head">
+        <h2>{c.h}</h2>
+        <button type="button" class="chip" aria-pressed={on} onClick={flip}>
+          {on ? "Uncover all" : "Cover the answers"}
+          <kbd>C</kbd>
+        </button>
+      </div>
+      <p class="tally" role="status">
+        {on && `Say each one to yourself, then tap to check. ${shown.size} of ${all} shown.`}
+      </p>
+      {/* What's said in passing, the cards and the names of the sources could all give a covered answer away. */}
+      {!on && c.intro && <p class="intro">{c.intro.t}</p>}
+      {c.blocks.map((b, i) => ("rows" in b ? <Table key={i} b={b} at={String(i)} cover={cover} /> : <List key={i} b={b} at={String(i)} cover={cover} />))}
+      {!on && (
+        <>
+          {c.note && <p class="aside-note">{c.note.t}</p>}
+          <section class="anatomy">
+            {cardIds.length > 0 && <h3>Cards about this</h3>}
+            <ul>
+              {cardIds.map((id) => {
+                const card = cardById.get(id)!;
+                return (
+                  <li key={id}>
+                    <button type="button" class="chip" onClick={() => app.go("guide", { args: [card.topic, id] })}>
+                      {card.term}
+                      <Next />
+                    </button>
+                  </li>
+                );
+              })}
+              <li>
+                <button type="button" class="chip" onClick={() => app.go("atlas", { args: [place] })}>
+                  <AtlasIcon />
+                  See it in 3D
+                </button>
+              </li>
+            </ul>
+          </section>
+          <Sources from={[c.intro, ...c.blocks.flatMap((b): { src: string[] }[] => ("rows" in b ? b.rows : b.items)), c.note]} pages={jointSources} />
+        </>
+      )}
+    </>
+  );
+}
+
+export function JointPage({ app, id }: { app: App; id: string }) {
+  const j = jointById.get(id)!;
+  const last = j.chapters.length - 1;
+  const heading = useFocus<HTMLHeadingElement>(id);
+  // The chapter is in the address, so coming back from a card or the atlas finds the same one.
+  const asked = () => Math.min(last, Math.max(0, (Number(app.args[1]) || 1) - 1));
+  const [at, setAt] = useState(asked);
+  useLayoutEffect(() => setAt(asked()), [app.args]); // a new list every time the address changes
+  const pick = (n: number) => {
+    if (n < 0 || n > last || n === at) return;
+    history.replaceState(history.state, "", `#/joint/${id}/${n + 1}`);
+    setAt(n);
+    scrollTop();
+  };
+  const c = j.chapters[at]!;
+  const back = () => app.go("guide", { args: [j.topic] });
+  useKeys({ Escape: back, ArrowRight: () => pick(at + 1), ArrowLeft: () => pick(at - 1), ...Object.fromEntries(j.chapters.map((_, i) => [String(i + 1), () => pick(i)])) });
+  return (
+    <Page app={app} name={`guide condition joint ${at ? "deeper" : ""}`} deck="msk">
+      <main>
+        <header class="hero">
+          <a
+            href={`#/guide/${j.topic}`}
+            class="up"
+            onClick={(e) => {
+              e.preventDefault();
+              back();
+            }}
+          >
+            <Back />
+            {j.name} guide
+          </a>
+          <div class="title">
+            <h1 ref={heading} tabIndex={-1}>
+              {j.name} joint
+            </h1>
+            {at === 0 && <p class="first">{j.what.t}</p>}
+          </div>
+          <div class="art" data-grow="">
+            <Plate id={j.pic} alt="" eager />
+          </div>
+        </header>
+        <div class="tabs" role="group" aria-label="About this joint">
+          {j.chapters.map((x, i) => (
+            <button type="button" key={x.tab} aria-pressed={i === at} onClick={() => pick(i)}>
+              {x.tab}
+              <kbd>{i + 1}</kbd>
+            </button>
+          ))}
+        </div>
+        <div class="turner" role="group" aria-label="Chapters">
+          <button type="button" class="round prev" aria-label="Previous chapter" disabled={at === 0} onClick={() => pick(at - 1)}>
+            <Next />
+          </button>
+          <select aria-label="Chapter" value={String(at)} onChange={(e) => pick(Number(e.currentTarget.value))}>
+            {j.chapters.map((x, i) => (
+              <option key={x.tab} value={String(i)}>
+                {i + 1} of {last + 1}: {x.tab}
+              </option>
+            ))}
+          </select>
+          <button type="button" class="round" aria-label="Next chapter" disabled={at === last} onClick={() => pick(at + 1)}>
+            <Next />
+          </button>
+        </div>
+        <div class="told-of" key={at}>
+          <Body app={app} c={c} place={j.place} />
+        </div>
+      </main>
+    </Page>
+  );
+}
+
+/** The way in from the guide to the same joint. */
+export function JointLink({ app, topic }: { app: App; topic: string }) {
+  const j = joints.find((x) => x.topic === topic);
+  if (!j) return null;
+  return (
+    <section class="in-full">
+      <a
+        href={`#/joint/${j.id}`}
+        onClick={(e) => {
+          e.preventDefault();
+          app.go("joint", { args: [j.id], from: e.currentTarget.querySelector(".pic") });
+        }}
+      >
+        <Plate id={j.pic} alt="" grow />
+        <span>
+          <b>The {j.name.toLowerCase()} joint in full</b>
+          <span>Every landmark, muscle and ligament on numbered pictures. Cover the answers to test yourself.</span>
+        </span>
+        <Next />
+      </a>
+    </section>
+  );
+}

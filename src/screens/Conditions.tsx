@@ -70,7 +70,7 @@ const Facts = ({ all, class: name = "" }: { all: Fact[]; class?: string }) => (
 );
 
 /** The pages behind whatever is on screen. */
-function Sources({ from }: { from: (Fact | { src: string[] } | undefined)[] }) {
+export function Sources({ from, pages = sourceOf }: { from: (Fact | { src: string[] } | undefined)[]; pages?: typeof sourceOf }) {
   const keys = [...new Set(from.flatMap((f) => f?.src ?? []))];
   return (
     <p class="source">
@@ -78,8 +78,8 @@ function Sources({ from }: { from: (Fact | { src: string[] } | undefined)[] }) {
       {keys.map((k, i) => (
         <>
           {i > 0 && "; "}
-          <a href={sourceOf[k]!.u} target="_blank" rel="noreferrer">
-            {sourceOf[k]!.n}
+          <a href={pages[k]!.u} target="_blank" rel="noreferrer">
+            {pages[k]!.n}
           </a>
         </>
       ))}

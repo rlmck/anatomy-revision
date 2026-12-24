@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
 import { conditionById } from "../conditions";
 import { cardById, topicById } from "../content";
+import { jointById } from "../jointPages";
 import { useApp, useKeys, useUpdate } from "../hooks";
 import { AtlasIcon, Book, PracticeIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
 import { box } from "../shell";
@@ -14,6 +15,7 @@ import { setOf } from "../play";
 import { Cases, Games, QuizMe } from "./Choose";
 import { ConditionPage, Conditions } from "./Conditions";
 import { Guide, Guides } from "./Guides";
+import { JointPage } from "./Joint";
 import { Practice } from "./Practice";
 import { Progress } from "./Progress";
 import { Pulse } from "./Pulse";
@@ -36,6 +38,7 @@ const TITLES: Record<Screen, string> = {
   cases: "Patient cases",
   conditions: "Conditions",
   condition: "Condition",
+  joint: "Joint",
   games: "Games",
   viva: "Quiz me",
   pulse: "Pulse",
@@ -71,7 +74,7 @@ function Atlas({ app }: { app: App }) {
 export function Root({ app }: { app: App }) {
   useApp(app);
   // A question or a guide takes the colour of its subject, right up into the phone's status bar.
-  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || (app.screen === "condition" && "msk") || "";
+  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || ((app.screen === "condition" || app.screen === "joint") && "msk") || "";
   useLayoutEffect(() => {
     if (deck) document.documentElement.dataset.deck = deck;
     else delete document.documentElement.dataset.deck;
@@ -90,7 +93,7 @@ export function Root({ app }: { app: App }) {
   const inSession = asking(app.screen);
   useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });
-  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : TITLES[app.screen]} · Anatomy revision`;
+  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : app.screen === "joint" ? `${jointById.get(app.args[0]!)!.name} joint` : TITLES[app.screen]} · Anatomy revision`;
   return (
     <>
       {app.saveFailed && (
@@ -111,6 +114,7 @@ export function Root({ app }: { app: App }) {
       {app.screen === "cases" && <Cases app={app} />}
       {app.screen === "conditions" && <Conditions app={app} />}
       {app.screen === "condition" && <ConditionPage key={app.args[0]} app={app} id={app.args[0]!} />}
+      {app.screen === "joint" && <JointPage key={app.args[0]} app={app} id={app.args[0]!} />}
       {app.screen === "games" && <Games app={app} />}
       {app.screen === "viva" && <QuizMe app={app} />}
       {app.screen === "pulse" && <Pulse app={app} />}
@@ -122,7 +126,7 @@ export function Root({ app }: { app: App }) {
 /** Says that a new version is waiting. Never shown during a session, nor over the 3D body or a guide's picture, where it would be in the way. */
 function UpdateReady({ app }: { app: App }) {
   const update = useUpdate();
-  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide" && app.screen !== "condition";
+  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide" && app.screen !== "condition" && app.screen !== "joint";
   return (
     <div class="update" role="status">
       {show && (
@@ -138,7 +142,7 @@ function UpdateReady({ app }: { app: App }) {
 const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
-  ["guides", "Guides", Book, ["guide"]],
+  ["guides", "Guides", Book, ["guide", "joint"]],
   ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva", "pulse"]],
   ["progress", "Progress", ProgressIcon, []],
 ];

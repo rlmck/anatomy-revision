@@ -25,6 +25,8 @@ export interface Scene {
   find?: readonly string[];
   /** A point on the model whose place is wanted. */
   mark?: [number, number, number];
+  /** The right leg by itself, as Label it draws it. */
+  right?: boolean;
   /** Points at where a muscle starts (1) or ends (2). */
   end?: [string, 1 | 2];
   /** Also save which structure is at each point, for tapping and filling in. */
@@ -225,6 +227,25 @@ function forCard(id: string, mode: Mode = "place"): Scene {
   return scene(id, { ...v, r: v.r * 0.98 }, { place, parts, mode, nerveIds: NERVES[id] ?? [], layer: parts[0]!.layer }, { find: parts.map((p) => p.id), mark: POINTER[id] });
 }
 
+/* ---------- joints in full ---------- */
+/** One right leg with only the parts named, for the numbered pictures in content/joints.json. The numbers are placed by eye on the finished picture, so look at them again if a view changes. */
+const jointScene = (id: string, view: View, only: RegExp, h = 640): Scene => ({
+  id: `joint-${id}`, w: 720, h, view, halve: true, right: true,
+  look: (s, role, pack) => (role || pack !== "body" || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1 }),
+});
+const joints = (): Scene[] => [
+  jointScene("knee-bones", V3([-0.082, 0.432, 0], 0.078, -12), /^msk:(femur|tibia|fibula|patella)$/),
+  jointScene("knee-femur", V3([-0.08, 0.452, -0.01], 0.05, 0, -40), /^msk:femur$/, 520),
+  jointScene("knee-tibia", V3([-0.08, 0.418, -0.02], 0.05, 0, 58), /^msk:(tibia|fibula)$/, 520),
+  jointScene("knee-inside", V3([-0.08, 0.424, -0.02], 0.052, 0, 60), /^msk:(tibia|fibula|acl|pcl|.*meniscus)$|transverse-ligament-of-knee/, 580),
+  jointScene("knee-front", V3([-0.082, 0.44, 0], 0.085, -8), /^msk:(femur|tibia|fibula|patella|mcl|lcl|rectus-femoris|iliotibial-band)$|vastus|patellar-retinaculum/),
+  jointScene("knee-back", V3([-0.082, 0.46, 0], 0.085, 180), /^msk:(femur|tibia|fibula|mcl|lcl|semimembranosus|gastrocnemius)$|plantaris/),
+  jointScene("knee-deep", V3([-0.082, 0.425, 0], 0.075, 180), /^msk:(femur|tibia|fibula|mcl|lcl|acl|pcl|.*meniscus)$|popliteus/),
+  jointScene("knee-extend", V3([-0.105, 0.645, 0], 0.235, -14), /^msk:(femur|tibia|fibula|patella|hip-bone|rectus-femoris|iliotibial-band|tensor-fasciae-latae)$|vastus/, 860),
+  jointScene("knee-bend", V3([-0.085, 0.53, 0], 0.2, 180), /^msk:(femur|tibia|fibula|hip-bone|biceps-femoris|semitendinosus|semimembranosus|gastrocnemius|sartorius|gracilis)$|gracilis|plantaris/, 860),
+  jointScene("knee-turn", V3([-0.075, 0.45, -0.01], 0.105, 100), /^msk:(femur|tibia|fibula|patella|semitendinosus|semimembranosus|sartorius|gracilis|popliteus)$|gracilis|popliteus/, 640),
+];
+
 /* ---------- movements ---------- */
 /** The path a fingertip takes round the circle. */
 const trail = (id: string): P3[] => Array.from({ length: 24 }, (_, i) => new Vector3(-0.27, 0.72, 0.03).applyMatrix4(rigs(poseAt(MOTIONS[id]!, i / 24))[RIG.hand]!).toArray() as P3);
@@ -260,7 +281,7 @@ export function scenes(): Scene[] {
   out.push(scene("whole-spine", { at: [0, 1.2, -0.042], r: 0.372, az: -90, el: 0, wide: 0.2 }, {}, { w: 160, h: 800, look: spine, whole: true }));
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
-  out.push(...ideas(), ...covers(), ...motions());
+  out.push(...ideas(), ...covers(), ...motions(), ...joints());
   for (const [id, l] of Object.entries(LABELS)) out.push(scene(id, l.view, {}, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
 }
@@ -361,7 +382,7 @@ export async function shoot(ids: string[]) {
     v.renderer.setSize(s.w, s.h, false);
     v.view = { ...s.view };
     v.goal = { ...s.view };
-    v.halve(!!s.halve, s.label);
+    v.halve(!!s.halve, s.label || s.right);
     v.play([], null);
     v.setPose(s.pose ?? {});
     v.setLook(s.look, true);

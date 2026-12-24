@@ -1,0 +1,869 @@
+{
+ "sources": {
+  "knee": {"n": "StatPearls: knee", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23913/"},
+  "patella": {"n": "StatPearls: patella", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32573/"},
+  "tibia": {"n": "StatPearls: tibia", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32574/"},
+  "fibula": {"n": "StatPearls: fibula", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32575/"},
+  "femur": {"n": "StatPearls: femur", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32218/"},
+  "plateau": {"n": "StatPearls: tibial plateau fractures", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30177/"},
+  "kneeOp": {"n": "StatPearls: knee replacement techniques", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23923/"},
+  "medMen": {"n": "StatPearls: medial meniscus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-43037/"},
+  "latMen": {"n": "StatPearls: lateral meniscus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24101/"},
+  "acl": {"n": "StatPearls: anterior cruciate ligament", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-58321/"},
+  "pcl": {"n": "StatPearls: posterior cruciate ligament", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27493/"},
+  "mcl": {"n": "StatPearls: medial collateral ligament", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36091/"},
+  "lcl": {"n": "StatPearls: lateral collateral ligament injury", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23933/"},
+  "popliteus": {"n": "StatPearls: popliteus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27434/"},
+  "gastroc": {"n": "StatPearls: gastrocnemius", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22091/"},
+  "calf": {"n": "StatPearls: back of the leg", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36325/"},
+  "quads": {"n": "StatPearls: quadriceps", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28132/"},
+  "vastusLat": {"n": "StatPearls: vastus lateralis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31041/"},
+  "rectus": {"n": "StatPearls: rectus femoris", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28274/"},
+  "hams": {"n": "StatPearls: back of the thigh", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32252/"},
+  "sartorius": {"n": "StatPearls: sartorius", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28724/"},
+  "gracilis": {"n": "StatPearls: gracilis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22380/"},
+  "tfl": {"n": "StatPearls: tensor fasciae latae", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29956/"},
+  "itb": {"n": "StatPearls: iliotibial band", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36081/"},
+  "grayKnee": {"n": "Gray's Anatomy, 1918: the knee joint", "u": "https://theodora.com/anatomy/the_knee_joint.html"},
+  "grayFemur": {"n": "Gray's Anatomy, 1918: the femur", "u": "https://theodora.com/anatomy/the_femur.html"},
+  "grayTibia": {"n": "Gray's Anatomy, 1918: the tibia", "u": "https://theodora.com/anatomy/the_tibia.html"},
+  "grayPatella": {"n": "Gray's Anatomy, 1918: the patella", "u": "https://theodora.com/anatomy/the_patella.html"},
+  "graySurface": {"n": "Gray's Anatomy, 1918: surface anatomy of the lower limb", "u": "https://theodora.com/anatomy/surface_anatomy_of_the_lower_extremity.html"},
+  "menisci": {"n": "Sports Health 2012, review of the menisci", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3435920/"},
+  "shape": {"n": "Cureus 2021, shape of the femur and tibia at the knee", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7906277/"},
+  "opl": {"n": "Rev Bras Ortop, oblique popliteal ligament study", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6565896/"},
+  "antThigh": {"n": "StatPearls: front of the thigh", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32250/"},
+  "grayThigh": {"n": "Gray's Anatomy, 1918: muscles of the thigh", "u": "https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_thigh.html"},
+  "coronary": {"n": "Orthop J Sports Med 2020, the meniscotibial ligaments", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391441/"},
+  "popRegion": {"n": "StatPearls: the back of the knee", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32247/"}
+ },
+ "list": [
+  {
+   "id": "joint:knee",
+   "name": "Knee",
+   "topic": "knee",
+   "place": "knee",
+   "pic": "joint-knee-front",
+   "what": {
+    "t": "A hinge that also turns a little. The bones alone make a weak joint, so ligaments and muscles keep it stable.",
+    "src": ["knee", "kneeOp"]
+   },
+   "chapters": [
+    {
+     "tab": "Type",
+     "h": "Type of joint",
+     "blocks": [
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "By structure",
+         "t": "Synovial. A capsule lined with synovial membrane joins the bones.",
+         "src": ["knee"],
+         "card": "msk:synovial-joint"
+        },
+        {
+         "n": "By number of surfaces",
+         "t": "Compound. The femur meets the tibia on two sides, and meets the patella in front.",
+         "src": ["knee", "grayKnee"],
+         "card": "msk:patellofemoral-joint"
+        },
+        {
+         "n": "By shape",
+         "t": "Bicondylar, meaning two condyles. Two rounded condyles on the femur sit on the two condyles of the tibia.",
+         "src": ["grayKnee", "knee"],
+         "card": "msk:knee-joint"
+        },
+        {
+         "n": "By movement",
+         "t": "A modified hinge. It bends and straightens, and also turns a little.",
+         "src": ["knee", "kneeOp"],
+         "card": "msk:hinge-joint"
+        },
+        {
+         "n": "Not part of it",
+         "t": "The fibula. It isn't part of the knee joint, but the LCL and biceps femoris end on its head.",
+         "src": ["knee", "fibula", "lcl"],
+         "card": "msk:fibula"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Bones",
+     "h": "Bony landmarks",
+     "intro": {
+      "t": "Try finding each one on your own knee.",
+      "src": ["graySurface"]
+     },
+     "blocks": [
+      {
+       "pic": "joint-knee-bones",
+       "view": "Right knee, from the front",
+       "alt": "The bones of a right knee from the front, with numbers on 12 landmarks",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Adductor tubercle",
+         "t": "A small point at the top of the medial epicondyle. Part of adductor magnus ends here.",
+         "src": ["femur", "grayFemur"],
+         "pin": [0.685, 0.25],
+         "card": "msk:adductor-magnus"
+        },
+        {
+         "n": "Medial epicondyle",
+         "t": "The larger of the two side bumps on the femur. The MCL starts here.",
+         "src": ["grayFemur", "mcl"],
+         "pin": [0.695, 0.35]
+        },
+        {
+         "n": "Lateral epicondyle",
+         "t": "The smaller side bump. The LCL starts here.",
+         "src": ["grayFemur", "lcl"],
+         "pin": [0.305, 0.33]
+        },
+        {
+         "n": "Medial condyle of the femur",
+         "t": "The rounded inner end of the femur. It's the harder of the two to feel.",
+         "src": ["graySurface"],
+         "pin": [0.65, 0.455],
+         "card": "msk:femur"
+        },
+        {
+         "n": "Lateral condyle of the femur",
+         "t": "The rounded outer end of the femur, and the easier one to feel.",
+         "src": ["graySurface"],
+         "pin": [0.345, 0.435]
+        },
+        {
+         "n": "Front of the patella",
+         "t": "Just under the skin, with a bursa between. With the thigh relaxed, you can slide the bone from side to side.",
+         "src": ["graySurface", "grayPatella"],
+         "pin": [0.5, 0.35],
+         "card": "msk:patella"
+        },
+        {
+         "n": "Apex of the patella",
+         "t": "Its pointed lower end, where the patellar ligament starts.",
+         "src": ["grayPatella"],
+         "pin": [0.48, 0.51]
+        },
+        {
+         "n": "Medial condyle of the tibia",
+         "t": "Broad and smooth, just below the joint.",
+         "src": ["graySurface"],
+         "pin": [0.63, 0.59],
+         "card": "msk:tibia"
+        },
+        {
+         "n": "Lateral condyle of the tibia",
+         "t": "Narrower, but it sticks out more. The iliotibial band ends on a bump here called Gerdy's tubercle.",
+         "src": ["graySurface", "itb"],
+         "pin": [0.375, 0.595]
+        },
+        {
+         "n": "Tibial tuberosity",
+         "t": "The bump at the front of the shin, where the patellar ligament ends.",
+         "src": ["tibia", "grayTibia"],
+         "pin": [0.475, 0.77],
+         "card": "msk:tibial-tuberosity"
+        },
+        {
+         "n": "Head of the fibula",
+         "t": "Behind and to the outer side of the lateral condyle. Follow the biceps femoris tendon down to find it.",
+         "src": ["graySurface", "fibula"],
+         "pin": [0.295, 0.665],
+         "card": "msk:fibula"
+        },
+        {
+         "n": "Joint line",
+         "t": "The gap between femur and tibia. With the knee slightly bent, it's level with the apex of the patella.",
+         "src": ["graySurface"],
+         "pin": [0.585, 0.515]
+        }
+       ]
+      },
+      {
+       "h": "Further down the tibia",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Anterior border",
+         "t": "The sharp front edge of the shin, running down from the tibial tuberosity.",
+         "src": ["graySurface"]
+        },
+        {
+         "n": "Medial malleolus",
+         "t": "The bump on the inside of the ankle, at the lower end of the tibia.",
+         "src": ["tibia"],
+         "card": "msk:medial-malleolus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Surfaces",
+     "h": "The surfaces that meet",
+     "blocks": [
+      {
+       "h": "Top of the tibia",
+       "pic": "joint-knee-tibia",
+       "view": "Right tibia, from the front and above",
+       "alt": "The top of a right tibia seen from the front and above, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Medial surface",
+         "t": "Meets the medial condyle of the femur.",
+         "src": ["tibia", "shape"],
+         "pin": [0.685, 0.335]
+        },
+        {
+         "n": "Lateral surface",
+         "t": "Meets the lateral condyle of the femur.",
+         "src": ["tibia", "shape"],
+         "pin": [0.36, 0.37]
+        },
+        {
+         "n": "Intercondylar eminence",
+         "t": "The ridge between the two. The cruciates and menisci attach in front of it and behind it.",
+         "src": ["tibia"],
+         "pin": [0.527, 0.24]
+        }
+       ]
+      },
+      {
+       "h": "Medial and lateral compared",
+       "cols": ["Medial", "Lateral"],
+       "rows": [
+        {
+         "h": "Outline",
+         "c": ["Oval", "Nearly round"],
+         "src": ["shape", "grayTibia"]
+        },
+        {
+         "h": "Side to side",
+         "c": ["Slightly hollow", "Slightly hollow"],
+         "src": ["grayTibia"]
+        },
+        {
+         "h": "Front to back",
+         "c": ["Slightly hollow", "Slightly rounded"],
+         "src": ["grayTibia", "plateau"]
+        },
+        {
+         "h": "Share of the load",
+         "c": ["About 60%", "The rest"],
+         "src": ["plateau", "kneeOp"]
+        },
+        {
+         "h": "Covered by its meniscus",
+         "c": ["About 60%", "About 80%"],
+         "src": ["menisci"]
+        }
+       ]
+      },
+      {
+       "h": "End of the femur",
+       "pic": "joint-knee-femur",
+       "view": "Right femur, from the front and below",
+       "alt": "The lower end of a right femur seen from the front and below, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Lateral condyle",
+         "t": "Rounded from side to side and from front to back.",
+         "src": ["grayFemur"],
+         "pin": [0.365, 0.75]
+        },
+        {
+         "n": "Medial condyle",
+         "t": "Rounded in both directions too. It reaches lower when the femur is held upright, but the femur slants, so the two end up nearly level.",
+         "src": ["grayFemur"],
+         "pin": [0.705, 0.785]
+        },
+        {
+         "n": "Patellar groove",
+         "t": "The patella slides in it. The outer side is broader, stands further forward and reaches higher.",
+         "src": ["grayFemur", "patella"],
+         "pin": [0.495, 0.5],
+         "card": "msk:patellofemoral-joint"
+        }
+       ]
+      },
+      {
+       "h": "Back of the patella",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Upper part",
+         "t": "Smooth, oval and covered in cartilage. It meets the groove on the femur.",
+         "src": ["grayPatella", "patella"]
+        },
+        {
+         "n": "Vertical ridge",
+         "t": "Divides the smooth part in two, and fits into the groove.",
+         "src": ["grayPatella"]
+        },
+        {
+         "n": "Lateral facet",
+         "t": "Usually the larger side.",
+         "src": ["patella", "grayPatella"]
+        },
+        {
+         "n": "Medial facet",
+         "t": "Usually the smaller side. A strip on its inner edge meets the femur when the knee is deeply bent.",
+         "src": ["patella"]
+        },
+        {
+         "n": "Lower part",
+         "t": "Rough, and outside the joint. The patellar ligament attaches here.",
+         "src": ["grayPatella"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Capsule",
+     "h": "The capsule",
+     "intro": {
+      "t": "Think of a sleeve with gaps. Above the patella, under the quadriceps tendon, only the synovial membrane is left. At the outer back corner, the popliteus tendon comes out through it.",
+      "src": ["grayKnee", "knee"]
+     },
+     "blocks": [
+      {
+       "h": "From the front",
+       "pic": "joint-knee-front",
+       "view": "Right knee, from the front",
+       "alt": "A right knee from the front with its tendons and ligaments, with eight numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Quadriceps tendon",
+         "t": "The four quadriceps muscles join here and pull on the patella.",
+         "src": ["quads"],
+         "pin": [0.463, 0.23],
+         "card": "msk:quadriceps"
+        },
+        {
+         "n": "Vastus lateralis",
+         "t": "Sends fibres down the outer side of the patella into the front of the capsule.",
+         "src": ["vastusLat", "quads"],
+         "pin": [0.335, 0.165]
+        },
+        {
+         "n": "Vastus medialis",
+         "t": "Sends fibres down the inner side of the patella into the front of the capsule.",
+         "src": ["vastusLat", "quads"],
+         "pin": [0.65, 0.165]
+        },
+        {
+         "n": "Medial patellar retinaculum",
+         "t": "A sheet of fibres from the quadriceps, with a partner on the outer side. Together they help keep the patella in line.",
+         "src": ["quads", "vastusLat"],
+         "pin": [0.65, 0.45]
+        },
+        {
+         "n": "Iliotibial band",
+         "t": "Strengthens the outer side on its way to the tibia.",
+         "src": ["grayKnee", "itb"],
+         "pin": [0.32, 0.49],
+         "card": "msk:iliotibial-band"
+        },
+        {
+         "n": "Patellar ligament",
+         "t": "The quadriceps tendon carries on over the patella as this, and ends on the tibial tuberosity. Also called the ligamentum patellae.",
+         "src": ["quads", "grayKnee"],
+         "pin": [0.483, 0.666],
+         "card": "msk:patella"
+        },
+        {
+         "n": "MCL",
+         "t": "A broad band on the inner side. Its deep part is a thickening of the capsule, tied to the medial meniscus.",
+         "src": ["mcl"],
+         "pin": [0.682, 0.62],
+         "card": "msk:mcl"
+        },
+        {
+         "n": "LCL",
+         "t": "A cord on the outer side. It stands clear of the lateral meniscus.",
+         "src": ["grayKnee", "latMen"],
+         "pin": [0.3, 0.615],
+         "card": "msk:lcl"
+        }
+       ]
+      },
+      {
+       "h": "From the back",
+       "pic": "joint-knee-back",
+       "view": "Right knee, from behind",
+       "alt": "A right knee from behind with its muscles, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Semimembranosus",
+         "t": "Ends on the back of the medial condyle of the tibia, and gives off the oblique popliteal ligament.",
+         "src": ["hams", "opl"],
+         "pin": [0.27, 0.2],
+         "card": "msk:semimembranosus"
+        },
+        {
+         "n": "Medial head of gastrocnemius",
+         "t": "Starts on the back of the medial condyle of the femur, and partly on the capsule.",
+         "src": ["gastroc"],
+         "pin": [0.385, 0.52],
+         "card": "msk:gastrocnemius"
+        },
+        {
+         "n": "Lateral head of gastrocnemius",
+         "t": "Starts above the lateral condyle of the femur, and partly on the capsule.",
+         "src": ["gastroc", "grayFemur"],
+         "pin": [0.65, 0.42]
+        },
+        {
+         "n": "Plantaris",
+         "t": "A small muscle that starts just beside the lateral head. Some people don't have one.",
+         "src": ["grayFemur", "calf"],
+         "pin": [0.53, 0.37]
+        }
+       ]
+      },
+      {
+       "h": "Deeper at the back",
+       "pic": "joint-knee-deep",
+       "view": "Right knee, from behind",
+       "alt": "A right knee from behind with the calf and thigh muscles taken away, with one number",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Popliteus",
+         "t": "Runs from the lateral condyle of the femur down and in to the back of the tibia. Its tendon passes between the LCL and the lateral meniscus.",
+         "src": ["popliteus", "grayKnee"],
+         "pin": [0.54, 0.57],
+         "card": "msk:popliteus"
+        },
+        {
+         "n": "Oblique popliteal ligament",
+         "t": "A band from the semimembranosus tendon. It runs up and outwards across the back of the capsule, and helps stop the knee over-straightening.",
+         "src": ["opl", "knee"]
+        },
+        {
+         "n": "Arcuate popliteal ligament",
+         "t": "Runs up from the head of the fibula, over the popliteus tendon.",
+         "src": ["knee"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Inside",
+     "h": "Inside the joint",
+     "blocks": [
+      {
+       "pic": "joint-knee-inside",
+       "view": "Right tibia, from the front and above",
+       "alt": "The top of a right tibia with the structures inside the knee, with five numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Medial meniscus",
+         "t": "Shaped like a C. Its front end attaches in front of the ACL. Its back end attaches just in front of the PCL.",
+         "src": ["menisci", "grayKnee"],
+         "pin": [0.755, 0.31],
+         "card": "msk:medial-meniscus"
+        },
+        {
+         "n": "Lateral meniscus",
+         "t": "Nearly a full circle. Its front end attaches just in front of the intercondylar eminence, and its back end just behind it.",
+         "src": ["latMen", "menisci"],
+         "pin": [0.315, 0.375],
+         "card": "msk:lateral-meniscus"
+        },
+        {
+         "n": "ACL",
+         "t": "Comes up from the front of the tibia.",
+         "src": ["acl"],
+         "pin": [0.56, 0.385],
+         "card": "msk:acl"
+        },
+        {
+         "n": "PCL",
+         "t": "Comes up from the back of the tibia. It's the stronger of the two cruciates.",
+         "src": ["pcl", "knee"],
+         "pin": [0.58, 0.2],
+         "card": "msk:pcl"
+        },
+        {
+         "n": "Transverse ligament",
+         "t": "Joins the front ends of the menisci. Some people don't have one.",
+         "src": ["menisci", "grayKnee"],
+         "pin": [0.59, 0.5]
+        }
+       ]
+      },
+      {
+       "h": "What the menisci do",
+       "prompt": "Name five jobs",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Improve the fit",
+         "t": "Their hollow tops match the round femur, and their flat undersides match the tibia.",
+         "src": ["menisci"],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Share the load",
+         "t": "At least half the weight crossing the knee goes through them.",
+         "src": ["menisci"]
+        },
+        {
+         "n": "Absorb shock",
+         "t": "A normal knee absorbs about 20% more shock than one with its meniscus removed.",
+         "src": ["menisci"]
+        },
+        {
+         "n": "Help with lubrication",
+         "t": "They may help spread synovial fluid over the cartilage.",
+         "src": ["menisci", "latMen"],
+         "card": "msk:synovial-fluid"
+        },
+        {
+         "n": "Add stability",
+         "t": "They limit extra movement when the knee takes weight.",
+         "src": ["menisci"]
+        }
+       ]
+      },
+      {
+       "h": "The menisci compared",
+       "cols": ["Medial", "Lateral"],
+       "rows": [
+        {
+         "h": "Shape",
+         "c": ["C-shaped", "Nearly round"],
+         "src": ["menisci"]
+        },
+        {
+         "h": "Joined to the ligament on its side",
+         "c": ["Yes, the MCL", "No"],
+         "src": ["latMen", "medMen"]
+        },
+        {
+         "h": "Movement as the knee bends",
+         "c": ["Less", "About twice as much, or more"],
+         "src": ["menisci"]
+        },
+        {
+         "h": "Blood supply",
+         "c": ["Outer 10 to 30%", "Outer 10 to 25%"],
+         "src": ["menisci", "latMen", "medMen"]
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Cruciates and the synovial membrane",
+         "t": "Both cruciates are inside the capsule, but outside the synovial membrane.",
+         "src": ["acl", "pcl"]
+        },
+        {
+         "n": "Suprapatellar bursa",
+         "t": "A pouch of the joint cavity that reaches up behind the quadriceps tendon.",
+         "src": ["knee"],
+         "card": "msk:bursa"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Muscles",
+     "h": "Muscles that move it",
+     "blocks": [
+      {
+       "h": "Straighten the knee",
+       "prompt": "Name the four main muscles, and one that helps",
+       "pic": "joint-knee-extend",
+       "view": "Right thigh, from the front",
+       "alt": "A right thigh from the front, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Rectus femoris",
+         "t": "The only one of the four that starts above the hip, so it bends the hip too. Femoral nerve.",
+         "src": ["quads", "rectus"],
+         "pin": [0.48, 0.37],
+         "card": "msk:rectus-femoris"
+        },
+        {
+         "n": "Vastus lateralis",
+         "t": "The largest of the four, on the outer side. Femoral nerve.",
+         "src": ["quads", "vastusLat", "antThigh"],
+         "pin": [0.43, 0.65],
+         "card": "msk:quadriceps"
+        },
+        {
+         "n": "Vastus medialis",
+         "t": "On the inner side, ending on the inner edge of the patella. Femoral nerve.",
+         "src": ["quads", "antThigh"],
+         "pin": [0.6, 0.65]
+        },
+        {
+         "n": "Vastus intermedius",
+         "t": "The deep one, on the front and outer side of the femur. Femoral nerve.",
+         "src": ["antThigh"]
+        },
+        {
+         "n": "Tensor fasciae latae",
+         "t": "A helper, not one of the quadriceps. Pulling on the iliotibial band, it steadies a straight knee. Superior gluteal nerve.",
+         "src": ["tfl", "itb"],
+         "pin": [0.45, 0.09],
+         "card": "msk:tensor-fasciae-latae"
+        }
+       ]
+      },
+      {
+       "h": "Bend the knee",
+       "prompt": "Name the three main muscles, and five that help",
+       "pic": "joint-knee-bend",
+       "view": "Right leg, from behind",
+       "alt": "A right thigh and calf from behind, with six numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Biceps femoris",
+         "t": "The outer hamstring, ending on the head of the fibula. Long head: tibial part of the sciatic nerve. Short head: common fibular part.",
+         "src": ["hams", "knee"],
+         "pin": [0.53, 0.3],
+         "card": "msk:biceps-femoris"
+        },
+        {
+         "n": "Semitendinosus",
+         "t": "An inner hamstring, lying on top of semimembranosus. Tibial part of the sciatic nerve.",
+         "src": ["hams", "popRegion"],
+         "pin": [0.41, 0.3],
+         "card": "msk:semitendinosus"
+        },
+        {
+         "n": "Semimembranosus",
+         "t": "The deeper inner hamstring. Tibial part of the sciatic nerve.",
+         "src": ["hams", "popRegion"],
+         "pin": [0.45, 0.54],
+         "card": "msk:semimembranosus"
+        },
+        {
+         "n": "Gracilis",
+         "t": "A long, thin muscle on the inner thigh. Obturator nerve.",
+         "src": ["gracilis", "knee"],
+         "pin": [0.355, 0.67],
+         "card": "msk:gracilis"
+        },
+        {
+         "n": "Gastrocnemius",
+         "t": "The calf muscle that crosses the knee as well as the ankle. Tibial nerve.",
+         "src": ["gastroc"],
+         "pin": [0.46, 0.85],
+         "card": "msk:gastrocnemius"
+        },
+        {
+         "n": "Plantaris",
+         "t": "Small, and only a helper. Tibial nerve.",
+         "src": ["grayKnee", "calf", "popRegion"],
+         "pin": [0.505, 0.61]
+        },
+        {
+         "n": "Sartorius",
+         "t": "Crosses the front of the thigh, then passes behind the inner side of the knee. Femoral nerve.",
+         "src": ["sartorius", "grayThigh"],
+         "card": "msk:sartorius"
+        },
+        {
+         "n": "Popliteus",
+         "t": "Deep at the back. It starts the bend by unlocking a straight knee. Tibial nerve.",
+         "src": ["popliteus", "knee"],
+         "card": "msk:popliteus"
+        }
+       ]
+      },
+      {
+       "h": "Turn the shin inwards",
+       "prompt": "Name five muscles",
+       "pic": "joint-knee-turn",
+       "view": "Right knee, from the inner side",
+       "alt": "A right knee from the inner side, with five numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Sartorius",
+         "t": "The front one of three tendons that end together on the inner side of the tibia, at the pes anserinus.",
+         "src": ["sartorius", "grayThigh"],
+         "pin": [0.47, 0.2],
+         "card": "msk:sartorius"
+        },
+        {
+         "n": "Gracilis",
+         "t": "The middle one of the three tendons at the pes anserinus.",
+         "src": ["gracilis", "grayThigh"],
+         "pin": [0.57, 0.2],
+         "card": "msk:pes-anserinus"
+        },
+        {
+         "n": "Semitendinosus",
+         "t": "The back one of the three tendons at the pes anserinus.",
+         "src": ["grayThigh"],
+         "pin": [0.74, 0.2],
+         "card": "msk:semitendinosus"
+        },
+        {
+         "n": "Semimembranosus",
+         "t": "Ends higher up, on the medial condyle of the tibia.",
+         "src": ["sartorius", "hams"],
+         "pin": [0.67, 0.2],
+         "card": "msk:semimembranosus"
+        },
+        {
+         "n": "Popliteus",
+         "t": "The main one when the foot is off the ground.",
+         "src": ["popliteus"],
+         "pin": [0.68, 0.82],
+         "card": "msk:popliteus"
+        }
+       ]
+      },
+      {
+       "h": "Turn the shin outwards",
+       "prompt": "Name the main muscle, and one that helps",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Biceps femoris",
+         "t": "Pulls on the head of the fibula, on the outer side.",
+         "src": ["hams", "sartorius"],
+         "card": "msk:biceps-femoris"
+        },
+        {
+         "n": "Tensor fasciae latae",
+         "t": "Helps, through the iliotibial band.",
+         "src": ["tfl"],
+         "card": "msk:tensor-fasciae-latae"
+        }
+       ]
+      }
+     ],
+     "note": {
+      "t": "Tensor fasciae latae depends on the angle. With the knee nearly straight, the iliotibial band helps to straighten it. Past about 30° of bend, it helps to bend it.",
+      "src": ["itb", "tfl"]
+     }
+    },
+    {
+     "tab": "Movement",
+     "h": "How it moves",
+     "blocks": [
+      {
+       "move": "bend-knee",
+       "label": "Bend and straighten",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Flexion and extension",
+         "t": "Bending and straightening. The movement is in the sagittal plane, around an axis that runs from side to side.",
+         "src": ["knee", "grayKnee"],
+         "card": "found:flexion"
+        },
+        {
+         "n": "Rolling and gliding",
+         "t": "The condyles of the femur roll on the tibia and glide at the same time.",
+         "src": ["grayKnee"]
+        },
+        {
+         "n": "Axial rotation",
+         "t": "With the knee bent and the foot off the ground, the shin turns in and out, most freely at a right angle.",
+         "src": ["grayKnee", "knee", "popliteus"],
+         "card": "found:medial-rotation"
+        },
+        {
+         "n": "Locking",
+         "t": "At the very end of straightening, with the foot on the ground, the femur turns inwards on the tibia. The knee can then stay straight with little effort.",
+         "src": ["popliteus", "grayKnee"]
+        },
+        {
+         "n": "Unlocking",
+         "t": "Popliteus turns the femur back outwards, and the bend can begin.",
+         "src": ["popliteus"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Ligaments",
+     "h": "Ligaments compared",
+     "intro": {
+      "t": "The bones alone make a weak joint. Ligaments and muscles are what keep the knee stable.",
+      "src": ["knee"]
+     },
+     "blocks": [
+      {
+       "cols": ["From", "To", "Limits"],
+       "rows": [
+        {
+         "h": "ACL",
+         "c": ["Front of the tibia, between the condyles", "Up, back and outwards to the inner side of the lateral condyle of the femur", "The tibia sliding forwards on the femur"],
+         "src": ["acl", "knee", "grayKnee"],
+         "card": "msk:acl"
+        },
+        {
+         "h": "PCL",
+         "c": ["Back of the tibia, between the condyles", "Up, forwards and inwards to the outer side of the medial condyle of the femur", "The tibia sliding backwards on the femur"],
+         "src": ["pcl", "knee", "grayKnee"],
+         "card": "msk:pcl"
+        },
+        {
+         "h": "MCL",
+         "c": ["Medial epicondyle of the femur", "Inner side of the upper tibia", "Valgus: the shin pushed outwards"],
+         "src": ["mcl", "knee"],
+         "card": "msk:mcl"
+        },
+        {
+         "h": "LCL",
+         "c": ["Lateral epicondyle of the femur", "Outer side of the head of the fibula", "Varus: the shin pushed inwards"],
+         "src": ["knee", "lcl"],
+         "card": "msk:lcl"
+        },
+        {
+         "h": "Coronary ligaments",
+         "c": ["Outer edge of each meniscus", "Rim of the top of the tibia, as short parts of the capsule", "The menisci slipping outwards over the edge of the tibia"],
+         "src": ["grayKnee", "coronary"]
+        }
+       ]
+      },
+      {
+       "h": "Other names",
+       "hide": "text",
+       "items": [
+        {
+         "n": "MCL",
+         "t": "Tibial collateral ligament.",
+         "src": ["mcl"]
+        },
+        {
+         "n": "LCL",
+         "t": "Fibular collateral ligament.",
+         "src": ["knee"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

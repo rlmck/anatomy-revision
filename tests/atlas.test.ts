@@ -70,6 +70,7 @@ it("finds a structure or a card from a few letters, a slip or an everyday word",
   expect(find("collarbone").slice(0, 3).map((x) => x.id)).toContain("msk:clavicle");
   expect(first("hip joint")).toBe("msk:hip-joint");
   expect(first("knee joint")).toBe("msk:knee-joint");
+  expect(find("knee joint").slice(0, 3).map((x) => x.id)).toContain("joint:knee");
   expect(find("zzzz")).toEqual([]);
   // A condition can be found by the name a clinician would use.
   expect(first("lateral epicondylitis")).toBe("cond:tennis-elbow");

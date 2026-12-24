@@ -26,6 +26,16 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Names for the hip and knee joints.** The cards use acetabulofemoral and tibiofemoral. Coxofemoral and femorotibial are also in print. Which does the course prefer?
 
+**Which condyle of the femur is bigger or juts out more.** Some teaching says the medial one juts out more and the lateral is narrower. Gray's Anatomy says the lateral is broader and more prominent, StatPearls that the medial is larger, and one 2021 review that the lateral is longer from front to back. The knee joint page ranks neither. It says only that the outer side of the patella's groove stands further forward, and that the medial condyle reaches lower on an upright femur.
+
+**Tensor fasciae latae and the knee.** It's sometimes listed with the muscles that straighten the knee. It isn't one of the quadriceps, but it does help near full straightening by pulling on the iliotibial band, and beyond about 30° of bend it helps to bend instead. The knee joint page lists it as a helper. Does the course want it among the extensors?
+
+**Whether the knee has a complete capsule.** Some teaching says there's no complete one. The sources describe a thin capsule with gaps: only synovial membrane under the quadriceps tendon, and an opening for popliteus at the outer back corner. The knee joint page describes the gaps.
+
+**"Bicondylar" as a type of joint.** Courses use it for the knee, but no open source found uses the word that way: they say hinge, modified hinge or condyloid. The page uses it, explains it as two condyles, and gives the modified hinge as well.
+
+**Which way the PCL runs.** One StatPearls page says up, forwards and laterally, but also that it ends on the medial condyle. Gray's Anatomy says up, forwards and medially, which fits, so the page says that.
+
 **How much of the femoral head the hip socket covers.** Sources disagree. One StatPearls page says almost the whole head, another about 40%, and others about half, more with the labrum. The card used to say almost the whole head, and now says only that the socket is deep.
 
 ## From the patient cases

@@ -1,0 +1,82 @@
+import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+import { open, tap, test } from "./helpers";
+
+interface Item { n: string; t: string; pin?: number[] }
+interface Block { hide?: "all" | "text"; pic?: string; items?: Item[]; rows?: { h: string; c: string[] }[] }
+interface Joint { id: string; name: string; topic: string; chapters: { tab: string; h: string; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
+const { list } = JSON.parse(readFileSync("content/joints.json", "utf8")) as { list: Joint[] };
+const said = (page: Page) => page.locator("main").innerText();
+const veil = (page: Page) => page.getByRole("button", { name: "Cover the answers" });
+
+test("every chapter of a joint says all it should, with its sources, and fits", async ({ page }) => {
+  await open(page);
+  for (const j of list)
+    for (const [i, c] of j.chapters.entries()) {
+      await page.goto(`./#/joint/${j.id}/${i + 1}`);
+      await expect(page.getByRole("heading", { level: 2 })).toHaveText(c.h);
+      const text = await said(page);
+      for (const b of c.blocks) {
+        for (const x of b.items ?? []) for (const t of [x.n, x.t]) expect.soft(text, c.tab).toContain(t);
+        for (const r of b.rows ?? []) for (const t of [r.h, ...r.c]) expect.soft(text, c.tab).toContain(t);
+      }
+      for (const f of [c.intro, c.note]) if (f) expect.soft(text).toContain(f.t);
+      expect.soft(await page.locator(".source a").count(), c.tab).toBeGreaterThan(0);
+      expect.soft(await page.locator(".pin").count(), c.tab).toBe(c.blocks.flatMap((b) => b.items ?? []).filter((x) => x.pin).length);
+      expect.soft(await page.evaluate(() => [...document.querySelectorAll("#app *")].filter((e) => !e.closest(".sr, .top") && e.getBoundingClientRect().right > innerWidth + 1).length), `${c.tab} runs off the side`).toBe(0);
+      expect.soft(await page.locator(".chart img").evaluateAll((all) => all.every((x) => (x as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    }
+});
+
+test("covering a chapter takes every answer off the page, and a tap brings one back", async ({ page, hasTouch }) => {
+  await open(page);
+  for (const j of list)
+    for (const [i, c] of j.chapters.entries()) {
+      await page.goto(`./#/joint/${j.id}/${i + 1}`);
+      await expect(page.getByRole("heading", { level: 2 })).toHaveText(c.h);
+      await tap(veil(page), hasTouch);
+      await expect(page.getByText(/^Say each one to yourself/)).toBeVisible();
+      // What a screen reader would be told counts as well, so this looks at all of the markup.
+      const all = await page.locator("main").innerHTML();
+      const plain = await page.locator(".told-of").evaluate((e) => [e.textContent, ...[...e.querySelectorAll("[aria-label], [alt]")].map((x) => x.getAttribute("aria-label") ?? x.getAttribute("alt"))].join(" "));
+      for (const b of c.blocks) {
+        for (const x of b.items ?? []) {
+          expect.soft(all, c.tab).not.toContain(x.t);
+          if (b.hide === "all" && b.pic) expect.soft(plain, `${c.tab}: ${x.n}`).not.toContain(x.n);
+        }
+        for (const r of b.rows ?? []) for (const t of r.c) expect.soft(await page.locator("td", { hasText: t }).count(), `${c.tab}: ${t}`).toBe(0);
+      }
+    }
+  const j = list[0]!;
+  const at = j.chapters.findIndex((c) => c.blocks[0]!.pic);
+  const x = j.chapters[at]!.blocks[0]!.items![0]!;
+  await page.goto(`./#/joint/${j.id}/${at + 1}`);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(j.chapters[at]!.h);
+  await tap(veil(page), hasTouch);
+  await tap(page.locator(".pin").first(), hasTouch);
+  await expect(page.locator("main")).toContainText(x.t);
+  await expect(page.locator(".pin").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("1 of", { exact: false }).last()).toBeVisible();
+  await page.getByRole("button", { name: "Uncover all" }).click();
+  await expect(page.getByText(/^Say each one/)).toHaveCount(0);
+});
+
+test("a joint is reached from its guide and from search, and keeps its chapter", async ({ page, hasTouch, isMobile }) => {
+  const j = list[0]!;
+  await open(page);
+  await page.goto(`./#/guide/${j.topic}`);
+  await tap(page.locator(".in-full a"), hasTouch);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${j.name} joint`);
+  if (isMobile) await page.getByRole("combobox", { name: "Chapter" }).selectOption("4");
+  else await page.keyboard.press("5");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(j.chapters[4]!.h);
+  await page.locator(".anatomy .chip").first().click();
+  await expect(page.locator(".card-sheet")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(j.chapters[4]!.h);
+  await page.goto("./#/");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("combobox").fill(`${j.name} joint in full`);
+  await page.getByRole("option").first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${j.name} joint`);
+});

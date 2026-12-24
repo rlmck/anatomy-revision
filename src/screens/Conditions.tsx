@@ -9,6 +9,7 @@ import { Plate } from "../Plate";
 import { caseById } from "../play";
 import { scrollTop } from "../shell";
 import { Page } from "./Root";
+import { Head } from "./Scope";
 
 /** Flips between working a patient out and reading about what they turned out to have. */
 export function CaseSwitch({ app }: { app: App }) {
@@ -31,14 +32,11 @@ export function CaseSwitch({ app }: { app: App }) {
 }
 
 export function Conditions({ app }: { app: App }) {
-  const heading = useFocus<HTMLHeadingElement>("conditions");
   useKeys({ Escape: () => app.go("practice") });
   return (
     <Page app={app} name="choose conditions">
       <main>
-        <h1 ref={heading} tabIndex={-1}>
-          Conditions
-        </h1>
+        <Head app={app} name="Conditions" screen="conditions" />
         <CaseSwitch app={app} />
         <p class="lede">How each one shows itself, how to test for it, how bad it is, and what helps.</p>
         <ul class="covers" data-deck="msk">

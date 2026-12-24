@@ -28,13 +28,15 @@ export function Search({ app }: { app: App }) {
   }, []);
   useEffect(() => document.getElementById(`found-${at}`)?.scrollIntoView({ block: "nearest" }), [at]);
   const close = () => app.search(false);
+  // The browser says so a moment after it has gone, and by then another may have been opened.
+  const closed = (e: Event) => (e.currentTarget as HTMLElement).isConnected && close();
 
   const guide = (f: Found) => app.go("guide", { args: f.kind === "topic" ? [f.id] : [cardById.get(f.id)!.topic, f.id] });
   const atlas = (f: Found) => app.go("atlas", { args: [placeOf(f.id)?.id ?? "shoulder", f.id] });
   const open = (f: Found) => (f.kind === "condition" ? app.go("condition", { args: [f.id] }) : f.kind !== "topic" && onBody(f.id) ? atlas(f) : guide(f));
 
   return (
-    <dialog class="search" ref={box} aria-label="Search" onCancel={close} onClose={close} onClick={(e) => e.target === e.currentTarget && close()}>
+    <dialog class="search" ref={box} aria-label="Search" onCancel={close} onClose={closed} onClick={(e) => e.target === e.currentTarget && close()}>
       <div class="sheet">
         <div class="field">
           <SearchIcon />

@@ -1,138 +1,178 @@
-import { type App, describe } from "../app";
-import { type Card, cards, decks, topics } from "../content";
+import type { ComponentChildren } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import type { App } from "../app";
+import { cardById, decks } from "../content";
 import { useKeys } from "../hooks";
+import { BlitzIcon, MatchIcon, Next, OrderIcon, SortIcon } from "../icons";
 import { canLabel } from "../label";
+import { mixups } from "../mixups";
 import { Plate } from "../Plate";
-import { EVERYTHING, type Pool, ROUND, type RoundMode } from "../practice";
+import { caseById, casesFor, GAME_NAMES, type GameName, GAMES, setsFor, vivasFor } from "../play";
+import { deckOf, inScope, type Pool, ROUND, type RoundMode } from "../practice";
 import { Page } from "./Root";
+import { Subjects, TopicLine, TopicPicks } from "./Scope";
 
-const DECKS: [string, string][] = [["", "Everything"], ...Object.entries(decks)];
 const POOLS: [Pool, string][] = [
-  ["all", "All cards"],
+  ["all", "All"],
+  ["new", "New"],
   ["weak", "Weak spots"],
   ["flagged", "Flagged"],
 ];
-
-/** The kinds of practice that aren't a round of cards. Mix-ups starts at once, because there's nothing to choose. */
-const WAYS = [
-  ["cases", "Patient cases", "topic-hip", "p"],
-  ["games", "Games", "topic-heart", "g"],
-  ["viva", "Quiz me", "topic-brain", "v"],
-  ["mix", "Mix-ups", "topic-arm", "x"],
-] as const;
-
-const metOf = (app: App, all: readonly Card[]) => {
-  const learnt = all.filter((c) => app.learnt(c.id)).length;
-  return `${all.filter((c) => app.level(c.id) > 0).length} of ${all.length} met${learnt ? `, ${learnt} learnt` : ""}`;
+const NONE: Record<Pool, string> = {
+  all: "No cards here yet.",
+  new: "You've met every card here.",
+  weak: "No weak spots here yet. They show up once you miss a card.",
+  flagged: "None of your flagged cards are here.",
 };
+/** What each game does, drawn small. A new game needs one of these and a place in GAMES, and then it has its button here. */
+const DRAWN: Record<GameName, () => ComponentChildren> = { match: MatchIcon, blitz: BlitzIcon, sort: SortIcon, order: OrderIcon };
 
+/** On a laptop there's room to keep the topics in view. */
+const laptop = matchMedia("(min-width: 900px) and (min-height: 561px)");
+function useLaptop() {
+  const [wide, setWide] = useState(laptop.matches);
+  useEffect(() => {
+    const on = () => setWide(laptop.matches);
+    laptop.addEventListener("change", on);
+    return () => laptop.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
+const some = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+
+/** What it's about comes first, and everything under it follows. Every way to practise is on this one screen, a tap away. */
 export function Practice({ app }: { app: App }) {
   const f = app.filter;
+  const wide = useLaptop();
+  const deck = deckOf(f);
   const chosen = app.chosen();
   const going = app.practiceInProgress;
   const start = (mode: RoundMode) => () => app.practiseFrom(f, mode);
   const toLabel = chosen.filter((c) => canLabel(c.id)).length;
   const carryOn = () => app.go("round");
-  const open = (screen: (typeof WAYS)[number][0]) => (screen === "mix" ? app.playMix() : app.go(screen));
-  useKeys({ c: chosen.length ? start("cards") : undefined, q: chosen.length ? start("quiz") : undefined, l: toLabel ? start("label") : undefined, Enter: going ? carryOn : undefined, ...Object.fromEntries(WAYS.map(([screen, , , key]) => [key, () => open(screen)])) });
 
-  // Topics appear once a subject is chosen.
-  const shown = topics.filter((t) => t.deck === f.deck);
-  const toggle = (id: string) => app.setFilter({ topics: f.topics.includes(id) ? f.topics.filter((t) => t !== id) : [...f.topics, id] });
+  const patients = casesFor(f);
+  const seen = patients.filter((c) => app.played[c.id]).length;
+  const spoken = vivasFor(f).length;
+  const alike = mixups.filter((m) => [m.a, m.b].some((id) => inScope(f, cardById.get(id)!))).length;
+  const games = GAME_NAMES.map((g) => [g, setsFor(f, g).length] as const);
+  useKeys({
+    c: chosen.length ? start("cards") : undefined,
+    q: chosen.length ? start("quiz") : undefined,
+    l: toLabel ? start("label") : undefined,
+    p: () => app.go("cases"),
+    v: () => app.go("viva"),
+    x: alike ? () => app.playMix() : undefined,
+    g: () => app.go("games"),
+    Enter: going ? carryOn : undefined,
+    ...Object.fromEntries(games.map(([g, n], i) => [String(i + 1), n ? () => app.playGame(g) : undefined])),
+  });
+
   const n = Math.min(ROUND, chosen.length);
-  const count =
-    chosen.length > 0
-      ? `${n === chosen.length ? (n === 1 ? "1 card" : `${n} cards`) : `${n} of ${chosen.length} cards`}: ${describe(f)}${toLabel && toLabel < n ? `. ${toLabel} to label` : ""}`
-      : f.pool === "flagged"
-        ? app.flags.length
-          ? "None of your flagged cards are here."
-          : "No flagged cards yet. Flag one from its answer."
-        : "No weak spots here yet. They show up once you miss a card.";
+  const count = chosen.length
+    ? `${n === chosen.length ? some(n, "card") : `${n} of ${chosen.length} cards`} in a round${toLabel < Math.min(n, 1) ? ", none to label" : toLabel < n ? `, ${toLabel} to label` : ""}`
+    : f.pool === "flagged" && !app.flags.length
+      ? "No flagged cards yet. Flag one from its answer."
+      : NONE[f.pool];
   return (
     <Page app={app} name="practice">
       <main>
         <h1>Practice</h1>
-        {going && (
-          <p class="resume">
-            <span>
-              {going.about}
-              {going.steps.length > 1 && `, ${going.pos + 1} of ${going.steps.length}`}
-            </span>
-            <button type="button" class="text" onClick={carryOn}>
-              Carry on
-            </button>
-          </p>
-        )}
-        <div class="ways" data-give="46">
-          {WAYS.map(([screen, name, pic, key]) => (
-            <button type="button" key={screen} onClick={() => open(screen)}>
-              <Plate id={pic} alt="" eager grow />
-              <b>{name}</b>
-              <kbd>{key.toUpperCase()}</kbd>
-            </button>
-          ))}
+        {/* PulseDoor goes here */}
+        <div class="about-what">
+          <Subjects app={app} />
+          <TopicLine app={app} beside={wide} />
+          {wide && (
+            <div class="topic-list">
+              <div>
+                <TopicPicks app={app} only={f.deck} />
+              </div>
+            </div>
+          )}
         </div>
-        <h2 class="own">Your own round</h2>
-        <div class="choose">
-          <fieldset class="decks">
-            <legend>Subject</legend>
-            {DECKS.map(([id, name]) => (
-              <label key={id} data-deck={id || undefined}>
-                <input type="radio" name="deck" checked={f.deck === id && (id !== "" || !f.topics.length)} onChange={() => app.setFilter({ deck: id, topics: [] })} />
-                <span>{name}</span>
-              </label>
-            ))}
-          </fieldset>
-          <fieldset class="pools">
-            <legend>Which cards</legend>
-            {POOLS.map(([id, name]) => (
-              <label key={id}>
-                <input type="radio" name="pool" checked={f.pool === id} onChange={() => app.setFilter({ pool: id })} />
-                <span>
-                  {name} <em>{app.chosen({ ...f, pool: id }).length}</em>
-                </span>
-              </label>
-            ))}
-          </fieldset>
-        </div>
-        <fieldset class="picks">
-          <legend>Topics</legend>
-          {shown.length ? (
-            <>
-              {shown.map((t) => {
-                const all = cards.filter((c) => c.topic === t.id);
+        <div class="do" data-deck={deck || undefined}>
+          {going && (
+            <p class="resume">
+              <span>
+                {going.about}
+                {going.steps.length > 1 && `, ${going.pos + 1} of ${going.steps.length}`}
+              </span>
+              <button type="button" class="text" onClick={carryOn}>
+                Carry on
+              </button>
+            </p>
+          )}
+          <section class="with-cards" aria-labelledby="with-cards">
+            <h2 id="with-cards">Cards</h2>
+            <fieldset class="modes which-cards">
+              <legend class="sr">Which cards</legend>
+              {POOLS.map(([id, name]) => (
+                <label key={id}>
+                  <input type="radio" name="pool" checked={f.pool === id} onChange={() => app.setFilter({ pool: id })} />
+                  <span>
+                    {name} <em>{app.chosen({ ...f, pool: id }).length}</em>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <div class="rounds">
+              <button type="button" class="btn" disabled={!chosen.length} onClick={start("cards")}>
+                Flashcards<kbd>C</kbd>
+              </button>
+              <button type="button" class="btn" disabled={!chosen.length} onClick={start("quiz")}>
+                Quiz<kbd>Q</kbd>
+              </button>
+              <button type="button" class="btn" disabled={!toLabel} onClick={start("label")}>
+                Label it<kbd>L</kbd>
+              </button>
+            </div>
+            <p role="status">{count}</p>
+          </section>
+          <section class="think" aria-label="Reasoning and speaking">
+            <button type="button" class="to-cases" onClick={() => app.go("cases")}>
+              <Plate id={caseById.get(app.caseNext())!.pic} alt="" eager give={40} />
+              <b>
+                Patient cases <kbd>P</kbd>
+              </b>
+              <span>{!patients.length ? `None in ${decks[deck]}` : seen ? `${seen} of ${patients.length} done` : `${patients.length} to work out`}</span>
+            </button>
+            <button type="button" onClick={() => app.go("viva")}>
+              <b>
+                Quiz me <kbd>V</kbd>
+              </b>
+              <span>{spoken ? `${spoken} to answer aloud` : "No questions on this yet"}</span>
+            </button>
+            <button type="button" disabled={!alike} onClick={() => app.playMix()}>
+              <b>
+                Mix-ups <kbd>X</kbd>
+              </b>
+              <span>{alike ? `${some(alike, "pair")} to tell apart` : "No pairs on this yet"}</span>
+            </button>
+          </section>
+          <section class="to-games" aria-labelledby="to-games">
+            <header>
+              <h2 id="to-games">Games</h2>
+              <button type="button" class="text" onClick={() => app.go("games")}>
+                Sets and best scores
+                <Next />
+                <kbd>G</kbd>
+              </button>
+            </header>
+            <div class="game-row">
+              {games.map(([g, sets], i) => {
+                const Drawn = DRAWN[g];
                 return (
-                  <label key={t.id} data-deck={t.deck}>
-                    <input type="checkbox" checked={f.topics.includes(t.id)} onChange={() => toggle(t.id)} />
-                    <Plate id={`topic-${t.id}`} alt="" />
-                    <span>{t.name}</span>
-                    <em>
-                      {metOf(app, all)}
-                    </em>
-                  </label>
+                  <button type="button" key={g} disabled={!sets} onClick={() => app.playGame(g)}>
+                    <Drawn />
+                    <b>{GAMES[g].name}</b>
+                    <span>{sets ? some(sets, "set") : "None yet"}</span>
+                    <kbd>{i + 1}</kbd>
+                  </button>
                 );
               })}
-              {f.topics.length > 0 && (
-                <button type="button" class="text" onClick={() => app.setFilter({ ...EVERYTHING, deck: f.deck, pool: f.pool })}>
-                  Clear topics
-                </button>
-              )}
-            </>
-          ) : (
-            <p class="lede">All {topics.length}. Choose a subject to pick some.</p>
-          )}
-        </fieldset>
-        <div class="go two">
-          <p role="status">{count}</p>
-          <button type="button" class="btn" disabled={!chosen.length} onClick={start("cards")}>
-            Flashcards<kbd>C</kbd>
-          </button>
-          <button type="button" class="btn" disabled={!chosen.length} onClick={start("quiz")}>
-            Quiz<kbd>Q</kbd>
-          </button>
-          <button type="button" class="btn" disabled={!toLabel} onClick={start("label")}>
-            Label it<kbd>L</kbd>
-          </button>
+            </div>
+          </section>
         </div>
       </main>
     </Page>

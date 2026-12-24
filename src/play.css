@@ -256,13 +256,6 @@
 .mix-up.answered footer { position: sticky; border: 0; background: linear-gradient(transparent, var(--paper) 22%); }
 
 /* ---------- choosing ---------- */
-.ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.ways button { position: relative; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 18px; background: var(--sheet); overflow: hidden; text-align: center; }
-.ways .pic { width: 100%; height: calc(82px - var(--give, 0px)); background: var(--tint); object-fit: cover; }
-.ways b { margin: auto 0; padding: 9px 3px 11px; font: 500 17px/1.12 var(--serif); }
-.ways kbd { position: absolute; right: 7px; top: 7px; padding: 4px 6px; border-radius: 7px; background: var(--sheet); color: var(--ink); }
-.practice .own { margin-top: 20px; font-size: 25px; }
-.own + .choose fieldset:first-child { margin-top: 10px; }
 .home .list.many { gap: 4px; }
 .page.choose main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
 .page.choose h1 { margin-top: 2px; font-size: 38px; }
@@ -325,7 +318,6 @@
   .claim p { font-size: 24px; }
   .bins { grid-template-columns: 1fr; }
   .bin, .groups-3 .bin { min-height: 74px; }
-  .ways { grid-template-columns: 1fr 1fr; }
   .beside .pic { height: 110px; }
   .beside section > div { padding: 11px 9px 13px; }
   .beside h2, .which button { font-size: 17.5px; }
@@ -405,8 +397,6 @@
   .viva footer { position: sticky; bottom: 16px; grid-column: 2; margin: 0; padding: 0; background: none; }
   .sheet > .pic { height: min(230px, 24vh); }
 
-  .ways, .practice .own { grid-column: 1; }
-  .ways .pic { height: 104px; }
   .page.choose main { max-width: 1200px; padding: 20px 48px 50px; }
   .page.choose h1 { font-size: 46px; }
   .case-list { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }

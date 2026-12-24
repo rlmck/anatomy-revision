@@ -1,4 +1,4 @@
-import type { Card } from "./content";
+import { type Card, topicById } from "./content";
 import { dayKey } from "./dates";
 import { weakSpots } from "./progress";
 import { question } from "./quiz";
@@ -6,7 +6,7 @@ import { labelSteps } from "./label";
 import { isDue, lastSeen, recallNow } from "./schedule";
 import { type Mode, type Records, type Session, type Step, shuffle } from "./session";
 
-export type Pool = "all" | "weak" | "flagged";
+export type Pool = "all" | "new" | "weak" | "flagged";
 export type RoundMode = Exclude<Mode, "mixed"> | "label";
 
 /** What the Practice screen is set to. No topics means the whole deck, and no deck means everything. */
@@ -17,12 +17,27 @@ export interface Filter {
 }
 export const EVERYTHING: Filter = { deck: "", topics: [], pool: "all" };
 
+/** Every subject the choices touch. None means all of them. */
+export const decksIn = (f: Filter): string[] => (f.topics.length ? [...new Set(f.topics.flatMap((t) => topicById.get(t)?.deck ?? []))] : f.deck ? [f.deck] : []);
+/** The one subject the choices are about, or "" if there's more than one. */
+export const deckOf = (f: Filter) => {
+  const all = decksIn(f);
+  return all.length === 1 ? all[0]! : "";
+};
+/** Adds a topic to the choices or takes it out. One from another subject widens the choice to all of them. */
+export function toggleTopic(f: Filter, id: string): Filter {
+  const topics = f.topics.includes(id) ? f.topics.filter((t) => t !== id) : [...f.topics, id];
+  return { ...f, topics, deck: topics.every((t) => topicById.get(t)?.deck === f.deck) ? f.deck : "" };
+}
+/** Whether a card is in the subject and topics chosen, whichever kind of card is wanted. */
+export const inScope = (f: Filter, c: Pick<Card, "deck" | "topic">) => (!f.deck || c.deck === f.deck) && (!f.topics.length || f.topics.includes(c.topic));
+
 /** Cards in a round. Short enough to finish on a train. */
 export const ROUND = 12;
 
 export function matching(f: Filter, cards: readonly Card[], recs: Records, flags: readonly string[], now: number): Card[] {
-  const list = f.pool === "weak" ? weakSpots(cards, recs, now) : f.pool === "flagged" ? cards.filter((c) => flags.includes(c.id)) : cards;
-  return list.filter((c) => (!f.deck || c.deck === f.deck) && (!f.topics.length || f.topics.includes(c.topic)));
+  const list = f.pool === "weak" ? weakSpots(cards, recs, now) : f.pool === "flagged" ? cards.filter((c) => flags.includes(c.id)) : f.pool === "new" ? cards.filter((c) => !recs.has(c.id)) : cards;
+  return list.filter((c) => inScope(f, c));
 }
 
 export interface Round {

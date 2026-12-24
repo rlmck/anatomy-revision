@@ -144,6 +144,15 @@ export async function tap(l: Locator, hasTouch = true) {
   lastTap.set(page, Date.now());
 }
 
+/** Practice keeps the topics in view on a laptop, and one tap away on a phone. */
+export async function pickTopic(page: Page, name: RegExp) {
+  const list = page.getByRole("button", { name: /(Choose|Change) topics$/ });
+  const phone = !!(await list.count());
+  if (phone) await list.click();
+  await page.getByRole("checkbox", { name }).check({ force: true });
+  if (phone) await page.getByRole("button", { name: /^Use / }).click();
+}
+
 type Press = ((name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>) & { how: "touch" | "keyboard"; hasTouch: boolean };
 
 /** Answers by touch or by keyboard, using only that. */

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { cardById } from "../src/content";
+import { cardById, decks } from "../src/content";
 import { DAY } from "../src/dates";
-import { cases, cardsIn, dealClaims, dealOrder, dealPairs, dealSort, dealViva, GAME_NAMES, GAMES, gameKey, nextCase, nextGame, orders, pairs, type PlayedMap, setOf, sorts, vivas } from "../src/play";
+import { cases, casesFor, cardsIn, dealClaims, dealOrder, dealPairs, dealSort, dealViva, GAME_NAMES, GAMES, gameKey, nextCase, nextGame, orders, pairs, type PlayedMap, setOf, setsFor, sorts, vivas, vivasFor } from "../src/play";
+import { EVERYTHING, toggleTopic } from "../src/practice";
 import { quizRight, type Rec, review, slip } from "../src/schedule";
 
 const T = new Date(2026, 11, 23, 19).getTime();
@@ -113,4 +114,23 @@ it("brings a slip in a game back tomorrow without undoing what was learnt", () =
 it("counts every case, game and question towards cards that exist", () => {
   for (const x of [...cases, ...pairs, ...sorts, ...orders]) for (const id of cardsIn(x)) expect(cardById.has(id), id).toBe(true);
   for (const v of vivas) expect(cardById.has(v.card), v.card).toBe(true);
+});
+
+it("narrows games, cases and questions to what's chosen", () => {
+  expect(setsFor(EVERYTHING, "sort")).toHaveLength(sorts.length);
+  for (const deck of Object.keys(decks)) for (const g of GAME_NAMES) for (const s of setsFor({ ...EVERYTHING, deck }, g)) expect(s.deck).toBe(deck);
+  const knee = { ...EVERYTHING, topics: ["knee"] };
+  const about = (s: { id: string }) => cardsIn(sorts.find((x) => x.id === s.id)!).some((id) => cardById.get(id)!.topic === "knee");
+  expect(setsFor(knee, "sort").length).toBeGreaterThan(0);
+  expect(setsFor(knee, "sort").every(about)).toBe(true);
+  // A topic could give a case's answer away, so it only narrows them to the subject.
+  expect(casesFor(knee)).toEqual(cases.filter((c) => c.deck === "msk"));
+  expect(vivasFor(knee).every((v) => cardById.get(v.card)!.topic === "knee")).toBe(true);
+});
+
+it("widens the choice when a topic from another subject is added", () => {
+  const knee = toggleTopic({ ...EVERYTHING, deck: "msk" }, "knee");
+  expect(knee).toMatchObject({ deck: "msk", topics: ["knee"] });
+  expect(toggleTopic(knee, "heart")).toMatchObject({ deck: "", topics: ["knee", "heart"] });
+  expect(toggleTopic(knee, "knee")).toMatchObject({ deck: "msk", topics: [] });
 });

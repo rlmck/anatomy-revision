@@ -92,6 +92,7 @@ export const CLOSE: Record<string, View> = {
 
 /** Where the pointer goes when the middle of the biggest part would be the wrong place, such as a joint. Each was checked against a labelled plate. */
 export const POINTER: Record<string, [number, number, number]> = {
+  "msk:sternoclavicular-joint": [-0.0183, 1.3944, 0.045],
   "msk:acromioclavicular-joint": [-0.1503, 1.4148, -0.0377],
   "msk:hip-joint": [-0.079, 0.869, 0.012],
   "msk:knee-joint": [-0.063, 0.432, -0.01],

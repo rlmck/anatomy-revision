@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-313 are core cards and 28 are extras.
+Another 33 were added on 24 December, listed near the end. That makes 386 live cards: 313 core and 73 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2081,6 +2081,219 @@ No cards changed when the cases, games and Label it for the knee and ankle were 
 - Explanation, now: It speeds up or slows down breathing using signals from chemoreceptors and the lungs. Opioid medicines act on it and can weaken the drive to breathe.
 - Why: The old definition also fitted the medulla oblongata and brainstem cards, which both say they control breathing. Naming the groups of nerve cells makes it unique. Added a clinical link.
 - Source: [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482414/)
+
+## Added on 24 December 2026
+
+Nineteen cards that had been waiting were rewritten from open sources to fill gaps in core topics. Fourteen on the bones of the skull were written new. All 33 are extras, and each had a second reader.
+
+### Upward rotation
+`found:upward-rotation`
+
+- Answer, before: Turning the scapula so the shoulder socket faces upwards
+- Answer, now: Turning the shoulder blade so its bottom corner swings out, away from the spine
+- Explanation, before: Needed to lift the arm overhead. Done mainly by trapezius and serratus anterior.
+- Explanation, now: This tips the shoulder socket up, so you can reach overhead. Trapezius and serratus anterior do it together. Opposite: downward rotation.
+- Why: The bottom corner of the bone is easier to picture than the socket.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11329012/)
+
+### Downward rotation
+`found:downward-rotation`
+
+- Answer, before: Turning the scapula so the shoulder socket faces downwards
+- Answer, now: Turning the shoulder blade so its bottom corner swings back in, towards the spine
+- Explanation, before: Happens when lowering the arm from overhead. Opposite: upward rotation.
+- Explanation, now: It happens as you lower a raised arm. The rhomboids and pectoralis minor can do it. Opposite: upward rotation.
+- Why: The bottom corner of the bone is easier to picture than the socket.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC2857390/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/)
+
+### Radial deviation
+`found:radial-deviation`
+
+- Answer, before: Bending the wrist towards the thumb side
+- Answer, now: Tilting the hand sideways at the wrist, towards the thumb
+- Explanation, before: Also called radial abduction. Opposite: ulnar deviation.
+- Explanation, now: Also called abduction of the wrist. Think of the radius, the forearm bone on that side. The wrist doesn't tilt as far this way as the other. Opposite: ulnar deviation.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7427560/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13783076/)
+
+### Ulnar deviation
+`found:ulnar-deviation`
+
+- Answer, before: Bending the wrist towards the little finger side
+- Answer, now: Tilting the hand sideways at the wrist, towards the little finger
+- Explanation, before: Also called ulnar adduction. The wrist has more range in ulnar than radial deviation.
+- Explanation, now: Also called adduction of the wrist. Think of the ulna, the forearm bone on that side. The wrist tilts further this way than towards the thumb. Opposite: radial deviation.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7427560/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13783076/)
+
+### Lunate
+`msk:lunate`
+
+- Answer, before: Moon-shaped carpal bone in the middle of the proximal row
+- Answer, now: Carpal bone in the middle of the row nearest the forearm
+- Explanation, before: It is the carpal bone most often dislocated.
+- Explanation, now: It's shaped like a crescent moon. It sits between the scaphoid and the triquetrum, and meets the radius. If it slips forwards out of place, it can press on the median nerve.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11309243/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522489/)
+
+### Pisiform
+`msk:pisiform`
+
+- Answer, before: Small pea-shaped carpal bone on the little finger side of the palm
+- Answer, now: Small carpal bone held inside a tendon, on the little finger side of the wrist
+- Explanation, before: It is a sesamoid bone in the tendon of flexor carpi ulnaris.
+- Explanation, now: The tendon belongs to flexor carpi ulnaris. The bone is about the shape of a pea. With the hook of the hamate, it marks the edges of the passage the ulnar nerve takes into the hand.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11188722/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052046/)
+
+### Hamate
+`msk:hamate`
+
+- Answer, before: Carpal bone with a hook, on the little finger side of the distal row
+- Answer, now: Carpal bone that meets the ring and little finger metacarpals, with a hook on its palm side
+- Explanation, before: Its hook helps form Guyon's canal, where the ulnar nerve passes.
+- Explanation, now: The hook is one edge of Guyon's canal, where the ulnar nerve enters the hand. It can break when a bat, golf club or racquet is swung.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9011248/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11899079/)
+
+### Trapezium
+`msk:trapezium`
+
+- Answer, before: Carpal bone at the base of the thumb
+- Answer, now: Carpal bone that meets the metacarpal of the thumb
+- Explanation, before: It forms the saddle joint of the thumb with the first metacarpal.
+- Explanation, now: Together they make a saddle joint, which lets the thumb reach across the palm. Osteoarthritis at the base of the thumb affects this joint.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9715720/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5841599/)
+
+### Sternoclavicular joint
+`msk:sternoclavicular-joint`
+
+- Answer, before: Joint between the sternum and the clavicle
+- Answer, now: Joint between the breastbone and the inner end of the collarbone
+- Explanation, before: The only bony joint linking the arm to the trunk.
+- Explanation, now: The only true joint between the bones of the arm and the trunk. Its surfaces are saddle-shaped, and it's one of the most stable joints in the body.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446411/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12876668/)
+
+### Scapulothoracic joint
+`msk:scapulothoracic-joint`
+
+- Answer, before: The scapula gliding over the back of the ribcage
+- Answer, now: Where the shoulder blade slides over the back of the ribs
+- Explanation, before: Not a true joint, but essential for full overhead movement.
+- Explanation, now: It isn't a true joint: muscles hold the shoulder blade against the ribs. When you reach overhead, the shoulder blade turns here while the arm lifts at the glenohumeral joint.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11448755/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6696755/)
+
+### Flexor digitorum superficialis
+`msk:flexor-digitorum-superficialis`
+
+- Answer, before: Forearm muscle that bends the middle joints of the fingers
+- Answer, now: Forearm muscle whose main job is to bend the middle joints of the fingers
+- Explanation, before: Each tendon splits to insert on a middle phalanx. Median nerve.
+- Explanation, now: It lies in front of flexor digitorum profundus. Each of its four tendons splits in two to let a profundus tendon through. To test it, hold the other fingers straight and ask for a bend at the middle joint.
+- Why: Says which joints it bends. The muscle below it can bend them too, so this is its main job, not its only one. Table added.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7067351/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10378300/)
+
+### Flexor digitorum profundus
+`msk:flexor-digitorum-profundus`
+
+- Answer, before: Forearm muscle that bends the fingertips
+- Answer, now: Forearm muscle that bends the end joints of the fingers
+- Explanation, before: The only muscle that flexes the distal finger joints. Median and ulnar nerves.
+- Explanation, now: Nothing else can bend the fingertips. To test it, hold the middle joint straight and ask for a bend at the tip. The tendon can tear off the bone when a bent fingertip is forced straight, most often in the ring finger.
+- Why: Says which joints only it can bend. Table added.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11380997/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21818/)
+
+### Basal ganglia
+`neuro:basal-ganglia`
+
+- Answer, before: Deep brain structures that help start and smooth movement
+- Answer, now: Groups of nerve cells deep under the cortex that help start and control movement
+- Explanation, before: Damage causes movement disorders such as Parkinson's disease.
+- Explanation, now: In Parkinson's disease they run short of a chemical called dopamine. That brings slow movement, stiffness and a tremor at rest.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10435282/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3181806/)
+
+### Corticospinal tract
+`neuro:corticospinal-tract`
+
+- Answer, before: Main pathway carrying voluntary movement signals from the brain to the spinal cord
+- Answer, now: Main pathway for voluntary movement, running from the brain down the spinal cord
+- Explanation, before: Most fibres cross over in the medulla.
+- Explanation, now: Most of its fibres cross over in the medulla, then run down the other side of the cord. Damage inside the cord therefore weakens the same side of the body as the injury.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5584382/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13106552/)
+
+### Dorsal columns
+`neuro:dorsal-columns`
+
+- Answer, before: Spinal cord pathway for fine touch, vibration and position sense
+- Answer, now: Pathway up the spinal cord for fine touch, vibration and position sense
+- Explanation, before: They travel up on the same side and cross in the medulla.
+- Explanation, now: The pathway stays on the side it came in on, then crosses over in the medulla. You can test it with a tuning fork, or by moving a toe and asking which way it went.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10125238/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/)
+
+### Spinothalamic tract
+`neuro:spinothalamic-tract`
+
+- Answer, before: Spinal cord pathway for pain and temperature
+- Answer, now: Pathway up the spinal cord for pain and temperature
+- Explanation, before: Fibres cross to the other side within one or two segments of entering the cord.
+- Explanation, now: It crosses over close to where the signal enters the cord. Damage to one half of the cord therefore takes away pain and temperature on the opposite side, below the injury.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3541882/)
+
+### Ankle jerk
+`neuro:ankle-jerk`
+
+- Answer, before: Tendon reflex at the Achilles, testing S1
+- Answer, now: Quick contraction of the calf when the Achilles tendon is tapped, testing mainly S1
+- Explanation, before: Also called the Achilles reflex.
+- Explanation, now: Also called the Achilles reflex. The foot points down a little. The tibial nerve carries the signal. Some sources give the roots as S1 and S2.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/)
+
+### Biceps reflex
+`neuro:biceps-reflex`
+
+- Answer, before: Tendon reflex at the front of the elbow, testing C5–C6
+- Answer, now: Slight bend of the elbow when the tendon at the front of it is tapped, testing C5 and C6
+- Explanation, before: Tap your thumb placed over the biceps tendon.
+- Explanation, now: Rest your thumb or finger on the tendon and tap that, not the tendon itself. The musculocutaneous nerve carries the signal.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/)
+
+### Triceps reflex
+`neuro:triceps-reflex`
+
+- Answer, before: Tendon reflex at the back of the elbow, testing C7
+- Answer, now: Straightening of the elbow when the tendon behind it is tapped, testing mainly C7
+- Explanation, before: Tap the triceps tendon just above the olecranon.
+- Explanation, now: Support the arm with the elbow bent, and tap just above the olecranon. The radial nerve carries the signal. Some sources give the roots as C7 and C8.
+- Why: Rewritten so every part of it rests on a source.
+- Source: [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322480/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/)
+
+### Skull, written new
+
+- Frontal bone (`msk:frontal-bone`): Single bone of the forehead, which also roofs each eye socket. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8755868/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32541/)
+- Parietal bones (`msk:parietal-bones`): Pair that form most of the roof and sides of the skull. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13652598/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7366040/)
+- Temporal bones (`msk:temporal-bones`): Pair, low on each side of the skull, that house the inner ears and hold the sockets for the jaw. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10747582/), [en.wikisource.org](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Skull)
+- Occipital bone (`msk:occipital-bone`): Bone at the back and base of the skull, with the opening where the spinal cord meets the brain. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7549867/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32539/)
+- Sphenoid bone (`msk:sphenoid-bone`): Butterfly-shaped bone in the middle of the skull base, with a hollow for the pituitary gland. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3698894/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8618372/)
+- Ethmoid bone (`msk:ethmoid-bone`): Bone between the eye sockets, with tiny holes that let the nerves of smell through. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3698894/), [NHS](https://www.nhs.uk/conditions/broken-nose/)
+- Nasal bones (`msk:nasal-bones`): Small pair, side by side just below the forehead, that form the hard ridge between the eyes. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11570440/), [NHS](https://www.nhs.uk/conditions/broken-nose/)
+- Lacrimal bones (`msk:lacrimal-bones`): Smallest pair in the face, one in the inner wall of each eye socket. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3999077/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9448940/)
+- Zygomatic bones (`msk:zygomatic-bones`): Pair that form the cheekbones and part of the outer wall of each eye socket. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12661978/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4145677/)
+- Maxillae (`msk:maxilla`): Pair that join to form the upper jaw and hold the upper teeth. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32546/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7082488/)
+- Palatine bones (`msk:palatine-bones`): Pair that form the back part of the hard roof of the mouth. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3335518/), [en.wikisource.org](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Skull)
+- Inferior nasal conchae (`msk:inferior-nasal-conchae`): Long, thin, curled pair whose lining warms and moistens the air you breathe in. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10601979/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3199827/)
+- Vomer (`msk:vomer`): Single bone that forms the lower, back part of the wall down the middle of the nose. [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11570440/), [open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9736816/)
+- Mandible (`msk:mandible`): The lower jaw, the only bone of the skull that moves freely. [en.wikisource.org](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Skull), [NHS](https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/)
+
+One older card changed as well: the knee jerk now offers the ankle jerk as a wrong answer.
 
 ## Checked and left as they were
 

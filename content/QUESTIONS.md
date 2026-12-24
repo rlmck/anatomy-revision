@@ -50,6 +50,45 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Getting up with a breathing rate of 22 and an oxygen reading of 94%.** The morning after surgery case has the nurse check Alan over first. Hospitals set their own limits, so ask on placement.
 
+**Mild arm weakness from a trapped neck nerve.** One NHS leaflet sends any arm weakness that began in the last 4 weeks to A&E. NICE and other NHS services keep urgent referral for weakness that's severe or getting worse. The burning arm case says to check the local rule before the patient goes home.
+
+**Calf weakness that's getting worse with sciatica.** No page gave a time. "Urgent specialist opinion" is clinical judgement.
+
+**Signs that the spinal cord is squeezed in the neck.** The shirt buttons case refers urgently, and says A&E if it gets worse quickly. That follows one NHS service's guidance.
+
+**Weakness climbing the legs.** The NHS page says urgent GP or 111. NICE says refer immediately when it's fast. The case says hospital the same day, and 999 for trouble breathing.
+
+**Face exercises in Bell's palsy.** UK specialists say none while the face is very weak. Some papers allow them. The case follows the UK advice.
+
+**Breathless lying flat.** Papers call the shift of blood to the chest a likely reason, not a proven one, so the case says "thought to be".
+
+**A fall in blood pressure on standing.** The Royal College of Physicians counts a fall of 10 in the lower number only with symptoms. StatPearls counts it alone. The case uses a fall of 20 in the top number, which both accept.
+
+**Walking into calf pain.** NICE says to walk until the pain is at its worst, then rest. One study found gains from pain-free walking too. The case follows NICE.
+
+**A suddenly cold, pale, numb foot.** The leaflet says "emergency medical help". The case says 999.
+
+**Streaks of blood in phlegm.** The NHS says an urgent GP appointment or 111. One charity page says 999 for any blood. The case follows the NHS. Whether to pause airway clearance varies by hospital.
+
+**Does gravity move mucus?** The British Thoracic Society says to consider positioning. A review says studies haven't shown that gravity alone works. The case says a change of position "may help".
+
+**PEP with a collapsed lung.** It's listed as a reason to stop, but on expert opinion, because nobody has tested it.
+
+**Stretching a frozen shoulder.** One trial found gentle movement did better than hard stretching. Others disagree once the pain has eased. The case holds back while it's sore.
+
+**How often an early X-ray misses a broken scaphoid.** Studies give 16 to 30%. The case says two to three in ten. When fracture clinic sees it, and whether MRI comes first, also varies.
+
+**A torn finger tendon.** Most sources want it repaired within about ten days. StatPearls allows three weeks. The case uses the shorter time.
+
+**Turning of the shoulder blade.** Some papers call upward rotation "lateral rotation of the scapula". Which does the course use?
+
+## The skull
+
+- **When the two halves of the frontal bone join.** Newer studies say 3 to 9 months, others 2 to 8 years. The card says early childhood.
+- **What passes through the hole in the occipital bone.** Some say the spinal cord and some the medulla. The card says it's where the two meet.
+- **The bone of the face broken most often.** The nose in some studies, the jaw in others. The card says "among the most often broken".
+- **The only bone that moves.** The tiny ear bones move too, and some lists count them in the skull. The card says the mandible is the only one that "moves freely".
+
 ## Nerve roots that vary between books
 
 | Card | What the card says | What else is in print |
@@ -68,6 +107,10 @@ Points where the sources disagree, or don't say. No card was left out over any o
 | Levator scapulae | Dorsal scapular nerve with C3 and C4 branches | Which of the two is the main supply |
 | Pelvic floor | Nerve to levator ani and pudendal nerve | Pudendal nerve with the sacral plexus |
 | Sympathetic outflow | T1 to L2 | T1 to L3 |
+| Ankle jerk | Mainly S1 | S1 and S2 |
+| Triceps reflex | Mainly C7 | C7 and C8 |
+| Biceps reflex | C5 and C6 | C5 alone, or C6 alone |
+| Flexor digitorum profundus | Median and ulnar | Which one works the middle finger. In one study of 20 bodies, most had both |
 
 ## Thinner evidence than I'd like
 

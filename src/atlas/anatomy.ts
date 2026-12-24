@@ -3,7 +3,7 @@ import { type MoveName, RIG } from "./moves";
 import { CRANIUM, FACE, landmarkById, type Pack, SKULL, type Structure, structureById, structures } from "./structures";
 
 /** Cards about several structures at once, or about where some meet. Everything listed is drawn together. */
-const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "s:capitate-bone", "s:hamate-bone", "s:lunate-bone", "s:pisiform-bone", "s:trapezium-bone", "s:trapezoid-bone", "s:triquetrum-bone"];
+const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "s:capitate-bone", "msk:hamate", "msk:lunate", "msk:pisiform", "msk:trapezium", "s:trapezoid-bone", "s:triquetrum-bone"];
 const legs = ["msk:hip-bone", "msk:femur", "msk:patella", "msk:tibia", "msk:fibula", "msk:talus", "msk:calcaneus", "msk:metatarsals", "s:phalanges-foot", "s:cuneiforms", "s:cuboid-bone", "s:navicular-bone", "s:sesamoids-foot"];
 const lobes = ["neuro:frontal-lobe", "neuro:primary-motor-cortex", "neuro:parietal-lobe", "neuro:primary-somatosensory-cortex", "neuro:temporal-lobe", "neuro:occipital-lobe", "s:insula", "s:limbic-lobe"];
 const stem = ["s:midbrain", "s:pons", "neuro:medulla-oblongata"];
@@ -13,6 +13,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "msk:rotator-cuff": ["msk:supraspinatus", "msk:infraspinatus", "msk:teres-minor", "msk:subscapularis"],
   "msk:glenohumeral-joint": ["msk:humerus", "msk:scapula", "s:glenoid-labrum"],
   "msk:acromioclavicular-joint": ["msk:clavicle", "msk:scapula", "s:acromioclavicular-ligament", "s:articular-capsule-of-acromioclavicular-joint", "s:articular-disc-of-acromioclavicular-joint"],
+  "msk:scapulothoracic-joint": ["msk:scapula", "msk:true-ribs", "msk:false-ribs"],
   "msk:wrist-flexors": ["s:flexor-carpi-radialis", "s:flexor-carpi-ulnaris", "s:palmaris-longus"],
   "msk:wrist-extensors": ["s:extensor-carpi-radialis-longus", "s:extensor-carpi-radialis-brevis", "s:extensor-carpi-ulnaris"],
   "msk:thenar-muscles": ["s:abductor-pollicis-brevis", "s:flexor-pollicis-brevis", "s:opponens-pollicis"],
@@ -37,7 +38,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "found:femoral": ["msk:femur"],
   "neuro:cerebrum": lobes,
   "neuro:brainstem": stem,
-  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "s:hypothalamus", "s:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
+  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "s:hypothalamus", "neuro:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
   "neuro:peripheral-nervous-system": inPack("nerves"),
   "neuro:brachial-plexus": ["s:roots-brachial-plexus", "s:upper-trunk", "s:middle-trunk", "s:lower-trunk", "s:divisions-brachial-plexus", "s:posterior-cord"],
   "neuro:dorsal-root": ["s:spinal-roots-dorsal"],
@@ -91,12 +92,12 @@ const ON: Record<string, string> = {
   "msk:greater-trochanter": "msk:femur", "s:lesser-trochanter": "msk:femur", "s:head-of-femur": "msk:femur", "s:neck-of-femur": "msk:femur", "s:linea-aspera": "msk:femur", "s:medial-condyle-femur": "msk:femur", "s:lateral-condyle-femur": "msk:femur",
   "msk:tibial-tuberosity": "msk:tibia", "msk:medial-malleolus": "msk:tibia", "s:head-of-fibula": "msk:fibula", "msk:lateral-malleolus": "msk:fibula",
 };
-/** What the atlas says about a bone of the skull, which has no card, and the others in its half. From the US National Cancer Institute's training pages. */
+/** What the atlas says about a bone of the skull, and the others in its half. From the US National Cancer Institute's training pages. */
 export const skullBone = (id: string): { what: string; group: string; others: readonly string[] } | null => {
   const half = CRANIUM.includes(id) ? (["cranium", CRANIUM, 8] as const) : FACE.includes(id) ? (["face", FACE, 14] as const) : null;
   if (!half) return null;
   const [group, all, n] = half;
-  const pair = !/^s:(frontal|occipital|sphenoid|ethmoid|vomer|mandible)/.test(id);
+  const pair = !/^msk:(frontal|occipital|sphenoid|ethmoid|vomer|mandible)/.test(id);
   return { what: pair ? `A pair of bones, two of the ${n} in the ${group}` : `One of the ${n} bones of the ${group}`, group, others: all.filter((x) => x !== id) };
 };
 export const boneOf = (mark: string) => structureById.get(ON[mark] ?? "");
@@ -124,6 +125,8 @@ export const NERVES: Record<string, readonly string[]> = {
   "msk:pronator-teres": ["neuro:median-nerve"],
   "msk:wrist-flexors": ["neuro:median-nerve", "neuro:ulnar-nerve"],
   "msk:wrist-extensors": ["neuro:radial-nerve"],
+  "msk:flexor-digitorum-superficialis": ["neuro:median-nerve"],
+  "msk:flexor-digitorum-profundus": ["s:anterior-interosseous-nerve", "neuro:ulnar-nerve"],
   "msk:thenar-muscles": ["neuro:median-nerve", "neuro:ulnar-nerve"],
   "msk:iliopsoas": ["neuro:femoral-nerve"],
   "msk:gluteus-medius": ["s:superior-gluteal-nerve"],
@@ -257,7 +260,7 @@ export interface Place {
 const MUSCLES: Place["peel"] = [[1, "Surface"], [2, "Under"], [3, "Deep"], [4, "Skeleton"]];
 
 export const PLACES: readonly Place[] = [
-  { id: "head", name: "Head and neck", topics: ["cranial"], packs: ["body"], at: [0, 1.57, 0.01], r: 0.17, az: -28, peel: MUSCLES, label: { at: [-0.05, 1.6, 0.07], side: "left" } },
+  { id: "head", name: "Head and neck", topics: ["cranial", "skull"], packs: ["body"], at: [0, 1.57, 0.01], r: 0.17, az: -28, peel: MUSCLES, label: { at: [-0.05, 1.6, 0.07], side: "left" } },
   { id: "shoulder", name: "Shoulder", topics: ["shoulder"], packs: ["body"], at: [-0.12, 1.345, -0.02], r: 0.19, az: 180, peel: MUSCLES, label: { at: [0.17, 1.39, 0.03], side: "right" } },
   { id: "chest", name: "Chest and abdomen", topics: ["trunk", "lung"], packs: ["body"], at: [0, 1.17, 0], r: 0.27, az: 0, peel: MUSCLES, label: { at: [-0.05, 1.2, 0.12], side: "left" } },
   { id: "elbow", name: "Upper arm and elbow", topics: ["arm", "upperbone"], packs: ["body"], at: [-0.205, 1.16, -0.03], r: 0.19, az: -12, peel: MUSCLES, label: { at: [0.215, 1.17, 0], side: "right" } },

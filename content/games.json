@@ -247,6 +247,27 @@
         { "card": "cardio:tidal-volume", "a": "Tidal volume", "b": "the air in one normal breath" },
         { "card": "cardio:oxygen-saturation", "a": "Oxygen saturation", "b": "how full of oxygen the haemoglobin is" }
       ]
+    },
+    {
+      "id": "pairs:skull",
+      "deck": "msk",
+      "name": "Skull bones and where they are",
+      "ask": "Where is it?",
+      "say": "You'd find the {a} {b}.",
+      "pairs": [
+        { "card": "msk:frontal-bone", "a": "frontal bone", "b": "at the forehead", "also": ["at the top of the skull"] },
+        { "card": "msk:parietal-bones", "a": "parietal bones", "b": "at the top of the skull" },
+        { "card": "msk:temporal-bones", "a": "temporal bones", "b": "round the inner ears" },
+        { "card": "msk:occipital-bone", "a": "occipital bone", "b": "at the back of the skull, where the spinal cord meets the brain" },
+        { "card": "msk:sphenoid-bone", "a": "sphenoid bone", "b": "in the middle of the skull base, under the pituitary gland" },
+        { "card": "msk:ethmoid-bone", "a": "ethmoid bone", "b": "between the eye sockets, where the nerves of smell pass", "also": ["on the inner wall of the eye socket, by the tear sac", "low in the wall down the middle of the nose"] },
+        { "card": "msk:lacrimal-bones", "a": "lacrimal bones", "b": "on the inner wall of the eye socket, by the tear sac" },
+        { "card": "msk:zygomatic-bones", "a": "zygomatic bones", "b": "in the cheek" },
+        { "card": "msk:maxilla", "a": "maxillae", "b": "in the upper jaw", "also": ["in the cheek", "on the inner wall of the eye socket, by the tear sac", "low in the wall down the middle of the nose"] },
+        { "card": "msk:palatine-bones", "a": "palatine bones", "b": "at the back of the hard roof of the mouth", "also": ["in the upper jaw", "low in the wall down the middle of the nose"] },
+        { "card": "msk:vomer", "a": "vomer", "b": "low in the wall down the middle of the nose" },
+        { "card": "msk:mandible", "a": "mandible", "b": "in the lower jaw", "also": ["in the cheek"] }
+      ]
     }
   ],
   "sorts": [
@@ -497,6 +518,29 @@
         { "card": "neuro:vagus-nerve", "t": "Vagus nerve", "g": 1 },
         { "card": "neuro:phrenic-nerve", "t": "Phrenic nerve", "g": 1 },
         { "card": "neuro:spinal-nerve", "t": "Spinal nerves", "g": 1 }
+      ]
+    },
+    {
+      "id": "sort:skull",
+      "deck": "msk",
+      "name": "Two parts of the skull",
+      "ask": "Is it round the brain, or in the face?",
+      "groups": ["Cranium", "Face"],
+      "items": [
+        { "card": "msk:frontal-bone", "t": "Frontal bone", "g": 0 },
+        { "card": "msk:parietal-bones", "t": "Parietal bones", "g": 0 },
+        { "card": "msk:temporal-bones", "t": "Temporal bones", "g": 0 },
+        { "card": "msk:occipital-bone", "t": "Occipital bone", "g": 0 },
+        { "card": "msk:sphenoid-bone", "t": "Sphenoid bone", "g": 0 },
+        { "card": "msk:ethmoid-bone", "t": "Ethmoid bone", "g": 0 },
+        { "card": "msk:zygomatic-bones", "t": "Zygomatic bones", "g": 1 },
+        { "card": "msk:maxilla", "t": "Maxillae", "g": 1 },
+        { "card": "msk:mandible", "t": "Mandible", "g": 1 },
+        { "card": "msk:vomer", "t": "Vomer", "g": 1 },
+        { "card": "msk:palatine-bones", "t": "Palatine bones", "g": 1 },
+        { "card": "msk:lacrimal-bones", "t": "Lacrimal bones", "g": 1 },
+        { "card": "msk:nasal-bones", "t": "Nasal bones", "g": 1 },
+        { "card": "msk:inferior-nasal-conchae", "t": "Inferior nasal conchae", "g": 1 }
       ]
     }
   ],

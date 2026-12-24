@@ -54,7 +54,7 @@ const DROP: Record<string, RegExp> = {
   // A tendon or sheet on its way to somewhere else, which could as well be named for what's under it.
   k1: /iliotibial|sartorius|gracilis|tuberosity/, k2: /iliotibial|vastus|gracilis/, k5: /rectus/, k6: /iliotibial|rectus|femur|tibia$/, a1: /iliotibial|rectus|sartorius|patella|tuberosity|malleolus|metatarsals/, a2: /iliotibial|femoris|semi|sartorius|fibula$|fibularis/, a3: /iliotibial|femoris|sartorius|tuberosity|fibula$|metatarsals|patella|achilles/, a4: /femur|menisc|cl$/, a5: /fibula$/, a6: /tibia$/, a7: /talus/,
   // Wrist flexors and extensors are pointed at where nothing else runs alongside.
-  h1: /triceps|palmaris|carpi-radialis/, h2: /carpi-radialis|brachioradialis/, h3: /palmaris|carpi-radialis|radius|metacarpals/, h4: /humerus|epicondyle/, h6: /^msk:ulna$/,
+  h1: /triceps|palmaris|carpi-radialis|digitorum/, h2: /carpi-radialis|brachioradialis/, h3: /palmaris|carpi-radialis|radius|metacarpals/, h4: /humerus|epicondyle|digitorum/, h6: /^msk:ulna$/,
   p1: /acetabulum|ribs/, p2: /ischium/, p3: /acetabulum|hip-bone|ribs|gluteus|pelvic-floor/, p5: /ischium|gluteus/, p6: /hip-bone|gluteus-minimus|semimembranosus|pectineus|adductor/, p7: /adductor/,
 };
 /** Where a pointer goes when the middle of the part would be next to something else. */
@@ -146,9 +146,9 @@ const ideas = (): Scene[] => {
     lit("msk:hinge-joint", ["msk:humerus", "msk:ulna"], V3([-0.217, 1.11, -0.035], 0.075, 0)),
     bare(lit("msk:pivot-joint", ["msk:atlas", "msk:axis"], V3([0, 1.52, -0.012], 0.055, 150, 48)), [...SKULL, "s:nasal-cartilages", "s:hyoid"]),
     lit("msk:ball-and-socket-joint", ["msk:hip-bone", "msk:femur"], V3([-0.09, 0.86, 0], 0.1, -30)),
-    lit("msk:condyloid-joint", ["msk:radius", "msk:scaphoid", "s:lunate-bone"], V3([-0.255, 0.855, 0.02], 0.06, 0)),
-    lit("msk:saddle-joint", ["s:trapezium-bone"], V3([-0.275, 0.83, 0.03], 0.05, -20), { mark: [-0.285, 0.839, 0.033] }),
-    lit("msk:plane-joint", ["s:capitate-bone", "s:hamate-bone", "s:trapezoid-bone", "msk:scaphoid", "s:lunate-bone", "s:triquetrum-bone", "s:trapezium-bone"], V3([-0.26, 0.835, 0.02], 0.06, 0)),
+    lit("msk:condyloid-joint", ["msk:radius", "msk:scaphoid", "msk:lunate"], V3([-0.255, 0.855, 0.02], 0.06, 0)),
+    lit("msk:saddle-joint", ["msk:trapezium"], V3([-0.275, 0.83, 0.03], 0.05, -20), { mark: [-0.285, 0.839, 0.033] }),
+    lit("msk:plane-joint", ["s:capitate-bone", "msk:hamate", "s:trapezoid-bone", "msk:scaphoid", "msk:lunate", "s:triquetrum-bone", "msk:trapezium"], V3([-0.26, 0.835, 0.02], 0.06, 0)),
     lit("msk:lordosis", ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:lumbar-vertebrae"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
     lit("msk:kyphosis", ["msk:thoracic-vertebrae", "msk:sacrum"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
     of("msk:tennis-elbow", "msk:wrist-extensors", { r: 0.13, at: [-0.235, 1.07, -0.02] }, landmarkById.get("msk:lateral-epicondyle")!.at),
@@ -159,6 +159,9 @@ const ideas = (): Scene[] => {
     of("neuro:lower-motor-neuron", "neuro:sciatic-nerve"),
     of("neuro:knee-jerk", "msk:quadriceps", { at: [-0.08, 0.5, 0], r: 0.17, az: -40 }, [-0.086, 0.42, 0.012]),
     of("neuro:stretch-reflex", "msk:quadriceps"),
+    of("neuro:ankle-jerk", "msk:achilles-tendon", { r: 0.13 }),
+    of("neuro:biceps-reflex", "msk:biceps-brachii", { at: [-0.215, 1.14, 0], r: 0.13, az: -15 }, [-0.222, 1.105, -0.005]),
+    of("neuro:triceps-reflex", "msk:triceps-brachii", { at: [-0.215, 1.14, 0], r: 0.13, az: 180 }, [-0.215, 1.135, -0.06]),
     lit("cardio:artery", kind("vessels", "artery"), V3([0, 1.25, 0], 0.46, -10), { place: "vessels" }),
     lit("cardio:vein", kind("vessels", "vein"), V3([0, 1.25, 0], 0.46, -10), { place: "vessels" }),
     lit("cardio:systole", ["cardio:left-ventricle", "cardio:right-ventricle"], ofPlace(heart), { place: "heart" }),
@@ -178,6 +181,7 @@ function covers(): Scene[] {
     parted("topic-fascia", "msk:plantar-fascia"),
     placeScene("topic-musclefunc", "elbow", { r: 0.19, az: -20 }),
     parted("topic-jointclass", "msk:hip-joint", { r: 0.12 }),
+    scene("topic-skull", V3([0, 1.585, 0.01], 0.125, -38, 4), {}, { look: bones }),
     scene("topic-axial", V3([0, 1.18, -0.02], 0.36, 155), {}, { look: bones }),
     scene("topic-upperbone", V3([-0.2, 1.15, -0.01], 0.34, -14), {}, { look: bones }),
     scene("topic-lowerbone", V3([-0.03, 0.82, 0], 0.26, -20), {}, { look: bones }),
@@ -221,6 +225,8 @@ const WENT: Record<string, () => Mark[]> = {
   "found:circumduction": () => [{ kind: "trail", pts: trail("circumduction") }],
   "found:elevation": () => [{ kind: "arrow", from: [-0.235, 1.37, -0.05], to: [-0.235, 1.49, -0.05] }],
   "found:depression": () => [{ kind: "arrow", from: [-0.235, 1.49, -0.05], to: [-0.235, 1.37, -0.05] }],
+  "found:upward-rotation": () => [{ kind: "arrow", from: [-0.06, 1.24, -0.13], to: [-0.17, 1.27, -0.13] }],
+  "found:downward-rotation": () => [{ kind: "arrow", from: [-0.17, 1.24, -0.13], to: [-0.06, 1.24, -0.13] }],
   "found:retraction": () => [{ kind: "arrow", from: [-0.17, 1.27, -0.12], to: [-0.05, 1.27, -0.14] }],
   "found:protraction": () => [{ kind: "arrow", from: [-0.05, 1.27, -0.14], to: [-0.17, 1.27, -0.12] }],
 };

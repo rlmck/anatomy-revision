@@ -268,6 +268,27 @@
         { "card": "msk:vomer", "a": "vomer", "b": "low in the wall down the middle of the nose" },
         { "card": "msk:mandible", "a": "mandible", "b": "in the lower jaw", "also": ["in the cheek"] }
       ]
+    },
+    {
+      "id": "pairs:bone",
+      "deck": "msk",
+      "name": "Inside a bone",
+      "ask": "What is it?",
+      "say": "{a} is {b}.",
+      "pairs": [
+        { "card": "msk:diaphysis", "a": "Diaphysis", "b": "the shaft of a long bone" },
+        { "card": "msk:epiphysis", "a": "Epiphysis", "b": "the rounded end of a long bone" },
+        { "card": "msk:metaphysis", "a": "Metaphysis", "b": "where the shaft widens towards the end" },
+        { "card": "msk:growth-plate", "a": "Growth plate", "b": "the cartilage where a child's bone gets longer" },
+        { "card": "msk:periosteum", "a": "Periosteum", "b": "the membrane around the outside" },
+        { "card": "msk:osteon", "a": "Osteon", "b": "a tiny cylinder of rings around a canal" },
+        { "card": "msk:spongy-bone", "a": "Spongy bone", "b": "a lattice of fine struts" },
+        { "card": "msk:osteoblast", "a": "Osteoblast", "b": "the cell that makes new bone" },
+        { "card": "msk:osteoclast", "a": "Osteoclast", "b": "the cell that breaks down old bone" },
+        { "card": "msk:osteocyte", "a": "Osteocyte", "b": "the cell that senses load" },
+        { "card": "msk:red-bone-marrow", "a": "Red marrow", "b": "the tissue that makes blood cells" },
+        { "card": "msk:yellow-bone-marrow", "a": "Yellow marrow", "b": "the tissue that is mostly fat" }
+      ]
     }
   ],
   "sorts": [
@@ -559,6 +580,28 @@
         { "card": "msk:trapezoid", "t": "Trapezoid", "g": 1 },
         { "card": "msk:capitate", "t": "Capitate", "g": 1 },
         { "card": "msk:hamate", "t": "Hamate", "g": 1 }
+      ]
+    },
+    {
+      "id": "sort:bone-type",
+      "deck": "msk",
+      "name": "Types of bone",
+      "ask": "What type of bone is it?",
+      "groups": ["Long","Short","Flat","Irregular"],
+      "items": [
+        { "card": "msk:long-bone", "t": "Femur", "g": 0 },
+        { "card": "msk:long-bone", "t": "Fibula", "g": 0 },
+        { "card": "msk:long-bone", "t": "Humerus", "g": 0 },
+        { "card": "msk:long-bone", "t": "Finger bones", "g": 0 },
+        { "card": "msk:short-bone", "t": "Lunate", "g": 1 },
+        { "card": "msk:short-bone", "t": "Capitate", "g": 1 },
+        { "card": "msk:short-bone", "t": "Cuneiforms", "g": 1 },
+        { "card": "msk:flat-bone", "t": "Sternum", "g": 2 },
+        { "card": "msk:flat-bone", "t": "Scapula", "g": 2 },
+        { "card": "msk:flat-bone", "t": "Ribs", "g": 2 },
+        { "card": "msk:irregular-bone", "t": "Vertebrae", "g": 3 },
+        { "card": "msk:irregular-bone", "t": "Sphenoid", "g": 3 },
+        { "card": "msk:irregular-bone", "t": "Mandible", "g": 3 }
       ]
     }
   ],

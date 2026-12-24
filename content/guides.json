@@ -290,6 +290,64 @@
     {"a":"msk:fibrous-joint","b":"msk:cartilaginous-joint","t":"Fibrous is dense connective tissue. Cartilaginous is cartilage, and gives slightly."}
   ]
 },
+"bonetype": {
+  "big": [
+    {"t":"Bones are sorted by shape, and the shape is a clue to the job.","from":["msk:long-bone","msk:short-bone","msk:flat-bone"]},
+    {"t":"There are four main shapes. Two more words describe something else: where a bone sits, and what's inside it.","from":["msk:long-bone","msk:short-bone","msk:flat-bone","msk:irregular-bone","msk:sesamoid-bone","msk:pneumatised-bone"]}
+  ],
+  "groups": [
+    {"name":"In the limbs","t":"One has a shaft and two ends. The other is close to a cube.","from":["msk:long-bone","msk:short-bone"],"cards":["msk:long-bone","msk:short-bone"]},
+    {"name":"Plates and odd shapes","t":"A thin plate protects or gives muscles a wide hold. Anything that fits nowhere else is irregular.","from":["msk:flat-bone","msk:irregular-bone"],"cards":["msk:flat-bone","msk:irregular-bone"]},
+    {"name":"Named for something else","t":"One sits inside a tendon. The other has air inside it.","from":["msk:sesamoid-bone","msk:pneumatised-bone"],"cards":["msk:sesamoid-bone","msk:pneumatised-bone"]}
+  ],
+  "together": {"name": "Shape and job", "steps": [
+    {"h":"Strong, but moves little","t":"The carpals of the wrist are roughly cubes.","from":["msk:short-bone"],"pic":"msk:short-bone"},
+    {"h":"Shield and anchor","t":"The scapula is a wide plate for muscles to hold.","from":["msk:flat-bone"],"pic":"msk:flat-bone"},
+    {"h":"Pulley","t":"The patella sits in a tendon and gives the quadriceps more leverage.","from":["msk:sesamoid-bone"],"pic":"msk:sesamoid-bone"},
+    {"h":"Lighter head","t":"Air spaces in some skull bones make the head lighter.","from":["msk:pneumatised-bone"],"pic":"msk:pneumatised-bone"}
+  ]},
+  "physio": [
+    {"h":"Why the kneecap matters","t":"It gives the quadriceps more leverage to straighten the knee.","from":["msk:sesamoid-bone"]},
+    {"h":"Finger bones are long bones","t":"They're small, but they have a shaft and two ends.","from":["msk:long-bone"]},
+    {"h":"A vertebra is irregular","t":"Its shape is too complicated for the other groups.","from":["msk:irregular-bone"]}
+  ],
+  "mix": [
+    {"a":"msk:long-bone","b":"msk:short-bone","t":"A long bone has a shaft and two ends. A short bone is close to a cube."},
+    {"a":"msk:flat-bone","b":"msk:irregular-bone","t":"A flat bone is a thin plate. An irregular bone fits none of the other shapes."},
+    {"a":"msk:sesamoid-bone","b":"msk:short-bone","t":"A sesamoid bone sits inside a tendon. A short bone is one shaped like a cube."}
+  ]
+},
+"bonebio": {
+  "big": [
+    {"t":"Bone is alive. Old bone is cleared away and new bone takes its place.","from":["msk:osteoclast","msk:osteoblast"]},
+    {"t":"It's built to be strong and light: hard on the outside, a lattice of struts further in, and marrow in the spaces.","from":["msk:compact-bone","msk:spongy-bone","msk:red-bone-marrow","msk:yellow-bone-marrow"]}
+  ],
+  "figure": "longbone",
+  "groups": [
+    {"name":"Parts of a long bone","t":"From the middle outwards: the shaft, the part that widens, and the rounded end. A child also has a layer of cartilage for growing.","from":["msk:diaphysis","msk:metaphysis","msk:epiphysis","msk:growth-plate"],"cards":["msk:diaphysis","msk:metaphysis","msk:epiphysis","msk:growth-plate"]},
+    {"name":"What it's made of","t":"A tough skin, a hard shell built from tiny cylinders, and a lattice inside.","from":["msk:periosteum","msk:compact-bone","msk:osteon","msk:spongy-bone"],"cards":["msk:periosteum","msk:compact-bone","msk:osteon","msk:spongy-bone"]},
+    {"name":"The three cells","t":"One builds, one clears and one senses load.","from":["msk:osteoblast","msk:osteoclast","msk:osteocyte"],"cards":["msk:osteoblast","msk:osteoclast","msk:osteocyte"]},
+    {"name":"In the spaces","t":"Red makes blood cells. Yellow is mostly fat.","from":["msk:red-bone-marrow","msk:yellow-bone-marrow"],"cards":["msk:red-bone-marrow","msk:yellow-bone-marrow"]}
+  ],
+  "together": {"name": "How bone is renewed", "steps": [
+    {"h":"Load is sensed","t":"Osteocytes, walled in by bone, sense the load around them.","from":["msk:osteocyte","msk:osteoblast"],"fig":"renew:0"},
+    {"h":"Old bone is cleared","t":"Osteoclasts break down old or damaged bone and leave a gap.","from":["msk:osteoclast"],"fig":"renew:1"},
+    {"h":"The gap is filled","t":"Osteoblasts make new bone in it.","from":["msk:osteoclast","msk:osteoblast"],"fig":"renew:2"},
+    {"h":"Some stay behind","t":"Osteoblasts that get walled in become osteocytes.","from":["msk:osteoblast"],"fig":"renew:3"}
+  ]},
+  "physio": [
+    {"h":"Children's injuries","t":"The growth plate is weaker than the ligaments nearby, so it can break before a ligament tears.","from":["msk:growth-plate"]},
+    {"h":"Why a broken bone hurts","t":"The membrane around it has many nerves that sense pain.","from":["msk:periosteum"]},
+    {"h":"Bone responds to load","t":"The struts of spongy bone line up with the loads on them.","from":["msk:spongy-bone"]},
+    {"h":"Blood is made in bone","t":"In adults, that's mainly in the spine, pelvis, ribs, sternum and skull.","from":["msk:red-bone-marrow"]}
+  ],
+  "mix": [
+    {"a":"msk:osteoblast","b":"msk:osteoclast","t":"Osteoblasts build bone. Osteoclasts clear it away."},
+    {"a":"msk:diaphysis","b":"msk:epiphysis","t":"The diaphysis is the shaft. The epiphysis is the rounded end."},
+    {"a":"msk:compact-bone","b":"msk:spongy-bone","t":"Compact bone is dense and on the outside. Spongy bone is a lattice inside."},
+    {"a":"msk:red-bone-marrow","b":"msk:yellow-bone-marrow","t":"Red marrow makes blood cells. Yellow marrow is mostly fat."}
+  ]
+},
 "axial": {
   "big": [
     {"t":"The axial skeleton is the body's central column: skull, spine, ribs and sternum.","from":["msk:axial-skeleton"]},

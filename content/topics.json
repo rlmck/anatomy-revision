@@ -11,6 +11,8 @@
   {"id":"fascia","deck":"msk","name":"Fascia","short":"fascia"},
   {"id":"musclefunc","deck":"msk","name":"How muscles work","short":"how muscles work"},
   {"id":"jointclass","deck":"msk","name":"Joint types","short":"joint types"},
+  {"id":"bonetype","deck":"msk","name":"Types of bone","short":"types of bone"},
+  {"id":"bonebio","deck":"msk","name":"Bone structure and cells","short":"bone structure"},
   {"id":"axial","deck":"msk","name":"Spine, ribs and axial skeleton","short":"spine and ribs"},
   {"id":"skull","deck":"msk","name":"Skull","short":"skull"},
   {"id":"upperbone","deck":"msk","name":"Upper limb bones","short":"arm bones"},

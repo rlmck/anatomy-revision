@@ -13,7 +13,7 @@ export type Mode = "place" | "alone" | "attach" | "move" | "nerve";
 const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:sternum", "s:costal-cartilages", "cardio:internal-intercostals", "s:innermost-intercostal", "s:transversus-thoracis", "msk:transversus-abdominis"];
 const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "msk:intervertebral-disc", "s:coccyx", "s:ligamenta-flava", "s:supraspinous-ligament", "s:interspinous-ligaments"];
 const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "s:insula", "s:limbic-lobe"];
-const DEEP = ["neuro:basal-ganglia", "neuro:thalamus", "s:hippocampus", "s:amygdala", "s:corpus-callosum", "neuro:brain-ventricles", "neuro:optic-nerve", "neuro:olfactory-nerve", "neuro:oculomotor-nerve", "neuro:trochlear-nerve", "neuro:trigeminal-nerve", "neuro:abducens-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"];
+const DEEP = ["neuro:basal-ganglia", "neuro:thalamus", "s:hippocampus", "s:amygdala", "neuro:corpus-callosum", "neuro:brain-ventricles", "neuro:optic-nerve", "neuro:olfactory-nerve", "neuro:oculomotor-nerve", "neuro:trochlear-nerve", "neuro:trigeminal-nerve", "neuro:abducens-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"];
 export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   ...(angles as unknown as Record<string, { az: number; clear?: string[] }>),
   // Better chosen by eye: deep parts that are always partly covered.

@@ -117,17 +117,19 @@ test("on its side or in half a screen, the answer comes before Next and nothing 
   }
 });
 
-test("Practice keeps its choices together when there's a round to carry on with", async ({ page, hasTouch }) => {
-  test.skip(!!hasTouch, "one column on a phone");
+test("Practice still fits when there's a round to carry on with", async ({ page }) => {
   await open(page);
   await page.goto("./#/practice");
   await expect(page.getByRole("heading", { level: 1, name: "Practice" })).toBeVisible();
   await page.keyboard.press("c");
   await expect(page.locator(".count")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("radio", { name: "Musculoskeletal" }).check({ force: true });
-  const [banner, subjects] = [(await page.locator(".pulse-door").boundingBox())!, (await page.locator(".subjects").boundingBox())!];
-  expect(subjects.y - banner.y - banner.height).toBeLessThan(60);
+  for (const screen of ["practice/all", "practice"]) {
+    await page.goto(`./#/${screen}`);
+    await expect(page.locator(".resume")).toContainText("Everything, 1 of 12");
+    await page.waitForTimeout(500);
+    expect(await page.locator("#app").evaluate((e) => e.scrollHeight - e.clientHeight), screen).toBe(0);
+  }
 });
 
 test.describe(() => {

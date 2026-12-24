@@ -1,179 +1,198 @@
-import type { ComponentChildren } from "preact";
-import { useEffect, useState } from "preact/hooks";
-import type { App } from "../app";
-import { cardById, decks } from "../content";
-import { useKeys } from "../hooks";
-import { BlitzIcon, MatchIcon, Next, OrderIcon, SortIcon } from "../icons";
+import { ALL, type App } from "../app";
+import { cardById, cards, decks } from "../content";
+import { useFocus, useKeys } from "../hooks";
+import { Back, Next } from "../icons";
 import { canLabel } from "../label";
 import { mixups } from "../mixups";
 import { Plate } from "../Plate";
-import { caseById, casesFor, GAME_NAMES, type GameName, GAMES, setsFor, vivasFor } from "../play";
-import { deckOf, inScope, type Pool, ROUND, type RoundMode } from "../practice";
+import { casesFor, GAME_NAMES, GAMES, setsFor, vivasFor } from "../play";
+import { EVERYTHING, inScope, type Pool, type RoundMode } from "../practice";
+import { some } from "../words";
 import { PulseDoor } from "./Pulse";
 import { Page } from "./Root";
-import { Subjects, TopicLine, TopicPicks } from "./Scope";
+import { TopicLine } from "./Scope";
 
-const POOLS: [Pool, string][] = [
-  ["all", "All"],
-  ["new", "New"],
-  ["weak", "Weak spots"],
-  ["flagged", "Flagged"],
-];
+/** The four subjects as they sit on the board, each with its picture. */
+const BOARD = [
+  ["msk", "topic-trunk"],
+  ["neuro", "topic-brain"],
+  ["cardio", "topic-heart"],
+  ["found", "topic-movement"],
+] as const;
 const NONE: Record<Pool, string> = {
   all: "No cards here yet.",
   new: "You've met every card here.",
   weak: "No weak spots here yet. They show up once you miss a card.",
   flagged: "None of your flagged cards are here.",
 };
-/** What each game does, drawn small. A new game needs one of these and a place in GAMES, and then it has its button here. */
-const DRAWN: Record<GameName, () => ComponentChildren> = { match: MatchIcon, blitz: BlitzIcon, sort: SortIcon, order: OrderIcon };
 
-/** On a laptop there's room to keep the topics in view. */
-const laptop = matchMedia("(min-width: 900px) and (min-height: 561px)");
-function useLaptop() {
-  const [wide, setWide] = useState(laptop.matches);
-  useEffect(() => {
-    const on = () => setWide(laptop.matches);
-    laptop.addEventListener("change", on);
-    return () => laptop.removeEventListener("change", on);
-  }, []);
-  return wide;
+export function Practice({ app }: { app: App }) {
+  return app.args[0] ? <Subject key={app.args[0]} app={app} deck={app.args[0] === ALL ? "" : app.args[0]} /> : <Board app={app} />;
 }
 
-const some = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
-
-/** What it's about comes first, and everything under it follows. Every way to practise is on this one screen, a tap away. */
-export function Practice({ app }: { app: App }) {
-  const f = app.filter;
-  const wide = useLaptop();
-  const deck = deckOf(f);
-  const chosen = app.chosen();
+/** A round left half done. */
+function Resume({ app }: { app: App }) {
   const going = app.practiceInProgress;
-  const start = (mode: RoundMode) => () => app.practiseFrom(f, mode);
-  const toLabel = chosen.filter((c) => canLabel(c.id)).length;
-  const carryOn = () => app.go("round");
+  if (!going) return null;
+  return (
+    <p class="resume">
+      <span>
+        {going.about}
+        {going.steps.length > 1 && `, ${going.pos + 1} of ${going.steps.length}`}
+      </span>
+      <button type="button" class="text" onClick={() => app.go("round")}>
+        Carry on
+      </button>
+    </p>
+  );
+}
 
-  const patients = casesFor(f);
-  const seen = patients.filter((c) => app.played[c.id]).length;
-  const spoken = vivasFor(f).length;
-  const alike = mixups.filter((m) => [m.a, m.b].some((id) => inScope(f, cardById.get(id)!))).length;
-  const games = GAME_NAMES.map((g) => [g, setsFor(f, g).length] as const);
+/** Pulse, then one question: which subject? Four pictures that fill the screen, and everything at once where they meet. */
+function Board({ app }: { app: App }) {
+  const open = (deck: string, from?: Element) => app.go("practice", { args: [deck], from });
+  // The keys for each way to practise work here too, on everything.
+  const on = (then: () => void) => () => {
+    app.filter = EVERYTHING;
+    then();
+  };
+  const round = (mode: RoundMode) => () => app.practiseFrom(EVERYTHING, mode);
   useKeys({
-    c: chosen.length ? start("cards") : undefined,
-    q: chosen.length ? start("quiz") : undefined,
-    l: toLabel ? start("label") : undefined,
-    p: () => app.go("cases"),
-    v: () => app.go("viva"),
-    x: alike ? () => app.playMix() : undefined,
-    g: () => app.go("games"),
-    Enter: going ? carryOn : undefined,
-    ...Object.fromEntries(games.map(([g, n], i) => [String(i + 1), n ? () => app.playGame(g) : undefined])),
+    ...Object.fromEntries(BOARD.map(([deck], i) => [String(i + 1), () => open(deck)])),
+    5: () => open(ALL),
+    c: round("cards"),
+    q: round("quiz"),
+    l: round("label"),
+    p: on(() => app.go("cases")),
+    g: on(() => app.go("games")),
+    v: on(() => app.go("viva")),
+    x: on(() => app.playMix()),
+    Enter: app.practiceInProgress ? () => app.go("round") : undefined,
   });
-
-  const n = Math.min(ROUND, chosen.length);
-  const count = chosen.length
-    ? `${n === chosen.length ? some(n, "card") : `${n} of ${chosen.length} cards`} in a round${toLabel < Math.min(n, 1) ? ", none to label" : toLabel < n ? `, ${toLabel} to label` : ""}`
-    : f.pool === "flagged" && !app.flags.length
-      ? "No flagged cards yet. Flag one from its answer."
-      : NONE[f.pool];
   return (
     <Page app={app} name="practice">
       <main>
         <h1>Practice</h1>
         <PulseDoor app={app} />
-        <div class="about-what">
-          <Subjects app={app} />
-          <TopicLine app={app} beside={wide} />
-          {wide && (
-            <div class="topic-list">
-              <div>
-                <TopicPicks app={app} only={f.deck} />
-              </div>
-            </div>
-          )}
-        </div>
-        <div class="do" data-deck={deck || undefined}>
-          {going && (
-            <p class="resume">
-              <span>
-                {going.about}
-                {going.steps.length > 1 && `, ${going.pos + 1} of ${going.steps.length}`}
-              </span>
-              <button type="button" class="text" onClick={carryOn}>
-                Carry on
-              </button>
-            </p>
-          )}
-          <section class="with-cards" aria-labelledby="with-cards">
-            <h2 id="with-cards">Cards</h2>
-            <fieldset class="modes which-cards">
-              <legend class="sr">Which cards</legend>
-              {POOLS.map(([id, name]) => (
-                <label key={id}>
-                  <input type="radio" name="pool" checked={f.pool === id} onChange={() => app.setFilter({ pool: id })} />
-                  <span>
-                    {name} <em>{app.chosen({ ...f, pool: id }).length}</em>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-            <div class="rounds">
-              <button type="button" class="btn" disabled={!chosen.length} onClick={start("cards")}>
-                Flashcards<kbd>C</kbd>
-              </button>
-              <button type="button" class="btn" disabled={!chosen.length} onClick={start("quiz")}>
-                Quiz<kbd>Q</kbd>
-              </button>
-              <button type="button" class="btn" disabled={!toLabel} onClick={start("label")}>
-                Label it<kbd>L</kbd>
-              </button>
-            </div>
-            <p role="status">{count}</p>
-          </section>
-          <section class="think" aria-label="Reasoning and speaking">
-            <button type="button" class="to-cases" onClick={() => app.go("cases")}>
-              <Plate id={caseById.get(app.caseNext())!.pic} alt="" eager give={40} />
-              <b>
-                Patient cases <kbd>P</kbd>
-              </b>
-              <span>{!patients.length ? `None in ${decks[deck]}` : seen ? `${seen} of ${patients.length} done` : `${patients.length} to work out`}</span>
-            </button>
-            <button type="button" onClick={() => app.go("viva")}>
-              <b>
-                Quiz me <kbd>V</kbd>
-              </b>
-              <span>{spoken ? `${spoken} to answer aloud` : "No questions on this yet"}</span>
-            </button>
-            <button type="button" disabled={!alike} onClick={() => app.playMix()}>
-              <b>
-                Mix-ups <kbd>X</kbd>
-              </b>
-              <span>{alike ? `${some(alike, "pair")} to tell apart` : "No pairs on this yet"}</span>
-            </button>
-          </section>
-          <section class="to-games" aria-labelledby="to-games">
-            <header>
-              <h2 id="to-games">Games</h2>
-              <button type="button" class="text" onClick={() => app.go("games")}>
-                Sets and best scores
-                <Next />
-                <kbd>G</kbd>
-              </button>
-            </header>
-            <div class="game-row">
-              {games.map(([g, sets], i) => {
-                const Drawn = DRAWN[g];
-                return (
-                  <button type="button" key={g} disabled={!sets} onClick={() => app.playGame(g)}>
-                    <Drawn />
-                    <b>{GAMES[g].name}</b>
-                    <span>{sets ? some(sets, "set") : "None yet"}</span>
+        <Resume app={app} />
+        <div class="quarters">
+          {BOARD.map(([deck, pic], i) => {
+            const all = cards.filter((c) => c.deck === deck);
+            return (
+              <a
+                key={deck}
+                href={`#/practice/${deck}`}
+                data-deck={deck}
+                onClick={(e) => {
+                  e.preventDefault();
+                  open(deck, e.currentTarget);
+                }}
+              >
+                <Plate id={pic} alt="" eager grow />
+                <span>
+                  <b>
+                    {decks[deck]}
                     <kbd>{i + 1}</kbd>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+                  </b>
+                  <span>
+                    {all.filter((c) => app.level(c.id) > 0).length} of {all.length} cards met
+                  </span>
+                </span>
+              </a>
+            );
+          })}
+          <a
+            href={`#/practice/${ALL}`}
+            class="every"
+            onClick={(e) => {
+              e.preventDefault();
+              open(ALL);
+            }}
+          >
+            A bit of everything
+          </a>
+        </div>
+      </main>
+    </Page>
+  );
+}
+
+/** One way to practise. It isn't listed if there's nothing about what's chosen. */
+function Way({ name, says, k, onClick }: { name: string; says: string; k: string; onClick?: () => void }) {
+  if (!onClick) return null;
+  return (
+    <li>
+      <button type="button" onClick={onClick}>
+        <span>
+          <b>{name}</b>
+          <span>{says}</span>
+        </span>
+        <kbd>{k}</kbd>
+        <Next />
+      </button>
+    </li>
+  );
+}
+
+/** Every way to practise one subject, or all of them: the two used most as buttons, and the rest in a list. */
+function Subject({ app, deck }: { app: App; deck: string }) {
+  const heading = useFocus<HTMLHeadingElement>(deck);
+  const f = app.filter;
+  const chosen = app.chosen();
+  const start = (mode: RoundMode) => () => app.practiseFrom(f, mode);
+  const cardsRound = chosen.length ? start("cards") : undefined;
+  const quizRound = chosen.length ? start("quiz") : undefined;
+  const labelRound = chosen.some((c) => canLabel(c.id)) ? start("label") : undefined;
+  const patients = casesFor(f);
+  const seen = patients.filter((c) => app.played[c.id]).length;
+  const cases = patients.length ? () => app.go("cases") : undefined;
+  const found = GAME_NAMES.filter((g) => setsFor(f, g).length);
+  const games = found.length ? () => app.go("games") : undefined;
+  const aloud = vivasFor(f).length ? () => app.go("viva") : undefined;
+  const alike = mixups.filter((m) => [m.a, m.b].some((id) => inScope(f, cardById.get(id)!))).length;
+  const mix = alike ? () => app.playMix() : undefined;
+  const up = () => app.go("practice");
+  useKeys({ Escape: up, q: quizRound, c: cardsRound, l: labelRound, p: cases, g: games, v: aloud, x: mix, Enter: app.practiceInProgress ? () => app.go("round") : undefined });
+  return (
+    <Page app={app} name="practice subject" deck={deck || undefined}>
+      <main>
+        <header>
+          <div class="art" data-grow="">
+            <Plate id={BOARD.find(([d]) => d === deck)?.[1] ?? "topic-vessel"} alt="" eager />
+          </div>
+          <a
+            href="#/practice"
+            class="round"
+            aria-label="Back to all subjects"
+            onClick={(e) => {
+              e.preventDefault();
+              up();
+            }}
+          >
+            <Back />
+          </a>
+          <h1 ref={heading} tabIndex={-1}>
+            {decks[deck] ?? "A bit of everything"}
+          </h1>
+        </header>
+        <div class="ways">
+          <Resume app={app} />
+          <TopicLine app={app} cards />
+          <div class="rounds">
+            <button type="button" class="btn" disabled={!quizRound} onClick={quizRound}>
+              Quiz<kbd>Q</kbd>
+            </button>
+            <button type="button" class="btn quiet" disabled={!cardsRound} onClick={cardsRound}>
+              Flashcards<kbd>C</kbd>
+            </button>
+          </div>
+          <p role="status">{!chosen.length && (f.pool === "flagged" && !app.flags.length ? "No flagged cards yet. Flag one from its answer." : NONE[f.pool])}</p>
+          <ul>
+            <Way name="Label it" says="Name the part on the body" k="L" onClick={labelRound} />
+            <Way name="Patient cases" says={seen ? `${seen} of ${patients.length} done` : `${patients.length} to work out`} k="P" onClick={cases} />
+            <Way name="Games" says={found.map((g) => GAMES[g].name).join(", ")} k="G" onClick={games} />
+            <Way name="Quiz me" says="Answer out loud, as in a viva" k="V" onClick={aloud} />
+            <Way name="Mix-ups" says={`${some(alike, "pair")} to tell apart`} k="X" onClick={mix} />
+          </ul>
         </div>
       </main>
     </Page>

@@ -9,7 +9,7 @@ import { type Mode, type Records, type Session, type Step, shuffle } from "./ses
 export type Pool = "all" | "weak" | "flagged";
 export type RoundMode = Exclude<Mode, "mixed"> | "label";
 
-/** What the Practise screen is set to. No topics means the whole deck, and no deck means everything. */
+/** What the Practice screen is set to. No topics means the whole deck, and no deck means everything. */
 export interface Filter {
   deck: string;
   topics: readonly string[];

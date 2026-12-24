@@ -21,4 +21,4 @@ await app.start();
 startShell();
 render(<Root app={app} />, document.getElementById("app")!);
 // The main screens can be drawn again from what's saved. The others may be showing something that isn't, such as a round's results.
-keepUpdated(() => !app.searching && ["today", "practise", "progress", "guides", "about"].includes(app.screen));
+keepUpdated(() => !app.searching && ["today", "practice", "progress", "guides", "about"].includes(app.screen));

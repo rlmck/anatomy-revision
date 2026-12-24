@@ -17,7 +17,7 @@ import { box, scrollTop } from "./shell";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practise", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva"] as const;
+const SCREENS = ["today", "session", "done", "practice", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva"] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number } | "newer" | null;
@@ -128,14 +128,15 @@ export class App {
 
   private follow() {
     const [name, ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-    let screen = SCREENS.find((s) => s === name) ?? "today";
+    // Practice used to be spelled "practise" in links, and saved ones must still open it.
+    let screen = SCREENS.find((s) => s === (name === "practise" ? "practice" : name)) ?? "today";
     if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
     if (screen === "condition" && !conditionById.has(args[0] ?? "")) screen = "conditions";
     if (screen === "atlas" && args[0] && !placeById.has(args[0])) args.length = 0;
     if (screen === "session" && !stepOf(this.session)) screen = "today";
     if (screen === "done" && !this.finishedToday) screen = "today";
-    if (screen === "round" && !stepOf(this.practice)) screen = "practise";
-    if (screen === "results" && !this.practice?.finished) screen = "practise";
+    if (screen === "round" && !stepOf(this.practice)) screen = "practice";
+    if (screen === "results" && !this.practice?.finished) screen = "practice";
     this.args = args;
     this.screen = screen;
     this.searching = false;
@@ -280,7 +281,7 @@ export class App {
     this.changed();
   }
 
-  /** The cards the Practise screen's choices come to. */
+  /** The cards the Practice screen's choices come to. */
   chosen(f = this.filter) {
     return matching(f, cards, this.records, this.flags, this.now());
   }
@@ -299,7 +300,7 @@ export class App {
     this.go("round", { replace: this.screen === "results" });
   }
 
-  /** Starts a round from a filter: the Practise screen's own, weak spots or flagged cards. */
+  /** Starts a round from a filter: the Practice screen's own, weak spots or flagged cards. */
   practiseFrom(f: Filter, mode: RoundMode) {
     this.filter = f;
     this.practise({ from: this.chosen(f), filter: f, mode, about: describe(f) });

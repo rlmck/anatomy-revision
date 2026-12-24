@@ -19,7 +19,7 @@ for (const how of ["touch", "keyboard"] as const)
 
 test("quick fingers never lose a tap or a key while something is moving", async ({ page, hasTouch }) => {
   await open(page);
-  await page.getByRole("link", { name: "Practise" }).click();
+  await page.getByRole("link", { name: "Practice" }).click();
   // Straight away, while the screen is still arriving.
   const deck = page.getByRole("radio", { name: "Neuro" });
   await deck.waitFor({ state: "attached" });

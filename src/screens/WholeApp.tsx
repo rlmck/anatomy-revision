@@ -15,10 +15,10 @@ export function WholeApp({ app }: { app: App }) {
   const i = Math.floor(at);
   const x = 100 * (CURVE[i]! + (CURVE[i + 1]! - CURVE[i]!) * (at - i));
   const rows: [name: string, count: { done: number; all: number }, did: string, to: Screen][] = [
-    ["Cards", cards, "met", "practise"],
+    ["Cards", cards, "met", "practice"],
     ["Cases", cases, "done", "cases"],
     ["Games", games, "played", "games"],
-    ["Mix-ups", mixups, "seen", "practise"],
+    ["Mix-ups", mixups, "seen", "practice"],
     ["Conditions", conditions, "read", "conditions"],
   ];
   return (

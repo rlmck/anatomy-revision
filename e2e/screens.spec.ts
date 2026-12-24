@@ -81,7 +81,7 @@ for (const theme of ["light", "dark"] as const)
       await installed(page);
       await publish(page, baseURL!);
       const button = page.getByRole("button", { name: "Update ready, tap to refresh" });
-      for (const [name, link] of [["13-update-about", "About"], ["14-update-today", "Today"], ["15-update-practise", "Practise"], ["16-update-progress", "Progress"]] as const) {
+      for (const [name, link] of [["13-update-about", "About"], ["14-update-today", "Today"], ["15-update-practice", "Practice"], ["16-update-progress", "Progress"]] as const) {
         await page.getByRole("link", { name: link, exact: true }).click();
         await expect(button).toBeVisible();
         await look(page, name, info.project.name, theme);
@@ -112,7 +112,7 @@ for (const theme of ["light", "dark"] as const)
       await shot("12-body-map-filling");
     });
 
-    test("Progress and Practise: empty, part-filled and finished", async ({ page }, info) => {
+    test("Progress and Practice: empty, part-filled and finished", async ({ page }, info) => {
       const shot = (name: string) => look(page, name, info.project.name, theme);
       const go = (name: string) => page.getByRole("link", { name, exact: true }).click();
       await seedStage1(page);
@@ -125,11 +125,11 @@ for (const theme of ["light", "dark"] as const)
       await shot("22-progress-missed-most");
       await page.getByRole("heading", { name: "Move your progress" }).evaluate((e) => document.getElementById("app")!.scrollBy(0, e.getBoundingClientRect().top - 80));
       await shot("23-progress-move");
-      await go("Practise");
-      await shot("24-practise");
+      await go("Practice");
+      await shot("24-practice");
       await page.getByRole("radio", { name: "Cardiorespiratory" }).check({ force: true });
       await page.getByRole("checkbox").first().check();
-      await shot("25-practise-topics");
+      await shot("25-practice-topics");
       await page.keyboard.press("c");
       await shot("26-round-flashcard");
       await page.keyboard.press("Space");
@@ -151,7 +151,7 @@ for (const theme of ["light", "dark"] as const)
       await page.getByRole("link", { name: "Progress" }).click();
       await shot("30-progress-empty");
       for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"]) {
-        await page.getByRole("link", { name: "Practise" }).click();
+        await page.getByRole("link", { name: "Practice" }).click();
         await page.getByRole("radio", { name: deck }).check({ force: true });
         await page.keyboard.press("q");
         await shot(`31-${deck.toLowerCase()}-question`);
@@ -319,8 +319,8 @@ for (const theme of ["light", "dark"] as const)
     test("Mix-ups", async ({ page }, info) => {
       const shot = (name: string) => look(page, name, info.project.name, theme);
       await open(page);
-      await page.goto("./#/practise");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practise");
+      await page.goto("./#/practice");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
       await page.keyboard.press("x");
       const done = new Set<string>();
       for (let n = 1; n <= 8; n++) {

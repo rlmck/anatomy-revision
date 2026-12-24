@@ -157,7 +157,7 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
           </div>
         </header>
 
-        <div class="practice-bar" role="group" aria-label="Practise this topic">
+        <div class="practice-bar" role="group" aria-label="Practice for this topic">
           <button type="button" class="btn" onClick={cardsRound}>
             Flashcards<kbd>C</kbd>
           </button>

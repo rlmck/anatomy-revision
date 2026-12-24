@@ -6,8 +6,8 @@ const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 for (const how of ["touch", "keyboard"] as const)
   test(`a round of Mix-ups by ${how}`, async ({ page, hasTouch }) => {
     await open(page);
-    await page.goto("./#/practise");
-    await expect(h1(page)).toHaveText("Practise");
+    await page.goto("./#/practice");
+    await expect(h1(page)).toHaveText("Practice");
     const hit = async (name: string | RegExp, key: string) => {
       if (how === "keyboard") return page.keyboard.press(key);
       const b = page.getByRole("button", { name });
@@ -47,7 +47,7 @@ test("a pair mixed up in a quiz is the first one shown, and taking that answer b
   await open(page);
   await importOld(page, progressFile(cards.filter((c) => c.topic === "movement"), EVENING, { due: EVENING + 9 * DAY }));
   const wrong = async () => {
-    await page.goto("./#/practise");
+    await page.goto("./#/practice");
     await page.getByRole("radio", { name: "Foundations" }).check({ force: true });
     await page.keyboard.press("q");
     // Whichever is wrong: the names on screen say which pair it was.
@@ -74,11 +74,11 @@ test("a pair mixed up in a quiz is the first one shown, and taking that answer b
   await expect.poll(async () => Object.keys(await mixed()).length).toBe(1);
   await page.keyboard.press("z");
   await expect.poll(async () => Object.keys(await mixed()).length).toBe(0);
-  await page.goto("./#/practise");
+  await page.goto("./#/practice");
   await wrong();
   await expect.poll(async () => Object.keys(await mixed()).length).toBe(1);
   const names = Object.keys(await mixed())[0]!.split("|").map((id) => cards.find((c) => c.id === id)!.term);
-  await page.goto("./#/practise");
+  await page.goto("./#/practice");
   await page.keyboard.press("x");
   for (const name of names) await expect(page.locator(".beside")).toContainText(name);
 });

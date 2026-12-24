@@ -47,8 +47,8 @@ test("an answer to a quiz question or a case can be taken back before and after 
   await open(page);
   await importOld(page, progressFile(cards.slice(0, 40), EVENING));
   // Going to an address returns before the screen has changed, and a key pressed in that gap belongs to the old one.
-  await page.goto("./#/practise");
-  await expect(h1(page)).toHaveText("Practise");
+  await page.goto("./#/practice");
+  await expect(h1(page)).toHaveText("Practice");
   await page.keyboard.press("q");
   await expect(page.locator(".quiz")).toBeVisible();
   const all = async () => byId((await stored(page)).cards);

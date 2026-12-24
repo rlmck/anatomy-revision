@@ -13,7 +13,7 @@ const POOLS: [Pool, string][] = [
   ["flagged", "Flagged"],
 ];
 
-/** The ways to practise that aren't a round of cards. Mix-ups starts at once, because there's nothing to choose. */
+/** The kinds of practice that aren't a round of cards. Mix-ups starts at once, because there's nothing to choose. */
 const WAYS = [
   ["cases", "Patient cases", "topic-hip", "p"],
   ["games", "Games", "topic-heart", "g"],
@@ -26,7 +26,7 @@ const metOf = (app: App, all: readonly Card[]) => {
   return `${all.filter((c) => app.level(c.id) > 0).length} of ${all.length} met${learnt ? `, ${learnt} learnt` : ""}`;
 };
 
-export function Practise({ app }: { app: App }) {
+export function Practice({ app }: { app: App }) {
   const f = app.filter;
   const chosen = app.chosen();
   const going = app.practiceInProgress;
@@ -49,9 +49,9 @@ export function Practise({ app }: { app: App }) {
           : "No flagged cards yet. Flag one from its answer."
         : "No weak spots here yet. They show up once you miss a card.";
   return (
-    <Page app={app} name="practise">
+    <Page app={app} name="practice">
       <main>
-        <h1>Practise</h1>
+        <h1>Practice</h1>
         {going && (
           <p class="resume">
             <span>

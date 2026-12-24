@@ -8,7 +8,7 @@ export interface Saved {
   records: Map<string, Rec>;
   flags: string[];
   session: Session | null;
-  /** The last round started from the Practise screen. Kept apart so it never disturbs the day's session. */
+  /** The last round started from the Practice screen. Kept apart so it never disturbs the day's session. */
   practice: Session | null;
   mode: Mode;
   /** When each case and game was last done, and the best so far. */

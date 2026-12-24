@@ -260,7 +260,7 @@
 .ways .pic { width: 100%; height: calc(82px - var(--give, 0px)); background: var(--tint); object-fit: cover; }
 .ways b { margin: auto 0; padding: 9px 3px 11px; font: 500 17px/1.12 var(--serif); }
 .ways kbd { position: absolute; right: 10px; top: 8px; }
-.practise .own { margin-top: 20px; font-size: 25px; }
+.practice .own { margin-top: 20px; font-size: 25px; }
 .own + .choose fieldset:first-child { margin-top: 10px; }
 .home .list.many { gap: 4px; }
 .page.choose main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
@@ -404,7 +404,7 @@
   .viva footer { position: sticky; bottom: 16px; grid-column: 2; margin: 0; padding: 0; background: none; }
   .sheet > .pic { height: min(230px, 24vh); }
 
-  .ways, .practise .own { grid-column: 1; }
+  .ways, .practice .own { grid-column: 1; }
   .ways .pic { height: 104px; }
   .page.choose main { max-width: 1200px; padding: 20px 48px 50px; }
   .page.choose h1 { font-size: 46px; }

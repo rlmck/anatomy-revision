@@ -123,7 +123,7 @@ export const AtlasIcon = () => (
     <path d="M12 8.500v6M12 8.500c-2 0-3.600.8-4.600 5.500M12 8.500c2 0 3.600.8 4.600 5.500M12 14.500c-1.500 1.500-2 3.500-2.200 6.500M12 14.500c1.500 1.500 2 3.500 2.200 6.500" />
   </Icon>
 );
-export const PractiseIcon = () => (
+export const PracticeIcon = () => (
   <Icon>
     <rect x="4" y="8" width="12" height="12" rx="1.500" />
     <path d="M8.500 4.500H18a2 2 0 0 1 2 2V16" />

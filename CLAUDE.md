@@ -30,7 +30,7 @@ Keep this list true.
 - No AI, API key, account, backend or analytics. Everything is static and must work with the network off.
 - The learner uses an Android phone and a Mac laptop. Exact models are in `SPEC.md`.
 - The repo and site are public. Keep names, the university and anything personal out of code, content and commit messages. `reference/` and `SPEC.md` are gitignored for that reason, so never force-add them. Commits use the noreply address in this repo's git config.
-- British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised).
+- British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised). The owner wants only "Practice" on screen, so reword a sentence that needs the verb "practise".
 - Card ids are permanent, because saved progress is keyed on them. Reword a card freely, but never change or reuse its id.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.
 - The 386 checked cards are enough before the course. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic. New cases matter more, because clinical reasoning matters most.

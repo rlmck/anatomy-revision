@@ -12,9 +12,9 @@ const box = (page: Page) =>
     return { down: app.scrollHeight - app.clientHeight, across: app.scrollWidth - app.clientWidth, page: [doc.scrollHeight - innerHeight, doc.scrollWidth - innerWidth], nav: document.querySelector("nav")?.getBoundingClientRect().y ?? null };
   });
 
-const ROUTES = ["", "practise", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "games", "progress", "about"];
+const ROUTES = ["", "practice", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "games", "progress", "about"];
 /** With this much of the screen left once Android has drawn its own bars, these have to fit. */
-const FIT = ["", "practise", "viva", "atlas"];
+const FIT = ["", "practice", "viva", "atlas"];
 
 test("the page never scrolls, the bars stay still, and short screens don't scroll at all", async ({ page, hasTouch }) => {
   if (hasTouch) await page.setViewportSize({ width: 412, height: 842 });
@@ -128,4 +128,10 @@ test("About counts what's in the app, and each count leads there", async ({ page
     await expect(page.getByRole("link", { name, exact: true }).first()).toHaveAttribute("href", new RegExp(href));
   await page.getByRole("button", { name: "Move it to another device" }).click();
   await expect(page.getByRole("heading", { name: "Move your progress" })).toBeVisible();
+});
+
+test("an old link to Practice, spelled with an s, still opens it", async ({ page }) => {
+  await open(page);
+  await page.goto("./#/practise");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
 });

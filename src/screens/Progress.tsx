@@ -121,7 +121,7 @@ export function Progress({ app }: { app: App }) {
               {weak.length > 0 && (
                 <div class="pair">
                   <button type="button" class="btn" onClick={practise("cards")}>
-                    Practise weak spots<kbd>W</kbd>
+                    Go over weak spots<kbd>W</kbd>
                   </button>
                   <button type="button" class="btn quiet" onClick={practise("quiz")}>
                     Quiz me on them<kbd>Q</kbd>
@@ -171,7 +171,7 @@ function Flagged({ app }: { app: App }) {
               Copy as a list
             </button>
             <button type="button" class="btn quiet" onClick={() => app.practiseFrom({ ...EVERYTHING, pool: "flagged" }, "cards")}>
-              Practise these
+              Go over these
             </button>
           </div>
           <p role="status">{copied}</p>

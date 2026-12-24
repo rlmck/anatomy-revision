@@ -41,7 +41,7 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
   const inCase = step.kind === "case" ? setOf<Case>(step.set)!.steps.length : 0;
   const alone = s.steps.length === 1;
   const [n, all] = alone && inCase ? [Math.min(inCase, (step.at ?? 0) + 1), inCase] : [s.pos + 1, s.steps.length];
-  const stop = () => app.go(app.screen === "round" ? (HOME[step.kind as keyof typeof HOME] ?? "practise") : "today");
+  const stop = () => app.go(app.screen === "round" ? (HOME[step.kind as keyof typeof HOME] ?? "practice") : "today");
   const undo = app.canUndo ? () => app.takeBack() : undefined;
   useKeys({ Escape: stop, z: undo, f: step.id && step.kind !== "viva" ? () => app.toggleFlag(step.id) : undefined });
   return (

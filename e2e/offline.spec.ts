@@ -26,7 +26,7 @@ test("works with the network off after one visit", async ({ page, context }) => 
   await expect.poll(() => page.locator(".organs img").evaluateAll((l) => l.filter((i) => (i as HTMLImageElement).naturalWidth > 100).length)).toBe(3);
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save to a file" }).click()]);
   expect(file.suggestedFilename()).toMatch(/^anatomy-progress-\d{4}-\d\d-\d\d\.json$/);
-  await page.getByRole("link", { name: "Practise" }).click();
+  await page.getByRole("link", { name: "Practice" }).click();
   await page.keyboard.press("q");
   await answer(page, presser(page, "keyboard", false));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d+ of 12 right$/);

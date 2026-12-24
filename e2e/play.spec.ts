@@ -158,7 +158,7 @@ for (const how of ["touch", "keyboard"] as const)
         await expect(page.locator(".verdict")).toContainText(s.say);
         await page.keyboard.press("Escape");
         await expect(h1(page)).toHaveText("Patient cases");
-        await page.goto("./#/practise");
+        await page.goto("./#/practice");
         await page.getByRole("button", { name: "Carry on" }).click();
       }
       await press("next");

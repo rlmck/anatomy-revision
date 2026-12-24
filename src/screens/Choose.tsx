@@ -14,7 +14,7 @@ export function Cases({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("cases");
   const next = nextCase(app.records, app.played);
   const start = () => app.playCase(next);
-  useKeys({ Escape: () => app.go("practise"), Enter: start });
+  useKeys({ Escape: () => app.go("practice"), Enter: start });
   return (
     <Page app={app} name="choose cases">
       <main>
@@ -60,7 +60,7 @@ export function Cases({ app }: { app: App }) {
 
 export function Games({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("games");
-  useKeys({ Escape: () => app.go("practise"), ...Object.fromEntries(GAME_NAMES.map((g, i) => [String(i + 1), () => app.playGame(g)])) });
+  useKeys({ Escape: () => app.go("practice"), ...Object.fromEntries(GAME_NAMES.map((g, i) => [String(i + 1), () => app.playGame(g)])) });
   return (
     <Page app={app} name="choose games">
       <main>
@@ -120,7 +120,7 @@ export function QuizMe({ app }: { app: App }) {
   const [partner, setPartner] = usePartner();
   const deck = vivas.some((v) => v.deck === app.filter.deck) ? app.filter.deck : "";
   const start = () => app.playViva(deck, !partner);
-  useKeys({ Escape: () => app.go("practise"), Enter: start });
+  useKeys({ Escape: () => app.go("practice"), Enter: start });
   const choices: [string, string][] = [["", "Everything"], ...Object.entries(decks).filter(([d]) => vivas.some((v) => v.deck === d))];
   return (
     <Page app={app} name="choose quiz-me">

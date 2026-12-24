@@ -32,7 +32,7 @@ export function CaseSwitch({ app }: { app: App }) {
 
 export function Conditions({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("conditions");
-  useKeys({ Escape: () => app.go("practise") });
+  useKeys({ Escape: () => app.go("practice") });
   return (
     <Page app={app} name="choose conditions">
       <main>

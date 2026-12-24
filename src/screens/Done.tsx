@@ -39,14 +39,14 @@ function Missed({ app, session }: { app: App; session: Session }) {
   );
 }
 
-/** The end of a round started from Practise. */
+/** The end of a round started from Practice. */
 export function Results({ app }: { app: App }) {
   const s = app.practice!;
   const right = s.steps.filter((x) => x.right).length;
   const heading = useFocus<HTMLHeadingElement>("results");
   const more = s.viva || s.mix || app.chosen().length > 0;
   const again = () => app.again();
-  const back = () => app.go(s.viva ? "viva" : "practise");
+  const back = () => app.go(s.viva ? "viva" : "practice");
   useKeys({ Escape: back, m: more ? again : undefined, z: app.canUndo ? () => app.takeBack() : undefined });
   return (
     <Page app={app} name="finish">
@@ -62,7 +62,7 @@ export function Results({ app }: { app: App }) {
               Another round<kbd>M</kbd>
             </button>
             <button type="button" class="btn" onClick={back}>
-              {s.viva ? "Back to Quiz me" : "Back to Practise"}
+              {s.viva ? "Back to Quiz me" : "Back to Practice"}
               <kbd>Esc</kbd>
             </button>
           </div>

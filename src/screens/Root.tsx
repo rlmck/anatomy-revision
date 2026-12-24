@@ -4,7 +4,7 @@ import type { App, Screen } from "../app";
 import { conditionById } from "../conditions";
 import { cardById, topicById } from "../content";
 import { useApp, useKeys, useUpdate } from "../hooks";
-import { AtlasIcon, Book, PractiseIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
+import { AtlasIcon, Book, PracticeIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
 import { matchStatusBar } from "../theme";
 import { holdUpdates, refresh } from "../update";
 import { About } from "./About";
@@ -13,7 +13,7 @@ import { setOf } from "../play";
 import { Cases, Games, QuizMe } from "./Choose";
 import { ConditionPage, Conditions } from "./Conditions";
 import { Guide, Guides } from "./Guides";
-import { Practise } from "./Practise";
+import { Practice } from "./Practice";
 import { Progress } from "./Progress";
 import { Search } from "./Search";
 import { SessionScreen } from "./Session";
@@ -23,7 +23,7 @@ const TITLES: Record<Screen, string> = {
   today: "Today",
   session: "Today's session",
   done: "Session finished",
-  practise: "Practise",
+  practice: "Practice",
   round: "Practice round",
   results: "Round finished",
   progress: "Progress",
@@ -71,7 +71,7 @@ export function Root({ app }: { app: App }) {
       {app.screen === "today" && <Today app={app} />}
       {asking(app.screen) && app.current && <SessionScreen key={app.screen} app={app} step={app.current} />}
       {app.screen === "done" && <Done app={app} />}
-      {app.screen === "practise" && <Practise app={app} />}
+      {app.screen === "practice" && <Practice app={app} />}
       {app.screen === "results" && <Results app={app} />}
       {app.screen === "progress" && <Progress app={app} />}
       {app.screen === "about" && <About app={app} />}
@@ -108,7 +108,7 @@ const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
   ["guides", "Guides", Book, ["guide"]],
-  ["practise", "Practise", PractiseIcon, ["results", "cases", "conditions", "condition", "games", "viva"]],
+  ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva"]],
   ["progress", "Progress", ProgressIcon, []],
 ];
 

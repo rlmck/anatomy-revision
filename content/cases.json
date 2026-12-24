@@ -564,7 +564,7 @@
       {
         "h": "Why",
         "more": "Five weeks later the pain has gone, but Leila wobbles when standing on the right leg.",
-        "q": "Why would you practise balance?",
+        "q": "Why would you work on balance?",
         "options": [
           { "t": "It tightens the ligament back to its old length", "why": "Balance practice trains control. It doesn't shorten a ligament." },
           { "t": "It thickens the fibula, so it can carry more weight", "why": "The fibula carries little weight, and it wasn't the problem." },
@@ -1879,7 +1879,7 @@
           { "t": "\"Stop there. Now: one, two, three, step.\"", "ok": true, "why": "Stopping takes the pressure off. The count then gives Edwin a signal to move on." }
         ],
         "short": "Stop, then a cue",
-        "say": "A signal that helps someone step is called a cue. It can be a count, a beat, or something to step over, such as a line on the floor. What works varies from person to person, so try a few with Edwin and practise the best one.",
+        "say": "A signal that helps someone step is called a cue. It can be a count, a beat, or something to step over, such as a line on the floor. What works varies from person to person, so try a few with Edwin and keep working with the best one.",
         "card": "neuro:basal-ganglia",
         "from": ["neuro:basal-ganglia"],
         "src": ["https://www.parkinsons.org.uk/information/symptoms/motor/freezing", "https://www.bradfordhospitals.nhs.uk/wp-content/uploads/2024/02/Freezing-in-Parkinsons.pdf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726031/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9306676/"]
@@ -2924,12 +2924,12 @@
         "more": "Graham can stand without holding on for a few seconds, then starts to sway.",
         "q": "Where would you start?",
         "options": [
-          { "t": "Reaching while standing at a firm rail, with you close by", "ok": true, "why": "It practises balance itself, with something to grab and someone near." },
+          { "t": "Reaching while standing at a firm rail, with you close by", "ok": true, "why": "It works on balance itself, with something to grab and someone near." },
           { "t": "Leg presses on a machine, until the swaying has stopped", "why": "Graham's legs are already strong. Balance is what needs the practice." },
           { "t": "Standing in the middle of the gym with eyes closed", "why": "That's a big step up, with nothing to hold if Graham sways." }
         ],
         "short": "Balance practice, made safe",
-        "say": "Practise the real task, often, and make it harder only as Graham gets steadier. Ask the ward team first how much help Graham needs, and check the risk of falls.",
+        "say": "Work on the real task, often, and make it harder only as Graham gets steadier. Ask the ward team first how much help Graham needs, and check the risk of falls.",
         "card": "neuro:cerebellum",
         "from": ["neuro:cerebellum"],
         "src": ["https://www.strokeguideline.org/chapter/motor-recovery-and-physical-effects-of-stroke/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9648943/"]

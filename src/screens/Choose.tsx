@@ -1,15 +1,19 @@
+import type { ComponentChildren } from "preact";
 import type { App } from "../app";
 import { clock } from "../clock";
 import { decks } from "../content";
 import { useKeys } from "../hooks";
-import { Next, Tick } from "../icons";
+import { BlitzIcon, MatchIcon, Next, OrderIcon, SortIcon, Tick } from "../icons";
 import { Plate } from "../Plate";
-import { casesFor, GAME_NAMES, GAMES, gameKey, setsFor, VIVA, vivasFor } from "../play";
+import { casesFor, GAME_NAMES, type GameName, GAMES, gameKey, setsFor, VIVA, vivasFor } from "../play";
 import { deckOf } from "../practice";
 import { CaseSwitch } from "./Conditions";
 import { Page } from "./Root";
 import { Head, Nothing, Subjects, TopicLine } from "./Scope";
 import { useFacing, usePartner } from "./Viva";
+
+/** What each game does, drawn small. A new game needs one of these and a place in GAMES, and then it's in the list. */
+const DRAWN: Record<GameName, () => ComponentChildren> = { match: MatchIcon, blitz: BlitzIcon, sort: SortIcon, order: OrderIcon };
 
 /** The cases in the subject chosen. The next one to do is marked, so there's nothing to decide. */
 export function Cases({ app }: { app: App }) {
@@ -18,7 +22,7 @@ export function Cases({ app }: { app: App }) {
   // What's next comes first in its subject, and what's been done comes last.
   const place = (id: string) => (id === next ? 0 : app.played[id] ? 2 : 1);
   const start = () => app.playCase(next);
-  useKeys({ Escape: () => app.go("practice"), Enter: start });
+  useKeys({ Escape: () => app.toPractice(), Enter: start });
   return (
     <Page app={app} name="choose cases">
       <main>
@@ -65,7 +69,7 @@ export function Cases({ app }: { app: App }) {
 
 export function Games({ app }: { app: App }) {
   const games = GAME_NAMES.map((g) => [g, setsFor(app.filter, g)] as const);
-  useKeys({ Escape: () => app.go("practice"), ...Object.fromEntries(games.map(([g, sets], i) => [String(i + 1), sets.length ? () => app.playGame(g) : undefined])) });
+  useKeys({ Escape: () => app.toPractice(), ...Object.fromEntries(games.map(([g, sets], i) => [String(i + 1), sets.length ? () => app.playGame(g) : undefined])) });
   return (
     <Page app={app} name="choose games">
       <main>
@@ -77,9 +81,12 @@ export function Games({ app }: { app: App }) {
         </div>
         {games.every(([, sets]) => !sets.length) && <Nothing app={app}>There are no games about this yet.</Nothing>}
         <div class="game-list">
-          {games.map(([g, sets], i) => sets.length > 0 && (
+          {games.map(([g, sets], i) => {
+            const Drawn = DRAWN[g];
+            return sets.length > 0 && (
             <section key={g}>
               <header>
+                <Drawn />
                 <div>
                   <h2>{GAMES[g].name}</h2>
                   <p>{GAMES[g].how}</p>
@@ -105,7 +112,8 @@ export function Games({ app }: { app: App }) {
                 })}
               </ul>
             </section>
-          ))}
+            );
+          })}
         </div>
       </main>
     </Page>
@@ -128,7 +136,7 @@ export function QuizMe({ app }: { app: App }) {
   const [partner, setPartner] = usePartner();
   const n = Math.min(VIVA, vivasFor(app.filter).length);
   const start = () => app.playViva(!partner);
-  useKeys({ Escape: () => app.go("practice"), Enter: n ? start : undefined });
+  useKeys({ Escape: () => app.toPractice(), Enter: n ? start : undefined });
   return (
     <Page app={app} name="choose quiz-me">
       <main>

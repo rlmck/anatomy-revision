@@ -47,7 +47,7 @@ export function Results({ app }: { app: App }) {
   const heading = useFocus<HTMLHeadingElement>("results");
   const more = s.viva || s.mix || app.chosen().length > 0;
   const again = () => app.again();
-  const back = () => app.go(s.viva ? "viva" : "practice");
+  const back = () => (s.viva ? app.go("viva") : app.toPractice());
   useKeys({ Escape: back, m: more ? again : undefined, z: app.canUndo ? () => app.takeBack() : undefined });
   return (
     <Page app={app} name="finish">

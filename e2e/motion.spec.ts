@@ -21,12 +21,12 @@ test("quick fingers never lose a tap or a key while something is moving", async 
   await open(page);
   await page.getByRole("link", { name: "Practice" }).click();
   // Straight away, while the screen is still arriving.
-  const deck = page.getByRole("radio", { name: "Neuro" });
-  await deck.waitFor({ state: "attached" });
+  const deck = page.locator(".quarters a", { hasText: "Neuro" });
+  await deck.waitFor();
   const box = (await deck.boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await (hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
-  await expect(deck).toBeChecked();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Neuro");
   await page.keyboard.press("c");
   for (let i = 0; i < 5; i++) {
     await page.keyboard.press("Space");

@@ -32,7 +32,7 @@ export function CaseSwitch({ app }: { app: App }) {
 }
 
 export function Conditions({ app }: { app: App }) {
-  useKeys({ Escape: () => app.go("practice") });
+  useKeys({ Escape: () => app.toPractice() });
   return (
     <Page app={app} name="choose conditions">
       <main>

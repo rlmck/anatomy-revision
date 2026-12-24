@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -161,13 +161,14 @@ for (const theme of ["light", "dark"] as const)
       await shot("23-progress-move");
       await go("Practice");
       await shot("24-practice");
-      await page.getByRole("radio", { name: "Cardiorespiratory" }).check({ force: true });
-      const list = page.getByRole("button", { name: "Choose topics" });
-      const phone = !!(await list.count());
-      if (phone) await list.click();
+      await subject(page, "A bit of everything");
+      await shot("24-practice-everything");
+      await subject(page, "Cardiorespiratory");
+      await shot("24-practice-subject");
+      await page.getByRole("button", { name: "Choose cards" }).click();
       await page.getByRole("checkbox").first().check({ force: true });
       await shot("25-practice-topics");
-      if (phone) await page.getByRole("button", { name: /^Use / }).click();
+      await page.getByRole("button", { name: /^Use / }).click();
       await shot("25-practice-one-topic");
       await page.keyboard.press("c");
       await shot("26-round-flashcard");
@@ -189,9 +190,8 @@ for (const theme of ["light", "dark"] as const)
       await open(page);
       await page.getByRole("link", { name: "Progress" }).click();
       await shot("30-progress-empty");
-      for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"]) {
-        await page.getByRole("link", { name: "Practice" }).click();
-        await page.getByRole("radio", { name: deck }).check({ force: true });
+      for (const deck of ["Foundations", "Musculoskeletal", "Neuro", "Cardiorespiratory"] as const) {
+        await subject(page, deck);
         await page.keyboard.press("q");
         await shot(`31-${deck.toLowerCase()}-question`);
         await page.keyboard.press("1");

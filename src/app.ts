@@ -3,12 +3,12 @@ import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
 import { conditionById, type Tab } from "./conditions";
 import { DAY, dayKey, HOUR } from "./dates";
-import { buildRound, EVERYTHING, type Filter, matching, type Round, type RoundMode } from "./practice";
+import { buildRound, EVERYTHING, type Filter, inScope, matching, type Round, type RoundMode } from "./practice";
 import { names, targetOf } from "./label";
 import { choosePairs, MIX, type MixedMap, mixedUp, mixSteps, mixWorks } from "./mixups";
 import { type Level, levelOf } from "./progress";
 import { partKey, type Whole, wholeApp } from "./whole";
-import { type Case, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setOf, type Viva, vivas } from "./play";
+import { type Case, casesFor, dealViva, type GameName, type GameSet, GAMES, gameKey, nextCase, nextGame, type PlayedMap, setFits, setOf, vivasFor } from "./play";
 import { isLearnt, quizFirst, quizRight, type Rec, review, slip } from "./schedule";
 import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, labelSlots, type Mark, type Mode, type Score, type Session, type Step } from "./session";
 import type { Change, Store } from "./store";
@@ -434,7 +434,8 @@ export class App {
   }
 
   playMix() {
-    const steps = mixSteps(choosePairs(this.records, this.mixed, this.now(), Math.random, MIX), Math.random);
+    const steps = mixSteps(choosePairs(this.records, this.mixed, this.now(), Math.random, MIX, (c) => inScope(this.filter, c)), Math.random);
+    if (!steps.length) return;
     this.undo = null;
     this.practice = { day: this.today, more: false, mode: "mixed", mix: true, about: "Mix-ups", filter: this.filter, steps, pos: 0, finished: false };
     this.save({ practice: this.practice });
@@ -539,25 +540,43 @@ export class App {
     this.afterMove();
   }
 
+  /** True when a game was started from Practice itself, so that leaving it goes back there and not to the list of games. */
+  private fromPractice = false;
+  /** Where leaving a round leads. */
+  get home(): Screen {
+    const kind = this.current?.kind;
+    if (kind === "game") return this.fromPractice ? "practice" : "games";
+    return kind === "case" ? "cases" : kind === "viva" ? "viva" : "practice";
+  }
+
   private practiseStep(step: Partial<Step>, about: string) {
+    if (this.screen !== "round") this.fromPractice = this.screen === "practice";
     this.undo = null;
     this.drawn++;
     this.practice = { day: this.today, more: false, mode: "mixed", about, filter: this.filter, steps: [{ kind: "case", id: "", side: "term", ...step }], pos: 0, finished: false };
     this.save({ practice: this.practice });
     this.go("round", { replace: this.screen === "round" });
   }
-  playCase(set = nextCase(this.records, this.played, this.current?.set)) {
+  /** Another case comes from the subject chosen on Practice, if it has any. */
+  playCase(set = this.caseNext(this.current?.set)) {
     this.practiseStep({ kind: "case", set }, setOf<Case>(set)!.title);
   }
-  playGame(game: GameName, set = nextGame(this.records, this.played, Math.random, game, this.screen === "round" ? this.current?.set : undefined).set) {
+  caseNext(not?: string) {
+    const some = casesFor(this.filter);
+    return nextCase(this.records, this.played, not, some.length ? some : undefined);
+  }
+  playGame(game: GameName, set = this.gameNext(game)) {
     this.practiseStep({ kind: "game", game, set }, `${GAMES[game].name}: ${setOf<GameSet>(set)!.name}`);
   }
-  /** Spoken questions, on one subject or on everything, asked by someone else or answered alone. */
-  playViva(deck = this.filter.deck, solo = !!this.practice?.solo) {
-    const list: readonly Viva[] = vivas.filter((v) => !deck || v.deck === deck);
+  private gameNext(game: GameName) {
+    const some = GAMES[game].sets.some((s) => setFits(this.filter, s));
+    return nextGame(this.records, this.played, Math.random, game, this.screen === "round" ? this.current?.set : undefined, some ? (s) => setFits(this.filter, s) : undefined).set;
+  }
+  /** Spoken questions, on what's chosen on Practice, asked by someone else or answered alone. */
+  playViva(solo = !!this.practice?.solo) {
+    const list = vivasFor(this.filter);
     const steps = dealViva(list, this.records, this.today, Math.random).map((v): Step => ({ kind: "viva", id: v.card, set: v.id, side: "term" }));
-    this.filter = { ...EVERYTHING, deck };
-    this.practice = { day: this.today, more: false, mode: "mixed", viva: true, solo, about: `Quiz me: ${decks[deck] ?? "Everything"}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
+    this.practice = { day: this.today, more: false, mode: "mixed", viva: true, solo, about: `Quiz me: ${describe({ ...this.filter, pool: "all" })}`, filter: this.filter, steps, pos: 0, finished: !steps.length };
     if (!steps.length) return;
     this.undo = null;
     this.save({ practice: this.practice });
@@ -567,10 +586,11 @@ export class App {
   next() {
     const step = this.current;
     if (!step?.picked) return;
+    const home = this.home;
     // A game or a case on its own already ended with what was missed, so it goes back to where it was chosen.
     if (this.screen === "round" && (step.kind === "game" || step.kind === "case")) {
       this.save(this.put(this.advance(this.run!)));
-      return this.go(step.kind === "game" ? "games" : "cases", { replace: true });
+      return this.go(home, { replace: true });
     }
     this.save(this.put(this.advance(this.run!)));
     this.afterMove();
@@ -708,7 +728,7 @@ export function describe(f: Filter): string {
   // One topic goes by its own name, which says more than the part of the body it's in.
   const region = names.length > 1 && PLACES.find((r) => r.topics.length === names.length && r.topics.every((t) => f.topics.includes(t)));
   const where = region ? region.name : names.length > 2 ? `${names.length} topics` : names.length ? names.join(" and ") : (decks[f.deck] ?? "");
-  const what = { all: "", weak: "Weak spots", flagged: "Flagged cards" }[f.pool];
+  const what = { all: "", new: "New cards", weak: "Weak spots", flagged: "Flagged cards" }[f.pool];
   return what && where ? `${what}: ${where}` : what || where || "Everything";
 }
 

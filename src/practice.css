@@ -1,0 +1,163 @@
+/* Practice: what it's about, then every way to do it. */
+.practice main { display: flex; flex-direction: column; padding: 0 var(--side) calc(67px + env(safe-area-inset-bottom)); }
+.practice h1 { margin-top: 2px; font-size: 34px; }
+.practice h2 { font-size: 23px; }
+
+/* ---------- subjects and topics ---------- */
+.subjects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.subjects label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+.subjects input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.subjects .pic { width: 56px; height: 56px; border-radius: 50%; background: var(--tint, var(--sheet)); object-fit: cover; transition: box-shadow 0.15s; }
+.subjects .pic.whole { object-fit: contain; padding: 5px 0; }
+.subjects span { color: var(--soft); font-size: 13px; line-height: 1.12; text-align: center; hyphens: manual; }
+.subjects label:not([data-deck]) { --accent: var(--ink); }
+.subjects :checked ~ .pic { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--accent); }
+.subjects :checked ~ span { color: var(--accent); font-weight: 700; }
+.subjects :focus-visible ~ .pic { outline: 3px solid var(--focus); outline-offset: 8px; border-radius: 50%; }
+
+.topic-line { display: flex; margin-top: 10px; border-radius: 23px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.topic-line > :is(button, p) { display: flex; align-items: center; min-height: 46px; padding: 0; border: 0; border-radius: 23px; background: none; }
+.topic-line > :first-child { flex: 1; min-width: 0; gap: 4px; padding: 4px 12px 4px 18px; text-align: left; line-height: 1.2; }
+.topic-line > * > span { flex: 1; }
+.topic-line b { color: var(--accent); }
+.topic-line .ico { width: 16px; height: 16px; color: var(--accent); }
+.topic-line.some { background: var(--tint, var(--sheet)); }
+.topic-line.some > * > span { font-weight: 600; }
+.topic-line > .clear { justify-content: center; width: 46px; }
+.topic-line > .clear .ico { color: var(--ink); }
+
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.picks legend { margin-bottom: 9px; font: 500 21px/1.2 var(--serif); }
+.picks label { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 66px; padding: 7px 8px 7px 7px; border: 2px solid transparent; border-radius: 16px; background: var(--tile, var(--paper)); line-height: 1.16; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+.picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picks .pic { width: 50px; height: 50px; border-radius: 11px; background: var(--tint); object-fit: cover; }
+.picks em { display: block; margin-top: 3px; color: var(--soft); font-size: 14px; font-style: normal; font-weight: 400; }
+.picks i { position: absolute; left: 30px; bottom: 5px; display: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--btn); color: var(--on-btn); box-shadow: 0 0 0 2px var(--tint); }
+.picks i .ico { width: 14px; height: 14px; }
+.picks label:has(:checked) { border-color: var(--accent); background: var(--tint); }
+.picks :checked ~ i { display: grid; }
+.picks :checked ~ span em { color: var(--ink); }
+.picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.picker { position: fixed; inset: auto 0 0; flex-direction: column; width: 100%; max-width: none; height: calc(100dvh - 40px - env(safe-area-inset-top)); max-height: none; margin: 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--sheet); color: var(--ink); overflow: hidden; }
+.picker[open] { display: flex; animation: come 0.25s ease-out; }
+.picker::backdrop { background: rgb(12 22 28 / 0.42); }
+.picker header { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--side) 10px; }
+.picker h2 { font-size: 27px; }
+.picker h2:focus { outline: none; }
+.picker .round { box-shadow: none; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.picker .body { flex: 1; min-height: 0; padding: 4px var(--side) 20px; overflow-y: auto; overscroll-behavior: contain; }
+.picker .picks + .picks { margin-top: 26px; }
+.picker footer { display: grid; grid-template-columns: 1fr 1.7fr; gap: 10px; padding: 10px var(--side) calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+.picker footer .btn { padding: 0 10px; }
+
+/* ---------- what to do ---------- */
+.resume { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; padding: 0 18px; border-radius: 18px; background: var(--sheet); line-height: 1.25; }
+.with-cards { margin-top: 12px; padding: 12px 14px 10px; border-radius: 24px; background: var(--sheet); }
+.with-cards h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.which-cards { grid-template-columns: 0.8fr 0.9fr 1.35fr 1.05fr; margin-top: 0; }
+.which-cards span { padding: 4px 2px; font-size: 15px; line-height: 1.12; text-align: center; }
+.which-cards em { display: block; color: var(--soft); font-size: 14px; font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; }
+.which-cards.modes :checked + span { background: var(--lifted, var(--paper)); }
+.which-cards :checked + span em { color: inherit; }
+.rounds { display: grid; grid-template-columns: 1.2fr 0.85fr 1fr; gap: 8px; margin-top: 10px; }
+.rounds .btn { min-height: 54px; padding: 0 4px; font-size: 17px; }
+.with-cards p { margin-top: 7px; color: var(--soft); font-size: 15px; line-height: 1.3; text-align: center; }
+
+.think { display: grid; grid-template-columns: 1.08fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.think button { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 20px; background: var(--sheet); text-align: left; }
+.think b { font: 500 20px/1.1 var(--serif); }
+.think span { color: var(--soft); font-size: 14.5px; line-height: 1.2; }
+.think .to-cases { position: relative; grid-row: 1 / 3; justify-content: flex-end; padding: 0 0 11px; overflow: hidden; }
+.think .to-cases .pic { width: 100%; height: calc(100px - var(--give, 0px)); margin-bottom: 6px; background: var(--tint, color-mix(in srgb, var(--btn) 14%, var(--sheet))); object-fit: cover; object-position: 50% 30%; }
+.think .to-cases > :is(b, span) { padding: 0 14px; }
+.think button:disabled, .game-row button:disabled { background: none; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--soft); cursor: default; }
+
+.to-games header { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.to-games .text { display: flex; align-items: center; gap: 2px; font-size: 15.5px; text-decoration: none; }
+.to-games .text .ico { width: 15px; height: 15px; }
+/* As many as there are games: five still fit across a phone, and more start a second row. */
+.game-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 8px; }
+.game-row button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 82px; padding: 8px 2px; border: 0; border-radius: 18px; background: var(--sheet); }
+.game-row .ico { width: 26px; height: 26px; margin-bottom: 3px; color: var(--accent); }
+.game-row :disabled .ico { color: inherit; }
+.game-row b { font: 500 17px/1.1 var(--serif); }
+.game-row span { color: var(--soft); font-size: 14px; line-height: 1.1; }
+:is(.think, .game-row) button:active:not(:disabled) { transform: scale(0.98); }
+
+/* ---------- pages reached from here ---------- */
+.head { display: flex; align-items: center; gap: 12px; }
+.head .round { flex: none; margin-left: -4px; box-shadow: none; }
+.nothing { max-width: 420px; margin-top: 26px; }
+.nothing .btn { margin-top: 12px; }
+.choose .subjects, .scope { max-width: 520px; }
+.choose .subjects { margin-top: 14px; }
+
+@media (max-width: 385px) {
+  .subjects span { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .picks, .think { grid-template-columns: minmax(0, 1fr); }
+  .think { grid-template-rows: none; }
+  .think .to-cases { grid-row: auto; }
+  .rounds { grid-template-columns: minmax(0, 1fr); }
+  .which-cards { grid-template-columns: 1fr 1fr; }
+  .subjects span { font-size: 11px; }
+}
+@media (max-height: 560px) {
+  .practice main { padding-bottom: 20px; }
+}
+
+@media (min-width: 900px) {
+  .practice main { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 56px; max-width: 1360px; min-height: calc(100dvh - 64px); padding: 8px 48px 28px; }
+  .practice h1 { grid-column: 1; font-size: 46px; }
+  .about-what { display: flex; flex-direction: column; grid-column: 1; }
+  .do { grid-column: 2; grid-row: 1 / 4; align-self: start; padding-top: 12px; }
+  .subjects { margin-top: 14px; }
+  .subjects .pic { width: 66px; height: 66px; }
+  .subjects span { font-size: 14px; }
+  .subjects label:hover span { color: var(--accent); }
+  /* Takes whatever height is left, and only it scrolls. */
+  .topic-list { position: relative; flex: 1; min-height: 240px; margin: 12px -6px 0; --tile: var(--sheet); }
+  .topic-list > div { position: absolute; inset: 0; padding: 3px 6px; overflow-y: auto; overscroll-behavior: contain; }
+  .topic-list .picks + .picks { margin-top: 22px; }
+  .picks label:hover { border-color: var(--edge); }
+  .picks label:has(:checked):hover { border-color: var(--accent); }
+  .picker { inset: 0; width: min(900px, 100vw - 80px); height: min(700px, 100vh - 80px); margin: auto; border-radius: 26px; }
+  .picker .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .picker footer { grid-template-columns: 180px 260px; justify-content: end; }
+
+  .resume { margin: 0 0 14px; }
+  .with-cards { margin-top: 0; padding: 18px 20px 14px; }
+  .which-cards em { display: inline; margin-left: 3px; }
+  .which-cards span { display: flex; align-items: center; justify-content: center; }
+  .rounds { gap: 12px; margin-top: 14px; }
+  .think { grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px; }
+  .think button { min-height: 104px; padding: 14px 20px; }
+  .think b { display: flex; align-items: center; justify-content: space-between; font-size: 24px; }
+  .think span { font-size: 16px; }
+  .think .to-cases { padding-bottom: 14px; }
+  .think .to-cases .pic { height: calc(196px - var(--give, 0px)); }
+  .think .to-cases > :is(b, span) { padding: 0 20px; }
+  .to-games header { margin: 14px 0 6px; }
+  .to-games .text { gap: 6px; }
+  .game-row { gap: 14px; }
+  .game-row button { min-height: 112px; }
+  .game-row .ico { width: 32px; height: 32px; }
+  .game-row b { font-size: 20px; }
+  .game-row span { font-size: 15px; }
+  .game-row kbd { position: absolute; right: 12px; top: 11px; }
+  :is(.think, .game-row) button:hover:not(:disabled) b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+
+/* A small window: one column of topics, so what there is to do keeps its room. */
+@media (min-width: 900px) and (max-width: 1140px) {
+  .practice main { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 0 32px; padding-inline: 32px; }
+  .subjects span { font-size: 13px; }
+  .subjects .pic { width: 56px; height: 56px; }
+  .topic-list .picks { grid-template-columns: minmax(0, 1fr); }
+  .which-cards em { display: block; margin: 0; }
+  .which-cards span { flex-direction: column; }
+  .think b { font-size: 21px; }
+  .think button { padding: 12px 16px; }
+}

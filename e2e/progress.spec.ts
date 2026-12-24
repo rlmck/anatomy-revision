@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, test } from "./helpers";
+import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, pickTopic, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, test } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const go = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).click();
@@ -131,14 +131,21 @@ for (const how of ["touch", "keyboard"] as const)
     if (how === "touch") {
       const tap = async (l: ReturnType<Page["locator"]>) => (hasTouch ? l.tap({ force: true }) : l.click({ force: true }));
       await tap(page.getByRole("radio", { name: "Cardiorespiratory" }));
-      await tap(topic);
+      await pickTopic(page, /^Heart structure/);
       await tap(page.getByRole("button", { name: "Flashcards" }));
     } else {
       await page.getByRole("radio", { name: "Everything" }).focus();
       for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+      const list = page.getByRole("button", { name: "Choose topics" });
+      const phone = !!(await list.count());
+      if (phone) {
+        await list.focus();
+        await page.keyboard.press("Enter");
+      }
       await topic.focus();
       await page.keyboard.press("Space");
       await expect(topic).toBeChecked();
+      if (phone) await page.keyboard.press("Escape");
       await page.keyboard.press("c");
     }
     const heart = cards.filter((c) => c.topic === "heart");
@@ -243,7 +250,7 @@ test("the topic isn't shown when the word is what's being asked for", async ({ p
   await open(page);
   await go(page, "Practice");
   await page.getByRole("radio", { name: "Musculoskeletal" }).check({ force: true });
-  await page.getByRole("checkbox", { name: /^Knee/ }).check();
+  await pickTopic(page, /^Knee/);
   await page.keyboard.press("c");
   let asked = 0;
   while (await page.locator(".ask").count()) {

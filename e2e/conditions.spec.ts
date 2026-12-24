@@ -65,7 +65,7 @@ test("a condition never gives away a case that hasn't been done", async ({ page,
   }
   // Once it's been worked out, each leads to the other.
   await page.goto("./#/cases");
-  await page.locator(".case-list button", { hasText: it.title }).click();
+  await tap(page.locator(".case-list button", { hasText: it.title }), hasTouch);
   const press = presser(page, "keyboard", false);
   for (let n = 0; n < it.steps.length; n++) {
     await expect(page.locator(".case:not(.answered)")).toBeVisible();

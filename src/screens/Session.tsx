@@ -31,16 +31,13 @@ function Asked({ app, step }: { app: App; step: Step }) {
   return isQuiz(step) ? <Quiz app={app} card={card} step={step} /> : <Flashcard app={app} card={card} step={step} />;
 }
 
-/** Where to go when a round is stopped: back to where it was started. */
-const HOME = { case: "cases", game: "games", viva: "viva" } as const;
-
 export function SessionScreen({ app, step }: { app: App; step: Step }) {
   const s = app.run!;
   // A case on its own is a round of one, so what's counted is its steps.
   const inCase = step.kind === "case" ? setOf<Case>(step.set)!.steps.length : 0;
   const alone = s.steps.length === 1;
   const [n, all] = alone && inCase ? [Math.min(inCase, (step.at ?? 0) + 1), inCase] : [s.pos + 1, s.steps.length];
-  const stop = () => app.go(app.screen === "round" ? (HOME[step.kind as keyof typeof HOME] ?? "practice") : "today");
+  const stop = () => app.go(app.screen === "round" ? app.home : "today");
   const undo = app.canUndo ? () => app.takeBack() : undefined;
   useKeys({ Escape: stop, z: undo, f: step.id && step.kind !== "viva" ? () => app.toggleFlag(step.id) : undefined });
   return (

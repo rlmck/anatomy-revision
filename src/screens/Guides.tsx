@@ -1,4 +1,4 @@
-import { useEffect, useState } from "preact/hooks";
+import { useLayoutEffect, useState } from "preact/hooks";
 import type { App } from "../app";
 import { PLACES } from "../atlas/anatomy";
 import { type Card, cardById, cards, decks, type Topic, topics } from "../content";
@@ -114,7 +114,8 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
   const quizRound = () => app.practiseFrom(filter, "quiz");
   const labelRound = () => app.practiseFrom(filter, "label");
   useKeys(open ? {} : { Escape: () => app.go("guides"), c: cardsRound, q: quizRound, l: label ? labelRound : undefined });
-  useEffect(() => {
+  // Straight away, or it could reopen a card shut in the moment before it ran.
+  useLayoutEffect(() => {
     setOpen(asked?.topic === topic.id ? asked : null);
   }, [app.args]); // a new list every time the address changes, so asking for the same card again opens it again
 

@@ -1,5 +1,5 @@
 import json from "../content/mixups.json";
-import { cardById } from "./content";
+import { type Card, cardById } from "./content";
 import { DAY } from "./dates";
 import { guides } from "./guides";
 import { hidden } from "./quiz";
@@ -55,8 +55,12 @@ export const mixedUp = (mixed: MixedMap, a: string, b: string, now: number): Mix
 
 export const MIX = 4;
 /** Chooses the pairs: what has really been mixed up, then what's been met and is fading. No card is in two of them. */
-export function choosePairs(recs: Records, mixed: MixedMap, now: number, random: () => number, most = MIX): string[] {
+export function choosePairs(recs: Records, mixed: MixedMap, now: number, random: () => number, most = MIX, fits: (c: Card) => boolean = () => true): string[] {
   const keys = new Set([...written.keys(), ...Object.keys(mixed).filter((k) => mixed[k]!.n > 0 && facing(k) && fair(k).length)]);
+  const about = (key: string) => {
+    const { a, b } = facing(key)!;
+    return fits(a) || fits(b);
+  };
   const score = (key: string) => {
     const { a, b } = facing(key)!;
     const met = [a, b].flatMap((c) => recs.get(c.id) ?? []);
@@ -68,6 +72,7 @@ export function choosePairs(recs: Records, mixed: MixedMap, now: number, random:
   };
   const used = new Set<string>();
   return [...keys]
+    .filter(about)
     .map((k) => [score(k), k] as const)
     .sort((x, y) => y[0] - x[0])
     .map(([, k]) => k)

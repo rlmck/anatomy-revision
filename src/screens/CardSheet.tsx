@@ -45,6 +45,8 @@ export function CardSheet({ app, card, list, open, close }: { app: App; card: Ca
         e.preventDefault();
         close();
       }}
+      // Chrome shuts it without asking if Escape or Back comes twice with no tap in between.
+      onClose={(e) => e.currentTarget.isConnected && close()}
       onClick={(e) => e.target === e.currentTarget && close()}
       onKeyDown={(e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;

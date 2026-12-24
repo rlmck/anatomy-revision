@@ -129,7 +129,7 @@ function EndButtons({ app, step }: { app: App; step: Step }) {
         </button>
       )}
       <button type="button" class={`btn ${alone ? "quiet" : ""}`} disabled={!ready} onClick={next}>
-        {alone ? "Back to games" : app.run!.pos + 1 === app.run!.steps.length ? "Finish" : "Next"}
+        {alone ? (app.home === "practice" ? "Back to Practice" : "Back to games") : app.run!.pos + 1 === app.run!.steps.length ? "Finish" : "Next"}
         <kbd>Enter</kbd>
       </button>
     </footer>

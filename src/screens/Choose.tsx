@@ -1,36 +1,41 @@
 import type { App } from "../app";
 import { clock } from "../clock";
 import { decks } from "../content";
-import { useFocus, useKeys } from "../hooks";
+import { useKeys } from "../hooks";
 import { Next, Tick } from "../icons";
 import { Plate } from "../Plate";
-import { cases, GAME_NAMES, GAMES, gameKey, nextCase, VIVA, vivas } from "../play";
+import { casesFor, GAME_NAMES, GAMES, gameKey, setsFor, VIVA, vivasFor } from "../play";
+import { deckOf } from "../practice";
 import { CaseSwitch } from "./Conditions";
 import { Page } from "./Root";
+import { Head, Nothing, Subjects, TopicLine } from "./Scope";
 import { useFacing, usePartner } from "./Viva";
 
-/** Every case, by subject. The next one to do is marked, so there's nothing to decide. */
+/** The cases in the subject chosen. The next one to do is marked, so there's nothing to decide. */
 export function Cases({ app }: { app: App }) {
-  const heading = useFocus<HTMLHeadingElement>("cases");
-  const next = nextCase(app.records, app.played);
+  const next = app.caseNext();
+  const some = casesFor(app.filter);
+  // What's next comes first in its subject, and what's been done comes last.
+  const place = (id: string) => (id === next ? 0 : app.played[id] ? 2 : 1);
   const start = () => app.playCase(next);
   useKeys({ Escape: () => app.go("practice"), Enter: start });
   return (
     <Page app={app} name="choose cases">
       <main>
-        <h1 ref={heading} tabIndex={-1}>
-          Patient cases
-        </h1>
+        <Head app={app} name="Patient cases" screen="cases" />
         <CaseSwitch app={app} />
         <p class="lede">A short story, then four or five decisions: which structure, which nerve, what you'd find, and why.</p>
+        <Subjects app={app} />
+        {!some.length && <Nothing app={app}>There are no cases in {decks[deckOf(app.filter)]} yet.</Nothing>}
         {Object.entries(decks)
-          .filter(([deck]) => cases.some((c) => c.deck === deck))
+          .filter(([deck]) => some.some((c) => c.deck === deck))
           .map(([deck, name]) => (
             <section key={deck} data-deck={deck}>
               <h2>{name}</h2>
               <ul class="case-list">
-                {cases
+                {some
                   .filter((c) => c.deck === deck)
+                  .sort((a, b) => place(a.id) - place(b.id))
                   .map((c) => (
                     <li key={c.id}>
                       <button type="button" onClick={() => app.playCase(c.id)}>
@@ -59,17 +64,20 @@ export function Cases({ app }: { app: App }) {
 }
 
 export function Games({ app }: { app: App }) {
-  const heading = useFocus<HTMLHeadingElement>("games");
-  useKeys({ Escape: () => app.go("practice"), ...Object.fromEntries(GAME_NAMES.map((g, i) => [String(i + 1), () => app.playGame(g)])) });
+  const games = GAME_NAMES.map((g) => [g, setsFor(app.filter, g)] as const);
+  useKeys({ Escape: () => app.go("practice"), ...Object.fromEntries(games.map(([g, sets], i) => [String(i + 1), sets.length ? () => app.playGame(g) : undefined])) });
   return (
     <Page app={app} name="choose games">
       <main>
-        <h1 ref={heading} tabIndex={-1}>
-          Games
-        </h1>
+        <Head app={app} name="Games" screen="games" />
         <p class="lede">About a minute each. Play picks a set for you, or choose one.</p>
+        <div class="scope">
+          <Subjects app={app} />
+          <TopicLine app={app} />
+        </div>
+        {games.every(([, sets]) => !sets.length) && <Nothing app={app}>There are no games about this yet.</Nothing>}
         <div class="game-list">
-          {GAME_NAMES.filter((g) => GAMES[g].sets.length).map((g, i) => (
+          {games.map(([g, sets], i) => sets.length > 0 && (
             <section key={g}>
               <header>
                 <div>
@@ -82,7 +90,7 @@ export function Games({ app }: { app: App }) {
                 </button>
               </header>
               <ul>
-                {GAMES[g].sets.map((s) => {
+                {sets.map((s) => {
                   const played = app.played[gameKey(g, s.id)];
                   const best = g === "match" || g === "blitz" ? played?.best : undefined;
                   return (
@@ -116,20 +124,16 @@ const ALONE = [
 ];
 
 export function QuizMe({ app }: { app: App }) {
-  const heading = useFocus<HTMLHeadingElement>("quizme");
   const [facing, setFacing] = useFacing();
   const [partner, setPartner] = usePartner();
-  const deck = vivas.some((v) => v.deck === app.filter.deck) ? app.filter.deck : "";
-  const start = () => app.playViva(deck, !partner);
-  useKeys({ Escape: () => app.go("practice"), Enter: start });
-  const choices: [string, string][] = [["", "Everything"], ...Object.entries(decks).filter(([d]) => vivas.some((v) => v.deck === d))];
+  const n = Math.min(VIVA, vivasFor(app.filter).length);
+  const start = () => app.playViva(!partner);
+  useKeys({ Escape: () => app.go("practice"), Enter: n ? start : undefined });
   return (
     <Page app={app} name="choose quiz-me">
       <main>
         <div class="how">
-          <h1 ref={heading} tabIndex={-1}>
-            Quiz me
-          </h1>
+          <Head app={app} name="Quiz me" screen="viva" />
           <p class="lede">{partner ? "Practice for a viva, for two people and one screen." : "Practice for a viva. Answer out loud, as if someone had asked you. Nothing is recorded."}</p>
           <ol>
             {(partner ? TOGETHER : ALONE).map(([b, rest]) => (
@@ -140,15 +144,8 @@ export function QuizMe({ app }: { app: App }) {
           </ol>
         </div>
         <div class="set-up">
-          <fieldset class="decks">
-            <legend>Subject</legend>
-            {choices.map(([id, name]) => (
-              <label key={id} data-deck={id || undefined}>
-                <input type="radio" name="deck" checked={deck === id} onChange={() => app.setFilter({ deck: id, topics: [] })} />
-                <span>{name}</span>
-              </label>
-            ))}
-          </fieldset>
+          <Subjects app={app} />
+          <TopicLine app={app} />
           <fieldset class="pools who">
             <legend>Who's asking?</legend>
             {([[false, "I'm on my own"], [true, "Someone's with me"]] as const).map(([v, name]) => (
@@ -171,8 +168,9 @@ export function QuizMe({ app }: { app: App }) {
           </fieldset>
           )}
           <div class="go">
-            <button type="button" class="btn" onClick={start}>
-              Start {Math.min(VIVA, vivas.filter((v) => !deck || v.deck === deck).length)} questions<kbd>Enter</kbd>
+            <button type="button" class="btn" disabled={!n} onClick={start}>
+              {n ? `Start ${n} ${n === 1 ? "question" : "questions"}` : "No questions on this yet"}
+              <kbd>Enter</kbd>
             </button>
           </div>
         </div>

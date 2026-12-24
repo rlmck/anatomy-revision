@@ -145,3 +145,31 @@ export const Pause = () => (
     <rect x="13.800" y="4.500" width="4.200" height="15" rx="1.400" />
   </svg>
 );
+
+/* The games, by what's done in them. */
+export const MatchIcon = () => (
+  <Icon>
+    <circle cx="5" cy="7" r="2.5" />
+    <circle cx="5" cy="17" r="2.5" />
+    <circle cx="19" cy="7" r="2.5" />
+    <circle cx="19" cy="17" r="2.5" />
+    <path d="M7.3 8l9.4 8M7.3 16l9.4-8" />
+  </Icon>
+);
+export const BlitzIcon = () => (
+  <Icon>
+    <path d="M2.5 12.5l3 3 5.5-7M14 8.5l7 7M21 8.5l-7 7" />
+  </Icon>
+);
+export const SortIcon = () => (
+  <Icon>
+    <path d="M3 13v6.5h7V13M14 13v6.5h7V13" />
+    <circle cx="12" cy="4.5" r="2" />
+    <path d="M9.5 6.5L7 9.5M14.5 6.5L17 9.5" />
+  </Icon>
+);
+export const OrderIcon = () => (
+  <Icon>
+    <path d="M5 4v14M2.5 15.5L5 18.5l2.5-3M11.5 6H15M11.5 12h6M11.5 18h9" />
+  </Icon>
+);

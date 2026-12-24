@@ -162,8 +162,13 @@ for (const theme of ["light", "dark"] as const)
       await go("Practice");
       await shot("24-practice");
       await page.getByRole("radio", { name: "Cardiorespiratory" }).check({ force: true });
-      await page.getByRole("checkbox").first().check();
+      const list = page.getByRole("button", { name: "Choose topics" });
+      const phone = !!(await list.count());
+      if (phone) await list.click();
+      await page.getByRole("checkbox").first().check({ force: true });
       await shot("25-practice-topics");
+      if (phone) await page.getByRole("button", { name: /^Use / }).click();
+      await shot("25-practice-one-topic");
       await page.keyboard.press("c");
       await shot("26-round-flashcard");
       await page.keyboard.press("Space");

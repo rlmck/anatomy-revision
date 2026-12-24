@@ -13,9 +13,9 @@
 .strip > i { position: absolute; top: 70%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--muscle); }
 
 /* The way in, on Practice. */
-.pulse-door { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 0 14px 0 18px; border: 0; border-radius: 18px; background: var(--ecg); color: var(--ink); text-align: left; overflow: hidden; }
+.pulse-door { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin-top: 10px; padding: 0 14px 0 18px; border: 0; border-radius: 18px; background: var(--ecg); color: var(--ink); text-align: left; overflow: hidden; }
 .pulse-door .strip { position: absolute; inset: 0; height: 100%; border-radius: 0; }
-.pulse-door .strip svg { left: 44%; width: 40%; }
+.pulse-door .strip svg { left: 186px; width: calc(100% - 292px); }
 .pulse-door > span { position: relative; display: grid; flex: 1; line-height: 1.2; }
 .pulse-door b { font: 600 23px/1.1 var(--serif); }
 .pulse-door > span > span { font-size: 15.5px; }
@@ -43,7 +43,7 @@
 .again b { display: block; font: 500 21px/1.2 var(--serif); }
 .again li span { color: var(--soft); font-size: 16px; }
 
-.pulse .beside { display: none; }
+.pulse-heart { display: none; }
 .lit { position: relative; aspect-ratio: 6 / 5; }
 .lit[hidden] { display: block; visibility: hidden; }
 .lit .pic { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -73,8 +73,10 @@
 @media (min-width: 900px) {
   .pulse main { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 0 88px; align-items: start; max-width: 1200px; padding: 24px 48px 40px; }
   .pulse h1 { font-size: 68px; }
+  .pulse-door { grid-column: 1; }
+  .pulse-door .strip svg { width: calc(100% - 316px); }
   .pulse .tell + .go { grid-column: 1; }
-  .pulse .beside { display: block; grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; }
+  .pulse-heart { display: block; grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; }
   .again { margin-top: 28px; }
   .again li { grid-template-columns: 150px 1fr; }
   .names button { min-height: 64px; }
@@ -88,3 +90,5 @@
   .pulse-run .names { grid-column: 2; align-content: start; }
   .names button { min-height: 60px; }
 }
+/* Too narrow for a trace between the words and the button. */
+@media (max-width: 379px), (min-width: 900px) and (max-width: 1140px) { .pulse-door .strip svg { display: none; } }

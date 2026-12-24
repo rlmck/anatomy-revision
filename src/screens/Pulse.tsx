@@ -34,11 +34,11 @@ export function PulseDoor({ app }: { app: App }) {
   const open = () => app.go("pulse");
   useKeys({ d: open });
   return (
-    <button type="button" class="pulse-door daily" onClick={open}>
-      <Strip hits={go?.hits ?? EXAMPLE} />
+    <button type="button" class="pulse-door" onClick={open}>
+      <Strip hits={go?.hits ?? EXAMPLE.filter((_, i) => i % 2 === 0)} />
       <span>
         <b>Pulse</b>
-        <span>{go ? `Today: ${beats(scoreOf(go.hits))}` : "Today's minute. One go."}</span>
+        <span>{go ? `Today: ${beats(scoreOf(go.hits))}` : "One minute, one go"}</span>
       </span>
       <em>{go ? "See it" : "Play"}</em>
       <kbd>D</kbd>
@@ -216,7 +216,7 @@ function Front({ app, day, go }: { app: App; day: string; go: Go | undefined }) 
           </button>
         </div>
         {/* There's only room for it on a laptop. */}
-        {matchMedia("(min-width: 900px)").matches && <Plate id="topic-heart" alt="" class="beside" />}
+        {matchMedia("(min-width: 900px)").matches && <Plate id="topic-heart" alt="" class="pulse-heart" />}
       </main>
     </Page>
   );

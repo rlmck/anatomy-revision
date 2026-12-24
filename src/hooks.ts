@@ -37,8 +37,8 @@ export function useKeys(keys: Record<string, (() => void) | undefined>) {
     const onKey = (e: KeyboardEvent) => {
       // Ctrl+Z and Cmd+Z take back an answer as well as Z does.
       const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z";
-      // Search covers the page, and its keys are its own.
-      if (document.querySelector("dialog.search[open]")) return;
+      // Search and the list of topics cover the page, and their keys are their own.
+      if (document.querySelector("dialog.search[open], dialog.picker[open]")) return;
       if (e.repeat || ((e.ctrlKey || e.metaKey) && !undo) || e.altKey || e.defaultPrevented) return;
       // The key may have been pressed on a screen that has just gone, and what had focus there no longer matters.
       const target = (e.target as HTMLElement).isConnected ? (e.target as HTMLElement) : document.body;

@@ -1,7 +1,9 @@
 import casesJson from "../content/cases.json";
 import gamesJson from "../content/games.json";
 import vivaJson from "../content/viva.json";
+import { cardById } from "./content";
 import { DAY, dayKey } from "./dates";
+import { decksIn, type Filter, inScope } from "./practice";
 import { type Records, shuffle as mix } from "./session";
 
 /* ---------- what's in the content files ---------- */
@@ -101,6 +103,25 @@ export function cardsIn(x: Case | GameSet): string[] {
   return x.steps.map((p) => p.card);
 }
 
+/* ---------- what's about the subject and topics chosen ---------- */
+
+/** A game is about a topic if this much of it is. Less, and choosing the knee would bring up sets with one question on it. */
+const ENOUGH = 0.25;
+export function setFits(f: Filter, s: GameSet): boolean {
+  if (!f.topics.length) return !f.deck || s.deck === f.deck;
+  const ids = [...new Set(cardsIn(s))];
+  return ids.filter((id) => f.topics.includes(cardById.get(id)!.topic)).length / ids.length >= ENOUGH;
+}
+export const setsFor = (f: Filter, game: GameName) => GAMES[game].sets.filter((s) => setFits(f, s));
+
+/** Cases are only ever narrowed to a subject. Finding one under "Plexuses and peripheral nerves" would give away what's wrong. */
+export function casesFor(f: Filter): Case[] {
+  const decks = decksIn(f);
+  return cases.filter((c) => !decks.length || decks.includes(c.deck));
+}
+
+export const vivasFor = (f: Filter): Viva[] => vivas.filter((v) => inScope(f, { deck: v.deck, topic: cardById.get(v.card)!.topic }));
+
 /* ---------- which one next ---------- */
 
 export interface Played {
@@ -118,19 +139,19 @@ const share = (x: Case | GameSet, recs: Records) => {
 };
 
 /** The case done longest ago, or never. Among those, the one about cards most of which have been met. */
-export function nextCase(recs: Records, played: PlayedMap, not?: string): string {
-  return [...cases].filter((c) => c.id !== not || cases.length === 1).sort((a, b) => (played[a.id]?.last ?? 0) - (played[b.id]?.last ?? 0) || share(b, recs) - share(a, recs))[0]!.id;
+export function nextCase(recs: Records, played: PlayedMap, not?: string, from: readonly Case[] = cases): string {
+  return [...from].filter((c) => c.id !== not || from.length === 1).sort((a, b) => (played[a.id]?.last ?? 0) - (played[b.id]?.last ?? 0) || share(b, recs) - share(a, recs))[0]!.id;
 }
 
 /** A set isn't picked again within this long if there's a fair choice of others. */
 const SOON = 3.5 * DAY;
 /** The game played longest ago, as long as it has a set about cards that have been met. Then the best set in it, other than `not`. */
-export function nextGame(recs: Records, played: PlayedMap, random: () => number, only?: GameName, not?: string): { game: GameName; set: string } {
+export function nextGame(recs: Records, played: PlayedMap, random: () => number, only?: GameName, not?: string, fits: (s: GameSet) => boolean = () => true): { game: GameName; set: string } {
   const at = (game: GameName, set: string) => played[gameKey(game, set)]?.last ?? 0;
   // Match and Blitz share their sets, and the same facts two evenings running are dull in either.
   const seen = (set: string) => Math.max(...GAME_NAMES.map((g) => at(g, set)));
   const all = (only ? [only] : GAME_NAMES).map((game) => {
-    const sets = GAMES[game].sets.filter((s, _, l) => s.id !== not || l.length === 1).map((s) => ({ id: s.id, share: share(s, recs) }));
+    const sets = GAMES[game].sets.filter(fits).filter((s, _, l) => s.id !== not || l.length === 1).map((s) => ({ id: s.id, share: share(s, recs) }));
     return { game, sets, known: Math.max(...sets.map((s) => s.share)), last: Math.max(...sets.map((s) => at(game, s.id))), tie: random() };
   });
   const enough = Math.max(...all.map((g) => g.known)) * 0.6;

@@ -154,5 +154,5 @@
   {"a":"msk:red-bone-marrow","b":"msk:yellow-bone-marrow","clues":[["It makes blood cells","It fills the skeleton at birth"],["It's mostly fat","It fills most of the shaft in adults"]]},
   {"a":"neuro:repolarisation","b":"neuro:hyperpolarisation","clues":[["The voltage falls from its peak","It brings the inside back to negative"],["The voltage dips below its resting level","It happens because potassium channels are slow to close"]]},
   {"a":"neuro:schwann-cell","b":"neuro:satellite-cell","clues":[["It makes myelin","It wraps part of an axon"],["It wraps the cell bodies in a ganglion","It doesn't make myelin"]]},
-  {"a":"neuro:axon-hillock","b":"neuro:axon-terminal","t":"The hillock is where a signal starts. The terminal is where it's handed on.","clues":[["Incoming signals are added up here","It joins the cell body"],["It releases neurotransmitter","It holds vesicles"]]}
+  {"a":"neuro:axon-hillock","b":"neuro:axon-terminal","t":"The hillock is where a signal starts. The terminal is where it's handed on.","clues":[["Incoming signals are added up here","The fibre leaves the cell body here"],["It releases neurotransmitter","It holds vesicles"]]}
 ]

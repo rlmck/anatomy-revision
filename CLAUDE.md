@@ -33,7 +33,7 @@ Keep this list true.
 - British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised). The owner wants only "Practice" on screen, so reword a sentence that needs the verb "practise".
 - Card ids are permanent, because saved progress is keyed on them. Reword a card freely, but never change or reuse its id.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.
-- The 421 checked cards are enough before the course. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic. New cases matter more, because clinical reasoning matters most.
+- The 313 core cards are enough before the course. Cards added since, to match the course's own material, are all `extra`. Don't add more for the sake of a number: bring an unchecked card back only to fill a gap in a core topic. New cases matter more, because clinical reasoning matters most.
 - The pace is on purpose: meet every core card once by 9 January, even though fewer stick. Sessions stay at about 15 minutes.
 - The subject and topics chosen on Practice (`app.filter`) also apply to Games, Quiz me, Mix-ups and Patient cases. "All, New, Weak spots, Flagged" is only for rounds of cards. Cases are narrowed by subject and never by topic, because a topic could give away the answer.
 - A new game needs an entry in `GAMES` (`src/play.ts`) and a small drawing in `DRAWN` (`src/screens/Practice.tsx`). Its button and its list of sets then appear by themselves.

@@ -696,7 +696,7 @@
       "id": "order:nerve-signal",
       "deck": "neuro",
       "name": "One nerve signal",
-      "ask": "Follow one signal to the next cell",
+      "ask": "Follow one signal: first at one spot on the axon, then on to the next cell",
       "steps": [
         { "card": "neuro:resting-membrane-potential", "t": "The cell rests, negative inside" },
         { "card": "neuro:depolarisation", "t": "Sodium rushes in" },

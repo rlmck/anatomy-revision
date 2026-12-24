@@ -179,3 +179,10 @@ The atlas gives each joint's type. It says nothing for these three, because the 
 - **Which type the hip bone is.** Gray's calls it flat. Many modern lists call it irregular. The app doesn't say.
 - **Whether sesamoid bones are a type of their own.** Gray's puts them with the short bones. StatPearls lists them as a fifth type, which the app follows, while saying the name is about where they sit.
 - **Whether the pisiform is a sesamoid bone or a carpal.** It's both in some lists, so no question asks which type it is.
+
+## Brain and nerves
+
+- **Where afferent and efferent belong.** Some charts put them only under the somatic system. The autonomic system has both too, so the app's drawing says so.
+- **The resting voltage of a nerve cell.** Sources give anything from −60 to −90 mV. The app says about −70 and that books vary.
+- **What neuroglia means.** Some teaching uses it only for support cells in the brain and spinal cord. The app uses it for all of them, as StatPearls does.
+- **Exactly where an action potential starts.** Usually given as the axon hillock. More detailed sources say the first stretch of axon just beyond it.

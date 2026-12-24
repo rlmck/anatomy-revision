@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, and then 19 on bone. That makes 421 live cards: 313 core and 108 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone and 44 on the brain and nerves. That makes 465 live cards: 313 core and 152 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2326,6 +2326,26 @@ Two new topics, all extras, each card read twice. Drafts for them had been waiti
 - Bone structure and cells: Diaphysis, Metaphysis, Epiphysis, Growth plate, Periosteum, Compact bone, Spongy bone, Osteon, Osteoblast, Osteoclast, Osteocyte, Red bone marrow, Yellow bone marrow
 
 Four drafts still wait, because these cards already cover them: Haversian canal, Lacunae, Canaliculi and Articular cartilage.
+
+## Brain and nerve cards added on 24 December 2026
+
+44 new cards, all extras, written to match the topics in the course's own material. Each was read against its source and then read again by a second reader. "Signs of nerve damage" is a new topic.
+
+- Nervous system divisions: Ganglion, Tract
+- Neurons and signalling: Cell body, Node of Ranvier, Schwann cell, Oligodendrocyte, Astrocyte, Neurotransmitter, Resting membrane potential, Depolarisation, Repolarisation, Axon hillock, Axon terminal, Synaptic cleft, Hyperpolarisation, Saltatory conduction, Acetylcholine, Glial cell, Satellite cell
+- Brain: Cerebral cortex, Midbrain, Pons, Hypothalamus, Brain ventricles, Broca's area, Wernicke's area, Circle of Willis
+- Spinal cord and tracts: Dorsal root ganglion, Anterior horn
+- Cranial nerves: Olfactory nerve, Trochlear nerve, Abducens nerve, Glossopharyngeal nerve
+- Reflexes, dermatomes and myotomes: Muscle spindle, Golgi tendon organ
+- Signs of nerve damage: Spasticity, Hypotonia, Hyperreflexia, Clonus, Babinski sign, Fasciculation, Ataxia, Spinal shock, Brown-Séquard syndrome
+
+One older card changed:
+
+### Efferent
+`neuro:efferent`
+
+- Explanation, now: It says that these signals go to skeletal muscle in the somatic system, and to glands, the heart and smooth muscle in the autonomic system.
+- Why: The course's chart shows afferent and efferent only under the somatic system, but the autonomic system carries signals both ways too.
 
 ## Checked and left as they were
 

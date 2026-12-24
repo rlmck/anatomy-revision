@@ -126,8 +126,8 @@ test("Practice keeps its choices together when there's a round to carry on with"
   await expect(page.locator(".count")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("radio", { name: "Musculoskeletal" }).check({ force: true });
-  const [title, subjects] = [(await page.locator("h1").boundingBox())!, (await page.locator(".subjects").boundingBox())!];
-  expect(subjects.y - title.y - title.height).toBeLessThan(60);
+  const [banner, subjects] = [(await page.locator(".pulse-door").boundingBox())!, (await page.locator(".subjects").boundingBox())!];
+  expect(subjects.y - banner.y - banner.height).toBeLessThan(60);
 });
 
 test.describe(() => {

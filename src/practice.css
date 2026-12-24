@@ -109,10 +109,10 @@
 }
 
 @media (min-width: 900px) {
-  .practice main { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 56px; max-width: 1360px; min-height: calc(100dvh - 64px); padding: 8px 48px 28px; }
+  .practice main { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 56px; max-width: 1360px; min-height: calc(100dvh - 64px); padding: 8px 48px 28px; }
   .practice h1 { grid-column: 1; font-size: 46px; }
   .about-what { display: flex; flex-direction: column; grid-column: 1; }
-  .do { grid-column: 2; grid-row: 1 / 3; align-self: start; padding-top: 12px; }
+  .do { grid-column: 2; grid-row: 1 / 4; align-self: start; padding-top: 12px; }
   .subjects { margin-top: 14px; }
   .subjects .pic { width: 66px; height: 66px; }
   .subjects span { font-size: 14px; }

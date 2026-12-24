@@ -154,3 +154,46 @@ it("puts a card back exactly as it was when an answer is taken back", async () =
   await saved();
   expect((await open({ name: "undo" })).session).toEqual(was.session);
 });
+
+it("gives one go a day at Pulse, which only touches cards already met and survives being walked away from", async () => {
+  const { deal, encode, decode } = await import("../src/pulse");
+  const T4 = new Date(2026, 11, 24, 19).getTime();
+  let t = T4;
+  const app = await open({ name: "pulse", now: () => t });
+  const asked = deal("2026-12-24");
+  const wrong = (i: number) => asked[i]!.options.find((o) => o !== asked[i]!.id)!;
+  app.startPulse();
+  const day = () => app.pulse.days["2026-12-24"]!;
+  app.answerPulse("2026-12-24", asked[0]!, asked[0]!.id);
+  expect(day().hits, "nothing counts before the first picture").toHaveLength(0);
+  t += 3000 + 1500;
+  app.answerPulse("2026-12-24", asked[0]!, asked[0]!.id);
+  t += 200;
+  app.answerPulse("2026-12-24", asked[1]!, asked[1]!.id);
+  expect(day().hits, "nor while the last answer is still up").toHaveLength(1);
+  t += 1000;
+  app.answerPulse("2026-12-24", asked[1]!, wrong(1));
+  expect(day().hits.map((h) => [h.t, h.right])).toEqual([[15, true], [27, false]]);
+
+  // Closed halfway. Opened later, the go is over, and there isn't another.
+  await new Promise((r) => setTimeout(r, 20));
+  t += HOUR;
+  const later = await open({ name: "pulse", now: () => t, hash: "#/pulse" });
+  later.endPulse();
+  expect(later.pulse.days["2026-12-24"]).toMatchObject({ over: true, hits: [{ right: true }, { right: false }] });
+  expect(later.records.size).toBe(0);
+  const before = later.pulse;
+  later.startPulse();
+  later.endPulse();
+  expect(later.pulse).toBe(before);
+
+  // Its own score coming back isn't somebody else's. A real one is kept, and a mangled one is turned away.
+  const mine = later.pulse.days["2026-12-24"]!;
+  const arrive = async (hash: string) => (await new Promise((r) => setTimeout(r, 20)), open({ name: "pulse", now: () => t, hash }));
+  expect((await arrive(`#/pulse/2026-12-24/${encode(mine, later.pulse.tag)}`)).pulse.theirs).toEqual({});
+  const tag = later.pulse.tag === "zzz" ? "zzy" : "zzz";
+  const got = await arrive(`#/pulse/2026-12-24/${encode(mine, tag)}`);
+  expect(decode(got.pulse.theirs["2026-12-24"]!)!.hits).toHaveLength(2);
+  expect([got.sent, location.hash]).toEqual(["2026-12-24", "#/pulse"]);
+  for (const bad of ["2026-12-24/nope!", "2026-12-25/abczzz", "soon/abczzz", "2026-12-24"]) expect((await arrive(`#/pulse/${bad}`)).sent, bad).toBe("broken");
+});

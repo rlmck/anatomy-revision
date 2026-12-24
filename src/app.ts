@@ -14,11 +14,12 @@ import { buildSession, changeMode, chooseLabels, chooseQuiz, isQuiz, labelSlots,
 import type { Change, Store } from "./store";
 import { keepAtlas } from "./offline";
 import { change as animate } from "./motion";
+import { type Beat, deal, decode, type Go, isDay, isOver, newPulse, nextAt, type PulseSaved, READY, sumOf } from "./pulse";
 import { box, scrollTop } from "./shell";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practice", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva"] as const;
+const SCREENS = ["today", "session", "done", "practice", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "games", "viva", "pulse"] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number; flagged: number } | "newer" | null;
@@ -64,6 +65,8 @@ export class App {
   mixed: MixedMap = {};
   /** Which parts of which conditions have been opened. */
   read: string[] = [];
+  /** Every go at Pulse, and the scores sent by somebody else. */
+  pulse: PulseSaved = newPulse();
   /** Kept while the app is open, so coming back from a round finds the same choices. */
   filter: Filter = EVERYTHING;
   screen: Screen = "today";
@@ -114,6 +117,7 @@ export class App {
     this.played = saved.played;
     this.mixed = saved.mixed ?? this.alreadyMixed();
     this.read = saved.read;
+    this.pulse = saved.pulse ?? this.pulse;
   }
 
   /** Another window has saved something. Without reading it in, the next answer here would write over it. */
@@ -193,6 +197,12 @@ export class App {
     if (screen === "done" && !this.finishedToday) screen = "today";
     if (screen === "round" && !stepOf(this.practice)) screen = "practice";
     if (screen === "results" && !this.practice?.finished) screen = "practice";
+    if (screen === "pulse" && args.length) {
+      // The address of somebody's score. It's taken in, and the address goes back to that of the game.
+      this.receive(args[0]!, args[1] ?? "");
+      args.length = 0;
+      history.replaceState(null, "", "#/pulse");
+    } else if (screen !== "pulse") this.sent = null;
     this.args = args;
     this.screen = screen;
     this.searching = false;
@@ -600,6 +610,59 @@ export class App {
     else {
       this.changed();
       scrollTop();
+    }
+  }
+
+  /* ---------- the daily game ---------- */
+
+  /** The day whose score has just arrived from somebody, or "broken" if the link couldn't be read. */
+  sent: string | null = null;
+  private receive(day: string, code: string) {
+    const them = isDay(day) && day <= this.today ? decode(code) : null;
+    this.sent = !them ? "broken" : them.tag === this.pulse.tag ? null : day;
+    if (!this.sent || !them) return;
+    this.pulse = { ...this.pulse, theirs: { ...this.pulse.theirs, [day]: code } };
+    this.save({ pulse: this.pulse });
+  }
+
+  /** The go in progress or finished today. One started just before 4 am carries on past it. */
+  get pulseDay(): string {
+    const late = Object.keys(this.pulse.days).find((d) => !this.pulse.days[d]!.over && !isOver(this.pulse.days[d]!, this.now()));
+    return late ?? this.today;
+  }
+
+  private putPulse(day: string, go: Go): Change {
+    this.pulse = { ...this.pulse, days: { ...this.pulse.days, [day]: go } };
+    return { pulse: this.pulse };
+  }
+
+  /** One go a day. It's saved before the first picture shows, and the minute runs whether or not anyone's looking. */
+  startPulse() {
+    const day = this.today;
+    if (this.pulse.days[day]) return;
+    this.sent = null;
+    this.save(this.putPulse(day, { at: this.now() + READY, sum: sumOf(deal(day)), hits: [] }));
+    this.changed();
+  }
+
+  answerPulse(day: string, beat: Beat, pick: string) {
+    const go = this.pulse.days[day];
+    const now = this.now();
+    if (!go || go.over || isOver(go, now) || now < nextAt(go)) return;
+    this.save(this.putPulse(day, { ...go, hits: [...go.hits, { t: Math.floor((now - go.at) / 100), right: pick === beat.id, pick }] }));
+    this.changed();
+  }
+
+  /** Counts a finished go towards its cards, as any other game does. One that was walked away from is counted when it's next seen. */
+  endPulse() {
+    for (const [day, go] of Object.entries(this.pulse.days)) {
+      if (go.over || !isOver(go, this.now())) continue;
+      const asked = deal(day);
+      this.undo = null;
+      const said = go.hits.map((h, i) => ({ ...h, id: asked[i]!.id }));
+      const records = this.marked(said, slip);
+      this.save({ records, ...this.confused(said.filter((h) => !h.right).map((h) => [h.id, h.pick] as const)), ...this.putPulse(day, { ...go, over: true }) });
+      this.changed();
     }
   }
 

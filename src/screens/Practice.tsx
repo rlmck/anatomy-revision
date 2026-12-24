@@ -9,6 +9,7 @@ import { mixups } from "../mixups";
 import { Plate } from "../Plate";
 import { caseById, casesFor, GAME_NAMES, type GameName, GAMES, setsFor, vivasFor } from "../play";
 import { deckOf, inScope, type Pool, ROUND, type RoundMode } from "../practice";
+import { PulseDoor } from "./Pulse";
 import { Page } from "./Root";
 import { Subjects, TopicLine, TopicPicks } from "./Scope";
 
@@ -79,7 +80,7 @@ export function Practice({ app }: { app: App }) {
     <Page app={app} name="practice">
       <main>
         <h1>Practice</h1>
-        {/* PulseDoor goes here */}
+        <PulseDoor app={app} />
         <div class="about-what">
           <Subjects app={app} />
           <TopicLine app={app} beside={wide} />

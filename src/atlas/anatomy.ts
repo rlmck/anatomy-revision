@@ -274,6 +274,16 @@ export const PLACES: readonly Place[] = [
 ];
 export const placeById = new Map(PLACES.map((p) => [p.id, p]));
 
+/** The files to load to see some parts in a place. A part isn't always in the place's own: the median nerve isn't in the hand's. */
+export const filesFor = (place: Place | null, parts: readonly Structure[], more: readonly Pack[] = []): Pack[] => {
+  const files = new Set<Pack>([...(place?.packs ?? []), "body", ...more]);
+  for (const p of parts) {
+    const has = Object.keys(p.at) as Pack[];
+    if (!has.some((k) => files.has(k))) files.add(has[0]!);
+  }
+  return [...files];
+};
+
 /** The best place to look at something from: the smallest one that has it in view. */
 export function placeOf(id: string): Place | undefined {
   const mark = landmarkById.get(id);

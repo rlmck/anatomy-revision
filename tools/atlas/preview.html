@@ -13,7 +13,7 @@ const only = q.get("only")?.split(",");
 v.setLook((s, role, pack) => role ? { solid: only?.includes(s.id) ? 1 : 0 } : !packs.includes(pack) ? { solid: 0 } : only ? (only.includes(s.id) ? { solid: 1 } : s.kind === "bone" || s.kind === "cartilage" ? { solid: 1 } : { solid: 0, ghost: num("ghost", 0) }) : { solid: s.layer >= layer ? 1 : 0 });
 v.resize(innerWidth, innerHeight, { top: 0, right: 0, bottom: 0, left: 0 });
 await Promise.all(packs.map((p) => v.load(p)));
-if (q.get("move")) { await new Promise((r) => setTimeout(r, 50)); v.play(q.get("id"), q.get("move")); }
+if (q.get("move")) { await new Promise((r) => setTimeout(r, 50)); v.play(q.get("id")?.split(",") ?? [], q.get("move")); }
 v.onRest = () => { document.title = "ready"; };
 v.wake();
 </script></body></html>

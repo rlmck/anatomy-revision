@@ -440,7 +440,7 @@
 },
 "hip": {
   "big": [
-    {"t":"The hip is built for stability: its deep socket holds almost the whole ball.","from":["msk:hip-joint"]},
+    {"t":"The hip is built for stability: the ball sits in a deep socket.","from":["msk:hip-joint"]},
     {"t":"Think in four directions. Muscles in front bend it, the big one behind extends it, those at the side hold the pelvis level, and those on the inside bring the leg back in.","from":["msk:iliopsoas","msk:gluteus-maximus","msk:gluteus-medius","msk:hip-adductors"]}
   ],
   "groups": [
@@ -474,7 +474,7 @@
     {"t":"Learn it from the inside out. Two ligaments cross in the middle, two cartilage pads sit between the bones, a ligament guards each side, and the muscles run past them all.","from":["msk:acl","msk:pcl","msk:medial-meniscus","msk:lateral-meniscus","msk:mcl","msk:lcl"]}
   ],
   "groups": [
-    {"name":"The joint","t":"Three joints working together, one of them behind the kneecap.","from":["msk:knee-joint","msk:patellofemoral-joint"],"cards":["msk:knee-joint","msk:patellofemoral-joint"]},
+    {"name":"The joints","t":"The main one is where the thigh bone meets the shin bone. The other is behind the kneecap.","from":["msk:knee-joint","msk:patellofemoral-joint"],"cards":["msk:knee-joint","msk:patellofemoral-joint"]},
     {"name":"The pads","t":"One on each side. The inner one is tied to the MCL, so it moves less and tears more.","from":["msk:medial-meniscus","msk:lateral-meniscus"],"cards":["msk:medial-meniscus","msk:lateral-meniscus"]},
     {"name":"The ligaments","t":"Two stop the shin sliding, forwards or back. Two resist it being pushed sideways.","from":["msk:acl","msk:pcl","msk:mcl","msk:lcl"],"cards":["msk:acl","msk:pcl","msk:mcl","msk:lcl"]},
     {"name":"The hamstrings","t":"One on the outer side and two on the inner, one on top of the other.","from":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"],"cards":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"]}

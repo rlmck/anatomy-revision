@@ -273,6 +273,18 @@ test("joints: the main ones first, the small ones when asked for, and each says 
   await expect(page.locator(".panel .off").getByRole("button", { name: "Elbow joint" })).toBeVisible();
 });
 
+for (const [place, name, everyday] of [["knee", "Tibiofemoral joint", "knee joint"], ["hip", "Acetabulofemoral joint", "hip joint"]] as const)
+  test(`the ${everyday} goes by its anatomical name, and is found by its everyday one`, async ({ page }) => {
+    await page.goto(`./#/atlas/${place}`);
+    await ready(page);
+    await page.getByRole("button", { name: "Joints", exact: true }).click();
+    await expect(page.locator(".tag", { hasText: name })).toBeVisible({ timeout: BODY_WAIT });
+    await page.screenshot({ path: `test-results/screens/atlas-${place}-joints-${test.info().project.name}.png` });
+    await page.keyboard.press("/");
+    await page.getByRole("combobox").fill(everyday);
+    await expect(page.getByRole("option").first()).toContainText(name);
+  });
+
 test("a vessel on the back of the hand is turned to face you", async ({ page }) => {
   await page.goto("./#/atlas/hand");
   await ready(page);

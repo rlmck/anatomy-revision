@@ -131,19 +131,17 @@ export const progressFile = (list: { id: string }[], at: number, change: Record<
   });
 
 /**
- * Taps, or clicks if there's no touch, as a person would. A second tap in the same place within half a second is a double tap, and the app won't let one
- * press two different buttons, so this waits a moment first.
+ * Taps, or clicks if there's no touch, at the pace of a person. The app takes a second tap within 0.4 seconds in the same
+ * place for a double tap. Where a tap will land isn't known for certain until it does, so this waits wherever it is.
  */
-const lastTap = new WeakMap<Page, { x: number; y: number; at: number }>();
+const lastTap = new WeakMap<Page, number>();
 export async function tap(l: Locator, hasTouch = true) {
-  await l.scrollIntoViewIfNeeded(); // which also waits until it has stopped moving
-  const b = (await l.boundingBox())!;
-  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
-  const last = lastTap.get(l.page());
-  const left = last && Math.hypot(x - last.x, y - last.y) < 60 ? last.at + 600 - Date.now() : 0;
-  if (left > 0) await l.page().waitForTimeout(left);
+  const page = l.page();
+  await l.waitFor();
+  const left = (lastTap.get(page) ?? 0) + 500 - Date.now();
+  if (left > 0) await page.waitForTimeout(left);
   await (hasTouch ? l.tap() : l.click());
-  lastTap.set(l.page(), { x, y, at: Date.now() });
+  lastTap.set(page, Date.now());
 }
 
 type Press = ((name: "show" | "knew" | "missed" | "next" | "option" | "numbers" | "spot") => Promise<void>) & { how: "touch" | "keyboard"; hasTouch: boolean };

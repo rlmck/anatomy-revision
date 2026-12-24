@@ -46,7 +46,7 @@ for (const how of ["touch", "keyboard"] as const)
       await page.reload();
       await expect(page.locator(".game.answered .verdict h2")).toBeVisible();
       if (how === "keyboard") await page.keyboard.press("m");
-      else await page.getByRole("button", { name: "Another round" }).click();
+      else await tap(page.getByRole("button", { name: "Another round" }), hasTouch);
       await expect(page.locator(".game:not(.answered)")).toBeVisible();
       await play(page, how, !!hasTouch);
       if (how === "keyboard") await press("next");

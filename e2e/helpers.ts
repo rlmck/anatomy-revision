@@ -136,7 +136,7 @@ export const progressFile = (list: { id: string }[], at: number, change: Record<
  */
 const lastTap = new WeakMap<Page, { x: number; y: number; at: number }>();
 export async function tap(l: Locator, hasTouch = true) {
-  await l.click({ trial: true }); // until it has stopped moving
+  await l.scrollIntoViewIfNeeded(); // which also waits until it has stopped moving
   const b = (await l.boundingBox())!;
   const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
   const last = lastTap.get(l.page());

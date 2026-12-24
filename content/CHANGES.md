@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. Another 16 were added later that day. That makes 402 live cards: 313 core and 89 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, and then 19 on bone. That makes 421 live cards: 313 core and 108 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2317,6 +2317,15 @@ Sixteen cards on the hand, inner thigh, knee and foot, all extras, to match topi
 - Superficial fibular nerve (`neuro:superficial-fibular-nerve`): Nerve that supplies the muscles on the outer side of the lower leg, which turn the sole outwards. [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29693/), [StatPearls](https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32240/)
 
 Five older cards changed as well. The lunate's answer now adds "where it meets the radius", so that it can't be taken for the triquetrum. The scaphoid, pisiform, trapezium and hamate now say which row of the wrist they're in.
+
+## Bone cards added on 24 December 2026
+
+Two new topics, all extras, each card read twice. Drafts for them had been waiting without a source, and were rewritten from open ones.
+
+- Types of bone: Long bone, Short bone, Flat bone, Irregular bone, Sesamoid bone, Pneumatised bone
+- Bone structure and cells: Diaphysis, Metaphysis, Epiphysis, Growth plate, Periosteum, Compact bone, Spongy bone, Osteon, Osteoblast, Osteoclast, Osteocyte, Red bone marrow, Yellow bone marrow
+
+Four drafts still wait, because these cards already cover them: Haversian canal, Lacunae, Canaliculi and Articular cartilage.
 
 ## Checked and left as they were
 

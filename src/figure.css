@@ -37,6 +37,27 @@
 .joint .off { opacity: 0.38; }
 .joint .bony { fill: var(--clay); stroke: var(--clay-line); stroke-width: 1.5; }
 .joint .fluid { fill: var(--glass); } .joint .fluid.on { fill: #55b4e4; }
+.longbone, .renew { --red: #c65a4c; --yolk: #f0cf6a; }
+.longbone .compact path { fill: var(--clay); stroke: var(--clay-line); stroke-width: 1.5; }
+.longbone .off { opacity: 0.5; }
+.longbone .compact.on path { stroke: var(--ink); stroke-width: 3; }
+.longbone .red { fill: var(--red); opacity: 0.45; } .longbone .red.on { opacity: 1; }
+.longbone .yellow { fill: var(--yolk); opacity: 0.6; } .longbone .yellow.on { opacity: 1; stroke: var(--clay-line); stroke-width: 2; }
+.longbone .struts { fill: none; stroke: #f3e7c6; stroke-width: 3.4; } .longbone .struts.off { opacity: 0.85; } .longbone .struts.on { stroke-width: 5.5; }
+.longbone .gristle { fill: none; stroke: #6fa3bd; stroke-width: 8; } .longbone .gristle.off { opacity: 0.85; } .longbone .gristle.on { stroke: #2f86ad; stroke-width: 13; }
+.longbone .skin { fill: none; stroke: var(--sway); stroke-width: 2.4; } .longbone .skin.on { stroke-width: 6; }
+.longbone .bracket { fill: none; stroke: var(--ink); stroke-width: 3; }
+.longbone .ring { fill: var(--clay); stroke: var(--clay-line); stroke-width: 1.5; }
+.longbone .gap { fill: var(--clay-line); } .longbone .canal { fill: var(--paper, #fff); stroke: var(--clay-line); stroke-width: 1.5; }
+.longbone .artery { fill: var(--sway); } .longbone .vein { fill: var(--sense); }
+.longbone .lead { fill: none; stroke: var(--soft); stroke-width: 1.4; stroke-dasharray: 3 4; } .longbone .spot { fill: none; stroke: var(--ink); stroke-width: 2; }
+.renew .slab { fill: var(--clay); } .renew .pit { fill: var(--paper, #fff); } .renew .fresh { fill: var(--glass); }
+.renew .top { fill: none; stroke: var(--clay-line); stroke-width: 2.4; }
+.renew .cyte path { fill: none; stroke: var(--clay-line); stroke-width: 1.4; } .renew .cyte ellipse { fill: var(--clay-line); }
+.renew .cyte.off { opacity: 0.45; } .renew .cyte.on ellipse { fill: var(--sense); } .renew .cyte.on path { stroke: var(--sense); stroke-width: 2; }
+.renew .load { fill: none; stroke: var(--sway); stroke-width: 4; }
+.renew .clast path { fill: var(--pinkish); stroke: var(--sway); stroke-width: 2; } .renew .clast circle { fill: var(--sway); }
+.renew .blast rect { fill: var(--glass); stroke: var(--sense); stroke-width: 2; } .renew .blast circle { fill: var(--sense); }
 .joint .gristle path { fill: none; stroke: #6fa3bd; stroke-width: 9; } .joint .gristle.on path { stroke: #2f86ad; stroke-width: 12; }
 .joint .capsule path { fill: none; stroke: var(--pinkish); stroke-width: 6; } .joint .capsule.on path { stroke: var(--sway); stroke-width: 9; }
 .joint .band-l { fill: none; stroke: #bfa46a; stroke-width: 11; } .joint .band-l.on { stroke: #a87b1c; stroke-width: 14; }

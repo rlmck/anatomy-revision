@@ -741,7 +741,104 @@ function Wrappings({ at }: { at?: number }) {
   );
 }
 
-const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+/* ---------- bone ---------- */
+
+const BONY = ["msk:diaphysis", "msk:metaphysis", "msk:epiphysis", "msk:growth-plate", "msk:periosteum", "msk:compact-bone", "msk:osteon", "msk:spongy-bone", "msk:red-bone-marrow", "msk:yellow-bone-marrow"] as const;
+/** A child's long bone, because an adult's has no growth plate. */
+function LongBone() {
+  const [id, setId] = useState<(typeof BONY)[number]>("msk:diaphysis");
+  const c = (x: (typeof BONY)[number]) => on(x === id);
+  const cap = "M42 92 C26 40 66 14 116 14 C166 14 206 40 190 92 Z";
+  const neck = "M42 104 H190 C186 150 160 168 158 214 V392 H74 V214 C72 168 46 150 42 104 Z";
+  // Each strut is a short line. Together they run down from the joint towards the walls of the shaft.
+  const struts = "M62 60 L84 84 M84 40 L104 86 M116 32 V88 M148 40 L128 86 M170 60 L148 84 M60 74 H172 M76 50 H156 M62 112 L78 158 M84 112 L94 184 M116 112 V176 M148 112 L138 184 M170 112 L154 158 M58 124 H174 M68 142 H164 M80 160 H152 M88 176 H144";
+  const zones = { "msk:epiphysis": [14, 92], "msk:metaphysis": [104, 206], "msk:diaphysis": [212, 386] } as const;
+  const zone = zones[id as keyof typeof zones];
+  return (
+    <>
+      <h2>A child's long bone, cut open</h2>
+      <svg viewBox="0 0 360 392" role="img" aria-label="The upper half of a child's long bone cut lengthways. A rounded end sits on a layer of cartilage. Below it the bone narrows to a hollow shaft. One tiny cylinder from the shaft's wall is enlarged beside it.">
+        <path class={`skin ${c("msk:periosteum")}`} d="M34 88 C32 150 64 166 66 214 V392 M198 88 C200 150 168 166 166 214 V392" />
+        <g class={`compact ${c("msk:compact-bone")}`}>
+          <path d={cap} />
+          <path d={neck} />
+        </g>
+        <path class={`red ${c("msk:red-bone-marrow")}`} d="M51 110 H181 C174 152 150 168 142 200 H90 C82 168 58 152 51 110 Z" />
+        {/* The rounded end is the first part of a limb bone to turn yellow. */}
+        <path class={`yellow ${c("msk:yellow-bone-marrow")}`} d="M50 86 C36 44 74 22 116 22 C158 22 196 44 182 86 Z M90 200 H142 C139 206 138 212 138 220 V392 H94 V220 C94 212 93 206 90 200 Z" />
+        <path class={`struts ${c("msk:spongy-bone")}`} d={struts} />
+        <path class={`gristle ${c("msk:growth-plate")}`} d="M42 98 H190" />
+        {zone && <path class="bracket" d={`M22 ${zone[0]} h-10 V${zone[1]} h10`} />}
+        <g class={`osteon ${c("msk:osteon")}`}>
+          <path class="lead" d="M150 300 L236 246 M150 308 L236 362" />
+          <circle class="spot" cx="149" cy="304" r="5" />
+          <circle class="ring" cx="282" cy="304" r="66" />
+          {[50, 36, 23].map((r) => (
+            <circle class="ring" key={r} cx="282" cy="304" r={r} />
+          ))}
+          {[58, 43, 29.5].flatMap((r, i) => [0, 1, 2, 3, 4, 5].map((k) => {
+            const a = (k * 60 + i * 27) * (Math.PI / 180);
+            return <circle class="gap" key={`${r}${k}`} cx={282 + r * Math.cos(a)} cy={304 + r * Math.sin(a)} r="2.6" />;
+          }))}
+          <circle class="canal" cx="282" cy="304" r="13" />
+          <circle class="artery" cx="277" cy="301" r="4.4" />
+          <circle class="vein" cx="287" cy="306" r="4.8" />
+        </g>
+      </svg>
+      <p class="says" aria-live="polite">
+        <b>{cardById.get(id)!.term}.</b> {cardById.get(id)!.definition}.
+      </p>
+      <Chips label="Part of the bone" all={BONY.map((x) => [x, cardById.get(x)!.term] as const)} value={id} pick={setId} />
+    </>
+  );
+}
+
+/** A patch of bone being cleared and filled again. */
+function Renew({ at }: { at?: number }) {
+  const s = at ?? 3;
+  const pit = "M96 96 C104 150 134 168 180 168 C226 168 256 150 264 96";
+  const says = ["Three bone cells sit in small gaps in solid bone, joined by fine channels, as a load presses down.", "A large cell with many nuclei sits in a pit it has made in the bone.", "A row of small cells lines the pit and lays down new bone.", "The pit is full of new bone, and one of the small cells is walled in by it."][s]!;
+  const Cyte = ({ x, y, fresh }: { x: number; y: number; fresh?: boolean }) => (
+    <g class={`cyte ${on(s === 0 || !!fresh)}`}>
+      <path d={`M${x - 34} ${y - 12} L${x} ${y} L${x + 34} ${y - 10} M${x - 30} ${y + 14} L${x} ${y} L${x + 32} ${y + 13} M${x} ${y - 20} V${y + 20}`} />
+      <ellipse cx={x} cy={y} rx="13" ry="7" />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 360 250" role="img" aria-label={says}>
+      <path class="slab" d="M-10 96 H370 V260 H-10 Z" />
+      {s > 0 && <path class="pit" d={`${pit} Z`} />}
+      {s === 2 && <path class="fresh" d="M106 126 C118 156 142 168 180 168 C218 168 242 156 254 126 C236 140 214 146 180 146 C146 146 124 140 106 126 Z" />}
+      {s === 3 && <path class="fresh" d={`${pit} Z`} />}
+      <path class="top" d={s === 1 || s === 2 ? `M-10 96 H96 ${pit.replace("M96 96 ", "")} H370` : "M-10 96 H370"} />
+      <Cyte x={48} y={150} />
+      <Cyte x={312} y={150} />
+      {s === 0 ? <Cyte x={180} y={140} /> : <Cyte x={180} y={212} />}
+      {s === 3 && <Cyte x={180} y={134} fresh />}
+      {s === 0 && [110, 180, 250].map((x) => <path class="load" key={x} d={`M${x} 26 V82 m-9 -11 l9 11 l9 -11`} />)}
+      {s === 1 && (
+        <g class="clast">
+          <path d="M108 104 C108 66 146 52 182 54 C224 54 254 72 252 106 C250 142 222 158 180 158 C138 158 110 142 108 104 Z" />
+          {[[146, 88], [178, 78], [212, 90], [160, 114], [196, 116]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="10" />)}
+        </g>
+      )}
+      {s === 2 && [[126, 128], [152, 138], [180, 141], [208, 138], [234, 128]].map(([x, y]) => (
+        <g class="blast" key={x}>
+          <rect x={x! - 12} y={y! - 21} width="24" height="20" rx="7" />
+          <circle cx={x} cy={y! - 11} r="4.6" />
+        </g>
+      ))}
+      <Words x={180} y={s === 1 ? 38 : s === 2 ? 82 : s === 3 ? 82 : 18} mid strong>
+        {["Load", "Osteoclast", "Osteoblasts", "New bone"][s]}
+      </Words>
+      <Words x={180} y={244} mid>
+        {s === 0 ? "Osteocytes" : ""}
+      </Words>
+    </svg>
+  );
+}
+
+const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, longbone: LongBone, renew: Renew, system: SystemTree, neuron: Neuron, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {
   const [id, at] = name.split(":");

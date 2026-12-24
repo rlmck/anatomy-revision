@@ -135,3 +135,16 @@ test("an old link to Practice, spelled with an s, still opens it", async ({ page
   await page.goto("./#/practise");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
 });
+
+test("the end of About is clear of the tabs", async ({ page }) => {
+  await open(page);
+  await page.goto("./#/about");
+  const last = page.locator(".credits .small > div").last();
+  await expect(last).toBeVisible();
+  await page.evaluate(() => document.getElementById("app")!.scrollTo(0, 1e6));
+  const [end, limit] = await last.evaluate((e) => {
+    const nav = document.querySelector("nav")!;
+    return [e.getBoundingClientRect().bottom, getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().top : innerHeight];
+  });
+  expect(limit - end).toBeGreaterThan(40);
+});

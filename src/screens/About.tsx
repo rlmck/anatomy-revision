@@ -247,7 +247,7 @@ const Credits = () => (
     <p>Every picture of the body, still or 3D, is made from one model. These are the people behind it.</p>
     <ul>
       <li>
-        <Plate id="topic-trunk" alt="" />
+        <Plate id="body-front" alt="" />
         <h3>
           <a href="https://www.z-anatomy.com/">Z-Anatomy</a>
         </h3>
@@ -257,7 +257,7 @@ const Credits = () => (
         </p>
       </li>
       <li>
-        <Plate id="place-brain" alt="" />
+        <Plate id="topic-brain" alt="" />
         <h3>
           <a href="https://brainder.org/research/brain-for-blender/">Brain for Blender</a>
         </h3>

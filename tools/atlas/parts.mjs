@@ -121,7 +121,20 @@ msk:true-ribs|True ribs (1 to 7)|First rib;Second rib;Third rib;Fourth rib;Fifth
 msk:false-ribs|False ribs (8 to 10)|Eighth rib;Ninth rib;Tenth rib
 msk:floating-ribs|Floating ribs (11 and 12)|Eleventh rib;Twelfth rib
 s:costal-cartilages|Costal cartilages|~^Costal cartilage
-s:skull|Skull|Frontal bone;Parietal bone;Occipital bone;Temporal bone;Sphenoid bone;Ethmoid bone;Maxilla;Zygomatic bone;Nasal bone;Lacrimal bone;Palatine bone;Vomer;Inferior nasal concha bone;Nasal septal cartilage;Lateral process of nasal septal cartilage;Major alar cartilage;~^Upper .*(incisor|canine|premolar|molar)
+s:frontal-bone|Frontal bone|Frontal bone
+s:parietal-bones|Parietal bones|Parietal bone
+s:occipital-bone|Occipital bone|Occipital bone
+s:temporal-bones|Temporal bones|Temporal bone
+s:sphenoid-bone|Sphenoid bone|Sphenoid bone
+s:ethmoid-bone|Ethmoid bone|Ethmoid bone
+s:maxilla|Maxillae|Maxilla;~^Upper .*(incisor|canine|premolar|molar)
+s:zygomatic-bones|Zygomatic bones|Zygomatic bone
+s:nasal-bones|Nasal bones|Nasal bone
+s:lacrimal-bones|Lacrimal bones|Lacrimal bone
+s:palatine-bones|Palatine bones|Palatine bone
+s:vomer|Vomer|Vomer
+s:inferior-nasal-conchae|Inferior nasal conchae|Inferior nasal concha bone
+s:nasal-cartilages|Nasal cartilages|Nasal septal cartilage;Lateral process of nasal septal cartilage;Major alar cartilage
 s:mandible|Mandible|Mandible;~^Lower .*(incisor|canine|premolar|molar)
 s:hyoid|Hyoid bone|Hyoid bone
 cardio:larynx|Larynx|Thyroid cartilage;Cricoid cartilage

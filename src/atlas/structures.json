@@ -1,5 +1,5 @@
 {
-"files": {"body":["body-fcd68c3c.bin",2329499],"nerves":["nerves-0a38666f.bin",414688],"vessels":["vessels-47ac1c51.bin",688125],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-66dfa016.bin",548817]},
+"files": {"body":["body-358307f8.bin",2421502],"nerves":["nerves-0a38666f.bin",414688],"vessels":["vessels-47ac1c51.bin",688125],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-66dfa016.bin",548817]},
 "structures": [
 {"id":"msk:deltoid","name":"Deltoid","kind":"muscle","layer":1,"at":{"body":[-0.1597,1.3372,-0.0413,0.1302]}},
 {"id":"msk:trapezius","name":"Trapezius","kind":"muscle","layer":1,"at":{"body":[-0.0814,1.3474,-0.0648,0.2517]}},
@@ -106,7 +106,7 @@
 {"id":"msk:false-ribs","name":"False ribs (8 to 10)","kind":"bone","layer":4,"at":{"body":[-0.0763,1.1796,-0.0147,0.1472]}},
 {"id":"msk:floating-ribs","name":"Floating ribs (11 and 12)","kind":"bone","layer":4,"at":{"body":[-0.0696,1.1238,-0.0377,0.0932]}},
 {"id":"s:costal-cartilages","name":"Costal cartilages","kind":"cartilage","layer":4,"at":{"body":[-0.067,1.2302,0.0646,0.1845]}},
-{"id":"s:skull","name":"Skull","kind":"bone","layer":4,"at":{"body":[-0.0066,1.6155,0.0062,0.1571]}},
+{"id":"s:frontal-bone","name":"Frontal bone","kind":"bone","layer":4,"at":{"body":[0,1.6459,0.0526,0.0882]}},
 {"id":"s:mandible","name":"Mandible","kind":"bone","layer":4,"at":{"body":[0,1.5376,0.0451,0.079]}},
 {"id":"s:hyoid","name":"Hyoid bone","kind":"bone","layer":4,"at":{"body":[0,1.5013,0.021,0.0307]}},
 {"id":"cardio:larynx","name":"Larynx","kind":"airway","layer":1,"at":{"body":[0,1.4779,0.0164,0.0335],"lungs":[-0.0003,1.482,0.0178,0.037]}},
@@ -595,7 +595,20 @@
 {"id":"s:plantar-venous-arch","name":"Plantar venous arch","kind":"vein","layer":4,"at":{"vessels":[-0.081,0.0268,0.0034,0.0293]}},
 {"id":"s:plantar-metatarsal-veins","name":"Plantar metatarsal veins","kind":"vein","layer":4,"how":"D","from":"s:plantar-venous-arch","at":{"vessels":[-0.1026,0.0215,0.0623,0.0867]}},
 {"id":"s:dorsal-venous-arch-foot","name":"Dorsal venous arch of the foot","kind":"vein","layer":4,"at":{"vessels":[-0.0899,0.0539,0.0022,0.0407]}},
-{"id":"s:dorsal-metatarsal-veins","name":"Dorsal metatarsal veins","kind":"vein","layer":4,"how":"D","from":"s:dorsal-venous-arch-foot","at":{"vessels":[-0.1119,0.0386,0.0654,0.0787]}}
+{"id":"s:dorsal-metatarsal-veins","name":"Dorsal metatarsal veins","kind":"vein","layer":4,"how":"D","from":"s:dorsal-venous-arch-foot","at":{"vessels":[-0.1119,0.0386,0.0654,0.0787]}},
+{"id":"s:parietal-bones","name":"Parietal bones","kind":"bone","layer":4,"at":{"body":[-0.0344,1.6476,-0.0306,0.099]}},
+{"id":"s:occipital-bone","name":"Occipital bone","kind":"bone","layer":4,"at":{"body":[0,1.603,-0.0455,0.0982]}},
+{"id":"s:temporal-bones","name":"Temporal bones","kind":"bone","layer":4,"at":{"body":[-0.0412,1.5859,-0.0032,0.0684]}},
+{"id":"s:sphenoid-bone","name":"Sphenoid bone","kind":"bone","layer":4,"at":{"body":[0,1.5853,0.0289,0.0699]}},
+{"id":"s:ethmoid-bone","name":"Ethmoid bone","kind":"bone","layer":4,"at":{"body":[0,1.5856,0.0537,0.0351]}},
+{"id":"s:maxilla","name":"Maxillae","kind":"bone","layer":4,"at":{"body":[-0.0229,1.5654,0.067,0.0533]}},
+{"id":"s:zygomatic-bones","name":"Zygomatic bones","kind":"bone","layer":4,"at":{"body":[-0.047,1.5811,0.0522,0.0369]}},
+{"id":"s:nasal-bones","name":"Nasal bones","kind":"bone","layer":4,"at":{"body":[-0.0042,1.5894,0.0898,0.0193]}},
+{"id":"s:lacrimal-bones","name":"Lacrimal bones","kind":"bone","layer":4,"at":{"body":[-0.0118,1.5856,0.0689,0.0155]}},
+{"id":"s:palatine-bones","name":"Palatine bones","kind":"bone","layer":4,"at":{"body":[-0.0139,1.564,0.0424,0.0297]}},
+{"id":"s:vomer","name":"Vomer","kind":"bone","layer":4,"at":{"body":[0,1.5689,0.0515,0.0331]}},
+{"id":"s:inferior-nasal-conchae","name":"Inferior nasal conchae","kind":"bone","layer":4,"at":{"body":[-0.0096,1.5634,0.0581,0.0213]}},
+{"id":"s:nasal-cartilages","name":"Nasal cartilages","kind":"cartilage","layer":4,"at":{"body":[-0.0062,1.5674,0.0946,0.0299]}}
 ],
 "landmarks": [
 {"id":"msk:acromion","name":"Acromion","at":[-0.1617,1.415,-0.0473],"n":[0.06,0.994,-0.094]},

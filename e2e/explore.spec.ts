@@ -273,6 +273,22 @@ test("joints: the main ones first, the small ones when asked for, and each says 
   await expect(page.locator(".panel .off").getByRole("button", { name: "Elbow joint" })).toBeVisible();
 });
 
+test("the skull comes apart into its bones, with the cartilage of the nose taken off when bones are picked out", async ({ page }) => {
+  await page.goto("./#/atlas/head");
+  await ready(page);
+  await page.getByRole("radio", { name: "Skeleton" }).check({ force: true });
+  const tag = (name: string) => page.locator(".tag", { hasText: name });
+  await expect(tag("Frontal bone")).toBeVisible();
+  await expect(tag("Mandible")).toBeVisible();
+  await page.screenshot({ path: `test-results/screens/atlas-head-skeleton-${test.info().project.name}.png` });
+  await tag("Frontal bone").click();
+  await expect(page.locator(".panel .what")).toHaveText("One of the 8 bones of the cranium.");
+  await page.locator(".panel .off").getByRole("button", { name: "Sphenoid bone" }).click();
+  await expect(h1(page)).toHaveText("Sphenoid bone");
+  await expect(page.locator(".tag.still", { hasText: "Sphenoid bone" })).toBeVisible();
+  await page.screenshot({ path: `test-results/screens/atlas-sphenoid-${test.info().project.name}.png` });
+});
+
 for (const [place, name, everyday] of [["knee", "Tibiofemoral joint", "knee joint"], ["hip", "Acetabulofemoral joint", "hip joint"]] as const)
   test(`the ${everyday} goes by its anatomical name, and is found by its everyday one`, async ({ page }) => {
     await page.goto(`./#/atlas/${place}`);

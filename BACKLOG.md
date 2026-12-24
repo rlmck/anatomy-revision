@@ -10,7 +10,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 4. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
 5. **More cases:** 21 of 40. Clinical reasoning matters most, so this comes before any other content. Musculoskeletal has 11, neuro and cardio 5 each, so do those two next. The learner loves the cases, and climbing.
 6. **Fill the gaps in core topics**, listed below. Each card needs a source and a second read first.
-7. **Label it for the trunk.** It's the main region still missing. The model lacks some parts, so check that each target exists first.
+7. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone are in the atlas now, each on its own, but have no cards. The model lacks some parts, so check that each target exists first.
 8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
 9. **More game sets:** Sort it has 14 of 25, In order has 10 of 15.
 10. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.

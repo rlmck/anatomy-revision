@@ -1,6 +1,6 @@
 import { jointById } from "./joints";
 import { type MoveName, RIG } from "./moves";
-import { landmarkById, type Pack, type Structure, structureById, structures } from "./structures";
+import { CRANIUM, FACE, landmarkById, type Pack, SKULL, type Structure, structureById, structures } from "./structures";
 
 /** Cards about several structures at once, or about where some meet. Everything listed is drawn together. */
 const arms = ["msk:clavicle", "msk:scapula", "msk:humerus", "msk:radius", "msk:ulna", "msk:scaphoid", "msk:metacarpals", "s:phalanges-hand", "s:capitate-bone", "s:hamate-bone", "s:lunate-bone", "s:pisiform-bone", "s:trapezium-bone", "s:trapezoid-bone", "s:triquetrum-bone"];
@@ -27,7 +27,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "msk:talocrural-joint": ["msk:tibia", "msk:fibula", "msk:talus"],
   "msk:subtalar-joint": ["msk:talus", "msk:calcaneus"],
   "msk:erector-spinae": ["s:iliocostalis", "s:longissimus", "s:spinalis"],
-  "msk:axial-skeleton": ["s:skull", "s:mandible", "s:hyoid", "msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "s:coccyx", "msk:sternum", "msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "s:costal-cartilages"],
+  "msk:axial-skeleton": [...SKULL, "s:nasal-cartilages", "s:hyoid", "msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "s:coccyx", "msk:sternum", "msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "s:costal-cartilages"],
   "msk:appendicular-skeleton": [...arms, ...legs],
   "found:cervical": ["msk:atlas", "msk:axis", "msk:cervical-vertebrae"],
   "found:thoracic": ["msk:thoracic-vertebrae"],
@@ -90,6 +90,14 @@ const ON: Record<string, string> = {
   "msk:ilium": "msk:hip-bone", "msk:ischium": "msk:hip-bone", "msk:pubis": "msk:hip-bone", "msk:acetabulum": "msk:hip-bone", "msk:asis": "msk:hip-bone", "s:aiis": "msk:hip-bone", "s:iliac-crest": "msk:hip-bone", "msk:ischial-tuberosity": "msk:hip-bone",
   "msk:greater-trochanter": "msk:femur", "s:lesser-trochanter": "msk:femur", "s:head-of-femur": "msk:femur", "s:neck-of-femur": "msk:femur", "s:linea-aspera": "msk:femur", "s:medial-condyle-femur": "msk:femur", "s:lateral-condyle-femur": "msk:femur",
   "msk:tibial-tuberosity": "msk:tibia", "msk:medial-malleolus": "msk:tibia", "s:head-of-fibula": "msk:fibula", "msk:lateral-malleolus": "msk:fibula",
+};
+/** What the atlas says about a bone of the skull, which has no card, and the others in its half. From the US National Cancer Institute's training pages. */
+export const skullBone = (id: string): { what: string; group: string; others: readonly string[] } | null => {
+  const half = CRANIUM.includes(id) ? (["cranium", CRANIUM, 8] as const) : FACE.includes(id) ? (["face", FACE, 14] as const) : null;
+  if (!half) return null;
+  const [group, all, n] = half;
+  const pair = !/^s:(frontal|occipital|sphenoid|ethmoid|vomer|mandible)/.test(id);
+  return { what: pair ? `A pair of bones, two of the ${n} in the ${group}` : `One of the ${n} bones of the ${group}`, group, others: all.filter((x) => x !== id) };
 };
 export const boneOf = (mark: string) => structureById.get(ON[mark] ?? "");
 

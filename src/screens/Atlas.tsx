@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
-import { ACTIONS, boneOf, branchesOf, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
+import { ACTIONS, boneOf, branchesOf, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, skullBone, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
 import { type Joint, jointById, JOINTS, pointsOf } from "../atlas/joints";
 import { look, type Mode, NONE } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
@@ -340,7 +340,7 @@ export function Atlas({ app }: { app: App }) {
         if (!picked) setSeen([...meets.map((d) => d.id), ...[...inView].sort((a, b) => Number(central(b)) - Number(central(a))).map((q) => q.id)]);
         const from = structureById.get(picked ?? "")?.from;
         // What was picked comes first, then its own parts, then what it comes from and what comes off it.
-        const rank = (id: string) => (id === picked ? 5 : parts.some((x) => x.id === id) ? 4 : line && (id === from || structureById.get(id)!.from === picked) ? 3 : picked && !stays ? 0 : cardById.has(id) ? 2 : 1);
+        const rank = (id: string) => (id === picked ? 5 : parts.some((x) => x.id === id) ? 4 : line && (id === from || structureById.get(id)!.from === picked) ? 3 : picked && !stays ? 0 : cardById.has(id) || (layer === 4 && placeId === "head" && skullBone(id)) ? 2 : 1);
         const chosen = inView.filter((q) => rank(q.id) > (central(q) ? 0 : 2)).sort((a, b) => rank(b.id) - rank(a.id) || b.size - a.size);
         const room = picked && !line ? 4 : wide ? 14 : 9;
         list = [...meets.map((d) => ({ ...d, name: short(called(d.id)) })), ...chosen.map((q) => ({ id: q.id, name: short(called(q.id), q.id), x: q.x, y: q.y }))].slice(0, room);
@@ -433,6 +433,7 @@ export function Atlas({ app }: { app: App }) {
   const go = (id: string) => open(id, seen.includes(id));
   /** The bones that meet at a joint, or the joints a bone is part of. */
   const meets = joint ? joint.bones : structure?.kind === "bone" ? JOINTS.filter((j) => j.bones.includes(structure.id)).map((j) => j.id) : [];
+  const ofSkull = picked ? skullBone(picked) : null;
   const flick = (sort: Sort) => {
     const next = new Set(on);
     if (!next.delete(sort)) next.add(sort);
@@ -611,7 +612,7 @@ export function Atlas({ app }: { app: App }) {
               <h1 ref={heading} tabIndex={-1} data-long={title.length > 22 || undefined}>
                 {title}
               </h1>
-              <p class="what">{card ? card.definition : joint ? `${joint.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
+              <p class="what">{card ? card.definition : joint ? `${joint.what}.` : ofSkull ? `${ofSkull.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
               {parent && (
                 <p class="from">
                   {comes(structure!)}{" "}
@@ -650,6 +651,20 @@ export function Atlas({ app }: { app: App }) {
                       <li key={id}>
                         <button type="button" class="chip" onClick={() => go(id)}>
                           {short(cardById.get(id)?.term ?? called(id))}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {ofSkull && (
+                <div class="off">
+                  <h2>{`Others in the ${ofSkull.group}`}</h2>
+                  <ul>
+                    {ofSkull.others.map((id) => (
+                      <li key={id}>
+                        <button type="button" class="chip" onClick={() => go(id)}>
+                          {called(id)}
                         </button>
                       </li>
                     ))}

@@ -1,22 +1,27 @@
 # Turns the parts listed in parts.json into light meshes for the phone, one raw file per pack. pack.mjs then compresses them.
-#   blender -b --factory-startup --disable-autoexec Startup.blend -P tools/atlas/build.py -- parts.json outdir pack
-import bpy, sys, json, os, math, mathutils, numpy as np, time, random
+#   blender -b --factory-startup --disable-autoexec Startup.blend -P tools/atlas/build.py -- parts.json outdir pack [regex]
+# With a regex, only the model objects it matches are meshed again. Everything else in the pack is kept exactly as it was.
+import bpy, sys, json, os, re, math, mathutils, numpy as np, time, random
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
-parts_file, out, pack = sys.argv[sys.argv.index("--") + 1:]
+parts_file, out, pack, *rest = sys.argv[sys.argv.index("--") + 1:]
+only = re.compile(rest[0]) if rest else None
 cfg = json.load(open(parts_file)); t0 = time.time()
 # Triangles per square metre of surface. The skin of the figure is about 2 square metres.
 DENSITY = {"muscle": 105e3, "tendon": 60e3, "bone": 95e3, "cartilage": 80e3, "ligament": 90e3, "nerve": 1e9, "artery": 1e9, "vein": 1e9, "lung": 90e3, "airway": 400e3, "valve": 2.2e6}
 if pack == "brain": DENSITY["nerve"] = 330e3
 if pack == "heart": DENSITY.update(artery=1.1e6, vein=1.1e6, muscle=1.2e6)
 
+# The skull is made of small bones that are looked at one by one, and the nose is all edges, so they get more than their size would.
+DETAIL = [(r"^(Nasal bone|Nasal septal|Lateral process of nasal|Major alar)", 1e9), (r"^(Sphenoid|Ethmoid|Maxilla|Zygomatic|Lacrimal|Palatine|Vomer|Inferior nasal concha)", 330e3), (r"^(Frontal|Parietal|Occipital|Temporal) bone", 170e3)]
+
 pieces = []  # structure id, side (0 midline, 1 right), role (0 body, 1 origin, 2 insertion), co, tri, tendon, normals, layer
 def take(sid, name, kind, layer, role):
     co, tri, ten = object_mesh(name)
     if not len(tri): return
-    want = int(area(co, tri) * DENSITY[kind])
+    want = int(area(co, tri) * next((d for n, d in DETAIL if re.match(n, name)), DENSITY[kind]))
     want = max(want, min(len(tri), 160))
     if kind in ("nerve", "artery", "vein") and bpy.data.objects[name].type == "CURVE": want = len(tri)
     n0 = normals(co, tri)
@@ -41,7 +46,23 @@ def take(sid, name, kind, layer, role):
 
 chosen = [s for s in cfg["structures"] if s["pack"] == pack]
 for s in chosen:
-    for n in s["objects"]: take(s["id"], n, s["kind"], s["layer"], 0)
+    for n in s["objects"]:
+        if not only or only.search(n): take(s["id"], n, s["kind"], s["layer"], 0)
+fresh = list(pieces)
+if only:  # The rest as they are now, for the shadows and for writing back.
+    layer_of = {n: s["layer"] for s in chosen for n in s["objects"]}
+    old_meta = json.load(open(f"{out}/{pack}.json")); buf = open(f"{out}/{pack}.raw", "rb").read(); at = 0; kept = []
+    def read(ty, n):
+        global at
+        a = np.frombuffer(buf, ty, n, at).copy(); at += n * 4
+        return a
+    for m in old_meta:
+        p = dict(m, co=read(np.float32, m["v"] * 3).reshape(-1, 3), nor=read(np.float32, m["v"] * 3).reshape(-1, 3), ao=read(np.float32, m["v"]), ten=read(np.float32, m["v"]), tri=read(np.uint32, m["t"] * 3).reshape(-1, 3), layer=layer_of.get(m["name"], 4))
+        kept.append(p)
+    new = {p["name"]: p for p in fresh}
+    # Each one goes back in its old place, so the file changes as little as it can.
+    pieces = [new.pop(p["name"], p) if not p["role"] else p for p in kept]
+    pieces = [p for p in pieces if not p["role"]] + list(new.values()) + [p for p in pieces if p["role"]]
 print("meshed", len(pieces), sum(len(p["tri"]) for p in pieces), round(time.time() - t0), "s", flush=True)
 
 # Soft shadow where surfaces meet, worked out once here. A piece is only shaded by things at its own depth or deeper, so
@@ -55,12 +76,12 @@ reach = {"brain": 0.012, "heart": 0.012}.get(pack, 0.028)
 for layer in sorted({p["layer"] for p in pieces}):
     v, t, k = [], [], 0
     for p in pieces:
-        if p["layer"] < layer: continue
+        if p["layer"] < layer or p["role"]: continue
         for sx in ((1, -1) if p["side"] else (1,)):
             v.append(p["co"] * [sx, 1, 1]); t.append(p["tri"] + k); k += len(p["co"])
     tree = BVHTree.FromPolygons(np.vstack(v).tolist(), np.vstack(t).tolist())
     for p in pieces:
-        if p["layer"] != layer: continue
+        if p["layer"] != layer or p["role"] or not any(p is f for f in fresh): continue
         ao = np.ones(len(p["co"]), np.float32)
         for i, (c, n) in enumerate(zip(p["co"], p["nor"])):
             n = mathutils.Vector(n); a = n.orthogonal().normalized(); b = n.cross(a); o = mathutils.Vector(c) + n * 0.0006; s = 0
@@ -71,7 +92,7 @@ for layer in sorted({p["layer"] for p in pieces}):
         p["ao"] = ao
 print("shaded", round(time.time() - t0), "s", flush=True)
 
-if pack == "body":  # Attachments sit a hair above the bone and are never decimated.
+if pack == "body" and not only:  # Attachments sit a hair above the bone and are never decimated.
     first = len(pieces)
     for key, names in cfg["patches"].items():
         sid, role = key.split("|")

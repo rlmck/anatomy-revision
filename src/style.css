@@ -245,7 +245,7 @@ nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight:
 /* about */
 .about main { max-width: 640px; padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
 .about h1 { margin-top: 18px; font-size: 34px; }
-.about p + p, .about p + .btn, .about .missed + .btn { margin-top: 12px; }
+.about p + p, .about .btn + p, .about p + .btn, .about .missed + .btn { margin-top: 12px; }
 .about .btn { max-width: 340px; }
 .theme { margin-top: 22px; padding: 0; border: 0; }
 .theme legend { padding: 0; font-weight: 600; }

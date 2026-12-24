@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useRef } from "preact/hooks";
 import type { App } from "./app";
-import { offlineState, onOffline, updateState } from "./update";
+import { checkState, offlineState, onOffline, updateState } from "./update";
 
 export function useApp(app: App) {
   const [, redraw] = useReducer((n: number) => n + 1, 0);
@@ -18,6 +18,11 @@ export function useUpdate() {
   const [, redraw] = useReducer((n: number) => n + 1, 0);
   useLayoutEffect(() => onOffline(() => redraw(0)), []);
   return updateState();
+}
+
+export function useUpdateCheck() {
+  useUpdate();
+  return checkState();
 }
 
 /**

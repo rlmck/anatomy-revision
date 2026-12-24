@@ -1,8 +1,9 @@
 import { useEffect, useState } from "preact/hooks";
 import type { App } from "../app";
 import { cards } from "../content";
-import { useOffline } from "../hooks";
+import { useOffline, useUpdate, useUpdateCheck } from "../hooks";
 import { chooseTheme, theme as current } from "../theme";
+import { lookForUpdate, type Check } from "../update";
 import { Page } from "./Root";
 
 /** Chrome offers installing through an event that has to be caught early and kept. */
@@ -23,8 +24,20 @@ const THEMES = [
   ["dark", "Dark"],
 ] as const;
 
+const CHECKED: Record<Check, string> = {
+  none: "",
+  checking: "Looking for a newer version.",
+  newest: "This is the newest version.",
+  downloading: "A newer version is downloading. Keep this open for a few minutes.",
+  late: "A newer version is out, but it can't be fetched yet. Try again in ten minutes.",
+  failed: "Couldn't get the newest version. Check your connection and try again.",
+};
+
 export function About({ app }: { app: App }) {
   const offline = useOffline();
+  const update = useUpdate();
+  const check = useUpdateCheck();
+  useEffect(() => void lookForUpdate(), []);
   const [theme, setTheme] = useState(current());
   const [canInstall, setCanInstall] = useState(!!installEvent);
   useEffect(() => {
@@ -53,6 +66,16 @@ export function About({ app }: { app: App }) {
             Your progress is saved here and is never sent anywhere.
           </p>
           <p>{__VERSION__}</p>
+          {offline === "ready" && (
+            <>
+              <p role="status">{update === "none" ? CHECKED[check] : "A newer version is ready. Tap the message at the top to switch to it."}</p>
+              {update === "none" && (
+                <button type="button" class="btn quiet" disabled={check === "checking" || check === "downloading"} onClick={() => void lookForUpdate()}>
+                  Check for updates
+                </button>
+              )}
+            </>
+          )}
           {canInstall ? (
             <button
               type="button"

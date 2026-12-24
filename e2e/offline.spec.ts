@@ -154,3 +154,39 @@ test("an update never interrupts a session, here or in another window", async ({
   await page.keyboard.press("Enter");
   expect(await position(page)).toEqual(at);
 });
+
+test("opening the app or coming back to it switches to a stored update", async ({ page, context, baseURL }) => {
+  await installed(page);
+  await expect(page.getByText("This is the newest version.")).toBeVisible();
+  await publish(page, baseURL!);
+  await expect(page.getByRole("button", { name: UPDATE })).toBeVisible();
+  // A second window keeps the old version in charge, which used to make every later start open the old one.
+  const other = await context.newPage();
+  await other.goto("./#/about");
+  await expect(other.getByText("This is the newest version.")).toBeVisible();
+  expect(await isWaiting(other)).toBe(false);
+  await other.close();
+  await expect(page.getByRole("button", { name: UPDATE })).toHaveCount(0);
+
+  // Coming back to an app that was left open.
+  await page.waitForLoadState();
+  await publish(page, baseURL!, "3");
+  await expect(page.getByRole("button", { name: UPDATE })).toBeVisible();
+  await mark(page);
+  await page.evaluate(() => void document.dispatchEvent(new Event("visibilitychange")));
+  await expect.poll(() => marked(page)).toBe(false);
+  await expect(page.getByText("This is the newest version.")).toBeVisible();
+  expect(await isWaiting(page)).toBe(false);
+});
+
+test("About says when a newer version is out or can't be fetched yet", async ({ page }) => {
+  await page.goto("./#/about");
+  // Right on a first visit too, before the app has ever been opened again.
+  await expect(page.getByText("This is the newest version.")).toBeVisible({ timeout: BODY_WAIT });
+  await page.route("**/version.json?*", (r) => r.fulfill({ json: { version: "Version 999" } }));
+  await page.getByRole("button", { name: "Check for updates" }).click();
+  await expect(page.getByText("A newer version is out")).toBeVisible();
+  await page.unroute("**/version.json?*");
+  await page.getByRole("button", { name: "Check for updates" }).click();
+  await expect(page.getByText("This is the newest version.")).toBeVisible();
+});

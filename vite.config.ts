@@ -36,10 +36,12 @@ export default defineConfig(({ command }) => ({
   plugins: [
     preact(),
     {
-      name: "dark-manifest",
+      name: "extra-files",
       apply: "build",
       generateBundle() {
         this.emitFile({ type: "asset", fileName: "manifest-dark.webmanifest", source: JSON.stringify(manifest("#1b3040")) });
+        // Never stored on the device, so the app can always ask which version is newest. See src/update.ts.
+        this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version: VERSION }) });
       },
     },
     VitePWA({

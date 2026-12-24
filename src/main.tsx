@@ -12,10 +12,12 @@ import "./session.css";
 import "./play.css";
 import "./motion.css";
 import { startShell } from "./shell";
-import { keepUpdated } from "./update";
+import { keepUpdated, openNewest } from "./update";
 
+await openNewest();
 const app = new App(await Store.open());
 await app.start();
 startShell();
 render(<Root app={app} />, document.getElementById("app")!);
-keepUpdated();
+// The main screens can be drawn again from what's saved. The others may be showing something that isn't, such as a round's results.
+keepUpdated(() => !app.searching && ["today", "practise", "progress", "guides", "about"].includes(app.screen));

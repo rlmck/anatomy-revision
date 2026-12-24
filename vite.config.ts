@@ -8,7 +8,7 @@ const BASE = "/anatomy-revision/";
 // Shown in About, so it's easy to tell which version a phone is running. GitHub numbers each publish.
 const RUN = process.env.GITHUB_RUN_NUMBER;
 const DATE = new Date().toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
-const VERSION = RUN ? `Version ${RUN} (${process.env.GITHUB_SHA?.slice(0, 7)}), published ${DATE}.` : `Test version, built ${DATE}.`;
+const VERSION = RUN ? `Version ${RUN}. Published ${DATE} (${process.env.GITHUB_SHA?.slice(0, 7)}).` : `Test version. Built ${DATE}.`;
 
 /** `strip` is the bar Android draws below the tabs, so it's the colour of the tabs: --bar in style.css. src/theme.ts picks between the two. */
 const manifest = (strip: string) => ({

@@ -7,6 +7,7 @@ import "./atlas.css";
 import "./map.css";
 import "./guide.css";
 import "./conditions.css";
+import "./about.css";
 import "./figure.css";
 import "./session.css";
 import "./play.css";

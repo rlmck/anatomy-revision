@@ -512,7 +512,7 @@
     "card": "neuro:basal-ganglia",
     "q": "What do the basal ganglia do, and which condition affects them?",
     "points": ["They help start and control movement", "They lie deep under the cortex", "Parkinson's disease, where they run short of dopamine"],
-    "why": { "q": "What would you see?", "a": "Slow movement, stiffness and a tremor at rest." },
+    "why": { "q": "What would you see in someone with it?", "a": "Slow movement, stiffness and a tremor at rest." },
     "from": ["neuro:basal-ganglia", "neuro:midbrain"]
   },
   {

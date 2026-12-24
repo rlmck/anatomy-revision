@@ -776,12 +776,12 @@
 "braincover": {
   "big": [
     {"t":"Three coverings wrap the brain and spinal cord, with a cushion of fluid between the inner two.","from":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater","neuro:subarachnoid-space"]},
-    {"t":"Three arteries on each side feed the cerebrum. Know which area each one feeds, and you can work out where a stroke is from what the person can't do.","from":["neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]}
+    {"t":"Three arteries on each side feed the cerebrum. Know which area each one feeds, and what the person can't do gives you a good clue to which one is blocked.","from":["neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]}
   ],
   "groups": [
     {"name":"The three coverings","t":"From the outside in: a tough one, a web-like one, and one that clings to the brain.","from":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater"],"cards":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater"]},
-    {"name":"The spaces between them","t":"One is outside the tough layer. The other is full of fluid, and it's where a lumbar puncture goes.","from":["neuro:epidural-space","neuro:subarachnoid-space"],"cards":["neuro:epidural-space","neuro:subarachnoid-space"]},
-    {"name":"The arteries","t":"One for the inner side at the front, one for most of the outer side, one for the back. A ring underneath joins the supply from the front of the neck to the supply from the back.","from":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"],"cards":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]},
+    {"name":"The spaces around them","t":"One is outside the tough layer. The other is full of fluid, and it's where a lumbar puncture goes.","from":["neuro:epidural-space","neuro:subarachnoid-space"],"cards":["neuro:epidural-space","neuro:subarachnoid-space"]},
+    {"name":"The arteries","t":"One for the inner side at the front, one for most of the outer side, one for the back. A ring underneath joins the supply from the carotid arteries to the supply from the vertebral arteries.","from":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"],"cards":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]},
     {"name":"The filter","t":"It decides what passes from the blood into the brain.","from":["neuro:blood-brain-barrier"],"cards":["neuro:blood-brain-barrier"]}
   ],
   "together": { "name": "From the skull down to the brain", "steps": [
@@ -810,7 +810,7 @@
   "groups": [
     {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
     {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:dorsal-root-ganglion","neuro:ventral-root","neuro:spinal-nerve"]},
-    {"name":"Inside the grey matter","t":"Sensory signals arrive at the back. Small nerve cells pass them on to others.","from":["neuro:posterior-horn","neuro:interneuron"],"cards":["neuro:posterior-horn","neuro:interneuron"]},
+    {"name":"Inside the grey matter","t":"Sensory signals arrive at the back. Some nerve cells just pass signals on to others.","from":["neuro:posterior-horn","neuro:interneuron"],"cards":["neuro:posterior-horn","neuro:interneuron"]},
     {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle. In the cord, the lower one starts in the anterior horn.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"]},
     {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
   ],

@@ -358,7 +358,7 @@
     {"name":"The spine, top to bottom","t":"Seven, twelve, five, then five fused into one.","from":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"],"cards":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"]},
     {"name":"The two that turn the head","t":"C1 carries the skull. C2 has the peg it turns on.","from":["msk:atlas","msk:axis"],"cards":["msk:atlas","msk:axis"]},
     {"name":"Between and around the bones","t":"A pad to cushion, a gap for the nerve, and bony points at the back and sides.","from":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"],"cards":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"]},
-    {"name":"The ribcage","t":"Ribs are sorted by how, or whether, they join the sternum.","from":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"],"cards":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"]},
+    {"name":"The ribcage","t":"Ribs are sorted by how, or whether, they join the sternum.","from":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"],"cards":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs","msk:sternal-angle"]},
     {"name":"Curves","t":"Two are normal from the side. A sideways curve isn't.","from":["msk:lordosis","msk:kyphosis","msk:scoliosis"],"cards":["msk:lordosis","msk:kyphosis","msk:scoliosis"]}
   ],
   "together": { "name": "Nod, shake and carry", "steps": [
@@ -965,7 +965,8 @@
   "groups": [
     {"name":"The pathway, in order","t":"Start, pause, down the middle, then out through the walls.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"],"cards":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"]},
     {"name":"Reading it","t":"Sticky pads on the skin pick up the signal behind each beat.","from":["cardio:electrocardiogram"],"cards":["cardio:electrocardiogram"]},
-    {"name":"When the rhythm changes","t":"Irregular, fast and slow.","from":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"],"cards":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"]}
+    {"name":"When the rhythm changes","t":"Irregular, fast and slow.","from":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"],"cards":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"]},
+    {"name":"Three parts of the trace","t":"Atria, then ventricles, then recovery.","from":["cardio:p-wave","cardio:qrs-complex","cardio:t-wave"],"cards":["cardio:p-wave","cardio:qrs-complex","cardio:t-wave"]}
   ],
   "together": { "name": "One heartbeat", "steps": [
     {"h":"Start","t":"The SA node fires, 60 to 100 times a minute at rest.","from":["cardio:sinoatrial-node"],"fig":"beat:0"},
@@ -977,12 +978,14 @@
     {"h":"Feeling a pulse","t":"If it's irregularly irregular, think of atrial fibrillation.","from":["cardio:atrial-fibrillation"]},
     {"h":"Why AF matters","t":"Blood can pool and clot in the atria, which raises the risk of stroke.","from":["cardio:atrial-fibrillation"]},
     {"h":"Fast isn't always wrong","t":"Over 100 is normal during exercise.","from":["cardio:tachycardia"]},
-    {"h":"Slow isn't always wrong","t":"Under 60 is often normal in athletes and during sleep.","from":["cardio:bradycardia"]}
+    {"h":"Slow isn't always wrong","t":"Under 60 is often normal in athletes and during sleep.","from":["cardio:bradycardia"]},
+    {"h":"No clear P waves","t":"That's what atrial fibrillation looks like, along with an irregular beat.","from":["cardio:p-wave","cardio:atrial-fibrillation"]}
   ],
   "mix": [
     {"a":"cardio:sinoatrial-node","b":"cardio:atrioventricular-node","t":"The SA node sets the pace. The AV node adds the pause."},
     {"a":"cardio:tachycardia","b":"cardio:bradycardia","t":"Tachycardia is over 100. Bradycardia is under 60. Brady has the brakes on."},
-    {"a":"cardio:bundle-of-his","b":"cardio:purkinje-fibres","t":"The bundle runs down between the ventricles. The fibres spread out through their walls."}
+    {"a":"cardio:bundle-of-his","b":"cardio:purkinje-fibres","t":"The bundle runs down between the ventricles. The fibres spread out through their walls."},
+    {"a":"cardio:qrs-complex","b":"cardio:t-wave","t":"The QRS is the ventricles switching on. The T wave is them recovering."}
   ]
 },
 "haemo": {
@@ -994,7 +997,10 @@
   "groups": [
     {"name":"The two halves","t":"Systole is the top number of a blood pressure, diastole the bottom one.","from":["cardio:systole","cardio:diastole"],"cards":["cardio:systole","cardio:diastole"]},
     {"name":"How much blood","t":"Beats a minute, times blood per beat, gives blood per minute.","from":["cardio:cardiac-output"],"cards":["cardio:heart-rate","cardio:stroke-volume","cardio:cardiac-output"]},
-    {"name":"How hard it pushes","t":"Measured with a cuff on the arm.","from":["cardio:blood-pressure"],"cards":["cardio:blood-pressure"]}
+    {"name":"How hard it pushes","t":"Measured with a cuff on the arm.","from":["cardio:blood-pressure"],"cards":["cardio:blood-pressure"]},
+    {"name":"Keeping pressure steady","t":"Sensors in artery walls notice a drop and help to correct it. A big drop on standing up can make you dizzy.","from":["cardio:baroreceptors","cardio:postural-hypotension"],"cards":["cardio:baroreceptors","cardio:postural-hypotension"]},
+    {"name":"Before and after","t":"One is how full the ventricles are before the squeeze. The other is what they push against.","from":["cardio:preload","cardio:afterload"],"cards":["cardio:preload","cardio:afterload"]},
+    {"name":"Lub-dub","t":"Two pairs of valves shutting, one after the other.","from":["cardio:first-heart-sound","cardio:second-heart-sound"],"cards":["cardio:first-heart-sound","cardio:second-heart-sound"]}
   ],
   "together": { "name": "One beat, as a pressure", "steps": [
     {"h":"Squeeze","t":"The ventricles contract. Pressure climbs to its highest: the systolic number.","from":["cardio:systole"],"fig":"pressure:0"},
@@ -1004,12 +1010,15 @@
   "physio": [
     {"h":"High blood pressure","t":"In the UK, 140/90 or higher in a clinic is usually considered high.","from":["cardio:blood-pressure"]},
     {"h":"What training does","t":"Endurance training raises stroke volume, and very fit people often have a lower heart rate.","from":["cardio:stroke-volume","cardio:heart-rate"]},
-    {"h":"Feeding the heart itself","t":"The left ventricle's muscle gets most of its blood in diastole.","from":["cardio:diastole"]}
+    {"h":"Feeding the heart itself","t":"The left ventricle's muscle gets most of its blood in diastole.","from":["cardio:diastole"]},
+    {"h":"The first time out of bed","t":"Blood pressure can drop on standing, causing dizziness and falls.","from":["cardio:postural-hypotension"]}
   ],
   "mix": [
     {"a":"cardio:systole","b":"cardio:diastole","t":"Systole is the squeeze. Diastole is the rest."},
     {"a":"cardio:stroke-volume","b":"cardio:cardiac-output","t":"Stroke volume is one beat. Cardiac output is one minute."},
-    {"a":"cardio:heart-rate","b":"cardio:cardiac-output","t":"Heart rate counts beats. Cardiac output measures blood."}
+    {"a":"cardio:heart-rate","b":"cardio:cardiac-output","t":"Heart rate counts beats. Cardiac output measures blood."},
+    {"a":"cardio:preload","b":"cardio:afterload","t":"Preload is the stretch before the squeeze. Afterload is what the squeeze pushes against."},
+    {"a":"cardio:first-heart-sound","b":"cardio:second-heart-sound","t":"The first is the tricuspid and mitral valves. The second is the aortic and pulmonary valves."}
   ]
 },
 "vessel": {
@@ -1021,7 +1030,8 @@
     {"name":"The two loops","t":"Right side to lungs to left side. Left side to body to right side.","from":["cardio:pulmonary-circulation","cardio:systemic-circulation"],"cards":["cardio:pulmonary-circulation","cardio:systemic-circulation"]},
     {"name":"Three kinds of vessel","t":"Strong walls out, the thinnest walls for swapping, thin walls and valves back.","from":["cardio:artery","cardio:capillary","cardio:vein"],"cards":["cardio:artery","cardio:capillary","cardio:vein"]},
     {"name":"The great vessels","t":"The biggest pipes in and out of the heart.","from":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"],"cards":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"]},
-    {"name":"One you can feel","t":"On the thumb side of the inner wrist.","from":["cardio:radial-pulse"],"cards":["cardio:radial-pulse"]}
+    {"name":"One you can feel","t":"On the thumb side of the inner wrist.","from":["cardio:radial-pulse"],"cards":["cardio:radial-pulse"]},
+    {"name":"Steering the blood","t":"The smallest arteries narrow or widen to send blood where it's needed. In the legs, muscles help to send it back.","from":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"],"cards":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"]}
   ],
   "together": { "name": "Twice round", "steps": [
     {"h":"Out to the body","t":"The left ventricle pumps into the aorta, and arteries carry the blood on.","from":["cardio:systemic-circulation","cardio:aorta","cardio:artery"],"fig":"circuit:0"},
@@ -1032,13 +1042,15 @@
   "physio": [
     {"h":"Taking a pulse","t":"The radial artery at the wrist is the usual place to check rate and rhythm.","from":["cardio:radial-pulse"]},
     {"h":"The exception to remember","t":"The pulmonary artery carries blood low in oxygen, and the pulmonary vein carries blood rich in it.","from":["cardio:pulmonary-artery","cardio:pulmonary-vein"]},
-    {"h":"Getting blood back up","t":"Valves in the limb veins stop it flowing backwards.","from":["cardio:vein"]}
+    {"h":"Getting blood back up","t":"Valves in the limb veins stop it flowing backwards.","from":["cardio:vein"]},
+    {"h":"Ankle exercises in bed","t":"Moving the ankles up and down squeezes the leg veins and helps blood back to the heart.","from":["cardio:calf-muscle-pump"]}
   ],
   "mix": [
     {"a":"cardio:artery","b":"cardio:vein","t":"Artery: away from the heart. Vein: back to it."},
     {"a":"cardio:pulmonary-artery","b":"cardio:pulmonary-vein","t":"The artery takes blood to the lungs, low in oxygen. The vein brings it back, rich in oxygen."},
     {"a":"cardio:superior-vena-cava","b":"cardio:inferior-vena-cava","t":"Superior drains the head, neck and arms. Inferior drains the lower body."},
-    {"a":"cardio:systemic-circulation","b":"cardio:pulmonary-circulation","t":"Systemic goes round the body. Pulmonary goes through the lungs."}
+    {"a":"cardio:systemic-circulation","b":"cardio:pulmonary-circulation","t":"Systemic goes round the body. Pulmonary goes through the lungs."},
+    {"a":"cardio:vasoconstriction","b":"cardio:vasodilation","t":"Constriction narrows. Dilation widens."}
   ]
 },
 "airway": {
@@ -1049,7 +1061,9 @@
   "groups": [
     {"name":"Above the windpipe","t":"A shared passage, the voice box, and the flap that guards it.","from":["cardio:pharynx","cardio:larynx","cardio:epiglottis"],"cards":["cardio:pharynx","cardio:larynx","cardio:epiglottis"]},
     {"name":"The tubes","t":"One wide tube held open by cartilage, then smaller and smaller branches. The smallest have no cartilage.","from":["cardio:trachea","cardio:bronchi","cardio:bronchioles"],"cards":["cardio:trachea","cardio:bronchi","cardio:bronchioles"]},
-    {"name":"The end of the line","t":"Where oxygen and carbon dioxide are swapped.","from":["cardio:alveoli"],"cards":["cardio:alveoli"]}
+    {"name":"The end of the line","t":"Where oxygen and carbon dioxide are swapped.","from":["cardio:alveoli"],"cards":["cardio:alveoli"]},
+    {"name":"Where the windpipe divides","t":"A ridge marks the split. The right side is the wider and steeper one.","from":["cardio:carina","cardio:right-main-bronchus"],"cards":["cardio:carina","cardio:right-main-bronchus"]},
+    {"name":"Keeping the tubes clean","t":"Tiny hairs carry mucus up towards the throat.","from":["cardio:cilia"],"cards":["cardio:cilia"]}
   ],
   "together": { "name": "The way down", "steps": [
     {"h":"Throat","t":"The pharynx runs from behind the nose to the larynx.","from":["cardio:pharynx"],"pic":"cardio:pharynx"},
@@ -1061,12 +1075,14 @@
   "physio": [
     {"h":"Asthma","t":"Smooth muscle in the bronchioles tightens.","from":["cardio:bronchioles"]},
     {"h":"Swallowing","t":"The epiglottis helps stop food going down the windpipe.","from":["cardio:epiglottis"]},
-    {"h":"Why so many sacs","t":"Hundreds of millions of alveoli give a huge surface.","from":["cardio:alveoli"]}
+    {"h":"Why so many sacs","t":"Hundreds of millions of alveoli give a huge surface.","from":["cardio:alveoli"]},
+    {"h":"Something breathed in","t":"It more often ends up in the right main bronchus, which is wider and steeper.","from":["cardio:right-main-bronchus"]}
   ],
   "mix": [
     {"a":"cardio:pharynx","b":"cardio:larynx","t":"The pharynx is the throat. The larynx is the voice box below it."},
     {"a":"cardio:bronchi","b":"cardio:bronchioles","t":"Bronchi are the main airways. Bronchioles are the small ones, with no cartilage."},
-    {"a":"cardio:larynx","b":"cardio:trachea","t":"The larynx has the vocal cords. The trachea is the windpipe below it."}
+    {"a":"cardio:larynx","b":"cardio:trachea","t":"The larynx has the vocal cords. The trachea is the windpipe below it."},
+    {"a":"cardio:carina","b":"cardio:right-main-bronchus","t":"The carina is the ridge where the trachea splits. The right main bronchus is the tube on one side of it."}
   ]
 },
 "lung": {
@@ -1078,7 +1094,9 @@
     {"name":"The lungs and their lining","t":"Three lobes on the right. Two on the left, with a notch for the heart. Pleura covers both.","from":["cardio:right-lung","cardio:left-lung","cardio:pleura"],"cards":["cardio:right-lung","cardio:left-lung","cardio:pleura"]},
     {"name":"Muscles for breathing in","t":"The diaphragm does most of it. The others lift the ribs.","from":["cardio:diaphragm","cardio:external-intercostals","cardio:accessory-muscles-of-breathing"],"cards":["cardio:diaphragm","cardio:external-intercostals","cardio:accessory-muscles-of-breathing"]},
     {"name":"Muscles for blowing out","t":"Only needed when you force it.","from":["cardio:internal-intercostals"],"cards":["cardio:internal-intercostals"]},
-    {"name":"The two halves of a breath","t":"Breathing in is active. Breathing out is passive at rest.","from":["cardio:inspiration","cardio:expiration"],"cards":["cardio:inspiration","cardio:expiration"]}
+    {"name":"The two halves of a breath","t":"Breathing in is active. Breathing out is passive at rest.","from":["cardio:inspiration","cardio:expiration"],"cards":["cardio:inspiration","cardio:expiration"]},
+    {"name":"The gap around the lung","t":"A thin space with a little fluid in it. Air or too much fluid there presses on the lung or lets it collapse.","from":["cardio:pleural-cavity","cardio:pneumothorax","cardio:pleural-effusion"],"cards":["cardio:pleural-cavity","cardio:pneumothorax","cardio:pleural-effusion"]},
+    {"name":"Keeping the lungs open","t":"How easily they stretch, what stops the air sacs collapsing, and what it's called when part of a lung does.","from":["cardio:compliance","cardio:surfactant","cardio:atelectasis"],"cards":["cardio:compliance","cardio:surfactant","cardio:atelectasis"]}
   ],
   "together": { "name": "One breath", "steps": [
     {"h":"The diaphragm flattens","t":"It contracts and draws air in.","from":["cardio:diaphragm"],"pic":"cardio:diaphragm"},
@@ -1090,12 +1108,15 @@
   "physio": [
     {"h":"Working hard to breathe","t":"Neck muscles in use at rest can be a sign of breathing difficulty.","from":["cardio:accessory-muscles-of-breathing"]},
     {"h":"High neck injuries matter","t":"The phrenic nerve comes from C3 to C5 and supplies the diaphragm.","from":["cardio:diaphragm","neuro:phrenic-nerve"]},
-    {"h":"Teaching a strong huff","t":"Forced breathing out uses the abdominals and internal intercostals.","from":["cardio:expiration","cardio:internal-intercostals"]}
+    {"h":"Teaching a strong huff","t":"Forced breathing out uses the abdominals and internal intercostals.","from":["cardio:expiration","cardio:internal-intercostals"]},
+    {"h":"After an operation","t":"Part of a lung can collapse. Deep breathing and getting up early help to prevent it.","from":["cardio:atelectasis"]},
+    {"h":"Sudden, sharp pain on one side","t":"With breathlessness, a pneumothorax is one possible cause.","from":["cardio:pneumothorax"]}
   ],
   "mix": [
     {"a":"cardio:external-intercostals","b":"cardio:internal-intercostals","t":"External lift the ribs to breathe in. Internal pull them down to blow out."},
     {"a":"cardio:inspiration","b":"cardio:expiration","t":"Breathing in needs muscle. Breathing out at rest doesn't."},
-    {"a":"cardio:right-lung","b":"cardio:left-lung","t":"Right has three lobes. Left has two and a notch for the heart."}
+    {"a":"cardio:right-lung","b":"cardio:left-lung","t":"Right has three lobes. Left has two and a notch for the heart."},
+    {"a":"cardio:pneumothorax","b":"cardio:pleural-effusion","t":"Both are in the space round the lung. Pneumothorax is air. Pleural effusion is fluid."}
   ]
 },
 "volume": {
@@ -1107,7 +1128,8 @@
   "groups": [
     {"name":"The four pieces","t":"A normal breath, the extra each way, and what stays behind.","from":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"],"cards":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"]},
     {"name":"Added together","t":"Vital capacity is everything you can move. Total adds what you can't.","from":["cardio:vital-capacity","cardio:total-lung-capacity"],"cards":["cardio:vital-capacity","cardio:total-lung-capacity"]},
-    {"name":"How often","t":"Counted in breaths a minute.","from":["cardio:respiratory-rate"],"cards":["cardio:respiratory-rate"]}
+    {"name":"How often","t":"Counted in breaths a minute.","from":["cardio:respiratory-rate"],"cards":["cardio:respiratory-rate"]},
+    {"name":"Two more to know","t":"What's left after a normal breath out, and the part of each breath that never reaches the air sacs.","from":["cardio:functional-residual-capacity","cardio:dead-space"],"cards":["cardio:functional-residual-capacity","cardio:dead-space"]}
   ],
   "together": { "name": "Building it up", "steps": [
     {"h":"Breathe normally","t":"Tidal volume, about 500 mL at rest.","from":["cardio:tidal-volume"],"fig":"volumes:0"},
@@ -1119,12 +1141,14 @@
     {"h":"A normal rate","t":"About 12 to 20 breaths a minute in an adult at rest.","from":["cardio:respiratory-rate"]},
     {"h":"What spirometry can't see","t":"Residual volume never comes out, so simple spirometry can't measure it.","from":["cardio:residual-volume"]},
     {"h":"Obesity","t":"It can make the expiratory reserve smaller.","from":["cardio:expiratory-reserve-volume"]},
-    {"h":"Judging a result","t":"Taller people tend to have bigger lungs.","from":["cardio:total-lung-capacity"]}
+    {"h":"Judging a result","t":"Taller people tend to have bigger lungs.","from":["cardio:total-lung-capacity"]},
+    {"h":"Why sitting up helps","t":"More air stays in the lungs between breaths when you're upright than when you lie down.","from":["cardio:functional-residual-capacity"]}
   ],
   "mix": [
     {"a":"cardio:vital-capacity","b":"cardio:total-lung-capacity","t":"Vital capacity leaves out the residual volume. Total includes it."},
     {"a":"cardio:inspiratory-reserve-volume","b":"cardio:expiratory-reserve-volume","t":"Inspiratory is extra in. Expiratory is extra out."},
-    {"a":"cardio:residual-volume","b":"cardio:expiratory-reserve-volume","t":"You can blow out the reserve. You can't blow out the residual."}
+    {"a":"cardio:residual-volume","b":"cardio:expiratory-reserve-volume","t":"You can blow out the reserve. You can't blow out the residual."},
+    {"a":"cardio:functional-residual-capacity","b":"cardio:residual-volume","t":"FRC is what's left after a relaxed breath out. Residual volume is what's left after blowing out as hard as you can."}
   ]
 },
 "gas": {
@@ -1135,7 +1159,9 @@
   "groups": [
     {"name":"The swap","t":"High to low, across a very thin wall.","from":["cardio:gas-exchange","cardio:diffusion"],"cards":["cardio:gas-exchange","cardio:diffusion"]},
     {"name":"When it goes wrong","t":"One measures how full the haemoglobin is. The others are too little oxygen and too much carbon dioxide.","from":["cardio:oxygen-saturation","cardio:hypoxia","cardio:hypercapnia"],"cards":["cardio:oxygen-saturation","cardio:hypoxia","cardio:hypercapnia"]},
-    {"name":"What keeps you breathing","t":"A sensor, and a centre that sets the rhythm.","from":["cardio:central-chemoreceptors","cardio:respiratory-centre"],"cards":["cardio:central-chemoreceptors","cardio:respiratory-centre"]}
+    {"name":"What keeps you breathing","t":"A sensor, and a centre that sets the rhythm.","from":["cardio:central-chemoreceptors","cardio:respiratory-centre"],"cards":["cardio:central-chemoreceptors","cardio:respiratory-centre"]},
+    {"name":"Getting oxygen on board","t":"Air and blood have to reach the same places. The curve shows how full the blood gets.","from":["cardio:ventilation-perfusion-matching","cardio:oxyhaemoglobin-dissociation-curve"],"cards":["cardio:ventilation-perfusion-matching","cardio:oxyhaemoglobin-dissociation-curve"]},
+    {"name":"A second set of sensors","t":"In the neck and chest, keeping watch on oxygen in the blood.","from":["cardio:peripheral-chemoreceptors"],"cards":["cardio:peripheral-chemoreceptors"]}
   ],
   "together": { "name": "Keeping carbon dioxide in check", "steps": [
     {"h":"Oxygen crosses in","t":"From the air in the alveolus, where there's more of it, to the blood.","from":["cardio:gas-exchange","cardio:diffusion"],"fig":"gas:0"},
@@ -1148,12 +1174,14 @@
     {"h":"Two target ranges","t":"In the UK, 94 to 98% for most acutely ill adults, and 88 to 92% for those at risk of carbon dioxide building up.","from":["cardio:oxygen-saturation"]},
     {"h":"Signs of too little oxygen","t":"Breathlessness, confusion and blue or grey lips.","from":["cardio:hypoxia"]},
     {"h":"Signs of too much carbon dioxide","t":"Headache, drowsiness and confusion.","from":["cardio:hypercapnia"]},
-    {"h":"Opioid medicines","t":"They act on the respiratory centre and can weaken the drive to breathe.","from":["cardio:respiratory-centre"]}
+    {"h":"Opioid medicines","t":"They act on the respiratory centre and can weaken the drive to breathe.","from":["cardio:respiratory-centre"]},
+    {"h":"Which side to lie on","t":"In adults with one damaged lung, lying with the good lung down often raises blood oxygen.","from":["cardio:ventilation-perfusion-matching"]}
   ],
   "mix": [
     {"a":"cardio:hypoxia","b":"cardio:hypercapnia","t":"Hypoxia is too little oxygen. Hypercapnia is too much carbon dioxide."},
     {"a":"cardio:gas-exchange","b":"cardio:diffusion","t":"Gas exchange is the swap. Diffusion is how it happens."},
-    {"a":"cardio:central-chemoreceptors","b":"cardio:respiratory-centre","t":"Chemoreceptors sense. The centre sets the rhythm."}
+    {"a":"cardio:central-chemoreceptors","b":"cardio:respiratory-centre","t":"Chemoreceptors sense. The centre sets the rhythm."},
+    {"a":"cardio:peripheral-chemoreceptors","b":"cardio:central-chemoreceptors","t":"Peripheral ones are in the neck and chest and mainly sense low oxygen. Central ones are in the medulla and sense rising carbon dioxide."}
   ]
 }
 }

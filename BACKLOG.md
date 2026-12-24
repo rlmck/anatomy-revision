@@ -18,7 +18,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 
 ## Gaps in core topics
 
-None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, and 44 on the brain and nerves. There's no target for the number of cards: 402 is enough before the course, and the 190 in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
+None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, 28 on the heart, lungs and circulation, and 44 on the brain and nerves. There's no target for the number of cards: the 313 core ones are enough before the course, and the drafts in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
 
 The new cards are all `extra`. Making the tracts, reflexes, finger muscles and basal ganglia core was tried in simulation: everything was still met by 9 January, but about 10 fewer cards were learnt. More core cards mean more new ones each day before 9 January, and the cap is 20. Run `node tools/days.mjs` before making them `core`, and use `extra` if they don't fit.
 

@@ -96,7 +96,7 @@ const isWaiting = (page: Page) => page.evaluate(async () => !!(await navigator.s
 
 test("old progress comes in, and an app update keeps it", async ({ page, baseURL }) => {
   await installed(page);
-  await expect(page.getByText(/^(Version \d+ \(\w{7}\), published|Test version, built) \d+ \w+ \d{4}\.$/)).toBeVisible();
+  await expect(page.getByText(/^(Version \d+\. Published \d+ \w+ \d{4} \(\w{7}\)|Test version\. Built \d+ \w+ \d{4})\.$/)).toBeVisible();
   const ids = cards.slice(0, 60).map((c) => c.id);
   await importOld(page, oldProgress(ids, EVENING + 2 * DAY));
   await expect(page.getByText("Brought in 60 cards.")).toBeVisible();

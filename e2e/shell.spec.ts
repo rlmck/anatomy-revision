@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { open, test } from "./helpers";
+import { cards, cases, open, test } from "./helpers";
+
+const conditions = JSON.parse(readFileSync("content/conditions.json", "utf8")) as { list: unknown[] };
 
 /** It should feel like an app: nothing scrolls that needn't, the bars never move, and it can't be pulled, pinched or pushed sideways. */
 const box = (page: Page) =>
@@ -103,4 +106,26 @@ test("the strip Android draws under the tabs is their colour, in both themes", a
       expect(new URL(m.start_url, href).href).toBe(baseURL);
     }
   }
+});
+
+test("About counts what's in the app, and each count leads there", async ({ page }) => {
+  await open(page);
+  for (const [name, n, route, heading] of [
+    [/^\d+ cards$/, cards.length, "guides", "Guides"],
+    [/^\d+ patient cases$/, cases.length, "cases", "Patient cases"],
+    [/^\d+ conditions$/, conditions.list.length, "conditions", "Conditions"],
+  ] as const) {
+    await page.goto("./#/about");
+    const label = page.getByRole("link", { name });
+    await expect(label).toContainText(String(n));
+    await label.click();
+    await expect(page).toHaveURL(new RegExp(`#/${route}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+  }
+  await page.goto("./#/about");
+  // The model's licences ask for this credit, so it has to stay.
+  for (const [name, href] of [["Z-Anatomy", "z-anatomy.com"], ["BodyParts3D", "lifesciencedb.jp"], ["Brain for Blender", "brainder.org"], ["CC BY-SA 4.0", "by-sa/4.0"], ["CC BY 4.0", "by/4.0"], ["CC BY-SA 3.0", "by-sa/3.0"]] as const)
+    await expect(page.getByRole("link", { name, exact: true }).first()).toHaveAttribute("href", new RegExp(href));
+  await page.getByRole("button", { name: "Move it to another device" }).click();
+  await expect(page.getByRole("heading", { name: "Move your progress" })).toBeVisible();
 });

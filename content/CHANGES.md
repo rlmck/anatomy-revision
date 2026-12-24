@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, and then 19 on bone. That makes 421 live cards: 313 core and 108 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone, and 28 on the heart, lungs and circulation. That makes 449 live cards: 313 core and 136 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2326,6 +2326,19 @@ Two new topics, all extras, each card read twice. Drafts for them had been waiti
 - Bone structure and cells: Diaphysis, Metaphysis, Epiphysis, Growth plate, Periosteum, Compact bone, Spongy bone, Osteon, Osteoblast, Osteoclast, Osteocyte, Red bone marrow, Yellow bone marrow
 
 Four drafts still wait, because these cards already cover them: Haversian canal, Lacunae, Canaliculi and Articular cartilage.
+
+## Heart and lung cards added on 24 December 2026
+
+All extras, to match topics in the course's own material. Each was read twice, with thirteen corrections after the second read. Most had been waiting as drafts without a source. Anatomical dead space, pleural effusion, atelectasis, baroreceptors, postural hypotension and the sternal angle were written new.
+
+- Lungs and breathing mechanics: Pleural cavity, Pneumothorax, Pleural effusion, Atelectasis, Compliance, Surfactant
+- Airways: Right main bronchus, Carina, Cilia
+- Lung volumes: Functional residual capacity, Anatomical dead space
+- Gas exchange and control of breathing: Ventilation-perfusion matching, Oxyhaemoglobin dissociation curve, Peripheral chemoreceptors
+- Cardiac cycle and blood pressure: Baroreceptors, Postural hypotension, Preload, Afterload, First heart sound, Second heart sound
+- Conduction and ECG: P wave, QRS complex, T wave
+- Circulation and blood vessels: Arteriole, Vasoconstriction, Vasodilation, Calf muscle pump
+- Spine, ribs and axial skeleton: Sternal angle
 
 ## Checked and left as they were
 

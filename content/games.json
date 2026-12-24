@@ -289,6 +289,41 @@
         { "card": "msk:red-bone-marrow", "a": "Red marrow", "b": "the tissue that makes blood cells" },
         { "card": "msk:yellow-bone-marrow", "a": "Yellow marrow", "b": "the tissue that is mostly fat" }
       ]
+    },
+    {
+      "id": "pairs:chest-words",
+      "deck": "cardio",
+      "name": "Words from the chest ward",
+      "ask": "What does it mean?",
+      "say": "{a} means {b}.",
+      "pairs": [
+        { "card": "cardio:atelectasis", "a": "Atelectasis", "b": "collapse of part of a lung" },
+        { "card": "cardio:pneumothorax", "a": "Pneumothorax", "b": "air trapped between the lung and the chest wall" },
+        { "card": "cardio:pleural-effusion", "a": "Pleural effusion", "b": "extra fluid between the lung and the chest wall" },
+        { "card": "cardio:compliance", "a": "Compliance", "b": "how easily the lungs stretch" },
+        { "card": "cardio:functional-residual-capacity", "a": "Functional residual capacity", "b": "the air left after a relaxed breath out" },
+        { "card": "cardio:dead-space", "a": "Anatomical dead space", "b": "the air that fills the airways but never reaches the air sacs" },
+        { "card": "cardio:cilia", "a": "Cilia", "b": "tiny hairs that move mucus" },
+        { "card": "cardio:carina", "a": "Carina", "b": "the ridge where the windpipe divides" },
+        { "card": "cardio:surfactant", "a": "Surfactant", "b": "a coating that stops air sacs collapsing" }
+      ]
+    },
+    {
+      "id": "pairs:pressure",
+      "deck": "cardio",
+      "name": "Keeping blood moving",
+      "ask": "What does it mean?",
+      "say": "{a} means {b}.",
+      "pairs": [
+        { "card": "cardio:postural-hypotension", "a": "Postural hypotension", "b": "blood pressure dropping on standing" },
+        { "card": "cardio:vasoconstriction", "a": "Vasoconstriction", "b": "blood vessels getting narrower" },
+        { "card": "cardio:vasodilation", "a": "Vasodilation", "b": "blood vessels getting wider" },
+        { "card": "cardio:preload", "a": "Preload", "b": "how full the ventricles are before they squeeze" },
+        { "card": "cardio:afterload", "a": "Afterload", "b": "what the ventricles push against" },
+        { "card": "cardio:baroreceptors", "a": "Baroreceptors", "b": "sensors that feel artery walls stretch" },
+        { "card": "cardio:calf-muscle-pump", "a": "Calf muscle pump", "b": "leg muscles squeezing blood up the veins" },
+        { "card": "cardio:arteriole", "a": "Arteriole", "b": "a tiny vessel leading into the capillaries" }
+      ]
     }
   ],
   "sorts": [

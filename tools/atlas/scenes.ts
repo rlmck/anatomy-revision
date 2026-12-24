@@ -174,6 +174,10 @@ const ideas = (): Scene[] => {
     lit("cardio:vein", kind("vessels", "vein"), V3([0, 1.25, 0], 0.46, -10), { place: "vessels" }),
     lit("cardio:systole", ["cardio:left-ventricle", "cardio:right-ventricle"], ofPlace(heart), { place: "heart" }),
     lit("cardio:sinoatrial-node", ["cardio:right-atrium"], ofPlace(heart), { place: "heart", mark: [-0.024, 1.328, 0.025] }),
+    of("cardio:carina", "cardio:bronchi", {}, [0.002, 1.363, -0.03]),
+    of("cardio:right-main-bronchus", "cardio:bronchi", {}, [-0.028, 1.341, -0.03]),
+    of("msk:sternal-angle", "msk:sternum", {}, [0, 1.362, 0.05]),
+    lit("cardio:calf-muscle-pump", ["msk:gastrocnemius", "msk:soleus"], V3([-0.08, 0.27, 0], 0.24, 160)),
     lit("cardio:inspiration", ["cardio:diaphragm", "cardio:external-intercostals"], V3([0, 1.24, 0], 0.24, -25), { clear: kind("body", "muscle").filter((x) => !/diaphragm|external-inter/.test(x)) }),
   ];
 };

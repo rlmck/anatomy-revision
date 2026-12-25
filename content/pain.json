@@ -73,6 +73,8 @@
 "nhsHeart": {"n":"NHS: heart attack","u":"https://www.nhs.uk/conditions/heart-attack/"},
 "nhsCuts": {"n":"NHS: cuts and grazes","u":"https://www.nhs.uk/conditions/cuts-and-grazes/"},
 "nhsCell": {"n":"NHS: cellulitis","u":"https://www.nhs.uk/conditions/cellulitis/"},
+"nhsWhip": {"n":"NHS: whiplash","u":"https://www.nhs.uk/conditions/whiplash/"},
+"nhsHead": {"n":"NHS: head injury","u":"https://www.nhs.uk/conditions/head-injury-and-concussion/"},
 "limb": {"n":"Health New Zealand: sudden loss of blood supply to a limb","u":"https://info.health.nz/conditions-treatments/blood/peripheral-vascular-disease/acute-limb-ischaemia"},
 "cubital": {"n":"Royal Berkshire: cubital tunnel syndrome","u":"https://royalberkshire.nhs.uk/media/svmk5mdd/cubital-tunnel-syndrome_jan24.pdf"},
 "glides": {"n":"Liverpool hospitals: tendon gliding","u":"https://uhliverpool.nhs.uk/patients-and-visitors/patient-leaflets/tendon-gliding-pif-446pdf"},
@@ -94,7 +96,7 @@
 "honest": {"t":"This puts common causes in order using what you said, but it can't feel your hand, and two things can happen at once.","src":["nhsFpain","nhsWpain"]},
 "soon": {"t":"Call 111 today if it turns hot, red or very swollen, you feel feverish, you can't move it or hold things, or you heard a snap or pop when you hurt it. Otherwise see a GP if it's getting worse, keeps coming back, or isn't better after 2 weeks. Go sooner if you have diabetes, because hand problems can be more serious.","src":["nhsFpain","nhsWpain","handInf"]},
 "none": {"t":"Nothing here fits well. See a GP or a physio, and call 111 if you can't move it or hold things.","src":["nhsFpain","nhsWpain"]},
-"urgent": {"odd":{"level":"now","t":"Go to A&E if a finger or the wrist looks out of place after an injury. Keep it still. If it needs straightening, a doctor or nurse will do it.","src":["nhsFinger","nhsWrist"]},"cold":{"level":"now","t":"Go to A&E now, whether or not you hurt it. A hand or finger that stays numb, cold, blue or white may have lost its blood supply. If an arm or one side of the face went weak suddenly, or speech is slurred, call 999.","src":["nhsFinger","nhsWrist","limb","nhsNeck"]},"hot":{"level":"now","t":"Call 111 or go to A&E today. A hot, red, swollen hand can be an infection, and deep ones need treating fast. Call 999 or go to A&E now if you're also shivery, dizzy or confused, or breathing fast.","src":["handInf","sheathInf","nhsCell"]},"cut":{"level":"now","t":"Go to A&E today for a cut from glass or a knife, one over a knuckle, or one that leaves it numb or hard to move. Go now if you can see bone or it won't stop bleeding. For any other bite, call 111. A tendon can be partly cut and the finger still move, and a tooth can infect the joint.","src":["extLac","lacer","handInf","nhsCuts","nhsFinger"]},"severe":{"level":"now","t":"Go to A&E now. After a crush, a break or in a tight cast, pressure can build up inside the hand or forearm and cause lasting damage. If the whole arm is swollen, it can be a clot. Call 111 today, or 999 if you're also short of breath or have chest pain.","src":["hcomp","wristExtC","nhsDvt"]},"sheath":{"level":"now","t":"Go to A&E today. A finger that's swollen all along, or very painful when it's straightened, can be an infection in the tendon's sleeve, even with no fever.","src":["sheathInf"]},"nerve":{"level":"now","t":"Go to A&E today. Numbness or tingling after an injury can mean a nerve is being squeezed by a break or by swelling.","src":["nhsWrist","lunCts"]},"neck":{"level":"now","t":"Call 111 today. Pain in the neck or arm with tingling or weakness can be a squeezed nerve in the neck. Call 999 if you also have chest pain, sweating or trouble breathing, your face droops, your speech slurs, you have new trouble walking, or you lose control of your bladder or bowels.","src":["nhsNeck","nhsHeart"]},"growing":{"level":"now","t":"Call 111 today and ask about an X-ray. In someone still growing, a break near the end of a bone can be missed or taken for a sprain.","src":["nhsFinger","nhsWrist","phalanx"]},"tendon":{"level":"now","t":"Go to an urgent treatment centre or A&E today. If the end joint won't bend after an injury, its tendon may have torn, and some need repair within a week.","src":["jersey","lacer"]}},
+"urgent": {"odd":{"level":"now","t":"Go to A&E if a finger or the wrist looks out of place after an injury. Keep it still. If it needs straightening, a doctor or nurse will do it.","src":["nhsFinger","nhsWrist"]},"cold":{"level":"now","t":"Go to A&E now, whether or not you hurt it. A hand or finger that stays numb, cold, blue or white may have lost its blood supply. If an arm or one side of the face went weak suddenly, or speech is slurred, call 999.","src":["nhsFinger","nhsWrist","limb","nhsNeck"]},"hot":{"level":"now","t":"Call 111 or go to A&E today. A hot, red, swollen hand can be an infection, and deep ones need treating fast. Call 999 or go to A&E now if you're also shivery, dizzy or confused, or breathing fast.","src":["handInf","sheathInf","nhsCell"]},"cut":{"level":"now","t":"Go to A&E today for a deep cut, a bad cut on the palm, one from glass or a knife, one over a knuckle, or one that leaves it numb or hard to move. Go now if you can see bone or it won't stop bleeding. For a bite without any of these, call 111. A tendon can be partly cut and the finger still move, and a tooth can infect the joint.","src":["extLac","lacer","handInf","nhsCuts","nhsFinger"]},"severe":{"level":"now","t":"Go to A&E now. After a crush, a break or in a tight cast, pressure can build up inside the hand or forearm and cause lasting damage. If the whole arm is swollen, it can also be a clot. Call 999 if you're short of breath or have chest pain.","src":["hcomp","wristExtC","nhsDvt"]},"sheath":{"level":"now","t":"Go to A&E today. A finger that's swollen all along, or very painful when it's straightened, can be an infection in the tendon's sleeve, even with no fever.","src":["sheathInf"]},"nerve":{"level":"now","t":"Go to A&E today. Numbness or tingling after an injury can mean a nerve is being squeezed by a break or by swelling.","src":["nhsWrist","lunCts"]},"neck":{"level":"now","t":"Call 111 today, even if it began with a fall weeks ago. Pain in the neck or arm with tingling or weakness can be a squeezed nerve in the neck. Call 999 if you've just hit your head, have chest pain, sweating or trouble breathing, your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have new trouble walking, or you lose control of your bladder or bowels.","src":["nhsNeck","nhsWhip","nhsHead","nhsHeart"]},"growing":{"level":"now","t":"Call 111 today and ask about an X-ray. In someone still growing, a break near the end of a bone can be missed or taken for a sprain.","src":["nhsFinger","nhsWrist","phalanx"]},"tendon":{"level":"now","t":"Go to an urgent treatment centre or A&E today. If the end joint won't bend after an injury, its tendon may have torn, and some need repair within a week.","src":["jersey","lacer"]}},
 "under": {
 "tip/palm": {"n":["the pad of the fingertip","the last bone of the finger"],"show":["s:phalanges-hand"],"src":["phalanx"]},
 "tip/back": {"n":["the nail","the end of the straightening tendon"],"show":["hand:nails","s:extensor-digitorum"],"src":["mallet"]},
@@ -366,7 +368,7 @@
  ],
  "time": { "t": "6 to 8 weeks of no climbing, and longer if the scan shows it hasn't healed.", "src": [ "bmc" ]
  },
- "seen": { "level": "days", "t": "After a fall or a knock, get an X-ray today. Otherwise see a GP and ask for an urgent referral to a hand specialist. Left alone, it can stop the bone growing properly.", "src": [ "bmc", "bjsm", "phalanx" ]
+ "seen": { "level": "days", "t": "After a fall or a knock, get an X-ray today. Otherwise see a GP and ask for an urgent referral to a hand specialist. Left alone, it can stop the bone growing properly.", "src": [ "bmc", "bjsm", "phalanx" ], "hurt": "now"
  } },
 {
  "id": "collateral",
@@ -883,7 +885,7 @@
  ],
  "time": { "t": "It can take months. After an injection, 3 to 9.", "src": [ "dq" ]
  },
- "seen": { "level": "gp", "t": "If you've fallen on it, even weeks ago, get an X-ray today, because it could be a broken scaphoid. Otherwise, if it's no better after 2 weeks of changing how you use it.", "src": [ "nhsWpain", "scaphoid" ]
+ "seen": { "level": "gp", "t": "If you've fallen on it, even weeks ago, get an X-ray today, because it could be a broken scaphoid. Otherwise, if it's no better after 2 weeks of changing how you use it.", "src": [ "nhsWpain", "scaphoid" ], "hurt": "now"
  } },
 {
  "id": "thumb-oa",
@@ -1080,7 +1082,7 @@
  ],
  "time": { "t": "Those gymnasts took about 7 months from first being seen until the pain had gone.", "src": [ "gymW" ]
  },
- "seen": { "level": "days", "t": "Get an X-ray. After a fall, get it today. In 1 in 10 of those gymnasts, the bone didn't grow normally afterwards.", "src": [ "gymW", "nhsWrist" ]
+ "seen": { "level": "days", "t": "Get an X-ray. After a fall, get it today. In 1 in 10 of those gymnasts, the bone didn't grow normally afterwards.", "src": [ "gymW", "nhsWrist" ], "hurt": "now"
  } },
 {
  "id": "carpal",
@@ -1164,7 +1166,7 @@
  ],
  "now": [ { "t": "Don't lean on the elbow, or keep it bent for long.", "src": [ "cubital", "ulnN" ] }
  ],
- "rehab": [ { "h": "At night", "t": "Wrap a towel round the elbow to stop it bending while you sleep.", "src": [ "cubital" ], "ex": [] }, { "h": "By day", "t": "Avoid bending the elbow again and again. Keep the fingers, wrist and shoulder moving as normal.", "src": [ "cubital" ], "ex": [ "openClose" ] }
+ "rehab": [ { "h": "At night", "t": "Wrap a towel round the elbow to stop it bending while you sleep.", "src": [ "cubital" ], "ex": [] }, { "h": "By day", "t": "Avoid bending the elbow again and again, and anything that makes the arm uncomfortable.", "src": [ "cubital" ], "ex": [ "openClose" ] }
  ],
  "time": { "t": "It depends on how badly the nerve is squeezed. A mild squeeze usually recovers fully.", "src": [ "ulnN" ]
  },

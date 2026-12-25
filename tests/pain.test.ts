@@ -116,6 +116,9 @@ describe("what can't wait", () => {
     expect(level(wrist("little", "back"), { start: ["fall"], when: ["twist"], signs: ["loose"] })).toMatch(/now|days/);
     expect(level(wrist("little", "side"), { start: ["slow"], when: ["twist"], signs: ["click"] })).toBe("gp");
   });
+  it("wants an X-ray today for a teenager's fall, or a fall that hurts by the thumb", () => {
+    for (const id of ["growth", "wrist-growth", "dequervain"]) expect(levelOf(causes.find((c) => c.id === id)!, { start: ["fall"] }), id).toBe("now");
+  });
   it("offers a broken scaphoid even when the fall has been forgotten", () => {
     for (const start of [[], ["slow"], ["pull"]]) for (const face of ["back", "side"] as const) expect(near(wrist("thumb", face), { red: [], start, when: ["weight", "grip"], signs: ["weak"] }), `${start} ${face}`).toContain("scaphoid");
   });

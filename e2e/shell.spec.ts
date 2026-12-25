@@ -12,7 +12,7 @@ const box = (page: Page) =>
     return { down: app.scrollHeight - app.clientHeight, across: app.scrollWidth - app.clientWidth, page: [doc.scrollHeight - innerHeight, doc.scrollWidth - innerWidth], nav: document.querySelector("nav")?.getBoundingClientRect().y ?? null };
   });
 
-const ROUTES = ["", "practice", "practice/msk", "practice/all", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "joint/joint:knee", "joint/joint:knee/6", "games", "progress", "about"];
+const ROUTES = ["", "practice", "practice/msk", "practice/all", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "joint/joint:knee", "joint/joint:knee/6", "joint/joint:shoulder/9", "joint/joint:shoulder/10", "games", "progress", "about"];
 /** With this much of the screen left once Android has drawn its own bars, these have to fit. */
 const FIT = ["", "practice", "practice/msk", "practice/all", "viva", "atlas"];
 
@@ -134,4 +134,17 @@ test("an old link to Practice, spelled with an s, still opens it", async ({ page
   await open(page);
   await page.goto("./#/practise");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
+});
+
+test("the end of About is clear of the tabs", async ({ page }) => {
+  await open(page);
+  await page.goto("./#/about");
+  const last = page.locator(".credits .small > div").last();
+  await expect(last).toBeVisible();
+  await page.evaluate(() => document.getElementById("app")!.scrollTo(0, 1e6));
+  const [end, limit] = await last.evaluate((e) => {
+    const nav = document.querySelector("nav")!;
+    return [e.getBoundingClientRect().bottom, getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().top : innerHeight];
+  });
+  expect(limit - end).toBeGreaterThan(40);
 });

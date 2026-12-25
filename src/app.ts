@@ -696,9 +696,9 @@ export class App {
     return wholeApp(this.level, this.played, this.mixed, this.read);
   }
 
-  /** Notes that a part of a condition's page has been opened. Nothing on screen depends on it, so nothing is redrawn. */
-  opened(condition: string, part: Tab) {
-    const key = partKey(condition, part);
+  /** Notes that a part of a condition's page has been opened, or a joint's read to the end. Nothing on screen depends on it, so nothing is redrawn. */
+  opened(page: string, part: Tab | "end") {
+    const key = partKey(page, part);
     if (this.read.includes(key)) return;
     this.read = [...this.read, key];
     this.save({ read: this.read });

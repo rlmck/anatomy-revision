@@ -128,4 +128,35 @@ test.describe(() => {
     await it.scrollIntoViewIfNeeded();
     await expect(it).toHaveClass(/live/, { timeout: BODY_WAIT });
   });
+  test("a movement at the bottom of a page doesn't start and stop over and over", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("atlas", "1"));
+    await page.setViewportSize({ width: 412, height: 1160 });
+    await page.goto("./#/joint/joint:knee/7");
+    const it = page.locator(".mover");
+    await expect(it).toHaveClass(/live/, { timeout: BODY_WAIT });
+    // Whether it's cut off by the top of the screen, and by how much, depends on how tall the phone is, so try many.
+    const changes = await it.evaluate(async (m) => {
+      const app = document.getElementById("app")!;
+      const heights = new Set<number>();
+      let most = 0;
+      for (let h = 0; h <= 260; h += 20) {
+        app.style.height = `${1160 - h}px`;
+        let n = 0;
+        let was = m.className;
+        const watch = new MutationObserver(() => {
+          if (m.className !== was) n++;
+          was = m.className;
+        });
+        watch.observe(m, { attributes: true });
+        app.scrollTop = 1e6;
+        await new Promise((r) => setTimeout(r, 700));
+        watch.disconnect();
+        heights.add(app.scrollHeight);
+        most = Math.max(most, n);
+      }
+      return { most, heights: heights.size };
+    });
+    expect(changes.most).toBeLessThan(2);
+    expect(changes.heights).toBe(1);
+  });
 });

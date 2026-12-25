@@ -7,6 +7,9 @@ import { reduced } from "./motion";
 import { hasAsked, keepAtlas } from "./offline";
 import { pictures, Plate } from "./Plate";
 
+/** How much of it must be in view before it starts by itself, and how little before it stops. Far apart, so that a page resting near one of them doesn't set it going and stop it again. */
+const START = 0.6;
+const STOP = 0.2;
 
 /**
  * A movement: a still picture until it's played, then the 3D skeleton doing it. It can be dragged through with the
@@ -20,6 +23,11 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
   const [state, setState] = useState<"still" | "loading" | "playing" | "held" | "failed">("still");
   /** Counts up when it's started or stopped, so a start still waiting for the 3D code knows it's no longer wanted. */
   const turn = useRef(0);
+  /**
+   * Whether there's room for the slider. If it came and went with the movement, the page would change height each time,
+   * and at the bottom of a page that moves the picture out of view, which stops it, and back in, which starts it again.
+   */
+  const [roomy, setRoomy] = useState(() => !reduced() && hasAsked());
   const still = m.cards?.[at] ?? m.cards?.[1] ?? `move-${id}`;
 
   const stop = useRef(() => {
@@ -61,6 +69,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
         onMoved?.(k);
       };
       if (hold) v.hold = at;
+      setRoomy(true);
       setState(hold ? "held" : "playing");
       void keepAtlas();
     } catch (e) {
@@ -82,11 +91,12 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     // Once the 3D body is on the device, movements run by themselves when they come into view.
     if (reduced() || !hasAsked()) return () => stop();
     const watch = new IntersectionObserver(
-      ([e]) => {
-        if (e!.isIntersecting && !viewer.current) void start();
-        else if (!e!.isIntersecting) stop();
+      (all) => {
+        const seen = all.at(-1)!.intersectionRatio;
+        if (seen >= START && !viewer.current) void start();
+        else if (seen < STOP) stop();
       },
-      { threshold: 0.6 },
+      { threshold: [STOP, START] },
     );
     watch.observe(host.current!);
     return () => {
@@ -113,7 +123,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
         )}
       </div>
       {state === "failed" && <p role="alert">The 3D body couldn't be opened. It needs a connection the first time.</p>}
-      <div class="scrub" hidden={!live}>
+      <div class={`scrub ${live ? "" : "idle"}`} hidden={!live && !roomy}>
         <button type="button" class="round" onClick={() => hold(state === "playing" ? Number(slider.current!.value) / 100 : null)} aria-label={state === "playing" ? "Pause" : "Play"}>
           {state === "playing" ? <Pause /> : <Play />}
         </button>

@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
-import { cardById } from "../content";
+import { cardById, topicById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { AtlasIcon, Back, Next } from "../icons";
-import { type Chapter, jointById, joints, jointSources, type ListBlock, type TableBlock } from "../jointPages";
+import { AtlasIcon, Back, Next, Tick } from "../icons";
+import { type Chapter, jointById, joints, jointSources, type JointText, type ListBlock, type TableBlock } from "../jointPages";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
+import { EVERYTHING } from "../practice";
 import { scrollTop } from "../shell";
+import { partKey } from "../whole";
 import { Sources } from "./Conditions";
 import { Page } from "./Root";
 
@@ -210,26 +212,64 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
   );
 }
 
+/** After the last chapter: somewhere to arrive, and what to do with it all. */
+function Finish({ app, j, again }: { app: App; j: JointText; again: () => void }) {
+  const heading = useFocus<HTMLHeadingElement>("end");
+  useEffect(() => app.opened(j.id, "end"), [j.id]);
+  const topic = topicById.get(j.topic)!;
+  const course = j.chapters.filter((c) => !c.extra).length;
+  const round = (mode: "quiz" | "label") => () => app.practiseFrom({ ...EVERYTHING, deck: topic.deck, topics: [topic.id] }, mode);
+  useKeys({ q: round("quiz"), l: round("label") });
+  return (
+    <section class="ending">
+      <span class="done-mark">
+        <Tick />
+      </span>
+      <h2 ref={heading} tabIndex={-1}>
+        That's the whole {j.name.toLowerCase()}
+      </h2>
+      <p>All {course} chapters, from the type of joint to its ligaments{course < j.chapters.length && ", and there are extras to read any time"}. It sticks best if you call it to mind, so try some now or cover the answers another day.</p>
+      <div class="go">
+        <button type="button" class="btn" onClick={round("quiz")}>
+          Quiz on the {j.name.toLowerCase()}
+          <kbd>Q</kbd>
+        </button>
+        <button type="button" class="btn quiet" onClick={round("label")}>
+          Label it<kbd>L</kbd>
+        </button>
+        <button type="button" class="btn quiet" onClick={() => app.go("guide", { args: [j.topic] })}>
+          Back to the {j.name.toLowerCase()} guide<kbd>Esc</kbd>
+        </button>
+        <button type="button" class="text" onClick={again}>
+          Start again from the first chapter
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function JointPage({ app, id }: { app: App; id: string }) {
   const j = jointById.get(id)!;
   const last = j.chapters.length - 1;
   const course = j.chapters.filter((c) => !c.extra).length;
+  /** One past the last chapter is the finish. */
+  const end = last + 1;
   const heading = useFocus<HTMLHeadingElement>(id);
   // The chapter is in the address, so coming back from a card or the atlas finds the same one.
-  const asked = () => Math.min(last, Math.max(0, (Number(app.args[1]) || 1) - 1));
+  const asked = () => Math.min(end, Math.max(0, (Number(app.args[1]) || 1) - 1));
   const [at, setAt] = useState(asked);
   useLayoutEffect(() => setAt(asked()), [app.args]); // a new list every time the address changes
   const pick = (n: number) => {
-    if (n < 0 || n > last || n === at) return;
+    if (n < 0 || n > end || n === at) return;
     history.replaceState(history.state, "", `#/joint/${id}/${n + 1}`);
     setAt(n);
     scrollTop();
   };
-  const c = j.chapters[at]!;
+  const c = j.chapters[at];
   const back = () => app.go("guide", { args: [j.topic] });
   useKeys({ Escape: back, ArrowRight: () => pick(at + 1), ArrowLeft: () => pick(at - 1), ...Object.fromEntries(j.chapters.slice(0, 9).map((_, i) => [String(i + 1), () => pick(i)])) });
   return (
-    <Page app={app} name={`guide condition joint ${at ? "deeper" : ""}`} deck="msk">
+    <Page app={app} name={`guide condition joint ${c ? (at ? "deeper" : "") : "ended"}`} deck="msk">
       <main>
         <header class="hero">
           <a
@@ -272,12 +312,26 @@ export function JointPage({ app, id }: { app: App; id: string }) {
               </option>
             ))}
           </select>
-          <button type="button" class="round" aria-label="Next chapter" disabled={at === last} onClick={() => pick(at + 1)}>
-            <Next />
+          <button type="button" class={`round ${at === last ? "finish-it" : ""}`} aria-label={at === last ? "Finish" : "Next chapter"} onClick={() => pick(at + 1)}>
+            {at === last ? <Tick /> : <Next />}
           </button>
         </div>
         <div class="told-of" key={at}>
-          <Body app={app} c={c} place={j.place} />
+          {c ? <Body app={app} c={c} place={j.place} /> : <Finish app={app} j={j} again={() => pick(0)} />}
+          {c && at === course - 1 && course <= last && (
+            <p class="course-done">
+              That's the end of the course's part. The rest is extra.
+              <button type="button" class="text" onClick={() => pick(end)}>
+                Finish here
+              </button>
+            </p>
+          )}
+          {c && (
+            <button type="button" class="btn quiet onward" onClick={() => pick(at + 1)}>
+              {at === last ? "Finish" : `${j.chapters[at + 1]!.extra ? "Extra" : "Next"}: ${j.chapters[at + 1]!.tab.toLowerCase()}`}
+              {at === last ? <Tick /> : <Next />}
+            </button>
+          )}
         </div>
       </main>
     </Page>
@@ -288,6 +342,7 @@ export function JointPage({ app, id }: { app: App; id: string }) {
 export function JointLink({ app, topic }: { app: App; topic: string }) {
   const j = joints.find((x) => x.topic === topic);
   if (!j) return null;
+  const finished = app.read.includes(partKey(j.id, "end"));
   return (
     <section class="in-full">
       <a
@@ -301,6 +356,12 @@ export function JointLink({ app, topic }: { app: App; topic: string }) {
         <span>
           <b>The {j.name.toLowerCase()} joint in full</b>
           <span>Every landmark, muscle and ligament on numbered pictures. Cover the answers to test yourself.</span>
+          {finished && (
+            <span class="finished">
+              <Tick />
+              Read to the end
+            </span>
+          )}
         </span>
         <Next />
       </a>

@@ -301,6 +301,20 @@ for (const theme of ["light", "dark"] as const)
         await page.getByRole("button", { name: "Cover the answers" }).click();
         await shot(`68-joint-${n}-covered`);
       }
+      await page.goto("./#/joint/joint:knee/9");
+      await expect(page.locator(".ending")).toBeVisible();
+      await shot("68-joint-9-finish");
+    });
+
+    test("the shoulder in full, with its extra chapters", async ({ page }, info) => {
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      for (let n = 1; n <= 11; n++) {
+        await page.goto(`./#/joint/joint:shoulder/${n}`);
+        await expect(page.locator("h2")).toBeVisible();
+        await shot(`69-shoulder-${n}`);
+      }
     });
 
     test("games and Quiz me", async ({ page }, info) => {

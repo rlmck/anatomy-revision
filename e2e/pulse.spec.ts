@@ -91,6 +91,27 @@ test("a new day brings new pictures, and a spoilt link says so", async ({ page }
   await expect(page.getByText("Saturday 26 December")).toBeVisible();
 });
 
+test("there's a way out before, during and after, and the clock doesn't wait", async ({ page, hasTouch }) => {
+  const h1 = page.getByRole("heading", { level: 1 });
+  await open(page, DAY_AFTER);
+  await page.goto("./#/pulse");
+  await tap(page.getByRole("link", { name: "Back to Practice" }), hasTouch);
+  await expect(h1).toHaveText("Practice");
+  await begin(page);
+  await page.getByRole("button", { name: /^Leave/ }).click();
+  await expect(h1).toHaveText("Practice");
+  await expect(page.locator(".pulse-door")).toContainText("The clock's still going");
+  await tap(page.locator(".pulse-door"), hasTouch);
+  await expect(names(page)).toHaveCount(4);
+  await page.keyboard.press("Escape");
+  await expect(h1).toHaveText("Practice");
+  await page.clock.runFor(62_000);
+  await page.keyboard.press("d");
+  await expect(h1).toHaveText("0 beats");
+  await tap(page.getByRole("link", { name: "Back to Practice" }), hasTouch);
+  await expect(page.locator(".pulse-door")).toContainText("Today: 0 beats");
+});
+
 test("opens from Practice, by tap and by key", async ({ page, hasTouch }) => {
   await open(page);
   await page.goto("./#/practice");

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test, tap } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -329,32 +329,32 @@ for (const theme of ["light", "dark"] as const)
         }
       });
 
-    test("Diagnose, from the hand to getting better", async ({ page }, info) => {
+    test("Diagnose, from the hand to getting better", async ({ page, hasTouch }, info) => {
       test.slow();
       const shot = (name: string) => look(page, name, info.project.name, theme);
       await open(page);
       await page.goto("./#/diagnose");
       await expect(page.locator(".hand3d")).toHaveClass(/live/, { timeout: BODY_WAIT });
       await shot("71-diagnose-1-where");
-      await page.getByRole("button", { name: /from a list/ }).click();
+      await tap(page.getByRole("button", { name: /from a list/ }), hasTouch);
       await page.getByLabel("Which part?").selectOption("Ring finger");
       await page.getByLabel("Where on it?").selectOption("Base of the ring finger, palm side");
-      await page.getByRole("button", { name: "Choose this" }).click();
+      await tap(page.getByRole("button", { name: "Choose this" }), hasTouch);
       await shot("71-diagnose-2-spot");
-      await page.getByRole("button", { name: "This is the spot" }).click();
-      await page.getByRole("button", { name: "None of these" }).click();
+      await tap(page.getByRole("button", { name: "This is the spot" }), hasTouch);
+      await tap(page.getByRole("button", { name: "None of these" }), hasTouch);
       await shot("71-diagnose-3-start");
-      await page.getByRole("button", { name: /A sudden pull/ }).click();
-      await page.getByRole("button", { name: "Not sure" }).click();
+      await tap(page.getByRole("button", { name: /A sudden pull/ }), hasTouch);
+      await tap(page.getByRole("button", { name: "Not sure" }), hasTouch);
       await page.getByRole("slider").fill("60");
       await shot("71-diagnose-4-angle");
-      await page.getByRole("button", { name: "It hurts most here" }).click();
-      await page.getByRole("button", { name: /^Crimps/ }).click();
-      await page.getByRole("button", { name: "None of these" }).click();
+      await tap(page.getByRole("button", { name: "It hurts most here" }), hasTouch);
+      await tap(page.getByRole("button", { name: /^Crimps/ }), hasTouch);
+      await tap(page.getByRole("button", { name: "None of these" }), hasTouch);
       await shot("71-diagnose-5-fits");
-      await page.locator(".likely a").first().click();
+      await tap(page.locator(".likely a").first(), hasTouch);
       await shot("71-diagnose-6-cause");
-      await page.getByRole("button", { name: "Get better" }).click();
+      await tap(page.getByRole("button", { name: "Get better" }), hasTouch);
       await shot("71-diagnose-7-better");
     });
 

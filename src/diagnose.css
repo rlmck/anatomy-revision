@@ -14,7 +14,7 @@
 @media (prefers-reduced-motion: reduce) { .sore::before { animation: none; } }
 
 .diagnose .side-switch { position: absolute; z-index: 1; top: 0; right: var(--side); width: 148px; margin: 0; }
-.diagnose .side-switch label { min-height: 42px; font-size: 16px; }
+.diagnose .side-switch label { min-height: 44px; font-size: 16px; }
 .diagnose .hint, .diagnose .under { margin-top: 4px; color: var(--soft); line-height: 1.38; text-wrap: pretty; }
 .diagnose .sorry { margin: 60px var(--side) 0; font-size: 18px; }
 

@@ -18,6 +18,8 @@ test("cases flip to conditions and back, and Back returns to the list", async ({
   await expect(h1(page)).toHaveText("Knee osteoarthritis");
   await page.goBack();
   await expect(h1(page)).toHaveText("Conditions");
+  // The switch is about where the link was, and the app ignores a second click there within 0.4 s.
+  await page.waitForTimeout(500);
   await page.getByRole("radio", { name: "Cases" }).check({ force: true });
   await expect(h1(page)).toHaveText("Patient cases");
 });

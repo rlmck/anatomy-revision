@@ -63,6 +63,7 @@ Keep this list true.
 - The front of the nose is cartilage (`s:nasal-cartilages`), not part of any bone. It's taken off when Bones is on, to show the opening behind it.
 - Joints aren't in the 3D model. They're points in `src/atlas/joints.ts`, and the 3D view colours the bone around each one. Their names, types and bones are shown as fact, so a new one needs an open source and a second reader.
 - `src/atlas/labels.ts` says how each Label it picture is taken. The still and the live 3D both use it, so after changing it retake the pictures (`plates.mjs '^[lkahpt]\d$'`).
+- Movements start and stop as they scroll in and out of view, so nothing about them may change the height of the page. When the slider did, the 3D flashed on and off at the bottom of the knee page.
 - When a joint moves, only bones and the working muscles are shown. A ligament belongs to two bones, so one end would be left behind.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.
@@ -78,6 +79,7 @@ Keep this list true.
 - Cases, game sets and spoken questions are in `content/cases.json`, `games.json` and `viva.json`. Each names the live cards it rests on (`from`, `card`). A fact no card has needs an open source in `src` and a second reader. Every case also needs a clinical read by another subagent, and a re-read after corrections.
 - Conditions are in `content/conditions.json`. Every sentence and dose names its pages by key in `src`, and every key is in `sources`. A new one needs a second read, a clinical read and a re-read. Leave a dose out if no open source gives one. The papers are in `reference/fact-check/papers/`.
 - Joints explained in full are in `content/joints.json`, shown by `src/screens/Joint.tsx`. Every fact names its pages by key in `src`, and needs a second read by another subagent. The numbered pictures are the `joint-` scenes in `tools/atlas/scenes.ts`, and `pin` is where each number sits, placed by eye: look again after retaking one.
+- Finishing a joint is saved in `read` as `joint:…/end`, only to mark its link on the guide. It isn't counted on Progress.
 - "Cover the answers" on a joint's page must leave no answer anywhere in the page's code, including labels and descriptions for screen readers.
 - In a `pairs` set, list any other right-hand side that's also fairly true in `also`. Blitz borrows them to make false statements, so a missing one marks a right answer wrong.
 - `content/mixups.json` has pairs of live cards that are easily confused. Each side needs two clues that are true of it and not of the other, and that don't repeat its name. Leave `t` out when a guide's `mix` already gives the difference. A second reader checks every clue.

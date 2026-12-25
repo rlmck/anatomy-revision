@@ -19,7 +19,7 @@ export interface Whole {
   conditions: Count;
 }
 
-export const partKey = (condition: string, part: Tab) => `${condition}/${part}`;
+export const partKey = (page: string, part: Tab | "end") => `${page}/${part}`;
 
 const count = <T>(list: readonly T[], done: (x: T) => boolean): Count => ({ done: list.filter(done).length, all: list.length });
 const games = GAME_NAMES.flatMap((g) => GAMES[g].sets.map((s) => gameKey(g, s.id)));

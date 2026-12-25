@@ -301,6 +301,9 @@ for (const theme of ["light", "dark"] as const)
         await page.getByRole("button", { name: "Cover the answers" }).click();
         await shot(`68-joint-${n}-covered`);
       }
+      await page.goto("./#/joint/joint:knee/9");
+      await expect(page.locator(".ending")).toBeVisible();
+      await shot("68-joint-9-finish");
     });
 
     test("games and Quiz me", async ({ page }, info) => {

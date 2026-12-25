@@ -61,6 +61,19 @@ test("covering a chapter takes every answer off the page, and a tap brings one b
   await expect(page.getByText(/^Say each one/)).toHaveCount(0);
 });
 
+test("a joint ends with a finish, and its guide says it's been read", async ({ page, hasTouch, isMobile }) => {
+  const j = list[0]!;
+  await open(page);
+  await page.goto(`./#/joint/${j.id}/${j.chapters.length}`);
+  await tap(isMobile ? page.getByRole("button", { name: "Finish" }).first() : page.locator(".onward"), hasTouch);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(`That's the whole ${j.name.toLowerCase()}`);
+  await tap(page.getByRole("button", { name: /^Back to the/ }), hasTouch);
+  await expect(page.locator(".in-full")).toContainText("Read to the end");
+  await page.goBack();
+  await tap(page.getByRole("button", { name: "Start again from the first chapter" }), hasTouch);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(j.chapters[0]!.h);
+});
+
 test("a joint is reached from its guide and from search, and keeps its chapter", async ({ page, hasTouch, isMobile }) => {
   const j = list[0]!;
   await open(page);

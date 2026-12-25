@@ -660,7 +660,7 @@ export class App {
     const go = this.pulse.days[day];
     const now = this.now();
     if (!go || go.over || isOver(go, now) || now < nextAt(go)) return;
-    this.save(this.putPulse(day, { ...go, hits: [...go.hits, { t: Math.floor((now - go.at) / 100), right: pick === beat.id, pick }] }));
+    this.save(this.putPulse(day, { ...go, hits: [...go.hits, { t: Math.floor((now - go.at) / 100), right: pick === beat.id, pick, ms: now - go.at }] }));
     this.changed();
   }
 

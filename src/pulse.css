@@ -70,6 +70,9 @@
 @keyframes count-in { from { transform: scale(1.25); opacity: 0; } 18% { transform: none; opacity: 1; } }
 .names { grid-template-columns: 1fr 1fr; }
 .names button { min-height: 76px; padding: 8px 14px; font-size: 18px; font-weight: 600; line-height: 1.2; hyphens: auto; }
+/* The tick is drawn within the short time a right answer stays up. */
+.names .is-right { animation-duration: 0.25s; }
+.names .is-right .ico path { animation: tick 0.18s ease-out backwards; }
 .names .is-other { display: flex !important; opacity: 0.45; }
 .out .look { opacity: 0.35; }
 

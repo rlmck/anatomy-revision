@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useReducer, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { App } from "../app";
 import { cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Back, Cross, Tick } from "../icons";
 import { pictures, Plate, plateUrl } from "../Plate";
-import { ASKS, type Beat, beats, dateOf, deal, decode, encode, type Go, type Hit, MINUTE, message, MOST, nextAt, scoreOf, sumOf, tally, trace, TRACE } from "../pulse";
+import { ASKS, type Beat, beats, dateOf, deal, decode, encode, type Go, type Hit, MINUTE, message, MOST, nextAt, scoreOf, showing, sumOf, tally, trace, TRACE } from "../pulse";
 import { holdUpdates } from "../update";
 import { lower } from "../words";
 import { Page } from "./Root";
@@ -91,20 +91,22 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
     }, 50);
     return () => clearInterval(each);
   }, [go.at]);
+  // Each change comes exactly on time and not at the next tick, so no question waits longer than another.
+  useEffect(() => {
+    const at = [go.at, nextAt(go), go.at + MINUTE].filter((t) => t > app.time).map((t) => setTimeout(() => tick(0), t - app.time + 1));
+    return () => at.forEach(clearTimeout);
+  }, [go]);
   useLayoutEffect(() => holdUpdates(), []);
 
   const gone = app.time - go.at;
   const waiting = gone < 0;
   const out = gone >= MINUTE;
-  const last = go.hits.at(-1);
   // An answer stays up for a moment before the next picture.
-  const held = !!last && app.time < nextAt(go);
-  const at = go.hits.length - (last && (held || out) ? 1 : 0);
+  const { at, answer: shown } = showing(go, app.time);
   const beat = asked[Math.min(at, asked.length - 1)]!;
-  const shown = held || (out && last) ? last : undefined;
   const pick = (id: string) => app.answerPulse(day, beat, id);
   const leave = () => app.go("practice");
-  useKeys({ Escape: leave, ...(waiting || held || out ? {} : Object.fromEntries(beat.options.map((o, i) => [String(i + 1), () => pick(o)]))) });
+  useKeys({ Escape: leave, ...(waiting || shown || out ? {} : Object.fromEntries(beat.options.map((o, i) => [String(i + 1), () => pick(o)]))) });
   const heading = useFocus<HTMLHeadingElement>(waiting ? "wait" : at);
   const score = scoreOf(go.hits);
   const left = Math.ceil(Math.min(MINUTE, MINUTE - gone) / 1000);
@@ -125,7 +127,7 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
           <span class="sr"> right</span>
         </p>
         <h1 ref={heading} tabIndex={-1}>
-          {waiting ? "Name what's lit up" : out ? "Time's up" : ASKS[beat.ask]}
+          {waiting ? "Name what's lit up" : out ? "Time's up" : shown && !shown.right ? <>Next one in {Math.max(1, Math.ceil((nextAt(go) - app.time) / 1000))}</> : ASKS[beat.ask]}
         </h1>
       </div>
       <div class="look">
@@ -134,8 +136,8 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
             {Math.min(3, Math.ceil(-gone / 1000))}
           </p>
         ) : null}
-        {/* The next one waits underneath, already drawn. */}
-        {[at, at + 1].flatMap((i) => (asked[i] ? [<Look key={i} beat={asked[i]} hidden={waiting || i !== at} />] : []))}
+        {/* The next two wait underneath, already drawn. */}
+        {[at, at + 1, at + 2].flatMap((i) => (asked[i] ? [<Look key={i} beat={asked[i]} hidden={waiting || i !== at} drawn />] : []))}
       </div>
       <div class="opts names" role="group" aria-label="Answers" data-quick="">
         {beat.options.map((o, i) => {
@@ -157,11 +159,12 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
   );
 }
 
-function Look({ beat, hidden }: { beat: Beat; hidden: boolean }) {
+function Look({ beat, hidden, drawn }: { beat: Beat; hidden: boolean; drawn?: boolean }) {
   const p = pictures[beat.id]!;
+  const alt = beat.ask === "spot" ? "A ring marks one place on a bone" : "One part is lit up";
   return (
     <div class="lit" hidden={hidden}>
-      <Plate id={beat.id} alt={beat.ask === "spot" ? "A ring marks one place on a bone" : "One part is lit up"} eager />
+      {drawn ? <Drawn id={beat.id} alt={alt} /> : <Plate id={beat.id} alt={alt} eager />}
       {beat.ask === "spot" && (
         <svg viewBox={`0 0 ${p.w} ${p.h}`} aria-hidden="true">
           <circle cx={p.at![0] * p.w} cy={p.at![1] * p.h} r="27" />
@@ -170,6 +173,21 @@ function Look({ beat, hidden }: { beat: Beat; hidden: boolean }) {
       )}
     </div>
   );
+}
+
+/** A picture that's unpacked before its turn. A browser only unpacks an ordinary one once it's showing, which can take a slow phone a moment. */
+function Drawn({ id, alt }: { id: string; alt: string }) {
+  const p = pictures[id]!;
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const img = new Image();
+    img.src = plateUrl(p.f);
+    img.decode().then(
+      () => ref.current?.getContext("2d")!.drawImage(img, 0, 0, p.w, p.h),
+      () => {},
+    );
+  }, [id]);
+  return <canvas ref={ref} class="pic" width={p.w} height={p.h} role="img" aria-label={alt} data-f={p.f} />;
 }
 
 /* ---------- before and after ---------- */
@@ -270,6 +288,9 @@ function After({ app, day, go, asked, theirs, odd, heading }: { app: App; day: s
   const [told, setTold] = useState("");
   const score = scoreOf(go.hits);
   const misses = go.hits.flatMap((h, i) => (h.right ? [] : [{ id: asked[i]!.id, pick: h.pick }]));
+  // The one nobody got to, if the minute ended on it.
+  const end = showing(go, go.at + MINUTE);
+  const unanswered = end.answer ? undefined : asked[end.at];
   const gap = theirs ? score - scoreOf(theirs) : 0;
   const earlier = Object.entries(app.pulse.days).filter(([d]) => d !== day);
   const best = Math.max(0, ...earlier.map(([, g]) => scoreOf(g.hits)));
@@ -343,6 +364,15 @@ function After({ app, day, go, asked, theirs, odd, heading }: { app: App; day: s
                 </div>
               </li>
             ))}
+            {unanswered && (
+              <li>
+                <Look beat={unanswered} hidden={false} />
+                <div>
+                  <b>{nameOf(unanswered.id)}</b>
+                  <span>Time ran out on this one, so it doesn't count.</span>
+                </div>
+              </li>
+            )}
           </ul>
         </section>
       </main>

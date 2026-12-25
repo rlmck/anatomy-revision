@@ -4,7 +4,7 @@ import editions from "../content/pulse.json";
 import { cardById } from "../src/content";
 import { DAY, dayKey } from "../src/dates";
 import plates from "../src/plates.json";
-import { ASKS, deal, decode, type Edition, encode, type Go, isDay, message, MOST, scoreOf, sumOf, tally, trace } from "../src/pulse";
+import { ASKS, deal, decode, type Edition, encode, type Go, isDay, message, MOST, nextAt, scoreOf, showing, sumOf, tally, trace } from "../src/pulse";
 
 const days = Array.from({ length: 400 }, (_, i) => dayKey(new Date(2026, 11, 24, 12).getTime() + i * DAY));
 const go = (hits: [number, boolean][], sum = "abc"): Go => ({ at: 0, sum, hits: hits.map(([t, right]) => ({ t, right, pick: "x" })), over: true });
@@ -76,4 +76,21 @@ it("only counts days won when both had the same questions", () => {
 it("draws a trace that only ever moves forwards", () => {
   const xs = (hits: [number, boolean][], until?: number) => [...trace(go(hits).hits, until).matchAll(/[ML](-?[\d.]+) /g)].map((m) => Number(m[1]));
   for (const x of [xs([[0, true], [12, false], [300, true], [600, true]]), xs([], 40), xs([[100, true]], 101)]) expect(x).toEqual([...x].sort((p, q) => p - q));
+});
+
+it("waits exactly as long after every answer, whatever fraction of a second it came at", () => {
+  for (const ms of [1000, 1001, 1049, 1099]) {
+    const hit = (right: boolean): Go => ({ at: 5000, sum: "abc", hits: [{ t: Math.floor(ms / 100), ms, right, pick: "x" }] });
+    expect(nextAt(hit(true)) - 5000 - ms).toBe(350);
+    expect(nextAt(hit(false)) - 5000 - ms).toBe(2000);
+  }
+});
+
+it("leaves everything as it was when the minute ends", () => {
+  const at = (ms: number, right = true): Go => ({ at: 0, sum: "abc", hits: [{ t: 10, ms: 1000, right: true, pick: "a" }, { t: Math.floor(ms / 100), ms, right, pick: "b" }] });
+  // Nobody answered the third, so it's still the third, and it isn't marked.
+  for (const now of [58_000, 59_999, 60_000, 61_000]) expect(showing(at(50_000), now), String(now)).toEqual({ at: 2, answer: undefined });
+  // An answer in the last moment counted, so it stays up, marked, to the end.
+  for (const right of [true, false]) for (const now of [59_950, 60_000, 60_900]) expect(showing(at(59_900, right), now)).toMatchObject({ at: 1, answer: { right } });
+  expect(showing({ at: 0, sum: "abc", hits: [] }, 61_000)).toEqual({ at: 0, answer: undefined });
 });

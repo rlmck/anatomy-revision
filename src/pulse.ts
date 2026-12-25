@@ -89,7 +89,8 @@ export interface Go {
   /** When the minute began, or will. */
   at: number;
   sum: string;
-  hits: (Hit & { pick: string })[];
+  /** `ms` is exactly when, so that every wait is the same length. A go from before it was kept has only `t`. */
+  hits: (Hit & { pick: string; ms?: number })[];
   /** The result has been counted towards the cards. */
   over?: true;
 }
@@ -106,8 +107,16 @@ export const scoreOf = (hits: readonly Hit[]) => hits.filter((h) => h.right).len
 /** When the question after the last answer appears. */
 export const nextAt = (go: Go) => {
   const last = go.hits.at(-1);
-  return go.at + (last ? last.t * 100 + HOLD[last.right ? "right" : "wrong"] : 0);
+  return go.at + (last ? (last.ms ?? last.t * 100) + HOLD[last.right ? "right" : "wrong"] : 0);
 };
+/**
+ * Which question is up, and the answer it has had, if any. When the minute ends, everything stays as it was at that
+ * moment: a question nobody answered isn't marked, and nor does the one before it come back.
+ */
+export function showing(go: Go, now: number) {
+  const answered = go.hits.length > 0 && (go.hits.length >= MOST || Math.min(now, go.at + MINUTE) < nextAt(go));
+  return { at: go.hits.length - (answered ? 1 : 0), answer: answered ? go.hits.at(-1) : undefined };
+}
 export const isOver = (go: Go, now: number) => now >= go.at + MINUTE || go.hits.length >= MOST;
 
 /* ---------- sending a score ---------- */

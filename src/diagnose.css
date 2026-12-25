@@ -23,7 +23,7 @@
 .places select { width: 100%; min-height: 50px; padding: 0 12px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--sheet); color: var(--ink); font: 500 17px var(--sans); }
 
 .so-far { display: flex; align-items: center; gap: 4px; color: var(--soft); font-size: 16px; line-height: 1.25; }
-.so-far .round { flex: none; margin-left: -14px; box-shadow: none; background: none; color: var(--accent); }
+.so-far .round { flex: none; place-content: center start; width: 36px; margin-left: -4px; box-shadow: none; background: none; color: var(--accent); }
 .dots { display: flex; flex: none; gap: 6px; margin-left: auto; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
 .dots .on { background: var(--accent); }
@@ -82,7 +82,7 @@
 .at-cause .told-of > p:not(.source, .aside-note, .what, .see-first) { margin-top: 6px; line-height: 1.5; text-wrap: pretty; }
 .at-cause .flags p { padding: 6px 0 10px; line-height: 1.45; text-wrap: pretty; }
 .at-cause .mover { margin: 10px calc(var(--side) * -1) 0; }
-.moves .mover { margin-left: calc(var(--side) * -1 - 48px); }
+.at-cause .moves .mover { margin: 10px 0 0; }
 .moves .mover .seen, .tests .mover .seen { height: 280px; }
 
 @media (max-width: 899px) {

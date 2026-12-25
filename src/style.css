@@ -14,6 +14,7 @@
 
 :root {
   /* A pale printed ground with the figure in flesh tones. Colour carries meaning: muscle, nerve, artery, vein. */
+  /* Android paints the strip below the tabs from the manifest, in this --paper and the dark one. See vite.config.ts. */
   --paper: #e9f1f6; --sheet: #ffffff; --ink: #15242e; --soft: #465a66; --rule: #bfced7; --edge: #6d818d;
   --flesh: #f6d9cf; --line: #6d5a55; --line-soft: #93a5af;
   --muscle: #cb4630;
@@ -26,8 +27,6 @@
   --serif: "STIX Two Text", Georgia, serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
-  /* The tabs keep one colour on every screen, because Android paints the strip below them from the manifest. */
-  --bar: #ffffff;
   color-scheme: light;
 }
 /* Each subject has its colour: cartilage, muscle, nerve and vein. A question fills the screen with it. */
@@ -49,7 +48,7 @@
   --lung: #df9196;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;
   --focus: #9cc4f0; --mid: #e3b838; --good: #7fd0a6; --good-fill: #1c4636; --bad: #f0a08e; --bad-fill: #4a2723;
-  --bar: #1b3040; --lifted: #36546a;
+  --lifted: #36546a;
   color-scheme: dark;
 }
 :root[data-theme="dark"][data-deck="found"] { --paper: #10302c; --sheet: #1a413b; --rule: #2f5a53; }
@@ -71,7 +70,7 @@
   --lung: #df9196;
   --accent: #ef8a70; --btn: #e8795f; --on-btn: #1a0f0c;
   --focus: #9cc4f0; --mid: #e3b838; --good: #7fd0a6; --good-fill: #1c4636; --bad: #f0a08e; --bad-fill: #4a2723;
-  --bar: #1b3040; --lifted: #36546a;
+  --lifted: #36546a;
   color-scheme: dark;
   }
   :root:not([data-theme="light"])[data-deck="found"] { --paper: #10302c; --sheet: #1a413b; --rule: #2f5a53; }
@@ -120,7 +119,7 @@ legend { padding: 0; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: calc(4px + env(safe-area-inset-top)) var(--side) 0; }
 .top > a { display: flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
 .top strong { font: 600 22px var(--serif); }
-nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 16px env(safe-area-inset-bottom); background: var(--bar); border-top: 1px solid var(--rule); }
+nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 16px env(safe-area-inset-bottom); background: var(--paper); border-top: 1px solid var(--rule); transition: background-color 0.3s; }
 nav a:active { opacity: 0.6; }
 nav a { display: flex; align-items: center; min-height: 56px; padding: 0 24px; color: var(--soft); text-decoration: none; }
 nav a[aria-current], .top > a[aria-current] { color: var(--accent); font-weight: 700; }

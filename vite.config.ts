@@ -11,7 +11,10 @@ const RUN = process.env.GITHUB_RUN_NUMBER;
 const DATE = new Date().toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
 const VERSION = RUN ? `Version ${RUN}. Published ${DATE} (${process.env.GITHUB_SHA?.slice(0, 7)}).` : `Test version. Built ${DATE}.`;
 
-/** `strip` is the bar Android draws below the tabs, so it's the colour of the tabs: --bar in style.css. src/theme.ts picks between the two. */
+/**
+ * `strip` is the bar Android draws below the tabs, and it can't change with the subject. So it's the page's plain colour,
+ * --paper in style.css, and src/theme.ts picks between light and dark.
+ */
 const manifest = (strip: string) => ({
   name: "Anatomy revision",
   short_name: "Anatomy",
@@ -65,7 +68,7 @@ export default defineConfig(({ command }) => ({
       name: "extra-files",
       apply: "build",
       generateBundle() {
-        this.emitFile({ type: "asset", fileName: "manifest-dark.webmanifest", source: JSON.stringify(manifest("#1b3040")) });
+        this.emitFile({ type: "asset", fileName: "manifest-dark.webmanifest", source: JSON.stringify(manifest("#12222e")) });
         // Never stored on the device, so the app can always ask which version is newest. See src/update.ts.
         this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version: VERSION }) });
       },
@@ -89,7 +92,7 @@ export default defineConfig(({ command }) => ({
         runtimeCaching: [{ urlPattern: /\/atlas\/[^/]+\.bin$/, handler: "CacheFirst", options: { cacheName: "atlas", cacheableResponse: { statuses: [200] } } }],
         cleanupOutdatedCaches: true,
       },
-      manifest: manifest("#ffffff"),
+      manifest: manifest("#e9f1f6"),
     }),
   ],
   test: { include: ["tests/**/*.test.ts"] },

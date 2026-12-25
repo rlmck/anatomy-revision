@@ -2552,21 +2552,21 @@
          "n": "Lunate",
          "t": "Shaped like a crescent moon. In the middle of the near row.",
          "src": ["carpals"],
-         "pin": [0.425, 0.675],
+         "pin": [0.46, 0.69],
          "card": "msk:lunate"
         },
         {
          "n": "Triquetrum",
          "t": "A small pyramid on the little finger side, behind the pisiform.",
          "src": ["carpals"],
-         "pin": [0.374, 0.608],
+         "pin": [0.382, 0.617],
          "card": "msk:triquetrum"
         },
         {
          "n": "Pisiform",
          "t": "Pea-shaped. It sits on the front of the triquetrum, and flexor carpi ulnaris attaches to it.",
          "src": ["carpals", "fcu"],
-         "pin": [0.33, 0.56],
+         "pin": [0.316, 0.548],
          "card": "msk:pisiform"
         },
         {
@@ -2928,7 +2928,7 @@
          "n": "Flexor carpi radialis",
          "t": "From the medial epicondyle to the base of the index finger's metacarpal. Also abducts. Median nerve.",
          "src": ["handMuscles"],
-         "pin": [0.44, 0.58],
+         "pin": [0.467, 0.522],
          "card": "msk:wrist-flexors"
         },
         {

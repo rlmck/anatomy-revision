@@ -6,6 +6,7 @@ import { Cross, Flag, Tick, Undo } from "../icons";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl } from "../Plate";
 import { type Case, setOf } from "../play";
+import { ask } from "../quiz";
 import { isQuiz, type Step } from "../session";
 import { scrollTop } from "../shell";
 import { lower } from "../words";
@@ -214,7 +215,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
               <FlagButton app={app} card={card} />
             </>
           ) : (
-            <p class="q">{step.side === "term" ? "What does it mean? Say it, then check." : "What's the word for this? Say it, then check."}</p>
+            <p class="q">{ask(card, step.side)} Say it, then check.</p>
           )}
         </article>
       </section>
@@ -253,7 +254,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
       <section class="question">
         <p class="where">
           {step.kind === "new" && "New card. "}
-          {byTerm ? "What does this mean?" : "Which one is this?"}
+          {byTerm ? ask(card, "term") : "Which one is this?"}
         </p>
         <h1 ref={heading} tabIndex={-1} class={byTerm ? "" : "def"} style={byTerm ? termSize(card.term) : undefined}>
           {byTerm ? card.term : card.definition}

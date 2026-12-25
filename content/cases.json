@@ -395,7 +395,7 @@
       },
       {
         "h": "What next",
-        "q": "What do you do about George today?",
+        "q": "What do you do about George?",
         "options": [
           { "t": "Hold off the class and contact George's GP surgery today", "ok": true, "why": "George feels well, so it isn't a 999 call. But the pulse is fast and new, so the GP needs to know." },
           { "t": "Run the class as planned and mention it next time", "why": "A fast, irregular pulse that nobody knew about shouldn't wait." },
@@ -1045,7 +1045,7 @@
         "options": [
           { "t": "In the armpit, above all its branches", "why": "Triceps would be weak as well." },
           { "t": "At the front of the wrist, in the carpal tunnel", "why": "That's the median nerve, and it wouldn't stop the hand lifting." },
-          { "t": "Where it winds round the humerus", "ok": true, "why": "It lies in a groove against the bone there, past the branches to triceps." }
+          { "t": "Halfway down the upper arm, beside the humerus", "ok": true, "why": "It winds round the bone in a groove there, past the branches to triceps." }
         ],
         "short": "Against the humerus",
         "say": "The back of the chair squeezed the nerve against the bone for hours. Working out which muscles are spared tells you how far down the trouble is. Tell Kit not to lean on that arm while it recovers.",
@@ -1784,12 +1784,12 @@
       },
       {
         "h": "Which structure",
-        "more": "An X-ray shows no arthritis, and the joint is in place.",
+        "more": "An X-ray shows no arthritis, and the ball sits in its socket as it should.",
         "q": "Which part of the shoulder has most likely thickened and tightened?",
         "options": [
           { "t": "The glenoid labrum", "why": "That's the rim of cartilage that makes the socket deeper." },
           { "t": "The hyaline cartilage", "why": "It covers the ends of the bones. When it wears thin, that's osteoarthritis." },
-          { "t": "The joint capsule", "ok": true, "why": "It wraps the whole joint, so when it shrinks, every movement gets smaller." }
+          { "t": "The capsule", "ok": true, "why": "It wraps the whole joint, so when it shrinks, every movement gets smaller." }
         ],
         "short": "The joint capsule",
         "say": "This is frozen shoulder, also called adhesive capsulitis. The front of the capsule tightens most, so turning the arm outwards is hit hardest. An X-ray is often used to rule out arthritis or a joint that's out of place, because either can stop the same movement.",
@@ -2795,11 +2795,11 @@
       },
       {
         "h": "What to test",
-        "more": "Pauline lies on the back. You bend the right hip and knee to right angles, so the shin is level.",
+        "more": "Pauline lies face up. You bend the right hip and knee to right angles, so the shin is level.",
         "q": "You want to test medial rotation of the hip. Which way do you move the foot?",
         "options": [
-          { "t": "Outwards, away from the other leg", "ok": true, "why": "As the foot goes out, the thigh bone turns in." },
-          { "t": "Inwards, across the other leg", "why": "As the foot goes in, the thigh bone turns out. That's lateral rotation." },
+          { "t": "Outwards, away from the other leg", "ok": true, "why": "The thigh points at the ceiling and spins on the spot, and the shin swings round with it like a lever. So as the foot goes out, the front of the thigh turns in." },
+          { "t": "Inwards, across the other leg", "why": "With the knee bent, the foot goes the opposite way to the front of the thigh. Foot in means thigh out, and that's lateral rotation." },
           { "t": "Upwards, towards the ceiling", "why": "That straightens the knee and doesn't turn the hip." }
         ],
         "short": "Foot out, thigh in",
@@ -3345,7 +3345,7 @@
         "more": "The huff is a quick breath out through an open mouth, as if steaming up a mirror.",
         "q": "Which muscles give the huff its push?",
         "options": [
-          { "t": "The abdominal muscles", "ok": true, "why": "They squeeze the belly, which helps drive the air out." },
+          { "t": "The abdominals", "ok": true, "why": "They squeeze the belly, which helps drive the air out." },
           { "t": "The external intercostals", "why": "They lift the ribs, which draws air in." },
           { "t": "The scalenes in the neck", "why": "They lift the top two ribs to help a breath in." }
         ],

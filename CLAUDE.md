@@ -31,6 +31,7 @@ Keep this list true.
 - The learner uses an Android phone and a Mac laptop. Exact models are in `SPEC.md`.
 - The repo and site are public. Keep names, the university and anything personal out of code, content and commit messages. `reference/` and `SPEC.md` are gitignored for that reason, so never force-add them. Commits use the noreply address in this repo's git config.
 - No climbing examples, unless climbing is the point: the cases about climbing injuries and the shoulder's extra chapters.
+- A card mustn't go "What's the x? It's x." The definition says what the thing is without leaning on its own name, and the explanation adds something the definition didn't. `ask` in `src/quiz.ts` words the question to suit what's asked for.
 - A card whose term is an abbreviation has its whole name in `full`, shown under it once it's answered, never in a question.
 - A flashcard asked from its meaning leads with the explanation on the back, with the question as a small reminder, so that both sides don't look the same.
 - British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised). The owner wants only "Practice" on screen, so reword a sentence that needs the verb "practise".

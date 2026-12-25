@@ -19,6 +19,7 @@ const GENERIC = new Set(
     "superior inferior medial lateral right cranial oxygen").split(" "),
 );
 const words = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 5);
+const stems = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4).map((w) => w.slice(0, 5));
 
 const live = new Set(cards.map((c) => c.id));
 const ranks = new Map();
@@ -59,6 +60,10 @@ for (const c of cards) {
     const hit = words(c.term).find((w) => !GENERIC.has(w) && def.includes(w.slice(0, 6)));
     if (hit) fail("definition gives away the term", `${c.id}: "${hit}" in "${c.definition}"`);
   }
+  // The definition is often the question, so an explanation that only says it again teaches nothing.
+  const said = new Set(stems(`${c.term} ${c.definition}`));
+  const fresh = new Set(stems(c.explanation).filter((w) => !said.has(w)));
+  if (fresh.size < 3) fail("explanation only repeats the definition", `${c.id}: "${c.explanation}"`);
 }
 for (const [t, n] of perTopic) if (n < 6) fail("topic has under 6 cards", `${t} (${n})`);
 

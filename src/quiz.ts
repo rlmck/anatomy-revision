@@ -48,12 +48,20 @@ export function options(card: Card, cards: readonly Card[], side: Side, random: 
   return { ids, hidden: hidden(card, wrong, side) };
 }
 
-/** Asks from either side at random, unless that way round would give the answer away. */
+/** Asks from either side at random, unless the other way round hides the answer better. */
 export function question(card: Card, cards: readonly Card[], random: Random): { side: Side; options: string[] } {
   const first: Side = random() < 0.5 ? "term" : "definition";
   const a = options(card, cards, first, random);
-  if (a.hidden > 0) return { side: first, options: a.ids };
+  if (a.hidden === 2) return { side: first, options: a.ids };
   const second: Side = first === "term" ? "definition" : "term";
   const b = options(card, cards, second, random);
-  return b.hidden > 0 ? { side: second, options: b.ids } : { side: first, options: a.ids };
+  return b.hidden > a.hidden ? { side: second, options: b.ids } : { side: first, options: a.ids };
+}
+
+/** How a card is asked. "What does it mean?" suits a word such as medial, but not a bone or a nerve. */
+export function ask(card: Card, side: Side): string {
+  const word = card.deck === "found";
+  if (side === "definition") return word ? "What's the word for this?" : "What's this called?";
+  if (word) return "What does this mean?";
+  return card.action || card.topic === "cranial" || card.topic === "nerve" ? "What is this, and what does it do?" : "What is this?";
 }

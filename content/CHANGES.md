@@ -2556,3 +2556,99 @@ After the learner used the cards: the climbing example is gone, an abbreviation 
 - Airways: Pharynx, Larynx, Trachea, Bronchi, Bronchioles, Alveoli
 - Lungs and breathing mechanics: Right lung, Left lung, Pleura
 - Lung volumes and spirometry: Respiratory rate
+
+## Changed later on 25 December 2026
+
+Some cards still sounded like "What's the x? It's x." These no longer use their own name in the question where it could be avoided, and the back says something the question didn't.
+
+### Inferior vena cava
+`cardio:inferior-vena-cava`
+
+- Explanation, before: The largest vein in the body.
+- Explanation, now: The largest vein in the body. It starts at about the level of L5, where the two common iliac veins join. They drain the legs and pelvis.
+
+### Cervical
+`found:cervical`
+
+- Explanation, before: Example: the 7 cervical vertebrae form the neck.
+- Explanation, now: Example: the cervical vertebrae, C1 to C7. Cervix is Latin for neck, which is why the neck of the womb has that name too.
+
+### True ribs
+`msk:true-ribs`
+
+- Explanation, before: Think true = a true, direct link: each one reaches the sternum by its own cartilage. Ribs 8 to 12 do not.
+- Explanation, now: Memory aid: a true rib has a true, direct link to the sternum. The others either share the cartilage of the rib above or don't reach it.
+
+### Sagittal axis
+`found:sagittal-axis`
+
+- Explanation, before: Abduction and adduction happen around this axis, in the frontal plane. Also called the anteroposterior axis.
+- Explanation, now: Picture a rod through the shoulder from front to back. The arm can only swing out and in around it, which is movement in the frontal plane. Also called the anteroposterior axis.
+
+### Frontal axis
+`found:frontal-axis`
+
+- Explanation, before: Flexion and extension happen around this axis, in the sagittal plane. Also called the mediolateral axis.
+- Explanation, now: Picture a rod through the hip from side to side. The leg can only swing forwards and back around it, which is movement in the sagittal plane. Also called the mediolateral axis.
+
+### Midsagittal plane
+`found:midsagittal-plane`
+
+- Explanation, before: Also called the median plane. It is the sagittal plane that runs exactly through the middle of the body.
+- Explanation, now: Also called the median plane. Medial means nearer to it, and lateral means further from it.
+
+### Left ventricle
+`cardio:left-ventricle`
+
+- Explanation, before: It has the thickest wall of any chamber.
+- Explanation, now: It has the thickest wall of any chamber, because it works against the highest pressure.
+
+### Myocardium
+`cardio:myocardium`
+
+- Explanation, before: It is thickest in the left ventricle.
+- Explanation, now: Thickest in the left ventricle. Its name says what it is: myo- means muscle, and cardi- means heart.
+
+### Bronchi
+`cardio:bronchi`
+
+- Explanation, before: They keep branching into smaller and smaller airways.
+- Explanation, now: They keep branching into smaller and smaller airways. The right main one is wider, shorter and steeper, so something breathed in by accident is more likely to end up there.
+
+### Respiratory rate
+`cardio:respiratory-rate`
+
+- Definition, before: Number of breaths per minute
+- Definition, now: Breaths taken in one minute, normally 12 to 20 in a resting adult
+- Explanation, before: A normal adult resting rate is about 12–20 breaths per minute.
+- Explanation, now: That's a breath every 3 to 5 seconds. Breathing in and then out counts as one breath.
+
+### Dorsal root
+`neuro:dorsal-root`
+
+- Definition, before: Sensory root that enters the back of the spinal cord
+- Definition, now: Bundle of sensory fibres that enters the back of the spinal cord
+
+### Ventral root
+`neuro:ventral-root`
+
+- Definition, before: Motor root that leaves the front of the spinal cord
+- Definition, now: Bundle of motor fibres that leaves the front of the spinal cord
+
+### Upper motor neuron
+`neuro:upper-motor-neuron`
+
+- Definition, before: Motor neuron that starts in the brain and ends in the brainstem or spinal cord
+- Definition, now: Nerve cell for movement that starts in the brain and ends in the brainstem or spinal cord
+
+### Lower motor neuron
+`neuro:lower-motor-neuron`
+
+- Definition, before: Motor neuron running from the spinal cord or brainstem to the muscle
+- Definition, now: Nerve cell for movement that runs from the spinal cord or brainstem to a muscle
+
+### Cell body
+`neuro:cell-body`
+
+- Definition, before: Part of a nerve cell that holds the nucleus
+- Definition, now: Part of a neuron that holds the nucleus

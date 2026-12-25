@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { type Card, cards } from "../src/content";
-import { hidden, question } from "../src/quiz";
+import { ask, hidden, question } from "../src/quiz";
 
 const card = (id: string, term: string, definition: string, confuse: string[] = []): Card => ({ id, deck: "d", topic: "t", term, definition, explanation: "", tier: "core", source: "x", confuse });
 const seeded = (seed: number) => {
@@ -32,4 +32,12 @@ it("never gives away the answer to a live card", () => {
       if (hidden(c, wrong, q.side) === 0) bad.add(c.id);
     }
   expect([...bad]).toEqual([]);
+});
+
+it("words the question to suit what's being asked for", () => {
+  const of = (id: string) => cards.find((c) => c.id === id)!;
+  expect(ask(of("found:medial"), "term")).toBe("What does this mean?");
+  expect(ask(of("msk:patella"), "term")).toBe("What is this?");
+  expect(ask(of("msk:deltoid"), "term")).toBe("What is this, and what does it do?");
+  expect(ask(of("msk:patella"), "definition")).toBe("What's this called?");
 });

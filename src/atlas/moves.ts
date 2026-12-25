@@ -11,8 +11,12 @@ const SHOULDER = V(-0.17, 1.3828, -0.0266);
 const ELBOW = V(-0.2164, 1.1113, -0.04);
 const FOREARM_TOP = V(-0.2376, 1.0904, -0.0277);
 const FOREARM_END = V(-0.2461, 0.8617, 0.0131);
-const WRIST = V(-0.259, 0.849, 0.018);
-const THUMB = V(-0.2819, 0.8425, 0.0285);
+/** The middle of the head of the capitate. The ball of the lunate that sits in the radius is centred on the same line across. */
+const WRIST = V(-0.262, 0.8485, 0.019);
+/** Between the trapezium and the thumb's metacarpal. */
+const THUMB = V(-0.2835, 0.8445, 0.0275);
+/** Straight out of the palm, from a plane through both ends of the four finger metacarpals. */
+const PALM = V(-0.0819, 0.3311, 0.94).normalize();
 const HIP = V(-0.0837, 0.8604, -0.0049);
 const KNEE = V(-0.0745, 0.4516, -0.0363);
 const ANKLE = V(-0.0772, 0.0793, -0.0434);
@@ -25,8 +29,13 @@ const COLLAR_END = V(-0.1543, 1.4202, -0.0346);
 
 /** Every finger at once, or one of them, counting the thumb as 1. Both add up. They bend further from how the model rests. */
 type FingerJoint = `${"mcp" | "pip" | "dip"}${"" | 2 | 3 | 4 | 5}`;
-export type Joint = "scapulaY" | "scapulaTurn" | "scapulaSlide" | "shoulderX" | "shoulderY" | "shoulderZ" | "elbow" | "forearm" | "wrist" | "wristZ" | "thumb" | "thumbMcp" | "thumbIp" | "spread" | FingerJoint | "hipX" | "hipY" | "hipZ" | "knee" | "kneeZ" | "ankle" | "subtalar" | "spineX" | "spineY" | "spineZ";
-/** Degrees each joint is turned, except scapulaY, which is millimetres up. */
+export type Joint = "scapulaY" | "scapulaTurn" | "scapulaSlide" | "shoulderX" | "shoulderY" | "shoulderZ" | "elbow" | "forearm" | "wrist" | "wristZ" | "thumbFlex" | "thumbOut" | "thumbTurn" | "thumbMcp" | "thumbIp" | `spread${"" | 2 | 3 | 4 | 5}` | FingerJoint | "hipX" | "hipY" | "hipZ" | "knee" | "kneeZ" | "ankle" | "subtalar" | "carryX" | "carryY" | "carryZ" | "spineX" | "spineY" | "spineZ";
+/**
+ * Degrees each joint is turned from how the model rests, except scapulaY, which is millimetres up, and the
+ * three carries, which are millimetres the whole forearm is moved by, for when it's shown alone. The thumb's saddle
+ * joint has three: thumbFlex takes it across the palm, thumbOut lifts it straight off the palm, and thumbTurn rolls it
+ * so that its pad faces the fingers.
+ */
 export type Pose = Partial<Record<Joint, number>>;
 /** A movement goes from one pose to another and back. */
 export interface Move {
@@ -40,8 +49,8 @@ export interface Move {
 
 /** Rotation signs: a positive turn about x swings a hanging limb backwards, about z swings the right limb inwards, and about y turns it inwards. */
 export const MOVES = {
-  abductArm: { name: "Abduction", to: { shoulderZ: -70 } },
-  adductArm: { name: "Adduction", from: { shoulderZ: -65 }, to: { shoulderZ: 0 } },
+  abductArm: { name: "Abduction", to: { shoulderZ: -56, scapulaTurn: -22 } },
+  adductArm: { name: "Adduction", from: { shoulderZ: -52, scapulaTurn: -20 }, to: { shoulderZ: 0 } },
   flexArm: { name: "Flexion", to: { shoulderX: -80 }, az: -60 },
   extendArm: { name: "Extension", from: { shoulderX: -45 }, to: { shoulderX: 35 }, az: -70 },
   medialArm: { name: "Medial rotation", from: { elbow: -90, shoulderY: -35 }, to: { elbow: -90, shoulderY: 60 }, az: -25, el: 30 },
@@ -58,7 +67,7 @@ export const MOVES = {
   thumbUp: { name: "To thumb up", from: { forearm: 150, elbow: -80 }, to: { forearm: 75, elbow: -80 }, az: -40 },
   flexWrist: { name: "Wrist flexion", to: { wrist: -55 }, az: -65 },
   extendWrist: { name: "Wrist extension", from: { wrist: -20 }, to: { wrist: 50 }, az: -65 },
-  opposeThumb: { name: "Opposition", to: { thumb: 75 } },
+  opposeThumb: { name: "Opposition", to: { thumbFlex: 45.2, thumbOut: 30.4, thumbTurn: 35.4, thumbMcp: 18.8 } },
   flexHip: { name: "Hip flexion", to: { hipX: -80, knee: 70 }, az: -65 },
   extendHip: { name: "Hip extension", from: { hipX: -50 }, to: { hipX: 15 }, az: -100 },
   abductHip: { name: "Hip abduction", to: { hipZ: -35 } },
@@ -71,8 +80,8 @@ export const MOVES = {
   plantarflex: { name: "Plantarflexion", from: { ankle: -5 }, to: { ankle: 38 }, az: -90 },
   invert: { name: "Inversion", to: { subtalar: 28 }, az: 5 },
   evert: { name: "Eversion", from: { subtalar: 5 }, to: { subtalar: -18 }, az: 5 },
-  flexTrunk: { name: "Trunk flexion", to: { spineX: 55 }, az: -80 },
-  extendTrunk: { name: "Trunk extension", from: { spineX: 50 }, to: { spineX: -14 }, az: -100 },
+  flexTrunk: { name: "Trunk flexion", to: { spineX: 55, shoulderX: -50 }, az: -80 },
+  extendTrunk: { name: "Trunk extension", from: { spineX: 50, shoulderX: -46 }, to: { spineX: -14, shoulderX: 10 }, az: -100 },
   bendTrunk: { name: "Side bending", to: { spineZ: 26 } },
   turnTrunkAway: { name: "Rotation to the opposite side", to: { spineY: 34 } },
   turnTrunkSame: { name: "Rotation to the same side", to: { spineY: -34 } },
@@ -80,12 +89,14 @@ export const MOVES = {
 export type MoveName = keyof typeof MOVES;
 
 /** The numbers pack.mjs gives to bones that move together. */
-export const RIG = { still: 0, scapula: 1, humerus: 2, ulna: 3, radius: 4, hand: 5, femur: 6, shank: 7, talus: 8, foot: 9, spine: 10, thumb: 11, clavicle: 12, thumbFirst: 25, thumbLast: 26 } as const;
+export const RIG = { still: 0, scapula: 1, humerus: 2, ulna: 3, radius: 4, hand: 5, femur: 6, shank: 7, talus: 8, foot: 9, spine: 10, thumb: 11, clavicle: 12, thumbFirst: 25, thumbLast: 26, scaphoid: 27, lunate: 28, triquetrum: 29 } as const;
 /** The bones of the index finger are 13 to 15 from the knuckle out, the middle finger's are 16 to 18, and so on. The thumb has two. */
 export const rigOfFinger = (finger: number, bone: number) => (finger === 1 ? 25 : 13 + (finger - 2) * 3) + bone;
-export const RIGS = 27;
+export const RIGS = 30;
+/** Bones the packed file counts with the hand, that move by themselves at the wrist. The pisiform rides on the triquetrum. */
+export const ROW: Record<string, number> = { "msk:scaphoid": RIG.scaphoid, "msk:lunate": RIG.lunate, "msk:triquetrum": RIG.triquetrum, "msk:pisiform": RIG.triquetrum };
 /** Which group each one hangs from. */
-const HANGS: Record<number, number> = { 1: 10, 12: 10, 2: 1, 3: 2, 4: 3, 5: 4, 11: 5, 6: 0, 7: 6, 8: 7, 9: 8, 10: 0, 25: 11, 26: 25, ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [13 + i, i % 3 ? 12 + i : 5])) };
+const HANGS: Record<number, number> = { 1: 10, 12: 10, 2: 1, 3: 2, 4: 3, 5: 4, 11: 5, 6: 0, 7: 6, 8: 7, 9: 8, 10: 0, 25: 11, 26: 25, 27: 4, 28: 4, 29: 4, ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [13 + i, i % 3 ? 12 + i : 5])) };
 /** Every group of bones a muscle passes on its way from one to another. */
 export function between(a: number, b: number): Set<number> {
   const up = (r: number) => {
@@ -119,6 +130,9 @@ interface Finger {
 }
 const FINGERS = hand.fingers as unknown as Finger[];
 const vec = (a: number[]) => V(a[0]!, a[1]!, a[2]!);
+/** Along the thumb's metacarpal, and the way across it that lifts it off the palm. */
+const SHAFT = vec(FINGERS[0]!.joints[0]!.at).sub(THUMB).normalize();
+const LIFT = SHAFT.clone().cross(PALM).normalize();
 
 /** Where every group of bones goes for a pose. */
 export function rigs(p: Pose): Matrix4[] {
@@ -131,7 +145,7 @@ export function rigs(p: Pose): Matrix4[] {
   const to = COLLAR_END.clone().applyMatrix4(scapula).sub(COLLAR).normalize();
   const clavicle = chain(new Matrix4().makeTranslation(COLLAR), new Matrix4().makeRotationFromQuaternion(new Quaternion().setFromUnitVectors(from, to)), new Matrix4().makeTranslation(COLLAR.clone().negate()));
   const humerus = chain(scapula, about(SHOULDER, Z, rad(p.shoulderZ)), about(SHOULDER, X, rad(p.shoulderX)), about(SHOULDER, ELBOW.clone().sub(SHOULDER).normalize().negate(), rad(p.shoulderY)));
-  const ulna = chain(humerus, about(ELBOW, X, rad(p.elbow)));
+  const ulna = chain(new Matrix4().makeTranslation((p.carryX ?? 0) / 1000, (p.carryY ?? 0) / 1000, (p.carryZ ?? 0) / 1000), humerus, about(ELBOW, X, rad(p.elbow)));
   const radius = chain(ulna, about(FOREARM_TOP, FOREARM_TOP.clone().sub(FOREARM_END).normalize(), rad(p.forearm)));
   const hand = chain(radius, about(WRIST, X, rad(p.wrist)), about(WRIST, Z, rad(p.wristZ)));
   const femur = chain(about(HIP, Z, rad(p.hipZ)), about(HIP, X, rad(p.hipX)), about(HIP, KNEE.clone().sub(HIP).normalize().negate(), rad(p.hipY)));
@@ -143,7 +157,13 @@ export function rigs(p: Pose): Matrix4[] {
   out[RIG.ulna] = ulna;
   out[RIG.radius] = radius;
   out[RIG.hand] = hand;
-  out[RIG.thumb] = chain(hand, about(THUMB, V(0.45, 0.85, 0.25).normalize(), rad(p.thumb)));
+  // The wrist bends at two rows of joints. Next to the radius, the scaphoid goes about 70% as far as the hand and the lunate
+  // about 45% (PMC3557539). As the hand tilts to the thumb's side they bend forwards, and to the other side back (PMC7736028).
+  // The triquetrum also slides along the hamate, so it goes further with the hand.
+  for (const [row, share, tilt] of [[RIG.scaphoid, 0.72, 0.4], [RIG.lunate, 0.45, 0.4], [RIG.triquetrum, 0.55, 0.65]] as const)
+    out[row] = chain(radius, about(WRIST, X, rad(share * (p.wrist ?? 0) + 0.5 * (p.wristZ ?? 0))), about(WRIST, Z, rad(tilt * (p.wristZ ?? 0))));
+  // The trapezium holds the axis across the palm, and the metacarpal carries the other two with it.
+  out[RIG.thumb] = chain(hand, about(THUMB, PALM, rad(p.thumbFlex)), about(THUMB, LIFT, rad(p.thumbOut)), about(THUMB, SHAFT, -rad(p.thumbTurn)));
   for (const { finger, joints } of FINGERS) {
     const turn = (j: "mcp" | "pip" | "dip") => rad((p[j] ?? 0) + (p[`${j}${finger as 2}`] ?? 0));
     const bend = finger === 1 ? [rad(p.thumbMcp), rad(p.thumbIp)] : [turn("mcp"), turn("pip"), turn("dip")];
@@ -151,8 +171,8 @@ export function rigs(p: Pose): Matrix4[] {
     joints.forEach(({ at, across }, k) => {
       const [c, x] = [vec(at), vec(across).normalize()];
       // Fingers spread from the middle one, so it stays where it is.
-      const apart = finger > 1 && !k ? about(c, Z, rad((finger - 3) * (p.spread ?? 0))) : new Matrix4();
-      m = chain(m, apart, about(c, x, -bend[k]!));
+      const apart = finger > 1 && !k ? about(c, PALM, rad((finger - 3) * (p.spread ?? 0) + (p[`spread${finger as 2}`] ?? 0))) : new Matrix4();
+      m = chain(m, about(c, x, -bend[k]!), apart);
       out[rigOfFinger(finger, k)] = m;
     });
   }

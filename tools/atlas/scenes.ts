@@ -1,7 +1,7 @@
 // Every still picture the app shows, and how to take it. The same viewer draws them as draws the live atlas.
 import { boneOf, NERVES, onBody, partsOf, type Place, PLACES, placeById, placeOf } from "../../src/atlas/anatomy";
 import { look, NONE, skeleton, type Mode, type Show } from "../../src/atlas/looks";
-import { MOTIONS, poseAt } from "../../src/atlas/motions";
+import { MOTIONS, poseAt, PRESS } from "../../src/atlas/motions";
 import { type Pose, RIG, rigs } from "../../src/atlas/moves";
 import { LABELS } from "../../src/atlas/labels";
 import { MARK_CLEAR, POINTER, viewOf, viewOfMark, WHOLE } from "../../src/atlas/stage";
@@ -45,6 +45,8 @@ export interface Scene {
   /** Fingers to draw the long flexor tendon of, and pulleys that aren't holding it. */
   tendons?: readonly number[];
   without?: readonly string[];
+  /** A climbing hold under the fingertips. */
+  hold?: boolean;
   /** Quarter turns of the finished picture, clockwise: a body lying down. */
   quarter?: number;
   /** Also save where a pointer can go for every card in view. */
@@ -331,7 +333,7 @@ const WENT: Record<string, () => Mark[]> = {
 /** The end of each movement in the guides, and the start of those with a card for it. */
 function motions(): Scene[] {
   return Object.entries(MOTIONS).flatMap(([id, m]) => {
-    const at = (name: string, k: number): Scene => ({ id: name, w: 600, h: 600, view: m.view, look: skeleton(m), pose: poseAt(m, k), both: m.both, halve: m.alone, right: m.alone, over: m.over, tendons: m.tendons, without: m.without, marks: WENT[name]?.(), pull: m.pull ?? [], tight: 0.35 + 0.65 * k });
+    const at = (name: string, k: number): Scene => ({ id: name, w: 600, h: 600, view: m.view, look: skeleton(m), pose: poseAt(m, k), both: m.both, halve: m.alone, right: m.alone, over: m.over, tendons: m.tendons, without: m.without, hold: m.hold, marks: WENT[name]?.(), pull: m.pull ?? [], tight: 0.35 + 0.65 * k });
     const [a, b] = m.cards ?? [null, null];
     return [...(a ? [at(a, 0)] : []), ...(b ? [at(b, m.loop ? 0.25 : 1)] : [at(`move-${id}`, 1)])];
   });
@@ -457,6 +459,7 @@ export async function shoot(ids: string[]) {
     v.halve(!!s.halve, s.label || s.right);
     v.play([], null);
     v.tendons(s.tendons ?? [], s.without);
+    v.ledge(s.hold ? PRESS : null);
     v.setPose(s.pose ?? {});
     v.setLook(s.look, true);
     const extra = (s.sheets || s.marks) && new Group().add(sheets(s.sheets ?? []), inked(s.marks ?? []));

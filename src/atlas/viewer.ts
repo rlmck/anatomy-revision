@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, shoulders, SPINE } from "./moves";
+import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, RIG, rigs, ROW, shoulders, SPINE } from "./moves";
 import { GRIPS } from "./anatomy";
 import { MOST_POINTS } from "./joints";
 import hand from "./hand.json";
@@ -64,7 +64,7 @@ const BRAIN: [test: RegExp, light: string, shade: string][] = [
 ];
 const ORDER: Pack[] = ["body", "nerves", "vessels", "heart", "lungs", "brain", "hand"];
 /** How the flexor tendons are drawn: rings along each, sides round it, and half its thickness in metres. */
-const ROPE = { rings: 72, sides: 8, thick: 0.0017 };
+const ROPE = { rings: 110, sides: 8, thick: 0.0017 };
 const COLOURS = KINDS.length + BRAIN.length;
 
 const COMMON = /* glsl */ `
@@ -362,6 +362,7 @@ export class Viewer {
     const headLength = new DataView(buf).getUint32(0, true);
     const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, headLength))) as { v: number; i: number; paired: number; pairs: number; lo: [number, number, number]; size: number; bytes: [number, number, number]; pieces: Loaded["pieces"] };
     if (pack === "hand") for (const p of head.pieces) p[0] += structures.length;
+    if (pack === "body") for (const p of head.pieces) if (!p[1]) p[2] = ROW[structures[p[0]]!.id] ?? p[2];
     let at = 4 + headLength;
     const next = (n: number) => new Uint8Array(buf, (at += n) - n, n);
     const pos = new Uint16Array(head.v * 4);
@@ -827,7 +828,7 @@ export class Viewer {
     }
     this.ropes = (hand.ropes as { finger: number; rope: { under?: string; rig: number; at: number[] }[] }[])
       .filter((r) => fingers.includes(r.finger))
-      .map(({ rope }) => {
+      .map(({ finger, rope }) => {
         const g = new BufferGeometry();
         const n = (ROPE.rings + 1) * ROPE.sides;
         for (const k of ["position", "normal"]) g.setAttribute(k, new BufferAttribute(new Float32Array(n * 3), 3));
@@ -848,11 +849,18 @@ export class Viewer {
         const mesh = new Mesh(g, m);
         mesh.frustumCulled = false;
         this.scene.add(mesh);
-        return { mesh, points: rope.filter((p) => !p.under || !without.includes(p.under)).map((p) => ({ at: new Vector3(p.at[0], p.at[1], p.at[2]), rig: p.rig })) };
+        return { mesh, points: [...this.above(finger), ...rope.slice(1).filter((p) => !p.under || !without.includes(p.under)).map((p) => ({ at: new Vector3(p.at[0], p.at[1], p.at[2]), rig: p.rig }))] };
       });
     this.drawRopes();
     this.wake();
   }
+
+  /** Where a finger's tendon has come from: through the carpal tunnel, side by side with the others, and down the forearm. */
+  private readonly above = (finger: number) => [
+    { rig: RIG.radius, at: new Vector3(-0.2495 - (3.5 - finger) * 0.003, 0.905, 0.0235) },
+    { rig: RIG.radius, at: new Vector3(-0.2555 - (3.5 - finger) * 0.003, 0.872, 0.0315) },
+    { rig: RIG.hand, at: new Vector3(-0.26 - (3.5 - finger) * 0.0035, 0.842, 0.0375) },
+  ];
 
   private drawRopes() {
     for (const { mesh, points } of this.ropes) {
@@ -876,6 +884,51 @@ export class Viewer {
       }
       for (const k of ["position", "normal"]) mesh.geometry.getAttribute(k).needsUpdate = true;
     }
+  }
+
+  private edge: Mesh | null = null;
+  /** Draws a climbing hold on a wall, with this point in the middle of where the fingertips press. Its top is the way the fingers point. */
+  ledge(at: Vector3 | null) {
+    if (this.edge) {
+      this.scene.remove(this.edge);
+      this.edge.geometry.dispose();
+      (this.edge.material as ShaderMaterial).dispose();
+      this.edge = null;
+    }
+    this.wake();
+    if (!at) return;
+    const [pos, nor]: [number[], number[]] = [[], []];
+    // Each is an outline seen from the side, in millimetres down from the top and out from the palm, drawn out sideways.
+    const block = (outline: [down: number, out: number][], from: number, to: number) => {
+      const put = (x: number, [y, z]: [number, number], n: [number, number, number]) => {
+        pos.push(at.x + x / 1000, at.y + y / 1000, at.z + z / 1000);
+        nor.push(...n);
+      };
+      outline.forEach((a, i) => {
+        const b = outline[(i + 1) % outline.length]!;
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const n: [number, number, number] = [0, (b[1] - a[1]) / l, -(b[0] - a[0]) / l];
+        for (const [x, p] of [[from, a], [to, a], [to, b], [from, a], [to, b], [from, b]] as const) put(x, p, n);
+        if (i && i < outline.length - 1) for (const x of [from, to]) for (const p of [outline[0]!, a, b]) put(x, p, [x === from ? -1 : 1, 0, 0]);
+      });
+    };
+    block([[3, -13], [0.8, -12.2], [0, -10], [0, 14], [30, 14], [24, -9], [20, -12]], -24, 41);
+    block([[-34, 14], [-34, 18], [46, 18], [46, 14]], -25, 44);
+    const g = new BufferGeometry();
+    g.setAttribute("position", new BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute("normal", new BufferAttribute(new Float32Array(nor), 3));
+    const m = new ShaderMaterial({
+      glslVersion: GLSL3,
+      side: DoubleSide,
+      uniforms: { uDark: this.shared.uDark! },
+      vertexShader: "out vec3 vN; out vec3 vP; void main() { vN = normalMatrix * normal; vec4 v = modelViewMatrix * vec4(position, 1.0); vP = v.xyz; gl_Position = projectionMatrix * v; }",
+      fragmentShader: `precision highp float; uniform float uDark; in vec3 vN; in vec3 vP; out vec4 color;
+        void main() { vec3 n = normalize(vN); if (dot(n, vP) > 0.0) n = -n; float lit = smoothstep(-0.7, 1.0, dot(n, normalize(vec3(-0.45, 0.72, 0.62))));
+          color = vec4(mix(vec3(0.33, 0.41, 0.46), vec3(0.72, 0.79, 0.82), lit) * mix(1.0, 0.8, uDark), 1.0); }`,
+    });
+    this.edge = new Mesh(g, m);
+    this.edge.frustumCulled = false;
+    this.scene.add(this.edge);
   }
 
   /* ---------- showing what a muscle does ---------- */
@@ -1134,6 +1187,7 @@ export class Viewer {
     const strands = this.strands?.visible;
     if (this.strands) this.strands.visible = false;
     for (const r of this.ropes) r.mesh.visible = false;
+    if (this.edge) this.edge.visible = false;
     const r = this.renderer;
     r.setRenderTarget(this.target);
     r.clear();
@@ -1150,6 +1204,7 @@ export class Viewer {
     });
     if (this.strands) this.strands.visible = !!strands;
     for (const r of this.ropes) r.mesh.visible = true;
+    if (this.edge) this.edge.visible = true;
     this.aim(this.view);
     return out;
   }
@@ -1321,6 +1376,7 @@ export class Viewer {
     for (const [n, fn] of this.listeners) this.canvas.removeEventListener(n, fn as EventListener);
     this.dropStrands();
     this.tendons([]);
+    this.ledge(null);
     for (const m of this.parts.children as Mesh[]) {
       m.geometry.dispose();
       (m.material as ShaderMaterial).dispose();

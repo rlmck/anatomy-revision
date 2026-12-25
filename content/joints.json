@@ -3929,7 +3929,7 @@
       {
        "h": "What they do",
        "move": "bowstring",
-       "label": "Bend the ring finger with pulleys missing",
+       "label": "Bend a finger with pulleys missing",
        "hide": "text",
        "items": [
         {
@@ -4399,7 +4399,20 @@
        "items": [
         {
          "n": "Its plane is different",
-         "t": "The thumb is turned side on to the fingers. So it bends across the palm, and abducts forwards, away from it.",
+         "t": "The thumb is turned side on to the fingers. So it bends across the palm, not towards it.",
+         "src": ["grayCmc"]
+        }
+       ]
+      },
+      {
+       "h": "Lifting the thumb",
+       "move": "thumb-lift",
+       "label": "Lift the thumb off the palm",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Abduction",
+         "t": "Straight out in front of the palm, away from it.",
          "src": ["grayCmc"]
         }
        ]
@@ -4443,12 +4456,12 @@
        "items": [
         {
          "n": "Full crimp",
-         "t": "Middle joints bent to nearly 90°, and end joints pushed back past straight, by about 20°. Often with the thumb locked over the top.",
+         "t": "Middle joints bent to nearly 90°, and end joints pushed back past straight, by about 20°. The wrist bends back by about 30°. Often with the thumb locked over the top.",
          "src": ["gripAngles", "climbMed"]
         },
         {
          "n": "Half crimp",
-         "t": "Every joint is closer to straight than in a full crimp.",
+         "t": "Every joint is closer to straight than in a full crimp. The middle joints were bent to about 70°, on average.",
          "src": ["gripAngles"]
         },
         {

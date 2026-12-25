@@ -71,6 +71,10 @@ Keep this list true.
 - `src/atlas/labels.ts` says how each Label it picture is taken. The still and the live 3D both use it, so after changing it retake the pictures (`plates.mjs '^[lkahpt]\d$'`).
 - Movements start and stop as they scroll in and out of view, so nothing about them may change the height of the page. When the slider did, the 3D flashed on and off at the bottom of the knee page.
 - A motion marked `over` is shown with the fingers up, the way you see your own hand, and `alone` leaves out the rest of the body. The hand's pictures and movements all have the fingers up.
+- The hand's poses in `src/atlas/motions.ts` are written as real joint angles (`fingers`, `thumb`, `wrist`), and the helpers take off the bend the model already has. The base of the thumb turns about three axes: across the palm, off the palm, and rolling to face the fingers. The two rows of wrist bones move by different amounts (`ROW` in `src/atlas/moves.ts`).
+- The start and end of a movement can look right while the middle goes through a bone, or the thumb behind the hand. Look at five moments from at least two sides before calling one done.
+- The grips follow angles measured in climbers (PMC11048272), who had only the middle and ring fingers measured. `hold` keeps the fingertips on the drawn hold, and `tests/atlas.test.ts` checks they stay there.
+- The label and `note` of a movement stay on screen when a chapter is covered, so they mustn't name anything the chapter asks for.
 - When a joint moves, only bones and the working muscles are shown. A ligament belongs to two bones, so one end would be left behind.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.

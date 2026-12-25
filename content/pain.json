@@ -159,10 +159,10 @@
 "drop": {"n":"Drop and catch","t":"Hold a tennis ball at arm's length, let go, and catch it straight away.","dose":"30 seconds, or until tired","src":["wristStable"]},
 "fistHold": {"n":"Help it bend","t":"Use your other hand to press the sore finger gently into a fist, and hold.","dose":"Hold 5 seconds","move":"fist","src":["volar"]},
 "tipOnly": {"n":"Bend only the tip","t":"Hold the middle joint straight with your other hand, and bend and straighten the end joint.","dose":"As your hand therapist sets","src":["slipCuh"]},
-"thumbMove": {"n":"Bend the thumb","t":"Once your hand therapist says you can, take the splint off to do this. Hold the thumb steady with your other hand, and bend and straighten the end joint. Then touch the thumb to each fingertip.","dose":"10, every 1 or 2 hours","move":"thumb-bend","src":["uclRuh"]},
+"thumbMove": {"n":"Bend the thumb","t":"Once your hand therapist says you can, take the splint off to do this. Hold the thumb steady with your other hand, and bend and straighten the end joint. Then touch the thumb to each fingertip.","dose":"10, every 1 or 2 hours","move":"thumb-tip","src":["uclRuh"]},
 "thumbPush": {"n":"Thumb holds","t":"Push the thumb against a finger of your other hand, without letting it move.","dose":"5 to 10 seconds, 2 or 3 days a week","src":["uclRuh"]},
 "thumbLift": {"n":"Thumb lifts","t":"Rest the hand on a table with the thumb in a C shape. Lift the thumb away from the palm, hold, then lower it slowly. Add a rubber band when it's easy.","dose":"Up to 10, once a day, holding 5 to 10 seconds","src":["thumbEx"]},
-"thumbTap": {"n":"Tap to an O","t":"Bring the thumb to the tip of the index finger to make a round O, with very little pressure.","dose":"Up to 10, once a day, holding 5 to 10 seconds","move":"opposition","src":["thumbEx"]},
+"thumbTap": {"n":"Tap to an O","t":"Bring the thumb to the tip of the index finger to make a round O, with very little pressure.","dose":"Up to 10, once a day, holding 5 to 10 seconds","move":"thumb-circle","src":["thumbEx"]},
 "dqPush": {"n":"Thumb out, held","t":"Push the thumb up and then out against your other hand, without letting it move. Pain up to 4 out of 10 is all right if it settles quickly.","dose":"Hold 30 seconds, 3 times a day","src":["dqBerk"]},
 "dqBand": {"n":"Thumb against a band","t":"Loop a band round the thumb and fingers, and move the thumb out against it and back, slowly. Start once holding it against the band doesn't hurt.","dose":"3 sets of 8, every other day","src":["dqBerk"]},
 "hangs": {"n":"Easy hangs","t":"Hang from rounded, sloping holds with a band taking some of your weight, and tape on. Not while you're wearing a pulley ring.","dose":"Build up over 4 to 6 weeks","src":["bamberg"]}
@@ -1104,7 +1104,7 @@
  },
  "gives": [ { "t": "Tingling, numbness and pain in the thumb, index, middle and half the ring finger. It's worse at night and better for shaking the hand.", "src": [ "cts" ] }
  ],
- "tests": [ { "n": "Press on the tunnel", "t": "Press firmly with your thumb just past the wrist crease for 30 seconds. Tingling in those fingers points here.", "src": [ "cts" ] }, { "n": "Phalen's test", "t": "Let both wrists hang bent forwards for a minute. It finds about 2 in 3, so a normal test doesn't rule it out.", "src": [ "cts" ], "move": "wrist-bend" }
+ "tests": [ { "n": "Press on the tunnel", "t": "Press firmly with your thumb just past the wrist crease for 30 seconds. Tingling in those fingers points here.", "src": [ "cts" ] }, { "n": "Phalen's test", "t": "Let both wrists hang bent forwards for a minute. It finds about 2 in 3, so a normal test doesn't rule it out.", "src": [ "cts" ], "move": "wrist-hang" }
  ],
  "now": [ { "t": "Wear a splint at night that keeps the wrist straight.", "src": [ "nhsCts" ] }
  ],

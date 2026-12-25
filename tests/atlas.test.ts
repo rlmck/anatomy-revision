@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { Vector3 } from "three";
+import { Euler, Vector3 } from "three";
 import { expect, it } from "vitest";
 import { ACTIONS, boneOf, filesFor, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort, SPLIT, UNMARKED } from "../src/atlas/anatomy";
 import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
 import { look, NONE } from "../src/atlas/looks";
-import { MOTIONS, poseAt } from "../src/atlas/motions";
-import { between, lean, MOVES, RIG, RIGS, rigs } from "../src/atlas/moves";
+import hand from "../src/atlas/hand.json";
+import { MOTIONS, poseAt, PRESS } from "../src/atlas/motions";
+import { between, lean, MOVES, type Pose, RIG, rigOfFinger, RIGS, rigs } from "../src/atlas/moves";
 import { landmarks, SKULL, structureById, structures } from "../src/atlas/structures";
 import { cardById, cards, topicById } from "../src/content";
 import { find } from "../src/find";
@@ -147,10 +148,58 @@ it("keeps a belly on the bone it lies against", () => {
 it("starts and ends every movement where it says", () => {
   for (const m of Object.values(MOVES)) expect(rigs(m.to)).toHaveLength(RIGS);
   for (const m of Object.values(MOTIONS)) {
-    if (!m.loop) expect(poseAt(m, 1)).toEqual({ ...Object.fromEntries(Object.keys(m.from).map((k) => [k, 0])), ...m.to });
+    // A hand on a hold is also carried along to stay on it.
+    if (!m.loop) expect({ ...poseAt(m, 1), carryX: undefined, carryY: undefined, carryZ: undefined }).toEqual({ ...Object.fromEntries(Object.keys(m.from).map((k) => [k, 0])), ...m.to });
     for (const id of [...(m.pull ?? []), ...(m.whole ?? [])]) expect(structureById.has(id), id).toBe(true);
     for (const id of m.cards ?? []) if (id) expect(pictures[id], id).toBeTruthy();
   }
+});
+
+/** Where the bone ends at a fingertip, and the middle of a joint, once posed. */
+const digit = (n: number) => hand.fingers.find((f) => f.finger === n)!;
+const tip = (p: Pose, n: number) => new Vector3(...(digit(n).tip as [number, number, number])).applyMatrix4(rigs(p)[rigOfFinger(n, n === 1 ? 1 : 2)]!);
+const knuckle = (p: Pose, n: number) => new Vector3(...(digit(n).joints[0]!.at as [number, number, number])).applyMatrix4(rigs(p)[n === 1 ? RIG.thumb : RIG.hand]!);
+/** How far a point is in front of the palm, in millimetres, and how far towards the little finger. */
+const inFront = (p: Pose, v: Vector3) => 1000 * v.clone().sub(knuckle(p, 2)).dot(new Vector3(-0.0819, 0.3311, 0.94));
+
+it("takes the thumb across the front of the palm to meet a fingertip, never behind a finger", () => {
+  const opposition = MOTIONS.opposition!;
+  for (let k = 0; k <= 1; k += 0.05) expect(inFront(poseAt(opposition, k), tip(poseAt(opposition, k), 1)), `${k}`).toBeGreaterThan(8);
+  expect(tip(opposition.to, 1).distanceTo(tip(opposition.to, 5)) * 1000).toBeLessThan(20);
+  // Not just bending: it lifts off the palm, and turns.
+  expect(opposition.to.thumbOut).toBeGreaterThan(20);
+  expect(opposition.to.thumbTurn).toBeGreaterThan(20);
+  const circle = MOTIONS["thumb-circle"]!.to;
+  expect(tip(circle, 1).distanceTo(tip(circle, 2)) * 1000).toBeLessThan(22);
+});
+
+it("keeps the fingertips on the hold through every grip, at the angles measured in climbers", () => {
+  const m = MOTIONS.grips!;
+  for (let k = 0; k <= 1; k += 0.05) for (const n of [2, 3, 4, 5]) {
+    const at = tip(poseAt(m, k), n).sub(PRESS).multiplyScalar(1000);
+    expect(Math.abs(at.y + 3), `finger ${n} at ${k}`).toBeLessThan(5);
+    expect(at.z, `finger ${n} at ${k}`).toBeLessThan(14);
+    expect(at.z, `finger ${n} at ${k}`).toBeGreaterThan(-13);
+  }
+  const bend = (p: Pose, joint: "pip" | "dip", i: 1 | 2) => [2, 3, 4, 5].reduce((sum, n) => sum + p[`${joint}${n as 2}`]! + digit(n).rest[i]!, 0) / 4;
+  const [open, half, full] = [m.from, m.through![0]!, m.to];
+  // PMC11048272: middle joints 39, 70 and 87 degrees; end joints 10, -9 and -20.
+  for (const [p, pip, dip] of [[open, 39, 10], [half, 70, -9], [full, 87, -20]] as const) {
+    expect(Math.abs(bend(p, "pip", 1) - pip)).toBeLessThan(9);
+    expect(Math.abs(bend(p, "dip", 2) - dip)).toBeLessThan(9);
+  }
+  // The thumb only locks over in a full crimp.
+  expect(tip(poseAt(m, 1), 1).distanceTo(tip(poseAt(m, 1), 2)) * 1000).toBeLessThan(25);
+  expect(tip(poseAt(m, 0.5), 1).distanceTo(tip(poseAt(m, 0.5), 2)) * 1000).toBeGreaterThan(30);
+});
+
+it("bends the wrist at two rows, and rocks the first row as the hand tilts", () => {
+  const turned = (p: Pose, rig: number) => (new Euler().setFromRotationMatrix(rigs(p)[rig]!).x * 180) / Math.PI;
+  expect(turned({ wrist: -60 }, RIG.scaphoid) / turned({ wrist: -60 }, RIG.hand)).toBeCloseTo(0.72, 2);
+  expect(turned({ wrist: -60 }, RIG.lunate) / turned({ wrist: -60 }, RIG.hand)).toBeCloseTo(0.45, 2);
+  // Forwards when tilted to the thumb's side, back when tilted to the other.
+  expect(turned({ wristZ: -20 }, RIG.scaphoid)).toBeLessThan(-5);
+  expect(turned({ wristZ: 30 }, RIG.scaphoid)).toBeGreaterThan(5);
 });
 
 it("colours the map in as cards are met and learnt", () => {

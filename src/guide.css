@@ -94,6 +94,7 @@
 .scrub label { display: block; padding-top: 9px; }
 .scrub input { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--btn); }
 .ends { display: flex; justify-content: space-between; color: var(--soft); font-size: 15px; font-weight: 600; }
+.mover .note { margin: -4px auto 14px; padding: 0 var(--side); color: var(--soft); font-size: 15px; line-height: 1.4; text-align: center; }
 .stepper ol { margin: 0; padding: 0; list-style: none; }
 .stepper li button { display: grid; grid-template-columns: 34px 1fr; gap: 12px; width: 100%; padding: 13px 14px 13px 12px; border: 0; border-radius: 16px; background: none; text-align: left; transition: background-color 0.2s; }
 .stepper li button[aria-pressed="true"] { background: var(--sheet); }

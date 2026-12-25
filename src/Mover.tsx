@@ -41,6 +41,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       v.halve(false);
       v.over = false;
       v.tendons([]);
+      v.ledge(null);
       v.canvas.remove();
     }
     if (host.current) setState("still");
@@ -49,7 +50,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     const mine = ++turn.current;
     setState("loading");
     try {
-      const [{ onLost, takeViewer }, { skeleton }, { poseAt }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
+      const [{ onLost, takeViewer }, { skeleton }, { poseAt, PRESS }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
       if (!host.current || mine !== turn.current) return;
       claim(stop);
       const v = takeViewer(host.current);
@@ -68,6 +69,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       v.setLook(skeleton(m), true);
       v.fly({ ...m.view }, 0);
       v.tendons(m.tendons ?? [], m.without);
+      v.ledge(m.hold ? PRESS : null);
       v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), loop: !!m.loop, steps: (m.through?.length ?? 0) + 1 });
       v.onPlay = (k) => {
         if (slider.current) slider.current.value = String(k * 100);
@@ -139,10 +141,12 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
           <input ref={slider} type="range" min="0" max="100" defaultValue={String(at * 100)} onInput={(e) => hold(Number(e.currentTarget.value) / 100)} />
           <span class="ends" aria-hidden="true">
             <span>{m.ends[0]}</span>
+            {m.middle && <span>{m.middle}</span>}
             <span>{m.ends[1]}</span>
           </span>
         </label>
       </div>
+      {m.note && <p class="note">{m.note}</p>}
     </div>
   );
 }

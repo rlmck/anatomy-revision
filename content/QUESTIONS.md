@@ -34,6 +34,24 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **"Bicondylar" as a type of joint.** Courses use it for the knee, but no open source found uses the word that way: they say hinge, modified hinge or condyloid. The page uses it, explains it as two condyles, and gives the modified hinge as well.
 
+**The range of the shoulder.** The page gives StatPearls' ranges, with 150° for abduction. Many courses teach 180°, and extension varies between 45° and 60°. The page says books differ. It gives no range for adduction, because no open source read for it had one. Which figures does the course use?
+
+**Scapulohumeral rhythm.** It's taught as 2 to 1. Pins in the bones measured 2.1 to 2.4 to 1, changing along the way. The page gives both.
+
+**The transverse humeral ligament.** Older books give it as a ligament of its own. Newer studies say it's mostly fibres of the subscapularis tendon. The page says both.
+
+**Where the middle glenohumeral ligament ends.** Gray's Anatomy says the lower part of the lesser tubercle. A study of 20 shoulders found it joined the deep side of subscapularis. The page gives both.
+
+**The long head of biceps as a stabiliser of the shoulder.** Often taught, but studies of healthy shoulders suggest it does very little. The page says so.
+
+**The disc in the acromioclavicular joint.** StatPearls says there is one. Gray's Anatomy says it's often missing or only part of a disc. The page follows Gray's.
+
+**Which ribs serratus anterior starts from.** The upper eight or the upper nine, depending on the source. The page says eight or nine.
+
+**Latissimus dorsi and teres major on the humerus.** Sources differ over whether each ends on the inner lip or the floor of the groove. The page gives teres major the inner lip and latissimus dorsi the floor, as Gray's Anatomy does.
+
+**"Impingement" or cuff-related shoulder pain.** Newer UK leaflets say rotator cuff related pain, because narrowing doesn't explain it well. The page uses that name and says it's also called impingement. Which does the course use?
+
 **Which way the PCL runs.** One StatPearls page says up, forwards and laterally, but also that it ends on the medial condyle. Gray's Anatomy says up, forwards and medially, which fits, so the page says that.
 
 **How much of the femoral head the hip socket covers.** Sources disagree. One StatPearls page says almost the whole head, another about 40%, and others about half, more with the labrum. The card used to say almost the whole head, and now says only that the socket is deep.

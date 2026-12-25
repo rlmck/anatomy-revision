@@ -9,7 +9,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 3. **Pulse on real devices.** Sending a score from the phone's own share sheet, whether the link opens the installed app rather than the browser, and Safari were never tried. Its 181 pictures leave out ribs, fascia and tendons, which are too faint to name at speed or have two right names.
 4. **How long the first save for offline takes on the learner's phone.** The files used to be fetched one at a time, which took about 75 seconds. They're now fetched six at a time (`fill` in `vite.config.ts`). Not yet timed on a phone.
 5. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
-6. **More joints in full.** The knee is the first (`content/joints.json`), made to be judged before any other. Wait for the learner's verdict on it, then do the rest the same way: hip, shoulder, ankle, elbow, wrist and spine.
+6. **More joints in full.** The knee and the shoulder are done (`content/joints.json`). The shoulder also has two extra chapters, on climbing injuries and strengthening. Do the rest the same way: hip, ankle, elbow, wrist and spine.
 7. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
 8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
 9. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.

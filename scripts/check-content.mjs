@@ -298,6 +298,8 @@ for (const j of joints) {
   if (!topicDeck.has(j.topic)) fail("joint for an unknown topic", j.id);
   if (!pictures[j.pic]) fail("joint picture doesn't exist", `${j.id}: ${j.pic}`);
   says(j.id, j.what, j.what.t);
+  const firstExtra = j.chapters.findIndex((c) => c.extra);
+  if (firstExtra === 0 || (firstExtra > 0 && j.chapters.slice(firstExtra).some((c) => !c.extra))) fail("joint's extra chapters should come after the course's", j.id);
   for (const c of j.chapters) {
     const where = `${j.id}, ${c.tab}`;
     for (const f of [c.intro, c.note]) if (f) says(where, f, f.t);

@@ -35,7 +35,81 @@
   "antThigh": {"n": "StatPearls: front of the thigh", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32250/"},
   "grayThigh": {"n": "Gray's Anatomy, 1918: muscles of the thigh", "u": "https://theodora.com/anatomy/the_muscles_and_fasciae_of_the_thigh.html"},
   "coronary": {"n": "Orthop J Sports Med 2020, the meniscotibial ligaments", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391441/"},
-  "popRegion": {"n": "StatPearls: the back of the knee", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32247/"}
+  "popRegion": {"n": "StatPearls: the back of the knee", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32247/"},
+  "ghj": {"n": "StatPearls: glenohumeral joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32409/"},
+  "shoulder": {"n": "StatPearls: shoulder", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27197/"},
+  "scj": {"n": "StatPearls: sternoclavicular joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32431/"},
+  "acj": {"n": "StatPearls: acromioclavicular joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32380/"},
+  "ccl": {"n": "StatPearls: coracoclavicular joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36097/"},
+  "clavicle": {"n": "StatPearls: clavicle", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32396/"},
+  "scapula": {"n": "StatPearls: scapula", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28736/"},
+  "subscap": {"n": "StatPearls: subscapularis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29638/"},
+  "infra": {"n": "StatPearls: infraspinatus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23522/"},
+  "supra": {"n": "StatPearls: supraspinatus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29751/"},
+  "teresMin": {"n": "StatPearls: teres minor", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29968/"},
+  "cuff": {"n": "StatPearls: rotator cuff", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28651/"},
+  "deltoid": {"n": "StatPearls: deltoid", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20331/"},
+  "teresMaj": {"n": "StatPearls: teres major", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-144658/"},
+  "lats": {"n": "StatPearls: latissimus dorsi", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24113/"},
+  "pecMaj": {"n": "StatPearls: pectoralis major", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26785/"},
+  "pecs": {"n": "StatPearls: chest muscles", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32427/"},
+  "biceps": {"n": "StatPearls: biceps", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18251/"},
+  "triceps": {"n": "StatPearls: triceps", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30580/"},
+  "serratus": {"n": "StatPearls: serratus anterior", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28922/"},
+  "traps": {"n": "StatPearls: trapezius", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30528/"},
+  "rhomboids": {"n": "StatPearls: rhomboids", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28567/"},
+  "levator": {"n": "StatPearls: levator scapulae", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24227/"},
+  "armMuscles": {"n": "StatPearls: muscles of the upper limb", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31505/"},
+  "scapHum": {"n": "StatPearls: muscles from scapula to humerus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32424/"},
+  "shEval": {"n": "StatPearls: examining the shoulder", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28995/"},
+  "slap": {"n": "StatPearls: superior labrum lesions", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29704/"},
+  "cuffInj": {"n": "StatPearls: rotator cuff injury", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28652/"},
+  "impinge": {"n": "StatPearls: shoulder impingement", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"},
+  "acInj": {"n": "StatPearls: acromioclavicular joint injury", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17117/"},
+  "dislocate": {"n": "StatPearls: shoulder dislocations", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20596/"},
+  "antDis": {"n": "StatPearls: anterior shoulder dislocation", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-86948/"},
+  "bicepsTend": {"n": "StatPearls: biceps tendinopathy", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18259/"},
+  "winging": {"n": "StatPearls: winged scapula", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31373/"},
+  "grayShoulder": {"n": "Gray's Anatomy (1918): shoulder joint", "u": "https://theodora.com/anatomy/humeral_articulation_or_shoulder_joint.html"},
+  "graySC": {"n": "Gray's Anatomy (1918): sternoclavicular joint", "u": "https://theodora.com/anatomy/sternoclavicular_articulation.html"},
+  "grayAC": {"n": "Gray's Anatomy (1918): acromioclavicular joint", "u": "https://theodora.com/anatomy/acromioclavicular_articulation.html"},
+  "grayScapula": {"n": "Gray's Anatomy (1918): scapula", "u": "https://theodora.com/anatomy/the_scapula_shoulder_blade.html"},
+  "grayHumerus": {"n": "Gray's Anatomy (1918): humerus", "u": "https://theodora.com/anatomy/the_humerus.html"},
+  "grayClavicle": {"n": "Gray's Anatomy (1918): clavicle", "u": "https://theodora.com/anatomy/the_clavicle.html"},
+  "grayArmSurface": {"n": "Gray's Anatomy (1918): feeling the bones of the arm", "u": "https://theodora.com/anatomy/surface_anatomy_of_the_upper_extremity.html"},
+  "ghMech": {"n": "Annals of Joint: how the glenohumeral joint works", "u": "https://aoj.amegroups.org/article/view/3864/html"},
+  "pins": {"n": "Shoulder movement measured with pins in the bones", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/"},
+  "rhythm": {"n": "Scapulohumeral rhythm raising and lowering the arm", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/"},
+  "mghl": {"n": "What the middle glenohumeral ligament limits", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9998722/"},
+  "ighl": {"n": "The inferior glenohumeral ligament in different arm positions", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10924754/"},
+  "emgSupra": {"n": "Muscle recordings: does supraspinatus start abduction?", "u": "https://acuresearchbank.acu.edu.au/item/87zw0/does-supraspinatus-initiate-shoulder-abduction"},
+  "turnClear": {"n": "How the arm and scapula turn with and without impingement", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4684908/"},
+  "scInj": {"n": "StatPearls: sternoclavicular joint injury", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29495/"},
+  "abductors": {"n": "StatPearls: muscles that abduct the arm", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17817/"},
+  "graySternum": {"n": "Gray's Anatomy (1918): sternum", "u": "https://theodora.com/anatomy/the_sternum.html"},
+  "clinic": {"n": "633 climbing injuries at one clinic, 2017 and 2018", "u": "https://smcmediapublishing.com/mltj/article/download/7060/5694"},
+  "climbScan": {"n": "Shoulder scans of elite climbers without pain", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8842184/"},
+  "climbLong": {"n": "Shoulders after 25 years of climbing", "u": "https://read.qxmd.com/read/33545338"},
+  "climbRisk": {"n": "Overuse injuries in climbers: risks and prevention", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10756908/"},
+  "climbStrength": {"n": "Shoulder strength in climbers and non-climbers", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2742463/"},
+  "climbOp": {"n": "Climbers after surgery for a dislocated shoulder", "u": "https://cris.fau.de/publications/307277020"},
+  "pullUps": {"n": "How the shoulder blade moves in three pull-ups", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4916995/"},
+  "climbGym": {"n": "Strength training, climbing and injury", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10798940/"},
+  "climbTrial": {"n": "Shoulder injury prevention in student climbers: a trial", "u": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-8f850763-b980-45bc-b8c3-d1ccf3c3db5f/c/Acta_of_Bioenginering_2021_2_17_Kozin.pdf"},
+  "cuffAcute": {"n": "NHS Ayrshire and Arran: acute rotator cuff tear", "u": "https://www.rightdecisions.scot.nhs.uk/refhelp-nhs-ayrshire-and-arran/orthopaedicsmsk/shoulder/acute-rotator-cuff-tear/"},
+  "exNone": {"n": "Exercise for rotator cuff pain against none: 7 trials", "u": "https://e-space.mmu.ac.uk/625819/1/Naunton%20et%20al%202020.PDF"},
+  "exTrap": {"n": "Muscle recordings for trapezius and serratus anterior", "u": "https://bearworks.missouristate.edu/articles-chhs/1184"},
+  "nhsHeart": {"n": "NHS: heart attack symptoms", "u": "https://www.nhs.uk/conditions/heart-attack/symptoms/"},
+  "nhsShoulder": {"n": "NHS: shoulder pain", "u": "https://www.nhs.uk/conditions/shoulder-pain/"},
+  "nhsDis": {"n": "NHS: dislocated shoulder", "u": "https://www.nhs.uk/conditions/dislocated-shoulder/"},
+  "leics": {"n": "NHS Leicestershire: rotator cuff pain", "u": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf"},
+  "oxford": {"n": "NHS Oxford: rotator cuff exercises", "u": "https://www.ouh.nhs.uk/media/fhjlca0x/110736rotator.pdf"},
+  "exEmg": {"n": "Exercises for overhead athletes, ranked by muscle recordings", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953337/"},
+  "turnOut": {"n": "Muscle recordings while turning the arm out", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9460097/"},
+  "pushUps": {"n": "Muscle recordings in push-ups", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296/"},
+  "exAny": {"n": "Exercise for rotator cuff pain: 13 trials", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12011739/"},
+  "exWhich": {"n": "Specific or general exercise for impingement", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393017/"},
+  "exBlade": {"n": "Shoulder blade exercises for shoulder pain", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065746/"}
  },
  "list": [
   {
@@ -858,6 +932,1406 @@
          "n": "LCL",
          "t": "Fibular collateral ligament.",
          "src": ["knee"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joint:shoulder",
+   "name": "Shoulder",
+   "topic": "shoulder",
+   "place": "shoulder",
+   "pic": "joint-shoulder-front",
+   "what": {
+    "t": "A ball on a shallow dish. No joint in the body moves further, and it gives up stability to do it.",
+    "src": ["ghj", "shoulder"]
+   },
+   "chapters": [
+    {
+     "tab": "Type",
+     "h": "Four joints in one",
+     "intro": {
+      "t": "Say “shoulder joint” and most people mean the glenohumeral joint. Lifting your arm overhead needs all four.",
+      "src": ["shoulder", "pins"]
+     },
+     "blocks": [
+      {
+       "h": "The four",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Glenohumeral joint",
+         "t": "Synovial ball and socket. The head of the humerus sits on the glenoid fossa of the scapula.",
+         "src": ["ghj", "shoulder"],
+         "card": "msk:glenohumeral-joint"
+        },
+        {
+         "n": "Sternoclavicular joint",
+         "t": "Synovial saddle. The clavicle meets the sternum and the first costal cartilage. It's the only true joint between the arm and the trunk.",
+         "src": ["shoulder", "scj"],
+         "card": "msk:sternoclavicular-joint"
+        },
+        {
+         "n": "Acromioclavicular joint",
+         "t": "Synovial plane. The clavicle meets the acromion of the scapula.",
+         "src": ["acj", "shoulder"],
+         "card": "msk:acromioclavicular-joint"
+        },
+        {
+         "n": "Scapulothoracic joint",
+         "t": "Not a true joint. The scapula slides over the back of the ribs, held there by muscle.",
+         "src": ["shoulder", "winging"],
+         "card": "msk:scapulothoracic-joint"
+        }
+       ]
+      },
+      {
+       "h": "The glenohumeral joint in detail",
+       "hide": "text",
+       "items": [
+        {
+         "n": "By structure",
+         "t": "Synovial. A capsule lined with synovial membrane joins the bones.",
+         "src": ["ghj"],
+         "card": "msk:synovial-joint"
+        },
+        {
+         "n": "By shape",
+         "t": "Ball and socket.",
+         "src": ["ghj", "shoulder"],
+         "card": "msk:ball-and-socket-joint"
+        },
+        {
+         "n": "By movement",
+         "t": "Multiaxial. It moves in every plane, and can swing in a full circle.",
+         "src": ["ghj", "shEval"],
+         "card": "found:circumduction"
+        },
+        {
+         "n": "The price of moving so far",
+         "t": "It's easily dislocated. The socket is shallow and the capsule is loose, so ligaments and muscles do much of the holding.",
+         "src": ["ghj", "shoulder"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Bones",
+     "h": "Bony landmarks",
+     "intro": {
+      "t": "Several of these can be felt on your own shoulder. The glenohumeral joint itself lies too deep.",
+      "src": ["grayArmSurface"]
+     },
+     "blocks": [
+      {
+       "h": "From the front",
+       "pic": "joint-shoulder-bones",
+       "view": "Right shoulder, from the front",
+       "alt": "The bones of a right shoulder from the front, with eight numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Clavicle",
+         "t": "A strut that holds the arm away from the ribs. You can feel its whole length.",
+         "src": ["clavicle", "grayArmSurface"],
+         "pin": [0.6, 0.235],
+         "card": "msk:clavicle"
+        },
+        {
+         "n": "Acromion",
+         "t": "The point of the shoulder, at the outer end of the spine of the scapula. Deltoid and trapezius attach here.",
+         "src": ["grayArmSurface", "grayScapula"],
+         "pin": [0.298, 0.262],
+         "card": "msk:acromion"
+        },
+        {
+         "n": "Coracoid process",
+         "t": "A hook just below the clavicle. Pectoralis minor, coracobrachialis and the short head of biceps attach here.",
+         "src": ["grayScapula", "grayArmSurface"],
+         "pin": [0.44, 0.315],
+         "card": "msk:coracoid-process"
+        },
+        {
+         "n": "Greater tubercle",
+         "t": "On the outer side of the humerus. Supraspinatus, infraspinatus and teres minor end here, from the top down.",
+         "src": ["grayHumerus"],
+         "pin": [0.198, 0.33],
+         "card": "msk:greater-tubercle"
+        },
+        {
+         "n": "Lesser tubercle",
+         "t": "On the front of the humerus. Subscapularis ends here.",
+         "src": ["grayHumerus"],
+         "pin": [0.29, 0.355]
+        },
+        {
+         "n": "Intertubercular groove",
+         "t": "Also called the bicipital groove. The long head of biceps runs in it.",
+         "src": ["grayHumerus"],
+         "pin": [0.238, 0.405]
+        },
+        {
+         "n": "Surgical neck",
+         "t": "The narrower part below the tubercles, where the humerus often breaks. The axillary nerve wraps round it.",
+         "src": ["grayHumerus", "ghj"],
+         "pin": [0.225, 0.5],
+         "card": "msk:humerus"
+        },
+        {
+         "n": "Subscapular fossa",
+         "t": "The hollow front of the scapula, facing the ribs. Subscapularis fills it.",
+         "src": ["scapula", "grayScapula"],
+         "pin": [0.53, 0.52]
+        }
+       ]
+      },
+      {
+       "h": "From behind",
+       "pic": "joint-shoulder-behind",
+       "view": "Right shoulder, from behind",
+       "alt": "The bones of a right shoulder from behind, with eight numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Spine of the scapula",
+         "t": "The ridge you can feel across the back. It runs out to the acromion.",
+         "src": ["scapula", "grayArmSurface"],
+         "pin": [0.4, 0.225],
+         "card": "msk:scapula"
+        },
+        {
+         "n": "Supraspinous fossa",
+         "t": "The hollow above the ridge. Supraspinatus starts here. The suprascapular nerve reaches it through a notch at the base of the coracoid process.",
+         "src": ["scapula"],
+         "pin": [0.285, 0.195]
+        },
+        {
+         "n": "Infraspinous fossa",
+         "t": "The larger hollow below the ridge. Infraspinatus starts here.",
+         "src": ["scapula", "infra"],
+         "pin": [0.3, 0.48]
+        },
+        {
+         "n": "Superior angle",
+         "t": "The top inner corner. Levator scapulae ends on the border just below it.",
+         "src": ["scapula", "levator"],
+         "pin": [0.262, 0.115]
+        },
+        {
+         "n": "Medial border",
+         "t": "The edge nearest the backbone, and the longest. Serratus anterior and the rhomboids end along it.",
+         "src": ["grayScapula"],
+         "pin": [0.157, 0.46]
+        },
+        {
+         "n": "Inferior angle",
+         "t": "The bottom corner. Teres major starts here.",
+         "src": ["grayScapula", "teresMaj"],
+         "pin": [0.305, 0.915]
+        },
+        {
+         "n": "Lateral border",
+         "t": "The thick outer edge, below the socket. Teres minor starts beside its upper part.",
+         "src": ["grayScapula", "teresMin"],
+         "pin": [0.475, 0.66]
+        },
+        {
+         "n": "Deltoid tuberosity",
+         "t": "A rough patch about halfway down the outer side of the humerus, where deltoid ends.",
+         "src": ["grayHumerus", "deltoid"],
+         "pin": [0.815, 0.72]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Surfaces",
+     "h": "The surfaces that meet",
+     "blocks": [
+      {
+       "h": "The socket",
+       "pic": "joint-shoulder-socket",
+       "view": "Right scapula, from the outer side",
+       "alt": "A right scapula from the outer side, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Glenoid fossa",
+         "t": "Shallow and pear-shaped, wider at the bottom. It faces outwards and forwards.",
+         "src": ["grayScapula", "ghj"],
+         "pin": [0.44, 0.48],
+         "card": "msk:glenoid-fossa"
+        },
+        {
+         "n": "Supraglenoid tubercle",
+         "t": "Just above the socket. The long head of biceps starts here.",
+         "src": ["grayScapula", "biceps"],
+         "pin": [0.445, 0.335]
+        },
+        {
+         "n": "Infraglenoid tubercle",
+         "t": "Just below the socket. The long head of triceps starts here.",
+         "src": ["grayScapula", "triceps"],
+         "pin": [0.398, 0.635]
+        }
+       ]
+      },
+      {
+       "h": "The ball",
+       "pic": "joint-shoulder-head",
+       "view": "Right humerus, from the front",
+       "alt": "The top of a right humerus from the front, with two numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Head of the humerus",
+         "t": "Nearly half a ball. It faces up, inwards and slightly backwards.",
+         "src": ["grayHumerus"],
+         "pin": [0.72, 0.3]
+        },
+        {
+         "n": "Anatomical neck",
+         "t": "The slight groove round the edge of the ball. The capsule attaches here.",
+         "src": ["grayHumerus", "ghj"],
+         "pin": [0.672, 0.42]
+        }
+       ]
+      },
+      {
+       "h": "How well they fit",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Size",
+         "t": "The surface of the ball is about four times the size of the socket's.",
+         "src": ["ghj"]
+        },
+        {
+         "n": "Contact",
+         "t": "The socket holds less than a third of the ball at any moment.",
+         "src": ["shoulder"]
+        },
+        {
+         "n": "Cartilage",
+         "t": "Hyaline on both. On the ball it's thickest in the middle, and on the socket it's thickest round the edge.",
+         "src": ["ghMech", "grayShoulder"],
+         "card": "msk:hyaline-cartilage"
+        },
+        {
+         "n": "Angle",
+         "t": "On average the ball is turned back about 30° from the line of the elbow, and the socket about 5° from the line of the scapula. Both vary a lot between people.",
+         "src": ["ghMech"]
+        }
+       ]
+      },
+      {
+       "h": "Where the arm meets the trunk",
+       "pic": "joint-shoulder-sc-ends",
+       "view": "Inner end of the right clavicle, from the front",
+       "alt": "The inner end of a right clavicle beside the breastbone, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Sternal end of the clavicle",
+         "t": "Much larger than the surface it meets. It's hollow from front to back and rounded from top to bottom.",
+         "src": ["graySC", "grayClavicle"],
+         "pin": [0.565, 0.4]
+        },
+        {
+         "n": "Manubrium",
+         "t": "The top part of the sternum. The clavicle meets an oval surface at its upper corner.",
+         "src": ["graySternum", "graySC"],
+         "pin": [0.75, 0.66],
+         "card": "msk:sternum"
+        },
+        {
+         "n": "First costal cartilage",
+         "t": "The lower edge of the clavicle rests on it.",
+         "src": ["scj", "grayClavicle"],
+         "pin": [0.45, 0.64]
+        },
+        {
+         "n": "Articular disc",
+         "t": "Fibrocartilage. It splits the joint into two separate cavities.",
+         "src": ["graySC", "scj"],
+         "pin": [0.66, 0.44],
+         "card": "msk:fibrocartilage"
+        }
+       ]
+      },
+      {
+       "h": "The top of the shoulder",
+       "pic": "joint-shoulder-ac-ends",
+       "view": "Right shoulder, from above",
+       "alt": "A right scapula and clavicle from above, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Acromial end of the clavicle",
+         "t": "A small oval surface that faces outwards and down.",
+         "src": ["grayClavicle"],
+         "pin": [0.5, 0.41]
+        },
+        {
+         "n": "Acromion",
+         "t": "A small oval surface on its inner edge meets the clavicle.",
+         "src": ["grayScapula"],
+         "pin": [0.345, 0.45]
+        },
+        {
+         "n": "Articular disc",
+         "t": "Fibrocartilage. It's often only part of a disc, and often missing.",
+         "src": ["grayAC", "acj"],
+         "pin": [0.415, 0.385]
+        }
+       ]
+      }
+     ],
+     "note": {
+      "t": "The joints at both ends of the clavicle are unusual. Their surfaces are covered in fibrocartilage, not hyaline cartilage.",
+      "src": ["clavicle", "acj"]
+     }
+    },
+    {
+     "tab": "Capsule",
+     "h": "The capsule and the cuff",
+     "intro": {
+      "t": "The glenohumeral capsule is loose. With the muscles off, the bones can be pulled more than 2.5 cm apart.",
+      "src": ["grayShoulder"]
+     },
+     "blocks": [
+      {
+       "h": "Where it attaches",
+       "hide": "text",
+       "items": [
+        {
+         "n": "On the scapula",
+         "t": "The rim of the glenoid fossa, beyond the labrum.",
+         "src": ["grayShoulder", "ghj"],
+         "card": "msk:joint-capsule"
+        },
+        {
+         "n": "On the humerus",
+         "t": "The anatomical neck. It sits closest to the cartilage at the top.",
+         "src": ["ghj", "grayShoulder"]
+        },
+        {
+         "n": "Gaps",
+         "t": "One lets the long head of biceps out. Another joins the joint to the bursa under subscapularis. Some people have a third at the back.",
+         "src": ["grayShoulder"]
+        }
+       ]
+      },
+      {
+       "h": "Muscles that strengthen the front and top",
+       "pic": "joint-shoulder-cuff-front",
+       "view": "Right shoulder, from the front",
+       "alt": "A right shoulder from the front with its deep muscles, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Subscapularis",
+         "t": "In front. The largest and strongest of the rotator cuff. From the subscapular fossa to the lesser tubercle. Upper and lower subscapular nerves.",
+         "src": ["subscap", "grayShoulder"],
+         "pin": [0.53, 0.42],
+         "card": "msk:subscapularis"
+        },
+        {
+         "n": "Supraspinatus",
+         "t": "On top. From the supraspinous fossa, under the acromion, to the top of the greater tubercle. Suprascapular nerve.",
+         "src": ["supra", "scapula", "grayShoulder"],
+         "pin": [0.225, 0.225],
+         "card": "msk:supraspinatus"
+        },
+        {
+         "n": "Long head of biceps",
+         "t": "Its tendon arches over the ball, inside the capsule, then runs down the groove.",
+         "src": ["biceps", "grayShoulder"],
+         "pin": [0.245, 0.43],
+         "card": "msk:biceps-brachii"
+        }
+       ]
+      },
+      {
+       "h": "Muscles that strengthen the back and below",
+       "pic": "joint-shoulder-cuff-back",
+       "view": "Right shoulder, from behind",
+       "alt": "A right shoulder from behind with its deep muscles, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Infraspinatus",
+         "t": "Behind. From the infraspinous fossa to the middle of the greater tubercle. Suprascapular nerve.",
+         "src": ["infra", "scapula", "grayShoulder"],
+         "pin": [0.35, 0.45],
+         "card": "msk:infraspinatus"
+        },
+        {
+         "n": "Teres minor",
+         "t": "Behind, just below infraspinatus. From the lateral border of the scapula to the bottom of the greater tubercle. Axillary nerve. The large muscle below it is teres major, which isn't part of the cuff.",
+         "src": ["teresMin", "scapula", "grayShoulder"],
+         "pin": [0.65, 0.4],
+         "card": "msk:teres-minor"
+        },
+        {
+         "n": "Long head of triceps",
+         "t": "Below. It isn't part of the rotator cuff.",
+         "src": ["grayShoulder", "triceps"],
+         "pin": [0.645, 0.56],
+         "card": "msk:triceps-brachii"
+        },
+        {
+         "n": "Supraspinatus",
+         "t": "The belly lies above the spine of the scapula. Its tendon is the one that tears most often.",
+         "src": ["supra"],
+         "pin": [0.33, 0.2]
+        }
+       ]
+      },
+      {
+       "h": "What the rotator cuff does for the capsule",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Joins it",
+         "t": "The four tendons blend with the capsule, in front, on top and behind.",
+         "src": ["cuff"],
+         "card": "msk:rotator-cuff"
+        },
+        {
+         "n": "Holds the ball",
+         "t": "Together they press the ball into the socket, and keep it centred as the arm moves.",
+         "src": ["cuff"]
+        },
+        {
+         "n": "Its weak side",
+         "t": "Underneath, where there's no cuff.",
+         "src": ["cuff"]
+        }
+       ]
+      },
+      {
+       "h": "Bursae",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Subacromial bursa",
+         "t": "Between deltoid and the cuff, under the acromion. Also called subdeltoid. It doesn't usually open into the joint.",
+         "src": ["ghj", "impinge"],
+         "card": "msk:bursa"
+        },
+        {
+         "n": "Subscapular bursa",
+         "t": "Between subscapularis and the capsule. It opens into the joint.",
+         "src": ["ghj", "grayShoulder"]
+        },
+        {
+         "n": "Subcoracoid bursa",
+         "t": "Between the coracoid process and subscapularis.",
+         "src": ["ghj"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Inside",
+     "h": "Inside the joint",
+     "blocks": [
+      {
+       "pic": "joint-shoulder-inside",
+       "view": "Right scapula, from the outer side, with the humerus taken away",
+       "alt": "A right shoulder socket from the outer side with the arm bone taken away, with five numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Glenoid labrum",
+         "t": "A ring of fibrocartilage round the socket, triangular if you cut across it. It makes the socket deeper.",
+         "src": ["grayShoulder", "ghj"],
+         "pin": [0.262, 0.6],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Anchor of the long head of biceps",
+         "t": "The tendon starts on the supraglenoid tubercle and the top of the labrum. The two run into each other.",
+         "src": ["biceps", "grayShoulder"],
+         "pin": [0.385, 0.415],
+         "card": "msk:biceps-brachii"
+        },
+        {
+         "n": "Superior glenohumeral ligament",
+         "t": "The top one of three thicker bands in the front and underside of the capsule.",
+         "src": ["grayShoulder", "ghj"],
+         "pin": [0.465, 0.325]
+        },
+        {
+         "n": "Middle glenohumeral ligament",
+         "t": "The middle band, and the one that varies most from person to person.",
+         "src": ["ghMech", "grayShoulder"],
+         "pin": [0.5, 0.43]
+        },
+        {
+         "n": "Inferior glenohumeral ligament",
+         "t": "The lowest band. It has a front part and a back part, with a pouch slung between them. Only the front part is drawn here.",
+         "src": ["ighl"],
+         "pin": [0.5, 0.58]
+        }
+       ]
+      },
+      {
+       "h": "What holds the ball in place",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Without muscles",
+         "t": "The shape of the bones, the labrum, the ligaments, the capsule, and the slight suction inside the joint.",
+         "src": ["ghj", "shEval"]
+        },
+        {
+         "n": "With muscles",
+         "t": "Mainly the rotator cuff, helped by deltoid and the muscles that steady the scapula.",
+         "src": ["shEval", "cuff"],
+         "card": "msk:rotator-cuff"
+        },
+        {
+         "n": "Front and back",
+         "t": "Subscapularis pulls from the front while infraspinatus and teres minor pull from behind. Together they squeeze the ball into the socket.",
+         "src": ["ghMech", "infra"]
+        },
+        {
+         "n": "Long head of biceps",
+         "t": "Often taught as a stabiliser. In healthy shoulders, studies suggest it does very little.",
+         "src": ["shEval", "bicepsTend"]
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Long head of biceps",
+         "t": "Inside the capsule, but outside the synovial cavity. The membrane wraps round it like a sleeve.",
+         "src": ["biceps", "grayShoulder"]
+        },
+        {
+         "n": "Rotator interval",
+         "t": "The gap in the cuff between supraspinatus and subscapularis. The long head of biceps passes through it.",
+         "src": ["ghj"]
+        },
+        {
+         "n": "Coracoacromial arch",
+         "t": "A roof over the cuff, made by the coracoid process, the acromion and the ligament between them.",
+         "src": ["grayShoulder", "grayAC"]
+        },
+        {
+         "n": "Subacromial space",
+         "t": "The gap under that roof, usually about 1 cm high. It holds the supraspinatus tendon and the subacromial bursa, and gets narrower as the arm lifts.",
+         "src": ["impinge"]
+        },
+        {
+         "n": "Nerve supply",
+         "t": "The suprascapular, axillary and lateral pectoral nerves.",
+         "src": ["ghj"],
+         "card": "neuro:axillary-nerve"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Muscles",
+     "h": "Muscles that move the arm",
+     "intro": {
+      "t": "The rotator cuff is in the Capsule chapter. These are the bigger muscles around it.",
+      "src": ["shoulder"]
+     },
+     "blocks": [
+      {
+       "h": "At the front",
+       "pic": "joint-shoulder-lift",
+       "view": "Right shoulder, from the front",
+       "alt": "A right shoulder and chest from the front, with two numbers",
+       "prompt": "Name both, where they start and end, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Deltoid",
+         "t": "From the outer third of the clavicle, the acromion and the spine of the scapula, to the deltoid tuberosity. Axillary nerve.",
+         "src": ["deltoid", "shoulder"],
+         "pin": [0.29, 0.3],
+         "card": "msk:deltoid"
+        },
+        {
+         "n": "Pectoralis major",
+         "t": "From the inner half of the clavicle, the sternum and the upper costal cartilages, to the outer lip of the groove on the humerus. Lateral and medial pectoral nerves.",
+         "src": ["pecMaj", "shoulder"],
+         "pin": [0.68, 0.46],
+         "card": "msk:pectoralis-major"
+        }
+       ]
+      },
+      {
+       "h": "At the front, deeper",
+       "pic": "joint-shoulder-lift-deep",
+       "view": "Right shoulder, from the front",
+       "alt": "A right shoulder from the front with the surface muscles taken away, with two numbers",
+       "prompt": "Name both, where they start and end, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Coracobrachialis",
+         "t": "From the coracoid process to halfway down the inner side of the humerus. Musculocutaneous nerve.",
+         "src": ["shoulder", "armMuscles"],
+         "pin": [0.41, 0.38]
+        },
+        {
+         "n": "Biceps",
+         "t": "The short head starts on the coracoid process, and the long head above the socket. Both end past the elbow. Musculocutaneous nerve.",
+         "src": ["shoulder", "biceps"],
+         "pin": [0.28, 0.64],
+         "card": "msk:biceps-brachii"
+        }
+       ]
+      },
+      {
+       "h": "At the back",
+       "pic": "joint-shoulder-pull",
+       "view": "Right shoulder and back, from behind",
+       "alt": "The right side of the back from behind, with three numbers",
+       "prompt": "Name each one, where it starts and ends, and its nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Latissimus dorsi",
+         "t": "From the lower half of the backbone, the back of the hip bone, the lowest ribs and the inferior angle of the scapula, to the floor of the groove on the humerus. Thoracodorsal nerve.",
+         "src": ["lats", "shoulder", "grayHumerus"],
+         "pin": [0.4, 0.5],
+         "card": "msk:latissimus-dorsi"
+        },
+        {
+         "n": "Deltoid",
+         "t": "The back part starts on the spine of the scapula. Axillary nerve.",
+         "src": ["deltoid"],
+         "pin": [0.61, 0.19]
+        },
+        {
+         "n": "Triceps, long head",
+         "t": "From the infraglenoid tubercle. It's the only head of triceps that crosses the shoulder. Radial nerve.",
+         "src": ["triceps", "shoulder"],
+         "pin": [0.625, 0.45],
+         "card": "msk:triceps-brachii"
+        }
+       ]
+      },
+      {
+       "h": "And one mostly hidden here",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Teres major",
+         "t": "From the inferior angle of the scapula to the inner lip of the groove on the humerus. It works with latissimus dorsi, and isn't part of the cuff. Lower subscapular nerve.",
+         "src": ["teresMaj", "grayHumerus"],
+         "card": "msk:teres-major"
+        }
+       ]
+      },
+      {
+       "h": "By movement",
+       "cols": ["Main muscles", "Also help"],
+       "rows": [
+        {
+         "h": "Flexion",
+         "c": ["Front of deltoid, pectoralis major (clavicular part)", "Coracobrachialis, biceps"],
+         "src": ["ghj", "pecMaj", "grayShoulder"],
+         "card": "found:flexion"
+        },
+        {
+         "h": "Extension",
+         "c": ["Latissimus dorsi, teres major, back of deltoid", "Long head of triceps. Pectoralis major (sternal part) pulls a raised arm back down"],
+         "src": ["ghj", "triceps", "pecMaj"],
+         "card": "found:extension"
+        },
+        {
+         "h": "Abduction",
+         "c": ["Middle of deltoid, supraspinatus", "Trapezius and serratus anterior, by turning the scapula"],
+         "src": ["ghj", "deltoid"],
+         "card": "found:abduction"
+        },
+        {
+         "h": "Adduction",
+         "c": ["Pectoralis major, latissimus dorsi, teres major", "Coracobrachialis, long head of triceps"],
+         "src": ["ghj", "shoulder", "triceps"],
+         "card": "found:adduction"
+        },
+        {
+         "h": "Medial rotation",
+         "c": ["Subscapularis", "Pectoralis major, latissimus dorsi, teres major, front of deltoid"],
+         "src": ["cuff", "ghj"],
+         "card": "found:medial-rotation"
+        },
+        {
+         "h": "Lateral rotation",
+         "c": ["Infraspinatus, teres minor", "Back of deltoid"],
+         "src": ["cuff", "ghj", "shoulder"],
+         "card": "found:lateral-rotation"
+        }
+       ]
+      }
+     ],
+     "note": {
+      "t": "Supraspinatus is often taught as starting abduction, with deltoid taking over at about 15°. Muscle recordings show both are already working before the arm moves.",
+      "src": ["ghj", "emgSupra", "supra"]
+     }
+    },
+    {
+     "tab": "Scapula",
+     "h": "Muscles that move the scapula",
+     "blocks": [
+      {
+       "h": "On the surface",
+       "pic": "joint-shoulder-blade",
+       "view": "Right side of the back, from behind",
+       "alt": "The right side of the neck and back from behind, with three numbers on one large muscle",
+       "prompt": "Name the muscle, and what each part does",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Trapezius, upper part",
+         "t": "From the skull and neck to the clavicle. It lifts the scapula, and helps turn it up.",
+         "src": ["traps", "abductors", "scapHum"],
+         "pin": [0.36, 0.28],
+         "card": "msk:trapezius"
+        },
+        {
+         "n": "Trapezius, middle part",
+         "t": "From C7 to T3, to the acromion and the spine of the scapula. Pulls the scapula back towards the backbone.",
+         "src": ["traps", "abductors"],
+         "pin": [0.43, 0.425]
+        },
+        {
+         "n": "Trapezius, lower part",
+         "t": "Pulls the scapula down, and helps turn it up. The whole muscle has the accessory nerve, CN XI.",
+         "src": ["traps"],
+         "pin": [0.4, 0.6],
+         "card": "neuro:accessory-nerve"
+        }
+       ]
+      },
+      {
+       "h": "Underneath",
+       "pic": "joint-shoulder-blade-deep",
+       "view": "Right side of the back, from behind",
+       "alt": "The right side of the back from behind with the surface muscles taken away, with three numbers",
+       "prompt": "Name all three, and their nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Levator scapulae",
+         "t": "From the top four neck vertebrae to the top of the medial border. Dorsal scapular nerve, with branches from C3 and C4.",
+         "src": ["levator", "scj"],
+         "pin": [0.385, 0.27],
+         "card": "msk:levator-scapulae"
+        },
+        {
+         "n": "Rhomboid minor",
+         "t": "From C7 and T1 to the medial border, level with the spine of the scapula. Dorsal scapular nerve.",
+         "src": ["rhomboids", "shoulder"],
+         "pin": [0.325, 0.345],
+         "card": "msk:rhomboids"
+        },
+        {
+         "n": "Rhomboid major",
+         "t": "From T2 to T5 to the medial border, just below its partner. Dorsal scapular nerve.",
+         "src": ["rhomboids", "shoulder"],
+         "pin": [0.3, 0.53]
+        }
+       ]
+      },
+      {
+       "h": "Round the side",
+       "pic": "joint-shoulder-side",
+       "view": "Right side of the chest, from the front and side",
+       "alt": "The right side of the ribs from the front and side with the arm taken away, with three numbers",
+       "prompt": "Name all three, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Serratus anterior",
+         "t": "From the upper eight or nine ribs, round the chest wall, to the medial border of the scapula. Long thoracic nerve.",
+         "src": ["serratus", "shoulder"],
+         "pin": [0.5, 0.55],
+         "card": "msk:serratus-anterior"
+        },
+        {
+         "n": "Pectoralis minor",
+         "t": "From ribs 3 to 5 to the coracoid process. Medial pectoral nerve.",
+         "src": ["shoulder", "pecs"],
+         "pin": [0.68, 0.43]
+        },
+        {
+         "n": "Subclavius",
+         "t": "From the first rib to the underside of the clavicle, which it steadies. Nerve to subclavius.",
+         "src": ["shoulder", "scj"],
+         "pin": [0.66, 0.178]
+        }
+       ]
+      },
+      {
+       "h": "By movement",
+       "cols": ["Main muscles", "Everyday example"],
+       "rows": [
+        {
+         "h": "Elevation",
+         "c": ["Upper trapezius, levator scapulae, rhomboids", "Shrugging"],
+         "src": ["scj", "traps"],
+         "card": "found:elevation"
+        },
+        {
+         "h": "Depression",
+         "c": ["Lower trapezius, pectoralis minor", "Pulling your shoulders down from your ears"],
+         "src": ["scj", "graySC"],
+         "card": "found:depression"
+        },
+        {
+         "h": "Protraction",
+         "c": ["Serratus anterior, pectoralis minor", "Throwing a punch"],
+         "src": ["scj", "serratus"],
+         "card": "found:protraction"
+        },
+        {
+         "h": "Retraction",
+         "c": ["Middle trapezius, rhomboids", "Rowing"],
+         "src": ["scj", "scapula"],
+         "card": "found:retraction"
+        },
+        {
+         "h": "Upward rotation",
+         "c": ["Upper and lower trapezius, serratus anterior", "Reaching overhead"],
+         "src": ["scj", "serratus"],
+         "card": "found:upward-rotation"
+        },
+        {
+         "h": "Downward rotation",
+         "c": ["Rhomboids, levator scapulae, pectoralis minor", "Reaching behind your back"],
+         "src": ["scj", "scapula"],
+         "card": "found:downward-rotation"
+        }
+       ]
+      },
+      {
+       "h": "If one stops working",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Serratus anterior",
+         "t": "Damage to the long thoracic nerve is the most common cause of a winged scapula. The medial border lifts off the ribs.",
+         "src": ["winging"]
+        },
+        {
+         "n": "Trapezius",
+         "t": "Damage to the accessory nerve can cause winging too.",
+         "src": ["winging"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Movement",
+     "h": "How it moves",
+     "blocks": [
+      {
+       "h": "Raising the arm",
+       "move": "raise-1",
+       "label": "Raise the arm",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Humerus on the scapula",
+         "t": "Does most of the work. In one study, lifting the arm to about 120° took about 85° here.",
+         "src": ["pins"]
+        },
+        {
+         "n": "Scapula on the ribs",
+         "t": "In the same study it turned upwards by about 39°, and tipped backwards by about 21°.",
+         "src": ["pins"],
+         "card": "found:upward-rotation"
+        },
+        {
+         "n": "Clavicle on the sternum",
+         "t": "It rose a little, swung back, and rolled backwards along its length by about 31°.",
+         "src": ["pins"]
+        },
+        {
+         "n": "Scapula on the clavicle",
+         "t": "It turned upwards by about 11°, and tipped backwards by about 19°.",
+         "src": ["pins"]
+        },
+        {
+         "n": "Scapulohumeral rhythm",
+         "t": "Taught as 2 to 1: for every 2° at the glenohumeral joint, the scapula turns 1°. Measured with pins in the bones, it was 2.1 to 2.4 to 1, and it changes along the way.",
+         "src": ["pins", "rhythm"]
+        },
+        {
+         "n": "Deltoid and the cuff",
+         "t": "The cuff holds the ball down and in while deltoid lifts the arm. If the cuff is torn, the ball can ride up.",
+         "src": ["ghMech", "infra"],
+         "card": "msk:rotator-cuff"
+        }
+       ]
+      },
+      {
+       "h": "Turning the arm",
+       "move": "rotation",
+       "label": "Turn the arm in and out",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Medial and lateral rotation",
+         "t": "The humerus spins along its length. The movement is in the transverse plane when the arm is at your side.",
+         "src": ["shoulder", "ghj"],
+         "card": "found:lateral-rotation"
+        },
+        {
+         "n": "The arm turns out as it lifts",
+         "t": "It turns outwards by about 10° to 50° on the way up, depending on the direction. This is thought to keep the greater tubercle clear of the acromion.",
+         "src": ["pins", "turnClear"]
+        },
+        {
+         "n": "Horizontal adduction and abduction",
+         "t": "With the arm level with the shoulder, bringing it across the chest, and taking it back out.",
+         "src": ["shoulder"]
+        }
+       ]
+      },
+      {
+       "h": "Usual range of the whole shoulder",
+       "cols": ["Plane", "Range"],
+       "rows": [
+        {
+         "h": "Flexion",
+         "c": ["Sagittal", "180°"],
+         "src": ["ghj"]
+        },
+        {
+         "h": "Extension",
+         "c": ["Sagittal", "45° to 60°"],
+         "src": ["ghj"]
+        },
+        {
+         "h": "Abduction",
+         "c": ["Coronal", "150°"],
+         "src": ["ghj"]
+        },
+        {
+         "h": "Medial rotation",
+         "c": ["Transverse", "70° to 90°"],
+         "src": ["ghj"]
+        },
+        {
+         "h": "Lateral rotation",
+         "c": ["Transverse", "90°"],
+         "src": ["ghj"]
+        }
+       ]
+      },
+      {
+       "h": "The clavicle",
+       "hide": "text",
+       "items": [
+        {
+         "n": "At the sternoclavicular joint",
+         "t": "Up and down, forwards and back, and rolling along its length by up to about 45°.",
+         "src": ["scj", "graySC"],
+         "card": "msk:sternoclavicular-joint"
+        },
+        {
+         "n": "At the acromioclavicular joint",
+         "t": "Small gliding movements, while the scapula turns on the end of the clavicle.",
+         "src": ["grayAC", "acj"],
+         "card": "msk:acromioclavicular-joint"
+        }
+       ]
+      }
+     ],
+     "note": {
+      "t": "Books differ on the ranges, and many give 180° for abduction. Use the course's figures if they aren't the same.",
+      "src": ["ghj"]
+     }
+    },
+    {
+     "tab": "Ligaments",
+     "h": "Ligaments compared",
+     "blocks": [
+      {
+       "h": "Glenohumeral joint",
+       "cols": ["From", "To", "Limits"],
+       "rows": [
+        {
+         "h": "Superior glenohumeral",
+         "c": ["Top of the glenoid fossa, near the coracoid process", "Just above the lesser tubercle", "The ball dropping, with the arm at your side"],
+         "src": ["grayShoulder", "ghMech"]
+        },
+        {
+         "h": "Middle glenohumeral",
+         "c": ["Front edge of the glenoid fossa, towards the top", "Lower part of the lesser tubercle in older books. A newer study found it joins the deep side of subscapularis", "Lateral rotation with the arm at your side, and the ball sliding forwards"],
+         "src": ["grayShoulder", "mghl", "ghMech"]
+        },
+        {
+         "h": "Inferior glenohumeral",
+         "c": ["Lower edge of the glenoid fossa", "Underside of the anatomical neck", "Front part: the ball sliding forwards and down when the arm is lifted sideways and turned out. Back part: the ball sliding backwards when the arm is lifted forwards and turned in"],
+         "src": ["grayShoulder", "ghMech", "ighl"]
+        },
+        {
+         "h": "Coracohumeral",
+         "c": ["Base of the coracoid process", "Greater and lesser tubercles, either side of the biceps tendon", "Lateral rotation, and the ball sliding down"],
+         "src": ["ghj", "cuff"]
+        }
+       ]
+      },
+      {
+       "h": "From the front",
+       "pic": "joint-shoulder-front",
+       "view": "Right shoulder, from the front",
+       "alt": "A right shoulder from the front with its ligaments, with six numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Acromioclavicular ligament",
+         "t": "Joins the clavicle to the acromion. It stops them sliding forwards and back, and its top part is the strongest.",
+         "src": ["acj", "acInj"],
+         "pin": [0.345, 0.25],
+         "card": "msk:acromioclavicular-joint"
+        },
+        {
+         "n": "Trapezoid ligament",
+         "t": "The outer half of the coracoclavicular ligament. From the coracoid process to the trapezoid line under the clavicle.",
+         "src": ["acj", "ccl"],
+         "pin": [0.59, 0.33]
+        },
+        {
+         "n": "Conoid ligament",
+         "t": "The inner half, and nearly upright. From the root of the coracoid process to the conoid tubercle. Together the two halves stop the clavicle riding up.",
+         "src": ["acj", "ccl", "ghj"],
+         "pin": [0.688, 0.345]
+        },
+        {
+         "n": "Coracoacromial ligament",
+         "t": "Joins two parts of the same bone, making the roof over the cuff.",
+         "src": ["grayAC", "ghj"],
+         "pin": [0.42, 0.352]
+        },
+        {
+         "n": "Coracohumeral ligament",
+         "t": "From the base of the coracoid process to both tubercles, over the top of the capsule.",
+         "src": ["ghj"],
+         "pin": [0.41, 0.445]
+        },
+        {
+         "n": "Transverse humeral ligament",
+         "t": "Bridges the groove, over the long head of biceps. Newer studies suggest it's mostly fibres of the subscapularis tendon, not a separate ligament.",
+         "src": ["ghj", "shEval"],
+         "pin": [0.178, 0.505]
+        }
+       ]
+      },
+      {
+       "h": "At the breastbone",
+       "pic": "joint-shoulder-sc",
+       "view": "Inner end of the right clavicle, from the front",
+       "alt": "The inner end of a right clavicle beside the breastbone with its ligaments, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Anterior sternoclavicular ligament",
+         "t": "Across the front of the joint. It helps stop the clavicle riding up.",
+         "src": ["scj", "graySC"],
+         "pin": [0.63, 0.46],
+         "card": "msk:sternoclavicular-joint"
+        },
+        {
+         "n": "Interclavicular ligament",
+         "t": "Runs over the top of the sternum from one clavicle to the other. It limits depression.",
+         "src": ["graySC", "scj"],
+         "pin": [0.755, 0.44]
+        },
+        {
+         "n": "Costoclavicular ligament",
+         "t": "From the first rib's cartilage up to the clavicle. It limits elevation, and does more than any other to hold the joint.",
+         "src": ["graySC", "scj"],
+         "pin": [0.503, 0.555]
+        },
+        {
+         "n": "Posterior sternoclavicular ligament",
+         "t": "Across the back of the joint. It's the main stop against sliding forwards and back.",
+         "src": ["scj"]
+        }
+       ]
+      },
+      {
+       "h": "Why the back of that joint matters",
+       "hide": "text",
+       "items": [
+        {
+         "n": "What lies behind it",
+         "t": "The windpipe, the gullet and large blood vessels. A clavicle pushed backwards out of this joint is an emergency.",
+         "src": ["scj", "scInj"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Climbing",
+     "h": "Climbing injuries",
+     "extra": true,
+     "blocks": [
+      {
+       "h": "What studies of climbers found",
+       "hide": "text",
+       "items": [
+        {
+         "n": "How common",
+         "t": "At one German clinic that sees a lot of climbers, about 1 in 5 of 633 injuries were to the shoulder.",
+         "src": ["clinic"]
+        },
+        {
+         "n": "Which ones",
+         "t": "Tears at the top of the labrum (SLAP tears) and impingement were almost level, then dislocations. The clinic is known for treating shoulders, and people with sudden injuries often go elsewhere, so other places may see a different mix.",
+         "src": ["clinic"]
+        },
+        {
+         "n": "Scans can mislead",
+         "t": "50 elite climbers with no pain had both shoulders scanned. 80% of the shoulders showed changes in the cuff tendons and 69% in the labrum, yet all had full strength. So something on a scan isn't always the cause of pain.",
+         "src": ["climbScan"]
+        },
+        {
+         "n": "After 25 years",
+         "t": "31 men who had climbed hard for at least that long had more labrum, biceps and cartilage changes than other men, but no more in the cuff. About 3 in 4 had had shoulder pain at some point, yet their shoulders worked just as well.",
+         "src": ["climbLong"]
+        },
+        {
+         "n": "Who gets overuse injuries",
+         "t": "Climbing harder grades, bouldering and an earlier injury were linked with them. Warming up, stretching and finger taping weren't shown to prevent them, but few studies looked. Most count every body part, not just the shoulder.",
+         "src": ["climbRisk"]
+        }
+       ]
+      },
+      {
+       "h": "The main injuries",
+       "cols": ["What's hurt", "How", "Signs"],
+       "rows": [
+        {
+         "h": "SLAP tear",
+         "c": ["The top of the labrum, where biceps is anchored", "A fall on the arm, a sudden pull, or repeated overhead loading", "Vague, deep pain, and sometimes clicking. No single test is reliable"],
+         "src": ["slap"],
+         "card": "msk:glenoid-fossa"
+        },
+        {
+         "h": "Cuff-related pain",
+         "c": ["The cuff tendons, and the bursa above them. Also called impingement", "Usually builds up slowly with overhead loading", "Ache on the outer side of the shoulder and upper arm, often worse between 70° and 120° of abduction, and at night"],
+         "src": ["impinge"],
+         "card": "msk:rotator-cuff"
+        },
+        {
+         "h": "Cuff tear",
+         "c": ["One or more of the cuff tendons, partly or fully torn", "A fall or sudden load, or slow wear", "Pain and weakness. Suddenly not being able to lift the arm needs seeing quickly"],
+         "src": ["cuffInj", "cuffAcute"],
+         "card": "msk:supraspinatus"
+        },
+        {
+         "h": "Dislocation",
+         "c": ["The ball leaves the socket, nearly always forwards. The labrum and axillary nerve can be damaged too", "A fall, or force on an arm that's lifted sideways and turned out", "Sudden pain, a changed shape, and an arm that won't move. It often happens again, most of all in younger people"],
+         "src": ["dislocate", "antDis"],
+         "card": "neuro:axillary-nerve"
+        },
+        {
+         "h": "Acromioclavicular sprain",
+         "c": ["That joint's own ligament first, then the coracoclavicular ligament", "A fall on the point of the shoulder, or on an outstretched hand", "Pain right on top, and sometimes a step in the bone"],
+         "src": ["acInj"],
+         "card": "msk:acromioclavicular-joint"
+        },
+        {
+         "h": "Biceps tendon pain",
+         "c": ["The long head, in its groove", "Repeated overhead use. Usually alongside another problem, most often in the cuff", "Pain at the front of the shoulder, worse with overhead use"],
+         "src": ["bicepsTend"],
+         "card": "msk:biceps-brachii"
+        }
+       ]
+      },
+      {
+       "h": "When to get help",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Call 999",
+         "t": "For chest pain that feels tight or squeezing, or spreads to the arm, neck or jaw, or if it's very hard to breathe.",
+         "src": ["nhsHeart"]
+        },
+        {
+         "n": "Go to A&E",
+         "t": "After an injury, if the shoulder looks out of place, the arm won't move, or it's painful, bruised or swollen. Support the arm and keep it still, don't try to put it back, and don't drive yourself. Call 999 if you can't get there.",
+         "src": ["nhsDis"]
+        },
+        {
+         "n": "Call 111 or get an urgent GP appointment",
+         "t": "For sudden or very bad pain, an arm you can't move, numbness, pins and needles that won't go, a changed shape or bad swelling, an arm that's hot or cold to touch, very bad pain in both shoulders, or feeling feverish or unwell.",
+         "src": ["nhsShoulder"]
+        },
+        {
+         "n": "See a GP",
+         "t": "If it's getting worse, no better after two weeks, or the shoulder is very hard to move.",
+         "src": ["nhsShoulder"]
+        },
+        {
+         "n": "If it isn't a new injury",
+         "t": "Keep it moving gently. The NHS says not to stop using a painful shoulder completely, and not to do what makes it worse.",
+         "src": ["nhsShoulder"]
+        },
+        {
+         "n": "After a dislocation",
+         "t": "It usually takes 6 to 12 weeks to recover, and up to 16 weeks or longer to get back to some sports. Ask a doctor or physiotherapist when to climb again.",
+         "src": ["nhsDis"]
+        }
+       ]
+      },
+      {
+       "h": "Interesting, but not settled",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Stronger turning in than out",
+         "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if the gap does harm.",
+         "src": ["climbStrength"]
+        },
+        {
+         "n": "Pull-up grip",
+         "t": "In 11 men without shoulder pain, wide and palms-towards-you pull-ups put the shoulder in positions thought to squeeze the cuff. The study didn't look at who got hurt, so it's no reason to stop doing pull-ups.",
+         "src": ["pullUps"]
+        },
+        {
+         "n": "Climbing again after a dislocation",
+         "t": "In one study of 27 climbers who had keyhole surgery for it, 25 climbed again and 21 got back to about their old grade or better. Two dislocated it again. Nobody was compared with physiotherapy alone.",
+         "src": ["climbOp"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Strength",
+     "h": "Strengthening",
+     "extra": true,
+     "intro": {
+      "t": "These are common exercises for the cuff and the scapula. While a shoulder is painful, the NHS says not to make up your own hard exercises or use heavy gym equipment.",
+      "src": ["nhsShoulder"]
+     },
+     "blocks": [
+      {
+       "h": "What each exercise works",
+       "cols": ["Works", "How it's done"],
+       "rows": [
+        {
+         "h": "Side-lying rotation",
+         "c": ["Infraspinatus and teres minor", "Lie on the side you aren't working. Tuck the top elbow into your side, bent to a right angle, with the forearm across your tummy. Lift the hand towards the ceiling, then lower it slowly"],
+         "src": ["exEmg"],
+         "card": "msk:infraspinatus"
+        },
+        {
+         "h": "Band rotation",
+         "c": ["Infraspinatus, with supraspinatus helping", "Lie on your back, knees bent, with a folded towel under the upper arm you're working. Bend both elbows to a right angle and hold a band between your hands. Keep that elbow in, take that hand out to the side, then bring it back slowly"],
+         "src": ["turnOut", "oxford"],
+         "card": "msk:supraspinatus"
+        },
+        {
+         "h": "Push-up plus",
+         "c": ["Serratus anterior", "At the top of a push-up, push a little further so your shoulder blades slide apart"],
+         "src": ["pushUps"],
+         "card": "msk:serratus-anterior"
+        },
+        {
+         "h": "Wall push-up",
+         "c": ["Chest, triceps and serratus anterior, with less load", "Hands on a wall, a little wider than your shoulders. Lower your chest towards it, then push back. Move your feet further away to make it harder"],
+         "src": ["leics", "pushUps"]
+        },
+        {
+         "h": "Overhead raise, face down",
+         "c": ["Lower trapezius", "Lie face down with the arm stretched up and out, like one half of a Y. Lift it a little off the floor. It can set off pain in some people"],
+         "src": ["exTrap", "exEmg"],
+         "card": "msk:trapezius"
+        },
+        {
+         "h": "Wall slide",
+         "c": ["Lifting the arm overhead, with some support", "Face a wall with the edges of your hands on it, thumbs towards you. Lean in a little and slide them up as far as is comfortable. Later, do it without the wall"],
+         "src": ["leics"]
+        }
+       ]
+      },
+      {
+       "h": "How much, in NHS leaflets for cuff pain",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Who they're for",
+         "t": "People told they have cuff pain or a cuff tear. They aren't for a new injury. After a dislocation or an operation, follow your physiotherapist's plan.",
+         "src": ["leics", "oxford", "nhsDis"]
+        },
+        {
+         "n": "Sets",
+         "t": "One leaflet gives 3 sets of 8 for wall slides and wall push-ups, with a minute's rest between sets.",
+         "src": ["leics"]
+        },
+        {
+         "n": "How often",
+         "t": "Once a day on most days. Four days a week is the least that's likely to help.",
+         "src": ["leics", "oxford"]
+        },
+        {
+         "n": "Some pain is all right",
+         "t": "It should be bearable and settle soon after. If it's worse for more than a few hours, do less.",
+         "src": ["leics"]
+        },
+        {
+         "n": "How long it takes",
+         "t": "Often 12 weeks or more. There may be no change in the first six.",
+         "src": ["leics", "oxford"]
+        }
+       ]
+      },
+      {
+       "h": "What the evidence says",
+       "hide": "text",
+       "items": [
+        {
+         "n": "For cuff pain",
+         "t": "Exercise that gets harder over time may help more than no treatment or a dummy one, but the trials are weak and the benefit is uncertain. Exercises aimed at one problem did slightly better than general ones in one review, and another couldn't say either way.",
+         "src": ["exNone", "exAny", "exWhich"]
+        },
+        {
+         "n": "For the scapula",
+         "t": "In eight trials, exercises for the scapula helped people use the arm somewhat better, but that rests on a couple of weak trials. Pain improved about as much as with other treatments.",
+         "src": ["exBlade"]
+        },
+        {
+         "n": "For climbers",
+         "t": "One trial has tested prevention, in 84 male students. Those who added push-ups on rings, pull-ups and slow forearm turning with a weight for a year had 3 shoulder injuries, against 21 in the rest. It was small, and needs repeating.",
+         "src": ["climbTrial", "climbRisk"]
+        },
+        {
+         "n": "Heavier training",
+         "t": "A review for climbers suggests heavy strength training about twice a week. It says this may cut injuries, but calls for better studies. It also says less experienced climbers should limit fingerboard training.",
+         "src": ["climbGym"]
+        },
+        {
+         "n": "What the table can't tell you",
+         "t": "Most of it comes from muscle recordings, many in healthy young people. They show that a muscle is working hard, not that the exercise prevents or heals an injury.",
+         "src": ["exEmg", "pushUps"]
         }
        ]
       }

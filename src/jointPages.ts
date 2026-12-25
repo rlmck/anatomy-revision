@@ -29,6 +29,8 @@ export interface TableBlock {
 }
 export interface Chapter {
   tab: string;
+  /** Beyond what the course asks for. These come last, and say so. */
+  extra?: boolean;
   h: string;
   intro?: Fact;
   blocks: (ListBlock | TableBlock)[];

@@ -249,6 +249,23 @@ const joints = (): Scene[] => [
   jointScene("knee-extend", V3([-0.105, 0.645, 0], 0.235, -14), /^msk:(femur|tibia|fibula|patella|hip-bone|rectus-femoris|iliotibial-band|tensor-fasciae-latae)$|vastus/, 860),
   jointScene("knee-bend", V3([-0.085, 0.53, 0], 0.2, 180), /^msk:(femur|tibia|fibula|hip-bone|biceps-femoris|semitendinosus|semimembranosus|gastrocnemius|sartorius|gracilis)$|gracilis|plantaris/, 860),
   jointScene("knee-turn", V3([-0.075, 0.45, -0.01], 0.105, 100), /^msk:(femur|tibia|fibula|patella|semitendinosus|semimembranosus|sartorius|gracilis|popliteus)$|gracilis|popliteus/, 640),
+  jointScene("shoulder-bones", V3([-0.112, 1.352, 0], 0.118, -8), /^msk:(clavicle|scapula|humerus|sternum)$/),
+  jointScene("shoulder-behind", V3([-0.13, 1.335, 0], 0.108, 180), /^msk:(clavicle|scapula|humerus)$/),
+  jointScene("shoulder-socket", V3([-0.135, 1.372, -0.03], 0.064, -72, 4), /^msk:scapula$/, 580),
+  jointScene("shoulder-head", V3([-0.185, 1.365, -0.02], 0.058, 12), /^msk:humerus$/, 580),
+  jointScene("shoulder-sc", V3([-0.032, 1.398, 0.03], 0.043, -4, 8), /^msk:(clavicle|sternum|true-ribs)$|costal-cartilages|sternoclavicular|interclavicular|costoclavicular/, 520),
+  jointScene("shoulder-sc-ends", V3([-0.032, 1.398, 0.03], 0.043, -4, 8), /^msk:(clavicle|sternum|true-ribs)$|costal-cartilages|disc-of-sternoclavicular/, 520),
+  jointScene("shoulder-ac-ends", V3([-0.145, 1.41, -0.03], 0.055, -20, 62), /^msk:(clavicle|scapula)$|disc-of-acromioclavicular/, 520),
+  jointScene("shoulder-front", V3([-0.142, 1.39, 0], 0.056, -14), /^msk:(clavicle|scapula|humerus)$|glenohumeral-ligaments|coracohumeral|transverse-humeral|coraco-acromial|coracoclavicular|s:acromioclavicular-ligament/),
+  jointScene("shoulder-inside", V3([-0.14, 1.383, -0.02], 0.05, -72, 4), /^msk:(scapula|clavicle)$|glenoid-labrum|glenohumeral-ligaments|coraco-acromial|coracoclavicular/, 580),
+  jointScene("shoulder-cuff-front", V3([-0.13, 1.345, 0], 0.095, -10), /^msk:(clavicle|scapula|humerus|supraspinatus|subscapularis|biceps-brachii)$/),
+  jointScene("shoulder-cuff-back", V3([-0.13, 1.338, 0], 0.105, 180), /^msk:(clavicle|scapula|humerus|supraspinatus|infraspinatus|teres-minor|teres-major|triceps-brachii)$/),
+  jointScene("shoulder-lift", V3([-0.125, 1.315, 0], 0.145, -14), /^msk:(clavicle|scapula|humerus|sternum|true-ribs|deltoid|pectoralis-major|biceps-brachii)$|costal-cartilages|coracobrachialis/, 720),
+  jointScene("shoulder-lift-deep", V3([-0.13, 1.32, 0], 0.13, -10), /^msk:(clavicle|scapula|humerus|sternum|true-ribs|biceps-brachii)$|costal-cartilages|coracobrachialis/, 640),
+  jointScene("shoulder-pull", V3([-0.12, 1.2, 0], 0.235, 180), /^msk:(clavicle|scapula|humerus|deltoid|latissimus-dorsi|teres-major|triceps-brachii|thoracic-vertebrae|lumbar-vertebrae|true-ribs|false-ribs|hip-bone|sacrum)$/, 860),
+  jointScene("shoulder-blade", V3([-0.09, 1.38, 0], 0.215, 180), /^msk:(clavicle|scapula|humerus|trapezius|true-ribs|false-ribs|thoracic-vertebrae|cervical-vertebrae|atlas|axis|occipital-bone|parietal-bones|temporal-bones)$/, 860),
+  jointScene("shoulder-blade-deep", V3([-0.09, 1.36, 0], 0.15, 180), /^msk:(clavicle|scapula|humerus|levator-scapulae|rhomboids|true-ribs|false-ribs|thoracic-vertebrae|cervical-vertebrae|atlas|axis)$/, 720),
+  jointScene("shoulder-side", V3([-0.12, 1.3, 0], 0.15, -60), /^msk:(clavicle|scapula|serratus-anterior|true-ribs|false-ribs|sternum)$|pectoralis-minor|costal-cartilages|subclavius/, 720),
 ];
 
 /* ---------- movements ---------- */

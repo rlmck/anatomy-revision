@@ -838,6 +838,71 @@ function Renew({ at }: { at?: number }) {
   );
 }
 
+/** Half the brain, cut from ear to ear, with the body mapped along its edge and the two arteries that feed the map. */
+const MAP_PARTS = [
+  { name: "Leg", d: "M66 118 V52", x: 80, y: 100, end: false, t: "Near the midline, on the inner side of the brain. The anterior cerebral artery feeds it." },
+  { name: "Trunk", from: 86, to: 72, t: "A small area at the top." },
+  { name: "Arm", from: 71, to: 56, t: "Over the top and out to the side." },
+  { name: "Hand", from: 55, to: 28, t: "A big area, because hands need such fine control. The middle cerebral artery feeds it." },
+  { name: "Face", from: 27, to: -8, t: "Another big area, low on the outer side. The middle cerebral artery feeds it too." },
+] as const;
+function BodyMap() {
+  const [k, setK] = useState(0);
+  const at = (deg: number, r: number) => [66 + 216 * r * Math.cos((deg * Math.PI) / 180), 196 - 150 * r * Math.sin((deg * Math.PI) / 180)] as const;
+  const arc = (from: number, to: number, r: number) => `M${at(from, r).map((v) => v.toFixed(1)).join(" ")} A${(216 * r).toFixed(1)} ${(150 * r).toFixed(1)} 0 0 1 ${at(to, r).map((v) => v.toFixed(1)).join(" ")}`;
+  return (
+    <>
+      <h2>The body on the brain</h2>
+      <svg viewBox="0 0 360 290" role="img" aria-label={`One half of the brain, seen from the front, with parts of the body mapped along its edge. ${MAP_PARTS[k]!.name}. ${MAP_PARTS[k]!.t}`}>
+        <path class="half" d={`M66 46 ${arc(88, -24, 1).replace(/^M/, "L")} C240 276 150 270 118 240 C96 226 66 214 66 190 Z`} />
+        <path class="feeds inner" d="M98 118 V84 Q98 74 110 74" />
+        <path class="feeds outer" d={arc(66, -8, 0.82)} />
+        {MAP_PARTS.map((p, i) => (
+          <path key={p.name} class={`zone ${on(i === k)}`} d={"d" in p ? p.d : arc(p.from, p.to, 1)} />
+        ))}
+        {MAP_PARTS.map((p, i) => {
+          if ("d" in p) return <Words key={p.name} x={48} y={92} end strong={i === k}>{p.name}</Words>;
+          const [x, y] = at((p.from + p.to) / 2, 1.12);
+          return <Words key={p.name} x={x} y={y + 4} strong={i === k}>{p.name}</Words>;
+        })}
+        <Words x={84} y={138}>Anterior</Words>
+        <Words x={160} y={138}>Middle</Words>
+        <Words x={84} y={158}>cerebral arteries</Words>
+      </svg>
+      <p class="says" aria-live="polite">
+        <b>{MAP_PARTS[k]!.name}.</b> {MAP_PARTS[k]!.t}
+      </p>
+      <Chips label="Part of the body" all={MAP_PARTS.map((p, i) => [String(i), p.name] as const)} value={String(k)} pick={(v) => setK(Number(v))} />
+    </>
+  );
+}
+
+/** What lies between the skull and the brain. */
+function Layers({ at }: { at?: number }) {
+  const folds = "M0 196 C10 172 60 164 74 188 C80 200 76 236 86 244 C96 236 92 200 100 186 C118 162 170 162 184 188 C190 202 186 246 196 254 C206 246 202 202 210 188 C224 164 262 168 270 196";
+  const line = (i: number) => on(at === undefined || at === i);
+  return (
+    <svg viewBox="0 0 360 330" role="img" aria-label="The layers from the skull to the brain: bone, dura mater, arachnoid mater, a space filled with fluid, then pia mater following the folds of the brain.">
+      <path class="skull" d="M0 24 H270 V84 H0 Z" />
+      <path class={`dura ${line(0)}`} d="M0 84 H270 V117 H0 Z" />
+      <path class="seam" d="M0 100 H270" />
+      <path class={`fluid ${line(2)}`} d={`${folds} V124 H0 Z`} />
+      <path class="strands" d="M22 124 L30 172 M58 124 L48 170 M118 124 L126 170 M160 124 L152 168 M222 124 L230 174 M256 124 L248 172" />
+      <path class={`arachnoid ${line(1)}`} d="M0 121 H270" />
+      <path class="tissue" d={`${folds} V330 H0 Z`} />
+      <circle class="vessel" cx="196" cy="156" r="9" />
+      <circle class="vessel" cx="86" cy="152" r="7" />
+      <path class={`pia ${line(3)}`} d={folds} />
+      <Words x={280} y={58}>Skull</Words>
+      <Words x={280} y={102} strong={at === 0}>Dura</Words>
+      <Words x={280} y={126} strong={at === 1}>Arachnoid</Words>
+      <Words x={280} y={158} strong={at === 2}>Fluid</Words>
+      <Words x={280} y={200} strong={at === 3}>Pia</Words>
+      <Words x={280} y={290}>Brain</Words>
+    </svg>
+  );
+}
+
 /** One action potential, as a trace of the voltage above the two gates in the membrane that cause it. */
 const STAGES = [
   { card: "neuro:resting-membrane-potential", name: "Rest", d: "M58 146 H116", t: "Both gates are shut. The inside is negative." },
@@ -890,7 +955,7 @@ function Impulse() {
   );
 }
 
-const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, longbone: LongBone, renew: Renew, system: SystemTree, neuron: Neuron, impulse: Impulse, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
+const FIGURES: Record<string, Drawing> = { fascia: Wrappings, movements: Movements, range: RangeDial, joint: JointSection, fibres: Fibres, longbone: LongBone, renew: Renew, system: SystemTree, neuron: Neuron, impulse: Impulse, bodymap: BodyMap, layers: Layers, cord: Cord, reflex: Reflex, lesion: Lesion, beat: Beat, output: Output, pressure: Pressure, circuit: Circuit, volumes: Volumes, gas: Gas };
 /** The drawings that explain an idea rather than a part of the body. "reflex:2" is the reflex at its third step. */
 export function Figure({ name }: { name: string }) {
   const [id, at] = name.split(":");

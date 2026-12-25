@@ -26,6 +26,7 @@
   {"id":"system","deck":"neuro","name":"Nervous system divisions","short":"nervous system"},
   {"id":"cell","deck":"neuro","name":"Neurons and signalling","short":"nerve cells"},
   {"id":"brain","deck":"neuro","name":"Brain","short":"brain"},
+  {"id":"braincover","deck":"neuro","name":"Brain coverings and blood supply","short":"the brain's coverings and blood"},
   {"id":"spinal","deck":"neuro","name":"Spinal cord and tracts","short":"spinal cord"},
   {"id":"cranial","deck":"neuro","name":"Cranial nerves","short":"cranial nerves"},
   {"id":"nerve","deck":"neuro","name":"Plexuses and peripheral nerves","short":"nerves"},

@@ -106,7 +106,7 @@ export function sourceName(url: string) {
   if (/nhs\.uk/.test(url)) return "NHS";
   if (/europepmc|ncbi\.nlm\.nih\.gov\/pmc|pmc\.ncbi/.test(url)) return "an open-access paper";
   if (/Britannica/.test(url)) return "Encyclopaedia Britannica (1911)";
-  if (/wikisource/.test(url)) return "Gray's Anatomy (1918)";
+  if (/wikisource|theodora/.test(url)) return "Gray's Anatomy (1918)";
   return new URL(url).hostname;
 }
 

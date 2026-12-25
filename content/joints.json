@@ -3200,7 +3200,7 @@
        "items": [
         {
          "n": "Where it happens",
-         "t": "At both the radiocarpal and midcarpal joints. Studies disagree on how much each one adds.",
+         "t": "At both the radiocarpal and midcarpal joints.",
          "src": ["grayWrist"],
          "card": "found:flexion"
         },
@@ -3469,7 +3469,7 @@
         },
         {
          "n": "See a GP",
-         "t": "If pain is getting worse, keeps coming back, or isn't better after two weeks, or if you have tingling or numbness with no injury.",
+         "t": "If pain is getting worse, keeps coming back, or isn't better after two weeks, or if your hand tingles. Call 111 if you've lost the feeling in part or all of your hand.",
          "src": ["nhsWpain"]
         }
        ]
@@ -3521,7 +3521,7 @@
         },
         {
          "n": "Wall press-ups",
-         "t": "10 to 20, lowering slowly. Once you have good control and no pain, lean on your hands on the floor.",
+         "t": "10 to 20, lowering slowly. Once you have good control and no pain, go on to hands and knees. Keep most of your weight on your knees at first, then lean forwards onto your hands a little at a time.",
          "src": ["wristStable"]
         }
        ]

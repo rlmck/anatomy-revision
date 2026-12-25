@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test } from "./helpers";
@@ -331,7 +330,6 @@ for (const theme of ["light", "dark"] as const)
       });
 
     test("Diagnose, from the hand to getting better", async ({ page }, info) => {
-      test.skip(!/OPEN = true/.test(readFileSync("src/pain.ts", "utf8")), "Diagnose isn't open yet");
       test.slow();
       const shot = (name: string) => look(page, name, info.project.name, theme);
       await open(page);

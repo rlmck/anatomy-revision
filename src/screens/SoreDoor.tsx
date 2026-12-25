@@ -1,10 +1,9 @@
 import type { App } from "../app";
 import { Next } from "../icons";
-import { OPEN } from "../pain";
 import { Plate } from "../Plate";
 
 /** The way into Diagnose. Small, because it's for the day something hurts. */
-export const SoreDoor = ({ app }: { app: App }) => OPEN && (
+export const SoreDoor = ({ app }: { app: App }) => (
   <a
     href="#/diagnose"
     class="sore-door"

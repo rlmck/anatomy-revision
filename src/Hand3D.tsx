@@ -192,7 +192,7 @@ export function Hand3D({ left, spot, point, focus, r, show, tendon, bend, glass,
   useEffect(() => {
     if (state !== "live") return;
     draw(1);
-    const packs = [["neuro:", "nerves"], ["cardio:", "vessels"]].filter(([k]) => show.some((id) => id.startsWith(k!))).map(([, p]) => p as "nerves" | "vessels");
+    const packs = ([[/^neuro:/, "nerves"], [/^cardio:|arter(y|ies)$|-arch$/, "vessels"]] as const).filter(([k]) => show.some((id) => k.test(id))).map(([, p]) => p);
     for (const p of packs) void viewer.current?.load(p).then(() => draw(1), () => {});
   }, [what, spot, state]);
   useEffect(() => {

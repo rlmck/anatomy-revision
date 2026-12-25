@@ -91,6 +91,9 @@ Keep this list true.
 - Finishing a joint is saved in `read` as `joint:…/end`, only to mark its link on the guide. It isn't counted on Progress.
 - "Cover the answers" on a joint's page must leave no answer anywhere in the page's code, including labels and descriptions for screen readers.
 - In a `pairs` set, list any other right-hand side that's also fairly true in `also`. Blitz borrows them to make false statements, so a missing one marks a right answer wrong.
+- Diagnose (`#/diagnose`, `src/screens/Diagnose.tsx`) asks where a hand hurts, then a few questions, and lists what it might be. Its causes, exercises and urgent advice are in `content/pain.json`, and every sentence names its pages in `src`. `at` is where a cause hurts and how typical that is, `needs` what it's unlikely without, and `seen` how soon to be seen (`hurt` if it began with a fall or a pull). It isn't in the course, so it stays apart from it.
+- Diagnose is a guide and must fail safe. `flagsOf` in `src/pain.ts` holds the answers that can't wait, whatever the cause. When one is given, nothing on screen may sound as if it can wait. After changing a cause, a question or `rank`, add the story to `tests/pain.test.ts`, and get a second read and a clinical read.
+- Diagnose starts on the right hand with no question about which, just a switch. It says so when nothing fits.
 - `content/mixups.json` has pairs of live cards that are easily confused. Each side needs two clues that are true of it and not of the other, and that don't repeat its name. Leave `t` out when a guide's `mix` already gives the difference. A second reader checks every clue.
 - If sources disagree or you aren't sure, leave the fact out and add it to `content/QUESTIONS.md`.
 - Don't weaken `scripts/check-content.mjs` to make it pass. Fix the card.

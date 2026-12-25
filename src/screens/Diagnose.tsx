@@ -6,7 +6,7 @@ import { type Bend, Hand3D } from "../Hand3D";
 import { useFocus, useKeys } from "../hooks";
 import { Alert, Back, Next } from "../icons";
 import { Mover } from "../Mover";
-import { type Answers, type Cause, causeById, type Exercise, exercises, faceOf, focusOf, honest, type Level, type Match, nameOf, painSources, PLACES, type Question, questionsFor, rank, showFor, underOf, urgent } from "../pain";
+import { type Answers, type Cause, causeById, type Exercise, exercises, faceOf, flagsOf, focusOf, honest, type Level, levelOf, type Match, nameOf, none, painSources, PLACES, type Question, questionsFor, rank, showFor, soon, underOf, urgent } from "../pain";
 import { scrollTop } from "../shell";
 import { list } from "../words";
 import { Sources } from "./Conditions";
@@ -126,19 +126,19 @@ function Ask({ q, spot, given, answer, bend, setBend }: { q: Question; spot: Spo
   );
 }
 
-const Urgent = ({ red }: { red: string[] }) => (
+const Urgent = ({ flags }: { flags: string[] }) => (
   <section class="urgent" role="alert">
     <h2>
       <Alert />
       Get this seen today
     </h2>
-    {red.map((id) => (
+    {flags.map((id) => (
       <p key={id}>{urgent[id]!.t}</p>
     ))}
   </section>
 );
 
-function Fit({ m, first, open }: { m: Match; first?: boolean; open: () => void }) {
+function Fit({ m, first, level, open }: { m: Match; first: boolean; level: Level; open: () => void }) {
   const { cause: c, why } = m;
   return (
     <li>
@@ -153,7 +153,7 @@ function Fit({ m, first, open }: { m: Match; first?: boolean; open: () => void }
         <b>{c.name}</b>
         <span>{c.sub}</span>
         {why.length > 0 && <em>Fits: {why.join(", ")}.</em>}
-        <i class={c.seen.level}>{SOON[c.seen.level]}</i>
+        <i class={level}>{SOON[level]}</i>
         <Next />
       </a>
     </li>
@@ -188,7 +188,7 @@ const Said = ({ all }: { all: { t: string }[] }) => (
   </ul>
 );
 
-function Told({ c, tab }: { c: Cause; tab: Tab }): ComponentChildren {
+function Told({ c, level, tab }: { c: Cause; level: Level; tab: Tab }): ComponentChildren {
   if (tab === "What it is")
     return (
       <>
@@ -198,7 +198,7 @@ function Told({ c, tab }: { c: Cause; tab: Tab }): ComponentChildren {
         <section class="flags">
           <h2>
             <Alert />
-            {SOON[c.seen.level]}
+            {SOON[level]}
           </h2>
           <p>{c.seen.t}</p>
         </section>
@@ -258,8 +258,9 @@ function Told({ c, tab }: { c: Cause; tab: Tab }): ComponentChildren {
   );
 }
 
-function CausePage({ app, c, back, tab, setTab }: { app: App; c: Cause; back: string; tab: Tab; setTab: (t: Tab) => void }) {
+function CausePage({ app, c, back, flagged, level, tab, setTab }: { app: App; c: Cause; back: string; flagged: boolean; level: Level; tab: Tab; setTab: (t: Tab) => void }) {
   const heading = useFocus<HTMLHeadingElement>(c.id);
+  const first = flagged ? "From what you said, get this seen today before trying any of this." : tab !== TABS[0] && (level === "now" || level === "days") ? "Get this one seen first. Nothing here replaces that." : "";
   const pick = (t: Tab) => {
     setTab(t);
     scrollTop();
@@ -294,7 +295,13 @@ function CausePage({ app, c, back, tab, setTab }: { app: App; c: Cause; back: st
         ))}
       </div>
       <div class="told-of" key={tab}>
-        <Told c={c} tab={tab} />
+        {first && (
+          <p class="see-first">
+            <Alert />
+            {first}
+          </p>
+        )}
+        <Told c={c} level={level} tab={tab} />
       </div>
     </>
   );
@@ -325,8 +332,12 @@ export function Diagnose({ app }: { app: App }) {
   const red = answers.red ?? [];
   const stopHere = !!q && red.length > 0 && !warned && q.id !== "red";
   const ended = !!spot && step >= all.length;
+  const flags = ended ? flagsOf(answers) : [];
   const phase = cause ? "cause" : step < 0 || !spot ? "where" : ended ? "fits" : "ask";
   const found = ended && spot ? rank(spot, answers) : null;
+  /** If something they said can't wait, no cause is allowed to sound as if it can. */
+  const levelFor = (c: Cause): Level => (flags.length ? "now" : levelOf(c, answers));
+  const top = found?.likely[0];
   const under = spot && underOf(spot);
 
   const choose = (s: Spot, point: P3 = pointOf(s) as P3) => {
@@ -364,7 +375,7 @@ export function Diagnose({ app }: { app: App }) {
   }, [cause]);
   useKeys(cause ? {} : { Escape: () => (step >= 0 ? goTo(step - 1) : app.go("guides")) });
 
-  const show = cause ? showFor(cause, spot) : found ? showFor(found.likely[0]!.cause, spot) : (under?.show ?? []);
+  const show = cause ? showFor(cause, spot) : top ? showFor(top.cause, spot) : (under?.show ?? []);
   return (
     <Page app={app} name={`diagnose at-${phase} ${cause ? "condition" : ""} ${deeper ? "deeper" : ""}`} deck="msk">
       <main>
@@ -372,7 +383,7 @@ export function Diagnose({ app }: { app: App }) {
           {deeper && !wide.matches ? null : no3d ? (
             phase === "where" && <p class="sorry">The 3D hand couldn't be opened here, so choose the place from the lists.</p>
           ) : (
-            <Hand3D left={left} spot={spot} point={at?.point ?? null} focus={cause ? focusOf(cause, spot) : null} r={cause ? 0.078 : undefined} show={show} tendon={cause?.tendon ?? found?.likely[0]?.cause.tendon} bend={bend} glass={!!spot || !!cause} inPage={phase === "fits" || phase === "cause"} awake={!deeper} onPick={choose} onFail={() => setNo3d(true)} />
+            <Hand3D left={left} spot={spot} point={at?.point ?? null} focus={cause ? focusOf(cause, spot) : null} r={cause ? 0.078 : undefined} show={show} tendon={cause?.tendon ?? top?.cause.tendon} bend={bend} glass={!!spot || !!cause} inPage={phase === "fits" || phase === "cause"} awake={!deeper} onPick={choose} onFail={() => setNo3d(true)} />
           )}
           {!no3d && phase === "where" && <Side left={left} set={setLeft} />}
         </div>
@@ -404,7 +415,7 @@ export function Diagnose({ app }: { app: App }) {
               <h1 ref={heading} tabIndex={-1} class="sr">
                 Get this seen today
               </h1>
-              <Urgent red={red} />
+              <Urgent flags={red} />
               <button type="button" class="btn quiet" onClick={() => setWarned(true)}>
                 Carry on with the questions
               </button>
@@ -434,14 +445,15 @@ export function Diagnose({ app }: { app: App }) {
           )}
           {phase === "fits" && found && spot && (
             <div class="fits">
-              {red.length > 0 && <Urgent red={red} />}
+              {flags.length > 0 && <Urgent flags={flags} />}
               <p class="up-line">{spotName(spot)}</p>
               <h1 ref={heading} tabIndex={-1}>
                 What it might be
               </h1>
+              {top ? <p class="hint">A guide, not a diagnosis.</p> : <p class="no-fit">{none.t}</p>}
               <ol class="likely">
                 {found.likely.map((m, i) => (
-                  <Fit key={m.cause.id} m={m} first={!i} open={() => app.go("diagnose", { args: [m.cause.id] })} />
+                  <Fit key={m.cause.id} m={m} first={!i} level={levelFor(m.cause)} open={() => app.go("diagnose", { args: [m.cause.id] })} />
                 ))}
               </ol>
               {found.also.length > 0 && (
@@ -456,6 +468,7 @@ export function Diagnose({ app }: { app: App }) {
                   </div>
                 </>
               )}
+              {top && <p class="when-to-go">{soon.t}</p>}
               <p class="aside-note">{honest.t}</p>
               <div class="pair">
                 <button type="button" class="btn quiet" onClick={() => goTo(0)}>
@@ -467,7 +480,7 @@ export function Diagnose({ app }: { app: App }) {
               </div>
             </div>
           )}
-          {cause && <CausePage key={cause.id} app={app} c={cause} tab={tab} setTab={setTab} back={ended ? "What it might be" : "Diagnose"} />}
+          {cause && <CausePage key={cause.id} app={app} c={cause} flagged={flags.length > 0} level={levelFor(cause)} tab={tab} setTab={setTab} back={ended ? "What it might be" : "Diagnose"} />}
         </div>
       </main>
     </Page>

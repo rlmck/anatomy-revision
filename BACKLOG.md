@@ -29,6 +29,8 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 - **Three cards on the spinal cord's tracts have no picture**, because the 3D model has no tracts. They show words.
 - **The 3D model has only one palmar interosseous muscle**, the little finger's. The card says so.
 - **In the hand, the model lacks** the volar plates of the knuckles, all but one palmar interosseous, and the small nerve to the thumb's muscles. The hand's page says what isn't shown.
+- **Diagnose's order is a judgement, not a measured chance.** It was tuned to how the sources describe each cause and to about 150 made-up stories, and has never been tried on real sore hands. Its UK web pages were read through a tool that sometimes paraphrases. A clinician should try it.
+- **Diagnose has no cause for** a stress injury in a child's thumb, complex regional pain, tumours, or a lump under the nail. It says to see a GP when nothing fits.
 - **Popliteus, the lumbricals and the interossei** have no Origin or Insertion view in 3D. Popliteus would gain one the next time the body file is packed.
 - **The two muscles that bend the fingers don't show where they attach** in the 3D view. Their cards say it in words.
 - **Under the foot (`a7`), the pale strip near the toes** counts as a ligament there, so tapping it for the plantar fascia is marked wrong. The case that uses it says "near the heel".

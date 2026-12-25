@@ -30,17 +30,19 @@ export interface Exercise extends Fact {
 export type Level = "now" | "days" | "gp" | "self";
 export interface Seen extends Fact {
   level: Level;
+  /** How soon if it began with a fall or a sudden pull, where that's sooner. */
+  hurt?: Level;
 }
 export interface Cause {
   id: string;
   name: string;
   sub: string;
-  /** Where it hurts, as a part and a face of it, and how typical that is. */
+  /** Where it hurts, as a part and a face of it, and how typical that is. "*" is anywhere, for things that aren't about one place. */
   at: Record<string, number>;
   fits: Partial<Record<Question["id"], string[]>>;
   /** Answers that count for more. */
   strong: string[];
-  /** It's unlikely without one of these. */
+  /** It's unlikely without one of these. "a+b" is both together. */
   needs?: string[];
   /** It isn't offered with any of these. */
   not?: string[];
@@ -61,15 +63,15 @@ export interface Cause {
 const data = json as unknown as {
   sources: Record<string, { n: string; u: string }>;
   honest: Fact;
+  soon: Fact;
+  none: Fact;
   urgent: Record<string, Seen>;
   under: Record<string, { n: string[]; show: string[]; src: string[] }>;
   questions: Question[];
   exercises: Record<string, Exercise>;
   causes: Cause[];
 };
-export const { causes, exercises, questions, urgent, honest } = data;
-/** Diagnose waits until its advice has been read a second time. Until then nothing leads to it. */
-export const OPEN = false as boolean;
+export const { causes, exercises, questions, urgent, honest, soon, none } = data;
 export const painSources = data.sources;
 export const causeById = new Map(causes.map((c) => [c.id, c]));
 
@@ -78,12 +80,14 @@ export type Answers = Partial<Record<Question["id"], string[]>>;
 export const regionOf = ({ part }: Spot): Region =>
   part.startsWith("t-") ? "thumb" : part.startsWith("palm") ? "palm" : part === "hand" ? "back" : part.startsWith("wrist") || part === "forearm" ? "wrist" : "finger";
 /** How typical it is for a cause to hurt here. A spot on the right part but another side of it counts for less. */
-const placeOf = ({ at }: Cause, { part, face }: Spot) => at[`${part}/${face}`] ?? at[`${part}/*`] ?? 0.4 * Math.max(0, ...Object.entries(at).filter(([k]) => k.split("/")[0] === part).map(([, w]) => w));
+const placeOf = ({ at }: Cause, { part, face }: Spot) => at[`${part}/${face}`] ?? at[`${part}/*`] ?? Math.max(at["*"] ?? 0, 0.4 * Math.max(0, ...Object.entries(at).filter(([k]) => k.split("/")[0] === part).map(([, w]) => w)));
+/** Asked wherever they fit, because of what they mean together (`flagsOf`), even if no cause here needs them. */
+const ALWAYS = ["young", "pop", "whole", "stretch", "notip", "numb-m", "numb-u"];
 /** Only the questions, and the answers to them, that can tell apart the causes of pain in this place. */
 export const questionsFor = (s: Spot): Question[] => {
   const r = regionOf(s);
   const near = causes.filter((c) => placeOf(c, s) > 0);
-  const useful = new Set(near.flatMap((c) => [...Object.values(c.fits).flat(), ...c.strong, ...(c.needs ?? []), ...(c.not ?? [])]));
+  const useful = new Set([...ALWAYS, ...near.flatMap((c) => [...(c.at["*"] ? [] : Object.values(c.fits).flat()), ...c.strong, ...(c.needs ?? []).flatMap((x) => x.split("+")), ...(c.not ?? [])])]);
   return questions
     .filter((q) => !q.for || q.for.includes(r))
     .map((q) => ({ ...q, options: q.options.filter((o) => (!o.for || o.for.includes(r)) && (q.id === "red" || q.id === "start" || q.id === "angle" || useful.has(o.id))) }))
@@ -98,7 +102,7 @@ const PARTS: Record<string, string> = {
   "wrist-thumb": "Wrist, thumb side", "wrist-mid": "Middle of the wrist", "wrist-little": "Wrist, little finger side", forearm: "Just above the wrist",
 };
 export const nameOf = ({ digit, part }: Spot) => PARTS[part]!.replace("#", DIGITS[digit] || "fingers");
-export const faceOf = ({ part, face }: Spot) => (part.startsWith("palm") || part === "hand" ? "" : face === "palm" ? "palm side" : face === "back" ? "back" : "side");
+export const faceOf = ({ part, face }: Spot) => (part.startsWith("palm") || part === "hand" ? "" : face === "palm" ? "palm side" : face === "back" ? "back" : part.startsWith("wrist") ? "edge" : "side");
 /** Everywhere that can be tapped, as lists to choose from. */
 const FACES = ["palm", "back", "side"] as const;
 const one = (digit: number, parts: string[], faces: readonly Spot["face"][]): Spot[] => parts.flatMap((part) => faces.map((face) => ({ digit, part, face })));
@@ -110,10 +114,9 @@ export const PLACES: { name: string; spots: Spot[] }[] = [
   { name: "Wrist", spots: [...one(0, ["wrist-thumb"], FACES), ...one(0, ["wrist-mid"], ["palm", "back"]), ...one(0, ["wrist-little"], FACES), ...one(0, ["forearm"], ["palm", "back"])] },
 ];
 const withDigit = (ids: readonly string[], digit: number) => ids.map((id) => id.replace("#", String(digit || 4)));
-export const showFor = (c: Cause, s: Spot | null) => withDigit(c.show, s?.digit ?? 4);
 /** Where to look for a cause: the spot that was tapped if it can hurt there, or else the place it hurts most. */
 export function focusOf(c: Cause, s: Spot | null): Spot {
-  const [part, face] = Object.entries(c.at).sort(([a, x], [b, y]) => Number(b.startsWith(`${s?.part}/`)) - Number(a.startsWith(`${s?.part}/`)) || y - x)[0]![0].split("/") as [string, string];
+  const [part, face] = Object.entries(c.at).filter(([k]) => k !== "*").sort(([a, x], [b, y]) => Number(b.startsWith(`${s?.part}/`)) - Number(a.startsWith(`${s?.part}/`)) || y - x)[0]![0].split("/") as [string, string];
   const digit = part.startsWith("t-") || part === "palm-thumb" ? 1 : /wrist|forearm/.test(part) ? 0 : part === "palm-little" ? 5 : s?.digit && s.digit > 1 ? s.digit : (c.digits?.at(-1) ?? 4);
   return { digit, part, face: face === "back" || (face === "*" && part === "hand") ? "back" : "palm" };
 }
@@ -122,7 +125,29 @@ export const underOf = (s: Spot) => {
   return u && { names: u.n, show: withDigit(u.show, s.digit), src: u.src };
 };
 
-/** How well each answer has to fit before a cause is worth mentioning, and how many to show first. */
+/**
+ * What can't wait: the answers to the first question, and any others that are worrying side by side. Each is a key of
+ * `urgent`. They're kept apart from the causes, because they matter whatever the cause turns out to be.
+ */
+export function flagsOf(answers: Answers): string[] {
+  const all = new Set(Object.values(answers).flat());
+  const any = (...ids: string[]) => ids.some((id) => all.has(id));
+  const hurt = any("fall", "pull");
+  return [
+    ...(answers.red ?? []),
+    // A knock or arthritis can swell a whole finger too, so then it takes a sign that points to infection.
+    ...(any("whole") && (any("stretch", "hot", "cut") || (!hurt && (any("rest") || !any("both")))) ? ["sheath"] : []),
+    ...(hurt && any("numb-m", "numb-u") ? ["nerve"] : []),
+    ...(hurt && any("notip") ? ["tendon"] : []),
+    ...(any("fall") && any("young") && any("swell", "bruise", "weight") ? ["growing"] : []),
+    ...(any("neck") && any("weak", "numb-m", "numb-u") ? ["neck"] : []),
+  ];
+}
+
+/** Some, such as an infection, could be in whatever is under the spot, so that lights up instead. */
+export const showFor = (c: Cause, s: Spot | null) => (c.show.length || !s ? withDigit(c.show, s?.digit ?? 4) : (underOf(s)?.show ?? []));
+
+/** How well it has to fit before a cause is worth mentioning, and how many to show first. */
 const LEAST = 4;
 const FIRST = 4;
 export interface Match {
@@ -131,20 +156,18 @@ export interface Match {
   /** What was said that fits it. */
   why: string[];
 }
+export const levelOf = ({ seen }: Cause, { start }: Answers): Level => (seen.hurt && (start?.includes("fall") || start?.includes("pull")) ? seen.hurt : seen.level);
 /**
  * Puts causes in order. Where it hurts counts most, then the things that point to one cause and not another. It's a
  * rough sum made to agree with how the sources describe each one, not a measured chance, so no number is ever shown.
+ * `likely` is empty when nothing fits, which is better said than guessed at.
  */
 export function rank(spot: Spot, answers: Answers): { likely: Match[]; also: Match[] } {
-  const said = new Set((["red", "signs"] as const).flatMap((q) => answers[q] ?? []));
   const all = new Set(Object.values(answers).flat());
-  // "A sudden pull" is an answer to how it started, and nothing else is.
   const shorts = new Map(questions.flatMap((q) => q.options.map((o) => [o.id, o.s] as const)));
   const list = causes.flatMap((cause): Match[] => {
     const { fits, strong, needs, not, digits } = cause;
     let place = placeOf(cause, spot);
-    const told = strong.filter((x) => all.has(x));
-    if (!place && told.length && needs) place = 0.5;
     if (!place || not?.some((x) => all.has(x))) return [];
     if (digits && spot.digit && !digits.includes(spot.digit)) place *= 0.5;
     const why: string[] = [];
@@ -171,19 +194,20 @@ export function rank(spot: Spot, answers: Answers): { likely: Match[]; also: Mat
       if (fits.grip.includes(grip)) [score] = [score + 1.5, why.push(grip)];
       else score -= 0.5;
     }
-    for (const x of said)
+    for (const x of [...(answers.red ?? []), ...(answers.signs ?? [])])
       if (fits.signs?.includes(x)) {
         why.push(x);
         score += 1.5;
       }
-    score += told.length * 2;
-    const answered = answers.start !== undefined || answers.signs !== undefined || answers.red !== undefined;
-    if (needs && answered && !needs.some((x) => all.has(x))) score *= 0.3;
-    return [{ cause, score, why: [...new Set(why)].map((x) => shorts.get(x)!) }];
+    // Something that can't wait counts for most of all.
+    for (const x of strong) if (all.has(x)) score += answers.red?.includes(x) ? 6 : 2;
+    if (needs && !needs.some((x) => x.split("+").every((y) => all.has(y)))) score *= 0.3;
+    return [{ cause, score, why: [...new Set(why)].map((x) => shorts.get(x)).filter((x) => x !== undefined) }];
   });
   list.sort((a, b) => b.score - a.score);
   const top = list[0]?.score ?? 0;
-  const fit = list.filter((m) => m.score >= Math.max(LEAST, top * 0.45));
-  const likely = (fit.length ? fit : list.slice(0, 1)).slice(0, FIRST);
+  const likely = list.filter((m) => m.score >= Math.max(LEAST, top * 0.45)).slice(0, FIRST);
+  // What settles by itself never sits above something that needs seeing.
+  if (likely.some((m) => /now|days/.test(levelOf(m.cause, answers)))) likely.sort((a, b) => Number(a.cause.seen.level === "self") - Number(b.cause.seen.level === "self"));
   return { likely, also: list.filter((m) => !likely.includes(m) && m.score > 1.5).slice(0, 5) };
 }

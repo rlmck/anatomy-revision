@@ -12,7 +12,7 @@ const box = (page: Page) =>
     return { down: app.scrollHeight - app.clientHeight, across: app.scrollWidth - app.clientWidth, page: [doc.scrollHeight - innerHeight, doc.scrollWidth - innerWidth], nav: document.querySelector("nav")?.getBoundingClientRect().y ?? null };
   });
 
-const ROUTES = ["", "practice", "practice/msk", "practice/all", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "joint/joint:knee", "joint/joint:knee/6", "joint/joint:shoulder/9", "joint/joint:shoulder/10", "joint/joint:wrist/2", "joint/joint:hand/5", "games", "progress", "about"];
+const ROUTES = ["", "practice", "practice/msk", "practice/all", "viva", "atlas", "guides", "guide/shoulder", "guide/reflex", "guide/fascia", "cases", "conditions", "condition/cond:acl-tear", "joint/joint:knee", "joint/joint:knee/6", "joint/joint:shoulder/9", "joint/joint:shoulder/10", "joint/joint:wrist/2", "joint/joint:hand/5", "diagnose", "diagnose/pulley", "games", "progress", "about"];
 /** With this much of the screen left once Android has drawn its own bars, these have to fit. */
 const FIT = ["", "practice", "practice/msk", "practice/all", "viva", "atlas"];
 

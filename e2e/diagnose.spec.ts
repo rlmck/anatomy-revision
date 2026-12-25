@@ -5,9 +5,6 @@ import { BODY_WAIT, open, tap, test } from "./helpers";
 interface Cause { id: string; name: string; sub: string; what: { t: string }; gives: { t: string }[]; tests: { n: string; t: string }[]; now: { t: string }[]; rehab: { h: string; t: string }[]; time: { t: string }; climb?: { t: string }; seen: { t: string } }
 const { causes } = JSON.parse(readFileSync("content/pain.json", "utf8")) as { causes: Cause[] };
 
-const OPEN = /OPEN = true/.test(readFileSync("src/pain.ts", "utf8"));
-test.skip(!OPEN, "Diagnose isn't open yet");
-
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 /** Picks a place from the lists, as someone who can't tap the hand would. */
 async function pick(page: Page, part: string, where: string) {
@@ -73,7 +70,7 @@ test("an answer that can't wait stops everything", async ({ page, hasTouch }) =>
   await page.goto("./#/diagnose");
   await pick(page, "Middle finger", "Middle joint of the middle finger, palm side");
   await tap(page.getByRole("button", { name: "This is the spot" }), hasTouch);
-  await tap(page.getByRole("button", { name: /numb, cold/ }), hasTouch);
+  await tap(page.getByRole("button", { name: /cold, white/ }), hasTouch);
   await tap(page.getByRole("button", { name: "Next" }), hasTouch);
   await expect(page.getByRole("alert")).toContainText("Get this seen today");
   await expect(page.getByRole("alert")).toContainText("A&E");

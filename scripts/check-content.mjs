@@ -360,12 +360,15 @@ const lights = (where, ids) => {
     if (!names.every((n) => handParts.includes(`"${n}`) || inBody.includes(`"${n}"`))) fail("part of the hand to light up doesn't exist", `${where}: ${id}`);
   }
 };
-claims("honest", pain.honest);
+for (const k of ["honest", "soon", "none"]) claims(k, pain[k]);
 const replies = new Map(pain.questions.map((q) => [q.id, new Set(q.options.map((o) => o.id))]));
 const allReplies = pain.questions.flatMap((q) => q.options.map((o) => o.id));
 if (new Set(allReplies).size !== allReplies.length) fail("pain answers share an id", allReplies.filter((x, n) => allReplies.indexOf(x) !== n).join(", "));
 for (const o of pain.questions.flatMap((q) => q.options)) if (!o.t?.trim() || !o.s?.trim()) fail("pain answer needs its words", o.id);
-for (const id of replies.get("red")) claims(`urgent, ${id}`, pain.urgent[id]);
+for (const id of new Set([...replies.get("red"), ...Object.keys(pain.urgent)])) {
+  claims(`urgent, ${id}`, pain.urgent[id]);
+  if (pain.urgent[id]?.level !== "now") fail("urgent advice must say today", id);
+}
 for (const [spot, u] of Object.entries(pain.under)) {
   cites(`under ${spot}`, u);
   lights(`under ${spot}`, u.show);
@@ -380,14 +383,14 @@ const causeIds = pain.causes.map((c) => c.id);
 if (new Set(causeIds).size !== causeIds.length) fail("causes share an id", "pain.json");
 for (const c of pain.causes) {
   if (!/^[a-z-]+$/.test(c.id) || !c.name?.trim() || !c.sub?.trim()) fail("cause needs an id, a name and a line about it", c.id);
-  if (!["now", "days", "gp", "self"].includes(c.seen?.level)) fail("cause doesn't say how soon to be seen", c.id);
+  if (![c.seen?.level, c.seen?.hurt ?? "now"].every((x) => ["now", "days", "gp", "self"].includes(x))) fail("cause doesn't say how soon to be seen", c.id);
   for (const [k, xs] of Object.entries({ what: [c.what], gives: c.gives, tests: c.tests, now: c.now, rehab: c.rehab, time: [c.time], climb: c.climb ? [c.climb] : [], seen: [c.seen] })) {
     if (!xs.length && k !== "climb") fail("cause leaves something out", `${c.id}: ${k}`);
     for (const x of xs) claims(`${c.id}, ${k}`, x);
   }
-  for (const [spot, w] of Object.entries(c.at)) if (!(w > 0) || !(pain.under[spot] || Object.keys(pain.under).some((k) => k.split("/")[0] === spot.split("/")[0]))) fail("cause hurts somewhere that doesn't exist", `${c.id}: ${spot}`);
+  for (const [spot, w] of Object.entries(c.at)) if (!(w > 0) || !(spot === "*" || pain.under[spot] || Object.keys(pain.under).some((k) => k.split("/")[0] === spot.split("/")[0]))) fail("cause hurts somewhere that doesn't exist", `${c.id}: ${spot}`);
   for (const [q, xs] of Object.entries(c.fits)) for (const x of xs) if (!replies.get(q)?.has(x) && x !== "any" && !(q === "signs" && replies.get("red").has(x))) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
-  for (const x of [...c.strong, ...(c.needs ?? []), ...(c.not ?? [])]) if (!allReplies.includes(x)) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
+  for (const x of [...c.strong, ...(c.needs ?? []).flatMap((x) => x.split("+")), ...(c.not ?? [])]) if (!allReplies.includes(x)) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
   for (const t of c.tests) if (t.move) hasMove(c.id, t.move);
   for (const r of c.rehab) for (const id of r.ex) if (!pain.exercises[id]) fail("exercise doesn't exist", `${c.id}: ${id}`);
   lights(c.id, c.show);

@@ -39,6 +39,10 @@ export interface Chapter {
 export interface JointText {
   id: string;
   name: string;
+  /** For the top of its page, where "Knee joint" and the like wouldn't do. */
+  title?: string;
+  /** What its link says is inside, where a topic has more than one. */
+  about?: string;
   topic: string;
   place: string;
   pic: string;
@@ -50,3 +54,4 @@ const data = json as unknown as { sources: Record<string, { n: string; u: string
 export const joints = data.list;
 export const jointSources = data.sources;
 export const jointById = new Map(joints.map((j) => [j.id, j]));
+export const titleOf = (j: JointText) => j.title ?? `${j.name} joint`;

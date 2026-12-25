@@ -176,6 +176,15 @@ The atlas gives each joint's type. It says nothing for these three, because the 
 - **Sacroiliac joint:** synovial, or part synovial and part fibrous.
 - **Calcaneocuboid joint:** a saddle joint, or condyloid.
 
+## Wrist and hand
+
+- **How far the wrist moves.** Books differ. The app gives 70° of flexion, 60° of extension, 30° of ulnar and 20° of radial deviation, from an Australian Government table, and says to use the course's figures.
+- **How much each row of the wrist moves.** Gray's says the radiocarpal joint extends more than it flexes. Later studies disagree with it and with each other, so the app only says both take part.
+- **Whether the pisiform's joint is closed off.** Gray's gives it a lining of its own. One study found it open to the wrist joint in 18 of 22 wrists, so it's left out.
+- **What the wrist's collateral ligaments limit.** Most teaching says the radial one limits ulnar deviation, and the ulnar one the reverse. No open source found says which, so the app says they limit tilting to the side.
+- **How pulley injuries are graded.** The usual list has four grades by how many bands are torn. A newer one splits the worst. The app describes the tears instead.
+- **How soon to move a torn pulley.** One review keeps it still for 10 to 14 days first. One clinic's plan starts careful movement in a ring straight away.
+
 ## Conditions
 
 - **How fast to refer.** Most of the sources are American. "A&E", "999", "the same day" and "refer urgently" are a clinical reader's judgement of UK practice, so check them with a lecturer first.

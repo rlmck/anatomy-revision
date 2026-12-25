@@ -74,11 +74,13 @@ const isMuscle = (s: Structure) => s.kind === "muscle" || s.kind === "tendon";
 const CAPSULE = /capsule/;
 const THORAX = /ribs|sternum|costal|thoracic-vert/;
 
+/** The bones of the forearm and hand, by where they are: the hip and thigh are behind them from the side. */
+const FOREARM = (s: Structure) => !!s.at.body && s.at.body[0] < -0.18 && s.at.body[1] < 1.15 && s.at.body[1] > 0.6;
 /** Only the bones, and any muscles that bend along with them. */
 export const skeleton =
-  ({ whole = [] }: { whole?: readonly string[] }) =>
+  ({ whole = [], hand = [], alone }: { whole?: readonly string[]; hand?: readonly string[]; alone?: boolean }) =>
   (s: Structure, role: Role, pack: Pack): Look =>
-    !role && pack === "body" && (s.kind === "bone" || (s.kind === "cartilage" && !/articular-disc/.test(s.id)) || /intervertebral-disc|interpubic|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
+    pack === "hand" ? (hand.some((id) => s.id.startsWith(id)) ? PLAIN : HIDDEN) : alone && !FOREARM(s) ? HIDDEN : !role && pack === "body" && (s.kind === "bone" || (s.kind === "cartilage" && !/articular-disc/.test(s.id)) || /intervertebral-disc|interpubic|menisc/.test(s.id) || whole.includes(s.id)) ? PLAIN : HIDDEN;
 
 export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look {
   const { place, layer, on, parts, mode } = show;

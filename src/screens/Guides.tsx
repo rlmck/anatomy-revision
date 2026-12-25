@@ -16,6 +16,7 @@ import { CardSheet, Level } from "./CardSheet";
 import { ConditionLinks } from "./Conditions";
 import { JointLink } from "./Joint";
 import { Page } from "./Root";
+import { SoreDoor } from "./SoreDoor";
 import { lower } from "../words";
 
 const inTopic = (id: string) => cards.filter((c) => c.topic === id);
@@ -48,6 +49,7 @@ export function Guides({ app }: { app: App }) {
           Guides
         </h1>
         <p class="lede">One page for each topic: the big picture, the parts, and how they work together.</p>
+        <SoreDoor app={app} />
         {Object.entries(decks).map(([deck, name]) => (
           <section key={deck} data-deck={deck}>
             <h2>{name}</h2>
@@ -185,6 +187,7 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
           )}
         </section>
         <JointLink app={app} topic={topic.id} />
+        {topic.id === "arm" && <SoreDoor app={app} />}
         {g.figure && (
           <section class="figure">
             <Figure name={g.figure} />

@@ -1,6 +1,6 @@
 # Licence for the artwork
 
-The files in `public/atlas/` and `public/plates/`, and the data taken from the model in `src/atlas/structures.json` and `src/plates.json`, are shared under the
+The files in `public/atlas/` and `public/plates/`, and the data taken from the model in `src/atlas/structures.json`, `src/atlas/hand.json` and `src/plates.json`, are shared under the
 [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
 
 They are adapted from:

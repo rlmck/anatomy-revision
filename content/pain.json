@@ -1,0 +1,1076 @@
+{
+"sources": {
+"lacer": {"n":"StatPearls: flexor tendon lacerations","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21821/"},
+"fdp": {"n":"StatPearls: flexor digitorum profundus","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21818/"},
+"extLac": {"n":"StatPearls: extensor tendon lacerations","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22541/"},
+"teno": {"n":"StatPearls: tenosynovitis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29953/"},
+"trigger": {"n":"StatPearls: trigger finger","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30607/"},
+"jersey": {"n":"StatPearls: jersey finger","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36511/"},
+"mallet": {"n":"StatPearls: mallet finger","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24690/"},
+"bouton": {"n":"StatPearls: boutonniere deformity","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18472/"},
+"disloc": {"n":"StatPearls: finger dislocation","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21774/"},
+"phalanx": {"n":"StatPearls: phalanx fractures of the hand","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22553/"},
+"sheathInf": {"n":"StatPearls: infectious flexor tenosynovitis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-141378/"},
+"handInf": {"n":"StatPearls: hand infection","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22520/"},
+"mcp": {"n":"StatPearls: knuckle joints","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25043/"},
+"boxer": {"n":"StatPearls: boxer's fracture","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25042/"},
+"ucl": {"n":"StatPearls: ulnar collateral ligament injury of the thumb","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30737/"},
+"dq": {"n":"StatPearls: De Quervain tenosynovitis","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20270/"},
+"dupuy": {"n":"StatPearls: Dupuytren contracture","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20763/"},
+"guyon": {"n":"StatPearls: Guyon canal syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22468/"},
+"cts": {"n":"StatPearls: carpal tunnel syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18982/"},
+"scaphoid": {"n":"StatPearls: scaphoid fracture","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31423/"},
+"sl": {"n":"StatPearls: carpal ligament instability","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18981/"},
+"sprain": {"n":"StatPearls: wrist sprain","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31420/"},
+"tfcc": {"n":"StatPearls: triangular fibrocartilage complex injuries","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30578/"},
+"ganglion": {"n":"StatPearls: ganglion cyst","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22050/"},
+"inter": {"n":"StatPearls: intersection syndrome","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23646/"},
+"kien": {"n":"StatPearls: Kienböck disease","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23892/"},
+"lumb": {"n":"StatPearls: lumbricals of the hand","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24484/"},
+"ecuPath": {"n":"Br J Sports Med 2013, extensor carpi ulnaris in sport","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3812850/"},
+"ecuSub": {"n":"Hand Clinics 2021, extensor carpi ulnaris subluxation","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10167632/"},
+"tenoClimb": {"n":"Flexor tenosynovitis in 65 climbers, 2022","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9220062/"},
+"capsClimb": {"n":"Finger capsulitis in 50 climbers, 2024","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11788292/"},
+"grips": {"n":"Finger joint angles in climbing grips, 2024","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11048272/"},
+"schweizer": {"n":"Swiss Medical Weekly 2012, sport climbing from a medical point of view","u":"https://www.smw.ch/index.php/smw/article/download/1599/2082/5520"},
+"pulleyRev": {"n":"Seminars in Musculoskeletal Radiology 2022, pulley injuries in climbers","u":"https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0042-1749420"},
+"pulleyFau": {"n":"Finger flexor pulley injuries in rock climbers, review","u":"https://cris.fau.de/publications/259581666"},
+"bamberg": {"n":"Bamberg hospital: rehab for a pulley injury without surgery, 2026","u":"https://www.sozialstiftung-bamberg.de/fileadmin/default/Klinikum/kliniken-und-experten/orthopaedie/Nachbehandlungschema_Ringband_konservativ_englisch.pdf"},
+"lumbClimb": {"n":"Lumbrical muscle tears in 60 patients, 2018","u":"https://cris.fau.de/publications/212468271"},
+"hamate": {"n":"Hamate injuries in 12 climbers, 2016","u":"https://cris.fau.de/publications/119804344"},
+"wristClimb": {"n":"Wrist injuries in 69 climbers","u":"https://cris.fau.de/publications/312968492"},
+"bmc": {"n":"British Mountaineering Council: growth plate injuries, 2024","u":"https://www.thebmc.co.uk/media/files/240221_Growth%20Plate%20Injuries%20Info%20sheet_v1_0.pdf"},
+"bjsm": {"n":"BJSM blog 2023: finger pain in an adolescent climber","u":"https://blogs.bmj.com/bjsm/2023/09/08/when-to-be-concerned-about-finger-pain-in-an-adolescent-climber/"},
+"nhsFinger": {"n":"NHS: broken finger or thumb","u":"https://www.nhs.uk/conditions/broken-finger/"},
+"nhsFpain": {"n":"NHS: finger pain","u":"https://www.nhs.uk/symptoms/hand-pain/finger-pain/"},
+"nhsPalm": {"n":"NHS: pain in the palm of the hand","u":"https://www.nhs.uk/symptoms/hand-pain/pain-in-the-palm-of-the-hand/"},
+"nhsWpain": {"n":"NHS: wrist pain","u":"https://www.nhs.uk/symptoms/hand-pain/wrist-pain/"},
+"nhsWrist": {"n":"NHS: broken arm or wrist","u":"https://www.nhs.uk/conditions/broken-arm-or-wrist/"},
+"nhsTrigger": {"n":"NHS: trigger finger","u":"https://www.nhs.uk/conditions/trigger-finger/"},
+"nhsCts": {"n":"NHS: carpal tunnel syndrome","u":"https://www.nhs.uk/conditions/Carpal-tunnel-syndrome/"},
+"glides": {"n":"Liverpool hospitals: tendon gliding","u":"https://uhliverpool.nhs.uk/patients-and-visitors/patient-leaflets/tendon-gliding-pif-446pdf"},
+"volar": {"n":"Frimley Health: volar plate injury","u":"https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/volar-plate-injury-4-weeks-exercises"},
+"malletCuh": {"n":"Cambridge hospitals: mallet finger programme","u":"https://www.cuh.nhs.uk/patient-information/mallet-finger-injury-treatment-programme/"},
+"slipCuh": {"n":"Cambridge hospitals: central slip rehabilitation","u":"https://www.cuh.nhs.uk/patient-information/rehabilitation-following-a-central-slip-tendon-injury-to-the-finger/"},
+"uclRuh": {"n":"Bath hospital: thumb ligament injury","u":"https://www.ruh.nhs.uk/patients/patient_information/HTH036_Thumb_Ligament_Injury.pdf"},
+"dqBerk": {"n":"Berkshire Healthcare: De Quervain's","u":"https://www.berkshirehealthcare.nhs.uk/media/r21i3hln/dequervains-physio-leaflet-2024-update.pdf"},
+"thumbOa": {"n":"St George's: thumb base osteoarthritis","u":"https://www.stgeorges.nhs.uk/wp-content/uploads/2025/06/HAN_OAT.pdf"},
+"thumbEx": {"n":"Royal Devon: exercises for thumb base arthritis","u":"https://www.royaldevon.nhs.uk/media/kpnfu2mc/exercises-for-base-of-thumb-arthritis-rd-25-847-001.pdf"},
+"scaphHey": {"n":"Hull hospitals: suspected scaphoid fracture","u":"https://www.hey.nhs.uk/patient-leaflet/suspected-scaphoid-fracture-advice-regarding-healing-and-recovery/"},
+"wristFree": {"n":"Royal Free: wrist soft tissue injuries","u":"https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/wrist-soft-tissue-injuries"},
+"wristIso": {"n":"Cambridge hospitals: isometric wrist exercises","u":"https://www.cuh.nhs.uk/patient-information/hand-therapy-isometric-wrist-exercises/"},
+"wristStrong": {"n":"Royal Berkshire: wrist strengthening","u":"https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf"},
+"wristStable": {"n":"Bath hospital: wrist stability","u":"https://ruh.nhs.uk/patients/patient_information/HTH018b_Wrist_stability.pdf"},
+"worcs": {"n":"Worcestershire hospitals: rehab for the joint between radius and ulna","u":"https://apps.worcsacute.nhs.uk/KeyDocumentPortal/Home/DownloadFile/4277"},
+"nailPly": {"n":"Plymouth hospitals: nail fold infection","u":"https://www.plymouthhospitals.nhs.uk/display-pil/pil-paronychia-nail-fold-infection-6054/"}
+},
+"honest": {"t":"This puts common causes in order using what you said. It can't feel your hand, some of them look alike, and two can happen at once. If you aren't sure, get it seen.","src":["nhsFpain","nhsWpain"]},
+"urgent": {"odd":{"level":"now","t":"Go to A&E if a finger or the wrist looks out of place, and don't try to straighten it.","src":["nhsFinger","nhsWrist"]},"cold":{"level":"now","t":"Go to A&E now if part of the hand is numb, cold, blue or white after an injury. If numbness comes and goes with no injury, see a GP.","src":["nhsFinger","nhsWrist"]},"hot":{"level":"now","t":"Call 111 or go to A&E today. A hot, red, swollen hand can be an infection that spreads fast.","src":["nhsFpain","sheathInf"]},"cut":{"level":"now","t":"Go to A&E if you can see bone, or for a bite or a deep cut. A tendon can be cut and still seem to work.","src":["nhsFinger","handInf","extLac"]}},
+"under": {
+"tip/palm": {"n":["the pad of the fingertip","the last bone of the finger"],"show":["s:phalanges-hand"],"src":["phalanx"]},
+"tip/back": {"n":["the nail","the end of the straightening tendon"],"show":["hand:nails","s:extensor-digitorum"],"src":["mallet"]},
+"dip/palm": {"n":["the end of the deep bending tendon","the A5 pulley","the volar plate"],"show":["hand:a5-#","hand:plate-dip-#"],"src":["fdp","lacer"]},
+"dip/back": {"n":["the straightening tendon, ending on the last bone"],"show":["s:extensor-digitorum"],"src":["mallet"]},
+"mid/palm": {"n":["the A4 pulley","both bending tendons, one ending here"],"show":["hand:a4-#"],"src":["lacer","fdp"]},
+"mid/back": {"n":["the straightening tendon","the middle bone of the finger"],"show":["s:extensor-digitorum"],"src":["bouton"]},
+"pip/palm": {"n":["the A3 pulley","the volar plate","both bending tendons"],"show":["hand:a3-#","hand:plate-pip-#"],"src":["lacer","disloc"]},
+"pip/back": {"n":["the central slip of the straightening tendon","the joint's lining"],"show":["s:extensor-digitorum"],"src":["bouton"]},
+"prox/palm": {"n":["the A2 pulley","both bending tendons in their sleeve"],"show":["hand:a2-#"],"src":["lacer"]},
+"prox/back": {"n":["the straightening tendon","the first bone of the finger"],"show":["s:extensor-digitorum"],"src":["extLac"]},
+"mcp/palm": {"n":["the A1 pulley","both bending tendons"],"show":["hand:a1-#"],"src":["lacer","trigger"]},
+"mcp/back": {"n":["the straightening tendon","the straps that keep it on top of the knuckle"],"show":["s:extensor-digitorum"],"src":["mcp"]},
+"dip/side": {"n":["the side ligament of the end joint"],"show":["hand:dip-side-#"],"src":["disloc"]},
+"pip/side": {"n":["the side ligament of the middle joint"],"show":["hand:pip-side-#"],"src":["disloc"]},
+"mcp/side": {"n":["the side ligament of the knuckle"],"show":["hand:mcp-side-#"],"src":["mcp"]},
+"tip/side": {"n":["the last bone of the finger","the edge of the nail"],"show":["s:phalanges-hand","hand:nails"],"src":["phalanx"]},
+"mid/side": {"n":["the middle bone of the finger","the edge of the A4 pulley"],"show":["hand:a4-#"],"src":["lacer","phalanx"]},
+"prox/side": {"n":["the first bone of the finger","the edge of the A2 pulley"],"show":["hand:a2-#"],"src":["lacer","phalanx"]},
+"t-tip/*": {"n":["the last bone of the thumb","the nail"],"show":["s:phalanges-hand","hand:nails"],"src":["phalanx"]},
+"t-ip/*": {"n":["the end joint of the thumb","its side ligaments"],"show":["hand:ip-side-1","hand:plate-ip-1"],"src":["disloc"]},
+"t-prox/*": {"n":["the first bone of the thumb","the tendons that bend and straighten it"],"show":["s:flexor-pollicis-longus","s:extensor-pollicis-longus"],"src":["phalanx"]},
+"t-mcp/*": {"n":["the thumb's knuckle","its two side ligaments"],"show":["hand:mcp-side-1"],"src":["ucl"]},
+"t-base/*": {"n":["the saddle joint at the base of the thumb","the trapezium"],"show":["msk:trapezium"],"src":["thumbOa"]},
+"palm-mid/palm": {"n":["the sheet under the skin of the palm","the bending tendons","the lumbricals"],"show":["msk:lumbricals","s:palmar-aponeurosis"],"src":["dupuy","lumb"]},
+"palm-thumb/palm": {"n":["the small muscles of the thumb"],"show":["s:abductor-pollicis-brevis","s:flexor-pollicis-brevis","s:opponens-pollicis"],"src":["cts"]},
+"palm-little/palm": {"n":["the small muscles of the little finger","the hook of the hamate","the ulnar nerve"],"show":["msk:hamate","s:abductor-digiti-minimi-hand"],"src":["guyon"]},
+"hand/*": {"n":["the straightening tendons","the metacarpals"],"show":["s:extensor-digitorum","msk:metacarpals"],"src":["extLac","boxer"]},
+"wrist-thumb/palm": {"n":["the scaphoid","the radial artery"],"show":["msk:scaphoid","s:flexor-carpi-radialis"],"src":["scaphoid"]},
+"wrist-thumb/back": {"n":["the scaphoid, in the hollow called the snuffbox","the thumb's straightening tendons"],"show":["msk:scaphoid","s:extensor-pollicis-longus","s:extensor-pollicis-brevis"],"src":["scaphoid","dq"]},
+"wrist-thumb/side": {"n":["the end of the radius","the tunnel for two thumb tendons","the scaphoid"],"show":["hand:sheath-1","msk:scaphoid"],"src":["dq","scaphoid"]},
+"wrist-mid/palm": {"n":["the carpal tunnel","the median nerve and nine tendons"],"show":["s:flexor-retinaculum-wrist"],"src":["cts"]},
+"wrist-mid/back": {"n":["the scapholunate ligament","the lunate","the finger straightening tendons"],"show":["hand:scapholunate","msk:lunate"],"src":["sl","extLac"]},
+"wrist-little/palm": {"n":["the pisiform","the ulnar nerve and artery"],"show":["msk:pisiform"],"src":["guyon"]},
+"wrist-little/back": {"n":["the end of the ulna","the cushion called the TFCC","extensor carpi ulnaris"],"show":["s:articular-disc-of-distal-radio-ulnar-joint","s:extensor-carpi-ulnaris"],"src":["tfcc","ecuPath"]},
+"wrist-little/side": {"n":["the cushion called the TFCC","extensor carpi ulnaris","the triquetrum"],"show":["s:articular-disc-of-distal-radio-ulnar-joint","s:extensor-carpi-ulnaris","msk:triquetrum"],"src":["tfcc","ecuPath"]},
+"forearm/palm": {"n":["the bending muscles' tendons","the radius and ulna"],"show":["s:flexor-carpi-radialis","msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"],"src":["fdp"]},
+"forearm/back": {"n":["the straightening muscles' tendons","the radius and ulna"],"show":["s:extensor-digitorum","s:extensor-carpi-radialis-longus"],"src":["extLac","inter"]},
+"forearm/side": {"n":["the thumb's tendons, crossing over the wrist's","the radius"],"show":["s:abductor-pollicis-longus","s:extensor-pollicis-brevis"],"src":["inter"]}
+},
+"questions": [
+{"id":"red","ask":"First, is any of this true?","many":true,"none":"None of these","options":[{"id":"odd","s":"out of place","t":"It looks bent, twisted or out of place"},{"id":"cold","s":"numb, cold or blue","t":"It's numb, cold, blue or white"},{"id":"hot","s":"hot and red","t":"It's hot and red, or I feel feverish"},{"id":"cut","s":"a cut or bite","t":"There's a cut or a bite, or I can see bone"}]},
+{"id":"start","ask":"How did it start?","none":"I don't know","options":[{"id":"fall","s":"a fall or knock","t":"A fall, a knock or a jam"},{"id":"pull","s":"a sudden pull","t":"A sudden pull, twist or pop"},{"id":"slow","s":"it crept up","t":"Bit by bit"}]},
+{"id":"when","ask":"What sets it off?","many":true,"none":"Not sure","options":[{"id":"bend","s":"bending it","t":"Bending it","for":["finger","thumb","back","palm"]},{"id":"straighten","s":"straightening it","t":"Straightening it","for":["finger","thumb","palm","back"]},{"id":"resist","s":"pulling with it","t":"Bending it against something, like pulling on a hold","for":["finger","palm"]},{"id":"push","s":"straightening against something","t":"Straightening it against something","for":["finger","back"]},{"id":"stretch","s":"being straightened","t":"Someone else straightening it","for":["finger","palm"]},{"id":"side","s":"a sideways push","t":"Pushing it sideways","for":["finger","thumb"]},{"id":"bendf","s":"bending forwards","t":"Bending the wrist forwards","for":["wrist"]},{"id":"bendb","s":"bending back","t":"Bending the wrist back","for":["wrist","back"]},{"id":"twist","s":"twisting","t":"Turning a key, a door handle or a lid","for":["wrist","thumb"]},{"id":"tilt","s":"tilting to the little finger","t":"Tilting the hand to the little finger side","for":["wrist"]},{"id":"thumb","s":"moving the thumb","t":"Moving the thumb","for":["wrist"]},{"id":"pinch","s":"pinching","t":"Pinching","for":["thumb","wrist"]},{"id":"grip","s":"gripping","t":"Gripping","for":["palm","back","wrist","thumb"]},{"id":"weight","s":"leaning on it","t":"Leaning on the hand","for":["wrist","palm"]},{"id":"press","s":"sore to press","t":"Pressing on it","for":["finger","thumb","palm","back","wrist"]},{"id":"rest","s":"sore at rest","t":"Nothing, it hurts at rest","for":["finger","thumb","palm","back","wrist"]}]},
+{"id":"angle","ask":"At what angle is it worst?","for":["finger","wrist"],"none":"The same at every angle","options":[{"id":"straight","s":"worst when straight","t":"Straight","for":["finger"]},{"id":"half","s":"worst half bent","t":"Half bent","for":["finger"]},{"id":"full","s":"worst when fully bent","t":"Fully bent","for":["finger"]},{"id":"back","s":"worst when bent back","t":"Bent back","for":["wrist"]},{"id":"level","s":"worst when straight","t":"Straight","for":["wrist"]},{"id":"forward","s":"worst when bent forwards","t":"Bent forwards","for":["wrist"]}]},
+{"id":"grip","ask":"Which climbing grip hurts most?","for":["finger","palm"],"none":"None, or I don't climb","options":[{"id":"crimp","s":"crimping","t":"Crimps, with the middle joint sharply bent"},{"id":"open","s":"open hand holds","t":"Open hand and slopers"},{"id":"pocket","s":"pockets","t":"Pockets, with one or two fingers"}]},
+{"id":"signs","ask":"Have you noticed any of these?","many":true,"none":"None of these","options":[{"id":"pop","s":"a pop","t":"I heard or felt a pop","for":["finger","palm"]},{"id":"swell","s":"swelling","t":"Swelling"},{"id":"whole","s":"the whole finger swollen","t":"The whole finger is swollen","for":["finger"]},{"id":"bruise","s":"bruising","t":"Bruising"},{"id":"string","s":"a tendon that stands out","t":"A tendon stands out when I bend it","for":["finger"]},{"id":"notip","s":"can't bend the tip","t":"I can't bend the fingertip","for":["finger"]},{"id":"droop","s":"a drooping tip","t":"The fingertip droops","for":["finger"]},{"id":"nomid","s":"can't straighten the middle joint","t":"I can't straighten the middle joint","for":["finger"]},{"id":"loose","s":"feels loose","t":"It feels loose","for":["finger","thumb","wrist"]},{"id":"click","s":"clicking","t":"It clicks, clunks or snaps"},{"id":"stuck","s":"gets stuck","t":"It gets stuck bent","for":["finger","thumb","palm"]},{"id":"creak","s":"creaking","t":"It creaks","for":["finger","back","wrist"]},{"id":"lump","s":"a lump","t":"A lump"},{"id":"cord","s":"a cord","t":"A thick cord in the palm","for":["palm","finger"]},{"id":"stiff","s":"morning stiffness","t":"Stiff in the morning"},{"id":"weak","s":"weakness","t":"A weak grip or pinch","for":["thumb","palm","wrist"]},{"id":"numb-m","s":"tingling thumb side","t":"Tingling in the thumb, index or middle finger","for":["palm","wrist","thumb","finger"]},{"id":"numb-u","s":"tingling little finger side","t":"Tingling in the ring or little finger","for":["palm","wrist","finger"]},{"id":"night","s":"worse at night","t":"It wakes me at night","for":["palm","wrist","finger"]},{"id":"both","s":"several joints","t":"Several joints, or both hands"},{"id":"young","s":"still growing","t":"I'm under 18","for":["finger","back"]}]}
+],
+"exercises": {
+"glides": {"n":"Tendon glides","t":"Start with the fingers straight. Make a hook, straighten, make a fist, straighten, make a table top, straighten, then a flat fist. Go gently to the end of each, and don't force it.","dose":"10 of each, through the day","move":"tendon-glides","src":["glides"]},
+"openClose": {"n":"Open and close","t":"Make a fist, then open the hand and spread the fingers.","dose":"10 to 15, 3 or 4 times a day","move":"fist","src":["wristFree"]},
+"iso": {"n":"Gentle holds","t":"Bend the finger against your other hand without letting it move. Keep it light.","dose":"As your physio sets","src":["bamberg"]},
+"wristMove": {"n":"Bend the wrist","t":"Slowly bend the wrist forwards, then back.","dose":"10, 3 or 4 times a day","move":"wrist-bend","src":["wristFree"]},
+"turn": {"n":"Turn the palm","t":"With the elbow tucked in, turn the palm up, then down.","dose":"10, 3 or 4 times a day","move":"pronation","src":["wristFree"]},
+"wristIso": {"n":"Wrist holds","t":"Push the hand up, down and to each side against your other hand, without letting the wrist move. If it hurts, halve the effort.","dose":"As your physio sets","src":["wristIso"]},
+"wristLoad": {"n":"Wrist strengthening","t":"Rest the forearm on a table with the hand over the edge. Lift and lower the hand, tilt it each way, and turn it over. Add a light weight or a band when it's easy.","dose":"As your physio sets","move":"wrist-bend","src":["wristStrong"]},
+"ball": {"n":"Ball on the wall","t":"Hold a ball against a wall at shoulder height and roll it about with light pressure.","dose":"1 to 2 minutes, or until tired","src":["wristStable"]},
+"wall": {"n":"Wall press-up","t":"Hands flat on a wall at shoulder height, lower yourself slowly, then push away.","dose":"10 to 20","src":["wristStable"]},
+"kneel": {"n":"Lean on your hands","t":"On hands and knees, rock your weight forwards onto your hands and back. Only once the wrist moves without pain.","dose":"Up to 30 seconds to start","src":["wristStable"]},
+"drop": {"n":"Drop and catch","t":"Hold a tennis ball at arm's length, let go, and catch it straight away.","dose":"30 seconds, or until tired","src":["wristStable"]},
+"fistHold": {"n":"Help it bend","t":"Use your other hand to press the sore finger gently into a fist, and hold.","dose":"Hold 5 seconds","move":"fist","src":["volar"]},
+"tipOnly": {"n":"Bend only the tip","t":"Hold the middle joint straight with your other hand, and bend and straighten the end joint.","dose":"As your hand therapist sets","src":["slipCuh"]},
+"thumbMove": {"n":"Bend the thumb","t":"Take the splint off, bend each thumb joint gently, then take the thumb out to the side.","dose":"10, every 1 or 2 hours","move":"thumb-bend","src":["uclRuh"]},
+"thumbPush": {"n":"Thumb holds","t":"Push the thumb against a finger of your other hand, without letting it move.","dose":"5 to 10 seconds, 2 or 3 days a week","src":["uclRuh"]},
+"thumbLift": {"n":"Thumb lifts","t":"Rest the hand on a table with the thumb in a C shape. Lift the thumb away from the palm, hold, then lower it slowly. Add a rubber band when it's easy.","dose":"Up to 10, once a day, holding 5 to 10 seconds","src":["thumbEx"]},
+"thumbTap": {"n":"Tap to an O","t":"Bring the thumb to the tip of the index finger to make a round O, with very little pressure.","dose":"Up to 10, once a day, holding 5 to 10 seconds","move":"opposition","src":["thumbEx"]},
+"dqPush": {"n":"Thumb out, held","t":"Push the thumb outwards against your other hand, without letting it move. Pain up to 4 out of 10 is all right.","dose":"Hold 30 seconds, 3 times a day","src":["dqBerk"]},
+"dqBand": {"n":"Thumb against a band","t":"Loop a band round the thumb and hand, and open the thumb against it.","dose":"8, every other day","src":["dqBerk"]},
+"hangs": {"n":"Easy hangs","t":"Hang from rounded, sloping holds with a band taking some of your weight, and tape on. No hanging in the ring.","dose":"Build up over 4 to 6 weeks","src":["bamberg"]}
+},
+"causes": [
+{
+ "id": "pulley",
+ "name": "Pulley injury",
+ "sub": "A band that holds the tendon against the bone is strained or torn",
+ "at": { "prox/palm": 3, "prox/side": 1.5, "mid/palm": 2.5, "pip/palm": 2, "mid/side": 1
+ },
+ "fits": { "start": [ "pull" ], "when": [ "resist", "press" ], "angle": [ "half", "full" ], "grip": [ "crimp" ], "signs": [ "pop", "string", "bruise", "swell" ]
+ },
+ "strong": [ "string", "pop"
+ ],
+ "show": [ "hand:a2-#", "hand:a4-#", "hand:a3-#"
+ ],
+ "tendon": true,
+ "what": { "t": "Five bands, A1 to A5, hold the bending tendons close to each finger bone. A2, at the base of the finger, and A4, on the middle bone, matter most. In a full crimp the middle joint is bent about 87°, and the tendon pulls hard against them.", "src": [ "lacer", "grips" ]
+ },
+ "gives": [ { "t": "A sudden pain on the palm side of the finger while pulling hard, sometimes with a pop you can hear.", "src": [ "schweizer" ] }, { "t": "Sore to press over the band. It may swell or bruise.", "src": [ "pulleyRev" ] }, { "t": "With a bad tear, the tendon stands out from the bone when you bend against something. This is called bowstringing.", "src": [ "schweizer", "lacer" ] }
+ ],
+ "tests": [ { "n": "Press along it", "t": "Press the palm side of each finger bone in turn. The sorest spot shows which band.", "src": [ "pulleyRev" ] }, { "n": "Look for bowstringing", "t": "Bend the finger against your other hand, and look at it from the side. A tendon that lifts away means at least one full tear.", "src": [ "schweizer" ], "move": "bowstring" }, { "n": "The real answer", "t": "An ultrasound scan, which measures the gap between tendon and bone.", "src": [ "schweizer", "pulleyFau" ] }
+ ],
+ "now": [ { "t": "Stop climbing. Don't test it.", "src": [ "bamberg" ] }, { "t": "Get it scanned if there was a pop, bruising or bowstringing, because how bad it is decides what happens next.", "src": [ "pulleyFau" ] }
+ ],
+ "rehab": [ { "h": "A strain", "t": "Usually no need to keep it still. Easy movement and light use for 2 to 4 weeks.", "src": [ "pulleyRev" ], "ex": [ "glides" ] }, { "h": "One band torn: weeks 1 to 2", "t": "A ring made for pulley injuries, worn for 6 to 8 weeks. Careful movement and light holds.", "src": [ "bamberg" ], "ex": [ "glides", "iso" ] }, { "h": "Weeks 3 to 6", "t": "Normal light use. From week 5, gentle squeezing against a light spring, with the ring on. No hangboard yet.", "src": [ "bamberg" ], "ex": [ "iso" ] }, { "h": "When the ring comes off", "t": "Easy hangs with tape and a band, then easy climbing. Build up to full load over 4 to 6 weeks.", "src": [ "bamberg" ], "ex": [ "hangs" ] }
+ ],
+ "time": { "t": "A strain takes about 2 to 4 weeks. One torn band takes 2 to 3 months to heal, and 4 to 6 months to take full load.", "src": [ "pulleyRev", "schweizer" ]
+ },
+ "climb": { "t": "One clinic's plan is full load at about 4 months, with tape for at least a year after. Tape makes a torn pulley's tendon sit closer. It's unlikely to protect a healthy one.", "src": [ "bamberg", "schweizer" ]
+ },
+ "seen": { "level": "days", "t": "Several bands torn at once may need surgery, so a pop, bruising or a tendon that stands out needs a hand specialist and a scan.", "src": [ "pulleyRev", "schweizer" ]
+ } },
+{
+ "id": "sheath",
+ "name": "Tendon sheath irritation",
+ "sub": "The sleeve round the bending tendons is sore from use (flexor tenosynovitis)",
+ "at": { "prox/palm": 2.5, "mcp/palm": 1.5, "mid/palm": 2, "pip/palm": 1.5, "palm-mid/palm": 1, "dip/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "resist", "bend", "press", "stretch" ], "angle": [ "half", "full", "any" ], "grip": [ "crimp", "open" ], "signs": [ "stiff", "creak", "whole" ]
+ },
+ "strong": [ "creak"
+ ],
+ "show": [ "hand:sheath-common-flexor", "hand:a1-#", "hand:a2-#", "hand:a4-#"
+ ],
+ "tendon": true,
+ "what": { "t": "Each finger's bending tendons slide in a sleeve. Hard, repeated pulling can irritate it. In 65 climbers it was mostly the middle and ring fingers, near the A2 pulley.", "src": [ "tenoClimb" ]
+ },
+ "gives": [ { "t": "Pain on the palm side that builds up over days or weeks, with no single moment it started.", "src": [ "tenoClimb" ] }, { "t": "Sore when you pull hard with the finger, and often along more of its length than a torn pulley.", "src": [ "tenoClimb" ] }
+ ],
+ "tests": [ { "n": "How it began", "t": "A sudden pain points to a pulley. One that crept up points here.", "src": [ "tenoClimb", "schweizer" ] }, { "n": "Press along it", "t": "The soreness is on the palm side, most often over the base of the finger.", "src": [ "tenoClimb" ] }, { "n": "If it's hard to tell", "t": "An ultrasound scan can show fluid in the sleeve and a pulley that's still whole.", "src": [ "tenoClimb" ] }
+ ],
+ "now": [ { "t": "Climb less, and lighter. Nine in ten of the climbers in that study cut down.", "src": [ "tenoClimb" ] }
+ ],
+ "rehab": [ { "h": "Settle it", "t": "Cut the load to what doesn't stir it up, and keep the tendons sliding.", "src": [ "tenoClimb", "glides" ], "ex": [ "glides" ] }, { "h": "Load it again", "t": "Light holds, then slowly more. Nobody has tested which plan works best.", "src": [ "tenoClimb", "bamberg" ], "ex": [ "iso", "hangs" ] }
+ ],
+ "time": { "t": "It's slow. In that study it took about 30 weeks on average, anywhere from 1 to 120.", "src": [ "tenoClimb" ]
+ },
+ "climb": { "t": "All 65 climbed again, and about three in four got back to their old level. The study had no group to compare with.", "src": [ "tenoClimb" ]
+ },
+ "seen": { "level": "gp", "t": "If it isn't settling after 2 weeks of taking it easy. Go straight away if the whole finger is swollen, held bent and very sore to straighten, because that can be an infection.", "src": [ "nhsFpain", "sheathInf" ]
+ } },
+{
+ "id": "lumbrical",
+ "name": "Lumbrical strain",
+ "sub": "A small muscle in the palm, joined to the bending tendon",
+ "at": { "palm-mid/palm": 3, "mcp/palm": 1.5, "prox/side": 1
+ },
+ "fits": { "start": [ "pull" ], "when": [ "resist", "grip", "stretch" ], "angle": [ "any" ], "grip": [ "pocket" ], "signs": [ "pop" ]
+ },
+ "strong": [ "pocket"
+ ],
+ "digits": [ 4, 5, 3
+ ],
+ "show": [ "msk:lumbricals"
+ ],
+ "what": { "t": "The lumbricals start on the deep bending tendons in the palm. The third and fourth start from two tendons each. If one finger pulls hard while its neighbours are bent, the two tendons slide apart and stretch the muscle between them.", "src": [ "lumb", "schweizer" ]
+ },
+ "gives": [ { "t": "Sharp pain in the palm when you pull with one or two fingers while the others are curled in.", "src": [ "schweizer" ] }, { "t": "No pain when all the fingers pull evenly.", "src": [ "schweizer" ] }
+ ],
+ "tests": [ { "n": "Compare two pulls", "t": "Pull gently on an edge with one finger straight and the others bent, then with all four side by side. Pain in the palm only with the first points here.", "src": [ "schweizer" ] }
+ ],
+ "now": [ { "t": "Avoid pockets, and don't bend the neighbouring fingers while the sore one pulls.", "src": [ "schweizer" ] }
+ ],
+ "rehab": [ { "h": "Keep it moving", "t": "Gentle stretching, and use it with all the fingers together.", "src": [ "schweizer" ], "ex": [ "glides", "openClose" ] }
+ ],
+ "time": { "t": "All 60 people in one study recovered. The worst tears took longer than the mild ones.", "src": [ "lumbClimb" ]
+ },
+ "climb": { "t": "Holds where all four fingers pull evenly usually don't hurt. Leave one and two finger pockets until last.", "src": [ "schweizer" ]
+ },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks, or gripping is weak.", "src": [ "nhsPalm" ]
+ } },
+{
+ "id": "trigger",
+ "name": "Trigger finger",
+ "sub": "The tendon catches at the first pulley, in the palm",
+ "at": { "mcp/palm": 3, "palm-mid/palm": 2, "t-mcp/palm": 3, "prox/palm": 1, "t-prox/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "bend", "straighten", "press" ], "angle": [ "full" ], "signs": [ "click", "stuck", "lump", "stiff" ]
+ },
+ "strong": [ "click", "stuck"
+ ],
+ "show": [ "hand:a1-#"
+ ],
+ "tendon": true,
+ "what": { "t": "The A1 pulley, at the base of the finger, gets tight and the tendon thickens. The tendon then catches as it slides through.", "src": [ "trigger" ]
+ },
+ "gives": [ { "t": "It clicks or locks, often bent, and may need help to straighten.", "src": [ "trigger", "nhsTrigger" ] }, { "t": "A sore lump at the base of the finger, on the palm. It's often worse in the morning.", "src": [ "trigger", "nhsTrigger" ] }, { "t": "The thumb and ring finger get it most. It's more common over 40, and with diabetes or rheumatoid arthritis.", "src": [ "trigger", "nhsTrigger" ] }
+ ],
+ "tests": [ { "n": "Feel for the catch", "t": "Rest a fingertip on the palm at the base of the sore finger, then bend and straighten it. You may feel a lump and a click.", "src": [ "trigger" ] }
+ ],
+ "now": [ { "t": "Do less of what sets it off. It can settle without treatment.", "src": [ "nhsTrigger" ] }
+ ],
+ "rehab": [ { "h": "Splint", "t": "Keep the knuckle nearly straight, about 10° to 15° bent, for 6 to 10 weeks. The other joints stay free.", "src": [ "trigger" ], "ex": [] }, { "h": "If that isn't enough", "t": "A steroid injection, or a small operation to open the pulley.", "src": [ "nhsTrigger", "trigger" ], "ex": [] }
+ ],
+ "time": { "t": "Weeks to months. It can come and go.", "src": [ "trigger", "nhsTrigger" ]
+ },
+ "seen": { "level": "gp", "t": "If it isn't getting better or stops you doing things.", "src": [ "nhsTrigger" ]
+ } },
+{
+ "id": "jersey",
+ "name": "Torn deep bending tendon",
+ "sub": "The tendon that bends the fingertip has come off the bone (jersey finger)",
+ "at": { "dip/palm": 3, "tip/palm": 2.5, "mid/palm": 1.5, "prox/palm": 1, "palm-mid/palm": 0.6
+ },
+ "fits": { "start": [ "pull" ], "when": [ "resist", "bend" ], "angle": [ "any" ], "signs": [ "notip", "pop", "bruise", "swell" ]
+ },
+ "strong": [ "notip"
+ ],
+ "needs": [ "notip", "pull"
+ ],
+ "show": [ "msk:flexor-digitorum-profundus"
+ ],
+ "what": { "t": "Flexor digitorum profundus ends on the last bone of the finger, and is the only muscle that bends the end joint. If a bent finger is forced straight, it can pull off. The ring finger is involved three times in four.", "src": [ "fdp", "jersey" ]
+ },
+ "gives": [ { "t": "You can't bend the end joint by itself. At rest the finger sits straighter than its neighbours.", "src": [ "jersey" ] }, { "t": "Pain and swelling on the palm side of the finger.", "src": [ "jersey" ] }
+ ],
+ "tests": [ { "n": "Bend only the tip", "t": "Hold the middle bone still with your other hand and try to bend the fingertip. If it won't move at all, get it seen.", "src": [ "fdp", "jersey" ] }
+ ],
+ "now": [ { "t": "Don't wait to see if it settles. The torn end loses its blood supply.", "src": [ "jersey" ] }
+ ],
+ "rehab": [ { "h": "After surgery", "t": "A splint and a set plan from the hand therapist. Don't start your own exercises.", "src": [ "jersey" ], "ex": [] }
+ ],
+ "time": { "t": "Back to sport about 8 to 12 weeks after surgery.", "src": [ "jersey" ]
+ },
+ "seen": { "level": "now", "t": "It nearly always needs surgery, best within about 10 days and no later than 3 weeks.", "src": [ "jersey" ]
+ } },
+{
+ "id": "capsule",
+ "name": "Irritated joint lining",
+ "sub": "Swollen, stiff joint from repeated load (synovitis or capsulitis)",
+ "at": { "pip/back": 3, "pip/side": 2.5, "dip/back": 2.5, "dip/side": 2, "pip/palm": 1.5, "mcp/back": 1.5, "dip/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "bend", "resist", "press" ], "angle": [ "full", "straight" ], "grip": [ "crimp" ], "signs": [ "swell", "stiff" ]
+ },
+ "strong": [ "stiff"
+ ],
+ "not": [ "young"
+ ],
+ "show": [ "hand:pip-side-#", "hand:dip-side-#", "hand:plate-pip-#"
+ ],
+ "what": { "t": "The capsule and its lining get irritated by hard, repeated crimping. It's common in climbers, mostly at the middle joint.", "src": [ "capsClimb", "schweizer" ]
+ },
+ "gives": [ { "t": "A puffy joint, stiff in the morning, that hurts at the end of its bend.", "src": [ "capsClimb" ] }, { "t": "It creeps up, with no single injury.", "src": [ "capsClimb" ] }
+ ],
+ "tests": [ { "n": "Compare both hands", "t": "Bend and straighten the same finger on each side. The sore one is thicker and stops sooner.", "src": [ "capsClimb" ] }, { "n": "If you're under about 18", "t": "Pain on the back of this joint may be the growing part of the bone. Stop, and look at growth plate injury instead.", "src": [ "bmc" ] }
+ ],
+ "now": [ { "t": "Climb less for up to 2 weeks, then build back in steps. Leave full crimps out.", "src": [ "capsClimb" ] }
+ ],
+ "rehab": [ { "h": "Move it", "t": "Move the joint through its range several times a day.", "src": [ "capsClimb", "glides" ], "ex": [ "glides", "openClose" ] }, { "h": "Load it", "t": "Add load in steps, and drop back if it swells.", "src": [ "capsClimb" ], "ex": [ "iso", "hangs" ] }
+ ],
+ "time": { "t": "In 50 climbers, the first climb back was after about 4 weeks on average, and nearly all put full weight on it by about 13 weeks.", "src": [ "capsClimb" ]
+ },
+ "climb": { "t": "About 7 in 10 of them kept their level. About 3 in 10 were left with a little stiffness.", "src": [ "capsClimb" ]
+ },
+ "seen": { "level": "gp", "t": "If it's still swollen after 6 weeks. Go sooner if several joints are swollen or stiff in the morning, which can be arthritis.", "src": [ "capsClimb", "nhsFpain" ]
+ } },
+{
+ "id": "growth",
+ "name": "Growth plate injury",
+ "sub": "A stress injury to the growing part of the bone",
+ "at": { "pip/back": 3.5, "pip/side": 2.5, "mid/back": 2.5, "pip/palm": 1.5, "dip/back": 1
+ },
+ "fits": { "start": [ "slow", "pull" ], "when": [ "bend", "resist", "press" ], "angle": [ "full", "half" ], "grip": [ "crimp" ], "signs": [ "young", "swell", "stiff" ]
+ },
+ "strong": [ "young"
+ ],
+ "needs": [ "young"
+ ],
+ "show": [ "s:phalanges-hand"
+ ],
+ "what": { "t": "Until about 17, the ends of the finger bones have a strip that's still growing, and it's weaker than the ligaments. Crimping can crack it slowly.", "src": [ "bmc", "schweizer" ]
+ },
+ "gives": [ { "t": "Pain on the back of the middle joint, usually the middle or ring finger, often during a growth spurt.", "src": [ "bmc" ] }, { "t": "There's often no one moment it started.", "src": [ "bmc" ] }
+ ],
+ "tests": [ { "n": "Press the back of the middle joint", "t": "Soreness there in a young climber counts as this until a scan says otherwise.", "src": [ "bmc", "bjsm" ] }, { "n": "The real answer", "t": "An X-ray, and an MRI if that looks normal but it still hurts, because an X-ray can miss it.", "src": [ "bjsm" ] }
+ ],
+ "now": [ { "t": "Stop climbing and hanging on that hand.", "src": [ "bmc" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 8", "t": "No climbing for 6 to 8 weeks, then another scan.", "src": [ "bmc", "bjsm" ], "ex": [] }, { "h": "Once a scan shows it's healed", "t": "Get the movement back, then build up slowly. Open hand first, and no full crimp or campus board until fully grown.", "src": [ "bjsm", "bmc" ], "ex": [ "glides" ] }
+ ],
+ "time": { "t": "6 to 8 weeks of no climbing if it's caught early.", "src": [ "bmc" ]
+ },
+ "seen": { "level": "days", "t": "See a GP and ask for an urgent referral to a hand specialist. Left alone, it can stop the bone growing properly.", "src": [ "bmc", "bjsm" ]
+ } },
+{
+ "id": "collateral",
+ "name": "Sprained side ligament",
+ "sub": "The ligament down one side of a finger joint, sometimes after a dislocation",
+ "at": { "pip/side": 3, "dip/side": 2.5, "mcp/side": 2.5, "pip/palm": 1, "pip/back": 1
+ },
+ "fits": { "start": [ "fall", "pull" ], "when": [ "side", "press" ], "angle": [ "any", "straight" ], "signs": [ "loose", "swell", "bruise" ]
+ },
+ "strong": [ "loose"
+ ],
+ "show": [ "hand:pip-side-#", "hand:mcp-side-#", "hand:dip-side-#"
+ ],
+ "what": { "t": "Each finger joint has a ligament on both sides that stops it bending sideways. A knock or twist stretches or tears one.", "src": [ "disloc" ]
+ },
+ "gives": [ { "t": "Sore and swollen on one side of the joint, and worse when the finger is pushed sideways.", "src": [ "disloc" ] }
+ ],
+ "tests": [ { "n": "Push it sideways, gently", "t": "Try with the finger straight, then a little bent, and compare with the other hand. If it opens up, stop and get it seen.", "src": [ "disloc" ] }, { "n": "Make a fist", "t": "If the finger crosses over its neighbour, something may be broken or out of place.", "src": [ "disloc", "phalanx" ] }
+ ],
+ "now": [ { "t": "Tape it to the finger next to it, and take rings off.", "src": [ "disloc", "nhsFinger" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6", "t": "Tape it to its neighbour for 3 to 6 weeks, and keep both moving.", "src": [ "disloc" ], "ex": [ "openClose", "glides" ] }, { "h": "After that", "t": "Get the full fist back, then build up grip.", "src": [ "volar" ], "ex": [ "fistHold", "iso" ] }
+ ],
+ "time": { "t": "The tape comes off after 3 to 6 weeks. Stiffness and swelling can last longer.", "src": [ "disloc", "volar" ]
+ },
+ "seen": { "level": "days", "t": "If it opens up sideways, looked out of place, or won't bend and straighten fully. Never pull it back in yourself.", "src": [ "disloc", "nhsFinger" ]
+ } },
+{
+ "id": "plate",
+ "name": "Volar plate sprain",
+ "sub": "The thick pad on the palm side of the joint, after it's bent back",
+ "at": { "pip/palm": 3.5, "pip/side": 1.5, "mcp/palm": 1, "dip/palm": 1.5
+ },
+ "fits": { "start": [ "fall" ], "when": [ "straighten", "stretch", "press" ], "angle": [ "straight" ], "signs": [ "swell", "bruise", "stiff" ]
+ },
+ "strong": [],
+ "show": [ "hand:plate-pip-#", "hand:plate-dip-#"
+ ],
+ "what": { "t": "The volar plate stops the joint bending too far back. A ball or a fall that bends the finger back can sprain it, or pull off a chip of bone.", "src": [ "disloc", "volar" ]
+ },
+ "gives": [ { "t": "Swelling and soreness on the palm side of the middle joint, after the finger was bent back.", "src": [ "volar", "disloc" ] }
+ ],
+ "tests": [ { "n": "Straighten it", "t": "The last few degrees hurt on the palm side.", "src": [ "disloc" ] }, { "n": "After a dislocation", "t": "It needs an X-ray, even if it went back by itself.", "src": [ "disloc" ] }
+ ],
+ "now": [ { "t": "Tape it to its neighbour, and start moving early so it doesn't stiffen.", "src": [ "volar" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6", "t": "Bend it often. It heals in about 6 weeks.", "src": [ "volar" ], "ex": [ "openClose", "glides" ] }, { "h": "Weeks 6 to 8", "t": "Get the last of the bend back. Leave heavy lifting and contact sport until 8 weeks.", "src": [ "volar" ], "ex": [ "fistHold", "iso" ] }
+ ],
+ "time": { "t": "About 6 weeks to heal. It can stay swollen and stiff for up to 3 months.", "src": [ "volar" ]
+ },
+ "seen": { "level": "days", "t": "If it came out of joint, or you can't bend or straighten it. It may need an X-ray.", "src": [ "disloc", "nhsFpain" ]
+ } },
+{
+ "id": "slip",
+ "name": "Torn central slip",
+ "sub": "The tendon that straightens the middle joint",
+ "at": { "pip/back": 3, "mid/back": 1.5, "prox/back": 1.5
+ },
+ "fits": { "start": [ "fall" ], "when": [ "push", "straighten" ], "angle": [ "straight", "any" ], "signs": [ "nomid", "swell", "bruise" ]
+ },
+ "strong": [ "nomid"
+ ],
+ "needs": [ "nomid", "fall", "pull"
+ ],
+ "show": [ "s:extensor-digitorum"
+ ],
+ "what": { "t": "The middle part of the straightening tendon ends just past the middle joint. A blow to the back of a bent finger can tear it.", "src": [ "bouton" ]
+ },
+ "gives": [ { "t": "Pain on the back of the middle joint, and weak or no straightening there.", "src": [ "bouton" ] }, { "t": "The joint may look normal at first. Weeks later it stays bent and the tip bends back.", "src": [ "bouton" ] }
+ ],
+ "tests": [ { "n": "Elson test", "t": "Bend the middle joint to 90° over a table edge, hold it there, and try to straighten it. If the end joint goes stiff and straight instead, the slip may be torn.", "src": [ "bouton" ], "move": "middle-joint-drop" }
+ ],
+ "now": [ { "t": "Keep the middle joint straight, and leave the end joint free, until it's been seen.", "src": [ "bouton" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6", "t": "A splint holds only the middle joint straight, all the time, for 6 to 8 weeks. Bend the end joint.", "src": [ "bouton", "slipCuh" ], "ex": [ "tipOnly" ] }, { "h": "Then", "t": "The splint goes to nights only for another 4 to 6 weeks, while the bend comes back a little at a time.", "src": [ "bouton" ], "ex": [ "glides" ] }
+ ],
+ "time": { "t": "The tendon can take up to 12 weeks to heal. No contact sport until then.", "src": [ "slipCuh" ]
+ },
+ "seen": { "level": "days", "t": "It's easy to miss, and hard to fix late. Get it seen within a few days.", "src": [ "bouton" ]
+ } },
+{
+ "id": "mallet",
+ "name": "Mallet finger",
+ "sub": "The tendon that straightens the fingertip has torn or pulled off bone",
+ "at": { "dip/back": 3.5, "tip/back": 2.5, "mid/back": 1
+ },
+ "fits": { "start": [ "fall" ], "when": [ "straighten", "push", "press" ], "angle": [ "straight", "any" ], "signs": [ "droop", "swell", "bruise" ]
+ },
+ "strong": [ "droop"
+ ],
+ "needs": [ "droop", "fall", "pull"
+ ],
+ "show": [ "s:extensor-digitorum"
+ ],
+ "what": { "t": "The straightening tendon ends on the last bone. A knock on the tip of a straight finger bends it hard and tears the tendon, sometimes with a chip of bone.", "src": [ "mallet" ]
+ },
+ "gives": [ { "t": "The tip droops by about 30° to 45°, and you can't lift it. You can still straighten it with your other hand.", "src": [ "mallet" ] }
+ ],
+ "tests": [ { "n": "Lift only the tip", "t": "Hold the middle bone and try to straighten the end joint. If it stays down, the tendon has gone.", "src": [ "mallet" ], "move": "tip-drop" }
+ ],
+ "now": [ { "t": "Hold the tip straight and keep it there. Letting it drop, even once, can set healing back.", "src": [ "malletCuh", "mallet" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 8", "t": "A splint keeps the end joint straight all the time for 6 to 8 weeks. Keep bending the middle joint.", "src": [ "mallet" ], "ex": [] }, { "h": "Then", "t": "Bend the tip a little further each week, about 10°, 20°, then 30°. Nights in the splint for 2 to 6 weeks.", "src": [ "malletCuh", "mallet" ], "ex": [ "glides" ] }
+ ],
+ "time": { "t": "6 to 8 weeks in the splint, then protect it for sport for another 6 to 8.", "src": [ "mallet" ]
+ },
+ "seen": { "level": "days", "t": "It needs the right splint, and an X-ray to look for a chip of bone.", "src": [ "mallet" ]
+ } },
+{
+ "id": "hood",
+ "name": "Torn sagittal band",
+ "sub": "The strap that keeps the straightening tendon on top of the knuckle",
+ "at": { "mcp/back": 3.5, "hand/back": 1
+ },
+ "fits": { "start": [ "fall", "pull" ], "when": [ "straighten", "push", "bend", "press" ], "angle": [ "full", "straight" ], "signs": [ "click", "swell" ]
+ },
+ "strong": [ "click"
+ ],
+ "show": [ "s:extensor-digitorum"
+ ],
+ "what": { "t": "Straps on each side of the knuckle keep the straightening tendon in the middle. If one tears, the tendon can slip to the side. Boxers get it, so it's also called boxer's knuckle.", "src": [ "mcp", "boxer" ]
+ },
+ "gives": [ { "t": "Pain and swelling over the knuckle after a knock, and sometimes a tendon that snaps to one side.", "src": [ "mcp" ] }
+ ],
+ "tests": [ { "n": "Watch the tendon", "t": "Make a slow fist and look at the knuckle. The tendon should stay on top. It can sit in the middle and still be injured.", "src": [ "mcp" ] }
+ ],
+ "now": [ { "t": "Rest it straight, and don't punch or grip hard.", "src": [ "mcp" ] }
+ ],
+ "rehab": [ { "h": "New injuries", "t": "Many heal in a splint that holds the knuckle straight. How long is up to the hand therapist.", "src": [ "mcp" ], "ex": [] }
+ ],
+ "time": { "t": "No open source gives a dependable time. Older injuries are harder to treat.", "src": [ "mcp" ]
+ },
+ "seen": { "level": "days", "t": "If the tendon snaps across, or you can't straighten the finger. A cut over the knuckle from a tooth needs seeing the same day.", "src": [ "mcp", "handInf" ]
+ } },
+{
+ "id": "extensor",
+ "name": "Sore straightening tendon",
+ "sub": "The tendons on the back of the hand, or their sleeves",
+ "at": { "hand/back": 3, "wrist-mid/back": 1.5, "prox/back": 2.5, "mid/back": 1.5, "mcp/back": 1.5, "wrist-thumb/back": 1, "forearm/back": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "straighten", "push", "grip", "bendb", "press" ], "angle": [ "full", "straight", "back" ], "signs": [ "creak", "swell" ]
+ },
+ "strong": [ "creak"
+ ],
+ "show": [ "s:extensor-digitorum", "hand:sheath-4"
+ ],
+ "what": { "t": "Extensor digitorum's tendons cross the back of the wrist in a sleeve, then spread over the hand to each finger. Repeated use can irritate them.", "src": [ "teno", "extLac" ]
+ },
+ "gives": [ { "t": "Pain and swelling on the back of the hand or wrist, along the line of a tendon, that builds up with use.", "src": [ "teno" ] }
+ ],
+ "tests": [ { "n": "Straighten against your other hand", "t": "Push down on the finger while you try to lift it. Pain along the back of the hand points to the tendon.", "src": [ "teno" ] }
+ ],
+ "now": [ { "t": "Cut down what sets it off. A splint can rest it for a while.", "src": [ "teno" ] }
+ ],
+ "rehab": [ { "h": "Settle it", "t": "Easy movement within comfort.", "src": [ "teno", "wristFree" ], "ex": [ "openClose", "wristMove" ] }, { "h": "Load it again", "t": "Holds first, then slow lifts.", "src": [ "wristIso", "wristStrong" ], "ex": [ "wristIso", "wristLoad" ] }
+ ],
+ "time": { "t": "It varies a lot with the cause.", "src": [ "teno" ]
+ },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks. After a cut on the back of the hand, go the same day, even if the finger still straightens.", "src": [ "nhsFpain", "extLac" ]
+ } },
+{
+ "id": "break",
+ "name": "Broken finger or thumb",
+ "sub": "A crack in one of the finger bones",
+ "at": { "tip/*": 2, "mid/*": 2, "prox/*": 2, "dip/*": 1.5, "pip/*": 1.5, "t-tip/*": 2, "t-prox/*": 2, "t-ip/*": 1.5, "t-mcp/*": 1.2
+ },
+ "fits": { "start": [ "fall" ], "when": [ "press", "bend", "rest", "side" ], "angle": [ "any" ], "signs": [ "odd", "bruise", "swell" ]
+ },
+ "strong": [ "odd"
+ ],
+ "needs": [ "fall", "odd", "pull"
+ ],
+ "show": [ "s:phalanges-hand"
+ ],
+ "what": { "t": "The bones of the fingers and thumb are the phalanges. They break from knocks, falls, crushes and twists.", "src": [ "phalanx" ]
+ },
+ "gives": [ { "t": "Pain, swelling, bruising and stiffness after an injury. It can look bent or feel numb.", "src": [ "nhsFinger" ] }
+ ],
+ "tests": [ { "n": "Make a loose fist", "t": "All the fingertips should point to the same spot at the base of the thumb. If one crosses, the bone may have turned.", "src": [ "phalanx" ] }
+ ],
+ "now": [ { "t": "Take rings off, hold a wrapped ice pack on it, and strap it to its neighbour. Don't straighten it.", "src": [ "nhsFinger" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6", "t": "Strapping or a splint for about 3 to 6 weeks, then early movement.", "src": [ "phalanx" ], "ex": [] }, { "h": "Once you're told to move", "t": "Get the fist back, then your grip.", "src": [ "phalanx", "glides" ], "ex": [ "glides", "openClose" ] }
+ ],
+ "time": { "t": "It usually heals in 6 to 8 weeks. Full strength can take 3 to 4 months.", "src": [ "nhsFinger" ]
+ },
+ "seen": { "level": "days", "t": "Go to an urgent treatment centre or call 111 if it's painful, swollen and bruised after an injury. Go to A&E if it points the wrong way, is blue or numb, or you can see bone.", "src": [ "nhsFinger" ]
+ } },
+{
+ "id": "infection",
+ "name": "Infection in the tendon sleeve",
+ "sub": "Rare, but an emergency",
+ "at": { "tip/palm": 1, "dip/palm": 1.5, "mid/palm": 2, "pip/palm": 1.5, "prox/palm": 2, "mcp/palm": 1.5, "t-prox/palm": 1.5, "t-ip/palm": 1, "palm-mid/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "stretch", "rest", "press", "straighten" ], "angle": [ "straight", "any" ], "signs": [ "hot", "whole", "cut" ]
+ },
+ "strong": [ "hot", "whole", "stretch"
+ ],
+ "needs": [ "hot", "cut"
+ ],
+ "show": [ "hand:sheath-common-flexor", "hand:a2-#", "hand:a4-#"
+ ],
+ "what": { "t": "Germs get into the sleeve round the bending tendons, usually through a small cut or bite. Pressure builds up and can kill the tendon.", "src": [ "sheathInf" ]
+ },
+ "gives": [ { "t": "Four signs: the whole finger is swollen, it rests bent, it's sore all along the palm side, and it's very painful when someone straightens it.", "src": [ "sheathInf" ] }, { "t": "The signs can be milder with diabetes or a weak immune system.", "src": [ "sheathInf" ] }
+ ],
+ "tests": [ { "n": "Don't test it", "t": "If two or more of those are true, go now.", "src": [ "sheathInf" ] }
+ ],
+ "now": [ { "t": "Go to A&E. Keep the hand up on the way.", "src": [ "sheathInf", "handInf" ] }
+ ],
+ "rehab": [ { "h": "Hospital first", "t": "Antibiotics into a vein, and often surgery to wash it out. Movement starts when the team says so.", "src": [ "sheathInf", "handInf" ], "ex": [] }
+ ],
+ "time": { "t": "The sooner it's treated, the better the finger moves afterwards.", "src": [ "sheathInf" ]
+ },
+ "seen": { "level": "now", "t": "Go to A&E today.", "src": [ "sheathInf" ]
+ } },
+{
+ "id": "nail",
+ "name": "Infection by the nail or in the fingertip",
+ "sub": "In the skin fold (paronychia) or the pad (felon)",
+ "at": { "tip/*": 2, "t-tip/*": 2, "dip/back": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "press", "rest" ], "signs": [ "hot", "cut", "swell" ]
+ },
+ "strong": [ "hot"
+ ],
+ "needs": [ "hot", "slow", "cut"
+ ],
+ "show": [ "hand:nails"
+ ],
+ "what": { "t": "Germs get in beside the nail or into the pad of the fingertip. Nail biting and small cuts make it more likely.", "src": [ "handInf", "nailPly" ]
+ },
+ "gives": [ { "t": "Red, swollen, sore skin beside the nail, sometimes with pus. In the pad, it's tight, red and throbbing.", "src": [ "handInf", "nailPly" ] }
+ ],
+ "tests": [ { "n": "Look and press", "t": "Redness and pus by the nail points to the skin fold. A tight, sore pad is deeper and more urgent.", "src": [ "handInf" ] }
+ ],
+ "now": [ { "t": "Keep it clean and dry, and leave the nail alone.", "src": [ "nailPly" ] }
+ ],
+ "rehab": [ { "h": "Treatment", "t": "It may need draining, and sometimes antibiotics.", "src": [ "handInf", "nailPly" ], "ex": [] }
+ ],
+ "time": { "t": "Left alone, one in the pad can spread to the bone, joint or tendon.", "src": [ "handInf" ]
+ },
+ "seen": { "level": "days", "t": "See someone soon if there's pus or it's spreading. Go today if the pad is tight and throbbing, or you feel feverish.", "src": [ "handInf", "nhsFpain" ]
+ } },
+{
+ "id": "arthritis",
+ "name": "Arthritis in the finger joints",
+ "sub": "Several joints, stiff in the morning",
+ "at": { "pip/*": 1.2, "dip/*": 1.4, "mcp/*": 1.2, "wrist-mid/*": 0.6
+ },
+ "fits": { "start": [ "slow" ], "when": [ "bend", "grip", "rest" ], "signs": [ "stiff", "both", "swell", "lump" ]
+ },
+ "strong": [ "both"
+ ],
+ "needs": [ "both"
+ ],
+ "not": [ "young"
+ ],
+ "show": [ "s:phalanges-hand"
+ ],
+ "what": { "t": "Joints can be worn, or inflamed by the immune system. When both hands are stiff and swollen, think of this before an injury.", "src": [ "nhsFpain" ]
+ },
+ "gives": [ { "t": "Pain, swelling and stiffness in several joints, often worst in the morning.", "src": [ "nhsFpain" ] }
+ ],
+ "tests": [ { "n": "Squeeze across the knuckles", "t": "Compare both hands. Soreness in the same joints on both sides is worth telling a GP.", "src": [ "nhsFpain" ] }
+ ],
+ "now": [ { "t": "Keep the hands moving gently.", "src": [ "nhsFpain", "glides" ] }
+ ],
+ "rehab": [ { "h": "Keep moving", "t": "Easy movement through the day.", "src": [ "glides" ], "ex": [ "glides", "openClose" ] }
+ ],
+ "time": { "t": "It isn't something to wait out. The right treatment depends on the type.", "src": [ "nhsFpain" ]
+ },
+ "seen": { "level": "gp", "t": "If joints are swollen or stiff in the morning, or both hands are sore. Blood tests can help find out which type.", "src": [ "nhsFpain" ]
+ } },
+{
+ "id": "ucl",
+ "name": "Torn ligament at the thumb knuckle",
+ "sub": "On the side facing the index finger (skier's thumb)",
+ "at": { "t-mcp/side": 3.5, "t-mcp/palm": 2, "t-mcp/back": 2.5, "t-prox/side": 1
+ },
+ "fits": { "start": [ "fall", "pull" ], "when": [ "side", "pinch", "twist" ], "signs": [ "loose", "swell", "bruise", "weak" ]
+ },
+ "strong": [ "loose"
+ ],
+ "show": [ "hand:mcp-side-1u"
+ ],
+ "what": { "t": "The ulnar collateral ligament steadies the thumb when you pinch. A fall that forces the thumb away from the hand can tear it.", "src": [ "ucl" ]
+ },
+ "gives": [ { "t": "Pain and swelling on the index finger side of the thumb's knuckle, and a weak pinch.", "src": [ "ucl" ] }
+ ],
+ "tests": [ { "n": "Compare both thumbs", "t": "Gently push the thumb away from the index finger. If it opens much more than the other one, stop. A difference of more than 15° to 20° is a warning sign.", "src": [ "ucl" ] }
+ ],
+ "now": [ { "t": "Rest it in a splint, and don't pinch or grip hard.", "src": [ "uclRuh" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6, for a partial tear", "t": "A splint for about 6 weeks, taken off to move it.", "src": [ "uclRuh", "ucl" ], "ex": [ "thumbMove" ] }, { "h": "Weeks 8 to 12", "t": "Build strength 2 or 3 times a week, with rest days between.", "src": [ "uclRuh" ], "ex": [ "thumbPush" ] }
+ ],
+ "time": { "t": "About 3 months to get back to most things.", "src": [ "uclRuh" ]
+ },
+ "seen": { "level": "days", "t": "A full tear usually needs surgery, because the torn end can get stuck where it can't heal.", "src": [ "ucl" ]
+ } },
+{
+ "id": "dequervain",
+ "name": "De Quervain's",
+ "sub": "The thumb's tendons rub at the wrist",
+ "at": { "wrist-thumb/side": 3.5, "wrist-thumb/back": 2.5, "wrist-thumb/palm": 1.5, "t-base/side": 2, "t-base/back": 2, "forearm/side": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "thumb", "pinch", "grip", "twist", "tilt" ], "angle": [ "any", "forward" ], "signs": [ "swell", "creak" ]
+ },
+ "strong": [ "thumb", "tilt"
+ ],
+ "show": [ "hand:sheath-1", "s:abductor-pollicis-longus", "s:extensor-pollicis-brevis"
+ ],
+ "what": { "t": "Abductor pollicis longus and extensor pollicis brevis share a tight tunnel over the end of the radius. It thickens and squeezes them.", "src": [ "dq" ]
+ },
+ "gives": [ { "t": "Pain on the thumb side of the wrist when you move the thumb or open a jar, and soreness over the bump at the end of the radius.", "src": [ "dq" ] }, { "t": "Common late in pregnancy and in anyone who often lifts a baby.", "src": [ "dq" ] }
+ ],
+ "tests": [ { "n": "Tuck and tilt", "t": "Wrap your fingers round your thumb and gently tilt the hand towards the little finger. A sharp pain over the thumb side of the wrist points here. It can be sore in healthy wrists, so compare both.", "src": [ "dq" ], "move": "thumb-tuck" }
+ ],
+ "now": [ { "t": "Lift with your palms up and wrists straight. A thumb splint can rest it.", "src": [ "dqBerk" ] }
+ ],
+ "rehab": [ { "h": "Settle it", "t": "Hold the thumb out against your other hand.", "src": [ "dqBerk" ], "ex": [ "dqPush" ] }, { "h": "Load it", "t": "Then work it against a band.", "src": [ "dqBerk" ], "ex": [ "dqBand" ] }, { "h": "If it won't settle", "t": "A steroid injection helps a little over half to nine in ten people.", "src": [ "dq" ], "ex": [] }
+ ],
+ "time": { "t": "It can take months. After an injection, 3 to 9.", "src": [ "dq" ]
+ },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks of changing how you use it.", "src": [ "nhsWpain" ]
+ } },
+{
+ "id": "thumb-oa",
+ "name": "Arthritis at the base of the thumb",
+ "sub": "Where the thumb meets the wrist",
+ "at": { "t-base/*": 3, "wrist-thumb/palm": 2, "palm-thumb/palm": 1.5, "wrist-thumb/side": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "pinch", "twist", "grip", "press", "thumb" ], "signs": [ "stiff", "weak", "both", "swell" ]
+ },
+ "strong": [ "pinch", "twist"
+ ],
+ "not": [ "young"
+ ],
+ "show": [ "msk:trapezium", "msk:metacarpals"
+ ],
+ "what": { "t": "The saddle joint between the trapezium and the thumb's metacarpal takes a lot of load. Its cartilage thins and the bone thickens.", "src": [ "thumbOa" ]
+ },
+ "gives": [ { "t": "A sharp or aching pain at the base of the thumb with use, a weaker grip, and stiffness after rest.", "src": [ "thumbOa" ] }
+ ],
+ "tests": [ { "n": "Try a jar lid", "t": "Pain deep at the base of the thumb when you pinch or twist points here. Over the wrist bone instead, think of De Quervain's.", "src": [ "thumbOa", "dq" ] }
+ ],
+ "now": [ { "t": "Share the load. Use both hands, wider grips and a jar opener.", "src": [ "thumbOa" ] }
+ ],
+ "rehab": [ { "h": "Once a day", "t": "Start with lifts and taps. Discomfort over 3 out of 10, or that lasts more than 30 minutes, means do fewer.", "src": [ "thumbEx" ], "ex": [ "thumbLift", "thumbTap" ] }
+ ],
+ "time": { "t": "The wear doesn't go away, but strength, splints and pain relief can settle the symptoms.", "src": [ "thumbOa" ]
+ },
+ "seen": { "level": "gp", "t": "If it stops you doing things. A splint, an injection or surgery can help.", "src": [ "thumbOa" ]
+ } },
+{
+ "id": "dupuytren",
+ "name": "Dupuytren's",
+ "sub": "Thick cords under the skin of the palm",
+ "at": { "palm-mid/palm": 2, "mcp/palm": 1.8, "palm-little/palm": 1.5, "prox/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "straighten", "stretch" ], "angle": [ "straight" ], "signs": [ "cord", "lump" ]
+ },
+ "strong": [ "cord"
+ ],
+ "needs": [ "cord", "lump"
+ ],
+ "not": [ "young"
+ ],
+ "show": [ "s:palmar-aponeurosis"
+ ],
+ "what": { "t": "The sheet of tissue under the skin of the palm forms lumps, then cords that pull a finger down. It's usually the ring and little fingers.", "src": [ "dupuy" ]
+ },
+ "gives": [ { "t": "A lump or cord in the palm, usually with little pain.", "src": [ "dupuy" ] }, { "t": "A finger you can't straighten, even with your other hand.", "src": [ "dupuy" ] }
+ ],
+ "tests": [ { "n": "Table top", "t": "Try to lay the hand flat on a table. If it won't go flat, tell your GP.", "src": [ "dupuy" ] }
+ ],
+ "now": [ { "t": "Nothing urgent. Note how flat the hand goes, so you can tell if it changes.", "src": [ "dupuy" ] }
+ ],
+ "rehab": [ { "h": "Watch it", "t": "Many only need checking. Treatment is usually offered once a knuckle is stuck about 30° bent, or a middle joint 15° to 20°.", "src": [ "dupuy" ], "ex": [] }
+ ],
+ "time": { "t": "It changes slowly, over months to years.", "src": [ "dupuy" ]
+ },
+ "seen": { "level": "gp", "t": "When the hand no longer goes flat.", "src": [ "dupuy" ]
+ } },
+{
+ "id": "hamate",
+ "name": "Stress injury of the hamate",
+ "sub": "A hooked bone in the heel of the hand, on the little finger side",
+ "at": { "palm-little/palm": 3, "wrist-little/palm": 2.5
+ },
+ "fits": { "start": [ "slow", "pull", "fall" ], "when": [ "grip", "resist", "press", "weight" ], "grip": [ "open", "crimp" ], "signs": [ "weak", "numb-u" ]
+ },
+ "strong": [],
+ "show": [ "msk:hamate"
+ ],
+ "what": { "t": "The bending tendons of the little finger turn round the hook of the hamate. Hard gripping with the wrist tilted pulls them against it.", "src": [ "hamate" ]
+ },
+ "gives": [ { "t": "Pain deep in the palm on the little finger side when you pull hard, or after a knock there.", "src": [ "hamate", "guyon" ] }
+ ],
+ "tests": [ { "n": "Press the hook", "t": "It's in the heel of the hand, a thumb's width from the pisiform, towards the index finger. Compare both hands, as it's tender in anyone.", "src": [ "hamate" ] }, { "n": "The real answer", "t": "A CT or MRI scan. An ordinary X-ray can miss it.", "src": [ "hamate", "guyon" ] }
+ ],
+ "now": [ { "t": "Stop pulling hard with that hand until it's been looked at.", "src": [ "hamate" ] }
+ ],
+ "rehab": [ { "h": "Rest, then load", "t": "Most climbers in one small study got better by cutting the load. 3 of 12 needed surgery.", "src": [ "hamate" ], "ex": [ "wristMove", "wristIso" ] }
+ ],
+ "time": { "t": "Those climbers were free of symptoms after 6 to 24 weeks, about 11 on average.", "src": [ "hamate" ]
+ },
+ "climb": { "t": "All 12 got back to their old level.", "src": [ "hamate" ]
+ },
+ "seen": { "level": "days", "t": "If it's sore over the hook after a knock or hard pull, or the little finger tingles.", "src": [ "hamate", "guyon" ]
+ } },
+{
+ "id": "metacarpal",
+ "name": "Broken bone in the hand",
+ "sub": "A metacarpal, often the little finger's (boxer's fracture)",
+ "at": { "hand/back": 2.5, "mcp/back": 2, "palm-mid/palm": 1, "palm-little/*": 1.5, "t-base/*": 1.5, "mcp/side": 1
+ },
+ "fits": { "start": [ "fall" ], "when": [ "grip", "press", "bend", "rest" ], "signs": [ "odd", "bruise", "swell" ]
+ },
+ "strong": [ "odd", "bruise"
+ ],
+ "needs": [ "fall", "odd"
+ ],
+ "show": [ "msk:metacarpals"
+ ],
+ "what": { "t": "The metacarpals are the five long bones in the hand. Punching something hard often breaks the neck of the fifth.", "src": [ "boxer" ]
+ },
+ "gives": [ { "t": "Pain, swelling and bruising on the back of the hand. The knuckle may sink.", "src": [ "boxer" ] }
+ ],
+ "tests": [ { "n": "Look along the fingers", "t": "Bend the knuckles. The fingers should lie side by side. Any crossing needs a hand surgeon.", "src": [ "boxer" ] }
+ ],
+ "now": [ { "t": "Rest it, keep it up, and take rings off.", "src": [ "nhsFinger" ] }
+ ],
+ "rehab": [ { "h": "Weeks 0 to 6", "t": "A splint with the knuckles bent. It usually takes 4 to 6 weeks to heal, and moving early helps.", "src": [ "boxer" ], "ex": [] }, { "h": "When the splint comes off", "t": "Get the knuckles moving again.", "src": [ "boxer", "glides" ], "ex": [ "glides", "openClose" ] }
+ ],
+ "time": { "t": "About 4 to 6 weeks to heal.", "src": [ "boxer" ]
+ },
+ "seen": { "level": "now", "t": "Get an X-ray today. If a tooth cut the skin over the knuckle, tell them, because it can get badly infected.", "src": [ "boxer", "handInf" ]
+ } },
+{
+ "id": "carpal",
+ "name": "Carpal tunnel syndrome",
+ "sub": "The median nerve is squeezed at the wrist",
+ "at": { "wrist-mid/palm": 2.5, "palm-thumb/palm": 2, "palm-mid/palm": 1.5, "tip/palm": 1, "wrist-thumb/palm": 1, "t-tip/palm": 1, "forearm/palm": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "grip", "bendf", "bendb", "rest" ], "angle": [ "forward", "back" ], "signs": [ "numb-m", "night", "weak" ]
+ },
+ "strong": [ "numb-m", "night"
+ ],
+ "needs": [ "numb-m", "night"
+ ],
+ "show": [ "neuro:median-nerve", "s:flexor-retinaculum-wrist"
+ ],
+ "what": { "t": "The median nerve shares a tunnel with nine tendons. Bending the wrist either way raises the pressure in it 8 to 10 times.", "src": [ "cts" ]
+ },
+ "gives": [ { "t": "Tingling, numbness and pain in the thumb, index, middle and half the ring finger. It's worse at night and better for shaking the hand.", "src": [ "cts" ] }
+ ],
+ "tests": [ { "n": "Press on the tunnel", "t": "Press firmly with your thumb just past the wrist crease for 30 seconds. Tingling in those fingers points here.", "src": [ "cts" ] }, { "n": "Phalen's test", "t": "Let both wrists hang bent forwards for a minute. It finds about 2 in 3, so a normal test doesn't rule it out.", "src": [ "cts" ], "move": "wrist-bend" }
+ ],
+ "now": [ { "t": "Wear a splint at night that keeps the wrist straight.", "src": [ "nhsCts" ] }
+ ],
+ "rehab": [ { "h": "First weeks", "t": "The splint can take up to 6 weeks to help. The NHS says there's only a little evidence for hand exercises.", "src": [ "nhsCts" ], "ex": [] }, { "h": "If that isn't enough", "t": "A steroid injection, or a small operation to open the tunnel.", "src": [ "nhsCts", "cts" ], "ex": [] }
+ ],
+ "time": { "t": "It sometimes clears up by itself in a few months.", "src": [ "nhsCts" ]
+ },
+ "seen": { "level": "gp", "t": "If it's getting worse or not going. Go soon if the thumb is getting weak or it's numb all the time.", "src": [ "nhsCts", "cts" ]
+ } },
+{
+ "id": "guyon",
+ "name": "Squeezed ulnar nerve",
+ "sub": "At the heel of the hand, on the little finger side",
+ "at": { "palm-little/palm": 2, "wrist-little/palm": 2, "prox/palm": 0.4, "tip/palm": 0.5
+ },
+ "fits": { "start": [ "slow" ], "when": [ "weight", "grip", "rest", "press" ], "signs": [ "numb-u", "weak" ]
+ },
+ "strong": [ "numb-u"
+ ],
+ "needs": [ "numb-u"
+ ],
+ "show": [ "neuro:ulnar-nerve", "msk:pisiform", "msk:hamate"
+ ],
+ "what": { "t": "The ulnar nerve and artery pass between the pisiform and the hook of the hamate, in Guyon's canal. Leaning on it for a long time, or a ganglion, can squeeze it.", "src": [ "guyon" ]
+ },
+ "gives": [ { "t": "Numbness in the ring and little fingers, and a weak pinch. The back of the hand feels normal.", "src": [ "guyon" ] }
+ ],
+ "tests": [ { "n": "Feel the back of the hand", "t": "If the skin there is numb too, the nerve is probably squeezed higher up, often at the elbow.", "src": [ "guyon" ] }, { "n": "Pinch a sheet of paper", "t": "Hold it between a straight thumb and the side of the index finger while someone pulls. If the thumb has to bend, the muscle is weak.", "src": [ "guyon" ] }
+ ],
+ "now": [ { "t": "Take the pressure off the heel of the hand.", "src": [ "guyon" ] }
+ ],
+ "rehab": [ { "h": "Take the pressure off", "t": "Padding, a change in what you do, and sometimes a splint.", "src": [ "guyon" ], "ex": [] }
+ ],
+ "time": { "t": "It depends on what's squeezing it.", "src": [ "guyon" ]
+ },
+ "seen": { "level": "gp", "t": "If numbness doesn't go away, or the hand is weak or getting thinner between the bones.", "src": [ "guyon", "nhsPalm" ]
+ } },
+{
+ "id": "scaphoid",
+ "name": "Broken scaphoid",
+ "sub": "A small bone at the base of the thumb, easy to miss",
+ "at": { "wrist-thumb/back": 3, "wrist-thumb/side": 3, "wrist-thumb/palm": 2.5, "t-base/side": 1.8, "t-base/back": 1.8, "t-base/palm": 1.2
+ },
+ "fits": { "start": [ "fall" ], "when": [ "weight", "grip", "bendb", "press", "pinch" ], "angle": [ "back" ], "signs": [ "swell", "weak", "bruise" ]
+ },
+ "strong": [ "fall", "weight"
+ ],
+ "needs": [ "fall"
+ ],
+ "show": [ "msk:scaphoid"
+ ],
+ "what": { "t": "It's the carpal bone most often broken, usually by a fall on an outstretched hand. Its blood comes in from the far end, so the near end can heal badly.", "src": [ "scaphoid" ]
+ },
+ "gives": [ { "t": "An ache at the thumb side of the wrist after a fall. It can feel like only a sprain.", "src": [ "scaphoid" ] }
+ ],
+ "tests": [ { "n": "Press the snuffbox", "t": "It's the dip at the base of the thumb when you stretch the thumb out. Soreness there after a fall is treated as a break until proved otherwise.", "src": [ "scaphoid" ] }, { "n": "Push the thumb in", "t": "Push gently along the thumb towards the wrist. Pain deep in the wrist counts too.", "src": [ "scaphoid" ] }
+ ],
+ "now": [ { "t": "Treat it as broken. Keep it still, and don't lean on it.", "src": [ "scaphoid" ] }
+ ],
+ "rehab": [ { "h": "The first 2 weeks", "t": "A splint or cast, then another look. Up to 1 in 4 breaks don't show on the first X-ray.", "src": [ "scaphoid", "scaphHey" ], "ex": [ "openClose" ] }, { "h": "If it is broken", "t": "6 to 24 weeks in a cast, or a screw, depending on where the break is.", "src": [ "scaphoid" ], "ex": [] }, { "h": "Once it's healed", "t": "Movement first, then strength, then weight through the hand.", "src": [ "wristFree", "wristStable" ], "ex": [ "wristMove", "wristLoad", "kneel" ] }
+ ],
+ "time": { "t": "From 6 to 8 weeks near the thumb end to 12 to 24 weeks at the near end. About 3 months before sport.", "src": [ "scaphoid" ]
+ },
+ "seen": { "level": "now", "t": "Get an X-ray today or tomorrow. A missed break can stop healing and wear out the wrist.", "src": [ "scaphoid" ]
+ } },
+{
+ "id": "radius",
+ "name": "Broken wrist",
+ "sub": "Usually the end of the radius",
+ "at": { "wrist-thumb/*": 1.8, "wrist-mid/*": 2, "wrist-little/*": 1.3, "forearm/*": 1.8
+ },
+ "fits": { "start": [ "fall" ], "when": [ "rest", "press", "bendb", "bendf", "twist", "weight" ], "angle": [ "any" ], "signs": [ "odd", "swell", "bruise" ]
+ },
+ "strong": [ "odd"
+ ],
+ "needs": [ "fall", "odd"
+ ],
+ "show": [ "msk:radius", "msk:ulna"
+ ],
+ "what": { "t": "A fall on an outstretched hand can break the end of the radius, sometimes with the tip of the ulna.", "src": [ "nhsWrist" ]
+ },
+ "gives": [ { "t": "Pain, swelling and bruising, and a wrist that's hard to move. It's hard to tell from a bad sprain without an X-ray.", "src": [ "nhsWrist" ] }
+ ],
+ "tests": [ { "n": "Don't test it", "t": "If it's badly swollen, bent out of shape or you can't move it, leave it alone and get an X-ray.", "src": [ "nhsWrist" ] }
+ ],
+ "now": [ { "t": "Support it in a sling, take rings and watches off, and hold a wrapped ice pack on it for up to 20 minutes. Don't eat or drink, in case you need an operation.", "src": [ "nhsWrist" ] }
+ ],
+ "rehab": [ { "h": "In a cast", "t": "Keep the fingers moving.", "src": [ "nhsWrist", "glides" ], "ex": [ "openClose" ] }, { "h": "When it comes off", "t": "Expect stiffness. Start with movement, then strength.", "src": [ "nhsWrist", "wristFree" ], "ex": [ "wristMove", "turn", "wristLoad" ] }
+ ],
+ "time": { "t": "About 6 to 12 weeks, and longer if it's a bad break. It can be stiff and weak for months after.", "src": [ "nhsWrist" ]
+ },
+ "seen": { "level": "now", "t": "Go to A&E if it's an odd shape, numb or tingling, or bone is showing. Otherwise call 111 today.", "src": [ "nhsWrist" ]
+ } },
+{
+ "id": "scapholunate",
+ "name": "Scapholunate ligament injury",
+ "sub": "Between two small bones in the middle of the wrist",
+ "at": { "wrist-mid/back": 3, "wrist-thumb/back": 2
+ },
+ "fits": { "start": [ "fall" ], "when": [ "weight", "bendb", "grip" ], "angle": [ "back" ], "signs": [ "click", "weak", "swell", "loose" ]
+ },
+ "strong": [ "weight"
+ ],
+ "show": [ "hand:scapholunate", "msk:scaphoid", "msk:lunate"
+ ],
+ "what": { "t": "A short, strong ligament ties the scaphoid to the lunate. It's the most often injured ligament in the wrist, usually by a fall with the hand bent back.", "src": [ "sprain", "sl" ]
+ },
+ "gives": [ { "t": "Pain on the back of the wrist towards the thumb. Press-ups hurt.", "src": [ "sprain" ] }, { "t": "Sometimes a clunk, and a weak grip.", "src": [ "sl" ] }
+ ],
+ "tests": [ { "n": "Lean on it", "t": "Try a gentle press-up against a wall. Pain in the back of the wrist points here.", "src": [ "sprain" ] }, { "n": "Watson's test", "t": "For a clinician. They press the scaphoid from the front while tilting the wrist, and feel for a clunk.", "src": [ "sl" ] }
+ ],
+ "now": [ { "t": "Rest it in a splint, and don't lean on it.", "src": [ "sl" ] }
+ ],
+ "rehab": [ { "h": "New, and still lined up", "t": "Held still first. How long depends on the scan.", "src": [ "sl" ], "ex": [] }, { "h": "Then", "t": "Movement, holds, then control.", "src": [ "wristIso", "wristStable" ], "ex": [ "wristMove", "wristIso", "ball", "wall" ] }
+ ],
+ "time": { "t": "People treated within 3 months do better.", "src": [ "sl" ]
+ },
+ "seen": { "level": "days", "t": "If it's still sore after a week or two, or it clunks. A gap between the bones wears the wrist out over years.", "src": [ "sl" ]
+ } },
+{
+ "id": "sprain",
+ "name": "Wrist sprain",
+ "sub": "Stretched ligaments, with nothing torn through",
+ "at": { "wrist-mid/*": 2, "wrist-thumb/*": 1.2, "wrist-little/*": 1.2, "forearm/*": 0.6
+ },
+ "fits": { "start": [ "fall", "pull" ], "when": [ "bendb", "bendf", "weight", "twist" ], "angle": [ "back", "forward" ], "signs": [ "swell", "bruise" ]
+ },
+ "strong": [],
+ "show": [ "s:articular-capsule-of-radiocarpal-joint", "hand:dorsal-radiocarpal", "hand:radioscaphocapitate"
+ ],
+ "what": { "t": "Short ligaments join the radius, ulna and eight carpal bones. A sprain stretches some of them.", "src": [ "sprain" ]
+ },
+ "gives": [ { "t": "Sore and a bit swollen after a fall or twist, and starting to ease within a day or two.", "src": [ "sprain" ] }
+ ],
+ "tests": [ { "n": "Rule out the scaphoid first", "t": "Press the dip at the base of the thumb. If it's sore after a fall, get an X-ray.", "src": [ "scaphoid" ] }
+ ],
+ "now": [ { "t": "Rest it from heavy use, but keep it moving gently.", "src": [ "wristFree" ] }
+ ],
+ "rehab": [ { "h": "From the start", "t": "Gentle movement, 3 or 4 times a day.", "src": [ "wristFree" ], "ex": [ "wristMove", "turn", "openClose" ] }, { "h": "As it eases", "t": "Holds, then weights, then weight through the hand.", "src": [ "wristIso", "wristStrong", "wristStable" ], "ex": [ "wristIso", "wristLoad", "kneel" ] }
+ ],
+ "time": { "t": "Most settle in 2 to 6 weeks.", "src": [ "sprain" ]
+ },
+ "seen": { "level": "self", "t": "See someone if it isn't clearly better in 2 weeks, or if you can't lean on it. Real tears are often called sprains at first.", "src": [ "nhsWpain", "sprain" ]
+ } },
+{
+ "id": "tfcc",
+ "name": "TFCC injury",
+ "sub": "The cushion between the ulna and the wrist, on the little finger side",
+ "at": { "wrist-little/side": 3.5, "wrist-little/back": 3, "wrist-little/palm": 2
+ },
+ "fits": { "start": [ "fall", "pull", "slow" ], "when": [ "twist", "tilt", "weight", "grip" ], "angle": [ "any", "back" ], "signs": [ "click", "weak", "loose" ]
+ },
+ "strong": [ "twist", "click"
+ ],
+ "show": [ "s:articular-disc-of-distal-radio-ulnar-joint", "hand:dorsal-radioulnar", "hand:palmar-radioulnar", "hand:ulnotriquetral", "hand:ulnolunate"
+ ],
+ "what": { "t": "The triangular fibrocartilage complex cushions the little finger side of the wrist and steadies the radius on the ulna. It tears in a fall, or wears.", "src": [ "tfcc" ]
+ },
+ "gives": [ { "t": "Pain on the little finger side, worse with use, with clicking or a weak grip.", "src": [ "tfcc" ] }
+ ],
+ "tests": [ { "n": "Press the hollow", "t": "Feel for the soft dip between the bony bump of the ulna and the tendon in front of it. In one study, soreness there picked up 95% of these injuries and tears of the ulnotriquetral ligament.", "src": [ "sprain" ] }, { "n": "Push up from a chair", "t": "Press down on the arms of a chair to stand. Pain on the little finger side points here.", "src": [ "tfcc" ] }
+ ],
+ "now": [ { "t": "Avoid twisting and leaning on it. A splint can help it settle.", "src": [ "tfcc" ] }
+ ],
+ "rehab": [ { "h": "Steady it", "t": "Holds first, without letting the wrist move.", "src": [ "worcs", "wristIso" ], "ex": [ "wristIso" ] }, { "h": "Strengthen it", "t": "Move on when the last stage is comfortable, not by the week.", "src": [ "worcs" ], "ex": [ "wristLoad", "turn" ] }, { "h": "Lean on it", "t": "Weight through the hand comes last.", "src": [ "worcs", "wristStable" ], "ex": [ "ball", "wall", "kneel", "drop" ] }
+ ],
+ "time": { "t": "If the joint between the bones is steady, it's usual to try about 6 months without surgery.", "src": [ "tfcc" ]
+ },
+ "climb": { "t": "In one study of 69 climbers with wrist injuries, most were on this side and had come on slowly. 61 of the 78 injuries were treated without surgery, and about a third still felt it a little.", "src": [ "wristClimb" ]
+ },
+ "seen": { "level": "gp", "t": "If it's no better in 2 weeks. Go sooner if the end of the ulna feels loose or stands out more than on the other side.", "src": [ "nhsWpain", "tfcc" ]
+ } },
+{
+ "id": "ecu",
+ "name": "Extensor carpi ulnaris tendon",
+ "sub": "The tendon in the groove behind the bony bump of the ulna",
+ "at": { "wrist-little/back": 3, "wrist-little/side": 2.5, "forearm/back": 1.2
+ },
+ "fits": { "start": [ "slow", "pull" ], "when": [ "tilt", "twist", "bendb" ], "angle": [ "back" ], "signs": [ "click", "creak", "swell" ]
+ },
+ "strong": [ "tilt"
+ ],
+ "show": [ "s:extensor-carpi-ulnaris", "hand:sheath-6"
+ ],
+ "what": { "t": "It lifts the wrist and tilts it to the little finger side. It sits in a groove on the ulna under its own strap. The tendon can get sore, or snap out of the groove if the strap tears.", "src": [ "ecuPath" ]
+ },
+ "gives": [ { "t": "Soreness you can trace along the tendon, from the ulna to the base of the little finger's metacarpal.", "src": [ "ecuPath" ] }, { "t": "A painful snap when you turn the palm up, if it's slipping.", "src": [ "ecuPath", "ecuSub" ] }
+ ],
+ "tests": [ { "n": "Lift and tilt", "t": "Bend the wrist back and towards the little finger against your other hand. Pain along the tendon points here.", "src": [ "ecuPath" ] }, { "n": "Thumb test", "t": "Elbow on a table, palm facing you, fingers spread. Have someone push your thumb in while you resist. Pain at the back of the ulna points to the tendon rather than the cushion below it.", "src": [ "ecuPath", "ecuSub" ] }
+ ],
+ "now": [ { "t": "Rest it from turning and tilting. A splint with the wrist bent back a little can take the strain off.", "src": [ "ecuPath" ] }
+ ],
+ "rehab": [ { "h": "Settle it", "t": "A sore tendon usually settles with rest and a splint, about 3 weeks if it's bad.", "src": [ "ecuPath" ], "ex": [ "wristMove" ] }, { "h": "Load it", "t": "Holds, then slow lifts and tilts.", "src": [ "wristIso", "wristStrong" ], "ex": [ "wristIso", "wristLoad" ] }
+ ],
+ "time": { "t": "If the strap has torn, it's about 6 weeks held still, and sometimes surgery.", "src": [ "ecuPath", "ecuSub" ]
+ },
+ "seen": { "level": "gp", "t": "If you can see or feel the tendon snap out of place.", "src": [ "ecuPath" ]
+ } },
+{
+ "id": "ganglion",
+ "name": "Ganglion",
+ "sub": "A lump of thick fluid from a joint or tendon sleeve",
+ "at": { "wrist-mid/back": 2, "wrist-thumb/palm": 1.8, "wrist-thumb/back": 1, "prox/palm": 1, "mcp/palm": 1, "wrist-mid/palm": 1, "wrist-little/*": 0.6, "hand/back": 0.8
+ },
+ "fits": { "start": [ "slow" ], "when": [ "bendb", "weight", "press" ], "angle": [ "back" ], "signs": [ "lump" ]
+ },
+ "strong": [ "lump"
+ ],
+ "needs": [ "lump"
+ ],
+ "show": [ "hand:scapholunate", "hand:dorsal-radiocarpal"
+ ],
+ "what": { "t": "The most common lump in the hand and wrist. About 7 in 10 are on the back of the wrist, from near the scapholunate ligament.", "src": [ "ganglion" ]
+ },
+ "gives": [ { "t": "A firm, smooth lump, about 1 to 3 cm. Many don't hurt. It may ache when the wrist moves.", "src": [ "ganglion" ] }
+ ],
+ "tests": [ { "n": "Watch its size", "t": "One that comes and goes is reassuring. Have any new lump looked at once.", "src": [ "ganglion" ] }
+ ],
+ "now": [ { "t": "Leave it alone if it isn't bothering you. Don't hit it.", "src": [ "ganglion" ] }
+ ],
+ "rehab": [ { "h": "If it bothers you", "t": "It can be drained, but often comes back. Surgery to remove it comes back less.", "src": [ "ganglion" ], "ex": [] }
+ ],
+ "time": { "t": "Some go by themselves.", "src": [ "ganglion" ]
+ },
+ "seen": { "level": "gp", "t": "To check what the lump is, or if it's sore or tingling.", "src": [ "ganglion" ]
+ } },
+{
+ "id": "intersection",
+ "name": "Intersection syndrome",
+ "sub": "Two sets of tendons rub where they cross, above the wrist",
+ "at": { "forearm/back": 3, "forearm/side": 2.5, "wrist-thumb/back": 1
+ },
+ "fits": { "start": [ "slow" ], "when": [ "bendb", "thumb", "grip", "twist" ], "angle": [ "back", "forward" ], "signs": [ "creak", "swell" ]
+ },
+ "strong": [ "creak"
+ ],
+ "show": [ "s:abductor-pollicis-longus", "s:extensor-pollicis-brevis", "s:extensor-carpi-radialis-longus", "s:extensor-carpi-radialis-brevis"
+ ],
+ "what": { "t": "The thumb's tendons cross over the wrist extensors about 4 to 6 cm above the wrist. Lots of repeated wrist movement makes them rub.", "src": [ "inter" ]
+ },
+ "gives": [ { "t": "Pain and swelling on the thumb side of the forearm, a few centimetres above the wrist. It may creak.", "src": [ "inter" ] }
+ ],
+ "tests": [ { "n": "Feel for creaking", "t": "Rest a hand on the sore spot and bend the wrist and thumb back against resistance. De Quervain's hurts lower, at the wrist, and doesn't creak.", "src": [ "inter" ] }
+ ],
+ "now": [ { "t": "Rest from the movement that set it off. A thumb and wrist splint can help.", "src": [ "inter" ] }
+ ],
+ "rehab": [ { "h": "As it settles", "t": "Movement, then holds, then slow lifts.", "src": [ "wristFree", "wristIso", "wristStrong" ], "ex": [ "wristMove", "wristIso", "wristLoad" ] }
+ ],
+ "time": { "t": "Most settle without surgery.", "src": [ "inter" ]
+ },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks of rest from it.", "src": [ "nhsWpain" ]
+ } },
+{
+ "id": "kienbock",
+ "name": "Kienböck disease",
+ "sub": "The lunate loses its blood supply",
+ "at": { "wrist-mid/back": 1.8, "wrist-mid/palm": 0.8
+ },
+ "fits": { "start": [ "slow" ], "when": [ "weight", "bendb", "grip" ], "angle": [ "back" ], "signs": [ "weak", "stiff", "swell" ]
+ },
+ "strong": [],
+ "show": [ "msk:lunate"
+ ],
+ "what": { "t": "The lunate, in the middle of the wrist, slowly loses its blood supply and can collapse. It's rare, and mostly affects men aged 20 to 40.", "src": [ "kien" ]
+ },
+ "gives": [ { "t": "Pain in the middle of the back of one wrist, stiffness and a weak grip, often with no injury.", "src": [ "kien" ] }
+ ],
+ "tests": [ { "n": "Press the middle", "t": "Soreness right over the lunate, in the middle of the back of the wrist, that goes on for weeks is worth an X-ray.", "src": [ "kien" ] }
+ ],
+ "now": [ { "t": "Don't lean on it, and get it looked at.", "src": [ "kien" ] }
+ ],
+ "rehab": [ { "h": "Depends on the stage", "t": "Rest in a splint or cast early on. Later stages may need surgery.", "src": [ "kien" ], "ex": [] }
+ ],
+ "time": { "t": "It changes over months to years.", "src": [ "kien" ]
+ },
+ "seen": { "level": "gp", "t": "For wrist pain in the middle that has lasted weeks with no injury. It needs an X-ray or MRI.", "src": [ "kien" ]
+ } }
+]
+}

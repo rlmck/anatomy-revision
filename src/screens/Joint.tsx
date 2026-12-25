@@ -3,14 +3,16 @@ import type { App } from "../app";
 import { cardById, topicById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { AtlasIcon, Back, Next, Tick } from "../icons";
-import { type Chapter, jointById, joints, jointSources, type JointText, type ListBlock, type TableBlock } from "../jointPages";
+import { type Chapter, jointById, joints, jointSources, type JointText, type ListBlock, type TableBlock, titleOf } from "../jointPages";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
 import { EVERYTHING } from "../practice";
 import { scrollTop } from "../shell";
 import { partKey } from "../whole";
+import { lower } from "../words";
 import { Sources } from "./Conditions";
 import { Page } from "./Root";
+import { SoreDoor } from "./SoreDoor";
 
 /** What's covered, and what has been uncovered since. A covered answer isn't on the page at all, so nothing can read it out. */
 interface Cover {
@@ -167,6 +169,7 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
           <b>Extra to the course.</b> This is general information. It can't tell you what's wrong with a sore joint, or replace a physiotherapist's advice.
         </p>
       )}
+      {c.extra && place === "hand" && <SoreDoor app={app} />}
       <div class="chapter-head">
         <h2>{c.h}</h2>
         <button type="button" class="chip" aria-pressed={on} onClick={flip}>
@@ -228,17 +231,17 @@ function Finish({ app, j, again }: { app: App; j: JointText; again: () => void }
       <h2 ref={heading} tabIndex={-1}>
         That's the whole {j.name.toLowerCase()}
       </h2>
-      <p>All {course} chapters, from the type of joint to its ligaments{course < j.chapters.length && ", and there are extras to read any time"}. It sticks best if you call it to mind, so try some now or cover the answers another day.</p>
+      <p>All {course} chapters, from the type of joint to {j.chapters[course - 1]!.tab === "Ligaments" ? "its ligaments" : "how it moves"}{course < j.chapters.length && ", and there are extras to read any time"}. It sticks best if you call it to mind, so try some now or cover the answers another day.</p>
       <div class="go">
         <button type="button" class="btn" onClick={round("quiz")}>
-          Quiz on the {j.name.toLowerCase()}
+          Quiz on the {topic.short}
           <kbd>Q</kbd>
         </button>
         <button type="button" class="btn quiet" onClick={round("label")}>
           Label it<kbd>L</kbd>
         </button>
         <button type="button" class="btn quiet" onClick={() => app.go("guide", { args: [j.topic] })}>
-          Back to the {j.name.toLowerCase()} guide<kbd>Esc</kbd>
+          Back to the {topic.short} guide<kbd>Esc</kbd>
         </button>
         <button type="button" class="text" onClick={again}>
           Start again from the first chapter
@@ -281,11 +284,11 @@ export function JointPage({ app, id }: { app: App; id: string }) {
             }}
           >
             <Back />
-            {j.name} guide
+            {topicById.get(j.topic)!.name} guide
           </a>
           <div class="title">
             <h1 ref={heading} tabIndex={-1}>
-              {j.name} joint
+              {titleOf(j)}
             </h1>
             {at === 0 && <p class="first">{j.what.t}</p>}
           </div>
@@ -338,33 +341,35 @@ export function JointPage({ app, id }: { app: App; id: string }) {
   );
 }
 
-/** The way in from the guide to the same joint. */
+/** The way in from a guide to its joints. */
 export function JointLink({ app, topic }: { app: App; topic: string }) {
-  const j = joints.find((x) => x.topic === topic);
-  if (!j) return null;
-  const finished = app.read.includes(partKey(j.id, "end"));
+  const its = joints.filter((x) => x.topic === topic);
+  if (!its.length) return null;
   return (
     <section class="in-full">
-      <a
-        href={`#/joint/${j.id}`}
-        onClick={(e) => {
-          e.preventDefault();
-          app.go("joint", { args: [j.id], from: e.currentTarget.querySelector(".pic") });
-        }}
-      >
-        <Plate id={j.pic} alt="" grow />
-        <span>
-          <b>The {j.name.toLowerCase()} joint in full</b>
-          <span>Every landmark, muscle and ligament on numbered pictures. Cover the answers to test yourself.</span>
-          {finished && (
-            <span class="finished">
-              <Tick />
-              Read to the end
-            </span>
-          )}
-        </span>
-        <Next />
-      </a>
+      {its.map((j) => (
+        <a
+          key={j.id}
+          href={`#/joint/${j.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            app.go("joint", { args: [j.id], from: e.currentTarget.querySelector(".pic") });
+          }}
+        >
+          <Plate id={j.pic} alt="" grow />
+          <span>
+            <b>The {lower(titleOf(j))} in full</b>
+            <span>{j.about ?? "Every landmark, muscle and ligament on numbered pictures. Cover the answers to test yourself."}</span>
+            {app.read.includes(partKey(j.id, "end")) && (
+              <span class="finished">
+                <Tick />
+                Read to the end
+              </span>
+            )}
+          </span>
+          <Next />
+        </a>
+      ))}
     </section>
   );
 }

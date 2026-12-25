@@ -5,7 +5,7 @@ import { ACTIONS, boneOf, filesFor, GRIPS, GROUPS, isNerve, isVessel, NERVES, on
 import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
 import { look, NONE } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
-import { between, lean, MOVES, RIG, rigs } from "../src/atlas/moves";
+import { between, lean, MOVES, RIG, RIGS, rigs } from "../src/atlas/moves";
 import { landmarks, SKULL, structureById, structures } from "../src/atlas/structures";
 import { cardById, cards, topicById } from "../src/content";
 import { find } from "../src/find";
@@ -145,7 +145,7 @@ it("keeps a belly on the bone it lies against", () => {
 });
 
 it("starts and ends every movement where it says", () => {
-  for (const m of Object.values(MOVES)) expect(rigs(m.to)).toHaveLength(13);
+  for (const m of Object.values(MOVES)) expect(rigs(m.to)).toHaveLength(RIGS);
   for (const m of Object.values(MOTIONS)) {
     if (!m.loop) expect(poseAt(m, 1)).toEqual({ ...Object.fromEntries(Object.keys(m.from).map((k) => [k, 0])), ...m.to });
     for (const id of [...(m.pull ?? []), ...(m.whole ?? [])]) expect(structureById.has(id), id).toBe(true);

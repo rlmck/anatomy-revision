@@ -34,7 +34,7 @@ export function Search({ app }: { app: App }) {
 
   const guide = (f: Found) => app.go("guide", { args: f.kind === "topic" ? [f.id] : [cardById.get(f.id)!.topic, f.id] });
   const atlas = (f: Found) => app.go("atlas", { args: [placeOf(f.id)?.id ?? "shoulder", f.id] });
-  const open = (f: Found) => (f.kind === "condition" || f.kind === "joint" ? app.go(f.kind, { args: [f.id] }) : f.kind !== "topic" && onBody(f.id) ? atlas(f) : guide(f));
+  const open = (f: Found) => (f.kind === "condition" || f.kind === "joint" || f.kind === "diagnose" ? app.go(f.kind, { args: f.id ? [f.id] : [] }) : f.kind !== "topic" && onBody(f.id) ? atlas(f) : guide(f));
 
   return (
     <dialog class="search" ref={box} aria-label="Search" onCancel={close} onClose={closed} onClick={(e) => e.target === e.currentTarget && close()}>
@@ -94,7 +94,7 @@ export function Search({ app }: { app: App }) {
                 <b>{f.name}</b>
                 <span>{f.about}</span>
               </span>
-              <em>{f.kind === "condition" ? "Condition" : f.kind === "joint" ? "Joint" : f.kind !== "topic" && onBody(f.id) ? "Atlas" : "Guide"}</em>
+              <em>{f.kind === "condition" ? "Condition" : f.kind === "joint" ? "Joint" : f.kind === "diagnose" ? "Diagnose" : f.kind !== "topic" && onBody(f.id) ? "Atlas" : "Guide"}</em>
             </li>
           ))}
         </ul>

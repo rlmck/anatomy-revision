@@ -4,7 +4,7 @@ import { open, tap, test } from "./helpers";
 
 interface Item { n: string; t: string; pin?: number[] }
 interface Block { hide?: "all" | "text"; pic?: string; items?: Item[]; rows?: { h: string; c: string[] }[] }
-interface Joint { id: string; name: string; topic: string; chapters: { tab: string; h: string; extra?: boolean; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
+interface Joint { id: string; name: string; title?: string; topic: string; chapters: { tab: string; h: string; extra?: boolean; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
 const { list } = JSON.parse(readFileSync("content/joints.json", "utf8")) as { list: Joint[] };
 const said = (page: Page) => page.locator("main").innerText();
 const veil = (page: Page) => page.getByRole("button", { name: "Cover the answers" });
@@ -97,6 +97,17 @@ test("a joint is reached from its guide and from search, and keeps its chapter",
   await page.getByRole("combobox").fill(`${j.name} joint in full`);
   await page.getByRole("option").first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${j.name} joint`);
+});
+
+test("a guide with two joints leads to each, by its own name", async ({ page, hasTouch }) => {
+  await open(page);
+  const both = list.filter((j) => j.topic === "arm");
+  expect(both.length).toBe(2);
+  for (const [i, j] of both.entries()) {
+    await page.goto("./#/guide/arm");
+    await tap(page.locator(".in-full a").nth(i), hasTouch);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(j.title ?? `${j.name} joint`);
+  }
 });
 
 test("chapters beyond the course say so, and the course's don't", async ({ page, isMobile }) => {

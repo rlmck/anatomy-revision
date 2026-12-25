@@ -72,8 +72,11 @@ const RIGS = [
 ];
 const parentOf = new Map(JSON.parse(readFileSync(listFile, "utf8")).o.map((o) => [o[0], o[2]]).concat([...HEAD_BONE]));
 const rigOf = (name) => {
-  const thumb = /^First metacarpal|first finger of hand/.test(name);
-  if (thumb) return 11;
+  if (/^First metacarpal/.test(name)) return 11;
+  // Each bone of a finger is its own group, so that the fingers bend.
+  const [, bone, finger] = name.match(/^(Proximal|Middle|Distal) phalanx of (\w+) finger of hand/) ?? [];
+  if (finger === "first") return bone === "Proximal" ? 25 : 26;
+  if (finger) return 13 + ["second", "third", "fourth", "fifth"].indexOf(finger) * 3 + ["Proximal", "Middle", "Distal"].indexOf(bone);
   return RIGS.find(([, re]) => re.test(name))?.[0] ?? 0;
 };
 

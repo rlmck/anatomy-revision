@@ -25,6 +25,8 @@ export interface Scene {
   find?: readonly string[];
   /** A point on the model whose place is wanted. */
   mark?: [number, number, number];
+  /** Fingers pointing up, the way you see your own hand. */
+  over?: boolean;
   /** The right leg by itself, as Label it draws it. */
   right?: boolean;
   /** Points at where a muscle starts (1) or ends (2). */
@@ -40,6 +42,9 @@ export interface Scene {
   /** Muscles drawn as strands, and how hard they're pulling. */
   pull?: readonly string[];
   tight?: number;
+  /** Fingers to draw the long flexor tendon of, and pulleys that aren't holding it. */
+  tendons?: readonly number[];
+  without?: readonly string[];
   /** Quarter turns of the finished picture, clockwise: a body lying down. */
   quarter?: number;
   /** Also save where a pointer can go for every card in view. */
@@ -239,7 +244,48 @@ const jointScene = (id: string, view: View, only: RegExp, h = 640): Scene => ({
   id: `joint-${id}`, w: 720, h, view, halve: true, right: true,
   look: (s, role, pack) => (role || pack !== "body" || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1 }),
 });
+/** The same for the wrist and hand, with fingers up, and with parts from the hand's own file. */
+const handScene = (id: string, view: View, only: RegExp, h = 640, { tint, ...extra }: Partial<Scene> & { tint?: RegExp } = {}): Scene => ({
+  id: `joint-${id}`, w: 720, h, view, halve: true, right: true, over: true,
+  look: (s, role) => (role || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1, tint: tint?.test(s.id) }),
+  ...extra,
+});
+const CARPALS = "scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate";
+const WRIST = `radius|ulna|metacarpals|${CARPALS}`;
+const HAND = new RegExp(`^(msk:(${WRIST})|s:phalanges-hand)$`);
+const and = (more: string, bones = HAND.source) => new RegExp(`${bones}|${more}`);
+const wristBones = `^msk:(${WRIST})$`;
+const LIGS_PALM = "^hand:(scapholunate|lunotriquetral|radioscaphocapitate|palmar-radioulnar|ulnolunate|ulnotriquetral|ulnocapitate|pisohamate|pisometacarpal)|collateral-ligament-of-wrist";
+const LIGS_BACK = "^hand:(scapholunate|lunotriquetral|dorsal-radiocarpal|dorsal-intercarpal|dorsal-radioulnar)|collateral-ligament-of-wrist";
+const hands = (): Scene[] => [
+  handScene("wrist-palm", V3([-0.262, 0.838, 0.02], 0.052), new RegExp(wristBones)),
+  handScene("wrist-back", V3([-0.258, 0.842, 0.02], 0.052, 180), new RegExp(wristBones)),
+  handScene("wrist-ends", V3([-0.254, 0.86, 0.012], 0.024, 0, -72), /^msk:(radius|ulna)$/, 460),
+  handScene("wrist-disc", V3([-0.252, 0.861, 0.012], 0.025, 0, -46), /^msk:(radius|ulna)$|disc-of-distal-radio|radioulnar/, 500),
+  handScene("wrist-inside", V3([-0.252, 0.848, 0.015], 0.032, 180, 0), /^msk:(radius|ulna|lunate|triquetrum|scaphoid)$|disc-of-distal-radio|dorsal-radioulnar|ulnar-collateral-ligament-of-wrist|scapholunate|lunotriquetral/, 580, { tint: /ulnar-collateral|scapholunate|lunotriquetral|radioulnar/ }),
+  handScene("wrist-ligs-palm", V3([-0.26, 0.85, 0.02], 0.034), and(LIGS_PALM, wristBones), 640, { tint: new RegExp(LIGS_PALM) }),
+  handScene("wrist-ligs-back", V3([-0.257, 0.85, 0.02], 0.034, 180), and(LIGS_BACK, wristBones), 640, { tint: new RegExp(LIGS_BACK) }),
+  handScene("wrist-tunnel", V3([-0.264, 0.835, 0.02], 0.05), and("^msk:flexor-digitorum-(superficialis|profundus)$|flexor-pollicis-longus|^neuro:(median|ulnar)-nerve$|digital-branches-(median|ulnar)|superficial-branch-ulnar", wristBones)),
+  handScene("wrist-tunnels-back", V3([-0.255, 0.85, 0.01], 0.06, 180), and("extensor-(digitorum|indicis|digiti-minimi|carpi|pollicis)|abductor-pollicis-longus", wristBones), 700),
+  handScene("wrist-bend", { ...V3([-0.24, 0.97, 0.01], 0.17, 0), wide: 0.55 }, and("s:flexor-carpi|palmaris-longus|^msk:(humerus)$", wristBones), 900),
+  handScene("wrist-lift", { ...V3([-0.24, 0.97, 0.0], 0.17, 180), wide: 0.55 }, and("extensor-carpi|^msk:humerus$", wristBones), 900),
+  handScene("hand-bones", { ...V3([-0.273, 0.785, 0.035], 0.1), wide: 0.85 }, HAND, 800),
+  handScene("hand-joints", { ...V3([-0.273, 0.778, 0.035], 0.092, 180), wide: 0.85 }, HAND, 760),
+  handScene("hand-knuckle", V3([-0.267, 0.783, 0.04], 0.032, 22), and("^hand:(mcp-side|plate-mcp|deep-transverse)"), 640, { tint: /hand:(mcp-side|deep-trans)/ }),
+  handScene("hand-side", V3([-0.276, 0.748, 0.045], 0.052, -88), and("^hand:((mcp|pip|dip)-side-2|plate-(pip|dip)-2)"), 560, { tint: /side-2/, pose: { mcp3: 70, mcp4: 80, mcp5: 80, pip3: 60, pip4: 60, pip5: 60 } }),
+  handScene("hand-pulleys", V3([-0.272, 0.76, 0.045], 0.069), and("^hand:a[1-5]-"), 760, { tendons: [2, 3, 4, 5] }),
+  handScene("hand-sleeves", { ...V3([-0.268, 0.79, 0.04], 0.103), wide: 0.85 }, and("^hand:(sheath-(common|fpl)|a[1-5]-)"), 800),
+  handScene("hand-long-palm", { ...V3([-0.262, 0.89, 0.02], 0.2), wide: 0.6 }, and("^msk:flexor-digitorum-superficialis$"), 900),
+  handScene("hand-long-deep", { ...V3([-0.262, 0.89, 0.02], 0.2), wide: 0.6 }, and("^msk:(flexor-digitorum-profundus)$|flexor-pollicis-longus"), 900),
+  handScene("hand-long-back", V3([-0.262, 0.825, 0.01], 0.13, 180), and("extensor-(digitorum|indicis|digiti-minimi|pollicis)|abductor-pollicis-longus"), 860),
+  handScene("hand-small-palm", V3([-0.268, 0.812, 0.035], 0.058), and("(abductor|flexor)-pollicis-brevis|(abductor|flexor)-digiti-minimi-hand|lumbricals"), 680),
+  handScene("hand-small-deep", V3([-0.268, 0.812, 0.035], 0.058), and("opponens|adductor-pollicis$|palmar-interossei"), 680),
+  handScene("hand-between", V3([-0.268, 0.805, 0.03], 0.058, 180), and("dorsal-interossei"), 680),
+  handScene("hand-nerves", { ...V3([-0.268, 0.795, 0.035], 0.103), wide: 0.85 }, and("^neuro:(median|ulnar)-nerve$|branches?-(median|ulnar)$|branch-ulnar"), 800),
+  handScene("hand-arteries", { ...V3([-0.268, 0.795, 0.035], 0.103), wide: 0.85 }, and("palmar-arch$|palmar-(digital|metacarpal)-arteries|^cardio:(radial|ulnar)-artery$|(radial|ulnar)-artery"), 800),
+];
 const joints = (): Scene[] => [
+  ...hands(),
   jointScene("knee-bones", V3([-0.082, 0.432, 0], 0.078, -12), /^msk:(femur|tibia|fibula|patella)$/),
   jointScene("knee-femur", V3([-0.08, 0.452, -0.01], 0.05, 0, -40), /^msk:femur$/, 520),
   jointScene("knee-tibia", V3([-0.08, 0.418, -0.02], 0.05, 0, 58), /^msk:(tibia|fibula)$/, 520),
@@ -285,7 +331,7 @@ const WENT: Record<string, () => Mark[]> = {
 /** The end of each movement in the guides, and the start of those with a card for it. */
 function motions(): Scene[] {
   return Object.entries(MOTIONS).flatMap(([id, m]) => {
-    const at = (name: string, k: number): Scene => ({ id: name, w: 600, h: 600, view: m.view, look: skeleton(m), pose: poseAt(m, k), both: m.both, marks: WENT[name]?.(), pull: m.pull ?? [], tight: 0.35 + 0.65 * k });
+    const at = (name: string, k: number): Scene => ({ id: name, w: 600, h: 600, view: m.view, look: skeleton(m), pose: poseAt(m, k), both: m.both, halve: m.alone, right: m.alone, over: m.over, tendons: m.tendons, without: m.without, marks: WENT[name]?.(), pull: m.pull ?? [], tight: 0.35 + 0.65 * k });
     const [a, b] = m.cards ?? [null, null];
     return [...(a ? [at(a, 0)] : []), ...(b ? [at(b, m.loop ? 0.25 : 1)] : [at(`move-${id}`, 1)])];
   });
@@ -304,6 +350,8 @@ export function scenes(): Scene[] {
   out.push(scene("whole-spine", { at: [0, 1.2, -0.042], r: 0.372, az: -90, el: 0, wide: 0.2 }, {}, { w: 160, h: 800, look: spine, whole: true }));
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
+  // The way in to Diagnose: a hand with the skin turning to glass over a pulley.
+  out.push(handScene("skin", V3([-0.273, 0.795, 0.035], 0.115), /^hand:(skin|nails)$/, 720));
   out.push(...ideas(), ...covers(), ...motions(), ...joints());
   for (const [id, l] of Object.entries(LABELS)) out.push(scene(id, l.view, {}, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
@@ -405,8 +453,10 @@ export async function shoot(ids: string[]) {
     v.renderer.setSize(s.w, s.h, false);
     v.view = { ...s.view };
     v.goal = { ...s.view };
+    v.over = !!s.over;
     v.halve(!!s.halve, s.label || s.right);
     v.play([], null);
+    v.tendons(s.tendons ?? [], s.without);
     v.setPose(s.pose ?? {});
     v.setLook(s.look, true);
     const extra = (s.sheets || s.marks) && new Group().add(sheets(s.sheets ?? []), inked(s.marks ?? []));

@@ -1,0 +1,121 @@
+/* Where does it hurt? A hand to turn and tap fills the screen, then shares it with the questions and what they point to. */
+.hand3d { position: absolute; inset: 0; overflow: hidden; }
+.hand3d :is(.gl, .wake) { -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent); }
+.hand3d .gl { position: absolute; inset: 0; animation: appear 0.5s; }
+.hand3d .turns { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 10px; animation: appear 0.3s; }
+.hand3d .wake { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.hand3d .wake img { width: 100%; height: 100%; object-fit: contain; }
+.sore { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transition: opacity 0.2s; }
+.sore::before, .sore::after { content: ""; position: absolute; border-radius: 50%; }
+.sore::before { left: -19px; top: -19px; width: 38px; height: 38px; border: 2.5px solid var(--bad); animation: throb 1.9s ease-in-out infinite; }
+.sore::after { left: -5px; top: -5px; width: 10px; height: 10px; border: 2px solid var(--sheet); background: var(--bad); }
+.sore.behind { opacity: 0.3; }
+@keyframes throb { 50% { transform: scale(1.22); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .sore::before { animation: none; } }
+
+.diagnose .side-switch { position: absolute; z-index: 1; top: 0; right: var(--side); width: 148px; margin: 0; }
+.diagnose .side-switch label { min-height: 42px; font-size: 16px; }
+.diagnose .hint, .diagnose .under { margin-top: 4px; color: var(--soft); line-height: 1.38; text-wrap: pretty; }
+.diagnose .sorry { margin: 60px var(--side) 0; font-size: 18px; }
+
+.places { display: grid; gap: 10px; margin-top: 12px; }
+.places label { display: grid; gap: 4px; font-weight: 600; }
+.places select { width: 100%; min-height: 50px; padding: 0 12px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--sheet); color: var(--ink); font: 500 17px var(--sans); }
+
+.so-far { display: flex; align-items: center; gap: 4px; color: var(--soft); font-size: 16px; line-height: 1.25; }
+.so-far .round { flex: none; margin-left: -14px; box-shadow: none; background: none; color: var(--accent); }
+.dots { display: flex; flex: none; gap: 6px; margin-left: auto; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
+.dots .on { background: var(--accent); }
+.asking h1 { margin: 6px 0 12px; font-size: 28px; }
+.asking { animation: come 0.25s ease-out; }
+.replies { border-top: 1px solid var(--rule); }
+.reply { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--rule); background: none; font: 500 20px/1.25 var(--serif); text-align: left; }
+.reply:last-child { border-bottom: 0; color: var(--soft); }
+.reply .ico { color: var(--accent); }
+.reply[aria-pressed="true"] { color: var(--accent); }
+.ticks ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.ticks .chip { padding: 6px 15px; font-weight: 500; }
+.ticks.red ul { display: grid; }
+.ticks.red .chip { width: 100%; min-height: 50px; }
+.ticks .btn { position: sticky; bottom: 0; margin-top: 14px; box-shadow: 0 0 0 10px var(--paper); }
+
+.angle output { display: block; margin-top: 10px; font: 500 30px/1.1 var(--serif); text-align: center; }
+.angle input { display: block; width: 100%; height: 44px; margin: 4px 0 0; accent-color: var(--btn); }
+.angle .ends { display: flex; justify-content: space-between; color: var(--soft); }
+.angle .btn { margin-top: 12px; }
+
+.urgent { margin-bottom: 14px; padding: 16px 18px; border-radius: 20px; background: var(--bad-fill); }
+.urgent h2 { display: flex; align-items: center; gap: 10px; font-size: 25px; }
+.urgent .ico { width: 26px; height: 26px; color: var(--bad); }
+.urgent p { margin-top: 8px; line-height: 1.45; text-wrap: pretty; }
+
+.up-line { color: var(--soft); }
+.fits h1 { font-size: 34px; }
+.fits h2 { margin-top: 26px; font-size: 23px; }
+.likely { margin: 10px 0 0; padding: 0; list-style: none; }
+.likely a { position: relative; display: block; padding: 15px 34px 15px 0; text-decoration: none; }
+.likely li + li { border-top: 1px solid var(--rule); }
+.likely b { display: block; font: 500 23px/1.15 var(--serif); }
+.likely .first b { font-size: 31px; }
+.likely span { display: block; margin-top: 3px; color: var(--soft); line-height: 1.38; text-wrap: pretty; }
+.likely em { display: block; margin-top: 6px; font-style: normal; line-height: 1.38; text-wrap: pretty; }
+.likely i { display: block; margin-top: 6px; color: var(--accent); font-style: normal; font-weight: 650; }
+.likely i.now { color: var(--bad); }
+.likely .ico { position: absolute; right: 2px; top: 22px; color: var(--accent); }
+.also { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fits .aside-note { margin-top: 20px; }
+
+.at-cause .title { padding: 0 var(--side); }
+.at-cause .up { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -4px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.at-cause h1 { font-size: 36px; }
+.at-cause .first { margin-top: 6px; color: var(--soft); font-size: 18px; line-height: 1.38; text-wrap: pretty; }
+.at-cause .tabs { grid-template-columns: repeat(3, 1fr); }
+.at-cause .told-of { padding-top: 16px; }
+.at-cause .told-of > h2:first-child { margin-top: 6px; }
+.told-of .what { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.at-cause .told-of > p:not(.source, .aside-note, .what) { margin-top: 6px; line-height: 1.5; text-wrap: pretty; }
+.at-cause .flags p { padding: 6px 0 10px; line-height: 1.45; text-wrap: pretty; }
+.at-cause .mover { margin: 10px calc(var(--side) * -1) 0; }
+.moves .mover { margin-left: calc(var(--side) * -1 - 48px); }
+.moves .mover .seen, .tests .mover .seen { height: 280px; }
+
+@media (max-width: 899px) {
+  :is(.at-where, .at-ask) { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
+  :is(.at-where, .at-ask) main { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  :is(.at-where, .at-ask) .hand-side { position: relative; flex: 1 1 200px; min-height: 190px; }
+  :is(.at-where, .at-ask) .panel-side { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px var(--side) 14px; scrollbar-width: none; }
+  .choosing { text-align: center; }
+  .choosing h1 { font-size: 31px; }
+  .choosing .btn { margin-top: 12px; }
+  .choosing .places { text-align: left; }
+  :is(.at-fits, .at-cause) .hand-side { position: relative; height: 38vh; }
+  .at-cause.deeper .hand-side { display: none; }
+  :is(.at-fits, .at-cause) .hand3d .gl { touch-action: pan-y; }
+  .at-fits .panel-side { padding: 0 var(--side) calc(80px + env(safe-area-inset-bottom)); }
+  .at-cause main { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 900px) {
+  .diagnose main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 0 56px; padding: 0 48px; }
+  .diagnose .hand-side { position: sticky; top: 64px; height: calc(100vh - 64px); }
+  .diagnose .side-switch { right: auto; left: 0; top: 16px; }
+  .diagnose .panel-side { display: grid; align-content: center; min-height: calc(100vh - 64px); padding: 20px 0 48px; }
+  .diagnose.condition main { padding-bottom: 0; }
+  .at-cause .panel-side { align-content: start; }
+  .at-cause .title, .at-cause .told-of { padding-left: 0; padding-right: 0; }
+  .at-cause .tabs { top: 64px; margin-top: 14px; background: var(--paper); }
+  .choosing h1 { font-size: 46px; }
+  .choosing .hint, .choosing .under { margin: 8px 0 16px; font-size: 19px; }
+  .choosing .btn { margin-bottom: 6px; }
+  .asking h1 { font-size: 36px; }
+  .chip, .reply { cursor: pointer; }
+  .reply:hover, .likely a:hover b { color: var(--accent); }
+  .at-cause .mover { margin-left: 0; margin-right: 0; }
+}
+
+/* The way in, from guides and conditions. */
+.sore-door { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; max-width: 640px; margin-top: 18px; padding: 8px 14px 8px 8px; border-radius: 18px; background: var(--tint); text-decoration: none; }
+.sore-door .pic { width: 52px; height: 52px; object-fit: cover; object-position: 50% 40%; border-radius: 12px; }
+.sore-door b { display: block; }
+.sore-door b + span { display: block; color: var(--soft); font-size: 15px; line-height: 1.35; }
+.sore-door .ico { color: var(--accent); }

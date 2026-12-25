@@ -8,6 +8,7 @@ import "./map.css";
 import "./guide.css";
 import "./conditions.css";
 import "./joint.css";
+import "./diagnose.css";
 import "./about.css";
 import "./figure.css";
 import "./session.css";

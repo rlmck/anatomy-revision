@@ -9,7 +9,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 3. **Pulse on real devices.** Sending a score from the phone's own share sheet, whether the link opens the installed app rather than the browser, and Safari were never tried. Its 181 pictures leave out ribs, fascia and tendons, which are too faint to name at speed or have two right names.
 4. **How long the first save for offline takes on the learner's phone.** The files used to be fetched one at a time, which took about 75 seconds. They're now fetched six at a time (`fill` in `vite.config.ts`). Not yet timed on a phone.
 5. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
-6. **More joints in full.** The knee and the shoulder are done (`content/joints.json`). The shoulder also has two extra chapters, on climbing injuries and strengthening. Do the rest the same way: hip, ankle, elbow, wrist and spine.
+6. **More joints in full.** The knee, shoulder, wrist, and hand and fingers are done (`content/joints.json`). All but the knee also have two extra chapters, on injuries or climbing, and strengthening. Do the rest the same way: hip, ankle, elbow and spine. When the course's own material on the hand arrives, check these pages against it and correct them.
 7. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
 8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
 9. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.
@@ -28,6 +28,7 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 
 - **Three cards on the spinal cord's tracts have no picture**, because the 3D model has no tracts. They show words.
 - **The 3D model has only one palmar interosseous muscle**, the little finger's. The card says so.
+- **In the hand, the model lacks** the volar plates of the knuckles, all but one palmar interosseous, and the small nerve to the thumb's muscles. The hand's page says what isn't shown.
 - **Popliteus, the lumbricals and the interossei** have no Origin or Insertion view in 3D. Popliteus would gain one the next time the body file is packed.
 - **The two muscles that bend the fingers don't show where they attach** in the 3D view. Their cards say it in words.
 - **Under the foot (`a7`), the pale strip near the toes** counts as a ligament there, so tapping it for the plantar fascia is marked wrong. The case that uses it says "near the heel".

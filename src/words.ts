@@ -4,3 +4,6 @@ export const lower = (s: string) => (/^(A |[A-Z][a-z])/.test(s) && !NAMES.test(s
 
 /** "1 card", "12 cards". */
 export const some = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+
+/** "a, b and c". */
+export const list = (all: readonly string[]) => (all.length < 2 ? (all[0] ?? "") : `${all.slice(0, -1).join(", ")} and ${all.at(-1)}`);

@@ -1,4 +1,5 @@
 import { Matrix4, Quaternion, Vector3 } from "three";
+import hand from "./hand.json";
 
 /**
  * How the skeleton moves when a muscle's action is played. Each joint's centre was measured from the model: the
@@ -22,7 +23,9 @@ const OUTWARD = V(-0.55, 0, -0.84);
 const COLLAR = V(-0.0113, 1.3952, 0.0316);
 const COLLAR_END = V(-0.1543, 1.4202, -0.0346);
 
-export type Joint = "scapulaY" | "scapulaTurn" | "scapulaSlide" | "shoulderX" | "shoulderY" | "shoulderZ" | "elbow" | "forearm" | "wrist" | "wristZ" | "thumb" | "hipX" | "hipY" | "hipZ" | "knee" | "kneeZ" | "ankle" | "subtalar" | "spineX" | "spineY" | "spineZ";
+/** Every finger at once, or one of them, counting the thumb as 1. Both add up. They bend further from how the model rests. */
+type FingerJoint = `${"mcp" | "pip" | "dip"}${"" | 2 | 3 | 4 | 5}`;
+export type Joint = "scapulaY" | "scapulaTurn" | "scapulaSlide" | "shoulderX" | "shoulderY" | "shoulderZ" | "elbow" | "forearm" | "wrist" | "wristZ" | "thumb" | "thumbMcp" | "thumbIp" | "spread" | FingerJoint | "hipX" | "hipY" | "hipZ" | "knee" | "kneeZ" | "ankle" | "subtalar" | "spineX" | "spineY" | "spineZ";
 /** Degrees each joint is turned, except scapulaY, which is millimetres up. */
 export type Pose = Partial<Record<Joint, number>>;
 /** A movement goes from one pose to another and back. */
@@ -77,10 +80,12 @@ export const MOVES = {
 export type MoveName = keyof typeof MOVES;
 
 /** The numbers pack.mjs gives to bones that move together. */
-export const RIG = { still: 0, scapula: 1, humerus: 2, ulna: 3, radius: 4, hand: 5, femur: 6, shank: 7, talus: 8, foot: 9, spine: 10, thumb: 11, clavicle: 12 } as const;
-export const RIGS = 13;
+export const RIG = { still: 0, scapula: 1, humerus: 2, ulna: 3, radius: 4, hand: 5, femur: 6, shank: 7, talus: 8, foot: 9, spine: 10, thumb: 11, clavicle: 12, thumbFirst: 25, thumbLast: 26 } as const;
+/** The bones of the index finger are 13 to 15 from the knuckle out, the middle finger's are 16 to 18, and so on. The thumb has two. */
+export const rigOfFinger = (finger: number, bone: number) => (finger === 1 ? 25 : 13 + (finger - 2) * 3) + bone;
+export const RIGS = 27;
 /** Which group each one hangs from. */
-const HANGS: Record<number, number> = { 1: 10, 12: 10, 2: 1, 3: 2, 4: 3, 5: 4, 11: 5, 6: 0, 7: 6, 8: 7, 9: 8, 10: 0 };
+const HANGS: Record<number, number> = { 1: 10, 12: 10, 2: 1, 3: 2, 4: 3, 5: 4, 11: 5, 6: 0, 7: 6, 8: 7, 9: 8, 10: 0, 25: 11, 26: 25, ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [13 + i, i % 3 ? 12 + i : 5])) };
 /** Every group of bones a muscle passes on its way from one to another. */
 export function between(a: number, b: number): Set<number> {
   const up = (r: number) => {
@@ -107,6 +112,14 @@ const chain = (...m: Matrix4[]) => m.reduce((a, b) => a.multiply(b), new Matrix4
 export const mixPose = (a: Pose, b: Pose, t: number): Pose =>
   Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, (a[k as Joint] ?? 0) * (1 - t) + (b[k as Joint] ?? 0) * t]));
 
+interface Finger {
+  finger: number;
+  /** From the knuckle out: the middle of the joint, and the way across it from the thumb's side. Measured between its two side ligaments. */
+  joints: { at: number[]; across: number[] }[];
+}
+const FINGERS = hand.fingers as unknown as Finger[];
+const vec = (a: number[]) => V(a[0]!, a[1]!, a[2]!);
+
 /** Where every group of bones goes for a pose. */
 export function rigs(p: Pose): Matrix4[] {
   const out = Array.from({ length: RIGS }, () => new Matrix4());
@@ -131,6 +144,18 @@ export function rigs(p: Pose): Matrix4[] {
   out[RIG.radius] = radius;
   out[RIG.hand] = hand;
   out[RIG.thumb] = chain(hand, about(THUMB, V(0.45, 0.85, 0.25).normalize(), rad(p.thumb)));
+  for (const { finger, joints } of FINGERS) {
+    const turn = (j: "mcp" | "pip" | "dip") => rad((p[j] ?? 0) + (p[`${j}${finger as 2}`] ?? 0));
+    const bend = finger === 1 ? [rad(p.thumbMcp), rad(p.thumbIp)] : [turn("mcp"), turn("pip"), turn("dip")];
+    let m = out[finger === 1 ? RIG.thumb : RIG.hand]!;
+    joints.forEach(({ at, across }, k) => {
+      const [c, x] = [vec(at), vec(across).normalize()];
+      // Fingers spread from the middle one, so it stays where it is.
+      const apart = finger > 1 && !k ? about(c, Z, rad((finger - 3) * (p.spread ?? 0))) : new Matrix4();
+      m = chain(m, apart, about(c, x, -bend[k]!));
+      out[rigOfFinger(finger, k)] = m;
+    });
+  }
   out[RIG.femur] = femur;
   out[RIG.shank] = shank;
   out[RIG.talus] = talus;
@@ -139,7 +164,7 @@ export function rigs(p: Pose): Matrix4[] {
 }
 
 /** The bones of the arm, which hang from the trunk. */
-const ARM = new Set<number>([RIG.scapula, RIG.humerus, RIG.ulna, RIG.radius, RIG.hand, RIG.thumb, RIG.clavicle]);
+const ARM = new Set<number>([RIG.scapula, RIG.humerus, RIG.ulna, RIG.radius, RIG.hand, RIG.thumb, RIG.clavicle, ...Array.from({ length: 14 }, (_, i) => 13 + i)]);
 /** The trunk bends as a smooth curve from the top of the pelvis to the base of the neck. The shader does the same sum. */
 export const SPINE = { base: 0.97, length: 0.5, z: -0.03 };
 export function bend(v: Vector3, p: Pose): Vector3 {

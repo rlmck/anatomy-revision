@@ -10,6 +10,7 @@ import { caseById } from "../play";
 import { scrollTop } from "../shell";
 import { Page } from "./Root";
 import { Head } from "./Scope";
+import { SoreDoor } from "./SoreDoor";
 
 /** Flips between working a patient out and reading about what they turned out to have. */
 export function CaseSwitch({ app }: { app: App }) {
@@ -39,6 +40,7 @@ export function Conditions({ app }: { app: App }) {
         <Head app={app} name="Conditions" screen="conditions" />
         <CaseSwitch app={app} />
         <p class="lede">How each one shows itself, how to test for it, how bad it is, and what helps.</p>
+        <SoreDoor app={app} />
         <ul class="covers" data-deck="msk">
           {conditions.map((c) => (
             <li key={c.id}>

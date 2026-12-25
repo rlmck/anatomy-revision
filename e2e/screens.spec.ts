@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test } from "./helpers";
@@ -315,6 +316,48 @@ for (const theme of ["light", "dark"] as const)
         await expect(page.locator("h2")).toBeVisible();
         await shot(`69-shoulder-${n}`);
       }
+    });
+
+    for (const id of ["wrist", "hand"])
+      test(`the ${id} in full`, async ({ page }, info) => {
+        test.slow();
+        const shot = (name: string) => look(page, name, info.project.name, theme);
+        await open(page);
+        for (let n = 1; n <= 11; n++) {
+          await page.goto(`./#/joint/joint:${id}/${n}`);
+          await expect(page.locator("h2")).toBeVisible();
+          await shot(`70-${id}-${n}`);
+        }
+      });
+
+    test("Diagnose, from the hand to getting better", async ({ page }, info) => {
+      test.skip(!/OPEN = true/.test(readFileSync("src/pain.ts", "utf8")), "Diagnose isn't open yet");
+      test.slow();
+      const shot = (name: string) => look(page, name, info.project.name, theme);
+      await open(page);
+      await page.goto("./#/diagnose");
+      await expect(page.locator(".hand3d")).toHaveClass(/live/, { timeout: BODY_WAIT });
+      await shot("71-diagnose-1-where");
+      await page.getByRole("button", { name: /from a list/ }).click();
+      await page.getByLabel("Which part?").selectOption("Ring finger");
+      await page.getByLabel("Where on it?").selectOption("Base of the ring finger, palm side");
+      await page.getByRole("button", { name: "Choose this" }).click();
+      await shot("71-diagnose-2-spot");
+      await page.getByRole("button", { name: "This is the spot" }).click();
+      await page.getByRole("button", { name: "None of these" }).click();
+      await shot("71-diagnose-3-start");
+      await page.getByRole("button", { name: /A sudden pull/ }).click();
+      await page.getByRole("button", { name: "Not sure" }).click();
+      await page.getByRole("slider").fill("60");
+      await shot("71-diagnose-4-angle");
+      await page.getByRole("button", { name: "It hurts most here" }).click();
+      await page.getByRole("button", { name: /^Crimps/ }).click();
+      await page.getByRole("button", { name: "None of these" }).click();
+      await shot("71-diagnose-5-fits");
+      await page.locator(".likely a").first().click();
+      await shot("71-diagnose-6-cause");
+      await page.getByRole("button", { name: "Get better" }).click();
+      await shot("71-diagnose-7-better");
     });
 
     test("games and Quiz me", async ({ page }, info) => {

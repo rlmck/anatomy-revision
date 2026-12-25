@@ -1,9 +1,10 @@
-import { BufferAttribute, BufferGeometry, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
+import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, DataTexture, FrontSide, GLSL3, Group, Matrix4, Mesh, NearestFilter, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget, DoubleSide } from "three";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, rigs, shoulders, SPINE } from "./moves";
 import { GRIPS } from "./anatomy";
 import { MOST_POINTS } from "./joints";
-import { type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
+import hand from "./hand.json";
+import { drawn, type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
 
 /** Where the camera is: turned round the body, tipped up or down, looking at a point, with a circle of this radius in view. */
 export interface View {
@@ -20,6 +21,8 @@ export interface Look {
   ghost?: number;
   glow?: number;
   faint?: number;
+  /** Coloured in, for a bone or ligament that would look like all the others. */
+  tint?: boolean;
 }
 export type Role = 0 | 1 | 2;
 /** Space the panels cover, so the picture is centred in what's left. */
@@ -38,7 +41,7 @@ export interface Spot {
   size: number;
 }
 
-const KINDS: Kind[] = ["bone", "muscle", "tendon", "cartilage", "ligament", "nerve", "artery", "vein", "lung", "airway", "valve"];
+const KINDS: Kind[] = ["bone", "muscle", "tendon", "cartilage", "ligament", "nerve", "artery", "vein", "lung", "airway", "valve", "skin", "nail", "pulley", "sheath"];
 const FOV = 24;
 const rad = Math.PI / 180;
 /** Milliseconds to glide to where a movement starts. */
@@ -47,6 +50,7 @@ const LEAD = 450;
 const LIGHT: Record<Kind, [string, string]> = {
   bone: ["#f1e6cb", "#8f7550"], muscle: ["#d2533c", "#64150f"], tendon: ["#f3ece0", "#9c8871"], cartilage: ["#cfe0e4", "#5f7f8b"], ligament: ["#f0e8d8", "#98836a"],
   nerve: ["#f2c437", "#8a5a08"], artery: ["#d23a2a", "#5f0d0b"], vein: ["#4b86c9", "#152f5e"], lung: ["#e6a3a2", "#7d3238"], airway: ["#f1e2b8", "#8d7440"], valve: ["#f6ecd4", "#9d8458"],
+  skin: ["#e9b99b", "#8a4c37"], nail: ["#f6d9ca", "#a9705f"], pulley: ["#4fb0a2", "#17514b"], sheath: ["#a9c6d8", "#46697d"],
 };
 /** The brain is one tissue, but its lobes are easier to learn in colours of their own. */
 const BRAIN: [test: RegExp, light: string, shade: string][] = [
@@ -58,8 +62,10 @@ const BRAIN: [test: RegExp, light: string, shade: string][] = [
   [/insula|limbic|corpus-callosum|midbrain|pons|medulla|thalamus|basal|hippo|amyg|spinal-cord|pituitary|optic/, "#ecdcc0", "#86643f"],
   [/ventricles/, "#8fc3d6", "#2f6478"],
 ];
-const ORDER: Pack[] = ["body", "nerves", "vessels", "heart", "lungs", "brain"];
-const COLOURS = 11 + BRAIN.length;
+const ORDER: Pack[] = ["body", "nerves", "vessels", "heart", "lungs", "brain", "hand"];
+/** How the flexor tendons are drawn: rings along each, sides round it, and half its thickness in metres. */
+const ROPE = { rings: 72, sides: 8, thick: 0.0017 };
+const COLOURS = KINDS.length + BRAIN.length;
 
 const COMMON = /* glsl */ `
   uniform sampler2D uState;
@@ -212,6 +218,7 @@ const FRAGMENT = /* glsl */ `
     vec3 back = mix(mix(vec3(grey), c, 0.22), uPaper, uDark > 0.5 ? 0.62 : 0.6);
     if (uGlass < 0.5) c = mix(c, back, vState.a);
     c = mix(c, uJoint * mix(0.6, 1.12, lit), 0.88 * smoothstep(1.04, 0.86, vJoint));
+    c = mix(c, uJoint * mix(0.6, 1.12, lit), 0.8 * smoothstep(0.92, 1.0, vState.b));
     c = mix(c, c * 1.12 + 0.05, vState.b * (0.4 + 0.6 * pow(1.0 - facing, 1.5)));
     // In a still picture, what's pushed back is see-through instead, so it suits a page of any colour.
     float a = uGlass > 0.5 ? 1.0 - 0.74 * vState.a : 1.0;
@@ -268,11 +275,13 @@ export class Viewer {
   private frame = 0;
   private last = 0;
   private slow = 0;
-  private moving: { pose: (k: number) => Pose; lead: Pose | null; start: number; strands: Strand[]; loop: boolean } | null = null;
+  private moving: { pose: (k: number) => Pose; lead: Pose | null; start: number; strands: Strand[]; loop: boolean; steps: number } | null = null;
   /** Stops the movement being shown at a point, 0 to 1, so it can be dragged through by hand. */
   hold: number | null = null;
   /** Inside a page that scrolls, the wheel and an upward swipe belong to the page. */
   inPage = false;
+  /** Turned over, so that hands point up the way you see your own. */
+  over = false;
   private strands: Mesh | null = null;
   private pose: Pose = {};
   private readonly target = new WebGLRenderTarget(1, 1);
@@ -352,6 +361,7 @@ export class Viewer {
     if (this.dead) return;
     const headLength = new DataView(buf).getUint32(0, true);
     const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, headLength))) as { v: number; i: number; paired: number; pairs: number; lo: [number, number, number]; size: number; bytes: [number, number, number]; pieces: Loaded["pieces"] };
+    if (pack === "hand") for (const p of head.pieces) p[0] += structures.length;
     let at = 4 + headLength;
     const next = (n: number) => new Uint8Array(buf, (at += n) - n, n);
     const pos = new Uint16Array(head.v * 4);
@@ -364,8 +374,8 @@ export class Viewer {
     const n = head.pieces.length;
     const table = new Uint8Array(n * 4);
     head.pieces.forEach(([s, role, rig], i) => {
-      const own = pack === "brain" ? BRAIN.findIndex(([test]) => test.test(structures[s]!.id)) : -1;
-      table.set([own < 0 ? KINDS.indexOf(structures[s]!.kind) : KINDS.length + own, role, rig, 255], i * 4);
+      const own = pack === "brain" ? BRAIN.findIndex(([test]) => test.test(drawn[s]!.id)) : -1;
+      table.set([own < 0 ? KINDS.indexOf(drawn[s]!.kind) : KINDS.length + own, role, rig, 255], i * 4);
     });
     const tableTexture = new DataTexture(table, n, 1, RGBAFormat, UnsignedByteType);
     const texture = new DataTexture(new Uint8Array(n * 4), n, 1, RGBAFormat, UnsignedByteType);
@@ -445,8 +455,8 @@ export class Viewer {
     pieces.forEach(([s, role], i) => {
       const key = s * 3 + role;
       let l = memo.get(key);
-      if (!l) memo.set(key, (l = this.look(structures[s]!, role, pack)));
-      st.to.set([l.solid, l.ghost ?? 0, l.glow ?? 0, l.faint ?? 0], i * 4);
+      if (!l) memo.set(key, (l = this.look(drawn[s]!, role, pack)));
+      st.to.set([l.solid, l.ghost ?? 0, l.tint ? 1 : Math.min(0.9, l.glow ?? 0), l.faint ?? 0], i * 4);
     });
     if (now) st.now.set(st.to);
     this.upload(st);
@@ -517,9 +527,10 @@ export class Viewer {
   }
 
   turn(az: number, el: number) {
+    const way = this.over ? -1 : 1;
     this.flight = null;
-    this.goal.az += az;
-    this.goal.el = Math.max(-80, Math.min(85, this.goal.el + el));
+    this.goal.az += az * way;
+    this.goal.el = Math.max(-80, Math.min(85, this.goal.el + el * way));
     if (this.reduced) this.view = { ...this.goal, at: [...this.goal.at] };
     this.wake();
   }
@@ -561,7 +572,7 @@ export class Viewer {
   private axes() {
     const [a, e] = [this.goal.az * rad, this.goal.el * rad];
     const out = new Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
-    const right = new Vector3(Math.cos(a), 0, -Math.sin(a));
+    const right = new Vector3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(this.over ? -1 : 1);
     return { out, right, up: out.clone().cross(right) };
   }
 
@@ -584,6 +595,7 @@ export class Viewer {
     c.near = Math.max(0.02, dist - 1.4);
     c.far = dist + 1.6;
     c.position.set(v.at[0] + dist * Math.sin(a) * Math.cos(e), v.at[1] + dist * Math.sin(e), v.at[2] + dist * Math.cos(a) * Math.cos(e));
+    c.up.set(0, this.over ? -1 : 1, 0);
     c.lookAt(...v.at);
     c.setViewOffset(this.width, this.height, (this.pad.right - this.pad.left) / 2, (this.pad.bottom - this.pad.top) / 2, this.width, this.height);
     c.updateMatrixWorld();
@@ -663,7 +675,7 @@ export class Viewer {
     const [a, b, c, e1, e2, p, q, t] = Array.from({ length: 8 }, () => new Vector3()) as [Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector3];
     for (const l of this.loaded.values())
       l.pieces.forEach(([s, role], i) => {
-        if (role || !ids.has(structures[s]!.id)) return;
+        if (role || !ids.has(drawn[s]!.id)) return;
         for (const side of [1, -1]) {
           if (i < l.pairs ? half === (side < 0 ? 2 : 1) : side < 0) continue;
           const get = (v: Vector3, k: number) => v.set(l.pos[k * 4]!, l.pos[k * 4 + 1]!, l.pos[k * 4 + 2]!).multiplyScalar(l.size / 65535).add(l.lo).multiply(flip[side < 0 ? 1 : 0]!);
@@ -721,7 +733,7 @@ export class Viewer {
       } else busy = true;
     } else {
       if (Math.abs(this.spin.az) + Math.abs(this.spin.el) > 2) {
-        this.goal.az += this.spin.az * dt;
+        this.goal.az += this.spin.az * dt * (this.over ? -1 : 1);
         this.goal.el = Math.max(-80, Math.min(85, this.goal.el + this.spin.el * dt));
         const slow = Math.exp(-dt * 4.2);
         this.spin.az *= slow;
@@ -758,7 +770,7 @@ export class Viewer {
     if (this.moving) {
       const m = this.moving;
       const beat = Math.max(0, performance.now() - m.start) / 1000;
-      const phase = this.reduced ? 1 : (beat % 3.6) / 3.6;
+      const phase = this.reduced ? 1 : (beat / (3.6 * m.steps)) % 1;
       // Contract, hold, let go slowly.
       const ease = (x: number) => x * x * (3 - 2 * x);
       const k = this.hold ?? (this.reduced ? 1 : m.loop ? phase : phase < 0.12 ? 0 : phase < 0.45 ? ease((phase - 0.12) / 0.33) : phase < 0.62 ? 1 : 1 - ease((phase - 0.62) / 0.38));
@@ -795,12 +807,81 @@ export class Viewer {
     this.shared.uRig!.value = rigs(p);
     this.shared.uShoulders!.value = shoulders(p);
     this.shared.uSpine!.value = new Vector3((p.spineX ?? 0) * rad, (p.spineY ?? 0) * rad, (p.spineZ ?? 0) * rad);
+    if (this.ropes.length) this.drawRopes();
+  }
+
+  /* ---------- the long tendons of the fingers ---------- */
+
+  private ropes: { mesh: Mesh; points: { at: Vector3; rig: number }[] }[] = [];
+  private ropesLeft = false;
+  /**
+   * Draws the flexor tendon of some fingers, held against the bones by the pulleys. Without a pulley, the tendon takes a
+   * short cut there. The model's own tendons are one piece with their muscles, so they can't bend with the fingers.
+   */
+  tendons(fingers: readonly number[], without: readonly string[] = [], left = false) {
+    this.ropesLeft = left;
+    for (const { mesh } of this.ropes) {
+      this.scene.remove(mesh);
+      mesh.geometry.dispose();
+      (mesh.material as ShaderMaterial).dispose();
+    }
+    this.ropes = (hand.ropes as { finger: number; rope: { under?: string; rig: number; at: number[] }[] }[])
+      .filter((r) => fingers.includes(r.finger))
+      .map(({ rope }) => {
+        const g = new BufferGeometry();
+        const n = (ROPE.rings + 1) * ROPE.sides;
+        for (const k of ["position", "normal"]) g.setAttribute(k, new BufferAttribute(new Float32Array(n * 3), 3));
+        const ix: number[] = [];
+        for (let r = 0; r < ROPE.rings; r++) for (let k = 0; k < ROPE.sides; k++) {
+          const [a, b] = [r * ROPE.sides + k, r * ROPE.sides + ((k + 1) % ROPE.sides)];
+          ix.push(a, b, a + ROPE.sides, b, b + ROPE.sides, a + ROPE.sides);
+        }
+        g.setIndex(ix);
+        const m = new ShaderMaterial({
+          glslVersion: GLSL3,
+          side: DoubleSide,
+          uniforms: { ...this.shared },
+          vertexShader: "out vec3 vN; void main() { vN = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+          fragmentShader: `precision highp float; uniform vec3 uKind[${COLOURS}]; uniform vec3 uShade[${COLOURS}]; in vec3 vN; out vec4 color;
+            void main() { color = vec4(mix(uShade[1], uKind[1], smoothstep(-0.6, 1.0, dot(normalize(vN), normalize(vec3(-0.45, 0.72, 0.62))))), 1.0); }`,
+        });
+        const mesh = new Mesh(g, m);
+        mesh.frustumCulled = false;
+        this.scene.add(mesh);
+        return { mesh, points: rope.filter((p) => !p.under || !without.includes(p.under)).map((p) => ({ at: new Vector3(p.at[0], p.at[1], p.at[2]), rig: p.rig })) };
+      });
+    this.drawRopes();
+    this.wake();
+  }
+
+  private drawRopes() {
+    for (const { mesh, points } of this.ropes) {
+      const line = new CatmullRomCurve3(points.map((p) => this.place(p.at, p.rig)), false, "centripetal");
+      const pos = mesh.geometry.getAttribute("position").array as Float32Array;
+      const nor = mesh.geometry.getAttribute("normal").array as Float32Array;
+      for (let r = 0; r <= ROPE.rings; r++) {
+        const t = r / ROPE.rings;
+        const p = line.getPoint(t);
+        const along = line.getTangent(t);
+        const x = new Vector3(1, 0, 0).addScaledVector(along, -along.x).normalize();
+        const y = along.clone().cross(x);
+        // The left hand is the mirror image of the right.
+        if (this.ropesLeft) for (const v of [p, x, y]) v.x *= -1;
+        for (let k = 0; k < ROPE.sides; k++) {
+          const a = (k / ROPE.sides) * Math.PI * 2;
+          const o = x.clone().multiplyScalar(Math.cos(a)).addScaledVector(y, Math.sin(a));
+          nor.set([o.x, o.y, o.z], (r * ROPE.sides + k) * 3);
+          pos.set([p.x + o.x * ROPE.thick, p.y + o.y * ROPE.thick, p.z + o.z * ROPE.thick], (r * ROPE.sides + k) * 3);
+        }
+      }
+      for (const k of ["position", "normal"]) mesh.geometry.getAttribute(k).needsUpdate = true;
+    }
   }
 
   /* ---------- showing what a muscle does ---------- */
 
   /** Bends the joint the way the muscle does, with its line of pull drawn from its origin to its insertion. */
-  play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; loop?: boolean } | null) {
+  play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; loop?: boolean; steps?: number } | null) {
     this.hold = null;
     this.dropStrands();
     if (!move) {
@@ -811,7 +892,7 @@ export class Viewer {
     }
     const named: Move | null = typeof move === "string" ? MOVES[move] : null;
     const pose = typeof move === "string" ? (k: number) => mixPose(named!.from ?? {}, named!.to, k) : move.pose;
-    this.moving = { pose, lead: this.pose, loop: typeof move !== "string" && !!move.loop, start: performance.now() + LEAD, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
+    this.moving = { pose, lead: this.pose, loop: typeof move !== "string" && !!move.loop, steps: (typeof move !== "string" && move.steps) || 1, start: performance.now() + LEAD, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
     this.wake();
   }
 
@@ -828,7 +909,7 @@ export class Viewer {
     const p = new Vector3(...to);
     let best: Vector3 | null = null;
     for (const b of this.loaded.values()) {
-      const want = new Set(b.pieces.flatMap(([s, r], i) => (!r && ids.includes(structures[s]!.id) ? [i] : [])));
+      const want = new Set(b.pieces.flatMap(([s, r], i) => (!r && ids.includes(drawn[s]!.id) ? [i] : [])));
       if (!want.size) continue;
       const v = new Vector3();
       for (let i = 0; i < b.pos.length; i += 4) {
@@ -844,7 +925,7 @@ export class Viewer {
   private points(id: string, role: Role): { p: Vector3; rig: number }[] {
     const b = this.loaded.get("body");
     if (!b) return [];
-    const want = new Map(b.pieces.flatMap(([s, r, rig], i) => (structures[s]!.id === id && r === role ? [[i, rig] as const] : [])));
+    const want = new Map(b.pieces.flatMap(([s, r, rig], i) => (drawn[s]!.id === id && r === role ? [[i, rig] as const] : [])));
     const out: { p: Vector3; rig: number }[] = [];
     if (!want.size) return out;
     for (let i = 0; i < b.pos.length; i += 4) {
@@ -866,7 +947,7 @@ export class Viewer {
     const all = this.points(id, 0);
     if (!b || !all.length) return [];
     const belly = all.filter((_, i) => i % Math.ceil(all.length / 500) === 0);
-    const rig = b.pieces.map(([s, r, g]) => (!r && structures[s]!.kind === "bone" && grip.near.includes(g) && (!grip.only || grip.only.test(structures[s]!.id)) ? g : -1));
+    const rig = b.pieces.map(([s, r, g]) => (!r && drawn[s]!.kind === "bone" && grip.near.includes(g) && (!grip.only || grip.only.test(drawn[s]!.id)) ? g : -1));
     const [lo, hi] = [belly.reduce((a, x) => a.min(x.p), new Vector3(9, 9, 9)).subScalar(0.04), belly.reduce((a, x) => a.max(x.p), new Vector3(-9, -9, -9)).addScalar(0.04)];
     const bones: { p: Vector3; rig: number }[] = [];
     for (let i = 0; i < b.pos.length; i += 4) {
@@ -944,7 +1025,7 @@ export class Viewer {
 
   private nearestBone(p: Vector3, rigs: Set<number>): number {
     const b = this.loaded.get("body")!;
-    const rig = b.pieces.map(([s, role, r]) => (!role && structures[s]!.kind === "bone" && rigs.has(r) ? r : -1));
+    const rig = b.pieces.map(([s, role, r]) => (!role && drawn[s]!.kind === "bone" && rigs.has(r) ? r : -1));
     const k = b.size / 65535;
     let [best, near] = [[...rigs][0]!, Infinity];
     for (let i = 0; i < b.pos.length; i += 4) {
@@ -1052,6 +1133,7 @@ export class Viewer {
     const kept = this.parts.children.map((m) => (m as Mesh).material);
     const strands = this.strands?.visible;
     if (this.strands) this.strands.visible = false;
+    for (const r of this.ropes) r.mesh.visible = false;
     const r = this.renderer;
     r.setRenderTarget(this.target);
     r.clear();
@@ -1067,6 +1149,7 @@ export class Viewer {
       m.material = kept[i]!;
     });
     if (this.strands) this.strands.visible = !!strands;
+    for (const r of this.ropes) r.mesh.visible = true;
     this.aim(this.view);
     return out;
   }
@@ -1076,7 +1159,7 @@ export class Viewer {
     const piece = d[i]! + (d[i + 1]! & 7) * 256 - 1;
     const pack = ORDER[d[i + 1]! >> 3]!;
     const p = this.loaded.get(pack)?.pieces[piece];
-    return p ? structures[p[0]]! : null;
+    return p ? drawn[p[0]]! : null;
   }
 
   /** The structure under a finger. If it just misses, the nearest one within a few pixels. */
@@ -1112,6 +1195,11 @@ export class Viewer {
       return false;
     };
     return { spots: this.middles(out, scale), near };
+  }
+  /** A picture of what's showing now, for when the 3D is needed somewhere else on the page. */
+  picture() {
+    this.renderer.render(this.scene, this.camera);
+    return this.canvas.toDataURL();
   }
   /** Nothing is moving, and nothing is about to. */
   get still() {
@@ -1232,6 +1320,7 @@ export class Viewer {
     cancelAnimationFrame(this.frame);
     for (const [n, fn] of this.listeners) this.canvas.removeEventListener(n, fn as EventListener);
     this.dropStrands();
+    this.tendons([]);
     for (const m of this.parts.children as Mesh[]) {
       m.geometry.dispose();
       (m.material as ShaderMaterial).dispose();

@@ -84,7 +84,7 @@ for (const id of live) if (!ever.has(id)) fail("new card isn't in ids.json. Run:
 
 // The commonest American spellings. "Meter" and "center" are left to a reader, because names use them.
 const AMERICAN = /\b(hemo\w+|esophag\w+|fibers?|color\w*|gray|celiac|edema|anemia|ischemi\w+|hematoma|orthopedic\w*|pediatric\w*|tumors?|labor|(?:pneumat|stabil|mobil|general|organ|recogn|local|minim|maxim)iz\w+|analyz\w+|paralyz\w+)\b/gi;
-for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "topics"])
+for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "pain", "topics"])
   read(`${f}.json`, (k, v) => {
     // Addresses, and the names of papers and pages, are left as they were published.
     if (typeof v === "string" && k !== "n" && !v.startsWith("https:")) for (const [w] of v.matchAll(AMERICAN)) fail("American spelling", `${f}.json: ${w}`);
@@ -336,6 +336,64 @@ for (const j of joints) {
 }
 for (const k of Object.keys(jointRefs)) if (!jointCited.has(k)) fail("joint source is never used", k);
 
+/* ---------- what a sore hand might be ---------- */
+
+const pain = read("pain.json");
+const handParts = JSON.stringify(JSON.parse(readFileSync(new URL("../src/atlas/hand.json", import.meta.url), "utf8")).parts);
+const inBody = readFileSync(new URL("../src/atlas/structures.json", import.meta.url), "utf8");
+const painCited = new Set();
+for (const [k, v] of Object.entries(pain.sources)) {
+  if (!v.n?.trim() || !/^https:\/\/\S+$/.test(v.u ?? "")) fail("pain source needs a name and a web address", k);
+  if (/openstax/i.test(v.u)) fail("source not allowed by CLAUDE.md", k);
+}
+const cites = (where, x) => {
+  if (!x?.src?.length) fail("pain fact names no source", where);
+  for (const k of x?.src ?? []) pain.sources[k] ? painCited.add(k) : fail("pain source doesn't exist", `${where}: ${k}`);
+};
+const claims = (where, x) => {
+  if (!x?.t?.trim()) fail("pain has an empty sentence", where);
+  cites(where, x);
+};
+const lights = (where, ids) => {
+  for (const id of ids) {
+    const names = id.includes("#") ? [2, 3, 4, 5].map((n) => id.replace("#", n)) : [id];
+    if (!names.every((n) => handParts.includes(`"${n}`) || inBody.includes(`"${n}"`))) fail("part of the hand to light up doesn't exist", `${where}: ${id}`);
+  }
+};
+claims("honest", pain.honest);
+const replies = new Map(pain.questions.map((q) => [q.id, new Set(q.options.map((o) => o.id))]));
+const allReplies = pain.questions.flatMap((q) => q.options.map((o) => o.id));
+if (new Set(allReplies).size !== allReplies.length) fail("pain answers share an id", allReplies.filter((x, n) => allReplies.indexOf(x) !== n).join(", "));
+for (const o of pain.questions.flatMap((q) => q.options)) if (!o.t?.trim() || !o.s?.trim()) fail("pain answer needs its words", o.id);
+for (const id of replies.get("red")) claims(`urgent, ${id}`, pain.urgent[id]);
+for (const [spot, u] of Object.entries(pain.under)) {
+  cites(`under ${spot}`, u);
+  lights(`under ${spot}`, u.show);
+}
+for (const [id, e] of Object.entries(pain.exercises)) {
+  claims(`exercise ${id}`, e);
+  if (!e.n?.trim() || !e.dose?.trim()) fail("exercise needs a name and a dose", id);
+  if (e.move) hasMove(`exercise ${id}`, e.move);
+  if (!pain.causes.some((c) => c.rehab.some((r) => r.ex.includes(id)))) fail("exercise is never used", id);
+}
+const causeIds = pain.causes.map((c) => c.id);
+if (new Set(causeIds).size !== causeIds.length) fail("causes share an id", "pain.json");
+for (const c of pain.causes) {
+  if (!/^[a-z-]+$/.test(c.id) || !c.name?.trim() || !c.sub?.trim()) fail("cause needs an id, a name and a line about it", c.id);
+  if (!["now", "days", "gp", "self"].includes(c.seen?.level)) fail("cause doesn't say how soon to be seen", c.id);
+  for (const [k, xs] of Object.entries({ what: [c.what], gives: c.gives, tests: c.tests, now: c.now, rehab: c.rehab, time: [c.time], climb: c.climb ? [c.climb] : [], seen: [c.seen] })) {
+    if (!xs.length && k !== "climb") fail("cause leaves something out", `${c.id}: ${k}`);
+    for (const x of xs) claims(`${c.id}, ${k}`, x);
+  }
+  for (const [spot, w] of Object.entries(c.at)) if (!(w > 0) || !(pain.under[spot] || Object.keys(pain.under).some((k) => k.split("/")[0] === spot.split("/")[0]))) fail("cause hurts somewhere that doesn't exist", `${c.id}: ${spot}`);
+  for (const [q, xs] of Object.entries(c.fits)) for (const x of xs) if (!replies.get(q)?.has(x) && x !== "any" && !(q === "signs" && replies.get("red").has(x))) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
+  for (const x of [...c.strong, ...(c.needs ?? []), ...(c.not ?? [])]) if (!allReplies.includes(x)) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
+  for (const t of c.tests) if (t.move) hasMove(c.id, t.move);
+  for (const r of c.rehab) for (const id of r.ex) if (!pain.exercises[id]) fail("exercise doesn't exist", `${c.id}: ${id}`);
+  lights(c.id, c.show);
+}
+for (const k of Object.keys(pain.sources)) if (!painCited.has(k)) fail("pain source is never used", k);
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 
@@ -347,5 +405,5 @@ for (const [rule, list] of rules) {
 }
 console.log(`\n${cards.length} cards, ${topics.length} topics, ${cards.filter((c) => c.tier === "core").length} core. ${unchecked.cards.length} more waiting in unchecked.json.`);
 if (rules.length) process.exit(1);
-console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups, ${conditions.length} conditions, ${joints.length} joint${joints.length === 1 ? "" : "s"} in full.`);
+console.log(`${cases.length} cases, ${games.pairs.length + games.sorts.length + games.orders.length} game sets, ${vivas.length} spoken questions, ${mixups.length} mix-ups, ${conditions.length} conditions, ${joints.length} joint${joints.length === 1 ? "" : "s"} in full, ${pain.causes.length} causes of a sore hand.`);
 console.log("✓ Content checks pass");

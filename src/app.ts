@@ -2,6 +2,7 @@ import { flushSync } from "preact/compat";
 import { placeById, PLACES } from "./atlas/anatomy";
 import { type Card, cardById, cards, decks, topicById } from "./content";
 import { conditionById, type Tab } from "./conditions";
+import { causeById, OPEN } from "./pain";
 import { jointById } from "./jointPages";
 import { DAY, dayKey, HOUR } from "./dates";
 import { buildRound, EVERYTHING, type Filter, inScope, matching, type Round, type RoundMode } from "./practice";
@@ -20,7 +21,7 @@ import { box, scrollTop } from "./shell";
 import { exportText, newer, readProgress } from "./transfer";
 
 /** "session" and "done" are the day's session. "round" and "results" are the same two screens for practice. */
-const SCREENS = ["today", "session", "done", "practice", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "joint", "games", "viva", "pulse"] as const;
+const SCREENS = ["today", "session", "done", "practice", "round", "results", "progress", "about", "atlas", "guides", "guide", "cases", "conditions", "condition", "joint", "games", "viva", "pulse", "diagnose"] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export type ImportResult = { brought: number; kept: number; flagged: number } | "newer" | null;
@@ -197,6 +198,8 @@ export class App {
     if (screen === "guide" && !topicById.has(args[0] ?? "")) screen = "guides";
     if (screen === "condition" && !conditionById.has(args[0] ?? "")) screen = "conditions";
     if (screen === "joint" && !jointById.has(args[0] ?? "")) screen = "guides";
+    if (screen === "diagnose" && !OPEN) screen = "guides";
+    if (screen === "diagnose" && !causeById.has(args[0] ?? "")) args.length = 0;
     if (screen === "practice") {
       // One page for each subject, and one for everything. A subject opened afresh starts with all of its cards.
       args.length = args[0] === ALL || decks[args[0] ?? ""] ? 1 : 0;

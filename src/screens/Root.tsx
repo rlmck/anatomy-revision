@@ -3,13 +3,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App, Screen } from "../app";
 import { conditionById } from "../conditions";
 import { cardById, decks, topicById } from "../content";
-import { jointById } from "../jointPages";
+import { jointById, titleOf } from "../jointPages";
+import { causeById } from "../pain";
 import { useApp, useKeys, useUpdate } from "../hooks";
 import { AtlasIcon, Book, PracticeIcon, ProgressIcon, Refresh, Search as SearchIcon, TodayIcon } from "../icons";
 import { box } from "../shell";
 import { matchStatusBar } from "../theme";
 import { holdUpdates, refresh } from "../update";
 import { About } from "./About";
+import { Diagnose } from "./Diagnose";
 import { Done, Results } from "./Done";
 import { setOf } from "../play";
 import { Cases, Games, QuizMe } from "./Choose";
@@ -42,6 +44,7 @@ const TITLES: Record<Screen, string> = {
   games: "Games",
   viva: "Quiz me",
   pulse: "Pulse",
+  diagnose: "Diagnose",
 };
 const asking = (s: Screen) => s === "session" || s === "round";
 
@@ -74,7 +77,7 @@ function Atlas({ app }: { app: App }) {
 export function Root({ app }: { app: App }) {
   useApp(app);
   // A question or a guide takes the colour of its subject, right up into the phone's status bar.
-  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || (app.screen === "practice" && decks[app.args[0] ?? ""] && app.args[0]) || ((app.screen === "condition" || app.screen === "joint") && "msk") || "";
+  const deck = (asking(app.screen) && app.current && (setOf(app.current.set) ?? cardById.get(app.current.id))?.deck) || (app.screen === "guide" && topicById.get(app.args[0]!)?.deck) || (app.screen === "practice" && decks[app.args[0] ?? ""] && app.args[0]) || ((app.screen === "condition" || app.screen === "joint" || app.screen === "diagnose") && "msk") || "";
   useLayoutEffect(() => {
     if (deck) document.documentElement.dataset.deck = deck;
     else delete document.documentElement.dataset.deck;
@@ -93,7 +96,7 @@ export function Root({ app }: { app: App }) {
   const inSession = asking(app.screen);
   useLayoutEffect(() => (inSession ? holdUpdates() : undefined), [inSession]);
   useKeys({ "/": asking(app.screen) || app.searching ? undefined : () => app.search(true) });
-  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "practice" && decks[app.args[0] ?? ""] ? `Practice: ${decks[app.args[0]!]}` : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : app.screen === "joint" ? `${jointById.get(app.args[0]!)!.name} joint` : TITLES[app.screen]} · Anatomy revision`;
+  document.title = `${app.screen === "guide" ? topicById.get(app.args[0]!)!.name : app.screen === "practice" && decks[app.args[0] ?? ""] ? `Practice: ${decks[app.args[0]!]}` : app.screen === "condition" ? conditionById.get(app.args[0]!)!.name : app.screen === "joint" ? titleOf(jointById.get(app.args[0]!)!) : app.screen === "diagnose" && app.args[0] ? causeById.get(app.args[0])!.name : TITLES[app.screen]} · Anatomy revision`;
   return (
     <>
       {app.saveFailed && (
@@ -118,6 +121,7 @@ export function Root({ app }: { app: App }) {
       {app.screen === "games" && <Games app={app} />}
       {app.screen === "viva" && <QuizMe app={app} />}
       {app.screen === "pulse" && <Pulse app={app} />}
+      {app.screen === "diagnose" && <Diagnose app={app} />}
       {app.searching && <Search app={app} />}
     </>
   );
@@ -126,7 +130,7 @@ export function Root({ app }: { app: App }) {
 /** Says that a new version is waiting. Never shown during a session, nor over the 3D body or a guide's picture, where it would be in the way. */
 function UpdateReady({ app }: { app: App }) {
   const update = useUpdate();
-  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide" && app.screen !== "condition" && app.screen !== "joint";
+  const show = update !== "none" && app.screen !== "atlas" && app.screen !== "guide" && app.screen !== "condition" && app.screen !== "joint" && app.screen !== "diagnose";
   return (
     <div class="update" role="status">
       {show && (
@@ -142,7 +146,7 @@ function UpdateReady({ app }: { app: App }) {
 const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
-  ["guides", "Guides", Book, ["guide", "joint"]],
+  ["guides", "Guides", Book, ["guide", "joint", "diagnose"]],
   ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva", "pulse"]],
   ["progress", "Progress", ProgressIcon, []],
 ];

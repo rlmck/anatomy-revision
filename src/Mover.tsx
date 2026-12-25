@@ -38,6 +38,9 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       v.onRest = v.onMove = v.onPlay = () => {};
       v.play([], null);
       v.both(false);
+      v.halve(false);
+      v.over = false;
+      v.tendons([]);
       v.canvas.remove();
     }
     if (host.current) setState("still");
@@ -56,14 +59,16 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       v.inPage = true;
       v.onTap = v.onRest = v.onMove = () => {};
       v.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
-      await v.load("body");
+      await Promise.all([v.load("body"), m.hand && v.load("hand")]);
       if (mine !== turn.current) return;
-      v.halve(false);
+      v.over = !!m.over;
+      v.halve(!!m.alone, true);
       v.mark([]);
       v.both(!!m.both);
       v.setLook(skeleton(m), true);
       v.fly({ ...m.view }, 0);
-      v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), loop: !!m.loop });
+      v.tendons(m.tendons ?? [], m.without);
+      v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), loop: !!m.loop, steps: (m.through?.length ?? 0) + 1 });
       v.onPlay = (k) => {
         if (slider.current) slider.current.value = String(k * 100);
         onMoved?.(k);

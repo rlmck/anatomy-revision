@@ -109,7 +109,83 @@
   "pushUps": {"n": "Muscle recordings in push-ups", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296/"},
   "exAny": {"n": "Exercise for rotator cuff pain: 13 trials", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12011739/"},
   "exWhich": {"n": "Specific or general exercise for impingement", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393017/"},
-  "exBlade": {"n": "Shoulder blade exercises for shoulder pain", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065746/"}
+  "exBlade": {"n": "Shoulder blade exercises for shoulder pain", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065746/"},
+  "wrist": {"n": "StatPearls: wrist joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31408/"},
+  "radiocarpal": {"n": "StatPearls: radiocarpal joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36093/"},
+  "tfccAnat": {"n": "StatPearls: triangular fibrocartilage complex", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30577/"},
+  "druj": {"n": "StatPearls: distal radioulnar joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32401/"},
+  "carpals": {"n": "StatPearls: carpal bones", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18977/"},
+  "carpalLig": {"n": "StatPearls: carpal ligament instability", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18981/"},
+  "wristExt": {"n": "StatPearls: wrist extensor muscles", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31415/"},
+  "handMuscles": {"n": "StatPearls: hand muscles", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22523/"},
+  "retinac": {"n": "StatPearls: flexor retinaculum", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36095/"},
+  "guyonAnat": {"n": "StatPearls: Guyon canal", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36284/"},
+  "snuffbox": {"n": "StatPearls: anatomical snuffbox", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17519/"},
+  "fcu": {"n": "StatPearls: flexor carpi ulnaris", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21817/"},
+  "palmaris": {"n": "StatPearls: palmaris longus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26549/"},
+  "ecrb": {"n": "StatPearls: extensor carpi radialis brevis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36089/"},
+  "ecu": {"n": "StatPearls: extensor carpi ulnaris", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36165/"},
+  "extLac": {"n": "StatPearls: extensor tendon lacerations", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22541/"},
+  "scaphFr": {"n": "StatPearls: scaphoid fracture", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31423/"},
+  "tfccInj": {"n": "StatPearls: triangular fibrocartilage complex injuries", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30578/"},
+  "deQ": {"n": "StatPearls: De Quervain tenosynovitis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20270/"},
+  "ctsyn": {"n": "StatPearls: carpal tunnel syndrome", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18982/"},
+  "handBones": {"n": "StatPearls: hand bones", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32561/"},
+  "mcpJoint": {"n": "StatPearls: metacarpophalangeal joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25043/"},
+  "mcpLig": {"n": "StatPearls: knuckle joints", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32422/"},
+  "fingerDis": {"n": "StatPearls: finger dislocation", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21774/"},
+  "flexLac": {"n": "StatPearls: flexor tendon lacerations", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21821/"},
+  "fdpAnat": {"n": "StatPearls: flexor digitorum profundus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21818/"},
+  "fdsAnat": {"n": "StatPearls: flexor digitorum superficialis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21819/"},
+  "fplAnat": {"n": "StatPearls: flexor pollicis longus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36137/"},
+  "eplAnat": {"n": "StatPearls: extensor pollicis longus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36135/"},
+  "lumbAnat": {"n": "StatPearls: lumbricals of the hand", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24484/"},
+  "inteross": {"n": "StatPearls: interossei of the hand", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23637/"},
+  "sheaths": {"n": "StatPearls: flexor tendons and sheaths", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32412/"},
+  "ulnarBursa": {"n": "StatPearls: ulnar bursa", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30732/"},
+  "slipInj": {"n": "StatPearls: boutonnière deformity", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18472/"},
+  "medianN": {"n": "StatPearls: median nerve", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24837/"},
+  "ulnarN": {"n": "StatPearls: ulnar nerve", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30734/"},
+  "skinN": {"n": "StatPearls: skin nerves of the hand", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36159/"},
+  "handArt": {"n": "StatPearls: arteries of the hand", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32410/"},
+  "palmArch": {"n": "StatPearls: arches of the palm", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31255/"},
+  "stiff": {"n": "StatPearls: hand stiffness", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-126918/"},
+  "uclInj": {"n": "StatPearls: ulnar collateral ligament injury of the thumb", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30737/"},
+  "grayWrist": {"n": "Gray's Anatomy (1918): bones and joints of the wrist", "u": "https://theodora.com/anatomy/intercarpal_articulations.html"},
+  "grayCmc": {"n": "Gray's Anatomy (1918): carpometacarpal joints", "u": "https://theodora.com/anatomy/carpometacarpal_articulations.html"},
+  "grayDigits": {"n": "Gray's Anatomy (1918): joints of the digits", "u": "https://theodora.com/anatomy/articulations_of_the_digits.html"},
+  "ranges": {"n": "Australian Government: average ranges of movement", "u": "https://clik.dva.gov.au/revocation-garp-4/medical-impairment/part-system-specific-assessment/chapter-3-impairment-spine-and-limbs/part-35-ranges-joint-movement/table-351-average-ranges-joint-movements"},
+  "tenoClimb": {"n": "Flexor tenosynovitis in 65 climbers, 2022", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9220062/"},
+  "capsClimb": {"n": "Finger capsulitis in 50 climbers, 2024", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788292/"},
+  "gripAngles": {"n": "Finger joint angles in climbing grips, 2024", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048272/"},
+  "gripForce": {"n": "Forces on the pulleys while climbing, 2015", "u": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6673/6029"},
+  "climbMed": {"n": "Swiss Medical Weekly 2012, sport climbing from a medical point of view", "u": "https://www.smw.ch/index.php/smw/article/download/1599/2082/5520"},
+  "pulleyRev": {"n": "Seminars in Musculoskeletal Radiology 2022, pulley injuries in climbers", "u": "https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0042-1749420"},
+  "bamberg": {"n": "Bamberg hospital: rehab for a pulley injury without surgery, 2026", "u": "https://www.sozialstiftung-bamberg.de/fileadmin/default/Klinikum/kliniken-und-experten/orthopaedie/Nachbehandlungschema_Ringband_konservativ_englisch.pdf"},
+  "lumbClimb": {"n": "Lumbrical muscle tears in 60 patients, 2018", "u": "https://cris.fau.de/publications/212468271"},
+  "hamClimb": {"n": "Hamate injuries in 12 climbers, 2016", "u": "https://cris.fau.de/publications/119804344"},
+  "wristClimb": {"n": "Wrist injuries in 69 climbers", "u": "https://cris.fau.de/publications/312968492"},
+  "growBmc": {"n": "British Mountaineering Council: growth plate injuries, 2024", "u": "https://www.thebmc.co.uk/media/files/240221_Growth%20Plate%20Injuries%20Info%20sheet_v1_0.pdf"},
+  "growAware": {"n": "What young elite climbers know about growth plate injuries, 2019", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446347/"},
+  "hang4": {"n": "Fingerboard training at three intensities, 2022", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039162/"},
+  "hang10": {"n": "Ten weeks of fingerboard training, 2022", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/"},
+  "hangApp": {"n": "Fingerboard training logged in an app, 2024", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576708/"},
+  "climbTrain": {"n": "Strength training for climbers: a review of trials, 2022", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/"},
+  "nhsFinger": {"n": "NHS: broken finger or thumb", "u": "https://www.nhs.uk/conditions/broken-finger/"},
+  "nhsFpain": {"n": "NHS: finger pain", "u": "https://www.nhs.uk/symptoms/hand-pain/finger-pain/"},
+  "nhsWpain": {"n": "NHS: wrist pain", "u": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/"},
+  "nhsBroken": {"n": "NHS: broken arm or wrist", "u": "https://www.nhs.uk/conditions/broken-arm-or-wrist/"},
+  "handGlides": {"n": "Liverpool hospitals: tendon gliding", "u": "https://uhliverpool.nhs.uk/patients-and-visitors/patient-leaflets/tendon-gliding-pif-446pdf"},
+  "wristFree": {"n": "Royal Free: wrist soft tissue injuries", "u": "https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/wrist-soft-tissue-injuries"},
+  "wristHold": {"n": "Cambridge hospitals: isometric wrist exercises", "u": "https://www.cuh.nhs.uk/patient-information/hand-therapy-isometric-wrist-exercises/"},
+  "wristLoad": {"n": "Royal Berkshire: wrist strengthening", "u": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf"},
+  "wristStable": {"n": "Bath hospital: wrist stability", "u": "https://ruh.nhs.uk/patients/patient_information/HTH018b_Wrist_stability.pdf"},
+  "kenWrist": {"n": "Kenhub: the wrist joint", "u": "https://www.kenhub.com/en/library/anatomy/the-wrist-joint"},
+  "extGrip": {"n": "Forearm muscles working together in the wrist, 2019", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6920170/"},
+  "sheathInf": {"n": "StatPearls: infectious flexor tenosynovitis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-141378/"},
+  "trigger": {"n": "StatPearls: trigger finger", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30607/"},
+  "pulleyDx": {"n": "Pulley injuries of the fingers, 2012", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3371120/"},
+  "grayMeta": {"n": "Gray's Anatomy (1918): the metacarpus", "u": "https://theodora.com/anatomy/the_metacarpus.html"}
  },
  "list": [
   {
@@ -2370,6 +2446,2242 @@
          "n": "What these can't tell you",
          "t": "What each exercise works comes mostly from muscle recordings, many in healthy young people. They show that a muscle is working hard, not that the exercise prevents or heals an injury.",
          "src": ["exEmg", "pushUps"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joint:wrist",
+   "name": "Wrist",
+   "about": "Bones, ligaments, and the tunnels its tendons run through, on numbered pictures.",
+   "topic": "arm",
+   "place": "hand",
+   "pic": "joint-wrist-palm",
+   "what": {
+    "t": "A rounded row of small bones sits in a shallow hollow at the end of the forearm. It bends and tilts, but it can't twist. Turning the palm over happens in the forearm.",
+    "src": ["wrist", "radiocarpal"]
+   },
+   "chapters": [
+    {
+     "tab": "Type",
+     "h": "Type of joint",
+     "blocks": [
+      {
+       "h": "The radiocarpal joint",
+       "hide": "text",
+       "items": [
+        {
+         "n": "By structure",
+         "t": "Synovial. Its two-layered capsule is fibrous on the outside, with a synovial membrane inside.",
+         "src": ["wrist", "radiocarpal"],
+         "card": "msk:synovial-joint"
+        },
+        {
+         "n": "By shape",
+         "t": "Condyloid, also called ellipsoid. An oval, rounded surface sits in an oval hollow.",
+         "src": ["wrist", "radiocarpal"],
+         "card": "msk:condyloid-joint"
+        },
+        {
+         "n": "By movement",
+         "t": "Two pairs: flexion and extension, and abduction and adduction. At the wrist, those last two are also called radial and ulnar deviation.",
+         "src": ["wrist", "radiocarpal"]
+        },
+        {
+         "n": "What meets",
+         "t": "The radius and an articular disc on one side. The scaphoid, lunate and triquetrum on the other.",
+         "src": ["radiocarpal", "wrist"]
+        },
+        {
+         "n": "Not part of it",
+         "t": "The ulna. The disc lies between it and the carpal bones.",
+         "src": ["wrist", "tfccAnat"],
+         "card": "msk:ulna"
+        }
+       ]
+      },
+      {
+       "h": "The joints around it",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Midcarpal joint",
+         "t": "Between the two rows of carpal bones. The head of the capitate sits in a cup made by the scaphoid and lunate. It adds to flexion and extension.",
+         "src": ["grayWrist"],
+         "card": "msk:capitate"
+        },
+        {
+         "n": "Distal radioulnar joint",
+         "t": "A pivot joint. The end of the radius swings round the head of the ulna as the palm turns over.",
+         "src": ["druj", "tfccAnat"],
+         "card": "msk:pivot-joint"
+        },
+        {
+         "n": "Carpometacarpal joints",
+         "t": "Where the far row meets the palm. The thumb's is a saddle joint. The others only glide.",
+         "src": ["grayCmc", "handBones"],
+         "card": "msk:saddle-joint"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Bones",
+     "h": "Bony landmarks",
+     "blocks": [
+      {
+       "h": "From the palm",
+       "pic": "joint-wrist-palm",
+       "view": "Right wrist, palm side, fingers up",
+       "alt": "The bones of a right wrist from the palm side, with ten numbers",
+       "prompt": "Start with the near row from the thumb side, then the far row",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Scaphoid",
+         "t": "Boat-shaped, and mostly covered in cartilage. Blood enters at its far end, so the near end can die after a break.",
+         "src": ["carpals"],
+         "pin": [0.545, 0.69],
+         "card": "msk:scaphoid"
+        },
+        {
+         "n": "Lunate",
+         "t": "Shaped like a crescent moon. In the middle of the near row.",
+         "src": ["carpals"],
+         "pin": [0.425, 0.675],
+         "card": "msk:lunate"
+        },
+        {
+         "n": "Triquetrum",
+         "t": "A small pyramid on the little finger side, behind the pisiform.",
+         "src": ["carpals"],
+         "pin": [0.374, 0.608],
+         "card": "msk:triquetrum"
+        },
+        {
+         "n": "Pisiform",
+         "t": "Pea-shaped. It sits on the front of the triquetrum, and flexor carpi ulnaris attaches to it.",
+         "src": ["carpals", "fcu"],
+         "pin": [0.33, 0.56],
+         "card": "msk:pisiform"
+        },
+        {
+         "n": "Trapezium",
+         "t": "Carries the thumb, on a saddle-shaped surface.",
+         "src": ["carpals"],
+         "pin": [0.665, 0.61],
+         "card": "msk:trapezium"
+        },
+        {
+         "n": "Trapezoid",
+         "t": "The smallest of the far row. It meets the index finger's metacarpal.",
+         "src": ["carpals", "handBones"],
+         "pin": [0.62, 0.52],
+         "card": "msk:trapezoid"
+        },
+        {
+         "n": "Capitate",
+         "t": "The largest, and right in the centre.",
+         "src": ["carpals"],
+         "pin": [0.54, 0.55],
+         "card": "msk:capitate"
+        },
+        {
+         "n": "Hamate",
+         "t": "Has a hook that sticks out into the palm, beside the ulnar nerve and artery.",
+         "src": ["carpals", "guyonAnat"],
+         "pin": [0.425, 0.52],
+         "card": "msk:hamate"
+        },
+        {
+         "n": "Radius",
+         "t": "The forearm bone that takes most of the load from the hand.",
+         "src": ["druj", "radiocarpal"],
+         "pin": [0.6, 0.83],
+         "card": "msk:radius"
+        },
+        {
+         "n": "Ulna",
+         "t": "Ends short of the carpal bones, with a disc in the gap.",
+         "src": ["wrist", "tfccAnat"],
+         "pin": [0.36, 0.83],
+         "card": "msk:ulna"
+        }
+       ]
+      },
+      {
+       "h": "Find them on yourself",
+       "hide": "text",
+       "items": [
+        {
+         "n": "On the thumb side",
+         "t": "The point of bone here is the radial styloid. It's at the base of the snuffbox.",
+         "src": ["snuffbox"]
+        },
+        {
+         "n": "On the back",
+         "t": "The dorsal tubercle, a small bump near the middle of the back of the radius, easiest to feel with the wrist bent forwards a little. The tendon that lifts the thumb turns round it. Also called Lister's tubercle.",
+         "src": ["grayArmSurface", "wristExt"]
+        },
+        {
+         "n": "On the little finger side",
+         "t": "The point here is the ulnar styloid, at the end of the ulna.",
+         "src": ["grayArmSurface"]
+        },
+        {
+         "n": "Snuffbox",
+         "t": "Lift the thumb away and find the hollow between its tendons. The scaphoid is in its floor. Tenderness here after a fall may mean it's broken.",
+         "src": ["snuffbox"],
+         "card": "msk:scaphoid"
+        },
+        {
+         "n": "Heel of the hand",
+         "t": "The firm lump here, on the little finger side, is the pisiform. It's about 1 cm past the end of the ulna.",
+         "src": ["grayArmSurface"],
+         "card": "msk:pisiform"
+        },
+        {
+         "n": "Wrist creases",
+         "t": "The middle crease lies over the wrist joint. The one nearest the palm lies over the midcarpal joint.",
+         "src": ["grayArmSurface"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Surfaces",
+     "h": "The surfaces that meet",
+     "blocks": [
+      {
+       "h": "The end of the forearm",
+       "pic": "joint-wrist-ends",
+       "view": "Right forearm bones, looking at the ends that face the hand",
+       "alt": "The ends of the two bones of a right forearm, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Scaphoid fossa",
+         "t": "A triangular hollow on the thumb side of the radius.",
+         "src": ["carpalLig", "radiocarpal"],
+         "pin": [0.82, 0.57],
+         "card": "msk:radius"
+        },
+        {
+         "n": "Lunate fossa",
+         "t": "A squarer hollow, next to it on the radius.",
+         "src": ["carpalLig", "radiocarpal"],
+         "pin": [0.62, 0.6]
+        },
+        {
+         "n": "Head of the ulna",
+         "t": "Faces the disc, not the carpal bones. Its side sits in a notch in the radius.",
+         "src": ["druj", "wrist"],
+         "pin": [0.43, 0.62],
+         "card": "msk:ulna"
+        },
+        {
+         "n": "Ulnar styloid",
+         "t": "The disc and its ligaments anchor here, and in the small pit beside it.",
+         "src": ["druj", "tfccAnat"],
+         "pin": [0.355, 0.45]
+        }
+       ]
+      },
+      {
+       "h": "How they fit",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Shape",
+         "t": "Both hollows are concave, and the disc is too. The near row of carpal bones is rounded to match.",
+         "src": ["radiocarpal"]
+        },
+        {
+         "n": "Tilt",
+         "t": "The end of the radius slopes about 23° towards the ulna, and about 11° towards the palm.",
+         "src": ["carpalLig"]
+        },
+        {
+         "n": "Share of the load",
+         "t": "With the wrist straight, about 80% goes through the radius and about 20% through the disc to the ulna.",
+         "src": ["radiocarpal", "druj"]
+        },
+        {
+         "n": "A row with no tendons",
+         "t": "No tendon from the forearm attaches to the scaphoid, lunate or triquetrum. They're pushed about by the bones on either side.",
+         "src": ["radiocarpal"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Capsule",
+     "h": "The capsule",
+     "blocks": [
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "Outer layer",
+         "t": "Fibrous. It attaches to the radius, the ulna and the carpal bones.",
+         "src": ["wrist"]
+        },
+        {
+         "n": "Inner layer",
+         "t": "Synovial membrane, which makes the fluid that lubricates the joint.",
+         "src": ["wrist", "radiocarpal"]
+        },
+        {
+         "n": "Front",
+         "t": "Strengthened by the palmar radiocarpal ligaments, the strongest of the wrist.",
+         "src": ["wrist"]
+        },
+        {
+         "n": "Back",
+         "t": "Strengthened by the dorsal radiocarpal ligament.",
+         "src": ["wrist", "radiocarpal"]
+        },
+        {
+         "n": "Sides",
+         "t": "A collateral ligament on each side limits tilting.",
+         "src": ["wrist"]
+        },
+        {
+         "n": "Weak spot",
+         "t": "On the palm side there's a gap between two of the ligaments, called the space of Poirier. The wrist can give way there.",
+         "src": ["radiocarpal"]
+        }
+       ]
+      },
+      {
+       "h": "Separate spaces",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Distal radioulnar joint",
+         "t": "The disc closes it off from the wrist joint, so each has its own fluid.",
+         "src": ["druj", "tfccAnat"]
+        },
+        {
+         "n": "Midcarpal joint",
+         "t": "One large, branching space runs between the two rows and in among the bones.",
+         "src": ["grayWrist"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Inside",
+     "h": "Inside the joint",
+     "intro": {
+      "t": "The main structure inside is the triangular fibrocartilage complex, or TFCC. It fills the gap between the ulna and the carpal bones.",
+      "src": ["tfccAnat", "druj"]
+     },
+     "blocks": [
+      {
+       "h": "The gap on the little finger side",
+       "pic": "joint-wrist-disc",
+       "view": "Right forearm, looking at the ends that face the hand, from the palm side",
+       "alt": "The ends of the two bones of a right forearm with what joins them, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Articular disc",
+         "t": "Fibrocartilage, hollow on both faces and thinnest in the middle. It runs from the edge of the radius to the ulnar styloid.",
+         "src": ["tfccAnat"],
+         "pin": [0.53, 0.56],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Palmar radioulnar ligament",
+         "t": "Thickens the front edge of the disc. A dorsal one does the same behind.",
+         "src": ["tfccAnat"],
+         "pin": [0.45, 0.795]
+        },
+        {
+         "n": "Head of the ulna",
+         "t": "The disc rides over it as the forearm turns.",
+         "src": ["tfccAnat", "druj"],
+         "pin": [0.42, 0.67]
+        },
+        {
+         "n": "Radius",
+         "t": "The disc is fixed to the edge of its cartilage. That's a weaker hold than the one on the ulna.",
+         "src": ["tfccAnat"],
+         "pin": [0.78, 0.64],
+         "card": "msk:radius"
+        }
+       ]
+      },
+      {
+       "h": "What the complex does",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Steadies the distal radioulnar joint",
+         "t": "It's the main thing holding the radius and ulna together at the wrist.",
+         "src": ["druj", "tfccAnat"]
+        },
+        {
+         "n": "Cushions",
+         "t": "It takes about a fifth of the load through the wrist.",
+         "src": ["tfccAnat"]
+        },
+        {
+         "n": "Steadies the little finger side",
+         "t": "It ties the ulna to the lunate and triquetrum.",
+         "src": ["tfccAnat"]
+        }
+       ],
+       "prompt": "Name three jobs"
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "What else belongs to it",
+         "t": "The two radioulnar ligaments, the ligaments from the ulna to the lunate and triquetrum, the ulnar collateral ligament, a pad called the meniscus homologue, and the sheath of extensor carpi ulnaris.",
+         "src": ["druj", "tfccAnat"]
+        },
+        {
+         "n": "Blood supply",
+         "t": "Only the edge has one. A tear in the middle is unlikely to heal by itself.",
+         "src": ["tfccAnat", "tfccInj"]
+        },
+        {
+         "n": "Holes with age",
+         "t": "Small holes in the middle can appear from your twenties and may be normal.",
+         "src": ["tfccAnat"]
+        }
+       ]
+      },
+      {
+       "h": "The near row from behind",
+       "pic": "joint-wrist-inside",
+       "view": "Right wrist, back of the hand, fingers up, with the far bones taken away",
+       "alt": "The near row of bones in a right wrist from behind, with five numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Scaphoid",
+         "t": "Sits on the radius.",
+         "src": ["radiocarpal"],
+         "pin": [0.24, 0.6],
+         "card": "msk:scaphoid"
+        },
+        {
+         "n": "Lunate",
+         "t": "Shared between the radius and the disc.",
+         "src": ["radiocarpal", "tfccInj"],
+         "pin": [0.49, 0.6],
+         "card": "msk:lunate"
+        },
+        {
+         "n": "Triquetrum",
+         "t": "Meets the disc, not bone.",
+         "src": ["radiocarpal"],
+         "pin": [0.57, 0.46],
+         "card": "msk:triquetrum"
+        },
+        {
+         "n": "Articular disc",
+         "t": "Seen edge on, over the head of the ulna.",
+         "src": ["tfccAnat"],
+         "pin": [0.49, 0.715],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Dorsal radioulnar ligament",
+         "t": "Joins the radius and ulna across the back.",
+         "src": ["druj", "tfccAnat"],
+         "pin": [0.47, 0.82]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Muscles",
+     "h": "Muscles that move it",
+     "intro": {
+      "t": "These have their fleshy part in the forearm. Only their tendons cross the wrist.",
+      "src": ["wrist"]
+     },
+     "blocks": [
+      {
+       "h": "Flexion",
+       "pic": "joint-wrist-bend",
+       "view": "Right forearm, palm side, fingers up",
+       "alt": "The palm side of a right forearm, with three numbers",
+       "prompt": "Name three, where they start and end, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Flexor carpi radialis",
+         "t": "From the medial epicondyle to the base of the index finger's metacarpal. Also abducts. Median nerve.",
+         "src": ["handMuscles"],
+         "pin": [0.44, 0.58],
+         "card": "msk:wrist-flexors"
+        },
+        {
+         "n": "Palmaris longus",
+         "t": "From the medial epicondyle to the flexor retinaculum and the sheet under the skin of the palm. A weak helper, and some people don't have one. Median nerve.",
+         "src": ["palmaris", "handMuscles", "wrist"],
+         "pin": [0.58, 0.115]
+        },
+        {
+         "n": "Flexor carpi ulnaris",
+         "t": "From the medial epicondyle and the ulna to the pisiform, hamate and little finger's metacarpal. Also adducts. Ulnar nerve.",
+         "src": ["fcu", "handMuscles"],
+         "pin": [0.36, 0.57],
+         "card": "msk:medial-epicondyle"
+        }
+       ]
+      },
+      {
+       "h": "Extension",
+       "pic": "joint-wrist-lift",
+       "view": "Right forearm, back of the hand, fingers up",
+       "alt": "The back of a right forearm, with three numbers",
+       "prompt": "Name three, where they start and end, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Extensor carpi radialis longus",
+         "t": "From the ridge above the lateral epicondyle to the base of the index finger's metacarpal. Also abducts. Radial nerve.",
+         "src": ["wristExt"],
+         "pin": [0.401, 0.75],
+         "card": "msk:wrist-extensors"
+        },
+        {
+         "n": "Extensor carpi radialis brevis",
+         "t": "From the lateral epicondyle to the base of the middle finger's metacarpal. The main wrist extensor. Radial nerve.",
+         "src": ["ecrb", "wristExt"],
+         "pin": [0.425, 0.58],
+         "card": "msk:lateral-epicondyle"
+        },
+        {
+         "n": "Extensor carpi ulnaris",
+         "t": "From the lateral epicondyle and the ulna to the base of the little finger's metacarpal. Also adducts. Posterior interosseous nerve, from the radial.",
+         "src": ["ecu", "wristExt"],
+         "pin": [0.525, 0.55]
+        }
+       ]
+      },
+      {
+       "h": "By movement",
+       "cols": ["Main muscles", "Also help"],
+       "rows": [
+        {
+         "h": "Flexion",
+         "c": ["Flexor carpi radialis, flexor carpi ulnaris, flexor digitorum superficialis, flexor digitorum profundus", "Flexor pollicis longus, palmaris longus"],
+         "src": ["wrist"],
+         "card": "msk:wrist-flexors"
+        },
+        {
+         "h": "Extension",
+         "c": ["Extensor carpi radialis longus and brevis, extensor carpi ulnaris, extensor digitorum", "Extensor indicis"],
+         "src": ["wrist"],
+         "card": "msk:wrist-extensors"
+        },
+        {
+         "h": "Abduction",
+         "c": ["Flexor carpi radialis, extensor carpi radialis longus and brevis, abductor pollicis longus", "None"],
+         "src": ["wrist"],
+         "card": "found:radial-deviation"
+        },
+        {
+         "h": "Adduction",
+         "c": ["Flexor carpi ulnaris, extensor carpi ulnaris", "None"],
+         "src": ["wrist"],
+         "card": "found:ulnar-deviation"
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Why you lift the wrist to grip",
+         "t": "The finger flexors cross the wrist, so on their own they would bend it too. The extensors hold it steady against them.",
+         "src": ["wristExt", "extGrip"]
+        },
+        {
+         "n": "Pure flexion takes a pair",
+         "t": "Flexor carpi radialis tilts the hand one way and flexor carpi ulnaris the other. Together they bend it straight forwards.",
+         "src": ["handMuscles"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Tunnels",
+     "h": "What passes through",
+     "blocks": [
+      {
+       "h": "Through the front",
+       "pic": "joint-wrist-tunnel",
+       "view": "Right wrist, palm side, fingers up",
+       "alt": "The palm side of a right wrist with its tendons and nerves, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Finger flexor tendons",
+         "t": "Eight of them, two for each finger: superficialis and profundus.",
+         "src": ["retinac"],
+         "pin": [0.465, 0.72],
+         "card": "msk:flexor-digitorum-superficialis"
+        },
+        {
+         "n": "Flexor pollicis longus",
+         "t": "The ninth tendon, going to the thumb.",
+         "src": ["retinac", "fplAnat"],
+         "pin": [0.725, 0.509]
+        },
+        {
+         "n": "Median nerve",
+         "t": "Passes through the carpal tunnel with the nine tendons, just under its roof.",
+         "src": ["retinac", "medianN"],
+         "pin": [0.518, 0.475],
+         "card": "neuro:median-nerve"
+        },
+        {
+         "n": "Ulnar nerve",
+         "t": "Doesn't go through the carpal tunnel. It runs with the ulnar artery through its own, Guyon's canal, between the pisiform and the hook of the hamate.",
+         "src": ["guyonAnat"],
+         "pin": [0.358, 0.595],
+         "card": "neuro:ulnar-nerve"
+        }
+       ]
+      },
+      {
+       "h": "The carpal tunnel",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Floor and walls",
+         "t": "The carpal bones, which form an arch.",
+         "src": ["carpals", "retinac"],
+         "card": "msk:carpal-tunnel"
+        },
+        {
+         "n": "Roof",
+         "t": "The flexor retinaculum, from the scaphoid and trapezium across to the pisiform and the hook of the hamate.",
+         "src": ["retinac"],
+         "card": "msk:retinaculum"
+        },
+        {
+         "n": "Contents",
+         "t": "Nine tendons and one nerve. Swelling inside squeezes the nerve. It's first noticed as tingling in the thumb, index and middle fingers and half the ring finger.",
+         "src": ["retinac", "ctsyn"],
+         "card": "neuro:median-nerve"
+        }
+       ]
+      },
+      {
+       "h": "Six tunnels across the back",
+       "pic": "joint-wrist-tunnels-back",
+       "view": "Right wrist, back of the hand, fingers up",
+       "alt": "The back of a right wrist with its tendons, with six numbers",
+       "prompt": "Name what's in each one, from the thumb side",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Abductor pollicis longus and extensor pollicis brevis",
+         "t": "The thumb side edge of the snuffbox. In De Quervain's, the lining of this tunnel thickens and pinches them.",
+         "src": ["wristExt", "snuffbox", "deQ"],
+         "pin": [0.225, 0.57]
+        },
+        {
+         "n": "Extensor carpi radialis longus and brevis",
+         "t": "To the index and middle metacarpals.",
+         "src": ["wristExt"],
+         "pin": [0.275, 0.46],
+         "card": "msk:wrist-extensors"
+        },
+        {
+         "n": "Extensor pollicis longus",
+         "t": "Turns round the dorsal tubercle on its way to the tip of the thumb.",
+         "src": ["wristExt", "eplAnat"],
+         "pin": [0.35, 0.59]
+        },
+        {
+         "n": "Extensor digitorum and extensor indicis",
+         "t": "To the four fingers, with an extra one for the index.",
+         "src": ["wristExt"],
+         "pin": [0.455, 0.58]
+        },
+        {
+         "n": "Extensor digiti minimi",
+         "t": "To the little finger.",
+         "src": ["wristExt"],
+         "pin": [0.553, 0.62]
+        },
+        {
+         "n": "Extensor carpi ulnaris",
+         "t": "In a groove on the ulna. Its sheath helps to steady the TFCC.",
+         "src": ["ecu", "tfccAnat"],
+         "pin": [0.64, 0.62]
+        }
+       ]
+      },
+      {
+       "h": "What holds them down",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Extensor retinaculum",
+         "t": "A band across the back of the wrist. It's the roof of all six tunnels, and stops the tendons springing away from the bone.",
+         "src": ["extLac"],
+         "card": "msk:retinaculum"
+        }
+       ]
+      },
+      {
+       "h": "The snuffbox",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Edges",
+         "t": "Extensor pollicis longus on one side. Extensor pollicis brevis and abductor pollicis longus on the other.",
+         "src": ["snuffbox"]
+        },
+        {
+         "n": "Floor",
+         "t": "The scaphoid and trapezium.",
+         "src": ["snuffbox"],
+         "card": "msk:scaphoid"
+        },
+        {
+         "n": "What crosses it",
+         "t": "The radial artery, skin branches of the radial nerve, and the cephalic vein.",
+         "src": ["snuffbox"],
+         "card": "neuro:radial-nerve"
+        }
+       ]
+      },
+      {
+       "h": "Nerves of the joint itself",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Three share it",
+         "t": "The median nerve by its anterior interosseous branch, the radial nerve by its posterior interosseous branch, and the ulnar nerve by its deep branch.",
+         "src": ["wrist"],
+         "card": "neuro:median-nerve"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Movement",
+     "h": "How it moves",
+     "note": {
+      "t": "Books differ on the ranges. Use the course's figures if they aren't the same.",
+      "src": ["ranges"]
+     },
+     "blocks": [
+      {
+       "h": "Flexion and extension",
+       "move": "wrist-bend",
+       "label": "Bend the wrist",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Where it happens",
+         "t": "At both the radiocarpal and midcarpal joints. Studies disagree on how much each one adds.",
+         "src": ["grayWrist"],
+         "card": "found:flexion"
+        },
+        {
+         "n": "Range",
+         "t": "About 70° of flexion and 60° of extension.",
+         "src": ["ranges"],
+         "card": "found:extension"
+        }
+       ]
+      },
+      {
+       "h": "Tilting to each side",
+       "move": "wrist-tilt",
+       "label": "Tilt the hand",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Radial deviation",
+         "t": "Abduction, towards the thumb. About 20°. The scaphoid flexes out of the way, and takes the lunate and triquetrum with it.",
+         "src": ["ranges", "carpalLig"],
+         "card": "found:radial-deviation"
+        },
+        {
+         "n": "Ulnar deviation",
+         "t": "Adduction, towards the little finger. About 30°, so it goes further. The scaphoid extends.",
+         "src": ["ranges", "carpalLig", "grayWrist"],
+         "card": "found:ulnar-deviation"
+        }
+       ]
+      },
+      {
+       "h": "Turning the palm",
+       "move": "pronation",
+       "label": "Turn the palm",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Not at the wrist",
+         "t": "The wrist can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
+         "src": ["radiocarpal", "wrist"],
+         "card": "found:pronation"
+        },
+        {
+         "n": "Range",
+         "t": "About 80° each way.",
+         "src": ["ranges"],
+         "card": "found:supination"
+        }
+       ]
+      },
+      {
+       "h": "Put together",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Circumduction",
+         "t": "All four movements in turn, so the hand draws a circle.",
+         "src": ["grayWrist"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Ligaments",
+     "h": "Ligaments compared",
+     "intro": {
+      "t": "Extrinsic ligaments run from the forearm to the carpal bones. Intrinsic ones start and end on the carpal bones.",
+      "src": ["carpalLig"]
+     },
+     "blocks": [
+      {
+       "h": "From the palm",
+       "pic": "joint-wrist-ligs-palm",
+       "view": "Right wrist, palm side, fingers up",
+       "alt": "A right wrist from the palm side with its ligaments, with seven numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Radioscaphocapitate",
+         "t": "From the radial styloid across the scaphoid's waist to the capitate. The scaphoid turns over it like a sling.",
+         "src": ["carpalLig", "radiocarpal"],
+         "pin": [0.655, 0.66]
+        },
+        {
+         "n": "Ulnocapitate",
+         "t": "One of the ligaments from the ulna's end of the wrist. It runs across to the capitate.",
+         "src": ["druj"],
+         "pin": [0.45, 0.57]
+        },
+        {
+         "n": "Palmar radioulnar",
+         "t": "The front edge of the TFCC.",
+         "src": ["tfccAnat", "druj"],
+         "pin": [0.36, 0.83]
+        },
+        {
+         "n": "Radial collateral",
+         "t": "From the radial styloid to the scaphoid and trapezium.",
+         "src": ["wrist"],
+         "pin": [0.825, 0.6]
+        },
+        {
+         "n": "Ulnar collateral",
+         "t": "From the ulnar styloid to the triquetrum and pisiform.",
+         "src": ["wrist"],
+         "pin": [0.247, 0.544]
+        },
+        {
+         "n": "Pisohamate",
+         "t": "From the pisiform to the hook of the hamate. It carries on the pull of flexor carpi ulnaris.",
+         "src": ["grayWrist", "fcu"],
+         "pin": [0.35, 0.39]
+        },
+        {
+         "n": "Pisometacarpal",
+         "t": "From the pisiform to the base of the little finger's metacarpal. It does the same.",
+         "src": ["grayWrist"],
+         "pin": [0.285, 0.32]
+        }
+       ]
+      },
+      {
+       "h": "From behind",
+       "pic": "joint-wrist-ligs-back",
+       "view": "Right wrist, back of the hand, fingers up",
+       "alt": "A right wrist from behind with its ligaments, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Dorsal radiocarpal",
+         "t": "From the back of the radius to the lunate and triquetrum.",
+         "src": ["radiocarpal"],
+         "pin": [0.52, 0.57]
+        },
+        {
+         "n": "Dorsal intercarpal",
+         "t": "From the triquetrum across to the scaphoid, trapezium and trapezoid.",
+         "src": ["carpalLig"],
+         "pin": [0.55, 0.37]
+        },
+        {
+         "n": "Dorsal radioulnar",
+         "t": "The back edge of the TFCC.",
+         "src": ["tfccAnat"],
+         "pin": [0.54, 0.79]
+        }
+       ]
+      },
+      {
+       "h": "What they limit",
+       "cols": ["Runs", "Does"],
+       "rows": [
+        {
+         "h": "Across the front",
+         "c": ["Palmar radiocarpal ligaments, from the radius to the carpal bones", "Limits extension. Takes the hand with the forearm in supination"],
+         "src": ["wrist", "kenWrist"]
+        },
+        {
+         "h": "Across the back",
+         "c": ["Dorsal radiocarpal ligament, from the radius to the lunate and triquetrum", "Limits flexion. Takes the hand with the forearm in pronation"],
+         "src": ["wrist", "radiocarpal", "kenWrist"]
+        },
+        {
+         "h": "Thumb side",
+         "c": ["Radial collateral ligament, from the radial styloid to the scaphoid and trapezium", "Limits tilting to the side"],
+         "src": ["wrist"]
+        },
+        {
+         "h": "Little finger side",
+         "c": ["Ulnar collateral ligament, from the ulnar styloid to the triquetrum and pisiform", "Limits tilting to the side"],
+         "src": ["wrist"]
+        },
+        {
+         "h": "Scaphoid to lunate",
+         "c": ["Scapholunate ligament, strongest at the back", "Makes them move together. If it tears right through, the scaphoid can slowly tip forwards and the lunate back"],
+         "src": ["carpalLig"],
+         "card": "msk:lunate"
+        },
+        {
+         "h": "Lunate to triquetrum",
+         "c": ["Lunotriquetral ligament, strongest on the palm side", "Makes them move together"],
+         "src": ["carpalLig"],
+         "card": "msk:triquetrum"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Injuries",
+     "extra": true,
+     "h": "Wrist injuries",
+     "blocks": [
+      {
+       "h": "The main ones",
+       "cols": ["What", "How", "Signs"],
+       "rows": [
+        {
+         "h": "Broken scaphoid",
+         "c": ["The carpal bone that breaks most often", "Usually a fall on an outstretched hand", "Tender in the snuffbox. It may not show on the first X-ray, so it's treated as broken until that's ruled out"],
+         "src": ["scaphFr", "snuffbox"],
+         "card": "msk:scaphoid"
+        },
+        {
+         "h": "Scapholunate tear",
+         "c": ["The ligament between the scaphoid and lunate", "A fall on a wrist that's bent back", "Pain on the back of the wrist, a weak grip, and sometimes a clunk"],
+         "src": ["carpalLig"],
+         "card": "msk:lunate"
+        },
+        {
+         "h": "TFCC injury",
+         "c": ["The disc or its ligaments", "A fall on the hand, a hard bend towards the little finger, or wear with age", "Pain on the little finger side, worse with twisting or leaning on the hand"],
+         "src": ["tfccInj", "tfccAnat", "druj"],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "h": "De Quervain's",
+         "c": ["The first tunnel at the back, for two thumb tendons", "Repeated use of the thumb and wrist", "Pain over the radial styloid, worse when you grip or move the thumb"],
+         "src": ["deQ"]
+        },
+        {
+         "h": "Carpal tunnel syndrome",
+         "c": ["The median nerve", "Pressure in the tunnel. Often no single cause", "Tingling in the thumb, index and middle fingers and the thumb side of the ring finger, often at night"],
+         "src": ["ctsyn"],
+         "card": "msk:carpal-tunnel"
+        }
+       ]
+      },
+      {
+       "h": "In climbers",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Where it hurts",
+         "t": "In one study of 69 climbers with 78 wrist injuries, the little finger side was hurt most often.",
+         "src": ["wristClimb"]
+        },
+        {
+         "n": "How they did",
+         "t": "61 of the 78 were treated without surgery and 17 with it. Overall, pain and climbing scores improved, but about a third still had some discomfort at least two years later. No one was compared with a group left alone.",
+         "src": ["wristClimb"]
+        },
+        {
+         "n": "Hook of the hamate",
+         "t": "Tight finger tendons press on it in hard climbing, and it can break without a knock. In a study of 12 climbers with this break, 3 needed surgery and all got back to their old level.",
+         "src": ["hamClimb"],
+         "card": "msk:hamate"
+        }
+       ]
+      },
+      {
+       "h": "When to get help",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Go to A&E",
+         "t": "If, after an injury, the wrist is bent out of shape or has changed colour, the hand is numb or tingling, or bone is showing. Try not to use it.",
+         "src": ["nhsBroken"]
+        },
+        {
+         "n": "Get it seen quickly",
+         "t": "After a fall, call 111 if it's very painful, very swollen or hard to move. Get it checked if it's tender in the snuffbox, because a broken scaphoid can pass for a sprain.",
+         "src": ["nhsBroken", "scaphFr"]
+        },
+        {
+         "n": "See a GP",
+         "t": "If pain is getting worse, keeps coming back, or isn't better after two weeks, or if you have tingling or numbness with no injury.",
+         "src": ["nhsWpain"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Strength",
+     "extra": true,
+     "h": "Strengthening",
+     "intro": {
+      "t": "These come from hospital leaflets for people already seen about a wrist injury. After a break or an operation, follow your own physiotherapist's plan.",
+      "src": ["wristFree", "wristHold", "wristStable"]
+     },
+     "blocks": [
+      {
+       "h": "Get it moving",
+       "move": "wrist-bend",
+       "label": "Bend the wrist",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Bend and turn",
+         "t": "Bend the wrist up and down as far as is comfortable, then turn the palm up and down with the elbow tucked in. 10 of each, 3 or 4 times a day. The leaflet starts these two to three weeks after the injury.",
+         "src": ["wristFree"]
+        }
+       ]
+      },
+      {
+       "h": "Then load it",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Holds",
+         "t": "Push the hand up against your other hand, without letting the wrist move. Do it palm down, then palm up, then thumb up. If it hurts, halve the effort.",
+         "src": ["wristHold"],
+         "card": "msk:wrist-extensors"
+        },
+        {
+         "n": "Weights",
+         "t": "Rest the forearm on a table with the hand over the edge. Bend the wrist up and down, then tilt and turn it. Add a light weight when you can.",
+         "src": ["wristLoad"],
+         "card": "msk:wrist-flexors"
+        },
+        {
+         "n": "Ball on the wall",
+         "t": "Hold a ball against the wall at shoulder height and roll it about, for 1 to 2 minutes or until tired.",
+         "src": ["wristStable"]
+        },
+        {
+         "n": "Wall press-ups",
+         "t": "10 to 20, lowering slowly. Once you have good control and no pain, lean on your hands on the floor.",
+         "src": ["wristStable"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joint:hand",
+   "name": "Hand and fingers",
+   "title": "Hand and fingers",
+   "about": "Joints, pulleys, tendons and small muscles, on numbered pictures.",
+   "topic": "arm",
+   "place": "hand",
+   "pic": "joint-hand-pulleys",
+   "what": {
+    "t": "The muscles that bend your fingers are in the forearm. Their tendons run up each finger through a row of pulleys, like the line on a fishing rod.",
+    "src": ["handMuscles", "flexLac"]
+   },
+   "chapters": [
+    {
+     "tab": "Type",
+     "h": "Type of joint",
+     "blocks": [
+      {
+       "pic": "joint-hand-joints",
+       "view": "Right hand, back of the hand, fingers up",
+       "alt": "The bones of a right hand from the back, with a number at seven of its joints",
+       "prompt": "Name each joint, and say what type it is",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Distal interphalangeal joint",
+         "t": "DIP for short. A hinge. The end joint of a finger.",
+         "src": ["grayDigits", "fingerDis"],
+         "pin": [0.435, 0.155],
+         "card": "msk:hinge-joint"
+        },
+        {
+         "n": "Proximal interphalangeal joint",
+         "t": "PIP for short. A hinge. The middle joint of a finger, and the one that bends furthest.",
+         "src": ["grayDigits", "fingerDis"],
+         "pin": [0.447, 0.262]
+        },
+        {
+         "n": "Metacarpophalangeal joint",
+         "t": "MCP for short, or knuckle. Condyloid, so it bends and also moves side to side.",
+         "src": ["mcpJoint"],
+         "pin": [0.487, 0.447],
+         "card": "msk:condyloid-joint"
+        },
+        {
+         "n": "Interphalangeal joint of the thumb",
+         "t": "A hinge. The thumb has just the one.",
+         "src": ["mcpJoint", "grayDigits"],
+         "pin": [0.215, 0.53]
+        },
+        {
+         "n": "Metacarpophalangeal joint of the thumb",
+         "t": "Acts mostly as a hinge, because the end of its metacarpal is flatter.",
+         "src": ["mcpLig"],
+         "pin": [0.27, 0.69]
+        },
+        {
+         "n": "Carpometacarpal joint of the thumb",
+         "t": "CMC for short. A saddle joint with the trapezium. It's what lets the thumb reach across the palm.",
+         "src": ["grayCmc", "carpals"],
+         "pin": [0.395, 0.865],
+         "card": "msk:saddle-joint"
+        },
+        {
+         "n": "Carpometacarpal joints of the fingers",
+         "t": "They only glide. The index and middle hardly move, and the little finger's moves most.",
+         "src": ["grayCmc"],
+         "pin": [0.53, 0.805],
+         "card": "msk:plane-joint"
+        }
+       ]
+      },
+      {
+       "h": "Shared by all of them",
+       "hide": "text",
+       "items": [
+        {
+         "n": "By structure",
+         "t": "Synovial, with hyaline cartilage on the ends of the bones.",
+         "src": ["mcpLig", "grayDigits"],
+         "card": "msk:synovial-joint"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Bones",
+     "h": "Bony landmarks",
+     "blocks": [
+      {
+       "pic": "joint-hand-bones",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The bones of a right hand from the palm side, with eight numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Distal phalanx",
+         "t": "The last bone of a finger. Flexor digitorum profundus ends at its base.",
+         "src": ["handBones", "fdpAnat"],
+         "pin": [0.405, 0.105]
+        },
+        {
+         "n": "Middle phalanx",
+         "t": "Flexor digitorum superficialis ends on it. The thumb doesn't have one.",
+         "src": ["fdsAnat", "handBones"],
+         "pin": [0.405, 0.195]
+        },
+        {
+         "n": "Proximal phalanx",
+         "t": "The first bone of a finger. It meets the head of a metacarpal.",
+         "src": ["handBones", "mcpJoint"],
+         "pin": [0.405, 0.36]
+        },
+        {
+         "n": "Head of a metacarpal",
+         "t": "What you see as the knuckle when you make a fist.",
+         "src": ["mcpLig"],
+         "pin": [0.4, 0.475],
+         "card": "msk:metacarpals"
+        },
+        {
+         "n": "Base of a metacarpal",
+         "t": "Meets the far row of carpal bones.",
+         "src": ["handBones"],
+         "pin": [0.53, 0.72],
+         "card": "msk:metacarpals"
+        },
+        {
+         "n": "First metacarpal",
+         "t": "The thumb's. Shorter than the rest, and far freer.",
+         "src": ["grayCmc", "grayMeta"],
+         "pin": [0.69, 0.71],
+         "card": "msk:metacarpals"
+        },
+        {
+         "n": "Distal phalanx of the thumb",
+         "t": "Flexor pollicis longus ends at its base.",
+         "src": ["fplAnat"],
+         "pin": [0.835, 0.45]
+        },
+        {
+         "n": "Trapezium",
+         "t": "The carpal bone that carries the thumb.",
+         "src": ["carpals"],
+         "pin": [0.545, 0.81],
+         "card": "msk:trapezium"
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "How many",
+         "t": "27 in each hand: 8 carpals, 5 metacarpals and 14 phalanges.",
+         "src": ["handBones"],
+         "card": "msk:metacarpals"
+        },
+        {
+         "n": "Sesamoids",
+         "t": "Two small ones sit in the volar plate at the thumb's knuckle.",
+         "src": ["mcpLig", "mcpJoint"],
+         "card": "msk:sesamoid-bone"
+        },
+        {
+         "n": "Where the joints are",
+         "t": "A knuckle joint lies just past the bump you can see. The other two are marked by creases in front and wrinkles behind.",
+         "src": ["grayArmSurface"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Surfaces",
+     "h": "The surfaces that meet",
+     "blocks": [
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "At the knuckle",
+         "t": "A large rounded head in a shallow oval hollow. The bones give little stability, so ligaments, the capsule and muscles do that.",
+         "src": ["mcpLig", "mcpJoint"],
+         "card": "msk:condyloid-joint"
+        },
+        {
+         "n": "At the thumb's knuckle",
+         "t": "The head is flatter, so it moves less from side to side.",
+         "src": ["mcpLig"]
+        },
+        {
+         "n": "At the base of the thumb",
+         "t": "Both surfaces are saddles, each hollow one way and rounded the other. The capsule is thick but loose.",
+         "src": ["grayCmc"],
+         "card": "msk:saddle-joint"
+        },
+        {
+         "n": "Between the phalanges",
+         "t": "They fit as hinges, so they only flex and extend.",
+         "src": ["grayDigits"],
+         "card": "msk:hinge-joint"
+        }
+       ]
+      },
+      {
+       "h": "How far a finger bends",
+       "cols": ["Flexion"],
+       "rows": [
+        {
+         "h": "Knuckle (MCP)",
+         "c": ["About 90°"],
+         "src": ["fingerDis"]
+        },
+        {
+         "h": "Middle joint (PIP)",
+         "c": ["About 100°"],
+         "src": ["fingerDis"]
+        },
+        {
+         "h": "End joint (DIP)",
+         "c": ["About 80°"],
+         "src": ["fingerDis"]
+        },
+        {
+         "h": "Thumb's knuckle",
+         "c": ["About 80 to 90°, but it varies a lot"],
+         "src": ["mcpLig"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Capsule",
+     "h": "The capsule and its ligaments",
+     "intro": {
+      "t": "Every joint of a finger has the same three helpers: a plate in front and a ligament on each side. The extensor tendon covers the back.",
+      "src": ["grayDigits", "mcpLig"]
+     },
+     "blocks": [
+      {
+       "h": "A finger from the side",
+       "pic": "joint-hand-side",
+       "view": "Right index finger from the thumb side, bent, with the back of the hand on the right",
+       "alt": "A bent right index finger from the side with its ligaments, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Collateral ligament of the knuckle",
+         "t": "A strong cord from the top of the metacarpal's head down to the palm side of the first phalanx.",
+         "src": ["mcpLig"],
+         "pin": [0.585, 0.78]
+        },
+        {
+         "n": "Collateral ligament of the middle joint",
+         "t": "One each side. They stop the joint bending sideways.",
+         "src": ["grayDigits", "fingerDis"],
+         "pin": [0.425, 0.34]
+        },
+        {
+         "n": "Volar plate of the middle joint",
+         "t": "A thick pad of fibrocartilage in front. It stops the joint bending back too far. Also called the palmar plate.",
+         "src": ["fingerDis", "mcpLig"],
+         "pin": [0.415, 0.415],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Collateral ligament of the end joint",
+         "t": "The same again, smaller.",
+         "src": ["grayDigits"],
+         "pin": [0.27, 0.175]
+        }
+       ]
+      },
+      {
+       "h": "Between the knuckles",
+       "pic": "joint-hand-knuckle",
+       "view": "Right hand, palm side, fingers up, close to the knuckles",
+       "alt": "The knuckles of a right hand from the palm side with their ligaments, with two numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Deep transverse metacarpal ligament",
+         "t": "Joins the volar plates of the four fingers, so the metacarpals can't spread apart.",
+         "src": ["mcpLig"],
+         "pin": [0.499, 0.425]
+        },
+        {
+         "n": "Collateral ligaments",
+         "t": "One on each side of each knuckle.",
+         "src": ["mcpLig"],
+         "pin": [0.765, 0.275]
+        }
+       ]
+      },
+      {
+       "h": "At the knuckle",
+       "cols": ["Runs", "Tight in"],
+       "rows": [
+        {
+         "h": "Proper collateral ligament",
+         "c": ["Back of the metacarpal's head to the palm side of the phalanx", "Flexion. That's why you can't spread your fingers in a fist"],
+         "src": ["mcpLig"]
+        },
+        {
+         "h": "Accessory collateral ligament",
+         "c": ["Just in front of it, fanning into the volar plate", "Extension"],
+         "src": ["mcpLig"]
+        },
+        {
+         "h": "Volar plate",
+         "c": ["Neck of the metacarpal to the base of the phalanx", "Extension. It stops the knuckle bending back"],
+         "src": ["mcpLig"]
+        },
+        {
+         "h": "Back of the capsule",
+         "c": ["Across the back of the joint", "Flexion"],
+         "src": ["mcpLig"],
+         "card": "msk:joint-capsule"
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Sagittal bands",
+         "t": "Straps that loop round each knuckle from the volar plate and keep the extensor tendon in the middle.",
+         "src": ["mcpLig", "extLac"]
+        },
+        {
+         "n": "The thumb's ulnar collateral ligament",
+         "t": "On the side facing the index finger. It steadies a pinch, and can tear if the thumb is forced outwards.",
+         "src": ["uclInj"]
+        },
+        {
+         "n": "How hands are splinted",
+         "t": "Knuckles bent 70 to 90° and fingers straight. That keeps the collateral ligaments stretched, so they don't shorten and leave the hand stiff.",
+         "src": ["stiff"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Pulleys",
+     "h": "Pulleys and sheaths",
+     "intro": {
+      "t": "Each finger has a tunnel for its two flexor tendons. The pulleys are thick bands in its wall that hold the tendons against the bone.",
+      "src": ["flexLac"]
+     },
+     "blocks": [
+      {
+       "h": "The ring pulleys, on the ring finger",
+       "pic": "joint-hand-pulleys",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The fingers of a right hand from the palm side with bands across their tendons, with five numbers on the ring finger",
+       "prompt": "Name all five, and say what each lies over",
+       "hide": "all",
+       "items": [
+        {
+         "n": "A1",
+         "t": "Over the knuckle joint. This is the one that usually catches in trigger finger.",
+         "src": ["flexLac", "trigger"],
+         "pin": [0.383, 0.645]
+        },
+        {
+         "n": "A2",
+         "t": "Over the near part of the first phalanx. With A4, the one that matters most.",
+         "src": ["flexLac"],
+         "pin": [0.383, 0.548]
+        },
+        {
+         "n": "A3",
+         "t": "Over the middle joint.",
+         "src": ["flexLac"],
+         "pin": [0.383, 0.375]
+        },
+        {
+         "n": "A4",
+         "t": "Over the middle of the middle phalanx.",
+         "src": ["flexLac"],
+         "pin": [0.383, 0.29]
+        },
+        {
+         "n": "A5",
+         "t": "Over the end joint.",
+         "src": ["flexLac"],
+         "pin": [0.383, 0.205]
+        }
+       ]
+      },
+      {
+       "h": "What they do",
+       "move": "bowstring",
+       "label": "Bend the ring finger with pulleys missing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Keep the tendon close",
+         "t": "So a small pull bends the finger a long way. Without A2 and A4, the tendon lifts off the bone like a bowstring.",
+         "src": ["flexLac"]
+        },
+        {
+         "n": "Odd and even",
+         "t": "Odd numbers lie over joints. Even numbers lie over bone.",
+         "src": ["flexLac"]
+        },
+        {
+         "n": "Cruciate pulleys",
+         "t": "Three thinner, crossed ones, C1 to C3, lie in between.",
+         "src": ["flexLac"]
+        }
+       ]
+      },
+      {
+       "h": "The sheaths",
+       "pic": "joint-hand-sleeves",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The palm side of a right hand with the sheaths round its tendons, with two numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Common flexor sheath",
+         "t": "Wraps the finger flexors through the carpal tunnel and into the palm. It usually carries on to the tip of the little finger only. Also called the ulnar bursa.",
+         "src": ["ulnarBursa", "sheaths"],
+         "pin": [0.5, 0.62]
+        },
+        {
+         "n": "Sheath of flexor pollicis longus",
+         "t": "Runs with its tendon to the end of the thumb. Also called the radial bursa.",
+         "src": ["fplAnat", "sheaths"],
+         "pin": [0.66, 0.71]
+        }
+       ]
+      },
+      {
+       "h": "Why sheaths matter",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Gliding",
+         "t": "The layer inside makes fluid, so the tendons slide.",
+         "src": ["flexLac", "sheaths"]
+        },
+        {
+         "n": "Infection",
+         "t": "It can spread along a sheath, and from the little finger or thumb into the palm. A swollen, bent finger that hurts badly to straighten is an emergency. Go to A&E.",
+         "src": ["ulnarBursa", "sheathInf"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Long muscles",
+     "h": "Long muscles",
+     "blocks": [
+      {
+       "h": "Bending, near the surface",
+       "pic": "joint-hand-long-palm",
+       "view": "Right forearm and hand, palm side, fingers up",
+       "alt": "The palm side of a right forearm and hand, with one number",
+       "prompt": "Name it, where it starts and ends, and its nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Flexor digitorum superficialis",
+         "t": "From the medial epicondyle, ulna and radius to the middle phalanges. Bends the middle joints. Median nerve.",
+         "src": ["fdsAnat", "handMuscles"],
+         "pin": [0.42, 0.72],
+         "card": "msk:flexor-digitorum-superficialis"
+        }
+       ]
+      },
+      {
+       "h": "Bending, deeper",
+       "pic": "joint-hand-long-deep",
+       "view": "Right forearm and hand, palm side, fingers up",
+       "alt": "The deep palm side of a right forearm and hand, with two numbers",
+       "prompt": "Name both, where they start and end, and their nerves",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Flexor digitorum profundus",
+         "t": "From the ulna to the last phalanges. The only muscle that bends the end joints. Median nerve for the index and middle fingers, ulnar for the ring and little.",
+         "src": ["fdpAnat", "handMuscles"],
+         "pin": [0.42, 0.7],
+         "card": "msk:flexor-digitorum-profundus"
+        },
+        {
+         "n": "Flexor pollicis longus",
+         "t": "From the radius to the thumb's last phalanx. Median nerve, by its anterior interosseous branch.",
+         "src": ["fplAnat", "handMuscles"],
+         "pin": [0.5, 0.66]
+        }
+       ]
+      },
+      {
+       "h": "How two tendons share a finger",
+       "hide": "text",
+       "items": [
+        {
+         "n": "The split",
+         "t": "Superficialis divides in two as it enters the finger, and profundus passes through the gap to reach the end.",
+         "src": ["flexLac", "fdpAnat"]
+        },
+        {
+         "n": "Testing them apart",
+         "t": "Hold the middle joint straight and bend the tip: that's profundus. Hold the other fingers straight and bend one at its middle joint: that's superficialis.",
+         "src": ["flexLac"]
+        },
+        {
+         "n": "Why fingers follow each other",
+         "t": "The profundus tendons to the middle, ring and little fingers are partly joined, so they tend to move together.",
+         "src": ["fdpAnat"]
+        }
+       ]
+      },
+      {
+       "h": "Straightening",
+       "pic": "joint-hand-long-back",
+       "view": "Right forearm and hand from the back, fingers up",
+       "alt": "The back of a right forearm and hand, with three numbers",
+       "prompt": "Name them, where they end, and their nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Extensor digitorum",
+         "t": "From the lateral epicondyle to all four fingers. Posterior interosseous nerve, from the radial.",
+         "src": ["wristExt", "handMuscles"],
+         "pin": [0.51, 0.75],
+         "card": "neuro:radial-nerve"
+        },
+        {
+         "n": "Extensor digiti minimi",
+         "t": "From the lateral epicondyle to the little finger. The same nerve.",
+         "src": ["wristExt", "handMuscles"],
+         "pin": [0.57, 0.74]
+        },
+        {
+         "n": "Extensors and long abductor of the thumb",
+         "t": "Three tendons. Extensor pollicis longus reaches the last phalanx, extensor pollicis brevis the first, and abductor pollicis longus the metacarpal. The same nerve.",
+         "src": ["handMuscles", "eplAnat"],
+         "pin": [0.365, 0.55]
+        }
+       ]
+      },
+      {
+       "h": "The extensor hood",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Central slip",
+         "t": "The middle part of the tendon. It ends on the middle phalanx and straightens the middle joint.",
+         "src": ["extLac", "slipInj"]
+        },
+        {
+         "n": "Lateral bands",
+         "t": "One each side. They join again and end on the last phalanx, straightening the end joint.",
+         "src": ["extLac"]
+        },
+        {
+         "n": "Links between tendons",
+         "t": "Bands on the back of the hand join the extensor tendons, so it's hard to lift one finger alone.",
+         "src": ["extLac"]
+        },
+        {
+         "n": "Extensor indicis",
+         "t": "Hidden under extensor digitorum. It lets you point with the index finger alone.",
+         "src": ["handMuscles", "wristExt"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Small muscles",
+     "h": "Small muscles of the hand",
+     "intro": {
+      "t": "These start and end inside the hand. The ulnar nerve supplies most of them. The median supplies most of the thumb's, and the first two lumbricals.",
+      "src": ["handMuscles", "ulnarN", "medianN"]
+     },
+     "blocks": [
+      {
+       "h": "Palm, near the surface",
+       "pic": "joint-hand-small-palm",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The small muscles of a right palm, with three numbers",
+       "prompt": "Name each group, what it does, and its nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Abductor pollicis brevis and flexor pollicis brevis",
+         "t": "From the scaphoid, trapezium and flexor retinaculum to the thumb's first phalanx. They lift the thumb off the palm and bend its knuckle. Median nerve, with ulnar for the deep part of the flexor.",
+         "src": ["handMuscles"],
+         "pin": [0.69, 0.73],
+         "card": "msk:thenar-muscles"
+        },
+        {
+         "n": "Lumbricals",
+         "t": "From the profundus tendons to the extensor hoods. They bend the knuckles and straighten the joints beyond. Median nerve for the first two, ulnar for the others.",
+         "src": ["lumbAnat", "handMuscles"],
+         "pin": [0.45, 0.35],
+         "card": "msk:lumbricals"
+        },
+        {
+         "n": "Abductor digiti minimi and flexor digiti minimi",
+         "t": "From the pisiform and hamate to the little finger's first phalanx. Ulnar nerve.",
+         "src": ["handMuscles"],
+         "pin": [0.22, 0.45]
+        }
+       ]
+      },
+      {
+       "h": "Palm, deeper",
+       "pic": "joint-hand-small-deep",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The deep small muscles of a right palm, with four numbers",
+       "prompt": "Name each one, what it does, and its nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Adductor pollicis",
+         "t": "From the capitate and the index and middle metacarpals to the thumb's first phalanx. It squeezes the thumb against the hand. Ulnar nerve.",
+         "src": ["handMuscles"],
+         "pin": [0.66, 0.42]
+        },
+        {
+         "n": "Opponens pollicis",
+         "t": "From the trapezium to the thumb's metacarpal. It turns the thumb to face the fingers. Median nerve.",
+         "src": ["handMuscles"],
+         "pin": [0.66, 0.65],
+         "card": "found:opposition"
+        },
+        {
+         "n": "Opponens digiti minimi",
+         "t": "From the hamate and flexor retinaculum to the little finger's metacarpal. It cups the palm. Ulnar nerve.",
+         "src": ["handMuscles"],
+         "pin": [0.285, 0.54]
+        },
+        {
+         "n": "Palmar interossei",
+         "t": "They draw the fingers together, towards the middle one. This one goes to the little finger. The others are hidden here. Ulnar nerve.",
+         "src": ["inteross", "handMuscles"],
+         "pin": [0.312, 0.37],
+         "card": "msk:palmar-interossei"
+        }
+       ]
+      },
+      {
+       "h": "Between the metacarpals",
+       "pic": "joint-hand-between",
+       "view": "Right hand, back of the hand, fingers up",
+       "alt": "The back of a right hand with the muscles between its long bones, with one number",
+       "prompt": "Name them, what they do, and their nerve",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Dorsal interossei",
+         "t": "Four, each from two metacarpals. They spread the index and ring fingers away from the middle one, and move the middle one to either side. The first is the pad you can feel between thumb and index. Ulnar nerve.",
+         "src": ["inteross", "handMuscles"],
+         "pin": [0.25, 0.46],
+         "card": "msk:dorsal-interossei"
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "move": "table-top",
+       "label": "Bend only the knuckles",
+       "hide": "text",
+       "items": [
+        {
+         "n": "One job in common",
+         "t": "The interossei and lumbricals both bend the knuckles while straightening the two joints beyond. Try making a flat roof with your hand.",
+         "src": ["inteross", "lumbAnat"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Nerves",
+     "h": "Nerves and blood supply",
+     "blocks": [
+      {
+       "h": "Nerves",
+       "pic": "joint-hand-nerves",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The palm side of a right hand with its nerves, with four numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Median nerve",
+         "t": "Skin on the palm side of the thumb, index and middle fingers and half the ring finger. Also the backs of those fingertips, but not the thumb's.",
+         "src": ["medianN"],
+         "pin": [0.435, 0.868],
+         "card": "neuro:median-nerve"
+        },
+        {
+         "n": "Ulnar nerve",
+         "t": "Skin of the little finger and the other half of the ring finger, front and back.",
+         "src": ["medianN", "ulnarN"],
+         "pin": [0.333, 0.927],
+         "card": "neuro:ulnar-nerve"
+        },
+        {
+         "n": "Deep branch of the ulnar nerve",
+         "t": "Curves across the palm under the tendons and works most of the small muscles.",
+         "src": ["ulnarN", "inteross"],
+         "pin": [0.578, 0.68],
+         "card": "msk:dorsal-interossei"
+        },
+        {
+         "n": "Digital nerves",
+         "t": "One runs up each side of every finger.",
+         "src": ["medianN", "skinN"],
+         "pin": [0.475, 0.23]
+        }
+       ]
+      },
+      {
+       "h": "Not in the picture",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Recurrent branch of the median nerve",
+         "t": "A short branch that turns back to work the thumb's small muscles.",
+         "src": ["medianN"],
+         "card": "msk:thenar-muscles"
+        },
+        {
+         "n": "Radial nerve",
+         "t": "Its superficial branch supplies skin on the thumb side of the back of the hand. It works none of the small muscles.",
+         "src": ["skinN", "handMuscles"],
+         "card": "neuro:radial-nerve"
+        }
+       ]
+      },
+      {
+       "h": "Arteries",
+       "pic": "joint-hand-arteries",
+       "view": "Right hand, palm side, fingers up",
+       "alt": "The palm side of a right hand with its arteries, with five numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Radial artery",
+         "t": "Winds round the thumb side through the snuffbox, then into the palm.",
+         "src": ["handArt", "snuffbox"],
+         "pin": [0.517, 0.915],
+         "card": "cardio:radial-pulse"
+        },
+        {
+         "n": "Ulnar artery",
+         "t": "Comes in on the little finger side, beside the pisiform.",
+         "src": ["handArt", "guyonAnat"],
+         "pin": [0.383, 0.894]
+        },
+        {
+         "n": "Superficial palmar arch",
+         "t": "Mostly from the ulnar artery. It reaches further into the palm, and sends branches to the fingers.",
+         "src": ["handArt", "palmArch"],
+         "pin": [0.48, 0.565]
+        },
+        {
+         "n": "Deep palmar arch",
+         "t": "Mostly from the radial artery. It lies nearer the wrist.",
+         "src": ["handArt", "palmArch"],
+         "pin": [0.485, 0.69]
+        },
+        {
+         "n": "Digital arteries",
+         "t": "One up each side of every finger, beside the nerve.",
+         "src": ["palmArch", "skinN"],
+         "pin": [0.475, 0.23]
+        }
+       ]
+      },
+      {
+       "h": "Why two arches",
+       "hide": "text",
+       "items": [
+        {
+         "n": "A backup",
+         "t": "The arches usually join, so the hand can still get blood if one artery is blocked. It varies from person to person.",
+         "src": ["handArt", "palmArch"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Movement",
+     "h": "How it moves",
+     "blocks": [
+      {
+       "h": "Making a fist",
+       "move": "fist",
+       "label": "Make a fist",
+       "hide": "text",
+       "items": [
+        {
+         "n": "All three joints",
+         "t": "Superficialis bends the middle joint and profundus the end one. Both also bend the knuckle, helped by the lumbricals and interossei.",
+         "src": ["mcpJoint", "handMuscles", "inteross"],
+         "card": "found:flexion"
+        },
+        {
+         "n": "Opening again",
+         "t": "Extensor digitorum straightens the knuckles. The small muscles help it straighten the two joints beyond.",
+         "src": ["wristExt", "inteross", "lumbAnat"],
+         "card": "found:extension"
+        }
+       ]
+      },
+      {
+       "h": "Spreading the fingers",
+       "move": "finger-spread",
+       "label": "Spread the fingers",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Abduction",
+         "t": "Away from the middle finger, by the dorsal interossei. The little finger has its own muscle for it, abductor digiti minimi.",
+         "src": ["inteross", "handMuscles"],
+         "card": "found:abduction"
+        },
+        {
+         "n": "Adduction",
+         "t": "Back towards it, by the palmar interossei.",
+         "src": ["inteross"],
+         "card": "found:adduction"
+        }
+       ]
+      },
+      {
+       "h": "Opposition",
+       "move": "opposition",
+       "label": "Bring the thumb across",
+       "hide": "text",
+       "items": [
+        {
+         "n": "What it is",
+         "t": "The thumb swings round until its pad faces a fingertip. It happens mostly at the saddle joint.",
+         "src": ["grayCmc"],
+         "card": "found:opposition"
+        },
+        {
+         "n": "What does it",
+         "t": "The thumb's small muscles together. Abductor pollicis brevis lifts it off the palm, and opponens pollicis turns it to face the fingers.",
+         "src": ["handMuscles"],
+         "card": "msk:thenar-muscles"
+        }
+       ]
+      },
+      {
+       "h": "Bending the thumb",
+       "move": "thumb-bend",
+       "label": "Bend the thumb",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Its plane is different",
+         "t": "The thumb is turned side on to the fingers. So it bends across the palm, and abducts forwards, away from it.",
+         "src": ["grayCmc"]
+        }
+       ]
+      },
+      {
+       "h": "By joint",
+       "cols": ["Flexed by", "Extended by"],
+       "rows": [
+        {
+         "h": "Knuckle",
+         "c": ["The long flexors, helped by the lumbricals and interossei", "Extensor digitorum"],
+         "src": ["mcpJoint", "handMuscles", "lumbAnat", "inteross", "wristExt"],
+         "card": "msk:lumbricals"
+        },
+        {
+         "h": "Middle joint",
+         "c": ["Mainly flexor digitorum superficialis", "Central slip, with the lumbricals and interossei"],
+         "src": ["fdsAnat", "extLac", "inteross"],
+         "card": "msk:flexor-digitorum-superficialis"
+        },
+        {
+         "h": "End joint",
+         "c": ["Flexor digitorum profundus only", "Lateral bands, with the lumbricals and interossei"],
+         "src": ["fdpAnat", "extLac", "inteross"],
+         "card": "msk:flexor-digitorum-profundus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Climbing",
+     "extra": true,
+     "h": "Climbing and the fingers",
+     "blocks": [
+      {
+       "h": "Grips",
+       "move": "grips",
+       "label": "Crimp and open hand",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Full crimp",
+         "t": "Middle joints bent to nearly 90°, and end joints pushed back past straight, by about 20°. Often with the thumb locked over the top.",
+         "src": ["gripAngles", "climbMed"]
+        },
+        {
+         "n": "Half crimp",
+         "t": "Every joint is closer to straight than in a full crimp.",
+         "src": ["gripAngles"]
+        },
+        {
+         "n": "Open hand",
+         "t": "Fingers draped over the hold. The middle joints vary most here. Some climbers have them nearly straight, others well bent.",
+         "src": ["gripAngles"]
+        },
+        {
+         "n": "Why crimping loads A2",
+         "t": "The more a joint is bent, the harder the tendon pulls away from the bone. In a computer model, the force on A2 was about 36 times lower on a slope than in a crimp, and on A4 about 4 times lower.",
+         "src": ["gripForce"]
+        }
+       ]
+      },
+      {
+       "h": "How strong pulleys are",
+       "hide": "text",
+       "items": [
+        {
+         "n": "What they hold",
+         "t": "Reported breaking points are about 407 newtons for A2, 310 for A1 and 210 for A4. 400 newtons is roughly the weight of 40 kg.",
+         "src": ["gripForce"]
+        },
+        {
+         "n": "What they carry",
+         "t": "In a crimp, the load on a pulley can be 3 to 4 times the force at the fingertip.",
+         "src": ["climbMed"]
+        },
+        {
+         "n": "When one goes",
+         "t": "The tendon stands off the bone. It can sometimes be felt when the finger bends against resistance, but not always, so a scan is used to confirm it.",
+         "src": ["climbMed", "pulleyRev"]
+        }
+       ]
+      },
+      {
+       "h": "The main injuries",
+       "cols": ["What", "How", "Signs"],
+       "rows": [
+        {
+         "h": "Pulley injury",
+         "c": ["A2, A4 or A3. Most often in the ring or middle finger", "A sudden load on a crimp, often when a foot slips", "Pain on the palm side of the finger, sometimes with a pop and swelling"],
+         "src": ["climbMed", "pulleyRev", "pulleyDx"]
+        },
+        {
+         "h": "Tendon sheath irritation",
+         "c": ["The sheath round the flexor tendons. Also called tenosynovitis", "Builds up with training, or comes on after one very hard day", "Pain along the palm side of the finger, over A2 or A4. It can feel like a pulley injury, and a scan tells them apart"],
+         "src": ["tenoClimb"]
+        },
+        {
+         "h": "Capsulitis",
+         "c": ["The lining of a finger joint, usually the middle one", "Probably repeated crimping, but sometimes one injury", "A stiff, swollen, sore joint, often worse in the morning"],
+         "src": ["capsClimb"]
+        },
+        {
+         "h": "Lumbrical strain",
+         "c": ["The third or fourth lumbrical", "Pulling on one or two finger pockets with the others curled in", "Pain in the palm that comes back with that grip, and goes when all four fingers pull together"],
+         "src": ["climbMed", "lumbClimb"],
+         "card": "msk:lumbricals"
+        },
+        {
+         "h": "Growth plate injury",
+         "c": ["The soft, growing end of a finger bone, in teenagers", "Repeated crimping through a growth spurt", "Pain on the back of the middle joint. Stop climbing and get it seen"],
+         "src": ["growBmc"]
+        }
+       ]
+      },
+      {
+       "h": "What studies of climbers found",
+       "hide": "text",
+       "items": [
+        {
+         "n": "How common",
+         "t": "At one German clinic that sees a lot of climbers, 41% of 633 injuries were to a finger. About 3 in 10 of those were pulleys, 1 in 4 a tendon sheath, and 1 in 5 capsulitis.",
+         "src": ["clinic"]
+        },
+        {
+         "n": "Sheath irritation",
+         "t": "In 65 climbers treated without surgery, most by loading the finger less, all climbed again, and about 3 in 4 got back to their old level or better. Symptoms lasted about 30 weeks on average, but anywhere from 1 to 120. They were asked afterwards, and there was no group to compare with.",
+         "src": ["tenoClimb"]
+        },
+        {
+         "n": "Capsulitis",
+         "t": "In 50 climbers treated at one clinic, over half the fingers had a steroid injection. On average they were climbing again about 4 weeks after treatment ended, and nearly all the fingers took full load by about 13. About 7 in 10 climbers kept their level. There was no group to compare with.",
+         "src": ["capsClimb"]
+        },
+        {
+         "n": "Crimping and risk",
+         "t": "A review of studies in adults linked crimping, bouldering, harder climbing, weaker fingers and an earlier injury with overuse injuries. It didn't show that warming up, stretching or taping prevents them. Most of the studies were low in quality.",
+         "src": ["climbRisk"]
+        },
+        {
+         "n": "Young climbers",
+         "t": "In a survey of 267 elite climbers aged 8 to 18, they wrongly thought a pulley injury was the most common one at their age. Under 18, think of the growth plate first.",
+         "src": ["growAware", "growBmc"]
+        }
+       ]
+      },
+      {
+       "h": "Getting over a pulley injury",
+       "hide": "text",
+       "items": [
+        {
+         "n": "One torn pulley",
+         "t": "Usually treated without surgery. Several torn at once may need an operation, so it's worth a scan.",
+         "src": ["climbMed", "pulleyRev"]
+        },
+        {
+         "n": "How long",
+         "t": "It heals in about 2 to 3 months. Full load comes back at about 4 to 6 months in one review, and about 4 in one clinic's plan.",
+         "src": ["climbMed", "bamberg"]
+        },
+        {
+         "n": "The order",
+         "t": "Protect it with a ring, start gentle movement and light holds, then easy hangs on rounded holds with some weight taken off. Climbing comes after that, building up over 4 to 6 weeks. Never climb or hang with the ring on.",
+         "src": ["bamberg"]
+        },
+        {
+         "n": "Tape",
+         "t": "It can hold a torn pulley's tendon a little closer. It's unlikely to protect a healthy one.",
+         "src": ["climbMed"]
+        }
+       ]
+      },
+      {
+       "h": "When to get help",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Go to A&E after an injury",
+         "t": "If a finger points at an odd angle, looks blue or feels numb, or you can see bone.",
+         "src": ["nhsFinger"]
+        },
+        {
+         "n": "Go to A&E for an infection",
+         "t": "A hot, red, very swollen finger, or one that hurts badly when it's straightened. It could be an infection in the sheath.",
+         "src": ["sheathInf"]
+        },
+        {
+         "n": "Call 111",
+         "t": "If you felt or heard a pop, can't move the finger, or it has changed shape or colour.",
+         "src": ["nhsFpain"]
+        },
+        {
+         "n": "Get it seen within days",
+         "t": "If one joint won't bend or straighten by itself, or you're under 18 with pain on the back of a middle joint. Stop climbing until then.",
+         "src": ["flexLac", "slipInj", "growBmc"]
+        },
+        {
+         "n": "See a GP",
+         "t": "If it's getting worse, or no better after two weeks.",
+         "src": ["nhsFpain"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Strength",
+     "extra": true,
+     "h": "Strengthening",
+     "intro": {
+      "t": "This is for healthy fingers, or for the end of a recovery plan. The studies were in uninjured adults.",
+      "src": ["hang4", "hang10", "climbTrain"]
+     },
+     "blocks": [
+      {
+       "h": "Keep the tendons sliding",
+       "move": "tendon-glides",
+       "label": "Glide through each shape",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Tendon glides",
+         "t": "Hook, flat fist, full fist, table top, going back to straight in between. The hospital leaflet says 10 of each, every hour through the day. After an injury, only start once you've been told you can move it.",
+         "src": ["handGlides"]
+        }
+       ]
+      },
+      {
+       "h": "What fingerboard studies found",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Four weeks",
+         "t": "In a trial of 54 climbers, finger strength rose by about 14% with all-out hangs and 12% at 80% effort. At 60%, the rise could have been chance. Stamina improved at 60 and 80%, not with all-out hangs.",
+         "src": ["hang4"]
+        },
+        {
+         "n": "Ten weeks",
+         "t": "In 35 climbers, two sessions of about 48 minutes a week on top of climbing gave more finger strength than climbing alone. How long they could hang didn't improve more.",
+         "src": ["hang10"]
+        },
+        {
+         "n": "Heavy or easy",
+         "t": "In an app's records of 527 climbers, finger strength for body weight rose about 3% with hard hangs, and 6% with hard and easy hangs together. Easy hangs alone rose 2.5%, which could have been chance. People chose for themselves, and two of the authors made the app and the easy hangs, so this can't prove which works.",
+         "src": ["hangApp"]
+        },
+        {
+         "n": "Taken together",
+         "t": "A review of trials found that strength training improves climbers' test results more than climbing alone. It may help climbing itself, but there are few studies and most are small.",
+         "src": ["climbTrain"]
+        }
+       ]
+      },
+      {
+       "h": "Going carefully",
+       "hide": "text",
+       "items": [
+        {
+         "n": "About twice a week",
+         "t": "One review says short, hard sessions twice a week are workable, and that lower-grade climbers should limit fingerboard and campus board training.",
+         "src": ["climbGym"]
+        },
+        {
+         "n": "Warm up",
+         "t": "Pulleys let the tendon move a little further from the bone after about 100 to 120 climbing moves. The authors suggest building up gradually over that many.",
+         "src": ["climbMed"]
+        },
+        {
+         "n": "Leave crimps until last",
+         "t": "Train on open hand and half crimp holds first. A full crimp loads A2 far more than an open grip on a slope.",
+         "src": ["gripForce", "growBmc"]
+        },
+        {
+         "n": "Growing fingers",
+         "t": "Avoid full crimps and campus boards until growth has finished, and get a coach's help with finger training. Growth plates in the fingers close at about 17 to 19.",
+         "src": ["climbMed", "growBmc", "growAware"]
+        },
+        {
+         "n": "Does it prevent injuries?",
+         "t": "No one knows yet. The idea makes sense, but no good trial has tested it for fingers.",
+         "src": ["climbGym", "climbRisk"]
         }
        ]
       }

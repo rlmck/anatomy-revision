@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useReducer, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import type { App } from "../app";
 import { cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Cross, Tick } from "../icons";
+import { Back, Cross, Tick } from "../icons";
 import { pictures, Plate, plateUrl } from "../Plate";
 import { ASKS, type Beat, beats, dateOf, deal, decode, encode, type Go, type Hit, MINUTE, message, MOST, nextAt, scoreOf, sumOf, tally, trace, TRACE } from "../pulse";
 import { holdUpdates } from "../update";
@@ -12,6 +13,7 @@ import { Page } from "./Root";
 const nameOf = (id: string) => cardById.get(id)!.term;
 /** "Time's up" stays this long, so that a finger still answering doesn't land on whatever comes next. */
 const LINGER = 1100;
+const isPlaying = (go: Go, now: number) => !go.over && go.hits.length < MOST && now < go.at + MINUTE + LINGER;
 
 /** A strip of the paper a heart trace is printed on. */
 function Strip({ hits, until, label, now }: { hits: readonly Hit[]; until?: number; label?: string; now?: number }) {
@@ -28,9 +30,30 @@ function Strip({ hits, until, label, now }: { hits: readonly Hit[]; until?: numb
 
 const EXAMPLE: Hit[] = [30, 52, 81, 104, 142, 158, 187, 214, 262, 291, 312, 340, 377, 399, 431, 470, 492, 521, 556, 580].map((t, i) => ({ t, right: i !== 7 && i !== 14 }));
 
+/** The way out, beside the date. */
+function Up({ app, children }: { app: App; children: ComponentChildren }) {
+  return (
+    <div class="pulse-up">
+      <a
+        href="#/practice"
+        class="round"
+        aria-label="Back to Practice"
+        onClick={(e) => {
+          e.preventDefault();
+          app.go("practice");
+        }}
+      >
+        <Back />
+      </a>
+      <p class="where">{children}</p>
+    </div>
+  );
+}
+
 /** The way in, on the Practice page. */
 export function PulseDoor({ app }: { app: App }) {
-  const go = app.pulse.days[app.today];
+  const go = app.pulse.days[app.pulseDay];
+  const running = !!go && isPlaying(go, app.time);
   const open = () => app.go("pulse");
   useKeys({ d: open });
   return (
@@ -38,9 +61,9 @@ export function PulseDoor({ app }: { app: App }) {
       <Strip hits={go?.hits ?? EXAMPLE.filter((_, i) => i % 2 === 0)} />
       <span>
         <b>Pulse</b>
-        <span>{go ? `Today: ${beats(scoreOf(go.hits))}` : "One minute, one go"}</span>
+        <span>{running ? "The clock's still going" : go ? `Today: ${beats(scoreOf(go.hits))}` : "One minute, one go"}</span>
       </span>
-      <em>{go ? "See it" : "Play"}</em>
+      <em>{running ? "Go back" : go ? "See it" : "Play"}</em>
       <kbd>D</kbd>
     </button>
   );
@@ -49,7 +72,7 @@ export function PulseDoor({ app }: { app: App }) {
 export function Pulse({ app }: { app: App }) {
   const day = app.pulseDay;
   const go = app.pulse.days[day];
-  const playing = !!go && !go.over && go.hits.length < MOST && app.time < go.at + MINUTE + LINGER;
+  const playing = !!go && isPlaying(go, app.time);
   useEffect(() => {
     if (!playing) app.endPulse();
   }, [playing]);
@@ -80,7 +103,8 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
   const beat = asked[Math.min(at, asked.length - 1)]!;
   const shown = held || (out && last) ? last : undefined;
   const pick = (id: string) => app.answerPulse(day, beat, id);
-  useKeys(waiting || held || out ? {} : Object.fromEntries(beat.options.map((o, i) => [String(i + 1), () => pick(o)])));
+  const leave = () => app.go("practice");
+  useKeys({ Escape: leave, ...(waiting || held || out ? {} : Object.fromEntries(beat.options.map((o, i) => [String(i + 1), () => pick(o)]))) });
   const heading = useFocus<HTMLHeadingElement>(waiting ? "wait" : at);
   const score = scoreOf(go.hits);
   const left = Math.ceil(Math.min(MINUTE, MINUTE - gone) / 1000);
@@ -88,6 +112,9 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
   return (
     <main class={`pulse-run ${out ? "out" : ""}`}>
       <div class="pulse-top">
+        <button type="button" class="leave" onClick={leave} aria-label="Leave. The clock keeps going." title="Leave (Esc). The clock keeps going.">
+          <Cross />
+        </button>
         <p class="left" role="timer">
           <span class="sr">Seconds left: </span>
           {Math.max(0, left)}
@@ -181,7 +208,7 @@ function Front({ app, day, go }: { app: App; day: string; go: Go | undefined }) 
     <Page app={app} name="pulse">
       <main>
         <section class="tell">
-          <p class="where">{dateOf(day, true)}</p>
+          <Up app={app}>{dateOf(day, true)}</Up>
           <h1 ref={heading} tabIndex={-1}>
             Pulse
           </h1>
@@ -269,7 +296,7 @@ function After({ app, day, go, asked, theirs, odd, heading }: { app: App; day: s
     <Page app={app} name="pulse">
       <main>
         <section class="tell">
-          <p class="where">Pulse, {dateOf(day)}</p>
+          <Up app={app}>Pulse, {dateOf(day)}</Up>
           <h1 ref={heading} tabIndex={-1}>
             {beats(score)}
           </h1>

@@ -43,6 +43,16 @@ test("a muscle only offers the ends that are marked on the body", async ({ page 
   await expect(page.locator("button.row", { hasText: "Origin" })).toBeVisible();
 });
 
+test("a muscle that starts in two places has both coloured and named, and says what isn't coloured", async ({ page }) => {
+  await page.goto("./#/atlas/hand/msk:biceps-brachii");
+  await ready(page);
+  await page.locator("button.row", { hasText: "Origin" }).click();
+  await expect(page.locator(".tag.pin-1")).toHaveCount(2, { timeout: BODY_WAIT });
+  await expect(page.locator(".tag.pin-1", { hasText: "short" })).toBeVisible();
+  await expect(page.locator(".tag.pin-1", { hasText: "long" })).toBeVisible();
+  await expect(page.locator(".unmarked")).toHaveText("Not coloured on the body: the bicipital aponeurosis.");
+});
+
 test("the atlas picks up where it was when the phone takes the graphics back", async ({ page }) => {
   await page.goto("./#/atlas/shoulder/msk:deltoid");
   await ready(page);

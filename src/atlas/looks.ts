@@ -48,6 +48,11 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "neuro:thalamus": { az: -90, clear: [...CORTEX, "neuro:basal-ganglia", "neuro:brain-ventricles"] },
 };
 
+/** Bones that hide an end of a muscle, and turn to glass to show it. */
+const ENDS_BEHIND: Record<string, readonly string[]> = { "msk:biceps-brachii": ["msk:humerus"] };
+/** Where to look from when one end would be right behind another. */
+export const ENDS_AZ: Record<string, number> = { "msk:biceps-brachii": -28 };
+
 export interface Show {
   place: Place | null;
   layer: number;
@@ -88,6 +93,7 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
   const tunnel = parts.some(isMuscle) && parts.some((p) => p.kind === "nerve");
   const muscles = parts.some(isMuscle) && !tunnel;
   const clear = new Set((show.clear ?? parts.flatMap((p) => ANGLES[p.id]?.clear ?? [])).filter((id) => !picked.has(id)));
+  if (mode === "attach") for (const p of parts) for (const id of ENDS_BEHIND[p.id] ?? []) clear.add(id);
   const bodyPart = parts.some((p) => p.at.body);
   /** Seen from underneath, so the rest of the body would loom behind it. */
   const sole = picked.has("msk:plantar-fascia");

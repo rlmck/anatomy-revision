@@ -189,7 +189,7 @@
     {"h":"The other end moves","t":"The insertion is usually the part that moves. Pectoralis major pulls on the humerus.","from":["msk:insertion"],"pic":"msk:insertion"}
   ] },
   "physio": [
-    {"h":"The ends can swap","t":"When you climb, the arm is fixed, so the body moves towards it instead.","from":["msk:origin","msk:insertion"]},
+    {"h":"The ends can swap","t":"If the arm is held still, the chest moves towards it instead.","from":["msk:origin","msk:insertion"]},
     {"h":"Osteoarthritis","t":"It wears thin the hyaline cartilage on the joint surfaces.","from":["msk:hyaline-cartilage"]},
     {"h":"Bursitis","t":"An inflamed bursa, for example at the shoulder or the greater trochanter.","from":["msk:bursa"]},
     {"h":"Joint cartilage has no blood supply","t":"On joint surfaces it's fed by the synovial fluid.","from":["msk:synovial-fluid"]}

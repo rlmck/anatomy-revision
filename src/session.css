@@ -23,6 +23,9 @@
 .answer .where { font-size: 15.5px; }
 .answer h1 { margin: 2px 0 6px; font-size: min(var(--h-phone), 40px); }
 .ex { margin-top: 10px; text-wrap: pretty; }
+/* What an abbreviation stands for, straight under it. */
+.full { margin: -2px 0 8px; color: var(--accent); font-weight: 600; font-size: 18px; line-height: 1.25; }
+.asked { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.4; text-wrap: pretty; }
 .source { margin-top: 12px; font-size: 15px; color: var(--soft); }
 .source a { display: inline-block; padding: 4px 0; }
 .facts { width: 100%; margin-top: 14px; border-collapse: collapse; }

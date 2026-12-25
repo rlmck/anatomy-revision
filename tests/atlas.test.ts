@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Vector3 } from "three";
 import { expect, it } from "vitest";
-import { ACTIONS, boneOf, filesFor, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort } from "../src/atlas/anatomy";
+import { ACTIONS, boneOf, filesFor, GRIPS, GROUPS, isNerve, isVessel, NERVES, onBody, partsOf, placeOf, PLACES, skullBone, type Sort, SPLIT, UNMARKED } from "../src/atlas/anatomy";
 import { jointById, JOINTS, MOST_POINTS, pointsOf } from "../src/atlas/joints";
 import { look, NONE } from "../src/atlas/looks";
 import { MOTIONS, poseAt } from "../src/atlas/motions";
@@ -99,6 +99,16 @@ it("gives every nerve and vessel a parent of its own kind, and no circles", () =
   expect(partsOf("s:deep-branch-radial").map((s) => s.id)).toEqual(["s:deep-branch-radial", "s:posterior-interosseous-nerve"]);
   expect(find("peroneal nerve").map((x) => x.id)).toContain("neuro:superficial-fibular-nerve");
   expect(find("lateral antebrachial").map((x) => x.id)).toContain("s:lateral-antebrachial-cutaneous-nerve");
+});
+
+it("names each place a muscle starts or ends, and only for muscles whose card says more than one", () => {
+  for (const [id, places] of Object.entries(SPLIT)) {
+    const card = cardById.get(id)!;
+    expect(places.length, id).toBeGreaterThan(1);
+    for (const p of places) expect(p.name, id).toMatch(p.role === 1 ? /^Origin: / : /^Insertion: /);
+    expect(places[0]!.role === 1 ? card.origin : card.insertion, id).toBeTruthy();
+  }
+  for (const id of Object.keys(UNMARKED)) expect(cardById.get(id)?.origin, id).toBeTruthy();
 });
 
 it("leaves nothing behind when a joint moves", () => {

@@ -895,11 +895,11 @@ export class Viewer {
     return this.endOf(id, 1).length > 0 && this.endOf(id, 2).length > 0;
   }
 
-  /** Where a muscle starts and ends, for the words Origin and Insertion. */
-  attachment(id: string, role: 1 | 2): { at: [number, number, number]; rig: number } | null {
+  /** Where a muscle starts and ends, for the words Origin and Insertion. With `near`, the part of it closest to there. */
+  attachment(id: string, role: 1 | 2, near?: readonly [number, number, number]): { at: [number, number, number]; rig: number } | null {
     const pts = this.points(id, role);
     if (!pts.length) return null;
-    const mid = pts.reduce((s, x) => s.add(x.p), new Vector3()).divideScalar(pts.length);
+    const mid = near ? new Vector3(...near) : pts.reduce((s, x) => s.add(x.p), new Vector3()).divideScalar(pts.length);
     const best = pts.reduce((a, x) => (x.p.distanceToSquared(mid) < a.p.distanceToSquared(mid) ? x : a));
     return { at: [best.p.x, best.p.y, best.p.z], rig: best.rig };
   }

@@ -146,6 +146,12 @@ for (const how of ["touch", "keyboard"] as const)
           expect(before).not.toContain(name.toLowerCase().replace(/ /g, "-"));
         }
         await press("option");
+        // A wrong name is always put right, by name and beside it.
+        await expect(page.locator(".opts .is-right")).toBeVisible();
+        if (await page.locator(".opts .is-wrong").count()) {
+          const answer = (await page.locator(".opts .is-right > span").evaluate((e) => e.firstChild!.textContent))!;
+          await expect(page.locator(".verdict h2")).toHaveText(new RegExp(`^Not quite\\. The answer is ${answer}\\.$`, "i"));
+        }
       }
       await expect(page.locator(".verdict h2")).toBeVisible();
       await press("next");

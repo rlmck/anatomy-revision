@@ -26,6 +26,8 @@
 .pulse main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
 .pulse h1 { margin: 2px 0 6px; font-size: 52px; }
 .pulse .strip { margin-top: 16px; }
+.pulse-up { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.pulse-up .round { flex: none; margin-left: -4px; box-shadow: none; }
 .versus h2 { margin-top: 16px; font-size: 21px; }
 .versus h2 b { margin-left: 4px; font-weight: 600; }
 .versus h2 + .strip { margin-top: 6px; }
@@ -56,7 +58,8 @@
 /* The minute itself: nothing but the picture, the names and the trace. */
 .pulse-run { display: flex; flex-direction: column; height: 100dvh; max-width: 900px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) var(--side) calc(14px + env(safe-area-inset-bottom)); }
 .pulse-top { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 10px 8px; }
-.pulse-top .strip { grid-column: 1 / -1; height: 104px; }
+.pulse-top .strip { grid-column: 2 / -1; height: 104px; }
+.pulse-top .leave { grid-row: 1; display: grid; place-items: center; width: 48px; height: 48px; margin-left: -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); }
 .pulse-top p { grid-row: 2; font: 500 40px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 .pulse-top .left { grid-column: 1; color: var(--soft); }
 .pulse-top .score { grid-column: 3; text-align: right; }

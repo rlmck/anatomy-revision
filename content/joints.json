@@ -1504,8 +1504,8 @@
          "src": ["ghMech", "infra"]
         },
         {
-         "n": "Long head of biceps",
-         "t": "Often taught as a stabiliser. In healthy shoulders, studies suggest it does very little.",
+         "n": "Still argued about",
+         "t": "The long head of biceps is often taught as a stabiliser. In healthy shoulders, studies suggest it does very little.",
          "src": ["shEval", "bicepsTend"]
         }
        ]
@@ -1515,8 +1515,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Long head of biceps",
-         "t": "Inside the capsule, but outside the synovial cavity. The membrane wraps round it like a sleeve.",
+         "n": "Inside the capsule, but outside the synovial cavity",
+         "t": "The long head of biceps. The membrane wraps round it like a sleeve.",
          "src": ["biceps", "grayShoulder"]
         },
         {
@@ -1783,59 +1783,82 @@
        ]
       },
       {
-       "h": "By movement",
-       "cols": ["Main muscles", "Everyday example"],
-       "rows": [
+       "h": "Up and down",
+       "move": "elevation",
+       "label": "Shrug",
+       "hide": "text",
+       "items": [
         {
-         "h": "Elevation",
-         "c": ["Upper trapezius, levator scapulae, rhomboids", "Shrugging"],
+         "n": "Elevation",
+         "t": "Upper trapezius, levator scapulae and rhomboids. For example, shrugging.",
          "src": ["scj", "traps"],
          "card": "found:elevation"
         },
         {
-         "h": "Depression",
-         "c": ["Lower trapezius, pectoralis minor", "Pulling your shoulders down from your ears"],
+         "n": "Depression",
+         "t": "Lower trapezius and pectoralis minor. For example, pulling your shoulders down from your ears.",
          "src": ["scj", "graySC"],
          "card": "found:depression"
-        },
+        }
+       ]
+      },
+      {
+       "h": "Forwards and back",
+       "move": "protraction",
+       "label": "Reach forwards and pull back",
+       "hide": "text",
+       "items": [
         {
-         "h": "Protraction",
-         "c": ["Serratus anterior, pectoralis minor", "Throwing a punch"],
+         "n": "Protraction",
+         "t": "Serratus anterior and pectoralis minor. For example, throwing a punch.",
          "src": ["scj", "serratus"],
          "card": "found:protraction"
         },
         {
-         "h": "Retraction",
-         "c": ["Middle trapezius, rhomboids", "Rowing"],
+         "n": "Retraction",
+         "t": "Middle trapezius and rhomboids. For example, rowing.",
          "src": ["scj", "scapula"],
          "card": "found:retraction"
-        },
+        }
+       ]
+      },
+      {
+       "h": "Turning",
+       "move": "shoulder-blade-turn",
+       "label": "Turn the shoulder blade",
+       "hide": "text",
+       "items": [
         {
-         "h": "Upward rotation",
-         "c": ["Upper and lower trapezius, serratus anterior", "Reaching overhead"],
+         "n": "Upward rotation",
+         "t": "Upper and lower trapezius and serratus anterior, working together. For example, reaching overhead.",
          "src": ["scj", "serratus"],
          "card": "found:upward-rotation"
         },
         {
-         "h": "Downward rotation",
-         "c": ["Rhomboids, levator scapulae, pectoralis minor", "Reaching behind your back"],
+         "n": "Downward rotation",
+         "t": "Rhomboids, levator scapulae and pectoralis minor. For example, reaching behind your back.",
          "src": ["scj", "scapula"],
          "card": "found:downward-rotation"
         }
        ]
       },
       {
-       "h": "If one stops working",
+       "h": "When the scapula wings",
        "hide": "text",
        "items": [
         {
-         "n": "Serratus anterior",
-         "t": "Damage to the long thoracic nerve is the most common cause of a winged scapula. The medial border lifts off the ribs.",
+         "n": "What it looks like",
+         "t": "The medial border lifts off the ribs.",
          "src": ["winging"]
         },
         {
-         "n": "Trapezius",
-         "t": "Damage to the accessory nerve can cause winging too.",
+         "n": "The most common cause",
+         "t": "Damage to the long thoracic nerve, so serratus anterior stops working.",
+         "src": ["winging", "serratus"]
+        },
+        {
+         "n": "Another cause",
+         "t": "Damage to the accessory nerve, so trapezius stops working.",
          "src": ["winging"]
         }
        ]
@@ -1987,11 +2010,6 @@
          "h": "Inferior glenohumeral",
          "c": ["Lower edge of the glenoid fossa", "Underside of the anatomical neck", "Front part: the ball sliding forwards and down when the arm is lifted sideways and turned out. Back part: the ball sliding backwards when the arm is lifted forwards and turned in"],
          "src": ["grayShoulder", "ghMech", "ighl"]
-        },
-        {
-         "h": "Coracohumeral",
-         "c": ["Base of the coracoid process", "Greater and lesser tubercles, either side of the biceps tendon", "Lateral rotation, and the ball sliding down"],
-         "src": ["ghj", "cuff"]
         }
        ]
       },
@@ -2029,8 +2047,8 @@
         },
         {
          "n": "Coracohumeral ligament",
-         "t": "From the base of the coracoid process to both tubercles, over the top of the capsule.",
-         "src": ["ghj"],
+         "t": "From the base of the coracoid process to both tubercles, over the top of the capsule. It limits lateral rotation, and helps stop the ball sliding down.",
+         "src": ["ghj", "cuff"],
          "pin": [0.41, 0.445]
         },
         {
@@ -2125,7 +2143,7 @@
       },
       {
        "h": "The main injuries",
-       "cols": ["What's hurt", "How", "Signs"],
+       "cols": ["What", "How", "Signs"],
        "rows": [
         {
          "h": "SLAP tear",
@@ -2234,42 +2252,62 @@
      },
      "blocks": [
       {
-       "h": "What each exercise works",
-       "cols": ["Works", "How it's done"],
-       "rows": [
+       "h": "Turning the arm out",
+       "move": "rotation",
+       "label": "Turn the arm in and out",
+       "hide": "text",
+       "items": [
         {
-         "h": "Side-lying rotation",
-         "c": ["Infraspinatus and teres minor", "Lie on the side you aren't working. Tuck the top elbow into your side, bent to a right angle, with the forearm across your tummy. Lift the hand towards the ceiling, then lower it slowly"],
+         "n": "Side-lying rotation",
+         "t": "Works infraspinatus and teres minor. Lie on the side you aren't working. Tuck the top elbow into your side, bent to a right angle, with the forearm across your tummy. Lift the hand towards the ceiling, then lower it slowly.",
          "src": ["exEmg"],
          "card": "msk:infraspinatus"
         },
         {
-         "h": "Band rotation",
-         "c": ["Infraspinatus, with supraspinatus helping", "Lie on your back, knees bent, with a folded towel under the upper arm you're working. Bend both elbows to a right angle and hold a band between your hands. Keep that elbow in, take that hand out to the side, then bring it back slowly"],
+         "n": "Band rotation",
+         "t": "Works infraspinatus, with supraspinatus helping. Lie on your back, knees bent, with a folded towel under the upper arm you're working. Bend both elbows to a right angle and hold a band between your hands. Keep that elbow in, take that hand out to the side, then bring it back slowly.",
          "src": ["turnOut", "oxford"],
          "card": "msk:supraspinatus"
-        },
+        }
+       ]
+      },
+      {
+       "h": "Pushing",
+       "move": "protraction",
+       "label": "Slide the shoulder blades apart",
+       "hide": "text",
+       "items": [
         {
-         "h": "Push-up plus",
-         "c": ["Serratus anterior", "At the top of a push-up, push a little further so your shoulder blades slide apart"],
+         "n": "Push-up plus",
+         "t": "Works serratus anterior. At the top of a push-up, push a little further so your shoulder blades slide apart.",
          "src": ["pushUps"],
          "card": "msk:serratus-anterior"
         },
         {
-         "h": "Wall push-up",
-         "c": ["Chest, triceps and serratus anterior, with less load", "Hands on a wall, a little wider than your shoulders. Lower your chest towards it, then push back. Move your feet further away to make it harder"],
-         "src": ["leics", "pushUps"]
+         "n": "Wall push-up",
+         "t": "Works chest, triceps and serratus anterior, with less load. Put your hands on a wall, a little wider than your shoulders. Lower your chest towards it, then push back. Move your feet further away to make it harder.",
+         "src": ["leics", "pushUps"],
+         "card": "msk:pectoralis-major"
+        }
+       ]
+      },
+      {
+       "h": "Lifting overhead",
+       "move": "shoulder-blade-turn",
+       "label": "Turn the shoulder blade",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Wall slide",
+         "t": "A supported way to lift the arm. Face a wall with the edges of your hands on it, thumbs towards you. Lean in a little and slide them up as far as is comfortable. Later, do it without the wall.",
+         "src": ["leics"],
+         "card": "msk:rotator-cuff"
         },
         {
-         "h": "Overhead raise, face down",
-         "c": ["Lower trapezius", "Lie face down with the arm stretched up and out, like one half of a Y. Lift it a little off the floor. It can set off pain in some people"],
+         "n": "Overhead raise, face down",
+         "t": "Works the lower part of trapezius. Lie face down with the arm stretched up and out, like one half of a Y. Lift it a little off the floor. It can set off pain in some people.",
          "src": ["exTrap", "exEmg"],
          "card": "msk:trapezius"
-        },
-        {
-         "h": "Wall slide",
-         "c": ["Lifting the arm overhead, with some support", "Face a wall with the edges of your hands on it, thumbs towards you. Lean in a little and slide them up as far as is comfortable. Later, do it without the wall"],
-         "src": ["leics"]
         }
        ]
       },
@@ -2329,8 +2367,8 @@
          "src": ["climbGym"]
         },
         {
-         "n": "What the table can't tell you",
-         "t": "Most of it comes from muscle recordings, many in healthy young people. They show that a muscle is working hard, not that the exercise prevents or heals an injury.",
+         "n": "What these can't tell you",
+         "t": "What each exercise works comes mostly from muscle recordings, many in healthy young people. They show that a muscle is working hard, not that the exercise prevents or heals an injury.",
          "src": ["exEmg", "pushUps"]
         }
        ]

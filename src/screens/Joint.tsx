@@ -160,6 +160,11 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
   useKeys({ c: flip });
   return (
     <>
+      {c.extra && (
+        <p class="beyond">
+          <b>Extra to the course.</b> This is general information. It can't tell you what's wrong with a sore joint, or replace a physiotherapist's advice.
+        </p>
+      )}
       <div class="chapter-head">
         <h2>{c.h}</h2>
         <button type="button" class="chip" aria-pressed={on} onClick={flip}>
@@ -208,6 +213,7 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
 export function JointPage({ app, id }: { app: App; id: string }) {
   const j = jointById.get(id)!;
   const last = j.chapters.length - 1;
+  const course = j.chapters.filter((c) => !c.extra).length;
   const heading = useFocus<HTMLHeadingElement>(id);
   // The chapter is in the address, so coming back from a card or the atlas finds the same one.
   const asked = () => Math.min(last, Math.max(0, (Number(app.args[1]) || 1) - 1));
@@ -221,7 +227,7 @@ export function JointPage({ app, id }: { app: App; id: string }) {
   };
   const c = j.chapters[at]!;
   const back = () => app.go("guide", { args: [j.topic] });
-  useKeys({ Escape: back, ArrowRight: () => pick(at + 1), ArrowLeft: () => pick(at - 1), ...Object.fromEntries(j.chapters.map((_, i) => [String(i + 1), () => pick(i)])) });
+  useKeys({ Escape: back, ArrowRight: () => pick(at + 1), ArrowLeft: () => pick(at - 1), ...Object.fromEntries(j.chapters.slice(0, 9).map((_, i) => [String(i + 1), () => pick(i)])) });
   return (
     <Page app={app} name={`guide condition joint ${at ? "deeper" : ""}`} deck="msk">
       <main>
@@ -249,9 +255,9 @@ export function JointPage({ app, id }: { app: App; id: string }) {
         </header>
         <div class="tabs" role="group" aria-label="About this joint">
           {j.chapters.map((x, i) => (
-            <button type="button" key={x.tab} aria-pressed={i === at} onClick={() => pick(i)}>
+            <button type="button" key={x.tab} class={x.extra ? "extra" : undefined} aria-pressed={i === at} onClick={() => pick(i)}>
               {x.tab}
-              <kbd>{i + 1}</kbd>
+              {i < 9 && <kbd>{i + 1}</kbd>}
             </button>
           ))}
         </div>
@@ -262,7 +268,7 @@ export function JointPage({ app, id }: { app: App; id: string }) {
           <select aria-label="Chapter" value={String(at)} onChange={(e) => pick(Number(e.currentTarget.value))}>
             {j.chapters.map((x, i) => (
               <option key={x.tab} value={String(i)}>
-                {i + 1} of {last + 1}: {x.tab}
+                {x.extra ? "Extra" : `${i + 1} of ${course}`}: {x.tab}
               </option>
             ))}
           </select>

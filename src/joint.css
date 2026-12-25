@@ -2,6 +2,10 @@
 .joint .chapter-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 26px; }
 .joint.deeper .chapter-head { margin-top: 8px; }
 .condition.joint .chapter-head h2 { margin-top: 0; }
+/* Said above a chapter that goes further than the course asks. */
+.joint .beyond { margin-top: 24px; padding: 12px 16px; border-radius: 16px; background: var(--sheet); line-height: 1.42; text-wrap: pretty; }
+.joint.deeper .beyond { margin-top: 10px; }
+.joint .beyond + .chapter-head { margin-top: 20px; }
 .joint .chip { border-color: transparent; }
 .joint .chip[aria-pressed="true"] kbd { color: inherit; }
 .joint .tally { color: var(--soft); line-height: 1.4; }
@@ -68,11 +72,21 @@
   .knowing figure { position: static; }
   .chart { width: min(100%, 70vh * var(--shape)); }
 }
+@media (min-width: 900px) and (max-width: 1199px) {
+  /* Up to eleven chapters have to fit. The number keys still work. */
+  .joint .tabs button { font-size: 16px; }
+  .joint .tabs kbd { display: none; }
+}
 @media (min-width: 900px) {
   .turner { display: none; }
   /* As wide as what scrolls beneath it, and painted up to the header. */
-  .joint .tabs { display: grid; grid-template-columns: repeat(8, minmax(0, 126px)); box-shadow: 0 -12px var(--paper); }
+  .joint .tabs { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 126px); box-shadow: 0 -12px var(--paper); }
+  .joint .tabs .extra { color: var(--accent); }
+  .joint .tabs .extra[aria-pressed="true"] { color: var(--ink); }
+  .joint .tabs button:not(.extra) + .extra { margin-left: 13px; }
+  .joint .tabs button:not(.extra) + .extra::after { content: ""; position: absolute; top: 15px; bottom: 15px; left: -7px; border-left: 1px solid var(--rule); }
   .condition.joint .told-of > * { max-width: 1120px; }
+  .joint .beyond, .joint.deeper .beyond { width: fit-content; margin-top: 24px; }
   .joint .chapter-head { justify-content: flex-start; margin-top: 30px; }
   .joint.deeper .chapter-head { margin-top: 24px; }
   .knowing.drawn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start; }

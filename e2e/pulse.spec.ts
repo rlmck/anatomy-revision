@@ -19,9 +19,9 @@ async function begin(page: Page, at = DAY_AFTER) {
 /** The name of what's lit, found from its picture as a person would, and not from anything on the page that gives it away. */
 async function answers(page: Page) {
   const plates = JSON.parse(await (await import("node:fs/promises")).readFile("src/plates.json", "utf8")) as Record<string, { f: string }>;
-  const src = await page.locator(".look .lit:not([hidden]) img").getAttribute("src");
+  const src = await page.locator(".look .lit:not([hidden]) canvas").getAttribute("data-f");
   const options = (await names(page).locator("> span:not(.sr)").allTextContents()).map((t) => t.trim());
-  const right = options.findIndex((t) => cards.some((c) => c.term === t && src!.endsWith(plates[c.id]?.f ?? "?")));
+  const right = options.findIndex((t) => cards.some((c) => c.term === t && src === plates[c.id]?.f));
   return { right, wrong: (right + 1) % 4 };
 }
 
@@ -50,7 +50,7 @@ for (const how of ["touch", "keyboard"] as const)
     await expect(score(page)).toContainText("3");
     await page.clock.runFor(62_000);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("3 beats");
-    await expect(page.locator(".again li")).toHaveCount(1);
+    await expect(page.locator(".again li")).toHaveCount(2);
     await expect(page.getByRole("button", { name: "Start the clock" })).toHaveCount(0);
     expect((await stored(page)).cards).toHaveLength(0);
 
@@ -121,4 +121,73 @@ test("opens from Practice, by tap and by key", async ({ page, hasTouch }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice");
   await page.keyboard.press("d");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pulse");
+});
+
+/** Starts a go with the clock stopped, so that every moment in it can be chosen. */
+async function still(page: Page) {
+  await begin(page);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
+}
+const gone = (page: Page) => page.evaluate(() => new Promise<number>((done) => {
+  const open = indexedDB.open("anatomy-revision");
+  open.onsuccess = () => {
+    const get = open.result.transaction("kv").objectStore("kv").get("pulse");
+    get.onsuccess = () => {
+      open.result.close();
+      done(Date.now() - Object.values(get.result.days as Record<string, { at: number }>)[0]!.at);
+    };
+  };
+}));
+const picture = (page: Page) => page.locator(".look .lit:not([hidden]) canvas").getAttribute("data-f");
+const press = async (page: Page, kind: "right" | "wrong") => page.keyboard.press(String((await answers(page))[kind] + 1));
+
+test("a question nobody answered isn't marked when time runs out", async ({ page }) => {
+  await still(page);
+  await press(page, "right");
+  await page.clock.runFor(400);
+  const [was, h1] = [await picture(page), page.getByRole("heading", { level: 1 })];
+  await page.clock.runFor(60_100 - (await gone(page)));
+  await expect(h1).toHaveText("Time's up");
+  expect(await picture(page)).toBe(was);
+  await expect(page.locator(".names .is-right, .names .is-wrong")).toHaveCount(0);
+  await press(page, "right");
+  await expect(score(page)).toContainText("1");
+  await page.clock.runFor(1200);
+  await expect(h1).toHaveText("1 beat");
+  await expect(page.getByText("Time ran out on this one")).toBeVisible();
+});
+
+for (const kind of ["right", "wrong"] as const)
+  test(`a ${kind} answer in the last moment is shown as it's scored`, async ({ page }) => {
+    await still(page);
+    await page.clock.runFor(59_900 - (await gone(page)));
+    await press(page, kind);
+    const mark = page.locator(kind === "right" ? ".names .is-right" : ".names .is-wrong");
+    await expect(mark).toHaveCount(1);
+    await page.clock.runFor(300);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Time's up");
+    await expect(mark).toHaveCount(1);
+    await page.clock.runFor(1200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(kind === "right" ? "1 beat" : "0 beats");
+    await expect(page.getByText("Time ran out on this one")).toHaveCount(0);
+  });
+
+test("every wait is the same, and tapping early or twice changes nothing", async ({ page }) => {
+  await still(page);
+  // Answers land at odd moments, as real ones do.
+  for (const [kind, before, hold] of [["right", 137, 350], ["right", 191, 350], ["wrong", 263, 2000], ["right", 99, 350], ["wrong", 1, 2000]] as const) {
+    await page.clock.runFor(before);
+    const was = await picture(page);
+    await press(page, kind);
+    await expect(page.locator(".names .is-right")).toHaveCount(1);
+    for (const k of ["1", "2", "3", "4"]) await page.keyboard.press(k);
+    await page.clock.runFor(hold - 5);
+    expect(await picture(page), "still up").toBe(was);
+    await page.clock.runFor(10);
+    expect(await picture(page), "gone on time").not.toBe(was);
+    await expect(page.locator(".names .is-right")).toHaveCount(0);
+  }
+  await expect(score(page)).toContainText("3");
+  // The next picture is on its canvas before it's needed.
+  expect(await page.locator(".look canvas").evaluateAll((l) => l.slice(0, 2).map((c) => (c as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, 720, 600).data.some((v) => v > 0)))).toEqual([true, true]);
 });

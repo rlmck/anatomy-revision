@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone, 28 on the heart, lungs and circulation, and 44 on the brain and nerves. That makes 493 live cards: 313 core and 180 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. That makes 511 live cards: 313 core and 198 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -2342,17 +2342,18 @@ All extras, to match topics in the course's own material. Each was read twice, w
 
 ## Brain and nerve cards added on 24 December 2026
 
-44 new cards, all extras, written to match the topics in the course's own material. Each was read against its source and then read again by a second reader. "Signs of nerve damage" is a new topic.
+62 new cards, all extras, written to match the topics in the course's own material. Each was read against its source and then read again by a second reader. "Signs of nerve damage" and "Brain coverings and blood supply" are new topics.
 
 - Nervous system divisions: Ganglion, Tract
 - Neurons and signalling: Cell body, Node of Ranvier, Schwann cell, Oligodendrocyte, Astrocyte, Neurotransmitter, Resting membrane potential, Depolarisation, Repolarisation, Axon hillock, Axon terminal, Synaptic cleft, Hyperpolarisation, Saltatory conduction, Acetylcholine, Glial cell, Satellite cell
-- Brain: Cerebral cortex, Midbrain, Pons, Hypothalamus, Brain ventricles, Broca's area, Wernicke's area, Circle of Willis
-- Spinal cord and tracts: Dorsal root ganglion, Anterior horn
+- Brain: Cerebral cortex, Midbrain, Pons, Hypothalamus, Brain ventricles, Broca's area, Wernicke's area, Corpus callosum, Central sulcus, Homunculus, Prefrontal cortex, Premotor cortex, Primary visual cortex, Primary auditory cortex
+- Brain coverings and blood supply: Dura mater, Arachnoid mater, Pia mater, Subarachnoid space, Epidural space, Blood–brain barrier, Circle of Willis, Anterior, Middle and Posterior cerebral arteries
+- Spinal cord and tracts: Dorsal root ganglion, Anterior horn, Posterior horn, Interneuron
 - Cranial nerves: Olfactory nerve, Trochlear nerve, Abducens nerve, Glossopharyngeal nerve
 - Reflexes, dermatomes and myotomes: Muscle spindle, Golgi tendon organ
 - Signs of nerve damage: Spasticity, Hypotonia, Hyperreflexia, Clonus, Babinski sign, Fasciculation, Ataxia, Spinal shock, Brown-Séquard syndrome
 
-One older card changed:
+Three older cards changed. Cerebellum now says it helps you learn physical skills, and Basal ganglia names three of its main parts. The third is this one:
 
 ### Efferent
 `neuro:efferent`

@@ -735,17 +735,19 @@
   ]
 },
 "brain": {
+  "figure": "bodymap",
   "big": [
     {"t":"Different parts of the brain do different jobs, and each half of the cerebrum mostly controls the opposite side of the body.","from":["neuro:cerebrum","neuro:primary-motor-cortex"]},
     {"t":"The cerebrum is the largest part, with four lobes to know on each side. Under it sit the cerebellum, which smooths movement, and the brainstem, which keeps you breathing.","from":["neuro:cerebrum","neuro:cerebellum","neuro:brainstem","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]}
   ],
   "groups": [
-    {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see. A thin, folded layer of grey matter covers them all.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum","neuro:cerebral-cortex"],"cards":["neuro:cerebrum","neuro:cerebral-cortex","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
-    {"name":"Two strips either side of a groove","t":"The one in front moves you. The one behind feels.","from":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"],"cards":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex"]},
+    {"name":"The big part and its lobes","t":"Front to plan and move, top to feel, side to hear and remember, back to see. A thin, folded layer of grey matter covers them all.","from":["neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe","neuro:cerebrum","neuro:cerebral-cortex"],"cards":["neuro:cerebrum","neuro:corpus-callosum","neuro:cerebral-cortex","neuro:frontal-lobe","neuro:parietal-lobe","neuro:temporal-lobe","neuro:occipital-lobe"]},
+    {"name":"Two strips either side of a groove","t":"The one in front moves you. The one behind feels. Each holds a map of the body.","from":["neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex","neuro:central-sulcus","neuro:homunculus"],"cards":["neuro:central-sulcus","neuro:primary-motor-cortex","neuro:primary-somatosensory-cortex","neuro:homunculus"]},
+    {"name":"Other areas with one main job","t":"At the front, one plans and judges, and one gets movements ready. One at the back is for sight, and one at the side is for hearing.","from":["neuro:prefrontal-cortex","neuro:premotor-cortex","neuro:primary-visual-cortex","neuro:primary-auditory-cortex"],"cards":["neuro:prefrontal-cortex","neuro:premotor-cortex","neuro:primary-visual-cortex","neuro:primary-auditory-cortex"]},
     {"name":"Two areas for language","t":"Usually both on the left. One helps to produce speech, the other makes sense of words.","from":["neuro:broca-s-area","neuro:wernicke-s-area"],"cards":["neuro:broca-s-area","neuro:wernicke-s-area"]},
     {"name":"Deep inside","t":"A relay for the senses, a small area that controls temperature, hunger and hormones, and groups of cells that help movement start.","from":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"],"cards":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"]},
     {"name":"Underneath","t":"A coordinator, and the stalk that joins the brain to the spinal cord. From the top, the stalk goes midbrain, pons, medulla.","from":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"],"cards":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"]},
-    {"name":"What protects and feeds it","t":"Three membranes, a cushion of fluid with the spaces that make it, and a ring of arteries underneath.","from":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles","neuro:circle-of-willis"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles","neuro:circle-of-willis"]}
+    {"name":"What protects it","t":"Three membranes, and a cushion of fluid with the spaces that make it.","from":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"]}
   ],
   "together": { "name": "Moving your right hand", "steps": [
     {"h":"Plan","t":"The frontal lobe handles planning and decisions.","from":["neuro:frontal-lobe"],"pic":"neuro:frontal-lobe"},
@@ -771,6 +773,35 @@
     {"a":"neuro:thalamus","b":"neuro:hypothalamus","t":"The thalamus passes on signals from the senses. The hypothalamus controls temperature, hunger and hormones."}
   ]
 },
+"braincover": {
+  "big": [
+    {"t":"Three coverings wrap the brain and spinal cord, with a cushion of fluid between the inner two.","from":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater","neuro:subarachnoid-space"]},
+    {"t":"Three arteries on each side feed the cerebrum. Know which area each one feeds, and what the person can't do gives you a good clue to which one is blocked.","from":["neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]}
+  ],
+  "groups": [
+    {"name":"The three coverings","t":"From the outside in: a tough one, a web-like one, and one that clings to the brain.","from":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater"],"cards":["neuro:dura-mater","neuro:arachnoid-mater","neuro:pia-mater"]},
+    {"name":"The spaces around them","t":"One is outside the tough layer. The other is full of fluid, and it's where a lumbar puncture goes.","from":["neuro:epidural-space","neuro:subarachnoid-space"],"cards":["neuro:epidural-space","neuro:subarachnoid-space"]},
+    {"name":"The arteries","t":"One for the inner side at the front, one for most of the outer side, one for the back. A ring underneath joins the supply from the carotid arteries to the supply from the vertebral arteries.","from":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"],"cards":["neuro:circle-of-willis","neuro:anterior-cerebral-artery","neuro:middle-cerebral-artery","neuro:posterior-cerebral-artery"]},
+    {"name":"The filter","t":"It decides what passes from the blood into the brain.","from":["neuro:blood-brain-barrier"],"cards":["neuro:blood-brain-barrier"]}
+  ],
+  "together": { "name": "From the skull down to the brain", "steps": [
+    {"h":"Dura mater","t":"Under the skull comes the tough layer. Its outer part is stuck to the bone.","from":["neuro:dura-mater"],"fig":"layers:0"},
+    {"h":"Arachnoid mater","t":"A thin layer next. It bridges over the grooves instead of dipping into them.","from":["neuro:arachnoid-mater"],"fig":"layers:1"},
+    {"h":"Subarachnoid space","t":"Cerebrospinal fluid fills this space, and arteries run through it.","from":["neuro:subarachnoid-space"],"fig":"layers:2"},
+    {"h":"Pia mater","t":"The last layer clings to the brain and follows every ridge and groove.","from":["neuro:pia-mater"],"fig":"layers:3"}
+  ] },
+  "physio": [
+    {"h":"Weak leg after a stroke","t":"If the leg is much weaker than the arm, think of the anterior cerebral artery.","from":["neuro:anterior-cerebral-artery"]},
+    {"h":"Weak hand and face after a stroke","t":"This points to the middle cerebral artery, the one most often blocked. Check for trouble with language, and for ignoring one side.","from":["neuro:middle-cerebral-artery","neuro:homunculus"]},
+    {"h":"Bumping into things on one side","t":"After a stroke at the back of the brain, someone may have lost half of what they see.","from":["neuro:posterior-cerebral-artery","neuro:primary-visual-cortex"]},
+    {"h":"Lumbar puncture and epidural","t":"A lumbar puncture reaches the fluid inside the dura. An epidural stays just outside it.","from":["neuro:subarachnoid-space","neuro:epidural-space"]}
+  ],
+  "mix": [
+    {"a":"neuro:dura-mater","b":"neuro:pia-mater","t":"The dura is tough and on the outside. The pia is very thin and clings to the brain."},
+    {"a":"neuro:epidural-space","b":"neuro:subarachnoid-space","t":"The epidural space is outside the dura and holds fat round the cord. The subarachnoid space is under the arachnoid and holds fluid."},
+    {"a":"neuro:anterior-cerebral-artery","b":"neuro:middle-cerebral-artery","t":"Anterior feeds the inner side, with the leg area. Middle feeds the outer side, with the hand and face areas."}
+  ]
+},
 "spinal": {
   "big": [
     {"t":"The spinal cord carries signals both ways, with one door for messages in and another for orders out.","from":["neuro:spinal-cord","neuro:dorsal-root","neuro:ventral-root"]},
@@ -779,6 +810,7 @@
   "groups": [
     {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
     {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:dorsal-root-ganglion","neuro:ventral-root","neuro:spinal-nerve"]},
+    {"name":"Inside the grey matter","t":"Sensory signals arrive at the back. Some nerve cells just pass signals on to others.","from":["neuro:posterior-horn","neuro:interneuron"],"cards":["neuro:posterior-horn","neuro:interneuron"]},
     {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle. In the cord, the lower one starts in the anterior horn.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"]},
     {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
   ],

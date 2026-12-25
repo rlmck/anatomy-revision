@@ -85,6 +85,12 @@
 .sheath path { fill: none; stroke: #ecd487; stroke-width: 22; } .ganglion { fill: #ecd487; }
 :root[data-theme="dark"] .cord .white { fill: #e9dfc2; } :root[data-theme="dark"] .sheath path { stroke: #7d6a2c; } :root[data-theme="dark"] .ganglion { fill: #7d6a2c; }
 
+/* the body mapped on the brain, and the brain's coverings */
+.bodymap .half { fill: #d99a86; opacity: 0.45; } .bodymap .zone { fill: none; stroke: #b9765f; stroke-width: 20; stroke-linecap: butt !important; } .bodymap .zone.off { opacity: 0.75; } .bodymap .zone.on { stroke: var(--btn); stroke-width: 28; }
+.bodymap .feeds { fill: none; stroke-width: 7; stroke-linecap: round; } .bodymap .inner { stroke: var(--sense); } .bodymap .outer { stroke: var(--sway); }
+.layers .skull { fill: #e9dfc3; } .layers .dura { fill: #b9765f; } .layers .seam { fill: none; stroke: #0004; stroke-width: 1.5; stroke-dasharray: 4 5; } .layers .fluid { fill: #8cc3e6; } .layers .strands { fill: none; stroke: #ffffffb0; stroke-width: 1.5; }
+.layers .arachnoid { fill: none; stroke: #7a4fa0; stroke-width: 6; } .layers .tissue { fill: #e3ab98; } .layers .pia { fill: none; stroke: #2f8f6b; stroke-width: 6; } .layers .vessel { fill: #c43d2b; } .layers .off { opacity: 0.4; }
+
 /* one action potential, and the gates that make it */
 .impulse .volts path { fill: none; stroke: var(--edge); stroke-width: 3; stroke-linecap: round; } .impulse .volts .off { opacity: 1; } .impulse .volts .on { stroke: var(--accent); stroke-width: 6; }
 .impulse .wall { fill: #e6b92f; opacity: 0.55; } .impulse .mouth { fill: var(--paper); }

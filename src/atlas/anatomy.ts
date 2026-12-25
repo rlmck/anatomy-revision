@@ -40,7 +40,7 @@ export const GROUPS: Record<string, readonly string[]> = {
   "found:femoral": ["msk:femur"],
   "neuro:cerebrum": lobes,
   "neuro:brainstem": stem,
-  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "neuro:hypothalamus", "neuro:basal-ganglia", "s:corpus-callosum", "neuro:spinal-cord"],
+  "neuro:central-nervous-system": [...lobes, "neuro:cerebellum", ...stem, "neuro:thalamus", "neuro:hypothalamus", "neuro:basal-ganglia", "neuro:corpus-callosum", "neuro:spinal-cord"],
   "neuro:peripheral-nervous-system": inPack("nerves"),
   "neuro:brachial-plexus": ["s:roots-brachial-plexus", "s:upper-trunk", "s:middle-trunk", "s:lower-trunk", "s:divisions-brachial-plexus", "s:posterior-cord"],
   "neuro:dorsal-root": ["s:spinal-roots-dorsal"],

@@ -238,7 +238,7 @@ neuro:hypothalamus|Hypothalamus|Hypothalamus;Mamillary body
 neuro:basal-ganglia|Basal ganglia|Caudate nucleus;Putamen;Globus pallidus
 s:hippocampus|Hippocampus|Hippocampus;Fornix
 s:amygdala|Amygdala|Amygdaloid body
-s:corpus-callosum|Corpus callosum|Corpus callosum
+neuro:corpus-callosum|Corpus callosum|Corpus callosum
 neuro:brain-ventricles|Ventricles|Lateral ventricle;Third ventricle;Fourth ventricle;Aqueduct of midbrain
 s:pituitary|Pituitary gland|Adenohypophysis;Neurohypophysis
 neuro:optic-nerve|Optic nerve (II)|Optic nerve (II);Optic chiasm;Optic tract

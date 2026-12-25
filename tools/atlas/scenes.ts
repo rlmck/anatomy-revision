@@ -207,6 +207,7 @@ function covers(): Scene[] {
     placeScene("topic-trunk", "chest", { at: [0, 1.17, 0], r: 0.29, az: -22 }),
     placeScene("topic-system", "nerves", { at: [0, 1.32, 0], r: 0.4, az: 168 }),
     placeScene("topic-brain", "brain", { az: -105, el: 10 }),
+    placeScene("topic-braincover", "brain", { az: 180, el: 14 }, { layer: 2 }),
     parted("topic-spinal", "neuro:spinal-cord", { r: 0.17, az: 165 }),
     parted("topic-cranial", "neuro:trigeminal-nerve", { r: 0.1 }),
     parted("topic-nerve", "neuro:brachial-plexus", { r: 0.2, at: [-0.12, 1.34, 0] }),

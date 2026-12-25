@@ -478,5 +478,50 @@
     "points": ["It carries a signal across a synapse, from one cell to the next", "Acetylcholine makes skeletal muscle contract", "Glutamate mostly makes the next cell more likely to fire, and GABA less likely", "Dopamine is another"],
     "why": { "q": "Which cell helps clear up what's left over?", "a": "The astrocyte, a support cell in the brain and spinal cord." },
     "from": ["neuro:neurotransmitter", "neuro:acetylcholine", "neuro:astrocyte"]
+  },
+  {
+    "id": "viva:cns-pns",
+    "deck": "neuro",
+    "card": "neuro:central-nervous-system",
+    "q": "What's the difference between the central and peripheral nervous systems?",
+    "points": ["Central: the brain and spinal cord", "Peripheral: all the nerves outside them", "That's 12 pairs of cranial nerves and 31 pairs of spinal nerves"],
+    "why": { "q": "What are the two parts of the peripheral nervous system?", "a": "The somatic system, for voluntary movement and conscious sensation, and the autonomic system, for things like heart rate and digestion." },
+    "from": ["neuro:central-nervous-system", "neuro:peripheral-nervous-system", "neuro:somatic-nervous-system", "neuro:autonomic-nervous-system"]
+  },
+  {
+    "id": "viva:afferent-efferent",
+    "deck": "neuro",
+    "card": "neuro:afferent",
+    "q": "What do afferent and efferent mean? Give an example of each.",
+    "points": ["Afferent signals travel towards the central nervous system", "Sensory nerves are afferent", "Efferent signals travel away from it", "Motor nerves are efferent"],
+    "why": { "q": "Which root of a spinal nerve carries which?", "a": "The dorsal root is afferent and the ventral root is efferent. Remember DAVE." },
+    "from": ["neuro:afferent", "neuro:efferent", "neuro:dorsal-root", "neuro:ventral-root"]
+  },
+  {
+    "id": "viva:autonomic",
+    "deck": "neuro",
+    "card": "neuro:sympathetic-nervous-system",
+    "q": "Compare the sympathetic and parasympathetic nervous systems.",
+    "points": ["Sympathetic: fight or flight", "It raises heart rate and widens the airways and pupils", "Parasympathetic: rest and digest", "It slows heart rate and boosts digestion"],
+    "why": { "q": "Where does each one leave the central nervous system?", "a": "Sympathetic from T1 to L2. Parasympathetic from four cranial nerves, mainly the vagus, and from S2 to S4." },
+    "from": ["neuro:sympathetic-nervous-system", "neuro:parasympathetic-nervous-system"]
+  },
+  {
+    "id": "viva:basal-ganglia",
+    "deck": "neuro",
+    "card": "neuro:basal-ganglia",
+    "q": "What do the basal ganglia do, and which condition affects them?",
+    "points": ["They help start and control movement", "They lie deep under the cortex", "Parkinson's disease, where they run short of dopamine"],
+    "why": { "q": "What would you see in someone with it?", "a": "Slow movement, stiffness and a tremor at rest." },
+    "from": ["neuro:basal-ganglia", "neuro:midbrain"]
+  },
+  {
+    "id": "viva:brain-arteries",
+    "deck": "neuro",
+    "card": "neuro:middle-cerebral-artery",
+    "q": "Which arteries feed the cerebrum, and what might a stroke in each one do?",
+    "points": ["Anterior: mostly a weak leg on the opposite side", "Middle: weakness on the opposite side, and trouble with language or ignoring one side", "Posterior: loss of part of what the person can see"],
+    "why": { "q": "Why is it the leg with the anterior one?", "a": "It feeds the inner side of the brain, where the leg is on the body map." },
+    "from": ["neuro:anterior-cerebral-artery", "neuro:middle-cerebral-artery", "neuro:posterior-cerebral-artery", "neuro:homunculus"]
   }
 ]

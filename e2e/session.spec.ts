@@ -28,6 +28,29 @@ for (const how of ["touch", "keyboard"] as const)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's another round done");
   });
 
+test("the back of a flashcard doesn't just repeat the front", async ({ page }) => {
+  await open(page);
+  await page.keyboard.press("Enter");
+  const seen = new Set<string>();
+  for (let n = 0; n < 12 && seen.size < 2; n++) {
+    const def = (await page.locator(".card.ask h1.def").count()) > 0;
+    const front = (await page.getByRole("heading", { level: 1 }).textContent())!;
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".card.answer")).toBeVisible();
+    seen.add(def ? "definition" : "term");
+    const card = cards.find((c) => (def ? c.definition : c.term) === front)!;
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(card.term);
+    // Asked from its meaning, the card leads with something new, and the question is only a small reminder.
+    if (def) {
+      await expect(page.locator(".answer .q")).not.toHaveText(card.definition);
+      await expect(page.locator(".answer .asked")).toBeVisible();
+    } else await expect(page.locator(".answer .q")).toHaveText(card.definition);
+    await page.keyboard.press("2");
+    await expect(page.locator(".card.ask")).toBeVisible();
+  }
+  expect(seen.size).toBe(2);
+});
+
 test("an interrupted session carries on from the same card", async ({ page, context }) => {
   await open(page);
   await page.keyboard.press("Enter");

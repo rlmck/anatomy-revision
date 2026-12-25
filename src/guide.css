@@ -182,8 +182,11 @@
 .label-it .verdict h2 { margin-top: 12px; }
 @media (max-width: 899px) {
   .label-it.answered { padding-bottom: 126px; }
-  .label-it.answered .is-other, .label-it.answered .opts .is-right { display: none; }
+  .label-it.answered .is-other { display: none; }
   .label-it.answered .opts { grid-template-columns: 1fr; }
+  /* The right answer beside the wrong one that was chosen. */
+  .label-it.not-it .opts { grid-template-columns: 1fr 1fr; }
+  .label-it.not-it .opts .is-right { order: -1; }
 }
 
 @media (min-width: 900px) {

@@ -30,6 +30,9 @@ Keep this list true.
 - No AI, API key, account, backend or analytics. Everything is static and must work with the network off.
 - The learner uses an Android phone and a Mac laptop. Exact models are in `SPEC.md`.
 - The repo and site are public. Keep names, the university and anything personal out of code, content and commit messages. `reference/` and `SPEC.md` are gitignored for that reason, so never force-add them. Commits use the noreply address in this repo's git config.
+- No climbing examples, unless climbing is the point: the cases about climbing injuries and the shoulder's extra chapters.
+- A card whose term is an abbreviation has its whole name in `full`, shown under it once it's answered, never in a question.
+- A flashcard asked from its meaning leads with the explanation on the back, with the question as a small reminder, so that both sides don't look the same.
 - British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised). The owner wants only "Practice" on screen, so reword a sentence that needs the verb "practise".
 - Card ids are permanent, because saved progress is keyed on them. Reword a card freely, but never change or reuse its id.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.
@@ -57,7 +60,7 @@ Keep this list true.
 - If `npm run dev` answers "Outdated Optimize Dep" and pages don't load, restart it. Running `tools/days.mjs` alongside may be the cause, as both use Vite's cache.
 - Retaking every picture renames about 30 that haven't really changed, mostly nerves and planes. Pass a regex, or put back the ones you didn't mean to change, so phones don't download them again.
 - Development is on Windows with Git Bash, and Python isn't installed. Write scripts in Node, and name throwaway ones `*.local.mjs`, which git ignores.
-- The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`), `ENDS` (`tools/atlas/pack.mjs`), and `GRIPS` (`src/atlas/anatomy.ts`), which says what bone a muscle holds when the model doesn't.
+- The 3D model isn't always right. Check a pointer, name or origin against a labelled plate before trusting it. Corrections live in `POINTER` (`src/atlas/stage.ts`), `MOVED` (`src/atlas/structures.ts`), `ENDS` (`tools/atlas/pack.mjs`), and `GRIPS` (`src/atlas/anatomy.ts`), which says what bone a muscle holds when the model doesn't. Ends of muscles the model lacks are cut from the bone in `tools/atlas/heads.mjs`. `SPLIT` in `anatomy.ts` names each place a muscle starts or ends, and `UNMARKED` says what isn't coloured, so nobody takes what is for all of it.
 - `tools/atlas/branches.mjs` lists every nerve and vessel, its British name and what it comes from. The atlas shows this as fact, so a new line needs an open source and a second reader, or a dash. How to rebuild after changing it is in `reference/atlas/README.md`.
 - To mesh a few parts of the 3D model again without touching the rest, give `tools/atlas/build.py` a regex of their names in the model. `DETAIL` in it gives small bones, the skull and the nose more triangles than their size would.
 - The front of the nose is cartilage (`s:nasal-cartilages`), not part of any bone. It's taken off when Bones is on, to show the opening behind it.

@@ -110,11 +110,16 @@ export function sourceName(url: string) {
   return new URL(url).hostname;
 }
 
-export function Answer({ card }: { card: Card }) {
+export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
   const facts = FACTS.filter(([k]) => card[k]);
   return (
     <>
-      <p class="ex">{card.explanation}</p>
+      <p class={asked ? "q" : "ex"}>{card.explanation}</p>
+      {asked && (
+        <p class="asked">
+          <b>You were asked:</b> {card.definition}
+        </p>
+      )}
       {facts.length > 0 && (
         <table class="facts">
           <tbody>
@@ -202,8 +207,10 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
           )}
           {shown ? (
             <>
-              <p class="q">{card.definition}</p>
-              <Answer card={card} />
+              {card.full && <p class="full">{card.full}</p>}
+              {/* The question isn't repeated as if it were the answer. What's new comes first. */}
+              {step.side === "term" && <p class="q">{card.definition}</p>}
+              <Answer card={card} asked={step.side === "definition"} />
               <FlagButton app={app} card={card} />
             </>
           ) : (
@@ -258,7 +265,10 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
                 {step.right ? <Tick /> : <Cross />}
                 {step.right ? "Correct" : byTerm ? "Not quite" : `Not quite. The answer is ${lower(card.term)}.`}
               </h2>
-              <p>{card.explanation}</p>
+              <p>
+                {card.full && <b>{card.full}. </b>}
+                {card.explanation}
+              </p>
               {pictures[card.id] && <Plate id={card.id} class="told" alt={`${card.term}, picked out on the body`} eager give={180} />}
               {!step.right && cardById.has(picked) && (
                 <p class="other">

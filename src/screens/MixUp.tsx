@@ -29,6 +29,7 @@ export function MixUpScreen({ app, step }: { app: App; step: Step }) {
           {drawn && <Plate id={c.id} alt={`${c.term}, picked out on the body`} eager />}
           <div>
             <h2>{c.term}</h2>
+            {c.full && <p class="full">{c.full}</p>}
             <p>{c.definition}.</p>
           </div>
         </section>

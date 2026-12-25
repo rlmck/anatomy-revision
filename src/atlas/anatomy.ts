@@ -201,6 +201,41 @@ export const GRIPS: Record<string, readonly [origin: Grip | null, insertion: Gri
   "msk:fibularis-longus": [null, on(RIG.foot)],
 };
 
+/** Muscles that start or end in more than one place, which each get a word of their own: what it is, and about where. */
+const startsAt = (a: readonly [string, Point], ...rest: (readonly [string, Point])[]) => [a, ...rest].map(([name, at]) => ({ role: 1 as const, name: `Origin: ${name}`, at }));
+type Point = readonly [number, number, number];
+const KNEECAP_AND_SHIN = [{ role: 2 as const, name: "Insertion: patella", at: [-0.086, 0.458, 0.012] as Point }, { role: 2 as const, name: "Insertion: tibia", at: [-0.084, 0.393, 0.002] as Point }];
+export const SPLIT: Record<string, readonly { role: 1 | 2; name: string; at: Point }[]> = {
+  "msk:biceps-brachii": startsAt(["long head", [-0.144, 1.395, -0.036]], ["short head", [-0.138, 1.391, -0.003]]),
+  "msk:triceps-brachii": startsAt(["long head", [-0.152, 1.359, -0.043]], ["lateral head", [-0.196, 1.301, -0.039]], ["medial head", [-0.205, 1.209, -0.044]]),
+  "msk:pronator-teres": startsAt(["humeral head", [-0.194, 1.111, -0.032]], ["ulnar head", [-0.209, 1.076, -0.031]]),
+  "msk:supinator": startsAt(["humerus", [-0.247, 1.109, -0.042]], ["ulna", [-0.23, 1.065, -0.041]]),
+  "msk:flexor-digitorum-superficialis": startsAt(["humerus", [-0.192, 1.107, -0.031]], ["radius", [-0.245, 1.032, -0.015]]),
+  "msk:biceps-femoris": startsAt(["long head", [-0.061, 0.814, -0.052]], ["short head", [-0.096, 0.635, -0.019]]),
+  "msk:gastrocnemius": startsAt(["medial head", [-0.057, 0.492, -0.026]], ["lateral head", [-0.106, 0.48, -0.034]]),
+  "msk:rectus-femoris": KNEECAP_AND_SHIN,
+  "msk:quadriceps": KNEECAP_AND_SHIN,
+};
+/** Places on a muscle's card that the model has no patch for, so nobody takes what's coloured for all of it. An end with no patch at all is said without being listed here. */
+export const UNMARKED: Record<string, string> = {
+  "msk:biceps-brachii": "the bicipital aponeurosis",
+  "msk:trapezius": "the nuchal ligament and spinous processes",
+  "msk:latissimus-dorsi": "the spinous processes, thoracolumbar fascia and lower ribs",
+  "msk:pectoralis-major": "the external oblique aponeurosis",
+  "msk:supinator": "the elbow ligaments",
+  "msk:wrist-flexors": "the insertions of radialis and palmaris, and ulnaris on the hamate and 5th metacarpal",
+  "msk:wrist-extensors": "the insertion of ulnaris",
+  "msk:thenar-muscles": "the origins of abductor and opponens",
+  "msk:flexor-digitorum-superficialis": "the coronoid process",
+  "msk:iliopsoas": "the origin of psoas major",
+  "msk:gluteus-maximus": "the sacrum, sacrotuberous ligament and iliotibial tract",
+  "msk:hip-adductors": "adductor brevis and the insertion of pectineus",
+  "msk:rectus-femoris": "the rim of the acetabulum",
+  "msk:external-oblique": "the linea alba and pubic tubercle",
+  "msk:internal-oblique": "the thoracolumbar fascia, inguinal ligament, linea alba and pubis",
+  "msk:transversus-abdominis": "the costal cartilages, thoracolumbar fascia and inguinal ligament",
+};
+
 /** The actions on each muscle's card that the skeleton can show, main one first. */
 export const ACTIONS: Record<string, readonly MoveName[]> = {
   "msk:deltoid": ["abductArm", "flexArm", "extendArm"],

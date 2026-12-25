@@ -2361,6 +2361,172 @@ Three older cards changed. Cerebellum now says it helps you learn physical skill
 - Explanation, now: It says that these signals go to skeletal muscle in the somatic system, and to glands, the heart and smooth muscle in the autonomic system.
 - Why: The course's chart shows afferent and efferent only under the somatic system, but the autonomic system carries signals both ways too.
 
+## Changed on 25 December 2026
+
+After the learner used the cards: the climbing example is gone, an abbreviation now has its whole name straight under it, the axes say which movement and plane go with them, and abbreviations of other cards are written out where they're used. A second reader checked every line.
+
+### Origin
+`msk:origin`
+
+- Explanation, before: Example: pectoralis major has its origin on the chest and pulls the arm towards it. In climbing the arm is fixed, so the roles swap.
+- Explanation, now: Example: pectoralis major has its origin on the chest, and pulls the arm towards it. The two ends can swap: if the arm is held still, the chest moves instead.
+
+### Insertion
+`msk:insertion`
+
+- Explanation, before: Example: pectoralis major inserts on the humerus, so it draws the arm towards the chest. If the arm is fixed, the roles can swap.
+- Explanation, now: Example: pectoralis major inserts on the humerus, so it draws the arm towards the chest. The two ends can swap: if the arm is held still, the insertion is the fixed end.
+
+### Vertical axis
+`found:vertical-axis`
+
+- Explanation, before: Also called the longitudinal axis. Movement around it happens in the transverse plane.
+- Explanation, now: Rotation happens around this axis, in the transverse plane. Example: turning your head from side to side. Also called the longitudinal axis.
+
+### Frontal axis
+`found:frontal-axis`
+
+- Explanation, before: Also called the mediolateral axis. Movement around it happens in the sagittal plane.
+- Explanation, now: Flexion and extension happen around this axis, in the sagittal plane. Also called the mediolateral axis.
+
+### Sagittal axis
+`found:sagittal-axis`
+
+- Explanation, before: Also called the anteroposterior axis. Movement around it happens in the frontal plane.
+- Explanation, now: Abduction and adduction happen around this axis, in the frontal plane. Also called the anteroposterior axis.
+
+### Transverse plane
+`found:transverse-plane`
+
+- Explanation, before: Also called the axial or horizontal plane. Rotation happens in this plane.
+- Explanation, now: Rotation happens in this plane, around the vertical axis. Also called the axial or horizontal plane.
+
+### Glenohumeral joint
+`msk:glenohumeral-joint`
+
+- Explanation, before: The most mobile joint in the body, and the most often dislocated, usually forwards.
+- Explanation, now: The head of the humerus sits in the shallow glenoid fossa of the scapula. It's the most mobile joint in the body, and the most often dislocated, usually forwards.
+
+### ACL
+`msk:acl`
+
+- Whole name, new: Anterior cruciate ligament
+- Explanation, before: Anterior cruciate ligament: runs from the front of the tibia up, back and laterally to the femur. Often torn by twisting on a planted foot.
+- Explanation, now: Runs from the front of the tibia up, back and laterally to the femur. Often torn by twisting on a planted foot.
+
+### PCL
+`msk:pcl`
+
+- Whole name, new: Posterior cruciate ligament
+- Explanation, before: Posterior cruciate ligament: runs from the back of the tibia up and forwards to the medial femoral condyle. Often injured when a bent knee hits a car dashboard.
+- Explanation, now: Runs from the back of the tibia up and forwards to the medial femoral condyle. Often injured when a bent knee hits a car dashboard.
+
+### MCL
+`msk:mcl`
+
+- Whole name, new: Medial collateral ligament
+- Explanation, before: Medial collateral ligament: from the medial femoral epicondyle to the medial tibia. Injured by a blow to the outside of the knee.
+- Explanation, now: Runs from the medial femoral epicondyle to the medial tibia. Injured by a blow to the outside of the knee.
+
+### LCL
+`msk:lcl`
+
+- Whole name, new: Lateral collateral ligament
+- Explanation, before: Lateral collateral ligament: from the lateral femoral epicondyle to the head of the fibula.
+- Explanation, now: Runs from the lateral femoral epicondyle to the head of the fibula.
+
+### ATFL
+`msk:atfl`
+
+- Whole name, new: Anterior talofibular ligament
+- Explanation, before: Anterior talofibular ligament. Usually injured by rolling the ankle into inversion.
+- Explanation, now: Usually injured by rolling the ankle into inversion.
+
+### ASIS
+`msk:asis`
+
+- Whole name, new: Anterior superior iliac spine
+- Explanation, before: Anterior superior iliac spine. Origin of sartorius and a key landmark for measuring leg length.
+- Explanation, now: Origin of sartorius and a key landmark for measuring leg length.
+
+### Ligament
+`msk:ligament`
+
+- Explanation, before: Ligaments stabilise joints, e.g. the ACL and MCL at the knee.
+- Explanation, now: Ligaments stabilise joints, e.g. the anterior cruciate ligament (ACL) and medial collateral ligament (MCL) at the knee.
+
+### Valgus
+`found:valgus`
+
+- Explanation, before: Example: knock knees (genu valgum). The MCL resists valgus force at the knee. Memory aid: the L in valgus is for lateral.
+- Explanation, now: Example: knock knees (genu valgum). The medial collateral ligament (MCL) resists valgus force at the knee. Memory aid: the L in valgus is for lateral.
+
+### Varus
+`found:varus`
+
+- Explanation, before: Example: bow legs are genu varum. The LCL resists varus force at the knee.
+- Explanation, now: Example: bow legs are genu varum. The lateral collateral ligament (LCL) resists varus force at the knee.
+
+### Medial meniscus
+`msk:medial-meniscus`
+
+- Explanation, before: It is attached to the MCL, so it moves less and tears more often than the lateral meniscus.
+- Explanation, now: It is attached to the medial collateral ligament (MCL), so it moves less and tears more often than the lateral meniscus.
+
+### Semitendinosus
+`msk:semitendinosus`
+
+- Explanation, before: Its name points to its long lower tendon, which is often used for ACL reconstruction. Sartorius and gracilis share the same insertion.
+- Explanation, now: Its name points to its long lower tendon, which is often used to rebuild the anterior cruciate ligament (ACL). Sartorius and gracilis share the same insertion.
+
+### Gracilis
+`msk:gracilis`
+
+- Explanation, before: It brings the leg in, and helps bend the knee and turn the shin inwards. It ends at the pes anserinus, beside sartorius and semitendinosus. Its tendon can be used to rebuild an ACL.
+- Explanation, now: It brings the leg in, and helps bend the knee and turn the shin inwards. It ends at the pes anserinus, beside sartorius and semitendinosus. Its tendon can be used to rebuild the anterior cruciate ligament (ACL).
+
+### Somatic nervous system
+`neuro:somatic-nervous-system`
+
+- Explanation, before: It supplies skeletal muscle and the skin.
+- Explanation, now: PNS is short for peripheral nervous system. This part supplies skeletal muscle and the skin.
+
+### Autonomic nervous system
+`neuro:autonomic-nervous-system`
+
+- Explanation, before: It has two main divisions: sympathetic and parasympathetic. The gut's own enteric system is often counted as a third.
+- Explanation, now: PNS is short for peripheral nervous system. This part has two main divisions: sympathetic and parasympathetic. The gut's own enteric system is often counted as a third.
+
+### Myelin
+`neuro:myelin`
+
+- Explanation, before: Loss of myelin in the CNS happens in multiple sclerosis.
+- Explanation, now: Loss of myelin in the central nervous system (CNS) happens in multiple sclerosis.
+
+### Pneumothorax
+`cardio:pneumothorax`
+
+- Explanation, before: Typical signs are sudden, sharp pain on one side of the chest and breathlessness. It can follow an injury or happen without one, most often in tall, thin young men who smoke or in people with COPD.
+- Explanation, now: Typical signs are sudden, sharp pain on one side of the chest and breathlessness. It can follow an injury or happen without one, most often in tall, thin young men who smoke or in people with chronic obstructive pulmonary disease (COPD).
+
+### P wave
+`cardio:p-wave`
+
+- Explanation, before: It comes just before the atria contract. In atrial fibrillation there are no clear P waves.
+- Explanation, now: ECG is short for electrocardiogram. The P wave comes just before the atria contract. In atrial fibrillation there are no clear P waves.
+
+### QRS complex
+`cardio:qrs-complex`
+
+- Explanation, before: The ventricles contract just after it starts. It normally lasts less than 0.12 seconds.
+- Explanation, now: ECG is short for electrocardiogram. The ventricles contract just after it starts. It normally lasts less than 0.12 seconds.
+
+### T wave
+`cardio:t-wave`
+
+- Explanation, before: The heart muscle is resetting, ready for the next beat. A poor blood supply to the heart can change its shape.
+- Explanation, now: ECG is short for electrocardiogram. The heart muscle is resetting, ready for the next beat. A poor blood supply to the heart can change its shape.
+
 ## Checked and left as they were
 
 - Planes and axes: Transverse plane

@@ -2260,9 +2260,9 @@
     "id": "case:wet-rock",
     "deck": "msk",
     "title": "Wet rock",
-    "who": "Zoe, 26, climbs outdoors most weekends",
+    "who": "Zoe, 26, plays netball every Saturday",
     "pic": "topic-upperbone",
-    "story": "Yesterday, at the bottom of a climb, Zoe slipped on wet rock and landed on an outstretched right hand. The wrist is a little swollen on the thumb side, and gripping hurts. Zoe thinks it's a sprain, and wants to climb again on Saturday.",
+    "story": "Yesterday, out on a walk, Zoe slipped on wet rock and landed on an outstretched right hand. The wrist is a little swollen on the thumb side, and gripping hurts. Zoe thinks it's a sprain, and wants to play on Saturday.",
     "steps": [
       {
         "h": "Which bone",
@@ -2330,12 +2330,12 @@
         "more": "The MRI shows a crack across the middle of the bone, still in line. Zoe's wrist is put in a cast, which leaves the fingers free.",
         "q": "With the clinic's go-ahead, what should Zoe work on now?",
         "options": [
-          { "t": "Hanging from the fingertips for a few seconds", "why": "That's a very heavy load on a bone that's still broken." },
+          { "t": "Press-ups, to keep the arm strong", "why": "That's a heavy load on a bone that's still broken." },
           { "t": "Bending the wrist to and fro inside the cast", "why": "The cast is there to keep that part still." },
           { "t": "Opening the hand, then making a full fist", "ok": true, "why": "Early finger movement is part of the treatment." }
         ],
         "short": "Keep the fingers moving",
-        "say": "The cast is often on for six to ten weeks. Once the clinic is happy that the bone has healed, you help Zoe get back wrist movement, then strength. Climbing comes last: go by healing, pain and strength, not just the date. Smoking slows healing, so ask about it.",
+        "say": "The cast is often on for six to ten weeks. Once the clinic is happy that the bone has healed, you help Zoe get back wrist movement, then strength. Netball comes last: go by healing, pain and strength, not just the date. Smoking slows healing, so ask about it.",
         "card": "msk:scaphoid",
         "from": ["msk:scaphoid"],
         "src": ["https://leaflets.ekhuft.nhs.uk/scaphoid-fracture/html/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859594/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31423/"]

@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
-import { ACTIONS, boneOf, branchesOf, filesFor, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, skullBone, type Sort, type Sorts, withBranches } from "../atlas/anatomy";
+import { ACTIONS, boneOf, branchesOf, filesFor, isNerve, isVessel, NERVES, onBody, partsOf, PLACES, placeById, placeOf, shownBy, skullBone, SPLIT, type Sort, type Sorts, UNMARKED, withBranches } from "../atlas/anatomy";
 import { type Joint, jointById, JOINTS, pointsOf } from "../atlas/joints";
-import { look, type Mode, NONE } from "../atlas/looks";
+import { ENDS_AZ, look, type Mode, NONE } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
 import { CLOSE, POINTER, MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
 import { landmarkById, landmarks, type Pack, type Structure, structureById } from "../atlas/structures";
@@ -267,10 +267,10 @@ export function Atlas({ app }: { app: App }) {
     }
     const view = (picked && !stays && (mark ? viewOfMark(picked) : viewOf(picked, parts, place))) || (place ? { at: place.at, r: place.r * (innerWidth < 900 && !place.packs.includes("body") && place.r < 0.5 ? 1.22 : 1), ...(place.r > 0.5 && { wide: 0.62 }), az: place.az, el: place.el ?? 0 } : WHOLE);
     const m: Move | null = move ? MOVES[move] : null;
-    const to = m ? { ...view, r: Math.max(view.r * 1.5, 0.26), az: m.az ?? 0, el: m.el ?? 0 } : mode === "nerve" ? { ...view, r: Math.max(view.r * 1.25, 0.16) } : view;
+    const to = m ? { ...view, r: Math.max(view.r * 1.5, 0.26), az: m.az ?? 0, el: m.el ?? 0 } : mode === "nerve" ? { ...view, r: Math.max(view.r * 1.25, 0.16) } : mode === "attach" ? { ...view, az: ENDS_AZ[picked ?? ""] ?? view.az } : view;
     viewer.fly({ ...to, az: to.az + (turned ? 180 : 0) }, first.current ? 0 : 950);
     first.current = false;
-  }, [viewer, placeId, picked, turned, move, mode === "nerve", !!box.w, found]);
+  }, [viewer, placeId, picked, turned, move, mode === "nerve", mode === "attach" && picked && ENDS_AZ[picked], !!box.w, found]);
 
   useEffect(() => {
     if (!viewer || state !== "ready") return;
@@ -306,8 +306,13 @@ export function Atlas({ app }: { app: App }) {
     const pins: { id: string; name: string; at: [number, number, number]; rig: number }[] = [];
     if (picked && !mark && (mode === "attach" || mode === "alone" || mode === "move"))
       for (const [role, name] of [[1, "Origin"], [2, "Insertion"]] as const) {
-        const a = parts.map((x) => viewer.attachment(x.id, role)).find(Boolean);
-        if (a) pins.push({ id: `pin-${role}`, name, ...a });
+        const each = (SPLIT[picked] ?? []).filter((x) => x.role === role);
+        // Once it moves there's only room for one word at each end.
+        const want = each.length && mode !== "move" ? each : [{ name, at: each[0]?.at }];
+        want.forEach((x, i) => {
+          const a = parts.map((p) => viewer.attachment(p.id, role, x.at)).find(Boolean);
+          if (a) pins.push({ id: `pin-${role}${i ? `-${i}` : ""}`, name: x.name, ...a });
+        });
       }
     if (picked && !mark && !line && mode === "place" && POINTER[picked]) pins.push({ id: picked, name: short(card?.term ?? structureById.get(picked)?.name ?? "", picked), at: POINTER[picked], rig: 0 });
     else if (joint) pins.push({ id: joint.id, name: short(card?.term ?? joint.name), at: joint.at[0]!.slice(0, 3) as [number, number, number], rig: 0 });
@@ -337,9 +342,14 @@ export function Atlas({ app }: { app: App }) {
           return [{ id: `place-${q.id}`, name: q.name, x, y, side: back ? (q.label.side === "left" ? ("right" as const) : ("left" as const)) : q.label.side }];
         });
       } else if (pins.length) {
-        list = pins.map((q) => {
+        const at = pins.map((q) => {
           const [x, y] = viewer.project(q.at, q.rig);
           return { id: q.id, name: q.name, x, y };
+        });
+        // Two places level with each other get their words on opposite sides, or one's line would run over the other.
+        list = at.map((q) => {
+          const beside = at.find((o) => o !== q && pinClass(o.id) && pinClass(o.id) === pinClass(q.id) && Math.abs(o.y - q.y) < 30);
+          return beside ? { ...q, side: q.x < beside.x || (q.x === beside.x && q.id < beside.id) ? ("left" as const) : ("right" as const) } : q;
         });
       } else {
         // The phone can take the graphics away before it answers.
@@ -449,6 +459,7 @@ export function Atlas({ app }: { app: App }) {
   const moving = mode === "move" && !!move;
   // Some muscles have only one end marked on the model, or neither, so only what's marked gets its word and can be shown.
   const ends = useMemo(() => (viewer && state === "ready" && card?.action ? [1, 2].filter((r) => parts.some((p) => viewer.attachment(p.id, r as 1 | 2))) : []), [viewer, state, picked]);
+  const unmarked = card && ends.length ? [...(card.origin && !ends.includes(1) ? ["the origin"] : []), ...(card.insertion && !ends.includes(2) ? ["the insertion"] : []), ...(UNMARKED[card.id] ? [UNMARKED[card.id]] : [])].join(", and ") : "";
   const parent = structureById.get(structure?.from ?? "");
   const off = picked ? branchesOf(picked) : [];
   const onwards = off.filter((s) => s.how === "C");
@@ -487,7 +498,7 @@ export function Atlas({ app }: { app: App }) {
           <div class="tags moving" ref={tagsRef}>
             <svg aria-hidden="true">
               {!moving && tags.map((t) => (
-                <g key={t.id} class={t.id.startsWith("pin-") ? t.id : ""}>
+                <g key={t.id} class={pinClass(t.id)}>
                   <polyline points={`${t.tx},${t.ty} ${t.x},${t.y}`} />
                   <circle cx={t.x} cy={t.y} r="3.4" />
                 </g>
@@ -502,7 +513,7 @@ export function Atlas({ app }: { app: App }) {
               : tags.map((t, i) => {
                   const style = { top: `${t.ty}px`, [t.side]: `${t.side === "left" ? t.tx : box.w - t.tx}px` };
                   return t.id.startsWith("pin-") || t.id === picked || nerveIds.includes(t.id) ? (
-                    <span key={t.id} data-tag={i} class={`tag ${t.side} still ${t.id}`} style={style}>
+                    <span key={t.id} data-tag={i} class={`tag ${t.side} still ${pinClass(t.id)}`} style={style}>
                       {split(t.name)}
                     </span>
                   ) : (
@@ -643,6 +654,7 @@ export function Atlas({ app }: { app: App }) {
               <h1 ref={heading} tabIndex={-1} data-long={title.length > 22 || undefined}>
                 {title}
               </h1>
+              {card?.full && <p class="full">{card.full}</p>}
               <p class="what">{card ? card.definition : joint ? `${joint.what}.` : ofSkull ? `${ofSkull.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
               {parent && (
                 <p class="from">
@@ -714,6 +726,9 @@ export function Atlas({ app }: { app: App }) {
                       <Row name="Insertion" text={card.insertion} kind="insertion" on={mode === "attach"} press={ends.includes(2) ? () => choose("attach", "insertion") : undefined} />
                     </li>
                   )}
+                  {mode === "attach" && unmarked && (
+                    <li class="unmarked">Not coloured on the body: {unmarked}.</li>
+                  )}
                   {card.action && (
                     <li>
                       <Row name="Action" text={card.action} kind="muscle" on={mode === "move"} press={actions.length ? () => choose("move") : undefined} />
@@ -760,6 +775,9 @@ export function Atlas({ app }: { app: App }) {
     </Page>
   );
 }
+
+/** The colour of a word at an end of a muscle: red where it starts, blue where it ends. */
+const pinClass = (id: string) => id.match(/^pin-[12]/)?.[0] ?? "";
 
 function Row({ name, text, kind, on, press }: { name: string; text: string; kind: string; on: boolean; press?: () => void }) {
   const inside = (

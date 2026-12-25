@@ -70,6 +70,7 @@ export function CardSheet({ app, card, list, open, close }: { app: App; card: Ca
         <div class="words">
           <Level app={app} id={card.id} words />
           <h2 tabIndex={-1}>{card.term}</h2>
+          {card.full && <p class="full">{card.full}</p>}
           <p class="q">{card.definition}</p>
           <Answer card={card} />
           <div class="links">

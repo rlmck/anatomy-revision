@@ -6,6 +6,8 @@ export interface Card {
   deck: string;
   topic: string;
   term: string;
+  /** The whole name, when the term is an abbreviation. */
+  full?: string;
   definition: string;
   explanation: string;
   tier: "core" | "extra";

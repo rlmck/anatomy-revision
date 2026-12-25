@@ -101,6 +101,7 @@
 .peel :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .rows { margin: 8px -4px 0; padding: 0; list-style: none; }
+.rows .unmarked { padding: 2px 4px 8px 22px; color: var(--soft); font-size: 15px; }
 .row { display: grid; grid-template-columns: 16px 82px 1fr 20px; align-items: baseline; width: 100%; min-height: 44px; padding: 9px 4px; border: 0; border-radius: 11px; background: none; text-align: left; font-size: 16px; line-height: 1.32; transition: background-color 0.15s; }
 button.row::after { content: ""; align-self: center; width: 8px; height: 8px; margin-left: 8px; border: solid var(--soft); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 button.row[aria-pressed="true"] { background: color-mix(in srgb, var(--paper) 75%, transparent); }

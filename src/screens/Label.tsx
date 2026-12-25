@@ -35,7 +35,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
   const wrongName = picked && !step.right ? nameOf(picked) : "";
 
   return (
-    <main class={`label-it ${picked ? "answered" : ""} ${tap ? "by-tap" : "by-name"}`}>
+    <main class={`label-it ${picked ? "answered" : ""} ${picked && !step.right ? "not-it" : ""} ${tap ? "by-tap" : "by-name"}`}>
       <section class="ask-label">
         <p class="where">{tap ? "Label it" : "Label it. What is this?"}</p>
         <h1 ref={heading} tabIndex={-1}>
@@ -77,9 +77,18 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
             <>
               <h2 class={step.right ? "yes" : "no"}>
                 {step.right ? <Tick /> : <Cross />}
-                {step.right ? "Correct" : tap ? `That's the ${lower(wrongName)}` : "Not quite"}
+                {step.right ? "Correct" : tap ? `That's the ${lower(wrongName)}` : `Not quite. The answer is ${lower(card.term)}.`}
               </h2>
-              <p>{card.definition}.</p>
+              {/* After a wrong tap the heading names what was tapped, so what was asked for is named here. */}
+              <p>
+                {tap ? (
+                  <>
+                    <b>{card.term}:</b> {lower(card.definition)}.
+                  </>
+                ) : (
+                  `${card.definition}.`
+                )}
+              </p>
             </>
           )}
         </div>

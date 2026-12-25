@@ -1,5 +1,5 @@
 {
-"files": {"body":["body-358307f8.bin",2421502],"nerves":["nerves-0a38666f.bin",414688],"vessels":["vessels-47ac1c51.bin",688125],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-66dfa016.bin",548817]},
+"files": {"body":["body-61b6b15c.bin",2453076],"nerves":["nerves-0a38666f.bin",414688],"vessels":["vessels-47ac1c51.bin",688125],"heart":["heart-22d1a18d.bin",588631],"lungs":["lungs-c971e8e5.bin",271378],"brain":["brain-66dfa016.bin",548817]},
 "structures": [
 {"id":"msk:deltoid","name":"Deltoid","kind":"muscle","layer":1,"at":{"body":[-0.1597,1.3372,-0.0413,0.1302]}},
 {"id":"msk:trapezius","name":"Trapezius","kind":"muscle","layer":1,"at":{"body":[-0.0814,1.3474,-0.0648,0.2517]}},

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { MeshoptEncoder } from "meshoptimizer";
 import { BRANCHES } from "./branches.mjs";
+import { HEAD_BONE, heads } from "./heads.mjs";
 
 const [partsFile, raw, listFile] = process.argv.slice(2);
 const OUT = "public/atlas";
@@ -69,7 +70,7 @@ const RIGS = [
   [10, /^(Parietal|Temporal|Zygomatic|Nasal|Lacrimal|Palatine|Inferior nasal concha) bone|^(Nasal septal|Lateral process of nasal|Major alar)/],
   [10, /^(Vertebra|Atlas|Axis|Intervertebral|Nucleus|.*rib\b|.*rib\.|Manubrium|Body of sternum|Xiphoid|Costal|.*bone$|Mandible|Maxilla|Vomer|Upper|Lower|Sacrum)/],
 ];
-const parentOf = new Map(JSON.parse(readFileSync(listFile, "utf8")).o.map((o) => [o[0], o[2]]));
+const parentOf = new Map(JSON.parse(readFileSync(listFile, "utf8")).o.map((o) => [o[0], o[2]]).concat([...HEAD_BONE]));
 const rigOf = (name) => {
   const thumb = /^First metacarpal|first finger of hand/.test(name);
   if (thumb) return 11;
@@ -88,7 +89,10 @@ for (const pack of PACKS) {
     at += n * 4;
     return a;
   };
-  const pieces = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) })).filter((p) => wanted.has(p.name)).map((p) => ({ ...p, id: (!p.role && owner.get(`${pack}|${p.name}`)) || p.id })).map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
+  const read = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) }));
+  // A muscle that has been given a card since the meshes were built has a new id, and its ends go with it.
+  const renamed = new Map(read.filter((p) => !p.role).map((p) => [p.id, owner.get(`${pack}|${p.name}`)]));
+  const pieces = [...read.filter((p) => wanted.has(p.name)).map((p) => ({ ...p, id: (!p.role && owner.get(`${pack}|${p.name}`)) || (index.has(p.id) ? p.id : renamed.get(p.id)) || p.id })), ...(pack === "body" ? heads(read) : [])].map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
   // A couple of the model's meshes have one point left far from the rest. Its triangles would be long spikes.
   for (const p of pieces)
     for (let k = 0; k < 3; k++) {

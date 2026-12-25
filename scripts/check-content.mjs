@@ -29,6 +29,7 @@ const perTopic = new Map(topics.map((t) => [t.id, 0]));
 for (const c of cards) {
   for (const k of ["id", "deck", "topic", "term", "definition", "explanation"])
     if (!c[k]?.trim?.()) fail("missing field", `${c.id}: ${k}`);
+  if (/^[A-Z]{3,}$/.test(c.term) !== !!c.full?.trim()) fail("an abbreviation needs its whole name in full, and nothing else does", c.id);
   if (!decks[c.deck]) fail("unknown deck", `${c.id}: ${c.deck}`);
   if (topicDeck.get(c.topic) !== c.deck) fail("topic not in this deck", `${c.id}: ${c.topic}`);
   if (!["core", "extra"].includes(c.tier)) fail("tier not set (core or extra)", c.id);

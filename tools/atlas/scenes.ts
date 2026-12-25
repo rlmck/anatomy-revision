@@ -250,7 +250,7 @@ const joints = (): Scene[] => [
   jointScene("knee-extend", V3([-0.105, 0.645, 0], 0.235, -14), /^msk:(femur|tibia|fibula|patella|hip-bone|rectus-femoris|iliotibial-band|tensor-fasciae-latae)$|vastus/, 860),
   jointScene("knee-bend", V3([-0.085, 0.53, 0], 0.2, 180), /^msk:(femur|tibia|fibula|hip-bone|biceps-femoris|semitendinosus|semimembranosus|gastrocnemius|sartorius|gracilis)$|gracilis|plantaris/, 860),
   jointScene("knee-turn", V3([-0.075, 0.45, -0.01], 0.105, 100), /^msk:(femur|tibia|fibula|patella|semitendinosus|semimembranosus|sartorius|gracilis|popliteus)$|gracilis|popliteus/, 640),
-  jointScene("shoulder-bones", V3([-0.112, 1.352, 0], 0.118, -8), /^msk:(clavicle|scapula|humerus|sternum)$/),
+  jointScene("shoulder-bones", V3([-0.116, 1.343, 0], 0.0885, -8), /^msk:(clavicle|scapula|humerus|sternum)$/),
   jointScene("shoulder-behind", V3([-0.13, 1.335, 0], 0.108, 180), /^msk:(clavicle|scapula|humerus)$/),
   jointScene("shoulder-socket", V3([-0.135, 1.372, -0.03], 0.064, -72, 4), /^msk:scapula$/, 580),
   jointScene("shoulder-head", V3([-0.185, 1.365, -0.02], 0.058, 12), /^msk:humerus$/, 580),

@@ -1038,54 +1038,54 @@
          "n": "Clavicle",
          "t": "A strut that holds the arm away from the ribs. You can feel its whole length.",
          "src": ["clavicle", "grayArmSurface"],
-         "pin": [0.6, 0.235],
+         "pin": [0.65, 0.105],
          "card": "msk:clavicle"
         },
         {
          "n": "Acromion",
          "t": "The point of the shoulder, at the outer end of the spine of the scapula. Deltoid and trapezius attach here.",
          "src": ["grayArmSurface", "grayScapula"],
-         "pin": [0.298, 0.262],
+         "pin": [0.265, 0.115],
          "card": "msk:acromion"
         },
         {
          "n": "Coracoid process",
          "t": "A hook just below the clavicle. Pectoralis minor, coracobrachialis and the short head of biceps attach here.",
          "src": ["grayScapula", "grayArmSurface"],
-         "pin": [0.44, 0.315],
+         "pin": [0.44, 0.2],
          "card": "msk:coracoid-process"
         },
         {
          "n": "Greater tubercle",
          "t": "On the outer side of the humerus. Supraspinatus, infraspinatus and teres minor end here, from the top down.",
          "src": ["grayHumerus"],
-         "pin": [0.198, 0.33],
+         "pin": [0.125, 0.225],
          "card": "msk:greater-tubercle"
         },
         {
          "n": "Lesser tubercle",
          "t": "On the front of the humerus. Subscapularis ends here.",
          "src": ["grayHumerus"],
-         "pin": [0.29, 0.355]
+         "pin": [0.24, 0.25]
         },
         {
          "n": "Intertubercular groove",
          "t": "Also called the bicipital groove. The long head of biceps runs in it.",
          "src": ["grayHumerus"],
-         "pin": [0.238, 0.405]
+         "pin": [0.172, 0.335]
         },
         {
          "n": "Surgical neck",
          "t": "The narrower part below the tubercles, where the humerus often breaks. The axillary nerve wraps round it.",
          "src": ["grayHumerus", "ghj"],
-         "pin": [0.225, 0.5],
+         "pin": [0.155, 0.46],
          "card": "msk:humerus"
         },
         {
          "n": "Subscapular fossa",
          "t": "The hollow front of the scapula, facing the ribs. Subscapularis fills it.",
          "src": ["scapula", "grayScapula"],
-         "pin": [0.53, 0.52]
+         "pin": [0.56, 0.48]
         }
        ]
       },

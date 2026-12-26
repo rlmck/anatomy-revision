@@ -1436,19 +1436,19 @@
          "n": "Retroversion",
          "t": "The neck points backwards compared with the knee.",
          "src": ["versionHip", "version"],
-         "pin": [0.29, 0.29]
+         "pin": [0.17, 0.25]
         },
         {
          "n": "Usual anteversion",
          "t": "The neck points forwards by about 15°. Healthy adults can differ by as much as 30°.",
          "src": ["version", "grayFemur"],
-         "pin": [0.61, 0.29]
+         "pin": [0.5, 0.25]
         },
         {
          "n": "Increased anteversion",
          "t": "The neck points further forwards. The hip then tends to turn inwards more easily.",
          "src": ["version", "nuhToe"],
-         "pin": [0.935, 0.29]
+         "pin": [0.83, 0.25]
         }
        ]
       },

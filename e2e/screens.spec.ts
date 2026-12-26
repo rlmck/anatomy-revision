@@ -317,12 +317,12 @@ for (const theme of ["light", "dark"] as const)
       }
     });
 
-    for (const id of ["wrist", "hand"])
+    for (const [id, last] of [["wrist", 11], ["hand", 11], ["hip", 12]] as const)
       test(`the ${id} in full`, async ({ page }, info) => {
         test.slow();
         const shot = (name: string) => look(page, name, info.project.name, theme);
         await open(page);
-        for (let n = 1; n <= 11; n++) {
+        for (let n = 1; n <= last; n++) {
           await page.goto(`./#/joint/joint:${id}/${n}`);
           await expect(page.locator("h2")).toBeVisible();
           await shot(`70-${id}-${n}`);

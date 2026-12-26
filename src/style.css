@@ -26,8 +26,8 @@
   --serif: "STIX Two Text", Georgia, serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
-  /* What Android paints below the app, from the manifest: the plain page, whatever the subject. See vite.config.ts. */
-  --strip: #e9f1f6;
+  /* What Android paints below the app, from the manifest, whatever the subject. White, because every colour fades to it without turning grey. See vite.config.ts. */
+  --strip: #ffffff;
   color-scheme: light;
 }
 /* Each subject has its colour: cartilage, muscle, nerve and vein. A question fills the screen with it. */
@@ -125,7 +125,8 @@ nav { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; 
    fades into that colour, and there's no edge. Where the app does reach the bottom, the inset pushes the fade out of sight. */
 @media (display-mode: standalone) and (max-width: 899px) {
   nav { background-image: linear-gradient(transparent, var(--strip) calc(100% + 100 * env(safe-area-inset-bottom))); }
-  body::after { content: ""; position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(transparent, var(--strip) calc(100% + 100 * env(safe-area-inset-bottom))); pointer-events: none; }
+  /* Buttons stop 10px or more from the bottom, so the fade never touches one. */
+  body::after { content: ""; position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(transparent, var(--strip) calc(100% + 100 * env(safe-area-inset-bottom))); pointer-events: none; }
 }
 nav a:active { opacity: 0.6; }
 nav a { display: flex; align-items: center; min-height: 56px; padding: 0 24px; color: var(--soft); text-decoration: none; }

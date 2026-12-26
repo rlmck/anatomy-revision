@@ -87,7 +87,7 @@ test("going back finds the same place in a list", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.getElementById("app")!.scrollTop)).toBeGreaterThan(300);
 });
 
-test("the tabs are the page's colour, and so is the strip Android draws under them on plain pages", async ({ page, baseURL }) => {
+test("the tabs are the page's colour, and fade into the strip Android draws under them", async ({ page, baseURL }) => {
   const width = page.viewportSize()!.width;
   await page.emulateMedia({ colorScheme: "light" });
   await open(page);
@@ -102,17 +102,16 @@ test("the tabs are the page's colour, and so is the strip Android draws under th
           const c = document.createElement("canvas").getContext("2d")!;
           const hex = (v: string) => ((c.fillStyle = v), c.fillStyle as string);
           const root = getComputedStyle(document.documentElement);
-          return { deck: document.documentElement.dataset.deck ?? "", paper: hex(root.getPropertyValue("--paper")), page: hex(root.backgroundColor), tabs: hex(getComputedStyle(document.querySelector("nav")!).backgroundColor) };
+          return { deck: document.documentElement.dataset.deck ?? "", paper: hex(root.getPropertyValue("--paper")), strip: hex(root.getPropertyValue("--strip")), page: hex(root.backgroundColor), tabs: hex(getComputedStyle(document.querySelector("nav")!).backgroundColor) };
         });
       if (route) await expect.poll(async () => (await colours()).deck, route).not.toBe("");
       // On a laptop the tabs sit in the bar along the top, with no colour of their own.
       if (width < 900) await expect.poll(async () => { const c = await colours(); return c.tabs === c.paper && c.page === c.paper; }, `${theme} ${route}`).toBe(true);
       const href = await page.evaluate(() => document.querySelector<HTMLLinkElement>('link[rel="manifest"]')!.href);
       const m = (await (await page.request.get(href)).json()) as { theme_color: string; start_url: string };
-      const strip = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--strip").trim());
+      const strip = (await colours()).strip;
       // Every screen fades into this when installed, so it has to be just what Android paints.
       expect(m.theme_color, `${theme} ${route}`).toBe(strip);
-      if (!route) expect(strip, theme).toBe((await colours()).paper);
       // The same app either way, or Chrome would take it for another one.
       expect(new URL(m.start_url, href).href).toBe(baseURL);
     }

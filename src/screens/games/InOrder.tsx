@@ -15,7 +15,8 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
   const [placed, setPlaced] = useState(0);
   // A game that's already over shows what was missed in it.
   const [missed, setMissed] = useState<number[]>(() => (step.marks ?? []).flatMap((m, i) => (m.right ? [] : [i])));
-  const [wrong, setWrong] = useState<number | null>(null);
+  /** `n` counts up, so the same wrong step shakes again. */
+  const [wrong, setWrong] = useState<{ i: number; n: number } | null>(null);
   const [aim, setAim] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const from = useGlide(box);
@@ -30,8 +31,9 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
     if (over || at >= all) return;
     if (start) from(`o${i}`, start);
     if (i !== at) {
-      setWrong(i);
-      setTimeout(() => setWrong((w) => (w === i ? null : w)), 700);
+      const now = { i, n: (wrong?.n ?? 0) + 1 };
+      setWrong(now);
+      setTimeout(() => setWrong((w) => (w === now ? null : w)), 700);
       // What should have come next is the one that was missed.
       if (!missed.includes(at)) setMissed([...missed, at]);
       return;
@@ -75,7 +77,7 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
                   type="button"
                   key={i}
                   data-glide={`o${i}`}
-                  class={`step ${wrong === i ? "bad" : ""}`}
+                  class={`step ${wrong?.i === i ? `bad n${wrong.n % 2}` : ""}`}
                   onPointerDown={(e) => drag(e, ".gap", { over: (t) => setAim(!!t), drop: (t, start) => (setAim(false), t && put(i, start)) })}
                   onClick={() => put(i)}
                 >
@@ -88,7 +90,7 @@ export function InOrder({ app, step, set, finish }: GameProps<Order>) {
         </div>
       </div>
       <p class="sr" role="status">
-        {wrong !== null ? `Not ${lower(set.steps[wrong]!.t)} yet.` : at ? `${set.steps[at - 1]!.t} is number ${at}.` : ""}
+        {wrong ? `Not ${lower(set.steps[wrong.i]!.t)} yet.` : at ? `${set.steps[at - 1]!.t} is number ${at}.` : ""}
       </p>
     </Frame>
   );

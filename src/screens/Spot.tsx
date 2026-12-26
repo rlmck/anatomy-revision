@@ -213,7 +213,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   useEffect(() => {
     const watch = new ResizeObserver(() => {
       const [l, h] = [live.current, host.current];
-      if (l && h) l.v.resize(h.clientWidth, h.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
+      if (l && h && l.v.resize(h.clientWidth, h.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 })) l.v.drawNow();
     });
     watch.observe(host.current!);
     return () => {

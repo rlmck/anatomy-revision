@@ -78,6 +78,9 @@ Keep this list true.
 - The start and end of a movement can look right while the middle goes through a bone, or the thumb behind the hand. Look at five moments from at least two sides before calling one done.
 - The grips follow angles measured in climbers (PMC11048272), who had only the middle and ring fingers measured. `hold` keeps the fingertips on the drawn hold, and `tests/atlas.test.ts` checks they stay there.
 - The label and `note` of a movement stay on screen when a chapter is covered, so they mustn't name anything the chapter asks for.
+- `src/atlas/beats.ts` says when everything in a movement happens: how long each part takes (a joint with further to go takes longer), the pauses and the way back. `through` poses are stopped at, unless `overlap` runs them together, as in the fist. A last pose that comes from the first, as in the tendon glides, goes round and isn't played backwards. `poseAt` mustn't ease as well, or it lurches from pose to pose.
+- A movement starts from the pose of its still picture, so nothing jumps when the 3D takes over. Anything that resizes the canvas wipes it, so draw straight after (`drawNow`).
+- Only one movement on a page runs at a time (`src/live.ts`). It keeps going until it's mostly out of view, then one that's waiting takes over, and the first keeps a picture of where it had got to and carries on from there later.
 - When a joint moves, only bones and the working muscles are shown. A ligament belongs to two bones, so one end would be left behind.
 - `reference/atlas/README.md` has the model, its working files, 100 labelled Gray's plates and a script that draws pointers with their names.
 - `reference/fact-check/README.md` has the StatPearls text, the briefs for checkers and the tools. After changing a live card, edit its `.final` batch file too, or the next rebuild will undo it.

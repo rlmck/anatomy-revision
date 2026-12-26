@@ -1,6 +1,7 @@
 import { Vector3 } from "three";
 import hand from "./hand.json";
-import { mixPose, type Pose, rigOfFinger, rigs } from "./moves";
+import { glide } from "./beats";
+import { type Joint, mixPose, type Pose, rigOfFinger, rigs } from "./moves";
 
 /** A movement shown inside a guide: a still picture until it's asked for, then the 3D skeleton doing it. */
 export interface Motion {
@@ -19,8 +20,10 @@ export interface Motion {
   whole?: readonly string[];
   /** Both sides move, so a still foot doesn't show behind a moving one. */
   both?: boolean;
-  /** Poses on the way from one end to the other, evenly spaced. */
+  /** Poses on the way from one end to the other, evenly spaced. It stops for a moment at each. */
   through?: readonly Pose[];
+  /** Runs the poses together instead, each starting before the last is done. This is how much of it they share, from 0 to 1. */
+  overlap?: number;
   /** Only the bones of the forearm and hand, for looking at them from the side. */
   alone?: boolean;
   /** Fingers pointing up, the way you see your own hand. */
@@ -101,7 +104,7 @@ export const MOTIONS: Record<string, Motion> = {
   "wrist-tilt": { view: V([-0.262, 0.805, 0.02], 0.142), from: { ...TOGETHER, wristZ: 30 }, to: { ...TOGETHER, wristZ: -20 }, ends: ["Ulnar deviation", "Radial deviation"], alone: true, over: true, cards: ["found:ulnar-deviation", "found:radial-deviation"] },
   "wrist-bend": { view: wristSide, from: { wrist: 67 }, to: { wrist: -63 }, ends: ["Extension", "Flexion"], alone: true, over: true },
   "wrist-hang": { view: wristSide, from: {}, to: { wrist: -73 }, ends: ["Straight", "Bent forwards"], alone: true, over: true },
-  fist: { view: side, from: FLAT, through: [FINGERS_IN], to: FIST, ends: ["Straight", "Fist"], alone: true, over: true, tendons: [2, 3, 4, 5], hand: RINGS },
+  fist: { view: side, from: FLAT, through: [FINGERS_IN], overlap: 0.5, to: FIST, ends: ["Straight", "Fist"], alone: true, over: true, tendons: [2, 3, 4, 5], hand: RINGS },
   "thumb-bend": { view: V([-0.272, 0.783, 0.04], 0.112, -22), from: { ...FLAT, ...thumb(-8, 0, 0, 0, -4) }, to: { ...FLAT, ...thumb(24, 0, 34, 55, 70) }, ends: ["Straight", "Bent"], alone: true, over: true },
   "thumb-tip": { view: V([-0.29, 0.79, 0.045], 0.08, -40), from: { ...FLAT, ...thumb(0, 0, 0, 8, 0) }, to: { ...FLAT, ...thumb(0, 0, 0, 8, 75) }, ends: ["Straight", "Bent"], alone: true, over: true },
   "thumb-lift": { view: V([-0.27, 0.78, 0.045], 0.11, -80), from: { ...FLAT, ...thumb(12, -8, 0, 12, 4) }, to: { ...FLAT, ...thumb(12, 34, 8, 12, 4) }, ends: ["Beside the palm", "Lifted off it"], alone: true, over: true },
@@ -113,7 +116,7 @@ export const MOTIONS: Record<string, Motion> = {
   bowstring: { view: side, from: FLAT, to: { ...FLAT, ...fingers([28, 78, 25, 7], [30, 78, 28], [32, 78, 28, -3], [32, 74, 28, -9]) }, ends: ["Straight", "Bent"], alone: true, over: true, tendons: [2], without: ["a2", "a3", "a4"], note: "Shown with three of the five ring pulleys missing.", hand: ["hand:a1-2", "hand:a5-2"] },
   "tip-drop": { view: V([-0.285, 0.745, 0.05], 0.066, -98), from: FLAT, to: { ...FLAT, ...fingers([0, 0, 45, 9], [0, 0, 0], [0, 0, 0, -4], [0, 0, 0, -8]) }, ends: ["Straight", "Tip drops"], alone: true, over: true },
   "middle-joint-drop": { view: V([-0.285, 0.75, 0.05], 0.066, -98), from: FLAT, to: { ...FLAT, ...fingers([-5, 55, -20, 9], [0, 0, 0], [0, 0, 0, -4], [0, 0, 0, -8]) }, ends: ["Straight", "Middle joint drops"], alone: true, over: true },
-  "thumb-tuck": { view: V([-0.265, 0.8, 0.03], 0.13, -28), from: FLAT, through: [THUMB_IN, ROUND], to: { ...ROUND, wristZ: 30 }, ends: ["Open hand", "Tilted to the little finger"], alone: true, over: true },
+  "thumb-tuck": { view: V([-0.265, 0.8, 0.03], 0.13, -28), from: FLAT, through: [THUMB_IN, ROUND], overlap: 0.35, to: { ...ROUND, wristZ: 30 }, ends: ["Open hand", "Tilted to the little finger"], alone: true, over: true },
   "lateral-flexion": { view: V([-0.04, 1.27, 0], 0.5), from: {}, to: { spineZ: 26 }, ends: ["Upright", "Lateral flexion"], cards: [null, "found:lateral-flexion"] },
   opposition: { view: palm, from: { ...FLAT, ...thumb(-8, 0, 0, 8, 4) }, to: OPPOSED, ends: ["Thumb out", "Opposition"], alone: true, over: true, cards: [null, "found:opposition"] },
   circumduction: { view: V([-0.3, 1.14, 0.12], 0.55, -10, 8), from: { shoulderZ: -38, shoulderX: -14 }, to: { shoulderZ: 28, shoulderX: 30 }, ends: ["Start of the circle", "Back round"], loop: true, cards: [null, "found:circumduction"] },
@@ -128,7 +131,6 @@ export const MOTIONS: Record<string, Motion> = {
   "stand-tall": { view: V([0, 1.2, 0.08], 0.5, -84), from: { spineX: 52, shoulderX: -50 }, to: { spineX: 0, shoulderX: 0 }, both: true, ends: ["Bent forwards", "Upright"], whole: ["s:iliocostalis", "s:longissimus", "s:spinalis"] },
 };
 
-const ease = (x: number) => x * x * (3 - 2 * x);
 const TURN = Math.PI * 2;
 /** Where the middle fingertip presses, on the bone at rest and on the hold. The rest of the arm is carried to suit. */
 const TIP = new Vector3(-0.2862, 0.7079, 0.0924);
@@ -144,6 +146,17 @@ export function poseAt(m: Motion, k: number): Pose {
 function between(m: Motion, k: number): Pose {
   if (m.loop) return { shoulderZ: m.from.shoulderZ! + m.to.shoulderZ! * Math.cos(k * TURN), shoulderX: m.from.shoulderX! - m.to.shoulderX! * Math.sin(k * TURN) };
   const stops = [m.from, ...(m.through ?? []), m.to];
-  const n = Math.min(stops.length - 2, Math.floor(k * (stops.length - 1)));
-  return mixPose(stops[n]!, stops[n + 1]!, stops.length > 2 ? ease(k * (stops.length - 1) - n) : k);
+  const last = stops.length - 1;
+  if (m.overlap !== undefined && k > 0 && k < 1) {
+    const each = 1 / (1 + (last - 1) * (1 - m.overlap));
+    const out: Pose = {};
+    for (let i = 0; i < last; i++) {
+      const [a, b] = [stops[i]!, stops[i + 1]!];
+      const done = glide((k - i * (1 - m.overlap) * each) / each);
+      for (const j of new Set([...Object.keys(a), ...Object.keys(b)]) as Set<Joint>) out[j] = (out[j] ?? (m.from[j] ?? 0)) + ((b[j] ?? 0) - (a[j] ?? 0)) * done;
+    }
+    return out;
+  }
+  const n = Math.min(last - 1, Math.floor(k * last));
+  return mixPose(stops[n]!, stops[n + 1]!, k * last - n);
 }

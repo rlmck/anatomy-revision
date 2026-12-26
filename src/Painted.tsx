@@ -151,8 +151,9 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
       const finish = () => {
         shown.current = want;
         paint(1);
-        c.dataset.painted = "";
       };
+      // Shown from its first moment, or the colour would spread unseen.
+      c.dataset.painted = "";
       if (!changing || reduced()) return finish();
       paint(0);
       const begin = performance.now() + (shown.current ? 0 : delay);

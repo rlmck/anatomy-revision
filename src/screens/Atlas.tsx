@@ -212,7 +212,8 @@ export function Atlas({ app }: { app: App }) {
     const wide = innerWidth >= 900;
     const p = panel.current?.getBoundingClientRect();
     const s = stage.current!.getBoundingClientRect();
-    viewer.resize(box.w, box.h, wide ? { top: 24, bottom: 24, left: 24, right: p ? s.right - p.left + 12 : 24 } : { top: 60, bottom: p ? Math.max(12, s.bottom - p.top + 8) : 12, left: 8, right: 8 });
+    const wiped = viewer.resize(box.w, box.h, wide ? { top: 24, bottom: 24, left: 24, right: p ? s.right - p.left + 12 : 24 } : { top: 60, bottom: p ? Math.max(12, s.bottom - p.top + 8) : 12, left: 8, right: 8 });
+    if (wiped) viewer.drawNow();
   }, [viewer, box, placeId, picked]);
 
   // What to load. The first thing opened is the body, and everything else follows once that's on screen.
@@ -275,7 +276,7 @@ export function Atlas({ app }: { app: App }) {
 
   useEffect(() => {
     if (!viewer || state !== "ready") return;
-    viewer.play(parts.map((p) => p.id), mode === "move" ? move : null);
+    viewer.play(parts.map((p) => p.id), mode === "move" ? move : null, true);
   }, [viewer, state, mode, move, picked]);
 
   // Each line starts where its word ends, which is only known once the word is on the page.
@@ -405,8 +406,12 @@ export function Atlas({ app }: { app: App }) {
           const el = tagsRef.current?.querySelector<HTMLElement>(`[data-pin="${q.id}"]`);
           if (el) el.style.transform = `translate(${x}px, ${y}px)`;
         }
+        // They may have been hidden for a camera that was still on its way here.
+        tagsRef.current?.classList.remove("moving");
       } else tagsRef.current?.classList.add("moving");
     };
+    // The words from before the movement would flash up in the wrong places when it's over.
+    if (mode === "move") setTags((t) => (t.length ? [] : t));
     viewer.onRest = () => void settle();
     viewer.onMove = follow;
     viewer.wake();

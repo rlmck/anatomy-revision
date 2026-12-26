@@ -9,6 +9,9 @@ export interface DragEnds {
   drop(target: HTMLElement | null, from: DOMRect, moved: [x: number, y: number]): void;
 }
 
+/** How far a thing leans as it's dragged sideways. */
+export const tilt = (dx: number) => `rotate(${Math.max(-7, Math.min(7, dx / 26))}deg)`;
+
 /**
  * Lets something be dragged as well as tapped. A small movement is still a tap, so the click that follows does the work,
  * for keyboards and screen readers too. `still` keeps the thing itself where it is, for pulling a line out of it.
@@ -26,7 +29,7 @@ export function drag(e: PointerEvent, targets: string, { over, drop }: DragEnds,
     // Not a class, because drawing the screen again could write over it.
     if (!on) el.dataset.held = "";
     on = true;
-    if (!still) el.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.max(-7, Math.min(7, dx / 26))}deg)`;
+    if (!still) el.style.transform = `translate(${dx}px, ${dy}px) ${tilt(dx)}`;
     over?.(find(m.clientX, m.clientY), m.clientX, m.clientY);
   };
   const stop = (m: PointerEvent) => {
@@ -47,7 +50,7 @@ export function drag(e: PointerEvent, targets: string, { over, drop }: DragEnds,
     const target = given ? null : find(m.clientX, m.clientY);
     drop(target, from, given ? [0, 0] : [m.clientX - sx, m.clientY - sy]);
     // Let go over nothing, so it goes home.
-    if (!target && !still && !reduced()) el.animate([{ transform: `translate(${m.clientX - sx}px, ${m.clientY - sy}px)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
+    if (!target && !still && !reduced()) el.animate([{ transform: `translate(${m.clientX - sx}px, ${m.clientY - sy}px) ${tilt(m.clientX - sx)}` }, { transform: "translate(0, 0) rotate(0)" }], { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
   };
   addEventListener("pointermove", move);
   addEventListener("pointerup", stop);

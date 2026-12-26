@@ -343,6 +343,18 @@ for (const j of joints) {
     }
   }
 }
+// Answers are uncovered one at a time, and the rest of the chapter stays up.
+const names = (s, n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(s ?? "");
+for (const j of joints)
+  for (const c of j.chapters) {
+    const shown = c.blocks.flatMap((b) => (b.rows ? [b.h, ...b.rows.map((r) => r.h)] : [b.h, b.prompt, b.view, b.alt, ...(b.hide === "text" ? b.items.map((x) => x.n) : [])]));
+    for (const b of c.blocks)
+      if (b.hide === "all")
+        for (const [i, x] of b.items.entries()) {
+          for (const s of shown) if (names(s, x.n)) fail("something still on show names a covered answer", `${j.id}, ${c.tab}: "${x.n}" in "${s}"`);
+          for (const y of b.items.slice(0, i)) if (names(y.t, x.n)) fail("an answer names one that's still covered below it", `${j.id}, ${c.tab}: "${x.n}" in "${y.n}"`);
+        }
+  }
 for (const k of Object.keys(jointRefs)) if (!jointCited.has(k)) fail("joint source is never used", k);
 
 /* ---------- what a sore hand might be ---------- */

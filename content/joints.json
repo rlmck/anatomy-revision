@@ -322,17 +322,17 @@
        "hide": "all",
        "items": [
         {
+         "n": "Medial epicondyle",
+         "t": "The larger of the two side bumps on the femur. The MCL starts here.",
+         "src": ["grayFemur", "mcl"],
+         "pin": [0.695, 0.35]
+        },
+        {
          "n": "Adductor tubercle",
          "t": "A small point at the top of the medial epicondyle. Part of adductor magnus ends here.",
          "src": ["femur", "grayFemur"],
          "pin": [0.685, 0.25],
          "card": "msk:adductor-magnus"
-        },
-        {
-         "n": "Medial epicondyle",
-         "t": "The larger of the two side bumps on the femur. The MCL starts here.",
-         "src": ["grayFemur", "mcl"],
-         "pin": [0.695, 0.35]
         },
         {
          "n": "Lateral epicondyle",
@@ -425,6 +425,34 @@
      "h": "The surfaces that meet",
      "blocks": [
       {
+       "h": "End of the femur",
+       "pic": "joint-knee-femur",
+       "view": "Right femur, from the front and below",
+       "alt": "The lower end of a right femur seen from the front and below, with three numbers",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Lateral condyle",
+         "t": "Rounded from side to side and from front to back.",
+         "src": ["grayFemur"],
+         "pin": [0.365, 0.75]
+        },
+        {
+         "n": "Medial condyle",
+         "t": "Rounded in both directions too. It reaches lower when the femur is held upright, but the femur slants, so the two end up nearly level.",
+         "src": ["grayFemur"],
+         "pin": [0.705, 0.785]
+        },
+        {
+         "n": "Patellar groove",
+         "t": "The patella slides in it. The outer side is broader, stands further forward and reaches higher.",
+         "src": ["grayFemur", "patella"],
+         "pin": [0.495, 0.5],
+         "card": "msk:patellofemoral-joint"
+        }
+       ]
+      },
+      {
        "h": "Top of the tibia",
        "pic": "joint-knee-tibia",
        "view": "Right tibia, from the front and above",
@@ -479,34 +507,6 @@
          "h": "Covered by its meniscus",
          "c": ["About 60%", "About 80%"],
          "src": ["menisci"]
-        }
-       ]
-      },
-      {
-       "h": "End of the femur",
-       "pic": "joint-knee-femur",
-       "view": "Right femur, from the front and below",
-       "alt": "The lower end of a right femur seen from the front and below, with three numbers",
-       "hide": "all",
-       "items": [
-        {
-         "n": "Lateral condyle",
-         "t": "Rounded from side to side and from front to back.",
-         "src": ["grayFemur"],
-         "pin": [0.365, 0.75]
-        },
-        {
-         "n": "Medial condyle",
-         "t": "Rounded in both directions too. It reaches lower when the femur is held upright, but the femur slants, so the two end up nearly level.",
-         "src": ["grayFemur"],
-         "pin": [0.705, 0.785]
-        },
-        {
-         "n": "Patellar groove",
-         "t": "The patella slides in it. The outer side is broader, stands further forward and reaches higher.",
-         "src": ["grayFemur", "patella"],
-         "pin": [0.495, 0.5],
-         "card": "msk:patellofemoral-joint"
         }
        ]
       },
@@ -622,7 +622,7 @@
        "items": [
         {
          "n": "Semimembranosus",
-         "t": "Ends on the back of the medial condyle of the tibia, and gives off the oblique popliteal ligament.",
+         "t": "Ends on the back of the medial condyle of the tibia, and gives off a band that strengthens the back of the capsule.",
          "src": ["hams", "opl"],
          "pin": [0.27, 0.2],
          "card": "msk:semimembranosus"
@@ -672,7 +672,8 @@
          "t": "Runs up from the head of the fibula, over the popliteus tendon.",
          "src": ["knee"]
         }
-       ]
+       ],
+       "prompt": "Name the muscle, and two ligaments that aren't marked"
       }
      ]
     },
@@ -686,20 +687,6 @@
        "alt": "The top of a right tibia with the structures inside the knee, with five numbers",
        "hide": "all",
        "items": [
-        {
-         "n": "Medial meniscus",
-         "t": "Shaped like a C. Its front end attaches in front of the ACL. Its back end attaches just in front of the PCL.",
-         "src": ["menisci", "grayKnee"],
-         "pin": [0.755, 0.31],
-         "card": "msk:medial-meniscus"
-        },
-        {
-         "n": "Lateral meniscus",
-         "t": "Nearly a full circle. Its front end attaches just in front of the intercondylar eminence, and its back end just behind it.",
-         "src": ["latMen", "menisci"],
-         "pin": [0.315, 0.375],
-         "card": "msk:lateral-meniscus"
-        },
         {
          "n": "ACL",
          "t": "Comes up from the front of the tibia.",
@@ -715,6 +702,20 @@
          "card": "msk:pcl"
         },
         {
+         "n": "Medial meniscus",
+         "t": "Shaped like a C. Its front end attaches in front of the ACL. Its back end attaches just in front of the PCL.",
+         "src": ["menisci", "grayKnee"],
+         "pin": [0.755, 0.31],
+         "card": "msk:medial-meniscus"
+        },
+        {
+         "n": "Lateral meniscus",
+         "t": "Nearly a full circle. Its front end attaches just in front of the intercondylar eminence, and its back end just behind it.",
+         "src": ["latMen", "menisci"],
+         "pin": [0.315, 0.375],
+         "card": "msk:lateral-meniscus"
+        },
+        {
          "n": "Transverse ligament",
          "t": "Joins the front ends of the menisci. Some people don't have one.",
          "src": ["menisci", "grayKnee"],
@@ -723,7 +724,7 @@
        ]
       },
       {
-       "h": "What the menisci do",
+       "h": "What the two pads do",
        "prompt": "Name five jobs",
        "hide": "all",
        "items": [
@@ -757,7 +758,7 @@
        ]
       },
       {
-       "h": "The menisci compared",
+       "h": "The two pads compared",
        "cols": ["Medial", "Lateral"],
        "rows": [
         {
@@ -787,8 +788,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Cruciates and the synovial membrane",
-         "t": "Both cruciates are inside the capsule, but outside the synovial membrane.",
+         "n": "Inside the capsule, but outside the synovial membrane",
+         "t": "Both cruciates.",
          "src": ["acl", "pcl"]
         },
         {
@@ -864,14 +865,14 @@
         },
         {
          "n": "Semitendinosus",
-         "t": "An inner hamstring, lying on top of semimembranosus. Tibial part of the sciatic nerve.",
+         "t": "The inner hamstring nearer the surface. Tibial part of the sciatic nerve.",
          "src": ["hams", "popRegion"],
          "pin": [0.41, 0.3],
          "card": "msk:semitendinosus"
         },
         {
          "n": "Semimembranosus",
-         "t": "The deeper inner hamstring. Tibial part of the sciatic nerve.",
+         "t": "The deeper inner hamstring, under semitendinosus. Tibial part of the sciatic nerve.",
          "src": ["hams", "popRegion"],
          "pin": [0.45, 0.54],
          "card": "msk:semimembranosus"
@@ -1177,7 +1178,7 @@
         },
         {
          "n": "Greater trochanter",
-         "t": "The big bump at the top and outer side. The gluteus medius and minimus and piriformis all end on it.",
+         "t": "The big bump at the top and outer side. Gluteus medius, gluteus minimus and piriformis all end on it.",
          "src": ["grayFemur", "gmed"],
          "pin": [0.31, 0.665],
          "card": "msk:greater-trochanter"
@@ -1619,7 +1620,7 @@
        "pic": "joint-hip-inside",
        "view": "Into the socket, with the femur taken away",
        "alt": "The right socket from the side with the femur removed, and numbers on three of the parts inside it.",
-       "prompt": "Name the three, then a soft filling and a lining that aren't numbered",
+       "prompt": "Name the three in the picture, then a soft filling and a lining that aren't marked on it",
        "hide": "all",
        "items": [
         {
@@ -1648,7 +1649,7 @@
         },
         {
          "n": "Synovial membrane",
-         "t": "Lines the capsule, and covers everything inside the joint except the cartilage. It wraps the band to the head as well, so the joint's fluid never touches it.",
+         "t": "Lines the capsule, and covers everything inside the joint except the smooth cartilage on the bones. It wraps the band to the head as well, so the joint's fluid never touches it.",
          "src": ["grayHip"]
         }
        ]
@@ -2090,7 +2091,7 @@
        "pic": "joint-hip-nerves-back",
        "view": "The nerves behind",
        "alt": "The right hip and pelvis from behind with three yellow nerves, each numbered.",
-       "prompt": "Name the three, and one that isn't shown",
+       "prompt": "Name the three in the picture, and one that isn't marked on it",
        "hide": "all",
        "items": [
         {
@@ -2161,7 +2162,7 @@
        "label": "The leg from the side"
       },
       {
-       "h": "In the coronal plane",
+       "h": "In the frontal (coronal) plane",
        "hide": "text",
        "items": [
         {
@@ -2218,12 +2219,12 @@
        "rows": [
         {
          "h": "Flexion",
-         "c": ["Transverse, side to side", "120° to 135°"],
+         "c": ["Frontal (or transverse), side to side", "120° to 135°"],
          "src": ["hip", "hipJoint", "cdcRom"]
         },
         {
          "h": "Extension",
-         "c": ["Transverse", "10° to 20°"],
+         "c": ["Frontal", "10° to 20°"],
          "src": ["hip", "hipJoint", "cdcRom"]
         },
         {
@@ -2238,12 +2239,12 @@
         },
         {
          "h": "Medial rotation",
-         "c": ["Longitudinal, down the leg", "15° to 30°"],
+         "c": ["Vertical (or longitudinal), down the leg", "15° to 30°"],
          "src": ["hip", "hipJoint", "hipRom"]
         },
         {
          "h": "Lateral rotation",
-         "c": ["Longitudinal", "35° to 45°"],
+         "c": ["Vertical", "35° to 45°"],
          "src": ["hip", "hipJoint", "hipRom"]
         }
        ]
@@ -2471,7 +2472,7 @@
         },
         {
          "n": "If it may be from the back",
-         "t": "Some hip and buttock pain is. Call 999 or go to A&E if both legs are getting weak or numb, if you're numb round your genitals or bottom, if it's newly hard to pee, or if you can't control your bladder or bowels. Don't drive yourself.",
+         "t": "Some hip and buttock pain is. Call 999 or go to A&E if the pain runs down both legs, if both legs are very weak or numb or getting that way, if you're numb round your genitals or bottom, if it's newly hard to pee, or if you can't control your bladder or bowels. Don't drive yourself.",
          "src": ["nhsSciatica"]
         },
         {
@@ -2481,8 +2482,8 @@
         },
         {
          "n": "After a fall in later life",
-         "t": "If the hip or groin is newly painful, get it checked the same day, even if walking is still possible.",
-         "src": ["msdHip", "hipFr"]
+         "t": "If the hip or groin is newly painful, get it checked the same day, even if walking is still possible. Call 111 if you're not sure where to go. If the pain is severe, call 999 or go to A&E.",
+         "src": ["nhsBrokenHip", "msdHip", "hipFr"]
         },
         {
          "n": "Groin pain from running",
@@ -2508,7 +2509,7 @@
      "extra": true,
      "h": "Strengthening",
      "intro": {
-      "t": "Most of these come from hospital leaflets. Don't start them if you can't walk normally, or if a bad injury hasn't been checked. A little ache is fine if it soon settles. If one makes things worse, stop, and see a GP if it stays worse. After a break or an operation, follow your own physiotherapist's plan.",
+      "t": "Most of these come from hospital leaflets. Get checked before you start if you've newly begun to limp or have had a bad injury. A little ache is fine if it soon settles. If one makes things worse, stop, and see a GP if it stays worse. After a break or an operation, follow your own physiotherapist's plan.",
       "src": ["cuhHip", "cuhGlut", "berksGroin"]
      },
      "blocks": [
@@ -2599,7 +2600,7 @@
         },
         {
          "n": "Osteoarthritis",
-         "t": "Across trials, exercise eased pain and made daily life easier by about 7 to 9 points out of 100, against no exercise. That's a small gain, and some people may not notice it.",
+         "t": "Across trials, exercise eased pain and made daily life easier by about 7 to 9 points out of 100, against no exercise. That's a small gain, and some people may not notice it. In two small trials against a dummy treatment, it helped daily life but made little difference to pain.",
          "src": ["oaHip"]
         },
         {
@@ -2727,7 +2728,7 @@
         },
         {
          "n": "Acromion",
-         "t": "The point of the shoulder, at the outer end of the spine of the scapula. Deltoid and trapezius attach here.",
+         "t": "The point of the shoulder, at the outer end of the ridge across the back of the scapula. Deltoid and trapezius attach here.",
          "src": ["grayArmSurface", "grayScapula"],
          "pin": [0.265, 0.115],
          "card": "msk:acromion"
@@ -2916,8 +2917,8 @@
       {
        "h": "Where the arm meets the trunk",
        "pic": "joint-shoulder-sc-ends",
-       "view": "Inner end of the right clavicle, from the front",
-       "alt": "The inner end of a right clavicle beside the breastbone, with four numbers",
+       "view": "Right side, beside the breastbone, from the front",
+       "alt": "Where the right arm meets the trunk, beside the breastbone, from the front, with four numbers",
        "hide": "all",
        "items": [
         {
@@ -2990,28 +2991,6 @@
      },
      "blocks": [
       {
-       "h": "Where it attaches",
-       "hide": "text",
-       "items": [
-        {
-         "n": "On the scapula",
-         "t": "The rim of the glenoid fossa, beyond the labrum.",
-         "src": ["grayShoulder", "ghj"],
-         "card": "msk:joint-capsule"
-        },
-        {
-         "n": "On the humerus",
-         "t": "The anatomical neck. It sits closest to the cartilage at the top.",
-         "src": ["ghj", "grayShoulder"]
-        },
-        {
-         "n": "Gaps",
-         "t": "One lets the long head of biceps out. Another joins the joint to the bursa under subscapularis. Some people have a third at the back.",
-         "src": ["grayShoulder"]
-        }
-       ]
-      },
-      {
        "h": "Muscles that strengthen the front and top",
        "pic": "joint-shoulder-cuff-front",
        "view": "Right shoulder, from the front",
@@ -3074,6 +3053,28 @@
          "t": "The belly lies above the spine of the scapula. Its tendon is the one that tears most often.",
          "src": ["supra"],
          "pin": [0.33, 0.2]
+        }
+       ]
+      },
+      {
+       "h": "Where it attaches",
+       "hide": "text",
+       "items": [
+        {
+         "n": "On the scapula",
+         "t": "The rim of the glenoid fossa, beyond the labrum.",
+         "src": ["grayShoulder", "ghj"],
+         "card": "msk:joint-capsule"
+        },
+        {
+         "n": "On the humerus",
+         "t": "The anatomical neck. It sits closest to the cartilage at the top.",
+         "src": ["ghj", "grayShoulder"]
+        },
+        {
+         "n": "Gaps",
+         "t": "One lets the long head of biceps out. Another joins the joint to the bursa under subscapularis. Some people have a third at the back.",
+         "src": ["grayShoulder"]
         }
        ]
       },
@@ -3606,8 +3607,8 @@
          "card": "found:lateral-rotation"
         },
         {
-         "n": "The arm turns out as it lifts",
-         "t": "It turns outwards by about 10° to 50° on the way up, depending on the direction. This is thought to keep the greater tubercle clear of the acromion.",
+         "n": "On the way up",
+         "t": "The arm also turns outwards, by about 10° to 50°, depending on the direction. This is thought to keep the greater tubercle clear of the acromion.",
          "src": ["pins", "turnClear"]
         },
         {
@@ -3633,7 +3634,7 @@
         },
         {
          "h": "Abduction",
-         "c": ["Coronal", "150°"],
+         "c": ["Frontal (coronal)", "150°"],
          "src": ["ghj"]
         },
         {
@@ -3774,7 +3775,8 @@
          "t": "Across the back of the joint. It's the main stop against sliding forwards and back.",
          "src": ["scj"]
         }
-       ]
+       ],
+       "prompt": "Name the three, and one behind that isn't marked"
       },
       {
        "h": "Why the back of that joint matters",
@@ -3805,11 +3807,11 @@
         },
         {
          "n": "Which ones",
-         "t": "Tears at the top of the labrum (SLAP tears) and impingement were almost level, then dislocations. The clinic is known for treating shoulders, and people with sudden injuries often go elsewhere, so other places may see a different mix.",
+         "t": "SLAP tears and impingement were almost level, then dislocations. The clinic is known for treating shoulders, and people with sudden injuries often go elsewhere, so other places may see a different mix.",
          "src": ["clinic"]
         },
         {
-         "n": "Scans can mislead",
+         "n": "Scans of climbers with no pain",
          "t": "50 elite climbers with no pain had both shoulders scanned. 80% of the shoulders showed changes in the cuff tendons and 69% in the labrum, yet all had full strength. So something on a scan isn't always the cause of pain.",
          "src": ["climbScan"]
         },
@@ -3908,7 +3910,7 @@
        "hide": "text",
        "items": [
         {
-         "n": "Stronger turning in than out",
+         "n": "Strength in turning the arm",
          "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if the gap does harm.",
          "src": ["climbStrength"]
         },
@@ -4165,7 +4167,7 @@
         },
         {
          "n": "Triquetrum",
-         "t": "A small pyramid on the little finger side, behind the pisiform.",
+         "t": "A small pyramid on the little finger side.",
          "src": ["carpals"],
          "pin": [0.382, 0.617],
          "card": "msk:triquetrum"
@@ -4402,14 +4404,14 @@
        "items": [
         {
          "n": "Articular disc",
-         "t": "Fibrocartilage, hollow on both faces and thinnest in the middle. It runs from the edge of the radius to the ulnar styloid.",
+         "t": "Fibrocartilage, hollow on both faces and thinnest in the middle. It runs from the ulnar styloid across to the bone on the thumb side.",
          "src": ["tfccAnat"],
          "pin": [0.53, 0.56],
          "card": "msk:fibrocartilage"
         },
         {
          "n": "Palmar radioulnar ligament",
-         "t": "Thickens the front edge of the disc. A dorsal one does the same behind.",
+         "t": "Thickens the front edge of the disc. A partner does the same behind.",
          "src": ["tfccAnat"],
          "pin": [0.45, 0.795]
         },
@@ -4425,49 +4427,6 @@
          "src": ["tfccAnat"],
          "pin": [0.78, 0.64],
          "card": "msk:radius"
-        }
-       ]
-      },
-      {
-       "h": "What the complex does",
-       "hide": "all",
-       "items": [
-        {
-         "n": "Steadies the distal radioulnar joint",
-         "t": "It's the main thing holding the radius and ulna together at the wrist.",
-         "src": ["druj", "tfccAnat"]
-        },
-        {
-         "n": "Cushions",
-         "t": "It takes about a fifth of the load through the wrist.",
-         "src": ["tfccAnat"]
-        },
-        {
-         "n": "Steadies the little finger side",
-         "t": "It ties the ulna to the lunate and triquetrum.",
-         "src": ["tfccAnat"]
-        }
-       ],
-       "prompt": "Name three jobs"
-      },
-      {
-       "h": "Worth knowing",
-       "hide": "text",
-       "items": [
-        {
-         "n": "What else belongs to it",
-         "t": "The two radioulnar ligaments, the ligaments from the ulna to the lunate and triquetrum, the ulnar collateral ligament, a pad called the meniscus homologue, and the sheath of extensor carpi ulnaris.",
-         "src": ["druj", "tfccAnat"]
-        },
-        {
-         "n": "Blood supply",
-         "t": "Only the edge has one. A tear in the middle is unlikely to heal by itself.",
-         "src": ["tfccAnat", "tfccInj"]
-        },
-        {
-         "n": "Holes with age",
-         "t": "Small holes in the middle can appear from your twenties and may be normal.",
-         "src": ["tfccAnat"]
         }
        ]
       },
@@ -4511,6 +4470,49 @@
          "t": "Joins the radius and ulna across the back.",
          "src": ["druj", "tfccAnat"],
          "pin": [0.47, 0.82]
+        }
+       ]
+      },
+      {
+       "h": "What the complex does",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Steadies the distal radioulnar joint",
+         "t": "It's the main thing holding the radius and ulna together at the wrist.",
+         "src": ["druj", "tfccAnat"]
+        },
+        {
+         "n": "Cushions",
+         "t": "It takes about a fifth of the load through the wrist.",
+         "src": ["tfccAnat"]
+        },
+        {
+         "n": "Steadies the little finger side",
+         "t": "It ties the ulna to the lunate and triquetrum.",
+         "src": ["tfccAnat"]
+        }
+       ],
+       "prompt": "Name three jobs"
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "What else belongs to it",
+         "t": "The two radioulnar ligaments, the ligaments from the ulna to the lunate and triquetrum, the ulnar collateral ligament, a pad called the meniscus homologue, and the sheath of extensor carpi ulnaris.",
+         "src": ["druj", "tfccAnat"]
+        },
+        {
+         "n": "Blood supply",
+         "t": "Only the edge has one. A tear in the middle is unlikely to heal by itself.",
+         "src": ["tfccAnat", "tfccInj"]
+        },
+        {
+         "n": "Holes with age",
+         "t": "Small holes in the middle can appear from your twenties and may be normal.",
+         "src": ["tfccAnat"]
         }
        ]
       }
@@ -4748,8 +4750,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Extensor retinaculum",
-         "t": "A band across the back of the wrist. It's the roof of all six tunnels, and stops the tendons springing away from the bone.",
+         "n": "The band across the back",
+         "t": "The extensor retinaculum. It's the roof of all six tunnels, and stops the tendons springing away from the bone.",
          "src": ["extLac"],
          "card": "msk:retinaculum"
         }
@@ -4847,8 +4849,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Not at the wrist",
-         "t": "The wrist can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
+         "n": "Where it happens",
+         "t": "Not at the wrist, which can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
          "src": ["radiocarpal", "wrist"],
          "card": "found:pronation"
         },
@@ -5248,13 +5250,13 @@
         },
         {
          "n": "Proximal phalanx",
-         "t": "The first bone of a finger. It meets the head of a metacarpal.",
+         "t": "The first bone of a finger.",
          "src": ["handBones", "mcpJoint"],
          "pin": [0.405, 0.36]
         },
         {
          "n": "Head of a metacarpal",
-         "t": "What you see as the knuckle when you make a fist.",
+         "t": "Meets the proximal phalanx. It's what you see as the knuckle when you make a fist.",
          "src": ["mcpLig"],
          "pin": [0.4, 0.475],
          "card": "msk:metacarpals"
@@ -5441,23 +5443,23 @@
        "cols": ["Runs", "Tight in"],
        "rows": [
         {
-         "h": "Proper collateral ligament",
-         "c": ["Back of the metacarpal's head to the palm side of the phalanx", "Flexion. That's why you can't spread your fingers in a fist"],
+         "h": "Main cord, each side",
+         "c": ["The proper collateral ligament, from the back of the metacarpal's head to the palm side of the phalanx", "Flexion. That's why you can't spread your fingers in a fist"],
          "src": ["mcpLig"]
         },
         {
-         "h": "Accessory collateral ligament",
-         "c": ["Just in front of it, fanning into the volar plate", "Extension"],
+         "h": "Just in front of it",
+         "c": ["The accessory collateral ligament, fanning into the volar plate", "Extension"],
          "src": ["mcpLig"]
         },
         {
-         "h": "Volar plate",
-         "c": ["Neck of the metacarpal to the base of the phalanx", "Extension. It stops the knuckle bending back"],
+         "h": "In front",
+         "c": ["The volar plate, from the neck of the metacarpal to the base of the phalanx", "Extension. It stops the knuckle bending back"],
          "src": ["mcpLig"]
         },
         {
-         "h": "Back of the capsule",
-         "c": ["Across the back of the joint", "Flexion"],
+         "h": "Behind",
+         "c": ["The back of the capsule, across the back of the joint", "Flexion"],
          "src": ["mcpLig"],
          "card": "msk:joint-capsule"
         }
@@ -5473,8 +5475,8 @@
          "src": ["mcpLig", "extLac"]
         },
         {
-         "n": "The thumb's ulnar collateral ligament",
-         "t": "On the side facing the index finger. It steadies a pinch, and can tear if the thumb is forced outwards.",
+         "n": "A pinch",
+         "t": "The thumb's ulnar collateral ligament steadies it, on the side facing the index finger. It can tear if the thumb is forced outwards.",
          "src": ["uclInj"]
         },
         {
@@ -5510,7 +5512,7 @@
         },
         {
          "n": "A2",
-         "t": "Over the near part of the first phalanx. With A4, the one that matters most.",
+         "t": "Over the near part of the first phalanx. One of the two that matter most.",
          "src": ["flexLac"],
          "pin": [0.383, 0.548]
         },
@@ -5522,7 +5524,7 @@
         },
         {
          "n": "A4",
-         "t": "Over the middle of the middle phalanx.",
+         "t": "Over the middle of the middle phalanx. With A2, the one that matters most.",
          "src": ["flexLac"],
          "pin": [0.383, 0.29]
         },
@@ -5691,7 +5693,7 @@
        ]
       },
       {
-       "h": "The extensor hood",
+       "h": "The hood on the back of a finger",
        "hide": "text",
        "items": [
         {
@@ -5710,8 +5712,8 @@
          "src": ["extLac"]
         },
         {
-         "n": "Extensor indicis",
-         "t": "Hidden under extensor digitorum. It lets you point with the index finger alone.",
+         "n": "Pointing",
+         "t": "Extensor indicis lets you point with the index finger alone. It's hidden under extensor digitorum.",
          "src": ["handMuscles", "wristExt"]
         }
        ]
@@ -5869,14 +5871,14 @@
        "hide": "text",
        "items": [
         {
-         "n": "Recurrent branch of the median nerve",
-         "t": "A short branch that turns back to work the thumb's small muscles.",
+         "n": "To the thumb's small muscles",
+         "t": "The recurrent branch of the median nerve, a short branch that turns back to reach them.",
          "src": ["medianN"],
          "card": "msk:thenar-muscles"
         },
         {
-         "n": "Radial nerve",
-         "t": "Its superficial branch supplies skin on the thumb side of the back of the hand. It works none of the small muscles.",
+         "n": "To the back of the hand, thumb side",
+         "t": "The superficial branch of the radial nerve supplies the skin here. The radial nerve works none of the small muscles.",
          "src": ["skinN", "handMuscles"],
          "card": "neuro:radial-nerve"
         }
@@ -5923,12 +5925,12 @@
        ]
       },
       {
-       "h": "Why two arches",
+       "h": "Why it matters",
        "hide": "text",
        "items": [
         {
          "n": "A backup",
-         "t": "The arches usually join, so the hand can still get blood if one artery is blocked. It varies from person to person.",
+         "t": "The two arches usually join, so the hand can still get blood if one artery is blocked. It varies from person to person.",
          "src": ["handArt", "palmArch"]
         }
        ]
@@ -5966,14 +5968,14 @@
        "hide": "text",
        "items": [
         {
-         "n": "Abduction",
-         "t": "Away from the middle finger, by the dorsal interossei. The little finger has its own muscle for it, abductor digiti minimi.",
+         "n": "What spreads them",
+         "t": "The dorsal interossei, away from the middle finger. This is abduction. The little finger has its own muscle for it, abductor digiti minimi.",
          "src": ["inteross", "handMuscles"],
          "card": "found:abduction"
         },
         {
-         "n": "Adduction",
-         "t": "Back towards it, by the palmar interossei.",
+         "n": "What brings them back",
+         "t": "The palmar interossei, towards the middle finger. This is adduction.",
          "src": ["inteross"],
          "card": "found:adduction"
         }
@@ -6019,8 +6021,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Abduction",
-         "t": "Straight out in front of the palm, away from it.",
+         "n": "What it's called",
+         "t": "Abduction. The thumb goes straight out in front of the palm, away from it.",
          "src": ["grayCmc"]
         }
        ]
@@ -6078,7 +6080,7 @@
          "src": ["gripAngles"]
         },
         {
-         "n": "Why crimping loads A2",
+         "n": "Why crimping is hard on pulleys",
          "t": "The more a joint is bent, the harder the tendon pulls away from the bone. In a computer model, the force on A2 was about 36 times lower on a slope than in a crimp, and on A4 about 4 times lower.",
          "src": ["gripForce"]
         }

@@ -152,7 +152,7 @@ function Table({ b, at: key, cover }: { b: TableBlock; at: string; cover: Cover 
 
 const sizeOf = (b: ListBlock | TableBlock) => ("rows" in b ? b.rows : b.items).length;
 
-function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
+function Body({ app, c, place, onCover }: { app: App; c: Chapter; place: string; onCover: (on: boolean) => void }) {
   const [on, setOn] = useState(false);
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
   const cover: Cover = { on, shown, show: (key) => setShown((s) => new Set(s).add(key)) };
@@ -161,6 +161,7 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
   const flip = () => {
     setShown(new Set());
     setOn(!on);
+    onCover(!on);
   };
   useKeys({ c: flip });
   return (
@@ -262,6 +263,10 @@ export function JointPage({ app, id }: { app: App; id: string }) {
   // The chapter is in the address, so coming back from a card or the atlas finds the same one.
   const asked = () => Math.min(end, Math.max(0, (Number(app.args[1]) || 1) - 1));
   const [at, setAt] = useState(asked);
+  /** How tall the line under the title was when it was covered, so that nothing moves under a finger. */
+  const [gap, setGap] = useState(0);
+  const first = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => setGap(0), [at]);
   useLayoutEffect(() => setAt(asked()), [app.args]); // a new list every time the address changes
   const pick = (n: number) => {
     if (n < 0 || n > end || n === at) return;
@@ -291,7 +296,7 @@ export function JointPage({ app, id }: { app: App; id: string }) {
             <h1 ref={heading} tabIndex={-1}>
               {titleOf(j)}
             </h1>
-            {at === 0 && <p class="first">{j.what.t}</p>}
+            {at === 0 && (gap ? <div style={{ height: gap }} /> : <p ref={first} class="first">{j.what.t}</p>)}
           </div>
           <div class="art" data-grow="">
             <Plate id={j.pic} alt="" eager />
@@ -321,7 +326,7 @@ export function JointPage({ app, id }: { app: App; id: string }) {
           </button>
         </div>
         <div class="told-of" key={at}>
-          {c ? <Body app={app} c={c} place={j.place} /> : <Finish app={app} j={j} again={() => pick(0)} />}
+          {c ? <Body app={app} c={c} place={j.place} onCover={(on) => setGap(on ? (first.current?.offsetHeight ?? 0) : 0)} /> : <Finish app={app} j={j} again={() => pick(0)} />}
           {c && at === course - 1 && course <= last && (
             <p class="course-done">
               That's the end of the course's part. The rest is extra.

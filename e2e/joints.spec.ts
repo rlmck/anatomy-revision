@@ -4,7 +4,7 @@ import { open, tap, test } from "./helpers";
 
 interface Item { n: string; t: string; pin?: number[] }
 interface Block { hide?: "all" | "text" | "none"; pic?: string; items?: Item[]; rows?: { h: string; c: string[] }[] }
-interface Joint { id: string; name: string; title?: string; topic: string; chapters: { tab: string; h: string; extra?: boolean; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
+interface Joint { id: string; name: string; title?: string; topic: string; what: { t: string }; chapters: { tab: string; h: string; extra?: boolean; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
 const { list } = JSON.parse(readFileSync("content/joints.json", "utf8")) as { list: Joint[] };
 const said = (page: Page) => page.locator("main").innerText();
 const veil = (page: Page) => page.getByRole("button", { name: "Cover the answers" });
@@ -38,6 +38,8 @@ test("covering a chapter takes every answer off the page, and a tap brings one b
       await expect(page.getByText(/^Say each one to yourself/)).toBeVisible();
       // What a screen reader would be told counts as well, so this looks at all of the markup.
       const all = await page.locator("main").innerHTML();
+      // The line under the title says what type of joint it is.
+      expect.soft(all, j.name).not.toContain(j.what.t);
       const plain = await page.locator(".told-of").evaluate((e) => [e.textContent, ...[...e.querySelectorAll("[aria-label], [alt]")].map((x) => x.getAttribute("aria-label") ?? x.getAttribute("alt"))].join(" "));
       for (const b of c.blocks) {
         for (const x of b.items ?? []) {

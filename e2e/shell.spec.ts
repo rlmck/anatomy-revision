@@ -109,7 +109,10 @@ test("the tabs are the page's colour, and so is the strip Android draws under th
       if (width < 900) await expect.poll(async () => { const c = await colours(); return c.tabs === c.paper && c.page === c.paper; }, `${theme} ${route}`).toBe(true);
       const href = await page.evaluate(() => document.querySelector<HTMLLinkElement>('link[rel="manifest"]')!.href);
       const m = (await (await page.request.get(href)).json()) as { theme_color: string; start_url: string };
-      if (!route) expect(m.theme_color, theme).toBe((await colours()).paper);
+      const strip = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--strip").trim());
+      // Every screen fades into this when installed, so it has to be just what Android paints.
+      expect(m.theme_color, `${theme} ${route}`).toBe(strip);
+      if (!route) expect(strip, theme).toBe((await colours()).paper);
       // The same app either way, or Chrome would take it for another one.
       expect(new URL(m.start_url, href).href).toBe(baseURL);
     }

@@ -124,6 +124,8 @@ export const MOTIONS: Record<string, Motion> = {
   "knee-line": { view: V([-0.075, 0.46, -0.02], 0.36), from: { kneeZ: 12 }, to: { kneeZ: -12 }, ends: ["Varus", "Valgus"], cards: ["found:varus", "found:valgus"] },
   straighten: { view: V([-0.08, 0.6, 0.16], 0.36, -78), from: { hipX: -72, knee: 90 }, to: { hipX: -72, knee: 2 }, ends: ["Knee bent", "Knee straight"], pull: ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis"] },
   "bend-knee": { view: V([-0.08, 0.6, -0.08], 0.42, -90), from: {}, to: { knee: 95 }, ends: ["Knee straight", "Knee bent"], pull: ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"] },
+  "hip-swing": { view: V([-0.09, 0.72, 0.12], 0.46, -80), from: { hipX: 16, knee: 10, shoulderX: 38 }, to: { hipX: -112, knee: 100, shoulderX: 38 }, ends: ["Extension", "Flexion"], pull: ["s:iliacus", "s:psoas-major"] },
+  "hip-turn": { view: V([-0.1, 0.72, 0.2], 0.36, -12), from: { hipX: -85, knee: 85, hipY: -34 }, to: { hipX: -85, knee: 85, hipY: 30 }, ends: ["Lateral rotation", "Medial rotation"], note: "Watch the thigh, not the foot." },
   "hip-lift": { view: V([-0.13, 0.76, 0], 0.4), from: {}, to: { hipZ: -32 }, ends: ["Leg in", "Abduction"], pull: ["msk:gluteus-medius", "msk:gluteus-minimus"] },
   tiptoe: { view: V([-0.078, 0.2, 0], 0.26, -100), from: { ankle: -8 }, to: { ankle: 36 }, ends: ["Foot up", "Foot pointed"], pull: ["msk:gastrocnemius", "msk:soleus"] },
   "lift-foot": { view: V([-0.078, 0.2, 0.01], 0.26, -60), from: { ankle: 24 }, to: { ankle: -18 }, ends: ["Foot pointed", "Foot up"], pull: ["msk:tibialis-anterior"] },

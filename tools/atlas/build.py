@@ -15,7 +15,9 @@ if pack == "brain": DENSITY["nerve"] = 330e3
 if pack == "heart": DENSITY.update(artery=1.1e6, vein=1.1e6, muscle=1.2e6)
 
 # The skull is made of small bones that are looked at one by one, and the nose is all edges, so they get more than their size would.
-DETAIL = [(r"^(Nasal bone|Nasal septal|Lateral process of nasal|Major alar)", 1e9), (r"^(Sphenoid|Ethmoid|Maxilla|Zygomatic|Lacrimal|Palatine|Vomer|Inferior nasal concha)", 330e3), (r"^(Frontal|Parietal|Occipital|Temporal) bone", 170e3)]
+# The ligaments and labrum of the hip are looked at close up on its page.
+DETAIL = [(r"^(Nasal bone|Nasal septal|Lateral process of nasal|Major alar)", 1e9), (r"^(Sphenoid|Ethmoid|Maxilla|Zygomatic|Lacrimal|Palatine|Vomer|Inferior nasal concha)", 330e3), (r"^(Frontal|Parietal|Occipital|Temporal) bone", 170e3),
+          (r"^(Acetabular labrum|Transverse acetabular|Articular capsule of hip|Descending part of iliofem|Transverse part of iliofem|Ischiofemoral|Pubofemoral|Ligament of head of femur)", 1e9)]
 
 pieces = []  # structure id, side (0 midline, 1 right), role (0 body, 1 origin, 2 insertion), co, tri, tendon, normals, layer
 def take(sid, name, kind, layer, role):

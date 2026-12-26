@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test";
 import { open, tap, test } from "./helpers";
 
 interface Item { n: string; t: string; pin?: number[] }
-interface Block { hide?: "all" | "text"; pic?: string; items?: Item[]; rows?: { h: string; c: string[] }[] }
+interface Block { hide?: "all" | "text" | "none"; pic?: string; items?: Item[]; rows?: { h: string; c: string[] }[] }
 interface Joint { id: string; name: string; title?: string; topic: string; chapters: { tab: string; h: string; extra?: boolean; intro?: { t: string }; note?: { t: string }; blocks: Block[] }[] }
 const { list } = JSON.parse(readFileSync("content/joints.json", "utf8")) as { list: Joint[] };
 const said = (page: Page) => page.locator("main").innerText();
@@ -41,7 +41,9 @@ test("covering a chapter takes every answer off the page, and a tap brings one b
       const plain = await page.locator(".told-of").evaluate((e) => [e.textContent, ...[...e.querySelectorAll("[aria-label], [alt]")].map((x) => x.getAttribute("aria-label") ?? x.getAttribute("alt"))].join(" "));
       for (const b of c.blocks) {
         for (const x of b.items ?? []) {
-          expect.soft(all, c.tab).not.toContain(x.t);
+          // Advice on when to be seen stays on show.
+          if (b.hide === "none") expect.soft(plain, c.tab).toContain(x.t);
+          else expect.soft(all, c.tab).not.toContain(x.t);
           if (b.hide === "all" && b.pic) expect.soft(plain, `${c.tab}: ${x.n}`).not.toContain(x.n);
         }
         for (const r of b.rows ?? []) for (const t of r.c) expect.soft(await page.locator("td", { hasText: t }).count(), `${c.tab}: ${t}`).toBe(0);

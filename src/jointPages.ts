@@ -18,8 +18,8 @@ export interface ListBlock {
   label?: string;
   /** What to call to mind while it's covered. */
   prompt?: string;
-  /** "all" leaves only the number when it's covered, and "text" leaves the name as well. */
-  hide: "all" | "text";
+  /** "all" leaves only the number when it's covered, and "text" leaves the name as well. "none" is for advice, which always stays on show. */
+  hide: "all" | "text" | "none";
   items: JointItem[];
 }
 export interface TableBlock {

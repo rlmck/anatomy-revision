@@ -9,7 +9,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 3. **Pulse on real devices.** Sending a score from the phone's own share sheet, whether the link opens the installed app rather than the browser, and Safari were never tried. Its 181 pictures leave out ribs, fascia and tendons, which are too faint to name at speed or have two right names.
 4. **How long the first save for offline takes on the learner's phone.** The files used to be fetched one at a time, which took about 75 seconds. They're now fetched six at a time (`fill` in `vite.config.ts`). Not yet timed on a phone.
 5. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
-6. **More joints in full.** The knee, shoulder, wrist, and hand and fingers are done (`content/joints.json`). All but the knee also have two extra chapters, on injuries or climbing, and strengthening. Do the rest the same way: hip, ankle, elbow and spine. When the course's own material on the hand arrives, check these pages against it and correct them.
+6. **More joints in full.** The knee, shoulder, wrist, hand and fingers, and hip are done (`content/joints.json`). All but the knee also have two extra chapters, on injuries or climbing, and strengthening. Do the rest the same way: ankle, elbow and spine. When the course's own material on the hand arrives, check these pages against it and correct them.
 7. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
 8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
 9. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.
@@ -46,6 +46,7 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 - **The 131 newly named nerve and vessel parts** had their relationships read twice, but where each one sits was only checked by its position in the model, not against a labelled plate one by one.
 - **The 40 joints in the atlas** aren't in the model. Each point was measured halfway between the two bones and looked at, but not compared with a labelled plate one by one. Their names, types and bones were read twice.
 - **Most cards have no memory aid, on purpose.** Only widely known ones are used, each with a page that gives it. `node scripts/cards.mjs --has memory` lists them.
+- **On the hip's page,** the model's pubofemoral and ischiofemoral ligaments are narrower than the real sheets, and its capsule stops a little short of the femur. There's no inferior gluteal nerve or bursae. The page says so for the ligament and the nerve. Several of its web pages (NHS, Gray's) were read through a tool that sometimes paraphrases.
 - **The model's joint capsule and the ligament at the front of the ankle (ATFL)** look rough close up. The rotator cuff picture from behind hides subscapularis.
 
 ## Parked ideas

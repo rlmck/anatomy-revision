@@ -272,9 +272,9 @@ function forCard(id: string, mode: Mode = "place"): Scene {
 
 /* ---------- joints in full ---------- */
 /** One right leg with only the parts named, for the numbered pictures in content/joints.json. The numbers are placed by eye on the finished picture, so look at them again if a view changes. */
-const jointScene = (id: string, view: View, only: RegExp, h = 640): Scene => ({
+const jointScene = (id: string, view: View, only: RegExp, h = 640, { tint, faint }: { tint?: RegExp; faint?: RegExp } = {}): Scene => ({
   id: `joint-${id}`, w: 720, h, view, halve: true, right: true,
-  look: (s, role, pack) => (role || pack !== "body" || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1 }),
+  look: (s, role, pack) => (role || (pack !== "body" && !tint?.test(s.id)) || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1, tint: pack === "body" && tint?.test(s.id), faint: faint?.test(s.id) ? 0.35 : 0 }),
 });
 /** The same for the wrist and hand, with fingers up, and with parts from the hand's own file. */
 const handScene = (id: string, view: View, only: RegExp, h = 640, { tint, ...extra }: Partial<Scene> & { tint?: RegExp } = {}): Scene => ({
@@ -345,6 +345,26 @@ const joints = (): Scene[] => [
   jointScene("shoulder-blade", V3([-0.09, 1.38, 0], 0.215, 180), /^msk:(clavicle|scapula|humerus|trapezius|true-ribs|false-ribs|thoracic-vertebrae|cervical-vertebrae|atlas|axis|occipital-bone|parietal-bones|temporal-bones)$/, 860),
   jointScene("shoulder-blade-deep", V3([-0.09, 1.36, 0], 0.15, 180), /^msk:(clavicle|scapula|humerus|levator-scapulae|rhomboids|true-ribs|false-ribs|thoracic-vertebrae|cervical-vertebrae|atlas|axis)$/, 720),
   jointScene("shoulder-side", V3([-0.12, 1.3, 0], 0.15, -60), /^msk:(clavicle|scapula|serratus-anterior|true-ribs|false-ribs|sternum)$|pectoralis-minor|costal-cartilages|subclavius/, 720),
+  jointScene("hip-bones", V3([-0.085, 0.885, 0], 0.14, -12), /^msk:(hip-bone|femur|sacrum)$/, 700),
+  jointScene("hip-behind", V3([-0.085, 0.885, 0], 0.14, 180), /^msk:(hip-bone|femur|sacrum)$/, 700),
+  jointScene("hip-socket", V3([-0.075, 0.862, 0], 0.06, -68, -8), /^msk:hip-bone$/, 580),
+  jointScene("hip-ball", V3([-0.095, 0.845, -0.005], 0.06, 20), /^msk:femur$/, 580),
+  jointScene("hip-inside", V3([-0.075, 0.862, 0], 0.045, -68, -8), /^msk:hip-bone$|acetabular-labrum|ligament-of-head/, 580, { tint: /acetabular-labrum/ }),
+  jointScene("hip-capsule", V3([-0.09, 0.855, 0], 0.07, -20), /^msk:(hip-bone|femur)$|capsule-hip/, 640),
+  jointScene("hip-ligs-front", V3([-0.09, 0.855, 0], 0.07, -20), /^msk:(hip-bone|femur)$|iliofemoral|pubofemoral|ischiofemoral/, 640, { tint: /iliofemoral|pubofemoral|ischiofemoral/ }),
+  jointScene("hip-ligs-back", V3([-0.085, 0.855, 0], 0.07, 180), /^msk:(hip-bone|femur|sacrum)$|iliofemoral|pubofemoral|ischiofemoral/, 640, { tint: /iliofemoral|pubofemoral|ischiofemoral/ }),
+  jointScene("hip-blood", V3([-0.09, 0.83, 0], 0.09, 8), /^msk:(hip-bone|femur)$|external-iliac-artery|femoral-artery/, 660, { tint: /artery/ }),
+  jointScene("hip-blood-back", V3([-0.095, 0.835, 0], 0.075, 180), /^msk:(hip-bone|femur)$|deep-femoral-artery|medial-circumflex-femoral-artery|perforating/, 640, { tint: /arter/ }),
+  jointScene("hip-nerves", V3([-0.08, 0.84, 0], 0.13, -8), /^msk:(hip-bone|femur|sacrum|lumbar-vertebrae)$|(femoral|obturator)-nerve|branch-obturator/, 720, { tint: /nerve|branch/ }),
+  jointScene("hip-nerves-back", V3([-0.08, 0.86, 0], 0.13, 180), /^msk:(hip-bone|femur|sacrum)$|(sciatic|superior-gluteal|inferior-gluteal)-nerve|nerve-to-quadratus/, 720, { tint: /nerve/ }),
+  jointScene("hip-flex", V3([-0.085, 0.83, 0], 0.22, -14), /^msk:(femur|hip-bone|sacrum|lumbar-vertebrae|pectineus|sartorius|rectus-femoris|tensor-fasciae-latae)$|s:(iliacus|psoas-major)/, 860),
+  jointScene("hip-extend", V3([-0.085, 0.74, 0], 0.25, 180), /^msk:(femur|hip-bone|sacrum|gluteus-maximus|biceps-femoris|semitendinosus|semimembranosus|adductor-magnus|tibia|fibula)$/, 860),
+  jointScene("hip-abduct", V3([-0.1, 0.89, 0], 0.14, -100), /^msk:(femur|hip-bone|sacrum|gluteus-medius|tensor-fasciae-latae)$/, 700),
+  jointScene("hip-abduct-deep", V3([-0.1, 0.89, 0], 0.14, -100), /^msk:(femur|hip-bone|sacrum|gluteus-minimus)$/, 700),
+  jointScene("hip-adduct", V3([-0.07, 0.68, 0], 0.24, -4), /^msk:(femur|hip-bone|sacrum|tibia|adductor-longus|adductor-magnus|pectineus|gracilis)$/, 860),
+  jointScene("hip-adduct-deep", V3([-0.07, 0.68, 0], 0.24, -4), /^msk:(femur|hip-bone|sacrum|tibia|adductor-brevis|adductor-magnus)$/, 860),
+  jointScene("hip-rotators", V3([-0.08, 0.855, 0], 0.085, 180), /^msk:(femur|hip-bone|sacrum|piriformis)$|gemellus|obturator-internus|quadratus-femoris/, 680),
+  jointScene("hip-obturator", V3([-0.08, 0.835, 0], 0.08, -10), /^msk:(femur|hip-bone)$|obturator-externus/, 640),
 ];
 
 /* ---------- movements ---------- */

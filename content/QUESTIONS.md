@@ -32,6 +32,14 @@ Points where the sources disagree, or don't say. No card was left out over any o
 
 **Whether the knee has a complete capsule.** Some teaching says there's no complete one. The sources describe a thin capsule with gaps: only synovial membrane under the quadriceps tendon, and an opening for popliteus at the outer back corner. The knee joint page describes the gaps.
 
+**How far the hip moves.** StatPearls gives 15° of medial rotation. A study of 28 adults measured about 30°. Extension is 10° in one source and nearly 20° in another. The hip page gives each as a range, and says to use the course's figures.
+
+**The angles of the femur.** Coxa vara starts below 120° in some books and below 130° in others, and coxa valga above 135° or 140°. Twist at birth is given as 30° or 40°, and in adults as anything from 12° to 16°. The hip page says about, and that books differ. Does the course want one set of figures?
+
+**Where the ischiofemoral ligament ends.** One source takes it round to the front of the femur, one stops it at the back, and Gray's has much of it joining the ring round the neck. The page says only that it crosses the back of the neck to the femur.
+
+**What stops the hip going out to the side.** Gray's names the pubofemoral ligament and the inner arm of the iliofemoral. Newer sources name only the pubofemoral, which the page follows.
+
 **"Bicondylar" as a type of joint.** Courses use it for the knee, but no open source found uses the word that way: they say hinge, modified hinge or condyloid. The page uses it, explains it as two condyles, and gives the modified hinge as well.
 
 **The range of the shoulder.** The page gives StatPearls' ranges, with 150° for abduction. Many courses teach 180°, and extension varies between 45° and 60°. The page says books differ. It gives no range for adduction, because no open source read for it had one. Which figures does the course use?

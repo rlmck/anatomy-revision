@@ -185,7 +185,74 @@
   "sheathInf": {"n": "StatPearls: infectious flexor tenosynovitis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-141378/"},
   "trigger": {"n": "StatPearls: trigger finger", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30607/"},
   "pulleyDx": {"n": "Pulley injuries of the fingers, 2012", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3371120/"},
-  "grayMeta": {"n": "Gray's Anatomy (1918): the metacarpus", "u": "https://theodora.com/anatomy/the_metacarpus.html"}
+  "grayMeta": {"n": "Gray's Anatomy (1918): the metacarpus", "u": "https://theodora.com/anatomy/the_metacarpus.html"},
+  "hip": {"n": "StatPearls: hip", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32220/"},
+  "hipJoint": {"n": "StatPearls: hip joint", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32237/"},
+  "fovea": {"n": "StatPearls: fovea of the femoral head", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36339/"},
+  "hipArt": {"n": "StatPearls: arteries of the hip", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22887/"},
+  "iliopsoas": {"n": "StatPearls: iliopsoas", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23367/"},
+  "gmax": {"n": "StatPearls: gluteus maximus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22325/"},
+  "gmed": {"n": "StatPearls: gluteus medius", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22326/"},
+  "gmin": {"n": "StatPearls: gluteus minimus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22327/"},
+  "piri": {"n": "StatPearls: piriformis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27239/"},
+  "gemelli": {"n": "StatPearls: gemelli", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-35961/"},
+  "obts": {"n": "StatPearls: obturator muscles", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-151268/"},
+  "medThigh": {"n": "StatPearls: inner thigh", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32251/"},
+  "addMag": {"n": "StatPearls: adductor magnus", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17186/"},
+  "hamAnat": {"n": "StatPearls: hamstrings", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-36086/"},
+  "trendSign": {"n": "StatPearls: Trendelenburg sign", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30568/"},
+  "trendGait": {"n": "StatPearls: Trendelenburg gait", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-30566/"},
+  "fai": {"n": "StatPearls: femoroacetabular impingement", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-37128/"},
+  "gtps": {"n": "StatPearls: greater trochanteric pain syndrome", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22895/"},
+  "hipFr": {"n": "StatPearls: hip fracture", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22890/"},
+  "neckFr": {"n": "StatPearls: femoral neck fracture", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21679/"},
+  "hipPost": {"n": "StatPearls: posterior hip dislocation", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22888/"},
+  "hipAnt": {"n": "StatPearls: anterior hip dislocation", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20592/"},
+  "addStrain": {"n": "StatPearls: adductor strain", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17189/"},
+  "snap": {"n": "StatPearls: snapping hip", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29175/"},
+  "sufe": {"n": "StatPearls: slipped femoral epiphysis", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29145/"},
+  "perthes": {"n": "StatPearls: Perthes disease", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24174/"},
+  "grayHip": {"n": "Gray's Anatomy (1918): hip joint", "u": "https://theodora.com/anatomy/coxal_articulation_or_hip_joint.html"},
+  "grayPelvis": {"n": "Gray's Anatomy (1918): hip bone", "u": "https://theodora.com/anatomy/the_hip_bone.html"},
+  "capsRev": {"n": "The capsule of the hip: a review, 2020", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406151/"},
+  "capsArkel": {"n": "What stops the hip turning too far, 2015", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4491667/"},
+  "capsSlack": {"n": "Where the hip's capsule is slack, 2015", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4655836/"},
+  "ilfl": {"n": "The iliofemoral ligament: a review, 2021", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8335960/"},
+  "neckMri": {"n": "Neck-shaft angle on 3,226 people's scans, 2020", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7006743/"},
+  "version": {"n": "Femoral neck anteversion: a review, 2020", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7542196/"},
+  "nuhToe": {"n": "Nottingham hospitals: in-toeing in children", "u": "https://www.nuh.nhs.uk/intoeing"},
+  "hipLoads": {"n": "Forces measured inside hip replacements, 2016", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873223/"},
+  "cdcRom": {"n": "CDC: normal joint movement study", "u": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"},
+  "hipRom": {"n": "Hip movement in 28 adults without pain, 2010", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438506/"},
+  "hipTurn": {"n": "How bending the hip changes what its muscles turn, 1999", "u": "https://pubmed.ncbi.nlm.nih.gov/10327003/"},
+  "leap": {"n": "Exercise, injection or waiting for gluteal tendon pain: a trial, 2018", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5930290/"},
+  "fashion": {"n": "Surgery or physiotherapy for hip impingement: a trial, 2018", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5988794/"},
+  "oaHip": {"n": "Cochrane: exercise for hip osteoarthritis", "u": "https://www.cochrane.org/evidence/CD007912_exercise-osteoarthritis-hip"},
+  "groinPrev": {"n": "Preventing groin problems in footballers: a trial, 2019", "u": "https://research.regionh.dk/en/publications/the-adductor-strengthening-programme-prevents-groin-problems-amon/"},
+  "groinPrev2": {"n": "Preventing injuries in football: a second trial, 2023", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9872240/"},
+  "emgMed": {"n": "Muscle recordings for gluteus medius and minimus: a review, 2020", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7727410/"},
+  "emgMax": {"n": "Muscle recordings for gluteus maximus: a review, 2020", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/"},
+  "heelHook": {"n": "Torn hamstrings in two climbers, 2022", "u": "https://www.germanjournalsportsmedicine.com/archive/archive-2022/issue-2/severe-injuries-of-proximal-hamstrings-in-high-performance-sport-climbers/"},
+  "climbHip": {"n": "Hip and knee injuries in climbers", "u": "https://cris.fau.de/publications/332670281"},
+  "nhsHip": {"n": "NHS: hip pain", "u": "https://www.nhs.uk/conditions/hip-pain/"},
+  "nhsBrokenHip": {"n": "NHS: broken hip", "u": "https://www.nhs.uk/conditions/broken-hip/"},
+  "nhsOa": {"n": "NHS: treating osteoarthritis", "u": "https://www.nhs.uk/conditions/osteoarthritis/treatment/"},
+  "cuhHip": {"n": "Cambridge hospitals: hip strengthening", "u": "https://www.cuh.nhs.uk/patient-information/hip-strengthening-exercises/"},
+  "cuhGlut": {"n": "Cambridge hospitals: gluteal tendon pain", "u": "https://cuh.nhs.uk/patient-information/gluteal-tendinopathy/"},
+  "berksGroin": {"n": "Berkshire Healthcare: groin strain", "u": "https://www.berkshirehealthcare.nhs.uk/media/w13npqcr/bh1165h-groin-strain-v1-feb-2026.pdf"},
+  "nhsLimp": {"n": "NHS: limp in children", "u": "https://www.nhs.uk/symptoms/limp-in-children/"},
+  "circ": {"n": "Movements of the shoulder: a review, 2018", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347660/"},
+  "hipName": {"n": "StatPearls: the pelvis and thigh: hip pain", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32333/"},
+  "hipBio": {"n": "Leeds: basic biomechanics of the hip", "u": "https://eprints.whiterose.ac.uk/id/eprint/103350/3/David%20Lunn%20Biomechanics%20of%20the%20Hip.pdf"},
+  "footTurn": {"n": "Checking a hip by video call, 2023", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10257509/"},
+  "versionHip": {"n": "Femoral version in 1,449 hips, 2019", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6328757/"},
+  "avn": {"n": "StatPearls: avascular necrosis of the femoral head", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-76242/"},
+  "stressFr": {"n": "StatPearls: stress fractures", "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-21951/"},
+  "bjgpStress": {"n": "British Journal of General Practice: stress fractures, 2019", "u": "https://bjgp.org/content/69/681/209"},
+  "msdHip": {"n": "MSD Manual: hip fractures", "u": "https://msdmanuals.com/home/injuries-and-poisoning/fractures/hip-fractures"},
+  "nhsSciatica": {"n": "NHS: sciatica", "u": "https://www.nhs.uk/conditions/sciatica/"},
+  "grayLegArt": {"n": "Gray's Anatomy (1918): arteries of the lower limb", "u": "https://theodora.com/anatomy/the_arteries_of_the_lower_extremity.html"},
+  "emgMeans": {"n": "What muscle recordings can and can't show: a review, 2018", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5758546/"}
  },
  "list": [
   {
@@ -1008,6 +1075,1547 @@
          "n": "LCL",
          "t": "Fibular collateral ligament.",
          "src": ["knee"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joint:hip",
+   "name": "Hip",
+   "topic": "hip",
+   "place": "hip",
+   "pic": "joint-hip-bones",
+   "what": {
+    "t": "A deep ball and socket. It moves in the same directions as the shoulder but is much more secure, because it carries your weight.",
+    "src": ["hip", "hipJoint", "grayHip"]
+   },
+   "chapters": [
+    {
+     "tab": "Type",
+     "h": "Type of joint",
+     "blocks": [
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "By structure",
+         "t": "Synovial. A capsule lined with synovial membrane joins the bones.",
+         "src": ["hipJoint", "grayHip"],
+         "card": "msk:synovial-joint"
+        },
+        {
+         "n": "By number of surfaces",
+         "t": "Simple. One surface on the femur meets one on the hip bone.",
+         "src": ["grayHip"]
+        },
+        {
+         "n": "By shape",
+         "t": "Ball and socket. The round head of the femur sits in the acetabulum, a cup in the hip bone.",
+         "src": ["hip", "hipJoint"],
+         "card": "msk:ball-and-socket-joint"
+        },
+        {
+         "n": "By movement",
+         "t": "Multiaxial. It bends, straightens, moves out and in, and turns.",
+         "src": ["hip", "hipJoint"]
+        },
+        {
+         "n": "Its other name",
+         "t": "The acetabulofemoral joint, after the two parts that meet. Older books say coxal joint.",
+         "src": ["hipName", "grayHip"],
+         "card": "msk:hip-joint"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Bones",
+     "h": "Bony landmarks",
+     "blocks": [
+      {
+       "pic": "joint-hip-bones",
+       "view": "The right hip from the front",
+       "alt": "The right hip bone, the sacrum and the top of the femur from the front, with numbers on their landmarks.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Iliac crest",
+         "t": "The long top edge of the ilium, where your hands rest on your hips.",
+         "src": ["grayPelvis", "graySurface"],
+         "pin": [0.43, 0.075],
+         "card": "msk:ilium"
+        },
+        {
+         "n": "ASIS",
+         "t": "The anterior superior iliac spine, the point at the front end of the long top edge. Sartorius and the inguinal ligament start here, with tensor fasciae latae beside them.",
+         "src": ["grayPelvis", "sartorius", "tfl"],
+         "pin": [0.41, 0.295],
+         "card": "msk:asis"
+        },
+        {
+         "n": "AIIS",
+         "t": "The anterior inferior iliac spine, just above the socket. The straight head of rectus femoris and the iliofemoral ligament start here.",
+         "src": ["grayPelvis", "rectus"],
+         "pin": [0.465, 0.49]
+        },
+        {
+         "n": "Head of the femur",
+         "t": "The ball. It points up, inwards and slightly forwards.",
+         "src": ["femur", "grayFemur"],
+         "pin": [0.515, 0.575],
+         "card": "msk:femur"
+        },
+        {
+         "n": "Neck of the femur",
+         "t": "Joins the ball to the shaft. From the shaft it runs up, inwards and a little forwards.",
+         "src": ["grayFemur"],
+         "pin": [0.42, 0.63]
+        },
+        {
+         "n": "Greater trochanter",
+         "t": "The big bump at the top and outer side. The gluteus medius and minimus and piriformis all end on it.",
+         "src": ["grayFemur", "gmed"],
+         "pin": [0.31, 0.665],
+         "card": "msk:greater-trochanter"
+        },
+        {
+         "n": "Intertrochanteric line",
+         "t": "A rough line across the front, between the two trochanters. The iliofemoral ligament and the front of the capsule end here.",
+         "src": ["grayFemur", "grayHip"],
+         "pin": [0.4, 0.745]
+        },
+        {
+         "n": "Lesser trochanter",
+         "t": "A small cone that points in and back. Iliopsoas ends here.",
+         "src": ["grayFemur", "iliopsoas"],
+         "pin": [0.477, 0.83]
+        },
+        {
+         "n": "Superior pubic ramus",
+         "t": "The bar of the pubis that reaches out to the socket.",
+         "src": ["grayPelvis"],
+         "pin": [0.69, 0.605],
+         "card": "msk:pubis"
+        },
+        {
+         "n": "Obturator foramen",
+         "t": "The big hole below the socket. A membrane nearly closes it, with an obturator muscle on each side.",
+         "src": ["grayPelvis", "obts"],
+         "pin": [0.655, 0.685]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-behind",
+       "view": "From behind",
+       "alt": "The same bones from behind, with numbers on their landmarks.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Greater sciatic notch",
+         "t": "The sciatic nerve and piriformis leave the pelvis through here.",
+         "src": ["grayPelvis", "piri"],
+         "pin": [0.375, 0.43]
+        },
+        {
+         "n": "Ischial spine",
+         "t": "A point of bone. The superior gemellus starts here, and the sacrospinous ligament ends here.",
+         "src": ["grayPelvis", "gemelli"],
+         "pin": [0.36, 0.555]
+        },
+        {
+         "n": "Ischial tuberosity",
+         "t": "The bone you sit on. The hamstrings and part of adductor magnus start here.",
+         "src": ["grayPelvis", "hamAnat", "addMag"],
+         "pin": [0.38, 0.76],
+         "card": "msk:ischial-tuberosity"
+        },
+        {
+         "n": "Intertrochanteric crest",
+         "t": "A thick ridge across the back, between the two trochanters. Quadratus femoris ends beside it.",
+         "src": ["grayFemur", "grayThigh"],
+         "pin": [0.6, 0.72]
+        }
+       ]
+      },
+      {
+       "h": "Feel them on yourself",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Iliac crest",
+         "t": "Put your hands on your hips and follow the edge forwards to its end, the ASIS.",
+         "src": ["graySurface"]
+        },
+        {
+         "n": "Greater trochanter",
+         "t": "On the outer side of the hip, often in a slight hollow. Cross that thigh over the other and it stands out.",
+         "src": ["graySurface"]
+        },
+        {
+         "n": "Ischial tuberosity",
+         "t": "Sit on your hand. With the hip bent, gluteus maximus slides off it, so the bone is easy to feel.",
+         "src": ["graySurface"]
+        },
+        {
+         "n": "Not the joint itself",
+         "t": "It's too deep to feel, under thick muscle.",
+         "src": ["graySurface"]
+        }
+       ],
+       "prompt": "Name three you can feel and say where, and one part you can't"
+      }
+     ]
+    },
+    {
+     "tab": "Surfaces",
+     "h": "The surfaces that meet",
+     "blocks": [
+      {
+       "pic": "joint-hip-socket",
+       "view": "Into the socket, from the side",
+       "alt": "The outer side of the right hip bone, looking into the cup, with numbers on its parts.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Lunate surface",
+         "t": "A horseshoe of cartilage. It's the only part of the socket that touches the head.",
+         "src": ["grayPelvis"],
+         "pin": [0.4, 0.32]
+        },
+        {
+         "n": "Acetabular fossa",
+         "t": "The rough, sunken floor. It has no cartilage, just a pad of fat.",
+         "src": ["grayPelvis"],
+         "pin": [0.43, 0.5]
+        },
+        {
+         "n": "Acetabular notch",
+         "t": "A gap in the lower edge of the socket, where the horseshoe is open.",
+         "src": ["grayPelvis"],
+         "pin": [0.47, 0.66]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-ball",
+       "view": "The top of the right femur, from the front",
+       "alt": "The upper end of the right femur from the front, with numbers on its parts.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Head",
+         "t": "A bit more than half a ball, covered in cartilage.",
+         "src": ["grayFemur"],
+         "pin": [0.6, 0.32]
+        },
+        {
+         "n": "Neck",
+         "t": "Narrower than the ball, so the bone can move further before it meets the rim of the socket.",
+         "src": ["grayFemur", "fai"],
+         "pin": [0.47, 0.5]
+        },
+        {
+         "n": "Fovea",
+         "t": "A small pit with no cartilage, just below and behind the middle of the ball. The ligament from the socket is fixed here. It faces the socket, so it's out of sight in this picture.",
+         "src": ["grayFemur", "fovea"]
+        }
+       ]
+      },
+      {
+       "h": "Three bones make the socket",
+       "cols": ["Share", "Where"],
+       "rows": [
+        {
+         "h": "Ilium",
+         "c": ["Just under two fifths", "The top"],
+         "src": ["grayPelvis"],
+         "card": "msk:ilium"
+        },
+        {
+         "h": "Ischium",
+         "c": ["Just over two fifths", "Below and behind"],
+         "src": ["grayPelvis"],
+         "card": "msk:ischium"
+        },
+        {
+         "h": "Pubis",
+         "c": ["One fifth", "The front"],
+         "src": ["grayPelvis"],
+         "card": "msk:pubis"
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Which way it faces",
+         "t": "The socket faces outwards, down and forwards.",
+         "src": ["grayPelvis"],
+         "card": "msk:acetabulum"
+        },
+        {
+         "n": "How it grows",
+         "t": "In a child, the three bones meet at a Y of cartilage in the socket. It joins up in the teens, and the last edges fuse by about 25.",
+         "src": ["grayPelvis", "hip"]
+        },
+        {
+         "n": "Cartilage",
+         "t": "Hyaline, and thickest where the load is: at the front and top of the socket, and the front and outer side of the head.",
+         "src": ["hip"],
+         "card": "msk:hyaline-cartilage"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Angles",
+     "h": "The angles of the femur",
+     "intro": {
+      "t": "Two angles decide where the head points: how steeply the neck leaves the shaft, and how far it's twisted forwards.",
+      "src": ["neckMri", "version"]
+     },
+     "blocks": [
+      {
+       "h": "Neck-shaft angle",
+       "pic": "joint-hip-angle",
+       "view": "The angle of the neck, from the front",
+       "alt": "Three thigh bones from the front. The angle between the neck and the shaft is small in the first, middling in the second and wide in the third.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Coxa vara",
+         "t": "Less than about 120°, so the neck is closer to a right angle. Books put the cut-offs in different places.",
+         "src": ["neckMri"],
+         "pin": [0.27, 0.55]
+        },
+        {
+         "n": "Usual adult angle",
+         "t": "About 125° to 130°. In scans of over 3,000 adults the average was 127°, and nearly all were between 114° and 140°.",
+         "src": ["neckMri", "femur", "grayFemur"],
+         "pin": [0.595, 0.55]
+        },
+        {
+         "n": "Coxa valga",
+         "t": "More than about 135° to 140°, so the neck is more upright. Some healthy hips fall just past these figures.",
+         "src": ["neckMri"],
+         "pin": [0.905, 0.55]
+        }
+       ]
+      },
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "How it changes",
+         "t": "It's widest in babies and narrows as a child grows. It tends to be a little smaller in older adults.",
+         "src": ["grayFemur", "neckMri", "femur"]
+        },
+        {
+         "n": "Why it matters",
+         "t": "The neck holds the shaft away from the joint. That gives the abductors, on the outer side, a longer lever to pull on.",
+         "src": ["hipBio", "trendGait"]
+        }
+       ]
+      },
+      {
+       "h": "Femoral torsion",
+       "pic": "joint-hip-twist",
+       "view": "The twist of the femur, from straight above",
+       "alt": "Three right thigh bones from above, with a dotted line across the knee. The neck points slightly backwards in the first, slightly forwards in the second and well forwards in the third.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Retroversion",
+         "t": "The neck points backwards compared with the knee.",
+         "src": ["versionHip", "version"],
+         "pin": [0.29, 0.29]
+        },
+        {
+         "n": "Usual anteversion",
+         "t": "The neck points forwards by about 15°. Healthy adults can differ by as much as 30°.",
+         "src": ["version", "grayFemur"],
+         "pin": [0.61, 0.29]
+        },
+        {
+         "n": "Increased anteversion",
+         "t": "The neck points further forwards. The hip then tends to turn inwards more easily.",
+         "src": ["version", "nuhToe"],
+         "pin": [0.935, 0.29]
+        }
+       ]
+      },
+      {
+       "hide": "text",
+       "items": [
+        {
+         "n": "What it's measured against",
+         "t": "A line across the two condyles at the knee, usually taken along the back of them. Torsion, anteversion and version are names for the same angle.",
+         "src": ["version"]
+        },
+        {
+         "n": "How it changes",
+         "t": "About 30° to 40° at birth. It drops by about 1.5° a year until growth ends.",
+         "src": ["version", "nuhToe"]
+        },
+        {
+         "n": "In-toeing",
+         "t": "Many small children walk with their toes turned in because of it. It usually settles as they grow, and is very rarely a problem if it doesn't.",
+         "src": ["nuhToe"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Capsule",
+     "h": "The capsule",
+     "intro": {
+      "t": "A strong sleeve from the rim of the socket to the base of the neck. Most of the neck is inside the joint.",
+      "src": ["grayHip"]
+     },
+     "blocks": [
+      {
+       "h": "Where it's fixed",
+       "pic": "joint-hip-capsule",
+       "view": "The right hip from the front",
+       "alt": "The right hip from the front with its pale capsule round the joint, and numbers where its edges are fixed.",
+       "prompt": "Name the places it's fixed to: four in the picture, one at the notch and one behind",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Rim of the socket",
+         "t": "Behind, it starts 5 to 6 mm outside the labrum. In front, it starts from the labrum's outer edge.",
+         "src": ["grayHip"],
+         "pin": [0.45, 0.28]
+        },
+        {
+         "n": "Base of the neck",
+         "t": "Its upper edge on the femur.",
+         "src": ["grayHip"],
+         "pin": [0.33, 0.53]
+        },
+        {
+         "n": "Intertrochanteric line",
+         "t": "Its front edge on the femur, so all of the front of the neck is inside.",
+         "src": ["grayHip"],
+         "pin": [0.41, 0.62]
+        },
+        {
+         "n": "Near the lesser trochanter",
+         "t": "Its lower edge, on the lower part of the neck.",
+         "src": ["grayHip"],
+         "pin": [0.5, 0.78]
+        },
+        {
+         "n": "Transverse acetabular ligament",
+         "t": "Where it's fixed at the bottom of the socket, at the notch.",
+         "src": ["grayHip"]
+        },
+        {
+         "n": "Back of the neck",
+         "t": "Behind, it stops about 1 cm short of the intertrochanteric crest. So the outer part of the back of the neck is outside the joint.",
+         "src": ["grayHip", "grayFemur"]
+        }
+       ]
+      },
+      {
+       "h": "What it's like",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Thick and thin",
+         "t": "Thickest in front and above, where it's needed most. Thin and loose below and behind.",
+         "src": ["grayHip", "hipJoint"]
+        },
+        {
+         "n": "Tight and loose",
+         "t": "Tight when the hip is straight, looser when it's bent.",
+         "src": ["hipJoint", "capsSlack"]
+        },
+        {
+         "n": "Zona orbicularis",
+         "t": "A ring of deeper fibres round the neck. It helps stop the head being pulled out.",
+         "src": ["hip", "capsRev"]
+        },
+        {
+         "n": "Retinacula",
+         "t": "Some fibres fold back along the neck towards the head. The main arteries to the head run up the neck here.",
+         "src": ["grayHip", "hipArt", "neckFr"]
+        }
+       ]
+      },
+      {
+       "h": "The muscles round it",
+       "cols": ["Muscles against the capsule"],
+       "rows": [
+        {
+         "h": "Front",
+         "c": ["Psoas major and iliacus, with a bursa between"],
+         "src": ["grayHip"],
+         "card": "msk:iliopsoas"
+        },
+        {
+         "h": "Above",
+         "c": ["Gluteus minimus, and the reflected head of rectus femoris"],
+         "src": ["grayHip"],
+         "card": "msk:gluteus-minimus"
+        },
+        {
+         "h": "Inner side",
+         "c": ["Obturator externus and pectineus"],
+         "src": ["grayHip"],
+         "card": "msk:pectineus"
+        },
+        {
+         "h": "Behind",
+         "c": ["Piriformis, the gemelli, obturator internus and externus, and quadratus femoris"],
+         "src": ["grayHip"],
+         "card": "msk:piriformis"
+        }
+       ]
+      },
+      {
+       "h": "Bursae",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Iliopsoas bursa",
+         "t": "Between the tendon and the front of the capsule. In some people it opens into the joint.",
+         "src": ["grayHip"],
+         "card": "msk:bursa"
+        },
+        {
+         "n": "Trochanteric bursa",
+         "t": "Between gluteus maximus and the greater trochanter, over the gluteus medius tendon.",
+         "src": ["gtps", "grayThigh"]
+        },
+        {
+         "n": "Under the smaller glutei",
+         "t": "Gluteus medius and minimus each have one between the tendon and the greater trochanter.",
+         "src": ["grayThigh"]
+        },
+        {
+         "n": "Ischial bursa",
+         "t": "Between gluteus maximus and the ischial tuberosity. Many people don't have one.",
+         "src": ["grayThigh"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Inside",
+     "h": "Inside the joint",
+     "blocks": [
+      {
+       "pic": "joint-hip-inside",
+       "view": "Into the socket, with the femur taken away",
+       "alt": "The right socket from the side with the femur removed, and numbers on three of the parts inside it.",
+       "prompt": "Name the three, then a soft filling and a lining that aren't numbered",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Acetabular labrum",
+         "t": "A ring of fibrocartilage round the rim. It's thicker above and behind.",
+         "src": ["hip", "grayHip"],
+         "pin": [0.42, 0.2],
+         "card": "msk:fibrocartilage"
+        },
+        {
+         "n": "Transverse acetabular ligament",
+         "t": "Bridges the notch and completes the ring. Vessels and nerves pass under it into the joint.",
+         "src": ["grayHip", "grayPelvis"],
+         "pin": [0.48, 0.715]
+        },
+        {
+         "n": "Ligament of the head of the femur",
+         "t": "A flat band from the edges of the notch to the fovea on the head. Also called the ligamentum teres. Its end on the head has been cut here.",
+         "src": ["grayHip", "fovea"],
+         "pin": [0.55, 0.57]
+        },
+        {
+         "n": "Fat pad",
+         "t": "Fills the floor of the socket.",
+         "src": ["grayPelvis", "grayHip"]
+        },
+        {
+         "n": "Synovial membrane",
+         "t": "Lines the capsule, and covers everything inside the joint except the cartilage. It wraps the band to the head as well, so the joint's fluid never touches it.",
+         "src": ["grayHip"]
+        }
+       ]
+      },
+      {
+       "h": "What the ring does",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Deepens the socket",
+         "t": "It adds about a third to its volume, and about a fifth of the surface that meets the head.",
+         "src": ["hip"]
+        },
+        {
+         "n": "Seals it",
+         "t": "It keeps a layer of fluid in, and the suction makes the head hard to pull out.",
+         "src": ["hip", "hipJoint"]
+        },
+        {
+         "n": "Spreads the load",
+         "t": "It helps spread large forces across the joint.",
+         "src": ["hip"]
+        }
+       ],
+       "prompt": "Name three jobs"
+      },
+      {
+       "h": "The band to the head",
+       "hide": "text",
+       "items": [
+        {
+         "n": "As a ligament",
+         "t": "Weak. It only helps near the end of range, when the hip is well bent, brought in and turned out.",
+         "src": ["grayHip", "capsArkel"]
+        },
+        {
+         "n": "As a pipe",
+         "t": "It carries a small artery to the head. This matters in young children, and hardly at all in adults.",
+         "src": ["fovea", "hipArt"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Muscles",
+     "h": "Muscles that move it",
+     "blocks": [
+      {
+       "h": "Bend it",
+       "pic": "joint-hip-flex",
+       "view": "The front of the right hip and thigh",
+       "alt": "The right hip and thigh from the front, with numbers on six muscles.",
+       "prompt": "Name the main pair, and four that help",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Psoas major",
+         "t": "From the sides of the last thoracic and the lumbar vertebrae, to the lesser trochanter. Front branches of L1 to L3.",
+         "src": ["iliopsoas", "femur"],
+         "pin": [0.6, 0.13],
+         "card": "msk:iliopsoas"
+        },
+        {
+         "n": "Iliacus",
+         "t": "From the hollow inside the ilium. It joins number 1 to end on the lesser trochanter, and the pair are called iliopsoas. Femoral nerve.",
+         "src": ["iliopsoas"],
+         "pin": [0.5, 0.27],
+         "card": "msk:iliopsoas"
+        },
+        {
+         "n": "Rectus femoris",
+         "t": "From the AIIS and just above the socket, to the patella, and on to the tibia by the patellar ligament. It straightens the knee too. Femoral nerve.",
+         "src": ["rectus", "antThigh"],
+         "pin": [0.45, 0.72],
+         "card": "msk:rectus-femoris"
+        },
+        {
+         "n": "Sartorius",
+         "t": "From the ASIS to the inner side of the upper tibia. It bends the hip, takes it out and turns it out. It bends the knee too. Femoral nerve.",
+         "src": ["sartorius", "femur"],
+         "pin": [0.575, 0.72],
+         "card": "msk:sartorius"
+        },
+        {
+         "n": "Pectineus",
+         "t": "From the pubis to the back of the femur below the lesser trochanter. It bends the hip and brings it in. Femoral nerve, and sometimes the obturator nerve too.",
+         "src": ["antThigh", "medThigh"],
+         "pin": [0.61, 0.5],
+         "card": "msk:pectineus"
+        },
+        {
+         "n": "Tensor fasciae latae",
+         "t": "From the ASIS and the front of the iliac crest, to the iliotibial band. It helps bend the hip, take it out and turn it in. Superior gluteal nerve.",
+         "src": ["tfl", "grayThigh"],
+         "pin": [0.405, 0.385],
+         "card": "msk:tensor-fasciae-latae"
+        }
+       ]
+      },
+      {
+       "h": "Straighten it",
+       "pic": "joint-hip-extend",
+       "view": "The back of the right hip and thigh",
+       "alt": "The right buttock and thigh from behind, with numbers on five muscles.",
+       "prompt": "Name the biggest, then four that share a starting point",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Gluteus maximus",
+         "t": "From the back of the ilium, the sacrum and the sacrotuberous ligament, to the iliotibial band and the gluteal tuberosity. It also turns the hip out. You need it for stairs, running and standing up. Inferior gluteal nerve.",
+         "src": ["gmax", "grayThigh"],
+         "pin": [0.5, 0.27],
+         "card": "msk:gluteus-maximus"
+        },
+        {
+         "n": "Biceps femoris, long head",
+         "t": "The outer hamstring. From the ischial tuberosity to the head of the fibula. It bends the knee too. Tibial part of the sciatic nerve.",
+         "src": ["hamAnat", "hams"],
+         "pin": [0.52, 0.7],
+         "card": "msk:biceps-femoris"
+        },
+        {
+         "n": "Semitendinosus",
+         "t": "An inner hamstring. From the ischial tuberosity to the inner side of the upper tibia. It bends the knee too. Tibial part of the sciatic nerve.",
+         "src": ["hamAnat", "hams"],
+         "pin": [0.43, 0.6],
+         "card": "msk:semitendinosus"
+        },
+        {
+         "n": "Semimembranosus",
+         "t": "The deeper inner hamstring. From the ischial tuberosity to the back of the medial condyle of the tibia. It bends the knee too. Tibial part of the sciatic nerve.",
+         "src": ["hamAnat", "hams"],
+         "pin": [0.388, 0.81],
+         "card": "msk:semimembranosus"
+        },
+        {
+         "n": "Adductor magnus",
+         "t": "Only its back part, from the ischial tuberosity to the adductor tubercle, just above the inner side of the knee. It works like a fourth hamstring. Tibial part of the sciatic nerve.",
+         "src": ["addMag"],
+         "pin": [0.375, 0.45],
+         "card": "msk:adductor-magnus"
+        }
+       ]
+      },
+      {
+       "h": "Take it out to the side",
+       "pic": "joint-hip-abduct",
+       "view": "The right hip from the side",
+       "alt": "The right hip from the outer side, with numbers on two muscles.",
+       "prompt": "Name the main one and a helper",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Gluteus medius",
+         "t": "From the outer ilium to the outer side of the greater trochanter. Its front fibres also turn the hip in. Superior gluteal nerve.",
+         "src": ["gmed", "grayThigh"],
+         "pin": [0.41, 0.33],
+         "card": "msk:gluteus-medius"
+        },
+        {
+         "n": "Tensor fasciae latae",
+         "t": "Helps, and tightens the iliotibial band. Superior gluteal nerve.",
+         "src": ["tfl", "grayThigh"],
+         "pin": [0.63, 0.49],
+         "card": "msk:tensor-fasciae-latae"
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-abduct-deep",
+       "view": "The same view, one layer down",
+       "alt": "The right hip from the outer side with the top layer removed, and a number on one muscle.",
+       "prompt": "Name the one underneath",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Gluteus minimus",
+         "t": "Under gluteus medius, from the ilium to the front of the greater trochanter. It does the same jobs. Superior gluteal nerve.",
+         "src": ["gmin", "grayThigh", "grayFemur"],
+         "pin": [0.468, 0.35],
+         "card": "msk:gluteus-minimus"
+        }
+       ]
+      },
+      {
+       "h": "Bring it in",
+       "pic": "joint-hip-adduct",
+       "view": "The inner thigh from the front",
+       "alt": "The right thigh from the front, with numbers on three muscles on its inner side.",
+       "prompt": "Name three",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Pectineus",
+         "t": "Flat and four-sided, at the top of the group. Femoral nerve, unlike the others.",
+         "src": ["antThigh", "medThigh"],
+         "pin": [0.55, 0.23],
+         "card": "msk:pectineus"
+        },
+        {
+         "n": "Adductor longus",
+         "t": "From the front of the pubis to the middle of the linea aspera, the ridge down the back of the femur. The one most often strained. Obturator nerve.",
+         "src": ["medThigh", "addStrain", "grayThigh"],
+         "pin": [0.51, 0.45],
+         "card": "msk:adductor-longus"
+        },
+        {
+         "n": "Gracilis",
+         "t": "From the pubis to the inner side of the upper tibia, so it crosses the knee too. Obturator nerve.",
+         "src": ["gracilis", "medThigh"],
+         "pin": [0.61, 0.55],
+         "card": "msk:gracilis"
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-adduct-deep",
+       "view": "The same view, one layer down",
+       "alt": "The right thigh from the front with the top layer removed, and numbers on two muscles.",
+       "prompt": "Name the two underneath",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Adductor brevis",
+         "t": "Short, and behind pectineus and adductor longus. From the pubis to the upper part of the linea aspera. Obturator nerve.",
+         "src": ["medThigh", "grayThigh"],
+         "pin": [0.5, 0.37],
+         "card": "msk:adductor-brevis"
+        },
+        {
+         "n": "Adductor magnus",
+         "t": "The biggest. Its front part runs from the lower edge of the pelvis to the linea aspera, and brings the thigh in. Obturator nerve.",
+         "src": ["addMag", "hip"],
+         "pin": [0.545, 0.55],
+         "card": "msk:adductor-magnus"
+        }
+       ]
+      },
+      {
+       "h": "Turn it out",
+       "pic": "joint-hip-rotators",
+       "view": "Under the big buttock muscles, from behind",
+       "alt": "The back of the right hip with the big buttock muscles removed, and numbers on five short muscles.",
+       "prompt": "From the top down, name five",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Piriformis",
+         "t": "From the front of the sacrum, through the greater sciatic notch, to the top of the greater trochanter. S1 and S2.",
+         "src": ["piri", "grayThigh"],
+         "pin": [0.42, 0.24],
+         "card": "msk:piriformis"
+        },
+        {
+         "n": "Superior gemellus",
+         "t": "From the ischial spine to the inner side of the greater trochanter. It shares its nerve with number 3.",
+         "src": ["gemelli"],
+         "pin": [0.42, 0.435]
+        },
+        {
+         "n": "Obturator internus",
+         "t": "From the inside of the pelvis round the obturator foramen. Its tendon turns a corner round the ischium, to the inner side of the greater trochanter. Nerve to obturator internus, L5 to S2.",
+         "src": ["obts", "gemelli", "grayThigh"],
+         "pin": [0.33, 0.525]
+        },
+        {
+         "n": "Inferior gemellus",
+         "t": "From the ischial tuberosity to the inner side of the greater trochanter. It shares its nerve with number 5.",
+         "src": ["gemelli"],
+         "pin": [0.47, 0.585]
+        },
+        {
+         "n": "Quadratus femoris",
+         "t": "A square muscle, from the ischial tuberosity to the back of the femur beside the intertrochanteric crest. Nerve to quadratus femoris, L4 to S1.",
+         "src": ["grayThigh", "grayFemur", "gemelli"],
+         "pin": [0.61, 0.74]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-obturator",
+       "view": "One more, from the front",
+       "alt": "The right hip from the front, with a number on one short muscle.",
+       "prompt": "Name the sixth",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Obturator externus",
+         "t": "From the outside of the obturator foramen, under and then behind the neck, to a pit on the inner side of the greater trochanter. Obturator nerve.",
+         "src": ["obts", "grayThigh", "grayFemur"],
+         "pin": [0.67, 0.51]
+        }
+       ]
+      },
+      {
+       "h": "By movement",
+       "cols": ["Main muscles", "Also help"],
+       "rows": [
+        {
+         "h": "Flexion",
+         "c": ["Psoas major, iliacus", "Rectus femoris, sartorius, pectineus, tensor fasciae latae"],
+         "src": ["hipJoint", "tfl"],
+         "card": "found:flexion"
+        },
+        {
+         "h": "Extension",
+         "c": ["Gluteus maximus, hamstrings", "Back part of adductor magnus"],
+         "src": ["hipJoint", "addMag"],
+         "card": "found:extension"
+        },
+        {
+         "h": "Abduction",
+         "c": ["Gluteus medius and minimus", "Tensor fasciae latae, sartorius"],
+         "src": ["hipJoint"],
+         "card": "found:abduction"
+        },
+        {
+         "h": "Adduction",
+         "c": ["Adductor longus, brevis and magnus", "Gracilis, pectineus"],
+         "src": ["hipJoint"],
+         "card": "found:adduction"
+        },
+        {
+         "h": "Medial rotation",
+         "c": ["Front fibres of gluteus medius and minimus", "Tensor fasciae latae"],
+         "src": ["hipJoint", "grayThigh", "sartorius"],
+         "card": "found:medial-rotation"
+        },
+        {
+         "h": "Lateral rotation",
+         "c": ["The six short rotators: piriformis, two gemelli, two obturators, quadratus femoris", "Gluteus maximus, sartorius"],
+         "src": ["hipJoint"],
+         "card": "found:lateral-rotation"
+        }
+       ]
+      }
+     ],
+     "note": {
+      "t": "Bending the hip changes who turns it. As it bends, most of the muscles round it pull more towards medial rotation than they did with the hip straight. So piriformis turns a straight hip out, but takes a bent one out to the side.",
+      "src": ["hipTurn", "piri"]
+     }
+    },
+    {
+     "tab": "Supply",
+     "h": "Blood and nerves",
+     "blocks": [
+      {
+       "pic": "joint-hip-blood",
+       "view": "The arteries from the front",
+       "alt": "The right hip bone and femur from the front with four red arteries, each numbered.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "External iliac artery",
+         "t": "Changes its name as it passes under the inguinal ligament.",
+         "src": ["hipArt", "antThigh"],
+         "pin": [0.675, 0.12]
+        },
+        {
+         "n": "Femoral artery",
+         "t": "Runs down the front of the thigh. You can feel its pulse in the groin.",
+         "src": ["hipArt", "graySurface"],
+         "pin": [0.585, 0.75]
+        },
+        {
+         "n": "Profunda femoris artery",
+         "t": "The deep branch to the thigh. It usually gives off the two arteries that circle the top of the femur.",
+         "src": ["hipArt"],
+         "pin": [0.49, 0.8]
+        },
+        {
+         "n": "Lateral circumflex femoral artery",
+         "t": "Runs outwards behind sartorius and rectus femoris, and helps form a ring round the neck.",
+         "src": ["grayLegArt", "neckFr"],
+         "pin": [0.35, 0.565]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-blood-back",
+       "view": "The one that matters most, from behind",
+       "alt": "The back of the right hip with a thin red artery running up the back of the neck, numbered.",
+       "prompt": "Name it",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Medial circumflex femoral artery",
+         "t": "The main supply to an adult's femoral head. It winds behind the neck and sends branches up it.",
+         "src": ["hipArt", "neckFr"],
+         "pin": [0.49, 0.42]
+        }
+       ]
+      },
+      {
+       "h": "Why it matters",
+       "hide": "text",
+       "items": [
+        {
+         "n": "A break through the femoral neck",
+         "t": "The arteries run up the neck to reach the head. If it breaks inside the capsule and the ends move apart, they can tear, and the head can die. That's avascular necrosis.",
+         "src": ["neckFr", "hipFr"]
+        },
+        {
+         "n": "Back-up routes",
+         "t": "Arteries join in rings round the trochanters and at the top of the thigh, called the trochanteric and cruciate anastomoses. Blood can use them to get past a blocked artery. They often can't save the head after a break, because the small branches to it are what tear.",
+         "src": ["hipArt", "neckFr"]
+        },
+        {
+         "n": "The back of the capsule",
+         "t": "Supplied mostly by the superior and inferior gluteal arteries.",
+         "src": ["hipArt"]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-nerves",
+       "view": "The nerves in front",
+       "alt": "The right hip and pelvis from the front with two yellow nerves, each numbered.",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Femoral nerve",
+         "t": "L2 to L4. To iliacus, pectineus, sartorius and the quadriceps, with a branch to the joint.",
+         "src": ["antThigh", "sartorius", "hipJoint"],
+         "pin": [0.59, 0.36],
+         "card": "neuro:femoral-nerve"
+        },
+        {
+         "n": "Obturator nerve",
+         "t": "L2 to L4, through the obturator foramen. To the adductors, with a branch to the joint.",
+         "src": ["hip", "hipJoint"],
+         "pin": [0.66, 0.6],
+         "card": "neuro:obturator-nerve"
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-nerves-back",
+       "view": "The nerves behind",
+       "alt": "The right hip and pelvis from behind with three yellow nerves, each numbered.",
+       "prompt": "Name the three, and one that isn't shown",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Superior gluteal nerve",
+         "t": "L4 to S1. Leaves above piriformis. To gluteus medius, gluteus minimus and tensor fasciae latae, with a branch to the joint.",
+         "src": ["gmed", "hipJoint"],
+         "pin": [0.5, 0.315]
+        },
+        {
+         "n": "Sciatic nerve",
+         "t": "L4 to S3. Usually leaves below piriformis, then runs behind the hip joint. To the hamstrings and the back part of adductor magnus. Then it splits into the tibial and common fibular nerves, for the lower leg and foot.",
+         "src": ["hamAnat", "piri", "hipAnt", "addMag"],
+         "pin": [0.4, 0.45],
+         "card": "neuro:sciatic-nerve"
+        },
+        {
+         "n": "Nerve to quadratus femoris",
+         "t": "L4 to S1. It also supplies the inferior gemellus.",
+         "src": ["gemelli"],
+         "pin": [0.47, 0.525]
+        },
+        {
+         "n": "Inferior gluteal nerve",
+         "t": "L5 to S2. Gluteus maximus is the only muscle it supplies. It isn't in the 3D model.",
+         "src": ["gmax"]
+        }
+       ]
+      },
+      {
+       "h": "Pain in the wrong place",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Hip pain felt in the knee",
+         "t": "The obturator nerve reaches both joints, so a hip problem can be felt only in the thigh or knee. Check the hip when a knee hurts for no clear reason, most of all in a child or teenager.",
+         "src": ["sufe", "medThigh"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Movement",
+     "h": "How it moves",
+     "note": {
+      "t": "Books differ on the ranges, and rotation differs the most. Use the course's figures if they aren't the same.",
+      "src": ["hip", "hipRom", "cdcRom"]
+     },
+     "blocks": [
+      {
+       "h": "In the sagittal plane",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Flexion",
+         "t": "The thigh comes up. With the knee bent, the thigh meets the tummy. With the knee straight, tight hamstrings stop it sooner.",
+         "src": ["grayHip"],
+         "card": "found:flexion"
+        },
+        {
+         "n": "Extension",
+         "t": "The thigh goes back, but not far. The iliofemoral ligament goes tight.",
+         "src": ["grayHip", "ilfl"],
+         "card": "found:extension"
+        }
+       ],
+       "move": "hip-swing",
+       "label": "The leg from the side"
+      },
+      {
+       "h": "In the coronal plane",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Abduction",
+         "t": "The thigh goes out to the side. The pubofemoral ligament goes tight and stops it.",
+         "src": ["hip", "grayHip"],
+         "card": "found:abduction"
+        },
+        {
+         "n": "Adduction",
+         "t": "The thigh comes in until it meets the other one, or crosses in front of it.",
+         "src": ["grayHip"],
+         "card": "found:adduction"
+        }
+       ],
+       "move": "hip-lift",
+       "label": "The leg from the front"
+      },
+      {
+       "h": "In the transverse plane",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Medial rotation",
+         "t": "The femur rolls inwards. When you're sitting, your foot swings outwards.",
+         "src": ["hipJoint", "footTurn"],
+         "card": "found:medial-rotation"
+        },
+        {
+         "n": "Lateral rotation",
+         "t": "The femur rolls outwards. When you're sitting, your foot swings inwards, as it does when you rest an ankle on the other knee.",
+         "src": ["hipJoint", "footTurn"],
+         "card": "found:lateral-rotation"
+        }
+       ],
+       "move": "hip-turn",
+       "label": "The thigh from the front"
+      },
+      {
+       "h": "Put together",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Circumduction",
+         "t": "Up, out, back and in, one after another. The leg sweeps out a cone and the foot draws a circle.",
+         "src": ["grayHip", "circ"],
+         "card": "found:circumduction"
+        }
+       ]
+      },
+      {
+       "h": "Axis and usual range",
+       "cols": ["Axis", "Range"],
+       "rows": [
+        {
+         "h": "Flexion",
+         "c": ["Transverse, side to side", "120° to 135°"],
+         "src": ["hip", "hipJoint", "cdcRom"]
+        },
+        {
+         "h": "Extension",
+         "c": ["Transverse", "10° to 20°"],
+         "src": ["hip", "hipJoint", "cdcRom"]
+        },
+        {
+         "h": "Abduction",
+         "c": ["Sagittal, front to back", "40° to 45°"],
+         "src": ["hip", "hipJoint", "hipRom"]
+        },
+        {
+         "h": "Adduction",
+         "c": ["Sagittal", "10° to 25°"],
+         "src": ["hip", "hipJoint", "hipRom"]
+        },
+        {
+         "h": "Medial rotation",
+         "c": ["Longitudinal, down the leg", "15° to 30°"],
+         "src": ["hip", "hipJoint", "hipRom"]
+        },
+        {
+         "h": "Lateral rotation",
+         "c": ["Longitudinal", "35° to 45°"],
+         "src": ["hip", "hipJoint", "hipRom"]
+        }
+       ]
+      },
+      {
+       "h": "Standing on one leg",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Who holds you level",
+         "t": "Gluteus medius and minimus on the leg you're standing on. They pull down on that side of the pelvis so the other side can't drop.",
+         "src": ["trendSign", "gmed"],
+         "card": "msk:gluteus-medius"
+        },
+        {
+         "n": "Trendelenburg sign",
+         "t": "If they're weak, the pelvis drops on the side of the lifted leg. The weak side is the one being stood on.",
+         "src": ["trendSign"],
+         "card": "msk:trendelenburg-sign"
+        },
+        {
+         "n": "Why the load is so high",
+         "t": "Your weight falls near the middle of the body, not over the hip. The abductors balance it from close to the joint, so they have to pull hard, and that pull presses the joint together.",
+         "src": ["hipBio", "trendGait", "gmed"]
+        },
+        {
+         "n": "Measured in people",
+         "t": "Sensors in ten people's hip replacements found peaks of about 2.6 times body weight in walking, 2.8 standing on one leg and 1 in cycling. In the seven who jogged slowly, it was about 4.",
+         "src": ["hipLoads"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Ligaments",
+     "h": "Ligaments compared",
+     "intro": {
+      "t": "Three ligaments are thick parts of the capsule. They wind round the neck, so straightening the hip pulls them tight and holds the head in the socket.",
+      "src": ["hip", "hipJoint", "capsRev"]
+     },
+     "blocks": [
+      {
+       "pic": "joint-hip-ligs-front",
+       "view": "From the front",
+       "alt": "The right hip from the front with green bands across the joint, each numbered.",
+       "prompt": "One is shaped like an upside-down Y. Name its two branches, and the other one",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Iliofemoral ligament, lateral arm",
+         "t": "The outer branch of the Y, to the upper end of the intertrochanteric line.",
+         "src": ["ilfl"],
+         "pin": [0.385, 0.52]
+        },
+        {
+         "n": "Iliofemoral ligament, medial arm",
+         "t": "The inner branch, running almost straight down to the lower end of the line.",
+         "src": ["ilfl"],
+         "pin": [0.485, 0.65]
+        },
+        {
+         "n": "Pubofemoral ligament",
+         "t": "From the pubis, below and in front. In life it's a broader sheet than this.",
+         "src": ["hipJoint", "capsRev"],
+         "pin": [0.655, 0.61]
+        }
+       ]
+      },
+      {
+       "pic": "joint-hip-ligs-back",
+       "view": "From behind",
+       "alt": "The right hip from behind with green bands across the joint, one of them numbered.",
+       "prompt": "Name the main one at the back",
+       "hide": "all",
+       "items": [
+        {
+         "n": "Ischiofemoral ligament",
+         "t": "From the ischium, winding out across the back of the neck.",
+         "src": ["capsRev", "hip"],
+         "pin": [0.56, 0.505]
+        }
+       ]
+      },
+      {
+       "h": "What each one limits",
+       "cols": ["Name", "From", "To", "Limits"],
+       "rows": [
+        {
+         "h": "In front",
+         "c": ["Iliofemoral", "The AIIS and the rim of the socket beside it", "The intertrochanteric line", "Extension and lateral rotation. Its lateral arm also limits adduction"],
+         "src": ["hip", "grayHip", "ilfl", "capsArkel"]
+        },
+        {
+         "h": "Below and in front",
+         "c": ["Pubofemoral", "The superior pubic ramus", "The lower front of the capsule, blending with the ligament above it", "Abduction and extension, and lateral rotation when the hip is straight"],
+         "src": ["hip", "hipJoint", "grayHip", "capsRev"]
+        },
+        {
+         "h": "Behind",
+         "c": ["Ischiofemoral", "The ischium, below and behind the socket", "Across the back of the neck to the femur", "Medial rotation most of all. Also extension, and adduction when the hip is bent"],
+         "src": ["hip", "hipJoint", "capsRev", "capsArkel", "grayHip"]
+        },
+        {
+         "h": "Inside the joint",
+         "c": ["Ligament of the head", "The edges of the acetabular notch", "The fovea on the head", "Very little. A back-up near the end of range"],
+         "src": ["grayHip", "capsArkel"]
+        },
+        {
+         "h": "Across the notch",
+         "c": ["Transverse acetabular", "One side of the acetabular notch", "The other side", "No one movement. It completes the ring of the labrum"],
+         "src": ["grayHip", "hip"]
+        }
+       ]
+      },
+      {
+       "h": "Worth knowing",
+       "hide": "text",
+       "items": [
+        {
+         "n": "The strongest",
+         "t": "The iliofemoral ligament, often called the strongest in the body. It's also known as the Y ligament of Bigelow.",
+         "src": ["hip", "hipJoint", "grayHip"]
+        },
+        {
+         "n": "Standing at ease",
+         "t": "When you stand up straight, your weight falls just behind the hips and tips them into extension. The iliofemoral ligament holds, so the muscles can rest.",
+         "src": ["grayHip"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Injuries",
+     "extra": true,
+     "h": "Hip problems",
+     "blocks": [
+      {
+       "h": "The main ones",
+       "cols": ["What", "How", "Signs"],
+       "rows": [
+        {
+         "h": "Broken hip",
+         "c": ["A break of the upper femur, often through the neck", "Usually a fall in an older person with thinner bones", "Pain in the hip, groin or knee. Most people can't stand on it, but some can. The leg may look shorter and turned out"],
+         "src": ["hipFr", "nhsBrokenHip", "msdHip"]
+        },
+        {
+         "h": "Stress fracture",
+         "c": ["A small crack that builds up in the neck of the femur", "A lot of running, or a sudden increase in it", "Groin pain that comes on with running and eases with rest"],
+         "src": ["stressFr", "bjgpStress"]
+        },
+        {
+         "h": "Dislocation",
+         "c": ["The head leaves the socket, about 9 times in 10 backwards", "Great force, such as a bent knee hitting a dashboard. A replaced hip can come out much more easily", "Severe pain and a leg that won't move. The sciatic nerve is hurt in about 1 in 10"],
+         "src": ["hipPost", "hipAnt", "hipJoint"]
+        },
+        {
+         "h": "Osteoarthritis",
+         "c": ["The cartilage wears and the bone changes", "More common over 45", "Pain that's worse with walking, and stiffness"],
+         "src": ["nhsHip", "hipJoint"]
+        },
+        {
+         "h": "Impingement (FAI)",
+         "c": ["Extra bone on the neck (cam), the rim (pincer) or both, which pinches the labrum", "Comes on slowly, in younger, active people", "Pain in the groin with bending and turning in, such as deep squats or long sitting"],
+         "src": ["fai"]
+        },
+        {
+         "h": "Greater trochanteric pain",
+         "c": ["The gluteus medius and minimus tendons, more often than the bursa", "Most common in women in middle age", "Pain on the outer side, worse lying on it or on stairs"],
+         "src": ["gtps", "cuhGlut", "leap"]
+        },
+        {
+         "h": "Adductor strain",
+         "c": ["Usually adductor longus", "Sprinting, kicking or changing direction", "Sudden pain in the groin or inner thigh"],
+         "src": ["addStrain"]
+        },
+        {
+         "h": "Snapping hip",
+         "c": ["The iliotibial band over the greater trochanter, or iliopsoas over the front", "Repeated movement, as in dancing", "A click or snap. Usually painless"],
+         "src": ["snap"]
+        }
+       ]
+      },
+      {
+       "h": "In children",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Perthes disease",
+         "t": "The head loses its blood supply for a while, for no known reason. Mostly boys aged 4 to 10. It often starts as a limp that hardly hurts, or as pain in the knee.",
+         "src": ["perthes"]
+        },
+        {
+         "n": "Slipped upper femoral epiphysis",
+         "t": "The growth plate gives way and the head slips off the neck. The average age is 11 or 12, but teenagers get it too. The pain may only be in the knee. It needs treating quickly. If it's suspected, the child should stay off that leg and be seen the same day.",
+         "src": ["sufe"]
+        }
+       ]
+      },
+      {
+       "h": "In climbers",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Heel hooks",
+         "t": "They load the hamstrings hard with the hip deeply bent. In one report, two top climbers badly hurt theirs near the ischial tuberosity this way. One was torn off the bone. After surgery she competed again at 9 months, but not at the same level. The other had no surgery and gave up competing.",
+         "src": ["heelHook", "climbHip"]
+        },
+        {
+         "n": "Impingement",
+         "t": "Specialists who treat climbers name it as a major cause of hip and groin pain, and advise getting it looked at early.",
+         "src": ["climbHip"]
+        }
+       ]
+      },
+      {
+       "h": "When to get help",
+       "hide": "none",
+       "items": [
+        {
+         "n": "Call 999 or go to A&E",
+         "t": "If you can't walk or put weight on the leg, even without a fall. Or, after a fall or injury, if the pain is severe or the hip or leg is tingling or numb. Don't drive yourself.",
+         "src": ["nhsHip", "hipFr"]
+        },
+        {
+         "n": "If it may be from the back",
+         "t": "Some hip and buttock pain is. Call 999 or go to A&E if both legs are getting weak or numb, if you're numb round your genitals or bottom, if it's newly hard to pee, or if you can't control your bladder or bowels. Don't drive yourself.",
+         "src": ["nhsSciatica"]
+        },
+        {
+         "n": "Call 111 or get an urgent GP appointment",
+         "t": "If severe pain comes on without an injury, if the hip is swollen and hot or the skin has changed colour, or if you feel unwell with a fever.",
+         "src": ["nhsHip"]
+        },
+        {
+         "n": "After a fall in later life",
+         "t": "If the hip or groin is newly painful, get it checked the same day, even if walking is still possible.",
+         "src": ["msdHip", "hipFr"]
+        },
+        {
+         "n": "Groin pain from running",
+         "t": "If it comes on when you run and eases with rest, stop running and ask for an urgent GP appointment. It can be a stress fracture, and an early X-ray may look normal. If walking hurts too, keep your weight off that leg as much as you can, and call 111 if you can't be seen soon.",
+         "src": ["bjgpStress", "stressFr"]
+        },
+        {
+         "n": "See a GP",
+         "t": "If it stops you sleeping or doing normal things, is getting worse, hasn't improved after two weeks, or is stiff for more than half an hour after waking. Go sooner if you've had cancer, take steroids long term or drink heavily, as these can sometimes weaken the bone or its blood supply.",
+         "src": ["nhsHip", "avn", "hipFr"]
+        },
+        {
+         "n": "A child or teenager",
+         "t": "A GP should check any limp, or pain in the hip, thigh or knee, without a clear cause, and it's best not to wait and see. Go to A&E if the pain is sudden, they can't put weight on the leg, it's an odd shape or angle, they're unwell with a high temperature, they have severe pain low in the tummy, or it's getting worse.",
+         "src": ["nhsLimp", "sufe"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tab": "Strength",
+     "extra": true,
+     "h": "Strengthening",
+     "intro": {
+      "t": "Most of these come from hospital leaflets. Don't start them if you can't walk normally, or if a bad injury hasn't been checked. A little ache is fine if it soon settles. If one makes things worse, stop, and see a GP if it stays worse. After a break or an operation, follow your own physiotherapist's plan.",
+      "src": ["cuhHip", "cuhGlut", "berksGroin"]
+     },
+     "blocks": [
+      {
+       "h": "The side of the hip",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Side leg raise",
+         "t": "Stand and hold on to something. Lift one leg out to the side without twisting or leaning. A band round the legs makes it harder. The leg you're standing on is working too.",
+         "src": ["cuhHip"]
+        },
+        {
+         "n": "Side-lying leg lift",
+         "t": "Lie on your side with the lower knee bent. Keep the top leg straight, toes forwards, and lift it only as far as you can without rolling back. Leave it out if the outer side of your hip is sore.",
+         "src": ["cuhHip", "cuhGlut"]
+        },
+        {
+         "n": "Hip hitch",
+         "t": "Stand on a step next to a rail or wall, with one foot off the edge. Keep the knee you're standing on straight. Let the other side of the pelvis drop a little, then lift it level. Leave this out too if the outer side is sore.",
+         "src": ["emgMed", "cuhGlut"]
+        }
+       ],
+       "move": "hip-lift",
+       "label": "Take the leg out"
+      },
+      {
+       "h": "The back of the hip",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Bridge",
+         "t": "Lie on your back with your knees bent. Squeeze your buttocks and lift your bottom off the floor. Later, do it with one leg straight.",
+         "src": ["cuhHip"]
+        },
+        {
+         "n": "Step-up",
+         "t": "Step up onto a step or box next to a rail or wall, and stand tall. Leave this out as well if the outer side of your hip is sore. In muscle recordings, step-ups with heavy weights worked gluteus maximus harder than any other exercise reviewed, but that was one study of 15 people.",
+         "src": ["emgMax", "cuhGlut"]
+        }
+       ]
+      },
+      {
+       "h": "The front and inner side",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Knee lift",
+         "t": "Stand and hold on to something. Lift one knee until the hip and knee are both at a right angle.",
+         "src": ["cuhHip"]
+        },
+        {
+         "n": "Ball squeeze",
+         "t": "Lie on your back with your knees bent and a ball between them. Squeeze and hold for 5 seconds.",
+         "src": ["berksGroin"]
+        }
+       ]
+      },
+      {
+       "h": "How much",
+       "hide": "text",
+       "items": [
+        {
+         "n": "For a groin strain",
+         "t": "One NHS leaflet gives 10 to 20 ball squeezes, twice a day. It can be uncomfortable, but shouldn't make things much worse.",
+         "src": ["berksGroin"]
+        },
+        {
+         "n": "For pain on the outer side",
+         "t": "Best results take at least 12 weeks of exercise. Until it settles, avoid crossing your legs, hanging on one hip and lying on the sore side, and cut down on stairs and hills.",
+         "src": ["cuhGlut"]
+        },
+        {
+         "n": "With osteoarthritis",
+         "t": "You may expect exercise to make it worse, but being active and stronger usually helps. Doing too much too soon can harm the joint, so build up slowly.",
+         "src": ["nhsOa"]
+        }
+       ]
+      },
+      {
+       "h": "What the evidence says",
+       "hide": "text",
+       "items": [
+        {
+         "n": "Pain on the outer side",
+         "t": "In a trial of 204 people, about 3 in 4 were better after 8 weeks of advice and exercise. After one injection it was 3 in 5, and after waiting, 3 in 10. At a year, more of the exercise group still felt better, but their pain was no lower than after the injection.",
+         "src": ["leap"]
+        },
+        {
+         "n": "Osteoarthritis",
+         "t": "Across trials, exercise eased pain and made daily life easier by about 7 to 9 points out of 100, against no exercise. That's a small gain, and some people may not notice it.",
+         "src": ["oaHip"]
+        },
+        {
+         "n": "Impingement",
+         "t": "In a UK trial of 348 people, those given physiotherapy and those given keyhole surgery both improved. A year on, surgery was ahead by about 7 points out of 100 for quality of life. But the treatment caused serious problems, such as infections, in five people who had surgery and none who had physiotherapy.",
+         "src": ["fashion"]
+        },
+        {
+         "n": "Preventing groin problems",
+         "t": "Footballers in Norway who did one adductor exercise before and during the season were 41% less likely to report a groin problem. A later trial found it no better than other warm-up programmes, but many players did it less often than planned.",
+         "src": ["groinPrev", "groinPrev2"]
+        },
+        {
+         "n": "What these can't tell you",
+         "t": "Muscle recordings show how hard a muscle is working. They can't show on their own that an exercise makes it stronger over time, let alone that it prevents or heals an injury.",
+         "src": ["emgMeans"]
         }
        ]
       }
@@ -2261,7 +3869,7 @@
       },
       {
        "h": "When to get help",
-       "hide": "text",
+       "hide": "none",
        "items": [
         {
          "n": "Call 999",
@@ -2445,7 +4053,7 @@
         {
          "n": "What these can't tell you",
          "t": "What each exercise works comes mostly from muscle recordings, many in healthy young people. They show that a muscle is working hard, not that the exercise prevents or heals an injury.",
-         "src": ["exEmg", "pushUps"]
+         "src": ["exEmg", "pushUps", "emgMeans"]
         }
        ]
       }
@@ -3455,7 +5063,7 @@
       },
       {
        "h": "When to get help",
-       "hide": "text",
+       "hide": "none",
        "items": [
         {
          "n": "Go to A&E",
@@ -4588,7 +6196,7 @@
       },
       {
        "h": "When to get help",
-       "hide": "text",
+       "hide": "none",
        "items": [
         {
          "n": "Go to A&E after an injury",

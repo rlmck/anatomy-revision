@@ -24,7 +24,8 @@ interface Cover {
 function List({ b, at: key, cover }: { b: ListBlock; at: string; cover: Cover }) {
   const [picked, setPicked] = useState(-1);
   const list = useRef<HTMLOListElement>(null);
-  const hidden = (i: number) => cover.on && !cover.shown.has(`${key}.${i}`);
+  const covers = cover.on && b.hide !== "none";
+  const hidden = (i: number) => covers && !cover.shown.has(`${key}.${i}`);
   const pick = (i: number) => {
     if (hidden(i)) cover.show(`${key}.${i}`);
     else if (picked === i) return setPicked(-1);
@@ -90,7 +91,7 @@ function List({ b, at: key, cover }: { b: ListBlock; at: string; cover: Cover })
           );
           return (
             <li key={i} class={numbered ? undefined : "plain"}>
-              {x.pin || cover.on ? (
+              {x.pin || covers ? (
                 <button type="button" data-quick aria-pressed={x.pin ? picked === i : undefined} onClick={() => pick(i)}>
                   {body}
                 </button>
@@ -155,7 +156,7 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
   const [on, setOn] = useState(false);
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
   const cover: Cover = { on, shown, show: (key) => setShown((s) => new Set(s).add(key)) };
-  const all = c.blocks.reduce((n, b) => n + sizeOf(b), 0);
+  const all = c.blocks.reduce((n, b) => n + ("hide" in b && b.hide === "none" ? 0 : sizeOf(b)), 0);
   const cardIds = [...new Set(c.blocks.flatMap((b) => ("rows" in b ? b.rows : b.items).flatMap((x) => x.card ?? [])))];
   const flip = () => {
     setShown(new Set());
@@ -180,8 +181,8 @@ function Body({ app, c, place }: { app: App; c: Chapter; place: string }) {
       <p class="tally" role="status">
         {on && `Say each one to yourself, then tap to check. ${shown.size} of ${all} shown.`}
       </p>
-      {/* What's said in passing, the cards and the names of the sources could all give a covered answer away. */}
-      {!on && c.intro && <p class="intro">{c.intro.t}</p>}
+      {/* What's said in passing, the cards and the names of the sources could all give a covered answer away. What's said before an extra chapter is advice, so it stays. */}
+      {(!on || c.extra) && c.intro && <p class="intro">{c.intro.t}</p>}
       {c.blocks.map((b, i) => ("rows" in b ? <Table key={i} b={b} at={String(i)} cover={cover} /> : <List key={i} b={b} at={String(i)} cover={cover} />))}
       {!on && (
         <>

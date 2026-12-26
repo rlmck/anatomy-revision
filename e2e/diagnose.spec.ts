@@ -8,10 +8,11 @@ const { causes } = JSON.parse(readFileSync("content/pain.json", "utf8")) as { ca
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 /** Picks a place from the lists, as someone who can't tap the hand would. */
 async function pick(page: Page, part: string, where: string) {
-  await page.getByRole("button", { name: /from a list/ }).click();
+  await tap(page.getByRole("button", { name: /from a list/ }), false);
   await page.getByLabel("Which part?").selectOption(part);
   await page.getByLabel("Where on it?").selectOption(where);
-  await page.getByRole("button", { name: "Choose this" }).click();
+  // It comes up where the last button was, so pressing it straight away would count as a double tap.
+  await tap(page.getByRole("button", { name: "Choose this" }), false);
 }
 
 test("opens on the right hand, and a tap says what's under it", async ({ page, hasTouch }) => {

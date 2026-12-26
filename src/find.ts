@@ -86,7 +86,7 @@ function build(): Entry[] {
   out.push({ found: { id: "", name: "Sore hand or wrist?", about: "Tap where it hurts to see what it might be", kind: "diagnose", deck: "msk" }, name: "sore hand wrist finger thumb", also: "diagnose pain painful hurts hurt injury injured ache", text: "", base: 0 });
   for (const c of causes) out.push({ found: { id: c.id, name: c.name, about: c.sub, kind: "diagnose", deck: "msk" }, name: plain(c.name), also: "", text: "", base: -0.2 });
   for (const j of joints) out.push({ found: { id: j.id, name: `${titleOf(j)} in full`, about: "Bones, capsule, muscles, movement and ligaments", kind: "joint", deck: "msk" }, name: plain(`${j.name} in full`), also: plain(`${titleOf(j)} in full`), text: "", base: -0.5 });
-  for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
+  for (const c of cards) add({ id: c.id, name: c.term, about: c.definition, kind: "card", deck: c.deck }, `${c.definition} ${c.explanation} ${c.aid?.t ?? ""} ${c.aid?.m ?? ""} ${c.action ?? ""} ${c.nerve ?? ""} ${topicById.get(c.topic)!.name}`, 0.3);
   for (const s of [...structures, ...landmarks.map((l) => ({ ...l, kind: "bone" }))]) if (!cardById.has(s.id)) add({ id: s.id, name: s.name, about: `${KIND[s.kind]}${s.kind === "bone" && landmarks.some((l) => l.id === s.id) ? " landmark" : ""}, in the atlas`, kind: "part" }, "", -6.5); // things to learn come before things only drawn
   for (const j of JOINTS) if (!cardById.has(j.id)) add({ id: j.id, name: j.name, about: j.what!, kind: "part" }, "", -6.5);
   return out;

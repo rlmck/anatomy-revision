@@ -10,6 +10,8 @@ export interface Card {
   full?: string;
   definition: string;
   explanation: string;
+  /** A memory aid that's widely known, shown only when asked for. `t` is the aid, `m` what it stands for, `src` a page that gives it. */
+  aid?: { t: string; m?: string; src: string };
   tier: "core" | "extra";
   /** Teaching order for core cards. 1 is first. */
   rank?: number;

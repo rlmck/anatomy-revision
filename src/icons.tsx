@@ -26,6 +26,12 @@ const Icon = ({ children }: { children: preact.ComponentChildren }) => (
     {children}
   </svg>
 );
+/** A bow, for the string tied round a finger to remember something. */
+export const Knot = () => (
+  <Icon>
+    <path d="M12 10.500C9.500 5.500 4 4.500 4 8.500s5 4.500 8 2c3 2.500 8 2 8-2s-5.500-3-8 2M11.500 11.500L7 19.500M12.500 11.500L17 19.500" />
+  </Icon>
+);
 export const Undo = () => (
   <Icon>
     <path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3" />

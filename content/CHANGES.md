@@ -2652,3 +2652,169 @@ Some cards still sounded like "What's the x? It's x." These no longer use their 
 
 - Definition, before: Part of a nerve cell that holds the nucleus
 - Definition, now: Part of a neuron that holds the nucleus
+
+## Memory aids, 26 December 2026
+
+Well-known aids moved out of the explanation, or were added, and now sit behind a button. A second reader checked them all. The page that gives each one is its `src` in `cards.json`. These explanations changed:
+
+### Supine
+`found:supine`
+
+- Explanation, before: Memory aid: supine = on your spine. It is also the most common position for surgery.
+- Explanation, now: It is the most common position for surgery.
+
+### Crook lying
+`found:crook-lying`
+
+- Explanation, before: Memory aid: a crook is a bend, as in a shepherd's crook. Used as a starting position for abdominal and pelvic floor exercises.
+- Explanation, now: A crook is a bend, as in a shepherd's crook. Used as a starting position for abdominal and pelvic floor exercises.
+
+### Adduction
+`found:adduction`
+
+- Explanation, before: Memory aid: you add the limb back to the body. Opposite: abduction.
+- Explanation, now: Example: bringing a raised arm back down to your side, in the frontal plane. Opposite: abduction.
+
+### Supination
+`found:supination`
+
+- Explanation, before: Memory aid: you hold a bowl of soup in supination. The radius uncrosses from the ulna. Opposite: pronation.
+- Explanation, now: The radius uncrosses from the ulna. Opposite: pronation.
+
+### Valgus
+`found:valgus`
+
+- Explanation, before: Example: knock knees (genu valgum). The medial collateral ligament (MCL) resists valgus force at the knee. Memory aid: the L in valgus is for lateral.
+- Explanation, now: Example: knock knees (genu valgum). The medial collateral ligament (MCL) resists valgus force at the knee.
+
+### Saddle joint
+`msk:saddle-joint`
+
+- Explanation, before: It moves in two planes. At the thumb's carpometacarpal joint this helps the thumb reach across to the fingers (opposition). Memory aid: a rider sitting on a horse.
+- Explanation, now: It moves in two planes. At the thumb's carpometacarpal joint this helps the thumb reach across to the fingers (opposition). The bones fit together like a rider in a saddle.
+
+### True ribs
+`msk:true-ribs`
+
+- Explanation, before: Memory aid: a true rib has a true, direct link to the sternum. The others either share the cartilage of the rib above or don't reach it.
+- Explanation, now: A true rib has a true, direct link to the sternum. The others either share the cartilage of the rib above or don't reach it.
+
+### Trendelenburg sign
+`msk:trendelenburg-sign`
+
+- Explanation, before: It usually means weak hip abductors, gluteus medius and minimus, on the standing leg. Memory aid: the sound (good) side sags.
+- Explanation, now: It usually means weak hip abductors, gluteus medius and minimus, on the standing leg.
+
+### Afferent
+`neuro:afferent`
+
+- Explanation, before: Sensory nerves are afferent. Memory aid: afferent arrives.
+- Explanation, now: Sensory nerves are afferent. They bring news in from the skin, muscles, joints and organs.
+
+### Efferent
+`neuro:efferent`
+
+- Explanation, before: Motor nerves are efferent. In the somatic system they go to skeletal muscle. In the autonomic system they go to glands, the heart and smooth muscle. Memory aid: efferent exits.
+- Explanation, now: Motor nerves are efferent. In the somatic system they go to skeletal muscle. In the autonomic system they go to glands, the heart and smooth muscle.
+
+### Ventral root
+`neuro:ventral-root`
+
+- Explanation, before: Also called the anterior root. It joins the dorsal root to form a spinal nerve. Memory aid: DAVE, for dorsal afferent, ventral efferent.
+- Explanation, now: Also called the anterior root. It joins the dorsal root to form a spinal nerve.
+
+### Trigeminal nerve
+`neuro:trigeminal-nerve`
+
+- Explanation, before: It has three main branches: ophthalmic, maxillary and mandibular. Memory aid: 'tri' for three.
+- Explanation, now: It has three main branches: ophthalmic, maxillary and mandibular. That's the 'tri' in its name.
+
+### Phrenic nerve
+`neuro:phrenic-nerve`
+
+- Explanation, before: Roots C3 to C5. Memory aid: C3, 4 and 5 keep the diaphragm alive. Damage to the nerve on one side can paralyse that half of the diaphragm.
+- Explanation, now: Roots C3 to C5. Damage to the nerve on one side can paralyse that half of the diaphragm.
+
+### Tricuspid valve
+`cardio:tricuspid-valve`
+
+- Explanation, before: It has three cusps. Memory aid: you try (tri) before you buy (bi), as blood passes the tricuspid before the bicuspid (mitral) valve.
+- Explanation, now: It has three cusps. They stop blood flowing back into the atrium when the ventricle squeezes.
+
+### Bradycardia
+`cardio:bradycardia`
+
+- Explanation, before: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50. Memory aid: brady has the brakes on.
+- Explanation, now: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50. Think of brady as having the brakes on.
+
+### Systole
+`cardio:systole`
+
+- Explanation, before: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase. Memory aid: systole is the squeeze.
+- Explanation, now: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase. Think of systole as the squeeze.
+
+### Tidal volume
+`cardio:tidal-volume`
+
+- Explanation, before: About 500 mL at rest in an adult, often nearer 400 mL in women. Memory aid: like the tide, it goes in and out.
+- Explanation, now: About 500 mL at rest in an adult, often nearer 400 mL in women. Like the tide, it goes in and out.
+
+### Hypercapnia
+`cardio:hypercapnia`
+
+- Explanation, before: It can cause headache, drowsiness and confusion. Memory aid: hyper means high, and capnia refers to carbon dioxide.
+- Explanation, now: It can cause headache, drowsiness and confusion. Hyper means high, and capnia refers to carbon dioxide.
+
+### Palmar interossei
+`msk:palmar-interossei`
+
+- Explanation, before: They pull towards the middle finger, which has none of its own. The picture shows only the little finger's. The ulnar nerve supplies them. Memory aid: PAD, for palmar adduct.
+- Explanation, now: They pull towards the middle finger, which has none of its own. The picture shows only the little finger's. The ulnar nerve supplies them.
+
+### Dorsal interossei
+`msk:dorsal-interossei`
+
+- Explanation, before: There are four, and the middle finger has two of them, one for each side. To test them, ask the person to spread their fingers while you resist. The ulnar nerve supplies them. Memory aid: DAB, for dorsal abduct.
+- Explanation, now: There are four, and the middle finger has two of them, one for each side. To test them, ask the person to spread their fingers while you resist. The ulnar nerve supplies them.
+
+### Osteoblast
+`msk:osteoblast`
+
+- Explanation, before: Memory aid: blasts build. Some are walled in by the bone they make and become osteocytes.
+- Explanation, now: Some osteoblasts are walled in by the bone they make and become osteocytes.
+
+### Osteoclast
+`msk:osteoclast`
+
+- Explanation, before: Memory aid: clasts clear. It has many nuclei. Once it has cleared old or damaged bone, osteoblasts fill the gap with new bone. This is called remodelling.
+- Explanation, now: It has many nuclei. Once it has cleared old or damaged bone, osteoblasts fill the gap with new bone. This is called remodelling.
+
+### Pes anserinus
+`msk:pes-anserinus`
+
+- Explanation, before: The three are sartorius, gracilis and semitendinosus (Say Grace before Tea). The name is Latin for goose's foot. A bursa under the tendons can hurt, often on stairs or when getting up from a chair.
+- Explanation, now: The three are sartorius, gracilis and semitendinosus. The name is Latin for goose's foot. A bursa under the tendons can hurt, often on stairs or when getting up from a chair.
+
+### Erector spinae
+`msk:erector-spinae`
+
+- Explanation, before: They extend the back and hold posture. Three columns, from the outside in: iliocostalis, longissimus, spinalis (I Love Spine).
+- Explanation, now: They extend the back and hold posture. Three columns, from the outside in: iliocostalis, longissimus, spinalis.
+
+### Rotator cuff
+`msk:rotator-cuff`
+
+- Explanation, before: Supraspinatus, infraspinatus, teres minor and subscapularis (SITS).
+- Explanation, now: Supraspinatus, infraspinatus, teres minor and subscapularis.
+
+### External oblique
+`msk:external-oblique`
+
+- Explanation, before: The fibres run the way your fingers point with your hands in your pockets. It turns the trunk to the opposite side.
+- Explanation, now: It turns the trunk to the opposite side.
+
+### External intercostals
+`cardio:external-intercostals`
+
+- Explanation, before: At the front of the chest their fibres run down and in, the same way as external oblique. Think of hands in your pockets.
+- Explanation, now: At the front of the chest their fibres run down and in, the same way as external oblique.

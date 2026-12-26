@@ -2,7 +2,7 @@ import { useRef, useState } from "preact/hooks";
 import { type App, topicName } from "../app";
 import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Cross, Flag, Tick, Undo } from "../icons";
+import { Cross, Flag, Knot, Tick, Undo } from "../icons";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl, shows } from "../Plate";
 import { type Case, setOf } from "../play";
@@ -111,6 +111,32 @@ export function sourceName(url: string) {
   return new URL(url).hostname;
 }
 
+/** A well-known way to remember the card, kept behind a button so there's a chance to recall it first. Most cards have none. */
+export function MemoryAid({ card }: { card: Card }) {
+  const [shown, setShown] = useState("");
+  const on = shown === card.id;
+  const toggle = () => setShown(on ? "" : card.id);
+  useKeys({ m: card.aid && toggle });
+  if (!card.aid) return null;
+  return (
+    <div class="aid">
+      <button type="button" class="chip" aria-expanded={on} onClick={toggle}>
+        <Knot />
+        {on ? "Hide memory aid" : "Show memory aid"}
+        <kbd>M</kbd>
+      </button>
+      <div role="status">
+        {on && (
+          <>
+            <p class="saying">{card.aid.t}</p>
+            {card.aid.m && <p class="means">{card.aid.m}</p>}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
   const facts = FACTS.filter(([k]) => card[k]);
   return (
@@ -121,6 +147,7 @@ export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
           <b>You were asked:</b> {card.definition}
         </p>
       )}
+      <MemoryAid card={card} />
       {facts.length > 0 && (
         <table class="facts">
           <tbody>
@@ -270,6 +297,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
                 {card.full && <b>{card.full}. </b>}
                 {card.explanation}
               </p>
+              <MemoryAid card={card} />
               {pictures[card.id] && <Plate id={card.id} class="told" alt={shows(card)} eager give={180} />}
               {!step.right && cardById.has(picked) && (
                 <p class="other">

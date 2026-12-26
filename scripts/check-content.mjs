@@ -60,6 +60,9 @@ for (const c of cards) {
     const hit = words(c.term).find((w) => !GENERIC.has(w) && def.includes(w.slice(0, 6)));
     if (hit) fail("definition gives away the term", `${c.id}: "${hit}" in "${c.definition}"`);
   }
+  // Memory aids sit behind their own button. Each names a page that gives it, so none is made up here.
+  if (c.aid && (!c.aid.t?.trim() || !/^https:\/\/\S+$/.test(c.aid.src ?? ""))) fail("memory aid needs its words and a page that gives it", c.id);
+  if (/memory aid/i.test(c.explanation)) fail("memory aid belongs in aid, not the explanation", c.id);
   // The definition is often the question, so an explanation that only says it again teaches nothing.
   const said = new Set(stems(`${c.term} ${c.definition}`));
   const fresh = new Set(stems(c.explanation).filter((w) => !said.has(w)));

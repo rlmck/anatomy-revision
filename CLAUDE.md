@@ -36,6 +36,7 @@ Keep this list true.
 - A card mustn't go "What's the x? It's x." The definition says what the thing is without leaning on its own name, and the explanation adds something the definition didn't. `ask` in `src/quiz.ts` words the question to suit what's asked for.
 - A card whose term is an abbreviation has its whole name in `full`, shown under it once it's answered, never in a question.
 - A flashcard asked from its meaning leads with the explanation on the back, with the question as a small reminder, so that both sides don't look the same.
+- A memory aid is in `aid` (`t` the saying, `m` what it stands for, `src` a page that gives it), never in the explanation. It waits behind "Show memory aid", and a card without one has no button. The owner wants only widely known ones, nothing forced, so leave a card without rather than invent one.
 - British English everywhere, including anatomy spellings (haemoglobin, oesophagus, pneumatised). The owner wants only "Practice" on screen, so reword a sentence that needs the verb "practise".
 - Card ids are permanent, because saved progress is keyed on them. Reword a card freely, but never change or reuse its id.
 - A right quiz answer never makes a card "learnt", because it could be luck. Games, cases, Mix-ups and Quiz me only change cards already met.

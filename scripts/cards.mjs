@@ -16,8 +16,6 @@ const search = args[0]?.toLowerCase();
 
 const pictures = read("src/plates.json");
 const uses = Object.fromEntries(Object.entries({ game: "games", case: "cases", mixup: "mixups", viva: "viva", joint: "joints", condition: "conditions", pulse: "pulse" }).map(([k, f]) => [k, readFileSync(new URL(`../content/${f}.json`, import.meta.url), "utf8")]));
-/** A sentence written to make a card stick: a rhyme, a likeness or where the word comes from. */
-const HOOK = /[^.]*\b(memory aid|think of|picture a|remember|say grace|(is|the) latin (is )?for|latin for|shaped (a bit )?like|look(s)? like|(is|works|winds|join|built) .*\blike an? )\b[^.]*\.?/i;
 
 const index = read("content/cards.json").map((c) => {
   const pic = pictures[c.id];
@@ -27,8 +25,7 @@ const index = read("content/cards.json").map((c) => {
     file: pic?.f ?? null,
     shows: pic?.drawn ?? null,
     fact: c.explanation?.trim() || null,
-    memory: c.explanation?.match(HOOK)?.[0].trim() ?? null,
-    labelled: /memory aid/i.test(c.explanation ?? ""),
+    memory: c.aid ? [c.aid.t, c.aid.m].filter(Boolean).join(": ") : null,
     muscle: ["origin", "insertion", "action", "nerve"].filter((k) => c[k]),
     second: !!c.source2,
     ...Object.fromEntries(Object.entries(uses).map(([k, text]) => [k, text.includes(`"${c.id}"`)])),
@@ -36,8 +33,8 @@ const index = read("content/cards.json").map((c) => {
 });
 const KINDS = ["picture", "fact", "memory", "second", ...Object.keys(uses)];
 const have = (c, k) => (k === "photo" || k === "drawing" ? c.picture === k : k === "muscle" ? c.muscle.length > 0 : !!c[k]);
-for (const k of [no, has]) if (k && ![...KINDS, "photo", "drawing", "muscle", "labelled"].includes(k)) {
-  console.error(`"${k}" isn't something a card can have. Try: ${KINDS.join(", ")}, photo, drawing, muscle, labelled`);
+for (const k of [no, has]) if (k && ![...KINDS, "photo", "drawing", "muscle"].includes(k)) {
+  console.error(`"${k}" isn't something a card can have. Try: ${KINDS.join(", ")}, photo, drawing, muscle`);
   process.exit(1);
 }
 const list = index.filter((c) => (!no || !have(c, no)) && (!has || have(c, has)) && (!topic || c.topic === topic) && (!deck || c.deck === deck) && (!core || c.tier === "core") && (!search || c.id.includes(search) || c.term.toLowerCase().includes(search)));
@@ -61,8 +58,7 @@ else if (search) {
   row("Picture", "picture");
   console.log(`${"".padEnd(34)} ${list.filter((c) => c.picture === "photo").length} from the 3D body, ${list.filter((c) => c.picture === "drawing").length} drawn`);
   row("Fact beyond the definition", "fact");
-  row("Something to remember it by", "memory");
-  row("  of those, called a memory aid", "labelled");
+  row("Well-known memory aid", "memory");
   row("Second source", "second");
   for (const k of Object.keys(uses)) row(`In a ${k}`, k);
   const gaps = Object.entries(Object.groupBy(list.filter((c) => !c.picture), (c) => c.topic));

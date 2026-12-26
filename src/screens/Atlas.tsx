@@ -12,6 +12,7 @@ import { useFocus, useKeys } from "../hooks";
 import { Alone, Back, Bone, Book, Drop, Glass, JointIcon, Muscle, Nerve, Turn } from "../icons";
 import { Plate } from "../Plate";
 import { Page } from "./Root";
+import { MemoryAid } from "./Session";
 
 const KIND: Record<string, string> = { bone: "Bone", muscle: "Muscle", tendon: "Tendon or fascia", cartilage: "Cartilage", ligament: "Ligament", nerve: "Nervous system", artery: "Artery", vein: "Vein", lung: "Lung", airway: "Airway", valve: "Heart valve" };
 const KIND_OF: Record<string, string> = { "cardio:right-atrium": "Heart chamber", "cardio:left-atrium": "Heart chamber", "cardio:right-ventricle": "Heart chamber", "cardio:left-ventricle": "Heart chamber" };
@@ -751,6 +752,7 @@ export function Atlas({ app }: { app: App }) {
                 </ul>
               )}
               {card && !card.origin && <p class="more">{card.explanation}</p>}
+              {card && <MemoryAid card={card} />}
               {!card && <p class="more">There's no card on this one. It's here for the full picture.</p>}
               {!card && joint?.type && (
                 <div class="links">

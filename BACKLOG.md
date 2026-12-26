@@ -45,7 +45,7 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 - **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, lateral or medial cord of the brachial plexus, anterior interosseous artery, bursae, or anything inside the eye or ear. Those cards have a drawing.
 - **The 131 newly named nerve and vessel parts** had their relationships read twice, but where each one sits was only checked by its position in the model, not against a labelled plate one by one.
 - **The 40 joints in the atlas** aren't in the model. Each point was measured halfway between the two bones and looked at, but not compared with a labelled plate one by one. Their names, types and bones were read twice.
-- **Most cards have no memory aid.** `node scripts/cards.mjs --no memory` lists them.
+- **Most cards have no memory aid, on purpose.** Only widely known ones are used, each with a page that gives it. `node scripts/cards.mjs --has memory` lists them.
 - **The model's joint capsule and the ligament at the front of the ankle (ATFL)** look rough close up. The rotator cuff picture from behind hides subscapularis.
 
 ## Parked ideas

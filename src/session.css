@@ -23,6 +23,12 @@
 .answer .where { font-size: 15.5px; }
 .answer h1 { margin: 2px 0 6px; font-size: min(var(--h-phone), 40px); }
 .ex { margin-top: 10px; text-wrap: pretty; }
+/* A memory aid: a quiet button, then the saying in the voice of the card. */
+.aid { margin-top: 14px; }
+.aid .chip { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, var(--sheet)); }
+.aid .chip .ico { width: 20px; height: 20px; }
+.aid .saying { margin-top: 12px; color: var(--accent); font: 600 21px/1.28 var(--serif); text-wrap: balance; }
+.aid .means { margin-top: 4px; font-size: 16px; line-height: 1.42; text-wrap: pretty; }
 /* What an abbreviation stands for, straight under it. */
 .full { margin: -2px 0 8px; color: var(--accent); font-weight: 600; font-size: 18px; line-height: 1.25; }
 .asked { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.4; text-wrap: pretty; }
@@ -61,7 +67,7 @@
   .answer .face { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(600px, 100vh - 190px); }
   .answer .art { height: 100%; }
   .answer article { align-self: center; padding: 30px 48px; }
-  .answer h1 { font-size: min(var(--h-laptop), 58px); margin: 4px 0 10px; }
+  .answer h1 { font-size: min(calc(var(--h-laptop) * 0.86), 58px); margin: 4px 0 10px; }
   .answer.plain .face { display: flex; max-width: 940px; justify-content: center; }
   .answer.plain article { padding: 50px 80px; }
   .card footer { width: 100%; max-width: 560px; margin: 0; padding: 0; background: none; }

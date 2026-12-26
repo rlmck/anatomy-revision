@@ -12,8 +12,8 @@ const DATE = new Date().toLocaleDateString("en-GB", { dateStyle: "long", timeZon
 const VERSION = RUN ? `Version ${RUN}. Published ${DATE} (${process.env.GITHUB_SHA?.slice(0, 7)}).` : `Test version. Built ${DATE}.`;
 
 /**
- * `strip` is the bar Android draws below the tabs, and it can't change with the subject. So it's the page's plain colour,
- * --paper in style.css, and src/theme.ts picks between light and dark.
+ * `strip` is the bar Android draws below the tabs, and it can't change with the subject. So it's --strip in style.css, which
+ * every screen fades into, and src/theme.ts picks between light and dark.
  */
 const manifest = (strip: string) => ({
   name: "Anatomy revision",
@@ -92,7 +92,7 @@ export default defineConfig(({ command }) => ({
         runtimeCaching: [{ urlPattern: /\/atlas\/[^/]+\.bin$/, handler: "CacheFirst", options: { cacheName: "atlas", cacheableResponse: { statuses: [200] } } }],
         cleanupOutdatedCaches: true,
       },
-      manifest: manifest("#e9f1f6"),
+      manifest: manifest("#ffffff"),
     }),
   ],
   test: { include: ["tests/**/*.test.ts"] },

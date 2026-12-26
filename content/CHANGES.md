@@ -2745,13 +2745,13 @@ Well-known aids moved out of the explanation, or were added, and now sit behind 
 `cardio:bradycardia`
 
 - Explanation, before: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50. Memory aid: brady has the brakes on.
-- Explanation, now: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50. Think of brady as having the brakes on.
+- Explanation, now: It means a slow heartbeat, and is often normal in athletes and during sleep. Some American guidelines use below 50.
 
 ### Systole
 `cardio:systole`
 
 - Explanation, before: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase. Memory aid: systole is the squeeze.
-- Explanation, now: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase. Think of systole as the squeeze.
+- Explanation, now: The top number of a blood pressure reading (systolic) is the highest pressure, reached during this phase.
 
 ### Tidal volume
 `cardio:tidal-volume`

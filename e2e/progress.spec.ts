@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, pickTopic, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, subject, test } from "./helpers";
+import { answer, cards, colourIn, core, DAY, EVENING, importOld, open, pickTopic, position, presser, progressFile, type Saved, seedStage1, STAGE_1_LATER, stage1, stored, subject, test, nameOnBack } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const go = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).click();
@@ -238,7 +238,7 @@ test("weak spots and flagged cards can be gone over, and say so when there are n
   const [, total] = await position(page);
   for (let i = 1; i <= total; i++) {
     await page.keyboard.press("Space");
-    terms.push((await h1(page).textContent())!);
+    terms.push(await nameOnBack(page));
     await page.keyboard.press("2");
   }
   for (const t of worst) expect(terms).toContain(t);
@@ -252,12 +252,15 @@ test("the topic isn't shown when the word is what's being asked for", async ({ p
   await page.keyboard.press("c");
   let asked = 0;
   while (await page.locator(".ask").count()) {
-    if (await page.locator(".ask h1.def").count()) {
+    const def = (await page.locator(".ask h1.def").count()) > 0;
+    if (def) {
       asked++;
       expect(await page.locator(".ask").innerText()).toMatch(/^New card\n/);
     } else await expect(page.locator(".where")).toHaveText("New card, knee");
     await page.keyboard.press("Space");
-    await expect(page.locator(".where")).toContainText("knee");
+    // It's back once the word is up. When the word was the question, the word itself takes its place.
+    if (def) await expect(page.locator(".where")).toContainText("knee");
+    else await expect(page.locator(".answer .name")).toBeVisible();
     await page.keyboard.press("2");
   }
   expect(asked).toBeGreaterThan(0);

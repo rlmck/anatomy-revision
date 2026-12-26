@@ -1,6 +1,7 @@
 // Content rules that must hold before anything ships. Run: node scripts/check-content.mjs
 // Exits 1 if any rule fails.
 import { readFileSync, writeFileSync } from "node:fs";
+import { repeats } from "./repeats.mjs";
 
 const read = (f, each) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"), each);
 const cards = read("cards.json");
@@ -19,9 +20,17 @@ const GENERIC = new Set(
     "superior inferior medial lateral right cranial oxygen").split(" "),
 );
 const words = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 5);
-const stems = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4).map((w) => w.slice(0, 5));
+
+// What each flashcard asks under its name. One question can serve several cards, but a card has only one.
+const askOf = new Map();
+for (const { q, cards: ids } of read("asks.json"))
+  for (const id of ids) {
+    if (askOf.has(id)) fail("card has two questions in asks.json", id);
+    askOf.set(id, q);
+  }
 
 const live = new Set(cards.map((c) => c.id));
+for (const id of askOf.keys()) if (!live.has(id)) fail("question in asks.json for a card that isn't live", id);
 const ranks = new Map();
 
 const seen = { id: new Map(), term: new Map(), definition: new Map() };
@@ -63,10 +72,7 @@ for (const c of cards) {
   // Memory aids sit behind their own button. Each names a page that gives it, so none is made up here.
   if (c.aid && (!c.aid.t?.trim() || !/^https:\/\/\S+$/.test(c.aid.src ?? ""))) fail("memory aid needs its words and a page that gives it", c.id);
   if (/memory aid/i.test(c.explanation)) fail("memory aid belongs in aid, not the explanation", c.id);
-  // The definition is often the question, so an explanation that only says it again teaches nothing.
-  const said = new Set(stems(`${c.term} ${c.definition}`));
-  const fresh = new Set(stems(c.explanation).filter((w) => !said.has(w)));
-  if (fresh.size < 3) fail("explanation only repeats the definition", `${c.id}: "${c.explanation}"`);
+  for (const r of repeats(c, askOf.get(c.id))) fail("the back of the card repeats the front", `${c.id}: ${r}`);
 }
 for (const [t, n] of perTopic) if (n < 6) fail("topic has under 6 cards", `${t} (${n})`);
 
@@ -87,7 +93,7 @@ for (const id of live) if (!ever.has(id)) fail("new card isn't in ids.json. Run:
 
 // The commonest American spellings. "Meter" and "center" are left to a reader, because names use them.
 const AMERICAN = /\b(hemo\w+|esophag\w+|fibers?|color\w*|gray|celiac|edema|anemia|ischemi\w+|hematoma|orthopedic\w*|pediatric\w*|tumors?|labor|(?:pneumat|stabil|mobil|general|organ|recogn|local|minim|maxim)iz\w+|analyz\w+|paralyz\w+)\b/gi;
-for (const f of ["cards", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "pain", "topics"])
+for (const f of ["cards", "asks", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "pain", "topics"])
   read(`${f}.json`, (k, v) => {
     // Addresses, and the names of papers and pages, are left as they were published.
     if (typeof v === "string" && k !== "n" && !v.startsWith("https:")) for (const [w] of v.matchAll(AMERICAN)) fail("American spelling", `${f}.json: ${w}`);

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test, tap } from "./helpers";
+import { answer, BODY_WAIT, cards, cases, DAY, decide, EVENING, importOld, installed, oldProgress, open, play, position, presser, progressFile, publish, seedStage1, STAGE_1_LATER, subject, test, tap, nameOnBack } from "./helpers";
 
 /** Accessibility, layout and a picture of each screen, in both themes. Pictures land in test-results/screens. */
 async function look(page: Page, name: string, project: string, theme: string) {
@@ -138,7 +138,7 @@ for (const theme of ["light", "dark"] as const)
       await page.keyboard.press("Enter");
       for (let i = 0; i < muscles.length; i++) {
         await page.keyboard.press("Space");
-        if ((await page.getByRole("heading", { level: 1 }).textContent()) === "Deltoid") await shot("11-muscle-answer");
+        if ((await nameOnBack(page)) === "Deltoid") await shot("11-muscle-answer");
         await page.keyboard.press("2");
       }
       await page.keyboard.press("Escape");

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { type Card, cards } from "../src/content";
+import { askOf, type Card, cards } from "../src/content";
 import { ask, hidden, question } from "../src/quiz";
 
 const card = (id: string, term: string, definition: string, confuse: string[] = []): Card => ({ id, deck: "d", topic: "t", term, definition, explanation: "", tier: "core", source: "x", confuse });
@@ -34,10 +34,8 @@ it("never gives away the answer to a live card", () => {
   expect([...bad]).toEqual([]);
 });
 
-it("words the question to suit what's being asked for", () => {
-  const of = (id: string) => cards.find((c) => c.id === id)!;
-  expect(ask(of("found:medial"), "term")).toBe("What does this mean?");
-  expect(ask(of("msk:patella"), "term")).toBe("What is this?");
-  expect(ask(of("msk:deltoid"), "term")).toBe("What is this, and what does it do?");
-  expect(ask(of("msk:patella"), "definition")).toBe("What's this called?");
+it("asks something of its own under every name on a flashcard, and never in a quiz, where it could point to an option", () => {
+  for (const c of cards) expect(askOf.get(c.id), c.id).toMatch(/\?$/);
+  expect(askOf.get("msk:glenohumeral-joint")).toBe("What kind of joint is it, and which bones meet there?");
+  expect(new Set(cards.map((c) => ask(c, "term")))).toEqual(new Set(["What does this mean?", "Which description fits?"]));
 });

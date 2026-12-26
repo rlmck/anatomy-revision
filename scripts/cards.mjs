@@ -2,10 +2,12 @@
 //   node scripts/cards.mjs                      counts: pictures, facts, memory aids and where cards are used
 //   node scripts/cards.mjs --no memory          cards without one (picture, fact, memory, game, case, mixup, viva, second)
 //   node scripts/cards.mjs --no memory --core   only core cards. Also --topic vessel, --deck cardio
+//   node scripts/cards.mjs --has repeat         cards whose back only says what the front did, either way round
 //   node scripts/cards.mjs --has drawing        cards with one. A picture is either "photo" (the 3D body) or "drawing"
 //   node scripts/cards.mjs capillary            everything about the cards whose id or name matches
 //   Add --json for a list that another script can read.
 import { readFileSync } from "node:fs";
+import { repeats } from "./repeats.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
 const args = process.argv.slice(2);
@@ -17,6 +19,8 @@ const search = args[0]?.toLowerCase();
 const pictures = read("src/plates.json");
 const uses = Object.fromEntries(Object.entries({ game: "games", case: "cases", mixup: "mixups", viva: "viva", joint: "joints", condition: "conditions", pulse: "pulse" }).map(([k, f]) => [k, readFileSync(new URL(`../content/${f}.json`, import.meta.url), "utf8")]));
 
+const askOf = new Map(read("content/asks.json").flatMap((a) => a.cards.map((id) => [id, a.q])));
+
 const index = read("content/cards.json").map((c) => {
   const pic = pictures[c.id];
   return {
@@ -27,12 +31,14 @@ const index = read("content/cards.json").map((c) => {
     fact: c.explanation?.trim() || null,
     memory: c.aid ? [c.aid.t, c.aid.m].filter(Boolean).join(": ") : null,
     muscle: ["origin", "insertion", "action", "nerve"].filter((k) => c[k]),
+    asks: askOf.get(c.id) ?? null,
+    repeats: repeats(c, askOf.get(c.id)),
     second: !!c.source2,
     ...Object.fromEntries(Object.entries(uses).map(([k, text]) => [k, text.includes(`"${c.id}"`)])),
   };
 });
-const KINDS = ["picture", "fact", "memory", "second", ...Object.keys(uses)];
-const have = (c, k) => (k === "photo" || k === "drawing" ? c.picture === k : k === "muscle" ? c.muscle.length > 0 : !!c[k]);
+const KINDS = ["picture", "fact", "memory", "repeat", "second", ...Object.keys(uses)];
+const have = (c, k) => (k === "photo" || k === "drawing" ? c.picture === k : k === "muscle" ? c.muscle.length > 0 : k === "repeat" ? c.repeats.length > 0 : !!c[k]);
 for (const k of [no, has]) if (k && ![...KINDS, "photo", "drawing", "muscle"].includes(k)) {
   console.error(`"${k}" isn't something a card can have. Try: ${KINDS.join(", ")}, photo, drawing, muscle`);
   process.exit(1);
@@ -44,6 +50,8 @@ else if (search) {
   for (const c of list) {
     console.log(`\n${c.term}  (${c.id}, ${c.topic}, ${c.tier})`);
     console.log(`  Picture     ${c.picture ? `${c.picture}, public/plates/${c.file}${c.shows ? `: ${c.shows}` : ""}` : "none"}`);
+    console.log(`  Asks        ${c.asks ?? "no question of its own"}`);
+    if (c.repeats.length) console.log(`  Repeats     ${c.repeats.join("; ")}`);
     console.log(`  Fact        ${c.fact ?? "none"}`);
     console.log(`  Memory aid  ${c.memory ?? "none"}`);
     console.log(`  Also in     ${Object.keys(uses).filter((k) => c[k]).join(", ") || "nothing else"}`);
@@ -60,6 +68,7 @@ else if (search) {
   row("Fact beyond the definition", "fact");
   row("Well-known memory aid", "memory");
   row("Second source", "second");
+  console.log(`${"Back only repeats the front".padEnd(34)} ${String(list.filter((c) => have(c, "repeat")).length).padStart(4)} do`);
   for (const k of Object.keys(uses)) row(`In a ${k}`, k);
   const gaps = Object.entries(Object.groupBy(list.filter((c) => !c.picture), (c) => c.topic));
   if (gaps.length) console.log(`\nNo picture, by topic: ${gaps.map(([t, x]) => `${t} ${x.length}`).join(", ")}`);

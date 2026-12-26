@@ -1,6 +1,6 @@
 import { useRef, useState } from "preact/hooks";
 import { type App, topicName } from "../app";
-import { type Card, cardById } from "../content";
+import { askOf, type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Knot, Tick, Undo } from "../icons";
 import { deal, flip } from "../motion";
@@ -213,8 +213,9 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   };
   useKeys(shown ? { "1": rate(false), "2": rate(true) } : { " ": show, Enter: show });
 
+  const byTerm = step.side === "term";
   // The topic is held back when the word is what's being asked for: "Knee" above a question about the knee joint gives it away.
-  const topic = step.side === "term" || shown ? topicName(card) : "";
+  const topic = byTerm || shown ? topicName(card) : "";
   const where = step.kind === "new" ? (topic ? `New card, ${lower(topic)}` : "New card") : topic;
   const art = !!pictures[card.id];
   return (
@@ -223,26 +224,42 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
       <section class="face" ref={face} onClick={shown ? undefined : show}>
         {shown && art && <Art card={card} />}
         <article>
-          {where && <p class="where">{where}</p>}
-          {shown || step.side === "term" ? (
-            <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
-              {card.term}
-            </h1>
+          {/* The biggest words on the back are always the answer. What was on the front comes back only as a small reminder. */}
+          {shown && byTerm ? (
+            <>
+              <p class="name">
+                <b>{card.term}</b>
+                {card.full && <span>{card.full}</span>}
+              </p>
+              <h1 ref={heading} tabIndex={-1} class="def">
+                {card.definition}
+              </h1>
+            </>
           ) : (
-            <h1 ref={heading} tabIndex={-1} class="def">
-              {card.definition}
-            </h1>
+            <>
+              {where && <p class="where">{where}</p>}
+              {shown || byTerm ? (
+                <h1 ref={heading} tabIndex={-1} style={termSize(card.term)}>
+                  {card.term}
+                </h1>
+              ) : (
+                <h1 ref={heading} tabIndex={-1} class="def">
+                  {card.definition}
+                </h1>
+              )}
+              {shown && card.full && <p class="full">{card.full}</p>}
+            </>
           )}
           {shown ? (
             <>
-              {card.full && <p class="full">{card.full}</p>}
-              {/* The question isn't repeated as if it were the answer. What's new comes first. */}
-              {step.side === "term" && <p class="q">{card.definition}</p>}
-              <Answer card={card} asked={step.side === "definition"} />
+              <Answer card={card} asked={!byTerm} />
               <FlagButton app={app} card={card} />
             </>
           ) : (
-            <p class="q">{ask(card, step.side)} Say it, then check.</p>
+            <>
+              <p class="q">{(byTerm && askOf.get(card.id)) || ask(card, step.side)}</p>
+              <p class="hint">Say it, then check.</p>
+            </>
           )}
         </article>
       </section>

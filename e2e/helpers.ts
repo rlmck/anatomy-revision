@@ -289,3 +289,6 @@ export const colourIn = (page: Page, selector: string) =>
       }
     return n ? sum / n : 0;
   });
+
+/** The name on the back of a flashcard: the heading, or the small line above it when the name was the question. */
+export const nameOnBack = async (page: Page) => (await page.locator(".answer").locator(".name b, h1:not(.def)").first().textContent())!;

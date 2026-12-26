@@ -2818,3 +2818,43 @@ Well-known aids moved out of the explanation, or were added, and now sit behind 
 
 - Explanation, before: At the front of the chest their fibres run down and in, the same way as external oblique. Think of hands in your pockets.
 - Explanation, now: At the front of the chest their fibres run down and in, the same way as external oblique.
+
+## Changed on the evening of 26 December 2026
+
+The back of a flashcard now leads with the answer whichever way round it's asked, and the front asks something of its own (`content/asks.json`). These six opened by saying the question again. No facts are new.
+
+### Inferior vena cava
+`cardio:inferior-vena-cava`
+
+- Explanation, before: The largest vein in the body. It starts at about the level of L5, where the two common iliac veins join. They drain the legs and pelvis.
+- Explanation, now: It starts at about the level of L5, where the two common iliac veins join. They drain the legs and pelvis. No vein in the body is larger.
+
+### Gas exchange
+`cardio:gas-exchange`
+
+- Explanation, before: Oxygen moves into the blood and carbon dioxide moves out. Both cross by diffusion, helped by the very thin walls of the alveoli and capillaries.
+- Explanation, now: Both cross by diffusion, helped by the very thin walls of the alveoli and capillaries. Oxygen goes into the blood and carbon dioxide comes out.
+
+### Ischial tuberosity
+`msk:ischial-tuberosity`
+
+- Explanation, before: Part of the ischium. Origin of the hamstrings (except the short head of biceps femoris).
+- Explanation, now: Origin of the hamstrings (except the short head of biceps femoris). It's part of the ischium.
+
+### Axon hillock
+`neuro:axon-hillock`
+
+- Explanation, before: It joins the axon to the cell body. All the signals coming in are added up here. If they reach the threshold, an action potential sets off along the axon.
+- Explanation, now: All the signals coming in are added up here, where the axon joins the cell body. If they reach the threshold, an action potential sets off along the axon.
+
+### Oxygen saturation
+`cardio:oxygen-saturation`
+
+- Explanation, before: It shows how much of the haemoglobin is carrying oxygen. A pulse oximeter (SpO2) usually reads 95% or more in healthy people. UK treatment aims for 94–98% in most acutely ill adults, but 88–92% in those at risk of carbon dioxide building up.
+- Explanation, now: A pulse oximeter (SpO2) usually reads 95% or more in healthy people. UK treatment aims for 94–98% in most acutely ill adults, but 88–92% in those at risk of carbon dioxide building up.
+
+### Pleura
+`cardio:pleura`
+
+- Explanation, before: Visceral pleura covers the lungs; parietal pleura lines the chest wall.
+- Explanation, now: The inner layer, on the lungs, is the visceral pleura. The outer layer, on the chest wall, is the parietal pleura.

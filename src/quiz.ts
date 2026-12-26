@@ -58,10 +58,9 @@ export function question(card: Card, cards: readonly Card[], random: Random): { 
   return b.hidden > a.hidden ? { side: second, options: b.ids } : { side: first, options: a.ids };
 }
 
-/** How a card is asked. "What does it mean?" suits a word such as medial, but not a bone or a nerve. */
+/** What's asked of any card, whichever it is. A flashcard that shows the name asks something of its own instead: see `askOf`. */
 export function ask(card: Card, side: Side): string {
   const word = card.deck === "found";
   if (side === "definition") return word ? "What's the word for this?" : "What's this called?";
-  if (word) return "What does this mean?";
-  return card.action || card.topic === "cranial" || card.topic === "nerve" ? "What is this, and what does it do?" : "What is this?";
+  return word ? "What does this mean?" : "Which description fits?";
 }

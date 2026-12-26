@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, tap, test } from "./helpers";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, tap, test, nameOnBack } from "./helpers";
 
 test("one tap from opening the app to the first question", async ({ page, hasTouch }) => {
   await open(page);
@@ -39,12 +39,12 @@ test("the back of a flashcard doesn't just repeat the front", async ({ page }) =
     await expect(page.locator(".card.answer")).toBeVisible();
     seen.add(def ? "definition" : "term");
     const card = cards.find((c) => (def ? c.definition : c.term) === front)!;
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(card.term);
-    // Asked from its meaning, the card leads with something new, and the question is only a small reminder.
+    // Whichever way round, the biggest words on the back are the answer and never what was on the front.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(def ? card.term : card.definition);
     if (def) {
       await expect(page.locator(".answer .q")).not.toHaveText(card.definition);
       await expect(page.locator(".answer .asked")).toBeVisible();
-    } else await expect(page.locator(".answer .q")).toHaveText(card.definition);
+    } else await expect(page.locator(".answer .name b")).toHaveText(card.term);
     await page.keyboard.press("2");
     await expect(page.locator(".card.ask")).toBeVisible();
   }
@@ -140,7 +140,7 @@ test("a card can be flagged from its answer and is listed on Progress", async ({
   await open(page);
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");
-  const term = (await page.getByRole("heading", { level: 1 }).textContent())!;
+  const term = await nameOnBack(page);
   await page.keyboard.press("f");
   await expect(page.getByRole("button", { name: /Flagged/ })).toHaveAttribute("aria-pressed", "true");
   await page.reload();

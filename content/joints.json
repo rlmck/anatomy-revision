@@ -703,14 +703,14 @@
         },
         {
          "n": "Medial meniscus",
-         "t": "Shaped like a C. Its front end attaches in front of the ACL. Its back end attaches just in front of the PCL.",
+         "t": "A pad shaped like a C. Its front end attaches in front of the ACL. Its back end attaches just in front of the PCL.",
          "src": ["menisci", "grayKnee"],
          "pin": [0.755, 0.31],
          "card": "msk:medial-meniscus"
         },
         {
          "n": "Lateral meniscus",
-         "t": "Nearly a full circle. Its front end attaches just in front of the intercondylar eminence, and its back end just behind it.",
+         "t": "A pad that's nearly a full circle. Its front end attaches just in front of the intercondylar eminence, and its back end just behind it.",
          "src": ["latMen", "menisci"],
          "pin": [0.315, 0.375],
          "card": "msk:lateral-meniscus"
@@ -2472,7 +2472,7 @@
         },
         {
          "n": "If it may be from the back",
-         "t": "Some hip and buttock pain is. Call 999 or go to A&E if the pain runs down both legs, if both legs are very weak or numb or getting that way, if you're numb round your genitals or bottom, if it's newly hard to pee, or if you can't control your bladder or bowels. Don't drive yourself.",
+         "t": "Some hip and buttock pain is. Call 999 or go to A&E if the pain runs down both legs, if both legs are very weak or numb or getting that way, if you're numb round your genitals or bottom, if it's newly hard or impossible to pee, or if you can't control your bladder or bowels or don't notice when you need to go. Don't drive yourself.",
          "src": ["nhsSciatica"]
         },
         {
@@ -2482,7 +2482,7 @@
         },
         {
          "n": "After a fall in later life",
-         "t": "If the hip or groin is newly painful, get it checked the same day, even if walking is still possible. Call 111 if you're not sure where to go. If the pain is severe, call 999 or go to A&E.",
+         "t": "If the hip or groin is newly painful, call 999 or go to A&E if the pain is severe or you can't put weight on the leg. Otherwise get it checked the same day, even if you can still walk. Call 111 if you're not sure where to go.",
          "src": ["nhsBrokenHip", "msdHip", "hipFr"]
         },
         {
@@ -2509,7 +2509,7 @@
      "extra": true,
      "h": "Strengthening",
      "intro": {
-      "t": "Most of these come from hospital leaflets. Get checked before you start if you've newly begun to limp or have had a bad injury. A little ache is fine if it soon settles. If one makes things worse, stop, and see a GP if it stays worse. After a break or an operation, follow your own physiotherapist's plan.",
+      "t": "Most of these come from hospital leaflets. Get checked before you start if you've newly begun to limp, or have had a bad injury that hasn't been looked at. A little ache is fine if it soon settles. If one makes things worse, stop, and see a GP if it stays worse. After a break or an operation, follow your own physiotherapist's plan.",
       "src": ["cuhHip", "cuhGlut", "berksGroin"]
      },
      "blocks": [
@@ -2600,7 +2600,7 @@
         },
         {
          "n": "Osteoarthritis",
-         "t": "Across trials, exercise eased pain and made daily life easier by about 7 to 9 points out of 100, against no exercise. That's a small gain, and some people may not notice it. In two small trials against a dummy treatment, it helped daily life but made little difference to pain.",
+         "t": "Across trials, exercise eased pain and made daily life easier by about 7 to 9 points out of 100, against no exercise. That's a small gain, and some people may not notice it. In two small trials against a dummy treatment, it may have made daily life slightly easier, but made little or no difference to pain.",
          "src": ["oaHip"]
         },
         {
@@ -3057,7 +3057,7 @@
        ]
       },
       {
-       "h": "Where it attaches",
+       "h": "Where the capsule attaches",
        "hide": "text",
        "items": [
         {
@@ -3607,8 +3607,8 @@
          "card": "found:lateral-rotation"
         },
         {
-         "n": "On the way up",
-         "t": "The arm also turns outwards, by about 10° to 50°, depending on the direction. This is thought to keep the greater tubercle clear of the acromion.",
+         "n": "As the arm lifts",
+         "t": "It also turns outwards, by about 10° to 50°, depending on the direction of the lift. This is thought to keep the greater tubercle clear of the acromion.",
          "src": ["pins", "turnClear"]
         },
         {
@@ -3776,7 +3776,7 @@
          "src": ["scj"]
         }
        ],
-       "prompt": "Name the three, and one behind that isn't marked"
+       "prompt": "Name the three, and one that isn't marked"
       },
       {
        "h": "Why the back of that joint matters",
@@ -3807,11 +3807,11 @@
         },
         {
          "n": "Which ones",
-         "t": "SLAP tears and impingement were almost level, then dislocations. The clinic is known for treating shoulders, and people with sudden injuries often go elsewhere, so other places may see a different mix.",
+         "t": "SLAP tears and impingement (both in the table below) were almost level, then dislocations. The clinic is known for treating shoulders, and people with sudden injuries often go elsewhere, so other places may see a different mix.",
          "src": ["clinic"]
         },
         {
-         "n": "Scans of climbers with no pain",
+         "n": "What scans show",
          "t": "50 elite climbers with no pain had both shoulders scanned. 80% of the shoulders showed changes in the cuff tendons and 69% in the labrum, yet all had full strength. So something on a scan isn't always the cause of pain.",
          "src": ["climbScan"]
         },
@@ -3911,7 +3911,7 @@
        "items": [
         {
          "n": "Strength in turning the arm",
-         "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if the gap does harm.",
+         "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if being relatively stronger at turning in does harm.",
          "src": ["climbStrength"]
         },
         {
@@ -4404,7 +4404,7 @@
        "items": [
         {
          "n": "Articular disc",
-         "t": "Fibrocartilage, hollow on both faces and thinnest in the middle. It runs from the ulnar styloid across to the bone on the thumb side.",
+         "t": "Fibrocartilage, hollow on both faces and thinnest in the middle. It runs from the ulnar styloid across to the near edge of the other forearm bone.",
          "src": ["tfccAnat"],
          "pin": [0.53, 0.56],
          "card": "msk:fibrocartilage"
@@ -4850,7 +4850,7 @@
        "items": [
         {
          "n": "Where it happens",
-         "t": "Not at the wrist, which can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
+         "t": "In the forearm, not at the wrist, which can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
          "src": ["radiocarpal", "wrist"],
          "card": "found:pronation"
         },
@@ -5251,13 +5251,13 @@
         {
          "n": "Proximal phalanx",
          "t": "The first bone of a finger.",
-         "src": ["handBones", "mcpJoint"],
+         "src": ["handBones"],
          "pin": [0.405, 0.36]
         },
         {
          "n": "Head of a metacarpal",
          "t": "Meets the proximal phalanx. It's what you see as the knuckle when you make a fist.",
-         "src": ["mcpLig"],
+         "src": ["mcpLig", "mcpJoint"],
          "pin": [0.4, 0.475],
          "card": "msk:metacarpals"
         },
@@ -5475,8 +5475,8 @@
          "src": ["mcpLig", "extLac"]
         },
         {
-         "n": "A pinch",
-         "t": "The thumb's ulnar collateral ligament steadies it, on the side facing the index finger. It can tear if the thumb is forced outwards.",
+         "n": "What steadies a pinch",
+         "t": "The thumb's ulnar collateral ligament, on the side facing the index finger. It can tear if the thumb is forced outwards.",
          "src": ["uclInj"]
         },
         {
@@ -5703,7 +5703,7 @@
         },
         {
          "n": "Lateral bands",
-         "t": "One each side. They join again and end on the last phalanx, straightening the end joint.",
+         "t": "One each side. They join again and end on the last phalanx, straightening the end joint. The whole sheet is called the extensor hood.",
          "src": ["extLac"]
         },
         {
@@ -5969,13 +5969,13 @@
        "items": [
         {
          "n": "What spreads them",
-         "t": "The dorsal interossei, away from the middle finger. This is abduction. The little finger has its own muscle for it, abductor digiti minimi.",
+         "t": "The dorsal interossei, which move them away from the middle finger. This is abduction. The little finger has its own muscle for it, abductor digiti minimi.",
          "src": ["inteross", "handMuscles"],
          "card": "found:abduction"
         },
         {
          "n": "What brings them back",
-         "t": "The palmar interossei, towards the middle finger. This is adduction.",
+         "t": "The palmar interossei, which draw them towards the middle finger. This is adduction.",
          "src": ["inteross"],
          "card": "found:adduction"
         }

@@ -295,10 +295,10 @@ export class App {
     this.undo = { of: run === this.practice ? "practice" : "session", run, records: [...new Set(ids)].map((id) => [id, this.records.get(id)]), played: this.played, mixed: this.mixed };
   }
 
-  /** Whether the last answer on this screen can still be taken back. Not in a game, where a slip hardly counts. */
+  /** Whether the last answer on this screen can still be taken back. Not in a game, where a slip hardly counts, nor once a session or round is over. */
   get canUndo() {
     const now = this.run;
-    return !!this.undo && !!now && ["session", "done", "round", "results"].includes(this.screen) && this.undo.of === (now === this.practice ? "practice" : "session");
+    return !!this.undo && !!now && ["session", "round"].includes(this.screen) && this.undo.of === (now === this.practice ? "practice" : "session");
   }
 
   /** Takes back the last answer: the card goes back to exactly what was saved before it, and its question returns. */
@@ -316,11 +316,8 @@ export class App {
     this.drawn++;
     this.returned = run;
     this.save({ records: back, gone, played, mixed, [of]: run });
-    if (this.screen === "done" || this.screen === "results") this.go(of === "session" ? "session" : "round", { replace: true });
-    else {
-      this.changed();
-      scrollTop();
-    }
+    this.changed();
+    scrollTop();
   }
 
   get card(): Card | null {

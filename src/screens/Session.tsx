@@ -73,7 +73,7 @@ export function SessionScreen({ app, step }: { app: App; step: Step }) {
 }
 
 /** Takes back the last answer, for when a thumb slips. */
-export function UndoButton({ app }: { app: App }) {
+function UndoButton({ app }: { app: App }) {
   return (
     <button type="button" class="undo" onClick={() => app.takeBack()}>
       <Undo />

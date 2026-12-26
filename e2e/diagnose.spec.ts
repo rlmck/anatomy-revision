@@ -65,6 +65,28 @@ test("a pop on a crimp comes to a pulley, with how to get over it", async ({ pag
   await expect(heading(page)).toHaveText("What it might be");
 });
 
+test("a small niggle is told when to see a physio, not to go and see one", async ({ page, hasTouch }) => {
+  await open(page);
+  await page.goto("./#/diagnose");
+  await pick(page, "Ring finger", "Base of the ring finger, palm side");
+  await tap(page.getByRole("button", { name: "This is the spot" }), hasTouch);
+  await tap(page.getByRole("button", { name: "None of these" }), hasTouch);
+  await tap(page.getByRole("button", { name: /Bit by bit/ }), hasTouch);
+  await tap(page.getByRole("button", { name: /Bending it against something/ }), hasTouch);
+  await tap(page.getByRole("button", { name: "Next" }), hasTouch);
+  await tap(page.getByRole("button", { name: "The same at every angle" }), hasTouch);
+  await tap(page.getByRole("button", { name: /^Crimps/ }), hasTouch);
+  await tap(page.getByRole("button", { name: "None of these" }), hasTouch);
+  await expect(heading(page)).toHaveText("What it might be");
+  await expect(page.getByText(/^Most hand and wrist pain settles/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "When to see a physio" })).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator(".likely")).not.toContainText(/seen|checked|today/);
+  await tap(page.locator(".likely a").first(), hasTouch);
+  await expect(page.getByRole("heading", { name: "When to see a physio" })).toBeVisible();
+  await expect(page.locator(".flags, .urgent, .see-first")).toHaveCount(0);
+});
+
 test("an answer that can't wait stops everything", async ({ page, hasTouch }) => {
   await open(page);
   await page.goto("./#/diagnose");

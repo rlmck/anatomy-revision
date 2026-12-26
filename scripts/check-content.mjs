@@ -360,7 +360,8 @@ const lights = (where, ids) => {
     if (!names.every((n) => handParts.includes(`"${n}`) || inBody.includes(`"${n}"`))) fail("part of the hand to light up doesn't exist", `${where}: ${id}`);
   }
 };
-for (const k of ["honest", "soon", "none"]) claims(k, pain[k]);
+for (const k of ["honest", "none"]) claims(k, pain[k]);
+for (const [k, v] of Object.entries(pain.later)) for (const f of [v].flat()) claims(`later ${k}`, f);
 const replies = new Map(pain.questions.map((q) => [q.id, new Set(q.options.map((o) => o.id))]));
 const allReplies = pain.questions.flatMap((q) => q.options.map((o) => o.id));
 if (new Set(allReplies).size !== allReplies.length) fail("pain answers share an id", allReplies.filter((x, n) => allReplies.indexOf(x) !== n).join(", "));
@@ -384,13 +385,19 @@ if (new Set(causeIds).size !== causeIds.length) fail("causes share an id", "pain
 for (const c of pain.causes) {
   if (!/^[a-z-]+$/.test(c.id) || !c.name?.trim() || !c.sub?.trim()) fail("cause needs an id, a name and a line about it", c.id);
   if (![c.seen?.level, c.seen?.hurt ?? "now"].every((x) => ["now", "days", "gp", "self"].includes(x))) fail("cause doesn't say how soon to be seen", c.id);
-  for (const [k, xs] of Object.entries({ what: [c.what], gives: c.gives, tests: c.tests, now: c.now, rehab: c.rehab, time: [c.time], climb: c.climb ? [c.climb] : [], seen: [c.seen] })) {
-    if (!xs.length && k !== "climb") fail("cause leaves something out", `${c.id}: ${k}`);
+  for (const [k, xs] of Object.entries({ what: [c.what], gives: c.gives, tests: c.tests, now: c.now, rehab: c.rehab, time: [c.time], climb: c.climb ? [c.climb] : [], seen: [c.seen], go: c.go ?? [] })) {
+    if (!xs.length && k !== "climb" && k !== "go") fail("cause leaves something out", `${c.id}: ${k}`);
     for (const x of xs) claims(`${c.id}, ${k}`, x);
   }
   for (const [spot, w] of Object.entries(c.at)) if (!(w > 0) || !(spot === "*" || pain.under[spot] || Object.keys(pain.under).some((k) => k.split("/")[0] === spot.split("/")[0]))) fail("cause hurts somewhere that doesn't exist", `${c.id}: ${spot}`);
   for (const [q, xs] of Object.entries(c.fits)) for (const x of xs) if (!replies.get(q)?.has(x) && x !== "any" && !(q === "signs" && replies.get("red").has(x))) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
-  for (const x of [...c.strong, ...(c.needs ?? []).flatMap((x) => x.split("+")), ...(c.not ?? [])]) if (!allReplies.includes(x)) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
+  for (const x of [...c.strong, ...(c.needs ?? []).flatMap((x) => x.replaceAll("!", "").split("+")), ...(c.not ?? [])]) if (!allReplies.includes(x)) fail("cause fits an answer that doesn't exist", `${c.id}: ${x}`);
+  for (const g of c.go ?? []) {
+    if (!["now", "days"].includes(g.level) || !g.when?.length) fail("getting it seen needs a time and a reason", c.id);
+    for (const x of (g.when ?? []).flatMap((x) => x.replaceAll("!", "").split("+"))) if (!allReplies.includes(x)) fail("getting it seen hangs on an answer that doesn't exist", `${c.id}: ${x}`);
+  }
+  // Told as fact, "see a GP" reads as an order to someone with a small niggle. With an "if" it's something to keep in mind.
+  if (!/\b(if|when|unless)\b/i.test(c.seen?.t ?? "") && !/^To /.test(c.seen?.t ?? "")) fail("when to see someone must say if or when", c.id);
   for (const t of c.tests) if (t.move) hasMove(c.id, t.move);
   for (const r of c.rehab) for (const id of r.ex) if (!pain.exercises[id]) fail("exercise doesn't exist", `${c.id}: ${id}`);
   lights(c.id, c.show);

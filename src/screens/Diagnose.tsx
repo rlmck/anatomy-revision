@@ -6,14 +6,15 @@ import { type Bend, Hand3D } from "../Hand3D";
 import { useFocus, useKeys } from "../hooks";
 import { Alert, Back, Next } from "../icons";
 import { Mover } from "../Mover";
-import { type Answers, type Cause, causeById, type Exercise, exercises, faceOf, flagsOf, focusOf, honest, type Level, levelOf, type Match, nameOf, none, painSources, PLACES, type Question, questionsFor, rank, showFor, soon, underOf, urgent } from "../pain";
+import { type Answers, type Cause, causeById, type Exercise, exercises, faceOf, flagsOf, focusOf, type Go, goFor, honest, later, type Match, nameOf, none, painSources, PLACES, type Question, questionsFor, rank, showFor, underOf, urgent } from "../pain";
 import { scrollTop } from "../shell";
 import { list } from "../words";
 import { Sources } from "./Conditions";
 import { Page } from "./Root";
 
 type P3 = [number, number, number];
-const SOON: Record<Level, string> = { now: "Get it seen today", days: "Get it seen in the next few days", gp: "See a GP or physio", self: "Often settles by itself" };
+const SOON: Record<Go["level"], string> = { now: "Get it seen today", days: "Worth getting checked soon" };
+const PHYSIO = "When to see a physio";
 const TABS = ["What it is", "Check it", "Get better"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -138,7 +139,7 @@ const Urgent = ({ flags }: { flags: string[] }) => (
   </section>
 );
 
-function Fit({ m, first, level, open }: { m: Match; first: boolean; level: Level; open: () => void }) {
+function Fit({ m, first, go, open }: { m: Match; first: boolean; go: Go | undefined; open: () => void }) {
   const { cause: c, why } = m;
   return (
     <li>
@@ -153,7 +154,7 @@ function Fit({ m, first, level, open }: { m: Match; first: boolean; level: Level
         <b>{c.name}</b>
         <span>{c.sub}</span>
         {why.length > 0 && <em>Fits: {why.join(", ")}.</em>}
-        <i class={level}>{SOON[level]}</i>
+        {go && <i>{SOON[go.level]}</i>}
         <Next />
       </a>
     </li>
@@ -188,21 +189,30 @@ const Said = ({ all }: { all: { t: string }[] }) => (
   </ul>
 );
 
-function Told({ c, level, tab }: { c: Cause; level: Level; tab: Tab }): ComponentChildren {
+function Told({ c, flags, go, tab }: { c: Cause; flags: string[]; go: Go | undefined; tab: Tab }): ComponentChildren {
   if (tab === "What it is")
     return (
       <>
         <p class="what">{c.what.t}</p>
         <h2>How it shows itself</h2>
         <Said all={c.gives} />
-        <section class="flags">
-          <h2>
-            <Alert />
-            {SOON[level]}
-          </h2>
-          <p>{c.seen.t}</p>
-        </section>
-        <Sources from={[c.what, ...c.gives, c.seen]} pages={painSources} />
+        {flags.length > 0 ? (
+          <Urgent flags={flags} />
+        ) : go ? (
+          <section class="flags">
+            <h2>
+              <Alert />
+              {SOON[go.level]}
+            </h2>
+            <p>{go.t}</p>
+          </section>
+        ) : (
+          <>
+            <h2>{c.seen.h ?? PHYSIO}</h2>
+            <p>{c.seen.t}</p>
+          </>
+        )}
+        <Sources from={[c.what, ...c.gives, ...(flags.length ? flags.map((id) => urgent[id]!) : [go ?? c.seen])]} pages={painSources} />
       </>
     );
   if (tab === "Check it")
@@ -258,9 +268,9 @@ function Told({ c, level, tab }: { c: Cause; level: Level; tab: Tab }): Componen
   );
 }
 
-function CausePage({ app, c, back, flagged, level, tab, setTab }: { app: App; c: Cause; back: string; flagged: boolean; level: Level; tab: Tab; setTab: (t: Tab) => void }) {
+function CausePage({ app, c, back, flags, go, tab, setTab }: { app: App; c: Cause; back: string; flags: string[]; go: Go | undefined; tab: Tab; setTab: (t: Tab) => void }) {
   const heading = useFocus<HTMLHeadingElement>(c.id);
-  const first = flagged ? "From what you said, get this seen today before trying any of this." : tab !== TABS[0] && (level === "now" || level === "days") ? "Get this one seen first. Nothing here replaces that." : "";
+  const first = tab === TABS[0] ? "" : flags.length || go?.level === "now" ? "From what you said, get this seen today before trying any of this." : go ? "From what you said, it's worth getting this checked before you build it back up." : "";
   const pick = (t: Tab) => {
     setTab(t);
     scrollTop();
@@ -301,7 +311,7 @@ function CausePage({ app, c, back, flagged, level, tab, setTab }: { app: App; c:
             {first}
           </p>
         )}
-        <Told c={c} level={level} tab={tab} />
+        <Told c={c} flags={flags} go={go} tab={tab} />
       </div>
     </>
   );
@@ -335,9 +345,11 @@ export function Diagnose({ app }: { app: App }) {
   const flags = ended ? flagsOf(answers) : [];
   const phase = cause ? "cause" : step < 0 || !spot ? "where" : ended ? "fits" : "ask";
   const found = ended && spot ? rank(spot, answers) : null;
-  /** If something they said can't wait, no cause is allowed to sound as if it can. */
-  const levelFor = (c: Cause): Level => (flags.length ? "now" : levelOf(c, answers));
+  const fell = answers.start?.includes("fall");
   const top = found?.likely[0];
+  /** Only one of the list says to get it seen, the one that matters most, or a sore wrist would be told so four times. */
+  const rankOf = ({ cause: c }: Match) => (goFor(c, answers)?.level === "now" ? 0 : 2) + (c.seen.level === "now" ? 0 : 1);
+  const pointed = flags.length ? undefined : found?.likely.filter((m) => goFor(m.cause, answers)).sort((a, b) => rankOf(a) - rankOf(b))[0];
   const under = spot && underOf(spot);
 
   const choose = (s: Spot, point: P3 = pointOf(s) as P3) => {
@@ -453,7 +465,7 @@ export function Diagnose({ app }: { app: App }) {
               {top ? <p class="hint">A guide, not a diagnosis.</p> : <p class="no-fit">{none.t}</p>}
               <ol class="likely">
                 {found.likely.map((m, i) => (
-                  <Fit key={m.cause.id} m={m} first={!i} level={levelFor(m.cause)} open={() => app.go("diagnose", { args: [m.cause.id] })} />
+                  <Fit key={m.cause.id} m={m} first={!i} go={m === pointed ? goFor(m.cause, answers) : undefined} open={() => app.go("diagnose", { args: [m.cause.id] })} />
                 ))}
               </ol>
               {found.also.length > 0 && (
@@ -468,7 +480,24 @@ export function Diagnose({ app }: { app: App }) {
                   </div>
                 </>
               )}
-              {top && <p class="when-to-go">{soon.t}</p>}
+              {!flags.length && (
+                <section class="later">
+                  {!pointed && (
+                    <p>
+                      {later.ease.t} {!fell && later.easy.t}
+                    </p>
+                  )}
+                  <h2>{PHYSIO}</h2>
+                  <ul>
+                    {later.if.map((f) => (
+                      <li key={f.t}>{f.t}</li>
+                    ))}
+                  </ul>
+                  <p>{later.how.t}</p>
+                  {fell && <p>{later.knock.t}</p>}
+                  <p>{later.soon.t}</p>
+                </section>
+              )}
               <p class="aside-note">{honest.t}</p>
               <div class="pair">
                 <button type="button" class="btn quiet" onClick={() => goTo(0)}>
@@ -480,7 +509,7 @@ export function Diagnose({ app }: { app: App }) {
               </div>
             </div>
           )}
-          {cause && <CausePage key={cause.id} app={app} c={cause} flagged={flags.length > 0} level={levelFor(cause)} tab={tab} setTab={setTab} back={ended ? "What it might be" : "Diagnose"} />}
+          {cause && <CausePage key={cause.id} app={app} c={cause} flags={flags} go={goFor(cause, answers)} tab={tab} setTab={setTab} back={ended ? "What it might be" : "Diagnose"} />}
         </div>
       </main>
     </Page>

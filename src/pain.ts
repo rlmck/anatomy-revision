@@ -28,10 +28,19 @@ export interface Exercise extends Fact {
   move?: string;
 }
 export type Level = "now" | "days" | "gp" | "self";
+/** When to see someone about it, always as an "if", so that a small niggle isn't told to go. */
 export interface Seen extends Fact {
+  /** How serious it is by nature. It decides the order, and is never shown. */
   level: Level;
-  /** How soon if it began with a fall or a sudden pull, where that's sooner. */
+  /** The same, if it began with a fall or a sudden pull. */
   hurt?: Level;
+  /** The heading over it, if it isn't "When to see a physio". */
+  h?: string;
+}
+/** Said outright, but only when an answer points to it, in the same way as `needs`. */
+export interface Go extends Fact {
+  when: string[];
+  level: "now" | "days";
 }
 export interface Cause {
   id: string;
@@ -42,7 +51,7 @@ export interface Cause {
   fits: Partial<Record<Question["id"], string[]>>;
   /** Answers that count for more. */
   strong: string[];
-  /** It's unlikely without one of these. "a+b" is both together. */
+  /** It's unlikely without one of these. "a+b" is both together, and "!a" is without it. */
   needs?: string[];
   /** It isn't offered with any of these. */
   not?: string[];
@@ -59,19 +68,21 @@ export interface Cause {
   time: Fact;
   climb?: Fact;
   seen: Seen;
+  go?: Go[];
 }
 const data = json as unknown as {
   sources: Record<string, { n: string; u: string }>;
   honest: Fact;
-  soon: Fact;
+  /** What's said after the list when nothing can't wait. */
+  later: { ease: Fact; easy: Fact; if: Fact[]; how: Fact; knock: Fact; soon: Fact };
   none: Fact;
-  urgent: Record<string, Seen>;
+  urgent: Record<string, Fact & { level: "now" }>;
   under: Record<string, { n: string[]; show: string[]; src: string[] }>;
   questions: Question[];
   exercises: Record<string, Exercise>;
   causes: Cause[];
 };
-export const { causes, exercises, questions, urgent, honest, soon, none } = data;
+export const { causes, exercises, questions, urgent, honest, later, none } = data;
 export const painSources = data.sources;
 export const causeById = new Map(causes.map((c) => [c.id, c]));
 
@@ -87,7 +98,7 @@ const ALWAYS = ["young", "pop", "whole", "stretch", "notip", "numb-m", "numb-u"]
 export const questionsFor = (s: Spot): Question[] => {
   const r = regionOf(s);
   const near = causes.filter((c) => placeOf(c, s) > 0);
-  const useful = new Set([...ALWAYS, ...near.flatMap((c) => [...(c.at["*"] ? [] : Object.values(c.fits).flat()), ...c.strong, ...(c.needs ?? []).flatMap((x) => x.split("+")), ...(c.not ?? [])])]);
+  const useful = new Set([...ALWAYS, ...near.flatMap((c) => [...(c.at["*"] ? [] : Object.values(c.fits).flat()), ...c.strong, ...[...(c.needs ?? []), ...(c.at["*"] ? [] : (c.go ?? []).flatMap((g) => g.when))].flatMap((x) => x.replaceAll("!", "").split("+")), ...(c.not ?? [])])]);
   return questions
     .filter((q) => !q.for || q.for.includes(r))
     .map((q) => ({ ...q, options: q.options.filter((o) => (!o.for || o.for.includes(r)) && (q.id === "red" || q.id === "start" || q.id === "angle" || useful.has(o.id))) }))
@@ -130,18 +141,26 @@ export const underOf = (s: Spot) => {
  * `urgent`. They're kept apart from the causes, because they matter whatever the cause turns out to be.
  */
 export function flagsOf(answers: Answers): string[] {
-  const all = new Set(Object.values(answers).flat());
+  const all = saidIn(answers);
   const any = (...ids: string[]) => ids.some((id) => all.has(id));
   const hurt = any("fall", "pull");
   return [
     ...(answers.red ?? []),
-    // A knock or arthritis can swell a whole finger too, so then it takes a sign that points to infection.
-    ...(any("whole") && (any("stretch", "hot", "cut") || (!hurt && (any("rest") || !any("both")))) ? ["sheath"] : []),
-    ...(hurt && any("numb-m", "numb-u") ? ["nerve"] : []),
+    // A knock, a sore joint or arthritis can swell a whole finger too, so it takes a sign that points to infection.
+    ...(any("whole") && (any("hot", "cut") || (hurt ? any("stretch") && any("rest") : any("stretch", "rest"))) ? ["sheath"] : []),
+    ...(any("fall") && any("numb-m", "numb-u") && any("swell", "bruise", "whole", "rest") ? ["nerve"] : []),
     ...(hurt && any("notip") ? ["tendon"] : []),
-    ...(any("fall") && any("young") && any("swell", "bruise", "weight") ? ["growing"] : []),
-    ...(any("neck") && any("weak", "numb-m", "numb-u") ? ["neck"] : []),
+    ...(any("neck") && (any("weak") || (any("fall") && any("numb-m", "numb-u"))) ? ["neck"] : []),
   ];
+}
+
+const saidIn = (answers: Answers) => new Set(Object.values(answers).flat());
+/** "a+b" is both together, and "!a" is without it. */
+const together = (x: string, all: Set<string>) => x.split("+").every((y) => (y[0] === "!" ? !all.has(y.slice(1)) : all.has(y)));
+/** What to do about this cause, if something they said points to getting it seen. Most of the time nothing does. */
+export function goFor({ go }: Cause, answers: Answers): Go | undefined {
+  const all = saidIn(answers);
+  return go?.find((g) => g.when.some((x) => together(x, all)));
 }
 
 /** Some, such as an infection, could be in whatever is under the spot, so that lights up instead. */
@@ -163,10 +182,10 @@ export const levelOf = ({ seen }: Cause, { start }: Answers): Level => (seen.hur
  * `likely` is empty when nothing fits, which is better said than guessed at.
  */
 export function rank(spot: Spot, answers: Answers): { likely: Match[]; also: Match[] } {
-  const all = new Set(Object.values(answers).flat());
+  const all = saidIn(answers);
   const shorts = new Map(questions.flatMap((q) => q.options.map((o) => [o.id, o.s] as const)));
   const list = causes.flatMap((cause): Match[] => {
-    const { fits, strong, needs, not, digits } = cause;
+    const { fits, strong, needs, not, digits, seen } = cause;
     let place = placeOf(cause, spot);
     if (!place || not?.some((x) => all.has(x))) return [];
     if (digits && spot.digit && !digits.includes(spot.digit)) place *= 0.5;
@@ -201,13 +220,19 @@ export function rank(spot: Spot, answers: Answers): { likely: Match[]; also: Mat
       }
     // Something that can't wait counts for most of all.
     for (const x of strong) if (all.has(x)) score += answers.red?.includes(x) ? 6 : 2;
-    if (needs && !needs.some((x) => x.split("+").every((y) => all.has(y)))) score *= 0.3;
+    if (needs && !needs.some((x) => together(x, all))) {
+      // Nobody with a small niggle needs to read about an infection or a lost blood supply that nothing points to.
+      if (seen.level === "now") return [];
+      score *= 0.3;
+    }
     return [{ cause, score, why: [...new Set(why)].map((x) => shorts.get(x)).filter((x) => x !== undefined) }];
   });
   list.sort((a, b) => b.score - a.score);
   const top = list[0]?.score ?? 0;
   const likely = list.filter((m) => m.score >= Math.max(LEAST, top * 0.45)).slice(0, FIRST);
-  // What settles by itself never sits above something that needs seeing.
-  if (likely.some((m) => /now|days/.test(levelOf(m.cause, answers)))) likely.sort((a, b) => Number(a.cause.seen.level === "self") - Number(b.cause.seen.level === "self"));
+  // Something serious that nothing said points to comes after the ordinary causes, and what settles by itself comes
+  // last, so it never sits above anything that needs seeing.
+  const back = ({ cause: c }: Match) => (c.seen.level === "self" ? 2 : c.seen.level === "now" && !goFor(c, answers) ? 1 : 0);
+  if (likely.some((m) => /now|days/.test(levelOf(m.cause, answers)))) likely.sort((a, b) => back(a) - back(b));
   return { likely, also: list.filter((m) => !likely.includes(m) && m.score > 1.5).slice(0, 5) };
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import hand from "../src/atlas/hand.json";
 import { pointOf, type Spot, spotAt } from "../src/atlas/spot";
-import { type Answers, causes, flagsOf, focusOf, levelOf, PLACES, questionsFor, rank, urgent } from "../src/pain";
+import { type Answers, causes, flagsOf, focusOf, goFor, levelOf, PLACES, questionsFor, rank, urgent } from "../src/pain";
 
 const spot = (digit: number, part: string, face: Spot["face"]): Spot => ({ digit, part, face });
 const first = (s: Spot, a: Answers) => rank(s, a).likely[0]!.cause.id;
@@ -87,17 +87,20 @@ describe("what can't wait", () => {
   it.each(FIRST)("%s comes to %s", (_, id, s, a) => {
     expect(first(s, a)).toBe(id);
     expect(level(s, a)).toMatch(/now|days/);
+    // It has to be said on screen as well: by the banner, or by the cause itself.
+    if (!flagsOf(a).length) expect(goFor(rank(s, a).likely[0]!.cause, a)).toBeDefined();
   });
   it("flags answers that are worrying side by side", () => {
     expect(flagsOf({ red: [], start: ["slow"], when: ["stretch"], signs: ["whole"] })).toEqual(["sheath"]);
-    expect(flagsOf({ start: ["fall"], signs: ["numb-m"] })).toEqual(["nerve"]);
+    expect(flagsOf({ start: ["fall"], signs: ["numb-m", "swell"] })).toEqual(["nerve"]);
+    expect(flagsOf({ start: ["fall"], when: ["rest", "stretch"], signs: ["whole"] })).toEqual(["sheath"]);
     expect(flagsOf({ start: ["pull"], signs: ["notip"] })).toEqual(["tendon"]);
     expect(flagsOf({ red: ["hot"], start: ["fall"] })).toEqual(["hot"]);
-    expect(flagsOf({ start: ["slow"], when: ["resist", "press"], signs: ["whole"] })).toEqual(["sheath"]);
+    expect(flagsOf({ start: ["slow"], when: ["rest", "press"], signs: ["whole"] })).toEqual(["sheath"]);
     expect(flagsOf({ start: ["slow"], signs: ["neck", "weak"] })).toEqual(["neck"]);
-    expect(flagsOf({ start: ["fall"], when: ["weight"], signs: ["young"] })).toEqual(["growing"]);
+    expect(flagsOf({ start: ["fall"], signs: ["neck", "numb-u"] })).toEqual(["neck"]);
     expect(flagsOf({ start: ["slow"], when: ["press"], signs: ["numb-m", "night"] })).toEqual([]);
-    for (const id of ["odd", "cold", "hot", "cut", "severe", "sheath", "nerve", "tendon", "neck", "growing"]) expect(urgent[id]?.level, id).toBe("now");
+    for (const id of ["odd", "cold", "hot", "cut", "severe", "sheath", "nerve", "tendon", "neck"]) expect(urgent[id]?.level, id).toBe("now");
   });
   it("doesn't cry wolf over an ordinary ache", () => {
     for (const a of [
@@ -106,6 +109,11 @@ describe("what can't wait", () => {
       { start: ["fall"], when: ["rest", "bend"], signs: ["whole", "bruise"] },
       { start: ["slow"], signs: ["whole", "both", "stiff"] },
       { start: ["slow"], signs: ["neck"] },
+      { start: ["slow"], when: ["press"], grip: ["crimp"], signs: ["whole"] },
+      { start: ["fall"], when: ["bend", "stretch"], signs: ["whole"] },
+      { start: ["pull"], when: ["resist"], signs: ["numb-u"] },
+      { start: ["slow"], signs: ["neck", "numb-m", "night"] },
+      { start: ["fall"], when: ["press"], signs: ["young", "swell"] },
     ])
       expect(flagsOf(a), JSON.stringify(a)).toEqual([]);
     // Tingling at night, or fingers that go white and recover, isn't an infection.
@@ -116,9 +124,21 @@ describe("what can't wait", () => {
     expect(level(wrist("little", "back"), { start: ["fall"], when: ["twist"], signs: ["loose"] })).toMatch(/now|days/);
     expect(level(wrist("little", "side"), { start: ["slow"], when: ["twist"], signs: ["click"] })).toBe("gp");
   });
-  it("wants an X-ray today for a teenager's fall, or a fall that hurts by the thumb", () => {
-    for (const id of ["growth", "wrist-growth", "dequervain"]) expect(levelOf(causes.find((c) => c.id === id)!, { start: ["fall"] }), id).toBe("now");
+  // The words under a cause, whichever one someone opens, once their answers point to it.
+  const goes = (id: string, a: Answers) => goFor(causes.find((c) => c.id === id)!, a)?.t ?? "";
+  it("wants an X-ray for a teenager's fall, or a fall that hurts by the thumb", () => {
+    for (const id of ["growth", "wrist-growth", "dequervain"]) expect(goes(id, { start: ["fall"], signs: ["young"] }), id).toMatch(/X-ray/);
+    for (const sign of ["swell", "whole", "bruise"]) expect(goes("break", { start: ["fall"], signs: ["young", sign] }), sign).toMatch(/X-ray/);
   });
+  it("wants an X-ray for a finger that's swollen and bruised, or popped, after a knock", () => {
+    for (const swollen of ["swell", "whole"]) expect(goes("break", { start: ["fall"], signs: [swollen, "bruise"] })).toMatch(/X-ray/);
+    expect(goes("collateral", { start: ["fall"], signs: ["pop", "swell"] })).toMatch(/X-ray/);
+  });
+  it("still says something about a whole finger swollen with no injury, and doesn't blame a jam on infection", () => {
+    expect(goes("infection", { start: ["slow"], when: ["press"], signs: ["whole"] })).toMatch(/A&E today if/);
+    expect(near(spot(3, "pip", "side"), { red: [], start: ["fall"], when: ["bend", "rest"], signs: ["whole", "bruise"] })).not.toContain("infection");
+  });
+  it("wants tingling with a sore neck looked at soon", () => expect(goes("elbow", { start: ["slow"], signs: ["neck", "numb-m"] })).toMatch(/urgent GP/));
   it("offers a broken scaphoid even when the fall has been forgotten", () => {
     for (const start of [[], ["slow"], ["pull"]]) for (const face of ["back", "side"] as const) expect(near(wrist("thumb", face), { red: [], start, when: ["weight", "grip"], signs: ["weak"] }), `${start} ${face}`).toContain("scaphoid");
   });
@@ -141,10 +161,44 @@ describe("what can't wait", () => {
     for (const { spots } of PLACES)
       for (const s of spots) {
         for (const id of ["odd", "cold", "hot", "cut", "severe"]) expect(asks(s), JSON.stringify(s)).toContain(id);
-        if (s.digit && !/palm|hand/.test(s.part)) for (const id of ["whole", "stretch", "notip"]) expect(asks(s), `${s.part} ${id}`).toContain(id);
+        if (s.digit && !/palm|hand/.test(s.part)) for (const id of ["whole", "stretch", "rest", "notip"]) expect(asks(s), `${s.part} ${id}`).toContain(id);
         for (const id of ["young", "pop", "numb-m"]) expect(asks(s), `${s.part} ${id}`).toContain(id);
         if (s.digit !== 1) expect(asks(s), s.part).toContain("numb-u");
       }
+  });
+});
+
+// The owner found it told nearly everyone to see a physio or call 111, when most people have a small niggle.
+describe("a small niggle", () => {
+  const everywhere = PLACES.flatMap((g) => g.spots);
+  const told = (s: Spot, a: Answers) => flagsOf(a).length > 0 || rank(s, a).likely.some((m) => goFor(m.cause, a));
+  it("isn't told to see anyone, wherever it is", () => {
+    for (const s of everywhere)
+      for (const a of [
+        { start: ["slow"], when: ["press"], signs: [] },
+        { start: ["slow"], when: ["bend"], signs: ["stiff"] },
+        { start: ["slow"], when: ["resist"], grip: ["crimp"], signs: ["swell"] },
+        { start: ["pull"], when: ["resist", "press"], signs: [] },
+        { when: ["grip"] },
+      ])
+        expect(told(s, { red: [], ...a }), JSON.stringify([s, a])).toBe(false);
+  });
+  it("isn't told to see anyone after a small knock on a finger", () => {
+    for (const s of everywhere.filter((x) => x.digit > 1 && !/palm|hand|mcp/.test(x.part))) for (const signs of [[], ["swell"], ["bruise"]]) expect(told(s, { red: [], start: ["fall"], when: ["press", "bend"], signs }), JSON.stringify([s, signs])).toBe(false);
+  });
+  it("isn't offered an infection or a lost blood supply that nothing points to", () => {
+    const grave = ["infection", "felon", "cut", "hot-joint", "skin-infection", "pressure", "artery"];
+    for (const s of everywhere) {
+      const { likely, also } = rank(s, { red: [], start: ["slow"], when: ["press", "resist"], signs: [] });
+      expect([...likely, ...also].filter((m) => grave.includes(m.cause.id)), JSON.stringify(s)).toEqual([]);
+    }
+    // Where one is worth a mention, it isn't the first thing said.
+    expect(first(spot(4, "prox", "palm"), { red: [], start: ["slow"], when: ["resist", "press", "stretch"], grip: ["crimp"], signs: ["stiff", "swell"] })).toBe("sheath");
+  });
+  it("is told once the answers point to something", () => {
+    expect(told(spot(4, "prox", "palm"), { red: [], start: ["pull"], when: ["resist"], signs: ["pop"] })).toBe(true);
+    expect(told(spot(3, "pip", "side"), { red: [], start: ["fall"], when: ["press"], signs: ["swell", "bruise"] })).toBe(true);
+    expect(told(spot(0, "wrist-thumb", "back"), { red: [], start: ["fall"], when: ["press"], signs: [] })).toBe(true);
   });
 });
 

@@ -101,7 +101,7 @@ const balancing = (): Scene => {
   const rig = rigs(pose);
   const dot = (at: P3, k?: keyof typeof RIG, by = 1): Mark => ({ kind: "dot", at: (k ? new Vector3(...at).applyMatrix4(rig[RIG[k]]!) : new Vector3(...at)).toArray().map((v, i) => (i === 0 ? v * by : v)) as P3, r: 0.019 });
   const [elbow, wrist, knee, ankle]: P3[] = [[-0.217, 1.11, -0.035], [-0.252, 0.861, 0.012], [-0.08, 0.435, -0.01], [-0.077, 0.085, -0.03]];
-  return posed("neuro:proprioception", V3([0, 0.95, 0], 0.9, -24, 4), pose, { whole: true, marks: [dot([-0.17, 1.385, -0.02]), dot([-0.085, 0.865, 0]), dot(elbow, "humerus"), dot(wrist, "ulna"), dot(knee, "femur"), dot(ankle, "shank"), ...([[-0.17, 1.385, -0.02], [-0.085, 0.865, 0], elbow, wrist, knee, ankle] as P3[]).map((p) => dot(p, undefined, -1))] });
+  return posed("neuro:proprioception", V3([0, 0.87, 0], 0.96, -24, 4), pose, { whole: true, marks: [dot([-0.17, 1.385, -0.02]), dot([-0.085, 0.865, 0]), dot(elbow, "humerus"), dot(wrist, "ulna"), dot(knee, "femur"), dot(ankle, "shank"), ...([[-0.17, 1.385, -0.02], [-0.085, 0.865, 0], elbow, wrist, knee, ankle] as P3[]).map((p) => dot(p, undefined, -1))] });
 };
 /** Bones that hide the spine from the side. */
 const BONES_BESIDE = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"];
@@ -212,7 +212,7 @@ const ideas = (): Scene[] => {
     ...([["spinous-process", -90, [0, 1.03, -0.055]], ["transverse-process", 180, [-0.034, 1.05, -0.04]], ["intervertebral-foramen", -90, [-0.015, 1.04, -0.0255]]] as const).map(([id, az, mark]) => lit(`msk:${id}`, ["msk:lumbar-vertebrae"], V3([0, 1.045, -0.035], az === 180 ? 0.09 : 0.075, az, 0), { mark: [...mark], clear: az === 180 ? [] : [...BONES_BESIDE, "msk:femur"] })),
     balancing(),
     posed("neuro:ataxia", V3([0, 0.93, 0], 0.92, -16, 4), { shoulderZ: -58, elbow: -30, hipZ: -19, spineZ: 13 }, { whole: true, both: true }),
-    bare(lit("cardio:peripheral-chemoreceptors", ["cardio:aorta", "s:common-carotid-artery", "s:internal-carotid-artery", "s:external-carotid-artery"], V3([0, 1.47, 0], 0.1, -52), { place: "vessels", clear: ["msk:sternum", "msk:clavicle", "msk:true-ribs", "s:costal-cartilages", ...kind("vessels", "vein")], marks: [{ kind: "dot", at: [-0.03, 1.497, 0.003], r: 0.0045 }] }), kind("vessels", "vein")),
+    bare(lit("cardio:peripheral-chemoreceptors", ["cardio:aorta", "s:common-carotid-artery", "s:internal-carotid-artery", "s:external-carotid-artery"], V3([0, 1.45, 0], 0.118, -40), { place: "vessels", clear: ["msk:sternum", "msk:clavicle", "msk:true-ribs", "s:costal-cartilages", ...kind("vessels", "vein")], marks: [[-0.03, 1.497, 0.003], [0.03, 1.497, 0.003], [0.01, 1.375, 0.004]].map((at) => ({ kind: "dot", at: at as P3, r: 0.005 })) }), kind("vessels", "vein")),
     posed("neuro:myotome", V3([-0.2, 1.36, 0], 0.22, -14, 4), { shoulderZ: -78 }, { pull: ["msk:deltoid", "msk:supraspinatus"], tight: 1 }),
     lit("cardio:calf-muscle-pump", ["msk:gastrocnemius", "msk:soleus"], V3([-0.08, 0.27, 0], 0.24, 160)),
     lit("cardio:inspiration", ["cardio:diaphragm", "cardio:external-intercostals"], V3([0, 1.24, 0], 0.24, -25), { clear: kind("body", "muscle").filter((x) => !/diaphragm|external-inter/.test(x)) }),

@@ -18,7 +18,7 @@ const nerveCell = (on) => {
   return f("dendrite") + f("axon") + f("ends") + f("soma") + f("myelin");
 };
 /** Where the gaps in the myelin come along the axon, as a share of its length. */
-const GAPS = [[330, 149], [456, 148], [510, 232], [506, 328]];
+const GAPS = [[321, 173], [423, 135], [503, 207], [512, 320]];
 const spark = (x, y, r = 22) => `<path d="${range(16).map((i) => `${i ? "L" : "M"}${polar(x, y, i % 2 ? r * 0.45 : r, i * 22.5)}`).join(" ")} Z" fill="#fff4b8" stroke="${C.orange}" stroke-width="4"/>`;
 
 /* ---------- where one cell meets the next ---------- */

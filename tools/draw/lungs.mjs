@@ -2,13 +2,19 @@ import { lungsAt } from "./heart.mjs";
 import { arrow, at, ball, C, define, dice, group, inside, line, pipe, polar, range, redCell, ring, solid, tone, word } from "./kit.mjs";
 
 /* ---------- the two lungs in the chest, from the front ---------- */
-const RIGHT = "M326 150 C300 84 236 86 200 150 C160 222 134 330 138 430 C140 470 176 464 214 446 C258 426 306 420 322 400 C336 330 340 220 326 150 Z";
-const LEFT = "M394 150 C420 84 484 86 520 150 C560 222 586 330 582 430 C580 470 544 464 506 446 C470 430 436 424 420 398 C400 370 398 340 402 310 C386 260 382 200 394 150 Z";
+/** The bases of the lungs rest on the diaphragm, so they're a little shorter than first drawn. */
+const shorter = (d, k) => d.replace(/(-?\d+) (-?\d+)/g, (_, x, y) => `${x} ${Math.round(+y > 100 ? 100 + (y - 100) * k : +y)}`);
+const RIGHT_FULL = "M326 150 C300 84 236 86 200 150 C160 222 134 330 138 430 C140 470 176 464 214 446 C258 426 306 420 322 400 C336 330 340 220 326 150 Z";
+const LEFT_FULL = "M394 150 C420 84 484 86 520 150 C560 222 586 330 582 430 C580 470 544 464 506 446 C470 430 436 424 420 398 C400 370 398 340 402 310 C386 260 382 200 394 150 Z";
+const RIGHT = shorter(RIGHT_FULL, 0.89);
+const LEFT = shorter(LEFT_FULL, 0.89);
 const CHEST = "M360 60 C270 50 190 70 150 150 C104 240 90 350 96 470 C180 440 290 426 360 432 C430 426 540 440 624 470 C630 350 616 240 570 150 C530 70 450 50 360 60 Z";
 const SIDE = pipe("M360 150 C340 190 310 200 262 226", 24, C.air) + pipe("M262 226 C230 240 210 260 196 300 M262 226 C262 270 252 310 246 350 M300 206 C290 180 276 164 256 148", 13, C.air);
 const HALF = pipe("M360 -10 V150", 34, C.air) + SIDE;
 const TREE = HALF + `<g transform="translate(716 0) scale(-1 1)">${SIDE}</g>`;
 const DOME = "M70 500 C150 408 280 404 360 446 C440 404 570 408 650 500";
+/** Everything above the diaphragm. */
+const ABOVE = "M70 500 C150 408 280 404 360 446 C440 404 570 408 650 500 L720 500 V-40 H0 V500 Z";
 const chest = ({ left = LEFT, tree = 1, rib = 0.5, inner = "" } = {}) =>
   group(rib, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + inner + solid(RIGHT, C.lung) + (left ? solid(left, C.lung) : "") + group(tree, TREE) + pipe(DOME, 17, C.muscle);
 
@@ -55,13 +61,13 @@ export default {
   "cardio:hypercapnia": () => [pipe("M-30 300 H750", 300, tone(C.blood, 0.1)) + [[120, 250], [330, 350], [540, 240]].map(([x, y], i) => redCell(x, y, 74, i * 18 - 20)).join("") + scatter(21, 34, 30, 185, 690, 415, (x, y) => at(x, y, ball(-13, 0, 9, C.blood) + ball(13, 0, 9, C.blood) + ball(0, 0, 11, "#4a5963"))) + word(360, 524, "Too much CO₂"), "A blood vessel crowded with molecules of carbon dioxide between the red blood cells."],
   "cardio:oxygen-saturation": () => [
     solid("M-20 330 H330 C400 330 440 350 440 392 C440 436 400 454 330 454 H-20 Z", C.skin, { edge: 4 }) + solid("M392 356 C426 360 436 376 436 392 C420 396 398 392 384 384 Z", C.pale, { edge: 2 }) + solid("M250 268 H470 C500 268 510 290 510 324 H250 Z M250 460 H510 C510 496 500 516 470 516 H250 Z", C.dark, { edge: 4 }) + pipe("M510 306 V480", 20, C.dark) + `<rect x="288" y="284" width="140" height="34" rx="10" fill="#0e1c26"/>` + `<text x="358" y="311" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="28" text-anchor="middle" fill="#7ff0b4">97%</text>` + line("M350 330 V452", "#ff6a55", 10, 'opacity="0.75" stroke-dasharray="2 16"') +
-      at(590, 130, redCell(0, 0, 100, -12) + [[-46, -26], [40, -34], [-52, 26], [46, 24]].map(([x, y]) => O2(x, y, 20).replace(/url\(#\w+\)/, "#ffd9cf")).join("")),
-    "A clip on a fingertip reading 97 per cent, beside a red blood cell with all four of its oxygen places filled.",
+      at(580, 130, [[-46, -44], [46, -44], [-46, 44], [46, 44]].map(([x, y]) => ball(x, y, 54, C.purple)).join("") + [[-46, -44], [46, -44], [-46, 44], [46, 44]].map(([x, y]) => ball(x, y, 25, "#fff", { edge: 0, o: 0.85 }) + O2(x, y, 18)).join("")),
+    "A clip on a fingertip reading 97 per cent, beside one molecule of haemoglobin, made of four parts, with a red dot of oxygen in each.",
   ],
   "cardio:oxyhaemoglobin-dissociation-curve": () => [line("M96 40 V500 H680", C.mist, 7) + line("M100 496 C190 480 220 400 270 280 C320 160 400 110 660 92", C.blood, 18) + line("M100 496 C190 480 220 400 270 280 C320 160 400 110 660 92", tone(C.blood, 0.4), 5, 'opacity="0.7"') + line("M112 92 H660", C.mist, 3, 'stroke-dasharray="4 12"') + word(400, 548, "Oxygen pressure") + word(214, 56, "Saturation"), "An S-shaped curve. It climbs slowly, then steeply, then flattens out near the top."],
   "cardio:pleura": () => {
     const gap = (d, c) => line(d, c, 40) + line(d, tone(C.fluid, 0.5), 26);
-    return [group(0.5, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + [RIGHT, LEFT].map((d) => gap(d, C.green)).join("") + solid(RIGHT, C.lung, { edge: 0 }) + solid(LEFT, C.lung, { edge: 0 }) + line(RIGHT, C.purple, 9) + line(LEFT, C.purple, 9) + TREE + pipe(DOME, 17, C.muscle), "Two lungs in the chest. Each has a purple layer on its surface and a green layer outside that."];
+    return [group(0.5, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + inside(ABOVE, [RIGHT, LEFT].map((d) => gap(d, C.green)).join("")) + solid(RIGHT, C.lung, { edge: 0 }) + solid(LEFT, C.lung, { edge: 0 }) + line(RIGHT, C.purple, 9) + line(LEFT, C.purple, 9) + TREE + pipe(DOME, 17, C.muscle), "Two lungs in the chest. Each has a purple layer on its surface and a green layer outside that."];
   },
   "cardio:pleural-cavity": () => {
     const wall = (x) => `C${x + 40} 160 ${x + 40} 440 ${x} 620`;
@@ -69,9 +75,13 @@ export default {
   },
   "cardio:pneumothorax": () => {
     const small = "M396 196 C416 160 446 166 462 206 C480 256 484 300 472 340 C456 356 430 350 418 330 C404 300 398 280 402 262 C392 236 390 214 396 196 Z";
-    return [group(0.5, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + solid(LEFT, "#e4f3fb", { edge: 5, flat: true }) + solid(RIGHT, C.lung) + HALF + solid(small, C.lung) + pipe("M360 150 C382 190 402 214 432 236", 20, C.air) + pipe(DOME, 17, C.muscle) + arrow("M650 190 C610 200 580 220 540 250", C.mark, 11) + word(530, 330, "Air"), "Two lungs in the chest. One is full, and the other has shrunk away from the chest wall with air round it."];
+    return [group(0.5, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + inside(ABOVE, solid(LEFT_FULL, "#e4f3fb", { edge: 5, flat: true })) + solid(RIGHT, C.lung) + HALF + solid(small, C.lung) + pipe("M360 150 C382 190 402 214 432 236", 20, C.air) + pipe(DOME, 17, C.muscle) + arrow("M650 190 C610 200 580 220 540 250", C.mark, 11) + word(530, 330, "Air"), "Two lungs in the chest. One is full, and the other has shrunk away from the chest wall with air round it."];
   },
-  "cardio:pleural-effusion": () => [chest() + inside(LEFT, `<path d="M380 340 C440 326 520 326 600 306 V500 H380 Z" fill="${C.fluid}"/>`) + line(LEFT, tone(C.lung, -0.32), 3) + arrow("M660 420 C630 410 600 400 560 396"), "Two lungs in the chest, with a pool of blue fluid round the bottom of one."],
+  "cardio:pleural-effusion": () => {
+    const pool = "M370 330 C430 350 540 340 600 270 V510 H370 Z";
+    const lung = shorter(LEFT_FULL, 0.72);
+    return [group(0.5, solid(CHEST, C.flesh, { edge: 14, o: 0.55 })) + inside(ABOVE, inside(LEFT_FULL, solid(pool, C.fluid, { edge: 4 })) + inside(pool, line(LEFT_FULL, tone(C.fluid, -0.32), 5))) + solid(RIGHT, C.lung) + solid(lung, C.lung) + TREE.replace("scale(-1 1)", "scale(-1 0.84) translate(0 28)") + pipe(DOME, 17, C.muscle) + arrow("M676 420 C640 412 600 402 556 400"), "Two lungs in the chest. Blue fluid lies under one, between it and the diaphragm and chest wall, and pushes it up."];
+  },
   "cardio:atelectasis": () => [bunch(210, 220, 1.05) + bunch(520, 220, 1.05, { low: true }) + ball(520, 118, 26, "#a9b36a") + word(210, 510, "Open") + word(520, 510, "Collapsed"), "Two bunches of air sacs. One is round and open, and the other is shrunken, with a plug blocking its airway."],
   "cardio:compliance": () => [[0, 1].map((i) => { const x = i ? 536 : 184; const k = i ? 1.25 : 0.72; return pipe(`M${x} -20 V${i ? 150 : 200}`, 30, C.air) + ball(x, 296, 118 * k, C.lung, { ry: 122 * k }) + ball(x, 296, 78, C.lung, { ry: 82, o: 0.35 }) + [0, 90, 180, 270].map((a) => arrow(`M${polar(x, 296, 26, a + 45)} L${polar(x, 296, i ? 104 : 58, a + 45)}`, C.mark, i ? 11 : 7)).join(""); }).join("") + word(184, 520, "Stiff") + word(536, 520, "Stretchy"), "Two balloons for lungs filled by the same effort. The stiff one barely swells, and the stretchy one swells a lot."],
   "cardio:expiration": () => [at(0, 10, chest()) + arrow("M360 130 V26", C.mark, 13) + arrow("M250 560 V446", C.blood, 13) + arrow("M470 560 V446", C.blood, 13) + arrow("M74 300 H156", C.dark, 11) + arrow("M646 300 H564", C.dark, 11), "The lungs shrinking as the diaphragm rises beneath them and air flows up and out."],

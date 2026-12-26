@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { MOTIONS } from "./atlas/motions";
 import type { Viewer } from "./atlas/viewer";
 import { Pause, Play } from "./icons";
-import { claim } from "./live";
+import { arrive, claim, leave, runs, stops } from "./live";
 import { reduced } from "./motion";
 import { hasAsked, keepAtlas } from "./offline";
 import { pictures, Plate } from "./Plate";
@@ -30,10 +30,25 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
   const [roomy, setRoomy] = useState(() => !reduced() && hasAsked());
   const still = m.cards?.[at] ?? m.cards?.[1] ?? `move-${id}`;
 
-  const stop = useRef(() => {
+  /** Where on the slider the still picture is. The one for a circle is taken a quarter of the way round. */
+  const shown = m.loop ? 0.25 : at;
+
+  /** Where it had got to when another movement on the page took the 3D: a picture of that moment, to carry on from. */
+  const [left, setLeft] = useState<{ picture: string; time: number } | null>(null);
+  const carryOn = useRef<number | null>(null);
+  const now = useRef(state);
+  now.current = state;
+
+  const latest = useRef<() => Promise<void>>(async () => {});
+  const begin = useRef(() => void latest.current()).current;
+  const stop = useRef((keep = false) => {
     turn.current++;
+    stops(begin);
     const v = viewer.current;
     viewer.current = null;
+    const kept = keep && v && (now.current === "playing" || now.current === "held") ? { picture: v.picture(), time: v.reached } : null;
+    carryOn.current = kept?.time ?? null;
+    if (host.current) setLeft(kept);
     if (v) {
       v.onRest = v.onMove = v.onPlay = () => {};
       v.play([], null);
@@ -46,17 +61,26 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     }
     if (host.current) setState("still");
   }).current;
+  const giveWay = useRef(() => {
+    // One that was stopped by hand stays stopped.
+    if (now.current === "held") leave(begin, false);
+    stop(true);
+  }).current;
   const start = async (hold = reduced()) => {
     const mine = ++turn.current;
+    runs(begin);
     setState("loading");
     try {
       const [{ onLost, takeViewer }, { skeleton }, { poseAt, PRESS }] = await Promise.all([import("./atlas/stage"), import("./atlas/looks"), import("./atlas/motions")]);
       if (!host.current || mine !== turn.current) return;
-      claim(stop);
+      claim(giveWay);
       const v = takeViewer(host.current);
-      if (!v) return setState("failed");
+      if (!v) {
+        stops(begin);
+        return setState("failed");
+      }
       viewer.current = v;
-      onLost(stop);
+      onLost(() => stop());
       v.inPage = true;
       v.onTap = v.onRest = v.onMove = () => {};
       v.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
@@ -70,12 +94,14 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       v.fly({ ...m.view }, 0);
       v.tendons(m.tendons ?? [], m.without);
       v.ledge(m.hold ? PRESS : null);
-      v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), loop: !!m.loop, steps: (m.through?.length ?? 0) + 1 });
+      // It takes over from the still picture in the same pose, so nothing jumps.
+      v.play(m.pull ?? [], { pose: (k) => poseAt(m, k), course: m, at: shown, time: carryOn.current ?? undefined, asked: true });
       v.onPlay = (k) => {
         if (slider.current) slider.current.value = String(k * 100);
         onMoved?.(k);
       };
-      if (hold) v.hold = at;
+      if (hold) v.hold = shown;
+      v.drawNow();
       setRoomy(true);
       setState(hold ? "held" : "playing");
       void keepAtlas();
@@ -86,12 +112,20 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       setState("failed");
     }
   };
-  const hold = (k: number | null) => {
+  latest.current = start;
+  const drag = (k: number) => {
     const v = viewer.current;
     if (!v) return;
     v.hold = k;
     v.wake();
-    setState(k === null ? "playing" : "held");
+    setState("held");
+  };
+  const pauseOrPlay = () => {
+    const v = viewer.current;
+    if (!v) return;
+    if (state === "playing") v.paused = true;
+    else v.resume();
+    setState(state === "playing" ? "held" : "playing");
   };
 
   useEffect(() => {
@@ -100,19 +134,25 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
     const watch = new IntersectionObserver(
       (all) => {
         const seen = all.at(-1)!.intersectionRatio;
-        if (seen >= START && !viewer.current) void start();
-        else if (seen < STOP) stop();
+        if (seen < STOP) stop();
+        if (seen >= START) arrive(begin);
+        else leave(begin);
       },
       { threshold: [STOP, START] },
     );
     watch.observe(host.current!);
     return () => {
       watch.disconnect();
+      leave(begin, false);
       stop();
     };
   }, [id]);
   useEffect(() => {
-    const watch = new ResizeObserver(() => host.current && viewer.current?.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 }));
+    const watch = new ResizeObserver(() => {
+      if (!host.current || !viewer.current) return;
+      viewer.current.resize(host.current.clientWidth, host.current.clientHeight, { top: 0, right: 0, bottom: 0, left: 0 });
+      viewer.current.drawNow();
+    });
     watch.observe(host.current!);
     return () => watch.disconnect();
   }, []);
@@ -121,7 +161,7 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
   return (
     <div class={`mover ${live ? "live" : ""}`}>
       <div class="seen" ref={host}>
-        {pictures[still] && <Plate id={still} alt={label} eager />}
+        {left ? <img class="left-at" src={left.picture} alt={label} /> : pictures[still] && <Plate id={still} alt={label} eager />}
         {!live && (
           <button type="button" class="play" onClick={() => void start(false)} disabled={state === "loading"}>
             <Play />
@@ -131,14 +171,14 @@ export function Mover({ id, label, at = 1, onMoved }: { id: string; label: strin
       </div>
       {state === "failed" && <p role="alert">The 3D body couldn't be opened. It needs a connection the first time.</p>}
       <div class={`scrub ${live ? "" : "idle"}`} hidden={!live && !roomy}>
-        <button type="button" class="round" onClick={() => hold(state === "playing" ? Number(slider.current!.value) / 100 : null)} aria-label={state === "playing" ? "Pause" : "Play"}>
+        <button type="button" class="round" onClick={pauseOrPlay} aria-label={state === "playing" ? "Pause" : "Play"}>
           {state === "playing" ? <Pause /> : <Play />}
         </button>
         <label>
           <span class="sr">
             {label}: from {m.ends[0]} to {m.ends[1]}
           </span>
-          <input ref={slider} type="range" min="0" max="100" defaultValue={String(at * 100)} onInput={(e) => hold(Number(e.currentTarget.value) / 100)} />
+          <input ref={slider} type="range" min="0" max="100" step="any" defaultValue={String(shown * 100)} onInput={(e) => drag(Number(e.currentTarget.value) / 100)} />
           <span class="ends" aria-hidden="true">
             <span>{m.ends[0]}</span>
             {m.middle && <span>{m.middle}</span>}

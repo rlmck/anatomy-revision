@@ -93,3 +93,35 @@ test("an answer flying into its group in Sort it never catches a tap", async ({ 
   });
   expect(caught).toEqual({ flights: true, caught: 0 });
 });
+
+test("a card shuts with a movement, and its tabs stay behind it", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Screens change at once in Safari");
+  await page.addInitScript(() => {
+    const w = window as unknown as { moves: string[][]; refused: string[] };
+    [w.moves, w.refused] = [[], []];
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = ((f: () => void) => {
+      const t = start(f);
+      t.ready.then(
+        () => w.moves.push(document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement ?? "")),
+        (e: Error) => w.refused.push(e.message),
+      );
+      return t;
+    }) as typeof document.startViewTransition;
+  });
+  await open(page);
+  await page.goto("./#/guide/shoulder");
+  await page.locator("[data-card] .tile").first().click();
+  await expect(page.locator(".card-sheet")).toBeVisible();
+  await page.waitForFunction(() => !document.documentElement.dataset.move);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".card-sheet")).toHaveCount(0);
+  await page.waitForFunction(() => !document.documentElement.dataset.move);
+  const { moves, refused } = await page.evaluate(() => {
+    const w = window as unknown as { moves: string[][]; refused: string[] };
+    return { moves: w.moves, refused: w.refused };
+  });
+  expect(refused).toEqual([]);
+  expect(moves.at(-1)).toContain("::view-transition-old(sheet)");
+  expect(moves.at(-1)!.join()).not.toContain("tabs");
+});

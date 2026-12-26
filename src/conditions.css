@@ -9,7 +9,8 @@
 .condition .hero .title { margin-top: -46px; }
 .condition .hero h1 { font-size: clamp(36px, 10.6vw, 50px); }
 .condition .hero .first { font-size: 20px; }
-.told-of { padding: 0 var(--side); animation: come 0.25s ease-out; }
+/* From the top, or a long chapter slides up the screen as it grows. */
+.told-of { padding: 0 var(--side); transform-origin: top; animation: come 0.25s ease-out; }
 .condition .told-of h2 { margin-top: 28px; font-size: 25px; }
 .condition .told-of section:not(.flags) { padding: 0; margin-top: 0; }
 .condition main { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }

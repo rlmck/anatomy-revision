@@ -2,6 +2,7 @@ import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, DataTexture, 
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { between, lean, MOVES, type Move, type MoveName, mixPose, type Pose, RIGS, RIG, rigs, ROW, shoulders, SPINE } from "./moves";
 import { GRIPS } from "./anatomy";
+import { type Beats, beatsOf, type Course, furthest, glide, timeFor } from "./beats";
 import { MOST_POINTS } from "./joints";
 import hand from "./hand.json";
 import { drawn, type Kind, type Pack, packUrl, type Structure, structures } from "./structures";
@@ -44,8 +45,6 @@ export interface Spot {
 const KINDS: Kind[] = ["bone", "muscle", "tendon", "cartilage", "ligament", "nerve", "artery", "vein", "lung", "airway", "valve", "skin", "nail", "pulley", "sheath"];
 const FOV = 24;
 const rad = Math.PI / 180;
-/** Milliseconds to glide to where a movement starts. */
-const LEAD = 450;
 
 const LIGHT: Record<Kind, [string, string]> = {
   bone: ["#f1e6cb", "#8f7550"], muscle: ["#d2533c", "#64150f"], tendon: ["#f3ece0", "#9c8871"], cartilage: ["#cfe0e4", "#5f7f8b"], ligament: ["#f0e8d8", "#98836a"],
@@ -268,16 +267,24 @@ export class Viewer {
   private look: (s: Structure, role: Role, pack: Pack) => Look = () => ({ solid: 1 });
   private view: View;
   private goal: View;
-  private flight: { from: View; to: View; start: number; ms: number } | null = null;
+  private flight: { from: View; to: View; /** When it was first drawn, or 0. */ start: number; ms: number } | null = null;
   private pad: Pad = { top: 0, right: 0, bottom: 0, left: 0 };
   private width = 1;
   private height = 1;
   private frame = 0;
   private last = 0;
   private slow = 0;
-  private moving: { pose: (k: number) => Pose; lead: Pose | null; start: number; strands: Strand[]; loop: boolean; steps: number } | null = null;
+  private moving: { pose: (k: number) => Pose; beats: Beats; /** How far into the round it is, in milliseconds. */ time: number; lead: { from: Pose; tight: number; ms: number; left: number } | null; strands: Strand[]; still: boolean } | null = null;
+  /** Letting go of a movement: the pose it was in, on its way back to rest. */
+  private settling: { from: Pose; tight: number; ms: number; left: number; strands: Strand[] } | null = null;
+  /** A pose it's on its way to, set by hand. */
+  private following: Pose | null = null;
+  /** How far the muscle being shown has contracted, 0 to 1. */
+  private tight = 0;
   /** Stops the movement being shown at a point, 0 to 1, so it can be dragged through by hand. */
   hold: number | null = null;
+  /** Stops it where it is, to carry on from there. */
+  paused = false;
   /** Inside a page that scrolls, the wheel and an upward swipe belong to the page. */
   inPage = false;
   /** Turned over, so that hands point up the way you see your own. */
@@ -501,13 +508,19 @@ export class Viewer {
     st.texture.needsUpdate = true;
   }
 
-  resize(width: number, height: number, pad: Pad) {
+  /** Says whether the size changed, which wipes the picture, so it may want drawing again straight away. */
+  resize(width: number, height: number, pad: Pad): boolean {
+    const sharp = Math.min(devicePixelRatio, 2.5);
+    const wiped = width !== this.width || height !== this.height || sharp !== this.renderer.getPixelRatio();
     this.width = width;
     this.height = height;
     this.pad = pad;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2.5));
-    this.renderer.setSize(width, height, false);
+    if (wiped) {
+      this.renderer.setPixelRatio(sharp);
+      this.renderer.setSize(width, height, false);
+    }
     this.wake();
+    return wiped;
   }
 
   /** Flies to a view, along a path that eases off at both ends. */
@@ -519,7 +532,7 @@ export class Viewer {
     if (this.reduced || ms <= 0) {
       this.view = { ...this.goal };
       this.flight = null;
-    } else this.flight = { from: { ...this.view }, to: this.goal, start: performance.now(), ms };
+    } else this.flight = { from: { ...this.view }, to: this.goal, start: 0, ms };
     this.wake();
   }
 
@@ -715,12 +728,16 @@ export class Viewer {
   private draw = (t: number) => {
     this.frame = 0;
     if (this.dead) return;
-    const dt = Math.min(0.05, this.last ? (t - this.last) / 1000 : 0.016);
+    const busyBefore = this.last > 0;
+    const since = busyBefore ? Math.max(0, t - this.last) / 1000 : 0.016;
+    const dt = Math.min(0.05, since);
     this.last = t;
     let busy = false;
 
     if (this.flight) {
       const f = this.flight;
+      // The clock starts at the first picture, or getting a muscle ready to move would use up the start of the flight.
+      f.start ||= performance.now();
       const k = Math.min(1, Math.max(0, (performance.now() - f.start) / f.ms));
       const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
       const mix = (a: number, b: number) => a + (b - a) * e;
@@ -751,7 +768,8 @@ export class Viewer {
       this.view = left > 0.05 ? next : { ...g, at: [...g.at] };
     }
 
-    for (const [pack, st] of this.state) {
+    // What a movement hid comes back once the bones have gone home, or it would hang where they used to be.
+    for (const [pack, st] of this.settling ? [] : this.state) {
       let changed = false;
       let left = false;
       for (let i = 0; i < st.now.length; i++) {
@@ -770,32 +788,53 @@ export class Viewer {
 
     if (this.moving) {
       const m = this.moving;
-      const beat = Math.max(0, performance.now() - m.start) / 1000;
-      const phase = this.reduced ? 1 : (beat / (3.6 * m.steps)) % 1;
-      // Contract, hold, let go slowly.
-      const ease = (x: number) => x * x * (3 - 2 * x);
-      const k = this.hold ?? (this.reduced ? 1 : m.loop ? phase : phase < 0.12 ? 0 : phase < 0.45 ? ease((phase - 0.12) / 0.33) : phase < 0.62 ? 1 : 1 - ease((phase - 0.62) / 0.38));
+      const going = !m.still && !this.paused && this.hold === null;
+      // Counted in frames drawn, so it waits while the app is out of sight and doesn't skip when a frame is late.
+      const ms = Math.min(0.1, since) * 1000;
+      if (going && m.lead) m.lead.left -= ms;
+      else if (going) m.time += ms;
+      if (m.lead && (m.lead.left <= 0 || this.hold !== null || m.still)) m.lead = null;
+      const { k, slider } = this.hold !== null ? { k: this.hold, slider: this.hold } : m.still ? { k: 1, slider: 1 } : m.beats.at(m.time);
       // A movement that starts somewhere else glides there first, so nothing jumps.
-      const near = m.lead && this.hold === null && !this.reduced ? Math.min(1, (performance.now() - m.start + LEAD) / LEAD) : 1;
-      if (near >= 1) m.lead = null;
-      this.setPose(near < 1 ? mixPose(m.lead!, m.pose(k), ease(near)) : m.pose(k));
-      this.drawStrands(m.strands, k);
-      this.onPlay(k);
-      if (!this.reduced && this.hold === null) busy = true;
+      const x = m.lead ? glide(1 - m.lead.left / m.lead.ms) : 1;
+      this.setPose(m.lead ? mixPose(m.lead.from, m.pose(k), x) : m.pose(k));
+      this.drawStrands(m.strands, m.lead ? m.lead.tight + (k - m.lead.tight) * x : k);
+      this.onPlay(slider);
+      if (going) busy = true;
+    } else if (this.settling) {
+      const s = this.settling;
+      s.left -= Math.min(0.1, since) * 1000;
+      busy = true;
+      if (s.left > 0) {
+        const x = glide(1 - s.left / s.ms);
+        this.setPose(mixPose(s.from, {}, x));
+        this.drawStrands(s.strands, s.tight * (1 - x));
+      } else {
+        this.settling = null;
+        this.setPose({});
+        this.dropStrands();
+      }
+    } else if (this.following) {
+      const to = this.following;
+      // No faster than 450 degrees a second, so that a long way isn't mostly over in the first picture.
+      const next = mixPose(this.pose, to, Math.min(1 - Math.exp(-dt * 16), (450 * dt) / Math.max(1, furthest(this.pose, to))));
+      if (furthest(next, to) < 0.1) this.following = null;
+      else busy = true;
+      this.setPose(this.following ? next : to);
     }
 
-    this.aim(this.view);
-    const began = performance.now();
-    this.renderer.render(this.scene, this.camera);
-    this.onMove();
-    // A phone that can't keep up gets fewer pixels, not fewer frames.
-    if (busy && dt > 0.03 && began) this.slow++;
+    // A phone that can't keep up gets fewer pixels, not fewer frames. One that's saving its battery
+    // draws 30 a second, which is fine. Changing the size wipes the picture, so it's done just before drawing.
+    if (busyBefore && dt > 0.04) this.slow++;
     else this.slow = Math.max(0, this.slow - 1);
     if (this.slow > 24 && this.renderer.getPixelRatio() > 1.25) {
       this.slow = 0;
       this.renderer.setPixelRatio(this.renderer.getPixelRatio() * 0.75);
       this.renderer.setSize(this.width, this.height, false);
     }
+    this.aim(this.view);
+    this.renderer.render(this.scene, this.camera);
+    this.onMove();
     if (busy) this.wake();
     else {
       this.last = 0;
@@ -934,19 +973,66 @@ export class Viewer {
   /* ---------- showing what a muscle does ---------- */
 
   /** Bends the joint the way the muscle does, with its line of pull drawn from its origin to its insertion. */
-  play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; loop?: boolean; steps?: number } | null) {
+  play(ids: readonly string[], move: MoveName | { pose: (k: number) => Pose; course?: Course; /** Starts here, 0 to 1, and not by gliding to the beginning. */ at?: number; /** Or this far into the round, in milliseconds. */ time?: number; /** Moves even when motion is turned down, because it was asked for. */ asked?: boolean } | null, gently = false) {
+    // Already on its way back, so there's nothing to start again.
+    if (!move && gently && this.settling) return;
     this.hold = null;
+    this.paused = false;
+    this.settling = this.following = null;
+    if (!move && gently && this.moving && !this.reduced) {
+      const ms = 0.5 * timeFor(this.pose, {});
+      this.settling = { from: this.pose, tight: this.tight, ms, left: ms, strands: this.moving.strands };
+      this.moving = null;
+      this.wake();
+      return;
+    }
     this.dropStrands();
     if (!move) {
-      this.moving = null;
       this.setPose({});
+      this.moving = null;
+      this.tight = 0;
       this.wake();
       return;
     }
     const named: Move | null = typeof move === "string" ? MOVES[move] : null;
-    const pose = typeof move === "string" ? (k: number) => mixPose(named!.from ?? {}, named!.to, k) : move.pose;
-    this.moving = { pose, lead: this.pose, loop: typeof move !== "string" && !!move.loop, steps: (typeof move !== "string" && move.steps) || 1, start: performance.now() + LEAD, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
+    const course: Course = named ? { from: named.from ?? {}, to: named.to } : ((move as { course?: Course }).course ?? { from: {}, to: {} });
+    const beats = beatsOf(course);
+    const [pose, time, asked] = typeof move === "string" ? [(k: number) => mixPose(course.from, course.to, k), undefined, false] : [move.pose, move.time ?? (move.at === undefined ? undefined : beats.when(move.at)), move.asked];
+    const ms = 0.7 * timeFor(this.pose, pose(0));
+    const near = time !== undefined || furthest(this.pose, pose(0)) < 1;
+    this.moving = { pose, beats, time: time ?? 0, lead: near ? null : { from: this.pose, tight: this.tight, ms, left: ms }, still: this.reduced && !asked, strands: ids.flatMap((id) => this.makeStrands(id, ids.length > 1 ? 5 : 9)) };
     this.wake();
+  }
+
+  /** Bends to a pose and stays there. It keeps up with a slider, and takes a moment over anything further. */
+  bend(to: Pose, now = false) {
+    this.hold = null;
+    this.paused = false;
+    this.moving = this.settling = this.following = null;
+    this.dropStrands();
+    this.tight = 0;
+    if (now || this.reduced) this.setPose(to);
+    else this.following = to;
+    this.wake();
+  }
+
+  /** How far into the round it is, in milliseconds, to carry on from later. */
+  get reached() {
+    return !this.moving ? 0 : this.hold === null ? this.moving.time : this.moving.beats.when(this.hold);
+  }
+
+  /** Carries on: from where it was stopped, or from where it's been dragged to. */
+  resume() {
+    if (this.moving) this.moving.time = this.reached;
+    this.hold = null;
+    this.paused = false;
+    this.wake();
+  }
+
+  /** Draws straight away, so that there's a picture before the canvas is shown. */
+  drawNow() {
+    cancelAnimationFrame(this.frame);
+    this.draw(performance.now());
   }
 
   private dropStrands() {
@@ -1095,6 +1181,7 @@ export class Viewer {
   }
 
   private drawStrands(list: Strand[], tight: number) {
+    this.tight = tight;
     if (!list.length) return;
     const RINGS = 20;
     const SIDES = 6;

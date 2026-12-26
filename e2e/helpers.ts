@@ -215,9 +215,10 @@ export async function play(page: Page, how: "touch" | "keyboard", hasTouch: bool
     }
   } else if (await page.locator(".game.sort").count()) {
     const all = Number((await page.locator(".score").textContent())!.split(" of ")[1]);
+    // All in one group, so that some are always wrong. Taking turns was once right every time, by luck.
     for (let n = 1; n <= all; n++) {
       await expect(page.locator(".score")).toHaveText(`${n} of ${all}`);
-      await (how === "keyboard" ? page.keyboard.press(String((n % 2) + 1)) : hit(page.locator(".bin").nth(n % 2)));
+      await (how === "keyboard" ? page.keyboard.press("1") : hit(page.locator(".bin").first()));
     }
   } else {
     const all = Number((await page.locator(".score").textContent())!.split(" of ")[1]);

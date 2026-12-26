@@ -27,7 +27,8 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
   const [rows, setRows] = useState(deal.right);
   const [done, setDone] = useState<number[]>([]);
   const [held, setHeld] = useState<Cell | null>(null);
-  const [wrong, setWrong] = useState<[a: number, b: number] | null>(null);
+  /** `n` counts up, so the same wrong pair shakes again. */
+  const [wrong, setWrong] = useState<[a: number, b: number, n: number] | null>(null);
   const [slips, setSlips] = useState<[a: number, b: number][]>([]);
   const [pull, setPull] = useState<{ x1: number; y1: number; x2: number; y2: number; over: string | null } | null>(null);
   const [clockless, setClockless] = useClockless();
@@ -48,8 +49,9 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
     setHeld(null);
     if (a !== b) {
       setSlips([...slips, [a, b]]);
-      setWrong([a, b]);
-      setTimeout(() => setWrong((w) => (w?.[0] === a && w[1] === b ? null : w)), 700);
+      const now: typeof wrong = [a, b, slips.length];
+      setWrong(now);
+      setTimeout(() => setWrong((w) => (w === now ? null : w)), 700);
       return;
     }
     setWrong(null);
@@ -116,7 +118,7 @@ export function Match({ app, step, set, finish }: GameProps<Pairs>) {
         key={name}
         data-cell={name}
         data-glide={c.side === "b" ? name : undefined}
-        class={`cell ${c.side} ${paired ? "paired" : ""} ${isHeld ? "chosen" : ""} ${bad ? "bad" : ""} ${pull?.over === name ? "over" : ""}`}
+        class={`cell ${c.side} ${paired ? "paired" : ""} ${isHeld ? "chosen" : ""} ${bad ? `bad n${wrong[2] % 2}` : ""} ${pull?.over === name ? "over" : ""}`}
         aria-pressed={paired ? undefined : isHeld}
         disabled={paired}
         onPointerDown={grab(c)}

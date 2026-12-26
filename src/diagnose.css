@@ -64,11 +64,16 @@
 .likely span { display: block; margin-top: 3px; color: var(--soft); line-height: 1.38; text-wrap: pretty; }
 .likely em { display: block; margin-top: 6px; font-style: normal; line-height: 1.38; text-wrap: pretty; }
 .likely i { display: block; margin-top: 6px; color: var(--accent); font-style: normal; font-weight: 650; }
-.likely i.now { color: var(--bad); }
 .likely .ico { position: absolute; right: 2px; top: 22px; color: var(--accent); }
 .also { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .fits .no-fit { margin-top: 10px; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
-.fits .when-to-go { margin-top: 24px; line-height: 1.45; text-wrap: pretty; }
+.later { margin-top: 26px; }
+.later :is(p, li) { line-height: 1.45; text-wrap: pretty; }
+.later h2 { margin-top: 20px; }
+.later ul { margin: 8px 0 0; padding-left: 20px; }
+.later li { padding: 2px 0; }
+.later li::marker { color: var(--accent); }
+.later ul ~ p { margin-top: 12px; }
 .fits .aside-note { margin-top: 12px; }
 
 .at-cause .title { padding: 0 var(--side); }

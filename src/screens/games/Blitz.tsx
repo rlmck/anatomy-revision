@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { clock, useClock, useClockless } from "../../clock";
-import { drag } from "../../drag";
+import { drag, tilt } from "../../drag";
 import { useKeys } from "../../hooks";
 import { Cross, Tick } from "../../icons";
 import { reduced } from "../../motion";
@@ -138,7 +138,9 @@ function fly(el: HTMLElement | null, side: 1 | -1, from?: DOMRect) {
   const ghost = el.cloneNode(true) as HTMLElement;
   ghost.setAttribute("aria-hidden", "true");
   ghost.classList.add("ghost");
-  const start = from ? from.x + from.width / 2 - (el.getBoundingClientRect().x + el.offsetWidth / 2) : 0;
+  // It sets off from just where the finger let go, at the same lean.
+  const own = el.getBoundingClientRect();
+  const [x, y] = from ? [from.x + from.width / 2 - own.x - own.width / 2, from.y + from.height / 2 - own.y - own.height / 2] : [0, 0];
   el.parentElement!.append(ghost);
-  ghost.animate([{ transform: `translateX(${start}px) rotate(${start / 40}deg)`, opacity: 1 }, { transform: `translateX(${side * 120}%) rotate(${side * 9}deg)`, opacity: 0 }], { duration: 260, easing: "ease-in" }).onfinish = () => ghost.remove();
+  ghost.animate([{ transform: `translate(${x}px, ${y}px) ${tilt(x)}`, opacity: 1 }, { transform: `translate(${side * 120}%, ${y}px) rotate(${side * 9}deg)`, opacity: 0 }], { duration: 260, easing: "ease-in" }).onfinish = () => ghost.remove();
 }

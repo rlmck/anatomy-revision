@@ -47,6 +47,8 @@
 "nhsWpain": {"n":"NHS: wrist pain","u":"https://www.nhs.uk/symptoms/hand-pain/wrist-pain/"},
 "nhsWrist": {"n":"NHS: broken arm or wrist","u":"https://www.nhs.uk/conditions/broken-arm-or-wrist/"},
 "nhsTrigger": {"n":"NHS: trigger finger","u":"https://www.nhs.uk/conditions/trigger-finger/"},
+"hiow": {"n":"Hampshire and Isle of Wight NHS: hand and wrist self-help","u":"https://hiowhealthcare.nhs.uk/msk/self-help/hand-wrist"},
+"nhsSelf": {"n":"NHS: help for back or joint problems","u":"https://www.nhs.uk/nhs-services/get-nhs-help-for-back-joint-problems/"},
 "nhsCts": {"n":"NHS: carpal tunnel syndrome","u":"https://www.nhs.uk/conditions/Carpal-tunnel-syndrome/"},
 "hcomp": {"n":"StatPearls: compartments of the hand","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32411/"},
 "metaF": {"n":"StatPearls: metacarpal fracture","u":"https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25041/"},
@@ -94,9 +96,9 @@
 "nailPly": {"n":"Plymouth hospitals: nail fold infection","u":"https://www.plymouthhospitals.nhs.uk/display-pil/pil-paronychia-nail-fold-infection-6054/"}
 },
 "honest": {"t":"This puts common causes in order using what you said, but it can't feel your hand, and two things can happen at once.","src":["nhsFpain","nhsWpain"]},
-"soon": {"t":"Call 111 today if it turns hot, red or very swollen, you feel feverish, you can't move it or hold things, or you heard a snap or pop when you hurt it. Otherwise see a GP if it's getting worse, keeps coming back, or isn't better after 2 weeks. Go sooner if you have diabetes, because hand problems can be more serious.","src":["nhsFpain","nhsWpain","handInf"]},
-"none": {"t":"Nothing here fits well. See a GP or a physio, and call 111 if you can't move it or hold things.","src":["nhsFpain","nhsWpain"]},
-"urgent": {"odd":{"level":"now","t":"Go to A&E if a finger or the wrist looks out of place after an injury. Keep it still. If it needs straightening, a doctor or nurse will do it.","src":["nhsFinger","nhsWrist"]},"cold":{"level":"now","t":"Go to A&E now, whether or not you hurt it. A hand or finger that stays numb, cold, blue or white may have lost its blood supply. If an arm or one side of the face went weak suddenly, or speech is slurred, call 999.","src":["nhsFinger","nhsWrist","limb","nhsNeck"]},"hot":{"level":"now","t":"Call 111 or go to A&E today. A hot, red, swollen hand can be an infection, and deep ones need treating fast. Call 999 or go to A&E now if you're also shivery, dizzy or confused, or breathing fast.","src":["handInf","sheathInf","nhsCell"]},"cut":{"level":"now","t":"Go to A&E today for a deep cut, a bad cut on the palm, one from glass or a knife, one over a knuckle, or one that leaves it numb or hard to move. Go now if you can see bone or it won't stop bleeding. For a bite without any of these, call 111. A tendon can be partly cut and the finger still move, and a tooth can infect the joint.","src":["extLac","lacer","handInf","nhsCuts","nhsFinger"]},"severe":{"level":"now","t":"Go to A&E now. After a crush, a break or in a tight cast, pressure can build up inside the hand or forearm and cause lasting damage. If the whole arm is swollen, it can also be a clot. Call 999 if you're short of breath or have chest pain.","src":["hcomp","wristExtC","nhsDvt"]},"sheath":{"level":"now","t":"Go to A&E today. A finger that's swollen all along, or very painful when it's straightened, can be an infection in the tendon's sleeve, even with no fever.","src":["sheathInf"]},"nerve":{"level":"now","t":"Go to A&E today. Numbness or tingling after an injury can mean a nerve is being squeezed by a break or by swelling.","src":["nhsWrist","lunCts"]},"neck":{"level":"now","t":"Call 111 today, even if it began with a fall weeks ago. Pain in the neck or arm with tingling or weakness can be a squeezed nerve in the neck. Call 999 if you've just hit your head, have chest pain, sweating or trouble breathing, your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have new trouble walking, or you lose control of your bladder or bowels.","src":["nhsNeck","nhsWhip","nhsHead","nhsHeart"]},"growing":{"level":"now","t":"Call 111 today and ask about an X-ray. In someone still growing, a break near the end of a bone can be missed or taken for a sprain.","src":["nhsFinger","nhsWrist","phalanx"]},"tendon":{"level":"now","t":"Go to an urgent treatment centre or A&E today. If the end joint won't bend after an injury, its tendon may have torn, and some need repair within a week.","src":["jersey","lacer"]}},
+"later": {"ease":{"t":"Most hand and wrist pain settles in time with little or no help.","src":["hiow"]},"easy":{"t":"Ease off whatever hurts it, and after a few days start moving it gently.","src":["nhsFpain","nhsWpain"]},"if":[{"t":"It's no better after 2 weeks","src":["nhsFpain","nhsWpain"]},{"t":"It's getting worse, or keeps coming back","src":["nhsFpain","nhsWpain"]},{"t":"It stops you doing normal things","src":["nhsFpain","nhsWpain"]},{"t":"It tingles or feels numb","src":["nhsFpain","nhsWpain"]}],"how":{"t":"In much of England, adults can refer themselves to an NHS physio without seeing a GP. If you have diabetes, see a GP, because hand problems can be more serious.","src":["nhsSelf","nhsFpain"]},"knock":{"t":"After a knock, it may need an X-ray if it's swollen and bruised, or stiff and hard to move. Call 111 and ask.","src":["nhsFinger"]},"soon":{"t":"Call 111 if the pain is severe, you can't move it or hold things, you've lost feeling in it, it's changed shape or colour, it turns hot and red, you feel feverish, the whole arm swells, or the whole finger swells and is very sore to straighten.","src":["nhsFpain","nhsWpain","handInf","sheathInf","nhsDvt"]}},
+"none": {"t":"Nothing here fits well, so it's hard to say what it is.","src":["nhsFpain","nhsWpain"]},
+"urgent": {"odd":{"level":"now","t":"Go to A&E if a finger or the wrist looks out of place after an injury. Keep it still. If it needs straightening, a doctor or nurse will do it.","src":["nhsFinger","nhsWrist"]},"cold":{"level":"now","t":"Go to A&E now, whether or not you hurt it. A hand or finger that stays numb, cold, blue or white may have lost its blood supply. If an arm or one side of the face went weak suddenly, or speech is slurred, call 999.","src":["nhsFinger","nhsWrist","limb","nhsNeck"]},"hot":{"level":"now","t":"Call 111 or go to A&E today. A hot, red, swollen hand can be an infection, and deep ones need treating fast. Call 999 or go to A&E now if you're also shivery, dizzy or confused, or breathing fast.","src":["handInf","sheathInf","nhsCell"]},"cut":{"level":"now","t":"Go to A&E today for a deep cut, a bad cut on the palm, one from glass or a knife, one over a knuckle, or one that leaves it numb or hard to move. Go now if you can see bone or it won't stop bleeding. For a bite without any of these, call 111. A tendon can be partly cut and the finger still move, and a tooth can infect the joint.","src":["extLac","lacer","handInf","nhsCuts","nhsFinger"]},"severe":{"level":"now","t":"Go to A&E now. After a crush, a break or in a tight cast, pressure can build up inside the hand or forearm and cause lasting damage. If the whole arm is swollen, it can also be a clot. Call 999 if you're short of breath or have chest pain.","src":["hcomp","wristExtC","nhsDvt"]},"sheath":{"level":"now","t":"Go to A&E today. A finger that's swollen all along, or very painful when it's straightened, can be an infection in the tendon's sleeve, even with no fever.","src":["sheathInf"]},"nerve":{"level":"now","t":"Go to A&E today if this happened in the last few days. Numbness or tingling after an injury can mean a nerve is being squeezed by a break or by swelling. If it was weeks ago and isn't getting worse, see a GP this week.","src":["nhsWrist","lunCts","nhsWpain"]},"neck":{"level":"now","t":"Call 111 today, even if it began with a fall weeks ago. Pain in the neck or arm with tingling or weakness can be a squeezed nerve in the neck. Call 999 if you've just hit your head, have chest pain, sweating or trouble breathing, your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have new trouble walking, or you lose control of your bladder or bowels.","src":["nhsNeck","nhsWhip","nhsHead","nhsHeart"]},"tendon":{"level":"now","t":"Go to an urgent treatment centre or A&E today. If the end joint won't bend after an injury, its tendon may have torn, and some need repair within a week.","src":["jersey","lacer"]}},
 "under": {
 "tip/palm": {"n":["the pad of the fingertip","the last bone of the finger"],"show":["s:phalanges-hand"],"src":["phalanx"]},
 "tip/back": {"n":["the nail","the end of the straightening tendon"],"show":["hand:nails","s:extensor-digitorum"],"src":["mallet"]},
@@ -138,7 +140,7 @@
 "forearm/side": {"n":["the thumb's tendons, crossing over the wrist's","the radius"],"show":["s:abductor-pollicis-longus","s:extensor-pollicis-brevis"],"src":["inter"]}
 },
 "questions": [
-{"id":"red","ask":"First, is any of this true?","many":true,"none":"None of these","options":[{"id":"odd","s":"out of place","t":"Since an injury, it looks bent or out of place"},{"id":"cold","s":"stays numb, cold or blue","t":"It's cold, white or blue (not just bruised), or has suddenly gone numb, and that isn't going away"},{"id":"hot","s":"hot and red","t":"It's hot and red, or I feel feverish"},{"id":"cut","s":"a cut or bite","t":"There's a cut or a bite, even a small one (not a graze or split skin)"},{"id":"severe","s":"severe or fast getting worse","t":"The pain is severe or getting worse fast, or the hand or arm is swollen tight"}]},
+{"id":"red","ask":"First, is any of this true?","many":true,"none":"None of these","options":[{"id":"odd","s":"out of place","t":"Since an injury, it looks bent or out of place"},{"id":"cold","s":"stays numb, cold or blue","t":"It's cold, white or blue (not just bruised), or has suddenly gone numb, and that isn't going away"},{"id":"hot","s":"hot and red","t":"It's hot and red, or I feel feverish"},{"id":"cut","s":"a cut or bite","t":"There's a bite, or a cut or puncture (not a graze) that's deep, over a knuckle, or from glass or a knife"},{"id":"severe","s":"severe or fast getting worse","t":"The pain is severe or getting worse fast, or the hand or arm is swollen tight"}]},
 {"id":"start","ask":"How did it start?","none":"I don't know","options":[{"id":"fall","s":"a fall or knock","t":"A fall, a knock or a jam, even weeks ago"},{"id":"pull","s":"a sudden pull","t":"A sudden pull, twist or pop"},{"id":"slow","s":"it crept up","t":"Bit by bit"}]},
 {"id":"when","ask":"What sets it off?","many":true,"none":"Not sure","options":[{"id":"bend","s":"bending it","t":"Bending it","for":["finger","thumb","back","palm"]},{"id":"straighten","s":"straightening it","t":"Straightening it","for":["finger","thumb","palm","back"]},{"id":"resist","s":"pulling with it","t":"Bending it against something, like pulling on a hold","for":["finger","palm"]},{"id":"push","s":"straightening against something","t":"Straightening it against something","for":["finger","back"]},{"id":"stretch","s":"being straightened","t":"Someone else straightening it","for":["finger","thumb","palm"]},{"id":"side","s":"a sideways push","t":"Pushing it sideways","for":["finger","thumb"]},{"id":"bendf","s":"bending forwards","t":"Bending the wrist forwards","for":["wrist"]},{"id":"bendb","s":"bending back","t":"Bending the wrist back","for":["wrist","back"]},{"id":"twist","s":"twisting","t":"Turning a key, a door handle or a lid","for":["wrist","thumb"]},{"id":"tilt","s":"tilting to the little finger","t":"Tilting the hand to the little finger side","for":["wrist"]},{"id":"thumb","s":"moving the thumb","t":"Moving the thumb","for":["wrist"]},{"id":"pinch","s":"pinching","t":"Pinching","for":["thumb","wrist"]},{"id":"grip","s":"gripping","t":"Gripping","for":["palm","back","wrist","thumb"]},{"id":"weight","s":"leaning on it","t":"Leaning on the hand","for":["wrist","palm"]},{"id":"press","s":"sore to press","t":"Pressing on it","for":["finger","thumb","palm","back","wrist"]},{"id":"rest","s":"sore at rest","t":"Nothing, it hurts at rest","for":["finger","thumb","palm","back","wrist"]}]},
 {"id":"angle","ask":"At what angle is it worst?","for":["finger","wrist"],"none":"The same at every angle","options":[{"id":"straight","s":"worst when straight","t":"Straight","for":["finger"]},{"id":"half","s":"worst half bent","t":"Half bent","for":["finger"]},{"id":"full","s":"worst when fully bent","t":"Fully bent","for":["finger"]},{"id":"back","s":"worst when bent back","t":"Bent back","for":["wrist"]},{"id":"level","s":"worst when straight","t":"Straight","for":["wrist"]},{"id":"forward","s":"worst when bent forwards","t":"Bent forwards","for":["wrist"]}]},
@@ -148,11 +150,11 @@
 "exercises": {
 "glides": {"n":"Tendon glides","t":"Start with the fingers straight. Make a hook, a flat fist, a full fist, then a table top, straightening in between. Go gently to the end of each, and don't force it.","dose":"10 of each, once an hour through the day","move":"tendon-glides","src":["glides"]},
 "openClose": {"n":"Open and close","t":"Make a fist, then open the hand fully.","dose":"10 to 15, 3 or 4 times a day","move":"fist","src":["wristFree"]},
-"iso": {"n":"Gentle holds","t":"Bend the finger against your other hand without letting it move. Keep it light.","dose":"As your physio sets","src":["bamberg"]},
+"iso": {"n":"Gentle holds","t":"Bend the finger against your other hand without letting it move. Keep it light.","dose":"Add more only if it stays comfortable","src":["bamberg"]},
 "wristMove": {"n":"Bend the wrist","t":"Slowly bend the wrist forwards, then back.","dose":"10, 3 or 4 times a day","move":"wrist-bend","src":["wristFree"]},
 "turn": {"n":"Turn the palm","t":"With the elbow tucked in, turn the palm up, then down.","dose":"10, 3 or 4 times a day","move":"pronation","src":["wristFree"]},
-"wristIso": {"n":"Wrist holds","t":"Push the hand up against your other hand, without letting the wrist move. Do it palm down, then palm up, then thumb up. If it hurts, halve the effort.","dose":"As your physio sets","src":["wristIso"]},
-"wristLoad": {"n":"Wrist strengthening","t":"Rest the forearm on a table with the hand over the edge. Lift and lower the hand, tilt it each way, and turn it over. Add a light weight or a band when it's easy.","dose":"As your physio sets","move":"wrist-bend","src":["wristStrong"]},
+"wristIso": {"n":"Wrist holds","t":"Push the hand up against your other hand, without letting the wrist move. Do it palm down, then palm up, then thumb up. If it hurts, halve the effort.","dose":"Start light, and build up slowly","src":["wristIso"]},
+"wristLoad": {"n":"Wrist strengthening","t":"Rest the forearm on a table with the hand over the edge. Lift and lower the hand, tilt it each way, and turn it over. Add a light weight or a band when it's easy.","dose":"Start light, and build up slowly","move":"wrist-bend","src":["wristStrong"]},
 "ball": {"n":"Ball on the wall","t":"Hold a ball against a wall at shoulder height and roll it about with light pressure.","dose":"1 to 2 minutes, or until tired","src":["wristStable"]},
 "wall": {"n":"Wall press-up","t":"Hands flat on a wall at shoulder height, lower yourself slowly, then push away.","dose":"10 to 20","src":["wristStable"]},
 "kneel": {"n":"Lean on your hands","t":"On hands and knees, rock your weight forwards onto your hands and back. Only once wall press-ups and the ball on the wall are comfortable.","dose":"Up to 30 seconds to start","src":["wristStable"]},
@@ -195,8 +197,10 @@
  },
  "climb": { "t": "One clinic's plan is full load at about 4 months, with tape for at least a year after. Tape makes a torn pulley's tendon sit closer. It's unlikely to protect a healthy one.", "src": [ "bamberg", "schweizer" ]
  },
- "seen": { "level": "days", "t": "Call 111 for advice if you heard a pop or can't move the finger. Ask for a hand specialist and a scan, because several bands torn at once may need surgery.", "src": [ "nhsFpain", "pulleyRev", "schweizer" ]
- } },
+ "seen": { "level": "days", "t": "If it still hurts to pull after 2 weeks of resting it, or straight away if a tendon stands out when you bend the finger.", "src": [ "nhsFpain", "schweizer" ]
+ },
+ "go": [ { "when": [ "string" ], "level": "days", "t": "A tendon that stands out can mean more than one band has torn. Ask for a hand specialist and a scan, because that may need surgery.", "src": [ "pulleyRev", "schweizer" ] }, { "when": [ "pop", "pull+bruise" ], "level": "days", "t": "A pop or bruising can mean a band has torn. A scan shows how badly, and that decides the plan.", "src": [ "pulleyFau", "pulleyDx", "schweizer" ] }
+ ] },
 {
  "id": "sheath",
  "name": "Tendon sheath irritation",
@@ -223,7 +227,7 @@
  },
  "climb": { "t": "All 65 climbed again, and about three in four got back to their old level. The study had no group to compare with.", "src": [ "tenoClimb" ]
  },
- "seen": { "level": "gp", "t": "If it isn't settling after 2 weeks of taking it easy. Go to A&E straight away if the whole finger is swollen, or it's very painful when someone straightens it. That can be an infection, even with no fever.", "src": [ "nhsFpain", "sheathInf" ]
+ "seen": { "level": "gp", "t": "If it isn't easing after 2 weeks of taking it easy. Go to A&E if the whole finger swells up and it's throbbing, hot, or very painful when someone straightens it, because that can be an infection.", "src": [ "nhsFpain", "sheathInf" ]
  } },
 {
  "id": "lumbrical",
@@ -255,8 +259,10 @@
  },
  "climb": { "t": "Holds where all four fingers pull evenly usually don't hurt. Leave one and two finger pockets until last.", "src": [ "schweizer" ]
  },
- "seen": { "level": "gp", "t": "If it's no better after 2 weeks. Call 111 if you heard a pop when it happened, or can't grip.", "src": [ "nhsPalm" ]
- } },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks. Call 111 if you can't hold things.", "src": [ "nhsPalm" ]
+ },
+ "go": [ { "when": [ "pull+pop" ], "level": "days", "t": "A pop can mean it's torn, so see a physio this week. Call 111 if you can't hold things.", "src": [ "nhsPalm" ] }
+ ] },
 {
  "id": "trigger",
  "name": "Trigger finger",
@@ -282,7 +288,7 @@
  ],
  "time": { "t": "It can get better by itself. A splint is usually worn for 6 to 10 weeks.", "src": [ "nhsTrigger", "trigger" ]
  },
- "seen": { "level": "gp", "t": "If it isn't getting better or stops you doing things. Go to A&E today if the whole finger is swollen.", "src": [ "nhsTrigger", "sheathInf" ]
+ "seen": { "level": "gp", "t": "If it isn't getting better, or it stops you doing things.", "src": [ "nhsTrigger" ]
  } },
 {
  "id": "jersey",
@@ -310,8 +316,10 @@
  ],
  "time": { "t": "Sport at about 8 to 12 weeks after surgery at the earliest, and only once it moves fully and doesn't hurt. Ask the surgeon about hard gripping.", "src": [ "jersey" ]
  },
- "seen": { "level": "now", "t": "It nearly always needs surgery, and some types need it within a week. If it's been longer than that, still go.", "src": [ "jersey", "lacer" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Get it seen the same day if the end joint won't bend by itself after an injury.", "src": [ "jersey", "lacer" ]
+ },
+ "go": [ { "when": [ "slow+notip" ], "level": "days", "t": "If the end joint really won't bend by itself, ask a GP about a hand specialist.", "src": [ "jersey", "lacer" ] }, { "when": [ "notip" ], "level": "now", "t": "It nearly always needs surgery, and some types need it within a week. Go to an urgent treatment centre or A&E, even if it's been longer than that.", "src": [ "jersey", "lacer" ] }
+ ] },
 {
  "id": "capsule",
  "name": "Irritated joint lining",
@@ -340,7 +348,7 @@
  },
  "climb": { "t": "About 7 in 10 of them kept their level. About 3 in 10 of the fingers were left a little stiff.", "src": [ "capsClimb" ]
  },
- "seen": { "level": "gp", "t": "Call 111 or go to A&E today if it's hot and red, or too sore to move at all. Otherwise go if it's still swollen after 6 weeks. Go sooner if several joints are swollen or stiff in the morning, which can be arthritis.", "src": [ "capsClimb", "handRa" ]
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks. See a GP sooner if several joints are swollen or stiff in the morning, which can be arthritis.", "src": [ "nhsFpain", "handRa" ]
  } },
 {
  "id": "growth",
@@ -368,8 +376,10 @@
  ],
  "time": { "t": "6 to 8 weeks of no climbing, and longer if the scan shows it hasn't healed.", "src": [ "bmc" ]
  },
- "seen": { "level": "days", "t": "After a fall or a knock, get an X-ray today. Otherwise see a GP and ask for an urgent referral to a hand specialist. Left alone, it can stop the bone growing properly.", "src": [ "bmc", "bjsm", "phalanx" ], "hurt": "now"
- } },
+ "seen": { "level": "days", "h": "When to see a GP", "t": "If you're under 19 or still growing, and the middle joint is sore on the back.", "src": [ "bmc", "bjsm", "phalanx" ], "hurt": "now"
+ },
+ "go": [ { "when": [ "young+fall" ], "level": "days", "t": "In someone still growing, a break near the end of a bone can be missed or taken for a sprain. Get an X-ray in the next day or two.", "src": [ "nhsFinger", "phalanx" ] }, { "when": [ "young" ], "level": "days", "t": "Stop climbing on it, and ask a GP for an urgent referral to a hand specialist. Left alone, it can stop the bone growing properly.", "src": [ "bmc", "bjsm" ] }
+ ] },
 {
  "id": "collateral",
  "name": "Sprained side ligament",
@@ -394,8 +404,10 @@
  ],
  "time": { "t": "It depends on how loose the joint is. Getting the movement back can take weeks to months after a dislocation.", "src": [ "disloc" ]
  },
- "seen": { "level": "days", "t": "If it feels loose, or won't bend and straighten fully. If it's out of place, go to A&E and don't pull it back in yourself. If it came out and went back in, get an X-ray today.", "src": [ "disloc", "nhsFinger" ]
- } },
+ "seen": { "level": "days", "t": "If it feels loose, or won't bend and straighten fully. If it came out of place, get an X-ray that day, even if it went back in.", "src": [ "disloc", "nhsFinger" ]
+ },
+ "go": [ { "when": [ "fall+loose", "pull+loose" ], "level": "days", "t": "A joint that feels loose may have a full tear, so get it checked. If it came out of place, get an X-ray that day, even if it went back in.", "src": [ "disloc" ] }, { "when": [ "fall+pop" ], "level": "days", "t": "A pop after a knock can mean it came out of place. Call 111 and ask about an X-ray.", "src": [ "disloc", "nhsFinger" ] }
+ ] },
 {
  "id": "plate",
  "name": "Volar plate sprain",
@@ -419,8 +431,10 @@
  ],
  "time": { "t": "Most heal in about 6 weeks, but full healing can take up to 3 months. Swelling can last for many months.", "src": [ "volar" ]
  },
- "seen": { "level": "days", "t": "If it came out of joint, get an X-ray today, even if it went back in. Otherwise get it seen if you can't bend or straighten it.", "src": [ "disloc", "nhsFpain" ]
- } },
+ "seen": { "level": "days", "t": "If you can't bend or straighten it. If it came out of joint, get an X-ray that day, even if it went back in.", "src": [ "disloc", "nhsFpain" ]
+ },
+ "go": [ { "when": [ "fall+nomid", "pull+nomid" ], "level": "days", "t": "If it won't straighten after an injury, have it checked within days. If it came out of joint, get an X-ray that day, even if it went back in.", "src": [ "disloc", "nhsFpain" ] }
+ ] },
 {
  "id": "slip",
  "name": "Torn central slip",
@@ -447,8 +461,10 @@
  ],
  "time": { "t": "The tendon can take up to 12 weeks to heal. No contact sport until then.", "src": [ "slipCuh" ]
  },
- "seen": { "level": "days", "t": "It's easy to miss, and hard to fix late. Get it seen within a few days.", "src": [ "bouton" ]
- } },
+ "seen": { "level": "days", "h": "When to get help", "t": "If you can't straighten the middle joint by yourself after an injury. It's easy to miss, and hard to fix late.", "src": [ "bouton" ]
+ },
+ "go": [ { "when": [ "fall+nomid", "pull+nomid" ], "level": "days", "t": "It's easy to miss, and hard to fix late, so go within a few days.", "src": [ "bouton" ] }
+ ] },
 {
  "id": "mallet",
  "name": "Mallet finger",
@@ -475,8 +491,10 @@
  ],
  "time": { "t": "6 to 8 weeks in the splint, then protect it for sport for another 6 to 8.", "src": [ "mallet" ]
  },
- "seen": { "level": "days", "t": "It needs the right splint, and an X-ray to look for a chip of bone. Go today if there's a cut or blood at the nail, above all in a child, because that can be an open break.", "src": [ "mallet", "phalanx" ]
- } },
+ "seen": { "level": "days", "h": "When to get help", "t": "If the fingertip droops and you can't lift it. Go the same day if there's a cut or blood at the nail.", "src": [ "mallet", "phalanx" ]
+ },
+ "go": [ { "when": [ "droop" ], "level": "days", "t": "It needs the right splint, and an X-ray to look for a chip of bone. Go today if there's a cut or blood at the nail, above all in a child.", "src": [ "mallet", "phalanx" ] }
+ ] },
 {
  "id": "hood",
  "name": "Torn sagittal band",
@@ -500,8 +518,10 @@
  ],
  "time": { "t": "No open source gives a dependable time. Older injuries are harder to treat.", "src": [ "mcp" ]
  },
- "seen": { "level": "days", "t": "If the tendon snaps across, or you can't straighten the finger. A cut over the knuckle from a tooth needs seeing the same day.", "src": [ "mcp", "handInf" ]
- } },
+ "seen": { "level": "days", "t": "If the tendon snaps across the knuckle, or you can't straighten the finger.", "src": [ "mcp" ]
+ },
+ "go": [ { "when": [ "fall+click", "pull+click" ], "level": "days", "t": "A tendon that snaps across after an injury does best when it's looked at early.", "src": [ "mcp" ] }
+ ] },
 {
  "id": "extensor",
  "name": "Sore straightening tendon",
@@ -525,7 +545,7 @@
  ],
  "time": { "t": "It varies a lot with the cause.", "src": [ "teno" ]
  },
- "seen": { "level": "gp", "t": "If it's no better after 2 weeks. After a cut on the back of the hand, go the same day, even if the finger still straightens.", "src": [ "nhsFpain", "extLac" ]
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks.", "src": [ "nhsFpain" ]
  } },
 {
  "id": "break",
@@ -553,8 +573,10 @@
  ],
  "time": { "t": "It usually heals in 6 to 8 weeks. Full strength can take 3 to 4 months.", "src": [ "nhsFinger" ]
  },
- "seen": { "level": "now", "t": "Call 111 or go to an urgent treatment centre if it's painful, swollen and bruised after an injury. Go to A&E if it points the wrong way, is blue or numb, or you can see bone.", "src": [ "nhsFinger" ]
- } },
+ "seen": { "level": "now", "h": "When to get an X-ray", "t": "If it's swollen and bruised after a knock, or hard to move. Call 111 and ask about an X-ray. Go to A&E if it points the wrong way, is blue or numb, or you can see bone.", "src": [ "nhsFinger" ]
+ },
+ "go": [ { "when": [ "fall+swell+bruise", "pull+swell+bruise", "fall+whole+bruise", "pull+whole+bruise" ], "level": "days", "t": "Swelling and bruising after an injury can be a break. Call 111 and ask about an X-ray.", "src": [ "nhsFinger" ] }, { "when": [ "young+fall+swell", "young+fall+whole", "young+fall+bruise" ], "level": "days", "t": "In someone still growing, a break near the end of a bone can be missed or taken for a sprain. Get an X-ray in the next day or two.", "src": [ "nhsFinger", "phalanx" ] }
+ ] },
 {
  "id": "infection",
  "name": "Infection in the tendon sleeve",
@@ -565,7 +587,7 @@
  },
  "strong": [ "hot", "whole", "stretch"
  ],
- "needs": [ "hot", "cut", "whole", "stretch+rest", "stretch+swell"
+ "needs": [ "hot", "cut", "whole+!fall+!pull", "whole+stretch+rest", "stretch+rest+!fall+!pull", "stretch+swell+!fall+!pull"
  ],
  "show": [ "hand:sheath-common-flexor", "hand:a2-#", "hand:a4-#"
  ],
@@ -581,8 +603,10 @@
  ],
  "time": { "t": "The sooner it's treated, the better the finger moves afterwards.", "src": [ "sheathInf" ]
  },
- "seen": { "level": "now", "t": "Go to A&E today.", "src": [ "sheathInf" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Go to A&E today if the whole finger is swollen and it's also throbbing, hot, or very painful when someone straightens it, even with no fever.", "src": [ "sheathInf" ]
+ },
+ "go": [ { "when": [ "hot", "cut", "whole+stretch+rest", "whole+rest+!fall+!pull", "whole+stretch+!fall+!pull", "stretch+rest+swell+!fall+!pull" ], "level": "now", "t": "Go to A&E today.", "src": [ "sheathInf" ] }, { "when": [ "whole+!fall+!pull" ], "level": "days", "t": "Go to A&E today if the whole finger is swollen and it's also throbbing, hot, or very painful when someone straightens it, even with no fever. Otherwise, a finger swollen all along with no injury is worth showing a GP.", "src": [ "sheathInf", "nhsPsa" ] }
+ ] },
 {
  "id": "nail",
  "name": "Infection beside the nail",
@@ -609,7 +633,7 @@
  ],
  "time": { "t": "Skin infections often settle without surgery. Deeper ones usually don't.", "src": [ "handInf" ]
  },
- "seen": { "level": "days", "t": "See someone soon if there's pus or it's spreading. Go today if the pad of the finger is tight and throbbing, or you feel feverish.", "src": [ "handInf", "nhsFpain" ]
+ "seen": { "level": "days", "h": "When to see a GP", "t": "If there's pus, or it's spreading. Go the same day if the pad of the finger is tight and throbbing, or you feel feverish.", "src": [ "handInf", "nhsFpain" ]
  } },
 {
  "id": "felon",
@@ -639,8 +663,10 @@
  ],
  "time": { "t": "Left alone, it can spread to the joint, the tendons or the bone.", "src": [ "handInf" ]
  },
- "seen": { "level": "now", "t": "Call 111 or go to A&E today.", "src": [ "handInf" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Call 111 or go to A&E today if the pad of the finger is tight and throbbing.", "src": [ "handInf" ]
+ },
+ "go": [ { "when": [ "hot", "cut" ], "level": "now", "t": "Call 111 or go to A&E today.", "src": [ "handInf" ] }, { "when": [ "swell+rest" ], "level": "days", "t": "Call 111 today if the pad of the finger is tight and throbbing. Otherwise see someone soon if there's pus or it's spreading.", "src": [ "handInf", "nhsFpain" ] }
+ ] },
 {
  "id": "cut",
  "name": "Cut tendon or nerve",
@@ -667,8 +693,10 @@
  ],
  "time": { "t": "It depends on which tendon is cut, where, and how much of it.", "src": [ "extLac", "lacer" ]
  },
- "seen": { "level": "now", "t": "Go to A&E today, even if the finger still moves. A cut over a knuckle may be from someone's tooth, and that can infect the joint.", "src": [ "extLac", "handInf" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Go to A&E for a deep cut, one from glass or a knife, or one over a knuckle, even if the finger still moves.", "src": [ "extLac", "handInf" ]
+ },
+ "go": [ { "when": [ "cut" ], "level": "now", "t": "Go to A&E today, even if the finger still moves. A cut over a knuckle may be from someone's tooth, and that can infect the joint.", "src": [ "extLac", "handInf" ] }
+ ] },
 {
  "id": "hot-joint",
  "name": "Infected or inflamed joint",
@@ -694,8 +722,10 @@
  ],
  "time": { "t": "Quick treatment matters, because an infection can destroy the cartilage.", "src": [ "handInf" ]
  },
- "seen": { "level": "now", "t": "Call 111 or go to A&E today.", "src": [ "handInf", "nhsGout" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Call 111 or go to A&E today if the joint is hot, red and swollen.", "src": [ "handInf", "nhsGout" ]
+ },
+ "go": [ { "when": [ "hot" ], "level": "now", "t": "Call 111 or go to A&E today.", "src": [ "handInf", "nhsGout" ] }
+ ] },
 {
  "id": "skin-infection",
  "name": "Infection in the skin or palm",
@@ -721,8 +751,10 @@
  ],
  "time": { "t": "It depends on how deep it is.", "src": [ "handInf" ]
  },
- "seen": { "level": "now", "t": "Call 111 or go to A&E today. Go to A&E straight away if the redness is spreading fast or you feel very unwell.", "src": [ "handInf", "nhsCell" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Call 111 or go to A&E today if the skin is hot, red and swollen.", "src": [ "handInf", "nhsCell" ]
+ },
+ "go": [ { "when": [ "hot" ], "level": "now", "t": "Call 111 or go to A&E today. Go to A&E straight away if the redness is spreading fast or you feel very unwell.", "src": [ "handInf", "nhsCell" ] }
+ ] },
 {
  "id": "pressure",
  "name": "Pressure building up inside",
@@ -749,8 +781,10 @@
  ],
  "time": { "t": "Acting fast is what matters. Waiting can cost the hand.", "src": [ "hcomp" ]
  },
- "seen": { "level": "now", "t": "Go to A&E now.", "src": [ "hcomp" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Go to A&E now if the hand is swollen tight, or the pain is severe or getting worse fast.", "src": [ "hcomp" ]
+ },
+ "go": [ { "when": [ "severe" ], "level": "now", "t": "Go to A&E now.", "src": [ "hcomp" ] }
+ ] },
 {
  "id": "artery",
  "name": "Blocked blood supply",
@@ -777,8 +811,10 @@
  ],
  "time": { "t": "It's an emergency until someone has checked it.", "src": [ "limb" ]
  },
- "seen": { "level": "now", "t": "Go to A&E, or call 999, if a hand or finger stays cold, pale or blue.", "src": [ "limb" ]
- } },
+ "seen": { "level": "now", "h": "When to get help", "t": "Go to A&E, or call 999, if a hand or finger stays cold, pale or blue.", "src": [ "limb" ]
+ },
+ "go": [ { "when": [ "cold" ], "level": "now", "t": "Go to A&E, or call 999, if a hand or finger stays cold, pale or blue.", "src": [ "limb" ] }
+ ] },
 {
  "id": "raynauds",
  "name": "Raynaud's",
@@ -805,7 +841,7 @@
  ],
  "time": { "t": "Each attack passes within a few minutes to a few hours.", "src": [ "nhsRay" ]
  },
- "seen": { "level": "gp", "t": "If it's bad or getting worse, only on one side, new after 30, or comes with joint pain, a rash or weak muscles.", "src": [ "nhsRay" ]
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If it's bad or getting worse, only on one side, new after 30, or comes with joint pain, a rash or weak muscles.", "src": [ "nhsRay" ]
  } },
 {
  "id": "arthritis",
@@ -833,8 +869,10 @@
  ],
  "time": { "t": "It isn't something to wait out. The right treatment depends on the type.", "src": [ "handRa", "wristArth" ]
  },
- "seen": { "level": "gp", "t": "Go this week if joints are swollen, or stiff for more than half an hour in the morning. Blood tests can help show which type it is.", "src": [ "handRa", "nhsRa", "nhsPsa" ]
- } },
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If joints are swollen, or stiff for more than half an hour in the morning. Blood tests can help show which type it is.", "src": [ "handRa", "nhsRa", "nhsPsa" ]
+ },
+ "go": [ { "when": [ "both+swell" ], "level": "days", "t": "Several swollen joints are worth showing a GP. Blood tests can help show which type it is.", "src": [ "handRa", "nhsRa", "nhsPsa" ] }
+ ] },
 {
  "id": "ucl",
  "name": "Torn ligament at the thumb knuckle",
@@ -859,8 +897,10 @@
  ],
  "time": { "t": "About 3 months to get back to most things.", "src": [ "uclRuh" ]
  },
- "seen": { "level": "days", "t": "Get it looked at within days, even if it seems mild. A full tear usually needs surgery, because the torn end can get stuck where it can't heal.", "src": [ "ucl" ]
- } },
+ "seen": { "level": "days", "h": "When to get help", "t": "If the thumb feels loose, or a pinch is weak or painful after an injury. A full tear usually needs surgery, even if it seems mild.", "src": [ "ucl" ]
+ },
+ "go": [ { "when": [ "fall+loose", "pull+loose", "fall+weak", "pull+weak", "fall+pinch", "pull+pinch", "fall+side", "pull+side" ], "level": "days", "t": "Get it checked within days, even if it seems mild. A full tear usually needs surgery, because the torn end can get stuck where it can't heal.", "src": [ "ucl" ] }
+ ] },
 {
  "id": "dequervain",
  "name": "De Quervain's",
@@ -885,8 +925,10 @@
  ],
  "time": { "t": "It can take months. After an injection, 3 to 9.", "src": [ "dq" ]
  },
- "seen": { "level": "gp", "t": "If you've fallen on it, even weeks ago, get an X-ray today, because it could be a broken scaphoid. Otherwise, if it's no better after 2 weeks of changing how you use it.", "src": [ "nhsWpain", "scaphoid" ], "hurt": "now"
- } },
+ "seen": { "level": "gp", "t": "If it's no better after 2 weeks of changing how you use it. If you've fallen on it, even weeks ago, get an X-ray, because it could be a broken scaphoid.", "src": [ "nhsWpain", "scaphoid" ], "hurt": "now"
+ },
+ "go": [ { "when": [ "fall" ], "level": "days", "t": "Because you've fallen on it, get an X-ray in the next day or two. It could be a broken scaphoid.", "src": [ "scaphoid" ] }
+ ] },
 {
  "id": "thumb-oa",
  "name": "Arthritis at the base of the thumb",
@@ -943,7 +985,7 @@
  ],
  "time": { "t": "It varies a lot. In at least half of people it stops getting worse.", "src": [ "dupuy" ]
  },
- "seen": { "level": "gp", "t": "When the hand no longer goes flat.", "src": [ "dupuy" ]
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "When the hand no longer goes flat.", "src": [ "dupuy" ]
  } },
 {
  "id": "hamate",
@@ -970,8 +1012,10 @@
  },
  "climb": { "t": "All 12 got back to their old level.", "src": [ "hamate" ]
  },
- "seen": { "level": "days", "t": "If it's sore over the hook after a knock or hard pull, or the little finger tingles.", "src": [ "hamate", "guyon" ]
- } },
+ "seen": { "level": "days", "t": "If it's still sore over the hook after a knock or a hard pull, or the little finger tingles.", "src": [ "hamate", "guyon" ]
+ },
+ "go": [ { "when": [ "fall+weak", "fall+grip", "pull+numb-u", "fall+numb-u" ], "level": "days", "t": "After a knock, ask about a scan, because an ordinary X-ray can miss a break here.", "src": [ "hamate" ] }
+ ] },
 {
  "id": "metacarpal",
  "name": "Broken bone in the hand",
@@ -998,8 +1042,10 @@
  ],
  "time": { "t": "Usually 4 to 8 weeks to heal. Stiffness and weakness can last for months.", "src": [ "boxer" ]
  },
- "seen": { "level": "now", "t": "Get an X-ray today. If a tooth cut the skin over the knuckle, tell them, because it can get badly infected.", "src": [ "boxer", "handInf" ]
- } },
+ "seen": { "level": "now", "h": "When to get an X-ray", "t": "If it's swollen and bruised after a knock or a punch, or a knuckle has dropped. Go the same day if a tooth cut the skin.", "src": [ "boxer", "handInf" ]
+ },
+ "go": [ { "when": [ "fall+swell+bruise" ], "level": "days", "t": "Swelling and bruising after a knock can be a break. Call 111 and ask about an X-ray. If a tooth cut the skin over the knuckle, go today, because it can get badly infected.", "src": [ "nhsFinger", "boxer", "handInf" ] }, { "when": [ "young+fall+swell", "young+fall+bruise" ], "level": "days", "t": "In someone still growing, a break near the end of a bone can be missed or taken for a sprain. Get an X-ray in the next day or two.", "src": [ "nhsFinger", "phalanx" ] }
+ ] },
 {
  "id": "thumb-base",
  "name": "Broken base of the thumb",
@@ -1026,8 +1072,10 @@
  ],
  "time": { "t": "Exercises usually start at about 4 weeks, or once the bone has joined.", "src": [ "metaF" ]
  },
- "seen": { "level": "now", "t": "Get an X-ray today.", "src": [ "metaF", "nhsFinger" ]
- } },
+ "seen": { "level": "now", "h": "When to get an X-ray", "t": "If it's swollen or bruised after a knock, or hurts to pinch.", "src": [ "metaF", "nhsFinger" ]
+ },
+ "go": [ { "when": [ "fall+swell", "fall+bruise", "fall+weak", "fall+pinch", "fall+whole" ], "level": "days", "t": "Call 111 and ask about an X-ray. It shows whether there's a break, and whether it goes into the joint.", "src": [ "metaF", "nhsFinger" ] }
+ ] },
 {
  "id": "epl",
  "name": "Torn thumb straightening tendon",
@@ -1054,8 +1102,10 @@
  ],
  "time": { "t": "Your hand therapist sets the plan after surgery.", "src": [ "eplAnat" ]
  },
- "seen": { "level": "days", "t": "Rest alone won't mend it, so ask for a hand specialist.", "src": [ "eplAnat" ]
- } },
+ "seen": { "level": "days", "h": "When to get help", "t": "If you can't lift the thumb off a table. Rest alone won't mend it, so ask for a hand specialist.", "src": [ "eplAnat" ]
+ },
+ "go": [ { "when": [ "nolift" ], "level": "days", "t": "Rest alone won't mend it, so ask for a hand specialist.", "src": [ "eplAnat" ] }
+ ] },
 {
  "id": "wrist-growth",
  "name": "Growth plate injury at the wrist",
@@ -1082,8 +1132,10 @@
  ],
  "time": { "t": "Those gymnasts took about 7 months from first being seen until the pain had gone.", "src": [ "gymW" ]
  },
- "seen": { "level": "days", "t": "Get an X-ray. After a fall, get it today. In 1 in 10 of those gymnasts, the bone didn't grow normally afterwards.", "src": [ "gymW", "nhsWrist" ], "hurt": "now"
- } },
+ "seen": { "level": "days", "h": "When to see a GP", "t": "If you're still growing and it hurts to lean on the wrist.", "src": [ "gymW", "nhsWrist" ], "hurt": "now"
+ },
+ "go": [ { "when": [ "young+fall" ], "level": "days", "t": "In someone still growing, a break near the end of a bone can be missed or taken for a sprain. Get an X-ray in the next day or two.", "src": [ "nhsWrist", "phalanx" ] }, { "when": [ "young" ], "level": "days", "t": "Rest it from leaning, and ask a GP about an X-ray. In 1 in 10 of those gymnasts, the bone didn't grow normally afterwards.", "src": [ "gymW" ] }
+ ] },
 {
  "id": "carpal",
  "name": "Carpal tunnel syndrome",
@@ -1112,8 +1164,10 @@
  ],
  "time": { "t": "It sometimes clears up by itself in a few months, above all after pregnancy. Otherwise it tends to get worse.", "src": [ "nhsCts", "cts" ]
  },
- "seen": { "level": "gp", "t": "Go soon if the thumb is getting weak or it's numb all the time. Otherwise, if it's getting worse or not going.", "src": [ "nhsCts", "cts" ]
- } },
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If it's getting worse or not going, the thumb is getting weak, or it's numb all the time.", "src": [ "nhsCts", "cts" ]
+ },
+ "go": [ { "when": [ "numb-m+weak" ], "level": "days", "t": "A weak grip along with the tingling is worth a GP's time soon.", "src": [ "nhsCts", "cts" ] }
+ ] },
 {
  "id": "guyon",
  "name": "Squeezed ulnar nerve",
@@ -1142,8 +1196,10 @@
  ],
  "time": { "t": "It depends on what's squeezing it.", "src": [ "guyon" ]
  },
- "seen": { "level": "gp", "t": "Go within days if the hand is weak or getting thinner between the bones, because waiting can make that permanent. Otherwise, if the numbness doesn't go away.", "src": [ "guyon", "nhsPalm" ]
- } },
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If the numbness doesn't go away. Go sooner if the hand is weak or getting thinner between the bones.", "src": [ "guyon", "nhsPalm" ]
+ },
+ "go": [ { "when": [ "numb-u+weak" ], "level": "days", "t": "With weakness as well, go within days, because waiting can make it permanent.", "src": [ "guyon" ] }
+ ] },
 {
  "id": "elbow",
  "name": "Nerve squeezed higher up",
@@ -1170,8 +1226,10 @@
  ],
  "time": { "t": "It depends on how badly the nerve is squeezed. A mild squeeze usually recovers fully.", "src": [ "ulnN" ]
  },
- "seen": { "level": "gp", "t": "Call 999 if you also have chest pain, sweating or trouble breathing, your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have new trouble walking, or you lose control of your bladder or bowels. Call 111 if an arm feels heavy or weak, or tingles along with neck or arm pain. Otherwise see a GP.", "src": [ "nhsNeck", "nhsHeart" ]
- } },
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If the tingling doesn't go away. Call 111 if an arm feels heavy or weak. Call 999 if your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have chest pain, trouble breathing or new trouble walking, or you lose control of your bladder or bowels.", "src": [ "nhsNeck", "nhsHeart", "nhsWpain" ]
+ },
+ "go": [ { "when": [ "neck+numb-u", "neck+numb-m" ], "level": "days", "t": "Tingling along with neck pain can come from a nerve in the neck. Ask for an urgent GP appointment or call 111. Call 999 if your face droops, your speech slurs, you can't keep both arms up, you're suddenly clumsy, you have chest pain, trouble breathing or new trouble walking, or you lose control of your bladder or bowels.", "src": [ "nhsNeck", "nhsHeart" ] }, { "when": [ "numb-u+weak" ], "level": "days", "t": "With weakness as well, ask for an urgent GP appointment or call 111. Call 999 if the weakness came on suddenly.", "src": [ "nhsNeck" ] }
+ ] },
 {
  "id": "scaphoid",
  "name": "Broken scaphoid",
@@ -1198,8 +1256,10 @@
  ],
  "time": { "t": "From 6 to 8 weeks near the thumb end to 12 to 24 weeks at the near end. About 3 months before sport.", "src": [ "scaphoid" ]
  },
- "seen": { "level": "now", "t": "Get an X-ray today or tomorrow. A missed break can stop healing and wear out the wrist.", "src": [ "scaphoid" ]
- } },
+ "seen": { "level": "now", "h": "When to get an X-ray", "t": "If it hurts at the thumb side of the wrist after a fall, even one from weeks ago. It can pass for a sprain.", "src": [ "scaphoid" ]
+ },
+ "go": [ { "when": [ "fall" ], "level": "days", "t": "Get an X-ray in the next day or two. A missed break here can stop healing and wear out the wrist.", "src": [ "scaphoid" ] }
+ ] },
 {
  "id": "radius",
  "name": "Broken wrist",
@@ -1220,14 +1280,16 @@
  ],
  "tests": [ { "n": "Don't test it", "t": "If it's badly swollen, bent out of shape or you can't move it, leave it alone and get an X-ray.", "src": [ "nhsWrist" ] }
  ],
- "now": [ { "t": "Support it in a sling, take rings and watches off, and hold a wrapped ice pack on it for up to 20 minutes. Don't eat or drink, in case you need an operation.", "src": [ "nhsWrist" ] }
+ "now": [ { "t": "Support it in a sling, take rings and watches off, and hold a wrapped ice pack on it for up to 20 minutes. If you're going to A&E, don't eat or drink, in case you need an operation.", "src": [ "nhsWrist" ] }
  ],
- "rehab": [ { "h": "In a cast", "t": "Keep the hand up, and keep the fingers moving.", "src": [ "nhsWrist", "scaphHey" ], "ex": [ "openClose" ] }, { "h": "When it comes off", "t": "Expect stiffness. Start with movement, then strength.", "src": [ "nhsWrist", "wristFree" ], "ex": [ "wristMove", "turn", "wristLoad" ] }
+ "rehab": [ { "h": "In a cast", "t": "Keep the hand up, and keep the fingers moving.", "src": [ "nhsWrist", "scaphHey" ], "ex": [ "openClose" ] }, { "h": "When it comes off", "t": "Expect stiffness. Start with movement, and add strength when your clinic says so.", "src": [ "nhsWrist", "wristFree" ], "ex": [ "wristMove", "turn", "wristLoad" ] }
  ],
  "time": { "t": "About 6 to 12 weeks, and longer if it's a bad break. It can be stiff and weak for months after.", "src": [ "nhsWrist" ]
  },
- "seen": { "level": "now", "t": "Go to A&E if it's an odd shape, numb or tingling, or bone is showing. Otherwise call 111 today.", "src": [ "nhsWrist" ]
- } },
+ "seen": { "level": "now", "h": "When to get an X-ray", "t": "If it's swollen, bruised or hard to move after a fall. Call 111 and ask about an X-ray. Go to A&E if it's an odd shape or colour, numb or tingling, or bone is showing.", "src": [ "nhsWrist" ]
+ },
+ "go": [ { "when": [ "fall+swell", "fall+bruise", "fall+rest" ], "level": "days", "t": "It's hard to tell from a bad sprain without an X-ray. Call 111 and ask about an X-ray.", "src": [ "nhsWrist" ] }
+ ] },
 {
  "id": "scapholunate",
  "name": "Scapholunate ligament injury",
@@ -1248,12 +1310,14 @@
  ],
  "now": [ { "t": "Rest it in a splint, and don't lean on it.", "src": [ "sl" ] }
  ],
- "rehab": [ { "h": "Partly torn", "t": "Held still in a splint or cast first.", "src": [ "sl" ], "ex": [] }, { "h": "Torn right through", "t": "This usually needs an operation, even if the bones still line up.", "src": [ "sl" ], "ex": [] }, { "h": "Then", "t": "Movement, holds, then control.", "src": [ "wristIso", "wristStable" ], "ex": [ "wristMove", "wristIso", "ball", "wall" ] }
+ "rehab": [ { "h": "Partly torn", "t": "Held still in a splint or cast first.", "src": [ "sl" ], "ex": [] }, { "h": "Torn right through", "t": "This usually needs an operation, even if the bones still line up.", "src": [ "sl" ], "ex": [] }, { "h": "Then", "t": "When your clinic says so: movement, holds, then control.", "src": [ "wristIso", "wristStable" ], "ex": [ "wristMove", "wristIso", "ball", "wall" ] }
  ],
  "time": { "t": "People treated within 3 months do better.", "src": [ "sl" ]
  },
- "seen": { "level": "days", "t": "After a fall, get it seen and X-rayed within a few days if it hurts to lean on it or it clunks. Don't wait for it to settle. A gap between the bones wears the wrist out over years.", "src": [ "sl" ]
- } },
+ "seen": { "level": "days", "h": "When to get help", "t": "If it hurts to lean on it, or it clunks, after a fall. Don't wait for it to settle, because a gap between the bones wears the wrist out over years.", "src": [ "sl" ]
+ },
+ "go": [ { "when": [ "fall+weight", "fall+click", "fall+loose", "fall+pop" ], "level": "days", "t": "Get it seen and X-rayed within a few days, without waiting for it to settle. A gap between the bones wears the wrist out over years.", "src": [ "sl" ] }
+ ] },
 {
  "id": "sprain",
  "name": "Wrist sprain",
@@ -1279,8 +1343,10 @@
  ],
  "time": { "t": "Most settle in 2 to 6 weeks.", "src": [ "sprain" ]
  },
- "seen": { "level": "self", "t": "Call 111 if you heard a snap, can't move the wrist or can't hold things. Otherwise see someone if it isn't clearly better in 2 weeks. A broken scaphoid can pass for a sprain.", "src": [ "nhsWpain", "scaphoid" ], "hurt": "gp"
- } },
+ "seen": { "level": "self", "t": "If it isn't clearly better in 2 weeks. After a fall, press the dip at the base of the thumb. If that's sore, get an X-ray, because a broken scaphoid can pass for a sprain.", "src": [ "nhsWpain", "scaphoid" ], "hurt": "gp"
+ },
+ "go": [ { "when": [ "fall+pop", "pull+pop" ], "level": "days", "t": "A pop can mean more than a sprain. Call 111 for advice, or see a physio this week.", "src": [ "nhsWpain" ] }
+ ] },
 {
  "id": "tfcc",
  "name": "TFCC injury",
@@ -1307,8 +1373,10 @@
  },
  "climb": { "t": "In one study of 69 climbers with 78 wrist injuries, this side was hurt most often, and most had come on slowly. After treatment, about a third of the injuries still gave some discomfort.", "src": [ "wristClimb" ]
  },
- "seen": { "level": "gp", "t": "After a fall, get an X-ray within days if turning the palm hurts, or today if the end of the ulna stands out more than on the other side. Otherwise, if it's no better in 2 weeks.", "src": [ "nhsWpain", "tfcc", "nhsWrist" ], "hurt": "days"
- } },
+ "seen": { "level": "gp", "t": "If it's no better in 2 weeks. After a fall, get an X-ray if it hurts to turn the palm up or down.", "src": [ "nhsWpain", "tfcc", "nhsWrist" ], "hurt": "days"
+ },
+ "go": [ { "when": [ "fall+twist", "fall+click", "fall+loose", "fall+pop" ], "level": "days", "t": "After a fall, it's worth an X-ray within days. Go today if the end of the ulna stands out more than on the other side.", "src": [ "tfcc", "nhsWrist" ] }
+ ] },
 {
  "id": "ecu",
  "name": "Extensor carpi ulnaris tendon",
@@ -1333,8 +1401,10 @@
  ],
  "time": { "t": "If the strap has torn, it's held still for up to 6 weeks, sometimes longer, and it may need surgery.", "src": [ "ecuPath", "ecuSub" ]
  },
- "seen": { "level": "gp", "t": "Go within days if it started with a sudden pop, because it does best held still early. Otherwise, if it still hurts or snaps after 2 weeks.", "src": [ "ecuPath" ]
- } },
+ "seen": { "level": "gp", "t": "If it still hurts or snaps after 2 weeks.", "src": [ "ecuPath" ]
+ },
+ "go": [ { "when": [ "pop" ], "level": "days", "t": "If it started with a sudden pop, go within days. It does best held still early.", "src": [ "ecuPath" ] }
+ ] },
 {
  "id": "ganglion",
  "name": "Ganglion",
@@ -1361,7 +1431,7 @@
  ],
  "time": { "t": "Some go by themselves.", "src": [ "ganglion" ]
  },
- "seen": { "level": "gp", "t": "To check what any new lump is. Call 111 if it's very painful, hot or red.", "src": [ "ganglion", "nhsWpain" ]
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "To check what a new lump is. Call 111 if it's very painful, hot or red.", "src": [ "ganglion", "nhsWpain" ]
  } },
 {
  "id": "intersection",
@@ -1412,9 +1482,9 @@
  ],
  "rehab": [ { "h": "Depends on the stage", "t": "Rest in a splint or cast early on. Later stages may need surgery.", "src": [ "kien" ], "ex": [] }
  ],
- "time": { "t": "It gets worse over time, and the joint is often damaged within 3 to 5 years. Get it seen early.", "src": [ "kien" ]
+ "time": { "t": "It gets worse over time, and the joint is often damaged within 3 to 5 years.", "src": [ "kien" ]
  },
- "seen": { "level": "gp", "t": "For wrist pain in the middle that has lasted weeks with no injury. An early X-ray can look normal, so an MRI may be needed.", "src": [ "kien" ]
+ "seen": { "level": "gp", "h": "When to see a GP", "t": "If the middle of the wrist has been sore for weeks with no injury. An early X-ray can look normal, so an MRI may be needed.", "src": [ "kien" ]
  } }
 ]
 }

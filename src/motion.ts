@@ -136,6 +136,8 @@ export function deal(card: HTMLElement | null, side: -1 | 1) {
   }
   outer.setAttribute("aria-hidden", "true");
   document.body.append(outer);
+  // Being new to the page, the copy would draw its pointer all over again on the way out.
+  for (const a of copy.getAnimations({ subtree: true })) a.cancel();
   copy.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${side * 115}%, 4%) rotate(${side * 9}deg)`, opacity: 0.6 }], { duration: 340, easing: "cubic-bezier(0.4, 0, 0.7, 0.4)" }).onfinish = () => outer.remove();
   setTimeout(() => outer.remove(), 600);
 }

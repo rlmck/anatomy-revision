@@ -21,14 +21,20 @@ nav { view-transition-name: tabs; }
 @keyframes from-left { from { transform: translateX(-38%); opacity: 0; } }
 @keyframes to-left { to { transform: translateX(-38%); opacity: 0; } }
 @keyframes to-right { to { transform: translateX(38%); opacity: 0; } }
-/* Behind a card, the page it came from stays still. */
-:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"])::view-transition-old(root) { animation-name: gone; animation-duration: 0.3s; }
-:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"])::view-transition-new(root) { animation: none; }
+/* Behind a card, the page it came from stays still, its tabs and bar as part of it, and dims as the card arrives. */
+:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"]) :is(nav, .page.guide .practice-bar) { view-transition-name: none; }
+:root:is([data-move="card"], [data-move="shut"], [data-move="next"], [data-move="previous"])::view-transition-old(root) { animation: none; }
+:root:is([data-move="card"], [data-move="shut"])::view-transition-new(root) { animation: appear 0.3s ease-out both; }
+:root:is([data-move="next"], [data-move="previous"])::view-transition-new(root) { animation: none; }
+/* The picture grows in front of the card it belongs to. */
+:root[data-move="card"]::view-transition-group(grow) { z-index: 1; }
+:root[data-move="card"]::view-transition-image-pair(grow) { border-radius: 24px 24px 0 0; }
 :root[data-move="next"]::view-transition-old(sheet) { animation: to-left 0.18s ease-in both; }
 :root[data-move="next"]::view-transition-new(sheet) { animation: from-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 :root[data-move="previous"]::view-transition-old(sheet) { animation: to-right 0.18s ease-in both; }
 :root[data-move="previous"]::view-transition-new(sheet) { animation: from-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-:root:is([data-move="next"], [data-move="previous"]) [data-grow] { view-transition-name: none; }
+/* The guide has a picture of its own that grows, and two of the same name would stop the movement. */
+:root:is([data-move="shut"], [data-move="next"], [data-move="previous"]) [data-grow] { view-transition-name: none; }
 
 /* answers */
 .opts .is-right { animation: right 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }

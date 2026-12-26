@@ -38,6 +38,8 @@
 .tags .pin-1 polyline { stroke: var(--origin); } .tags .pin-1 circle { fill: var(--origin); }
 .tags .pin-2 polyline { stroke: var(--insertion); } .tags .pin-2 circle { fill: var(--insertion); }
 .ride { position: absolute; left: 0; top: 0; }
+/* Not yet placed. */
+.ride:not([style]) { visibility: hidden; }
 .ride b { position: absolute; left: 14px; top: -14px; padding: 3px 9px; border-radius: 9px; font: 500 15.5px/1.2 var(--serif); }
 .ride::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border: 2px solid var(--sheet); border-radius: 50%; background: currentColor; }
 .ride.pin-1 { color: var(--origin); } .ride.pin-2 { color: var(--insertion); }

@@ -203,7 +203,7 @@ function Neuron({ at }: { at?: number }) {
       {at === 3 && (
         <g class="drops">
           {[264, 270, 276, 287, 293, 299, 308, 314, 320].map((x, i) => (
-            <circle key={x} cx={x} cy={204} r="2.6" style={{ animationDelay: `${(i % 3) * 0.25}s` }} />
+            <circle key={x} cx={x} cy={204} r="2.6" style={{ animationDelay: `${(i % 3) * -0.25}s` }} />
           ))}
         </g>
       )}
@@ -941,7 +941,7 @@ function Impulse() {
             <path class="door left" d={`M${g.x - 20} 226 h20 v42 h-20 Z`} />
             <path class="door right" d={`M${g.x} 226 h20 v42 h-20 Z`} />
             {[0, 1, 2].map((i) => (
-              <circle key={i} cx={g.x + (g.open ? 0 : i * 15 - 15)} cy={g.kind === "sodium" ? 214 : 280} r="5" style={{ animationDelay: `${i * 0.4}s` }} />
+              <circle key={i} cx={g.x + (g.open ? 0 : i * 15 - 15)} cy={g.kind === "sodium" ? 214 : 280} r="5" style={{ animationDelay: `${i * -0.4}s` }} />
             ))}
             <Words x={g.x} y={312} mid strong={g.open}>{g.name}</Words>
           </g>

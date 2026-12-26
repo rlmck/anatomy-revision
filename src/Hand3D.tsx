@@ -106,9 +106,7 @@ export function Hand3D({ left, spot, point, focus, r, show, tendon, bend, glass,
       if (x.kind === "bone") return lit(x.id) && !b ? { solid: 1, tint: true } : { solid: 1, faint: b ? 0 : 0.62 };
       return !b && lit(x.id) ? { solid: 1, tint: x.kind === "ligament" || x.kind === "cartilage", glow: 0.3 } : { solid: 0 };
     }, !at);
-    const pose = b ? bent(b) : {};
-    v.play([], { pose: () => pose });
-    v.hold = 0;
+    v.bend(b ? bent(b) : {}, !at);
     v.tendons((b?.digit || t) && digit > 1 ? [digit] : [], [], l);
     mark();
   };
@@ -177,7 +175,8 @@ export function Hand3D({ left, spot, point, focus, r, show, tendon, bend, glass,
 
   useEffect(() => {
     void start();
-    const watch = new ResizeObserver(size);
+    // Drawn again before the page is, or the hand would blink.
+    const watch = new ResizeObserver(() => size() && viewer.current?.drawNow());
     watch.observe(host.current!);
     return () => {
       here.current = false;

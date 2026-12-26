@@ -138,6 +138,37 @@ test.describe(() => {
     await it.scrollIntoViewIfNeeded();
     await expect(it).toHaveClass(/live/, { timeout: BODY_WAIT });
   });
+  test("with several movements on a page, one runs at a time and the next carries on when it's scrolled away", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("atlas", "1"));
+    await page.setViewportSize({ width: 412, height: 915 });
+    await page.goto("./#/diagnose/plate");
+    await page.locator(".tabs button", { hasText: "Get better" }).click();
+    const [first, second] = [page.locator(".mover").nth(0), page.locator(".mover").nth(1)];
+    const scrollTo = (it: typeof first, top: number) => it.locator(".seen").evaluate((e, y) => document.getElementById("app")!.scrollBy({ top: e.getBoundingClientRect().top - y, behavior: "instant" }), top);
+    await scrollTo(first, 60);
+    await expect(first).toHaveClass(/live/, { timeout: BODY_WAIT });
+    await expect(second).not.toHaveClass(/live/);
+    await scrollTo(second, 400);
+    await expect(second).toHaveClass(/live/, { timeout: BODY_WAIT });
+    // The first keeps a picture of where it had got to, so it doesn't jump, and goes on from there.
+    await scrollTo(first, 200);
+    await expect(first).toHaveClass(/live/, { timeout: BODY_WAIT });
+    await expect(page.locator("canvas.gl")).toHaveCount(1);
+  });
+  test("a movement paused stays where it is, and goes on from there", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("atlas", "1"));
+    const it = await mover(page);
+    await expect(it).toHaveClass(/live/, { timeout: BODY_WAIT });
+    const slider = it.getByRole("slider");
+    const at = async () => Number(await slider.inputValue());
+    await expect.poll(at).toBeLessThan(60);
+    await it.getByRole("button", { name: "Pause" }).click();
+    const paused = await at();
+    await page.waitForTimeout(600);
+    expect(await at()).toBe(paused);
+    await it.getByRole("button", { name: "Play" }).click();
+    await expect.poll(at).not.toBe(paused);
+  });
   test("a movement at the bottom of a page doesn't start and stop over and over", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("atlas", "1"));
     await page.setViewportSize({ width: 412, height: 1160 });

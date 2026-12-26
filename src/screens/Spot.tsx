@@ -96,14 +96,15 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
         c.setAttribute("cy", String(py));
       }
     }
-    const put = (e: HTMLElement | null | undefined, p: P3 | null | undefined) => {
+    /** `edge` is how far in from the sides it stays while its part is in view, as on the still. */
+    const put = (e: HTMLElement | null | undefined, p: P3 | null | undefined, edge = 0) => {
       if (!e || !p) return;
       const [px, py] = l.v.project(p);
-      e.style.left = `${px}px`;
+      e.style.left = `${Math.max(edge, Math.min(w - edge, px))}px`;
       e.style.top = `${py}px`;
       e.hidden = px < 0 || py < 0 || px > w || py > w;
     };
-    host.current.querySelectorAll<HTMLElement>(".number").forEach((e, i) => put(e, l.numbers[i]));
+    host.current.querySelectorAll<HTMLElement>(".number").forEach((e, i) => put(e, l.numbers[i], 33.5));
     // Chosen by its number, or before the 3D was ready.
     put(host.current.querySelector<HTMLElement>(".missed-tap"), l.missed ?? l.numbers[spots.spots.findIndex((s) => s.id === picked)]);
   };

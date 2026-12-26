@@ -4,7 +4,7 @@ import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Tick, Undo } from "../icons";
 import { deal, flip } from "../motion";
-import { pictures, Plate, plateUrl } from "../Plate";
+import { pictures, Plate, plateUrl, shows } from "../Plate";
 import { type Case, setOf } from "../play";
 import { ask } from "../quiz";
 import { isQuiz, type Step } from "../session";
@@ -151,7 +151,7 @@ export function Art({ card }: { card: Card }) {
   return (
     <div class="art" data-grow="" data-give="110">
       <div class="frame">
-        <Plate id={card.id} alt={`${card.term}, picked out on the body`} eager />
+        <Plate id={card.id} alt={shows(card)} eager />
         {p.at && (
           <svg class="pointer" viewBox={`0 0 ${p.w} ${p.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <polyline class="down" pathLength="1" points={`${p.at[0] * p.w},${p.h * 1.6} ${p.at[0] * p.w},${p.at[1] * p.h}`} />
@@ -270,7 +270,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
                 {card.full && <b>{card.full}. </b>}
                 {card.explanation}
               </p>
-              {pictures[card.id] && <Plate id={card.id} class="told" alt={`${card.term}, picked out on the body`} eager give={180} />}
+              {pictures[card.id] && <Plate id={card.id} class="told" alt={shows(card)} eager give={180} />}
               {!step.right && cardById.has(picked) && (
                 <p class="other">
                   <b>{cardById.get(picked)!.term}:</b> {lower(cardById.get(picked)!.definition)}.

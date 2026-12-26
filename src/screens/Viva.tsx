@@ -4,7 +4,7 @@ import { cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Tick } from "../icons";
 import { reduced } from "../motion";
-import { pictures, Plate } from "../Plate";
+import { pictures, Plate, shows } from "../Plate";
 import { setOf, type Viva } from "../play";
 import type { Step } from "../session";
 
@@ -118,7 +118,7 @@ export function VivaScreen({ app, step }: { app: App; step: Step }) {
                 </p>
               )}
             </div>
-            {pictures[card.id] && <Plate id={card.id} alt={`${card.term}, picked out on the body`} eager />}
+            {pictures[card.id] && <Plate id={card.id} alt={shows(card)} eager />}
           </div>
         ) : (
           <button type="button" class={`cover-up ${reduced() ? "" : "moves"}`} key="cover" onClick={lift}>

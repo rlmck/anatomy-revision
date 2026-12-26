@@ -244,7 +244,7 @@ const Facts = () => (
 const Credits = () => (
   <section class="credits">
     <h2>Who made the pictures</h2>
-    <p>Every picture of the body, still or 3D, is made from one model. These are the people behind it.</p>
+    <p>Every picture of the body, still or 3D, is made from one model. These are the people behind it. What a body can't show, such as a nerve cell or a heart trace, was drawn for this app.</p>
     <ul>
       <li>
         <Plate id="body-front" alt="" />

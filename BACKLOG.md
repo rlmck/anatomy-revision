@@ -26,7 +26,6 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 
 ## Known problems
 
-- **Three cards on the spinal cord's tracts have no picture**, because the 3D model has no tracts. They show words.
 - **The 3D model has only one palmar interosseous muscle**, the little finger's. The card says so.
 - **In the hand, the model lacks** the volar plates of the knuckles, all but one palmar interosseous, and the small nerve to the thumb's muscles. The hand's page says what isn't shown.
 - **Diagnose's order is a judgement, not a measured chance.** It was tuned to how the sources describe each cause and to about 150 made-up stories, and has never been tried on real sore hands. Its UK web pages were read through a tool that sometimes paraphrases. A clinician should try it.
@@ -36,16 +35,17 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 - **Under the foot (`a7`), the pale strip near the toes** counts as a ligament there, so tapping it for the plantar fascia is marked wrong. The case that uses it says "near the heel".
 - **The 19 cases added on 24 December** had a fact read and a clinical read. Their UK web pages were read through a tool that sometimes paraphrases, so exact wording there is less certain than in the papers.
 - **Android's strip below the tabs can't follow the subject, and can be days behind.** Chrome colours it from the installed app's manifest, so it's the plain page's colour even on a pink or green page. Chrome only checks for a change about once a day, then waits for a good moment. One phone still had the old colour two days later. There's a manifest for light and one for dark, so a phone that switches by itself may show the old colour until the next check. Removing the app and installing it again fixes it at once, but export progress first.
-- **Fascia lata and the thoracolumbar fascia** aren't in the 3D model, so their cards show words. There are no mix-up clues or games on fascia yet.
+- **Fascia lata and the thoracolumbar fascia** aren't in the 3D model, so their cards have a drawing. There are no mix-up clues or games on fascia yet.
 - **One session a day isn't enough for everything to stick.** In simulation it meets all 313 core cards by 9 January, but only about 122 are learnt by the 11th. "Another 10 minutes" most days gives about 225. The pace was kept on purpose.
 - **A tired reader takes 17 to 19 minutes**, not 15. That's also from the simulation.
 - **Safari changes screens with no movement.** The flowing change crashed Playwright's WebKit, so it's off for Apple browsers (`canChange` in `src/motion.ts`). Try it in Safari itself.
 - **Safari can clear a website's saved data** after about a week without a visit. On a Mac, use Chrome or add the site to the Dock, and export progress now and then.
 - **Not tested with a screen reader.** Only automated accessibility checks and keyboard use have been.
 - **The last small wording edits to the 10 cases added before 24 December** weren't read a third time, and not every recording of those cases was watched.
-- **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, lateral or medial cord of the brachial plexus, anterior interosseous artery, bursae, or anything inside the eye or ear. Those cards show words.
+- **Gaps in the 3D model:** no phrenic or inferior gluteal nerve, lateral or medial cord of the brachial plexus, anterior interosseous artery, bursae, or anything inside the eye or ear. Those cards have a drawing.
 - **The 131 newly named nerve and vessel parts** had their relationships read twice, but where each one sits was only checked by its position in the model, not against a labelled plate one by one.
 - **The 40 joints in the atlas** aren't in the model. Each point was measured halfway between the two bones and looked at, but not compared with a labelled plate one by one. Their names, types and bones were read twice.
+- **Most cards have no memory aid.** `node scripts/cards.mjs --no memory` lists them.
 - **The model's joint capsule and the ligament at the front of the ankle (ATFL)** look rough close up. The rotator cuff picture from behind hides subscapularis.
 
 ## Parked ideas

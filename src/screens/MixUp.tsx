@@ -4,7 +4,7 @@ import type { Card } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Tick } from "../icons";
 import { facing } from "../mixups";
-import { pictures, Plate } from "../Plate";
+import { pictures, Plate, shows } from "../Plate";
 import type { Step } from "../session";
 import { lower } from "../words";
 
@@ -26,7 +26,7 @@ export function MixUpScreen({ app, step }: { app: App; step: Step }) {
     <div class={`beside ${drawn ? "drawn" : ""}`} data-give={drawn ? 80 : undefined}>
       {[a, b].map((c) => (
         <section key={c.id} class={picked ? (c === right ? "is-right" : "is-other") : ""}>
-          {drawn && <Plate id={c.id} alt={`${c.term}, picked out on the body`} eager />}
+          {drawn && <Plate id={c.id} alt={shows(c)} eager />}
           <div>
             <h2>{c.term}</h2>
             {c.full && <p class="full">{c.full}</p>}

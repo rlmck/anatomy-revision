@@ -397,6 +397,10 @@ for (const c of pain.causes) {
 }
 for (const k of Object.keys(pain.sources)) if (!painCited.has(k)) fail("pain source is never used", k);
 
+// Every card has something to look at. The 3D body comes first (tools/atlas/scenes.ts), and what it lacks is drawn (tools/draw).
+for (const c of cards) if (!pictures[c.id]) fail("card has no picture", c.id);
+for (const [id, p] of Object.entries(pictures)) if (p.drawn && !live.has(id)) fail("drawing belongs to no live card", id);
+
 // A file name must never say what a picture shows.
 for (const [id, p] of Object.entries(pictures)) for (const f of [p.f, p.map]) if (f && !/^[0-9a-f]{10}\.(avif|png)$/.test(f)) fail("picture's file name could give it away", `${id}: ${f}`);
 

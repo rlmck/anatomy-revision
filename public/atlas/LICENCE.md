@@ -3,7 +3,9 @@
 The files in `public/atlas/` and `public/plates/`, and the data taken from the model in `src/atlas/structures.json`, `src/atlas/hand.json` and `src/plates.json`, are shared under the
 [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
 
-They are adapted from:
+The drawings in `public/plates/` marked `drawn` in `src/plates.json` were made for this app by `tools/draw/`, and aren't taken from any model. They're shared under the same licence.
+
+The rest are adapted from:
 
 - [Z-Anatomy](https://www.z-anatomy.com/) by Gauthier Kervyn, CC BY-SA 4.0
 - [BodyParts3D](https://lifesciencedb.jp/bp3d/) by Kousaku Okubo and the Database Center for Life Science, CC BY 4.0

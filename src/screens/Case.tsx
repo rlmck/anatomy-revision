@@ -6,7 +6,7 @@ import { useFocus, useKeys } from "../hooks";
 import { Cross, Next, Tick } from "../icons";
 import { names } from "../label";
 import { Mover } from "../Mover";
-import { pictures, Plate } from "../Plate";
+import { pictures, Plate, shows } from "../Plate";
 import { type Case, type CaseStep, setOf } from "../play";
 import type { Step } from "../session";
 import { scrollTop } from "../shell";
@@ -70,7 +70,7 @@ function Ask({ app, c, s, at, step }: { app: App; c: Case; s: CaseStep; at: numb
         ) : answered && s.move ? (
           <Mover id={s.move} label={s.short} />
         ) : (
-          <Plate key={pic} id={pic} alt={answered && s.pic && cardById.has(s.pic) ? `${cardById.get(s.pic)!.term}, picked out on the body` : ""} eager class="arrive" />
+          <Plate key={pic} id={pic} alt={answered && s.pic && cardById.has(s.pic) ? shows(cardById.get(s.pic)!) : ""} eager class="arrive" />
         )}
       </div>
       <div class="words">

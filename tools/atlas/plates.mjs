@@ -67,7 +67,8 @@ if (!only || only.test("topic-cell")) {
   all.push("topic-cell");
 }
 await browser.close();
-if (!only) for (const id of Object.keys(list)) if (!all.includes(id)) delete list[id];
+// Drawings are looked after by tools/draw/draw.mjs.
+if (!only) for (const id of Object.keys(list)) if (!all.includes(id) && !list[id].drawn) delete list[id];
 const used = new Set(Object.values(list).flatMap((e) => [e.f, e.map]));
 for (const f of readdirSync(OUT)) if (!used.has(f)) unlinkSync(`${OUT}/${f}`);
 writeFileSync(LIST, `{\n${Object.keys(list).sort().map((id) => `${JSON.stringify(id)}: ${JSON.stringify(list[id])}`).join(",\n")}\n}\n`);

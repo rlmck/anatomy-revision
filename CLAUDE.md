@@ -13,7 +13,9 @@ Keep this list true.
 - `npm run e2e`: Playwright at 412×915 (phone) and 1280×800 (laptop), against a fresh build. About 3 minutes. Saves a picture of every screen, listed in `test-results/screens/index.html`. Needs `npx playwright install --only-shell chromium` once.
 - `npm run e2e:webkit`: the main journeys in the engine Safari uses. About 2 minutes. Not run by GitHub, and not needed for every push. Run it after changing anything Safari may treat differently. Needs `npx playwright install webkit` once.
 - `node scripts/check-content.mjs`: content rules only, including the guides. After adding live cards, run it once with `--ids` to add them to `content/ids.json`, which is how it knows if an id is ever changed or lost.
+- `node scripts/cards.mjs`: the index of cards. Says at once how many have a picture, a fact, a memory aid, a second source, and a place in games, cases, mix-ups and Pulse. `--no picture` or `--has memory` lists them, `--core`, `--topic` and `--deck` narrow it, and a word finds a card. It reads the content afresh each time, so it's never out of date. Use it before answering a question about all the cards.
 - `node tools/days.mjs [--days]`: plays the real app code through every evening from 23 December to the course, with seven made-up learners. Says how long sessions take, how much is learnt, and how soon games and cases repeat. Run it after changing `src/session.ts`, `src/schedule.ts`, `src/pace.ts` or `src/play.ts`.
+- `node tools/draw/draw.mjs [regex]`: redraws the pictures of what the 3D model lacks, such as nerve cells, heart traces and tests. `CHROMIUM` can name the browser to use.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
 
 # How the owner likes to work
@@ -83,6 +85,7 @@ Keep this list true.
 
 # Content rules
 - In `content/pulse.json` each line is what to ask, the card, then at least three names that are wrong for its picture. Look at the picture first: a name mustn't be partly right, such as a part of what's lit up or the whole it belongs to.
+- Every live card needs a picture, and the content check fails without one. Take it from the 3D body where that shows the idea (`ideas` in `tools/atlas/scenes.ts`), or else draw it in `tools/draw/`, with a sentence that says what it shows. A picture has no words that name its card, because quizzes show it. Look at it in light and dark.
 - Only checked cards go in `content/cards.json`. The rest wait in `content/unchecked.json`, which the app never loads. A topic needs 6 checked cards before it goes live.
 - Never mark a card's `source` without opening that source and confirming the fact. An unchecked card stays `null`. A different subagent then does a second read.
 - Never open OpenStax or sites that republish it: its terms bar use with AI. Other textbooks are copyrighted, so don't copy their wording or figures.

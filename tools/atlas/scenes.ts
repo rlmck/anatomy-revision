@@ -12,7 +12,7 @@ import { cards } from "../../src/content";
 
 type Sheet = "sagittal" | "midsagittal" | "frontal" | "transverse";
 type P3 = [number, number, number];
-type Mark = { kind: "arrow" | "rod"; from: P3; to: P3 } | { kind: "trail"; pts: P3[] } | { kind: "dot" | "patch"; at: P3; r?: number } | { kind: "couch"; at: P3; size: P3 };
+type Mark = { kind: "arrow" | "rod"; from: P3; to: P3 } | { kind: "trail" | "path"; pts: P3[] } | { kind: "dot" | "patch"; at: P3; r?: number } | { kind: "couch"; at: P3; size: P3 };
 export interface Scene {
   id: string;
   w: number;
@@ -95,6 +95,16 @@ const lit = (id: string, ids: string[], view: View, extra: Partial<Scene> & { mo
 /** With some of the bones in front taken right away. */
 const bare = (s: Scene, off: readonly string[]): Scene => ({ ...s, look: (x, role, pack) => (off.includes(x.id) ? { solid: 0 } : s.look(x, role, pack)) });
 const kind = (pack: Pack, k: string) => structures.filter((s) => s.at[pack] && s.kind === k).map((s) => s.id);
+/** Standing on one leg, with a dot on each joint that reports where it is. */
+const balancing = (): Scene => {
+  const pose: Pose = { shoulderZ: -74, elbow: -46, hipX: -58, knee: 88, ankle: 8 };
+  const rig = rigs(pose);
+  const dot = (at: P3, k?: keyof typeof RIG, by = 1): Mark => ({ kind: "dot", at: (k ? new Vector3(...at).applyMatrix4(rig[RIG[k]]!) : new Vector3(...at)).toArray().map((v, i) => (i === 0 ? v * by : v)) as P3, r: 0.019 });
+  const [elbow, wrist, knee, ankle]: P3[] = [[-0.217, 1.11, -0.035], [-0.252, 0.861, 0.012], [-0.08, 0.435, -0.01], [-0.077, 0.085, -0.03]];
+  return posed("neuro:proprioception", V3([0, 0.95, 0], 0.9, -24, 4), pose, { whole: true, marks: [dot([-0.17, 1.385, -0.02]), dot([-0.085, 0.865, 0]), dot(elbow, "humerus"), dot(wrist, "ulna"), dot(knee, "femur"), dot(ankle, "shank"), ...([[-0.17, 1.385, -0.02], [-0.085, 0.865, 0], elbow, wrist, knee, ankle] as P3[]).map((p) => dot(p, undefined, -1))] });
+};
+/** Bones that hide the spine from the side. */
+const BONES_BESIDE = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"];
 const ideas = (): Scene[] => {
   const torso = V3([0, 1.27, 0], 0.5, -34, 12);
   const front = V3([0, 1.24, 0], 0.46);
@@ -102,6 +112,8 @@ const ideas = (): Scene[] => {
   const lying = { w: 480, h: 860, whole: true, both: true };
   const couch = (z: number): Mark[] => [{ kind: "couch", at: [0, 0.86, z], size: [0.7, 1.9, 0.035] }];
   const heart = placeById.get("heart")!;
+  const brain = placeById.get("brain")!;
+  const inFront = ["neuro:temporal-lobe", "s:limbic-lobe", "s:insula", "s:hippocampus", "s:amygdala", ...structures.filter((x) => x.at.brain && /-nerve$/.test(x.id)).map((x) => x.id)];
   const of = (id: string, card: string, view: Partial<View> = {}, mark = forCard(card).mark): Scene => ({ ...forCard(card), id, view: { ...forCard(card).view, ...view }, mark });
   return [
     posed("found:anatomical-position", V3([0, 0.86, 0], 0.95), {}, { whole: true }),
@@ -164,8 +176,8 @@ const ideas = (): Scene[] => {
     lit("msk:irregular-bone", ["msk:lumbar-vertebrae"], V3([0, 1.04, -0.05], 0.12, -120, 8)),
     lit("msk:sesamoid-bone", ["msk:patella"], V3([-0.085, 0.455, 0], 0.1, -25)),
     lit("msk:pneumatised-bone", ["msk:frontal-bone", "msk:maxilla", "msk:ethmoid-bone", "msk:sphenoid-bone"], V3([0, 1.585, 0.02], 0.12, -35, 2)),
-    lit("msk:lordosis", ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:lumbar-vertebrae"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
-    lit("msk:kyphosis", ["msk:thoracic-vertebrae", "msk:sacrum"], V3([0, 1.2, -0.03], 0.42, -90), { clear: ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:scapula", "msk:humerus", "msk:hip-bone", "msk:clavicle", "msk:sternum", "s:costal-cartilages", "msk:radius", "msk:ulna"] }),
+    lit("msk:lordosis", ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:lumbar-vertebrae"], V3([0, 1.2, -0.03], 0.42, -90), { clear: BONES_BESIDE }),
+    lit("msk:kyphosis", ["msk:thoracic-vertebrae", "msk:sacrum"], V3([0, 1.2, -0.03], 0.42, -90), { clear: BONES_BESIDE }),
     of("msk:tennis-elbow", "msk:wrist-extensors", { r: 0.13, at: [-0.235, 1.07, -0.02] }, landmarkById.get("msk:lateral-epicondyle")!.at),
     of("neuro:afferent", "neuro:dorsal-root"),
     of("neuro:efferent", "neuro:ventral-root"),
@@ -184,6 +196,24 @@ const ideas = (): Scene[] => {
     of("cardio:carina", "cardio:bronchi", {}, [0.002, 1.363, -0.03]),
     of("cardio:right-main-bronchus", "cardio:bronchi", {}, [-0.028, 1.341, -0.03]),
     of("msk:sternal-angle", "msk:sternum", {}, [0, 1.362, 0.05]),
+    // Areas of the brain that the model doesn't have as parts of their own: the lobe is lit, and a patch says where in it.
+    ...([["broca-s-area", "frontal-lobe", 90, 1.63, 0.034, 0.011], ["wernicke-s-area", "temporal-lobe", 90, 1.634, -0.045, 0.0115], ["prefrontal-cortex", "frontal-lobe", 90, 1.645, 0.053, 0.018], ["premotor-cortex", "frontal-lobe", 90, 1.664, 0.022, 0.0115], ["primary-auditory-cortex", "temporal-lobe", 90, 1.632, -0.013, 0.0085]] as const).map(([id, lobe, az, y, z, r]) =>
+      lit(`neuro:${id}`, [`neuro:${lobe}`], { ...ofPlace(brain), az, el: 0 }, { place: "brain", marks: [{ kind: "patch", at: [az > 0 ? 0.06 : -0.06, y, z], r }] })),
+    lit("neuro:primary-visual-cortex", ["neuro:occipital-lobe"], { ...ofPlace(brain), az: 155, el: 0 }, { place: "brain", marks: [{ kind: "patch", at: [0, 1.622, -0.09], r: 0.014 }] }),
+    lit("neuro:central-sulcus", ["neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex"], { ...ofPlace(brain), az: -90, el: 12 }, { place: "brain", mark: [-0.05, 1.668, -0.012] }),
+    lit("neuro:cerebral-cortex", ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex"], { ...ofPlace(brain), az: -60, el: 12 }, { place: "brain" }),
+    bare(lit("cardio:central-chemoreceptors", ["neuro:medulla-oblongata"], { at: [0, 1.578, -0.01], r: 0.05, az: -14, el: 0 }, { place: "brain", marks: [{ kind: "dot", at: [-0.007, 1.566, -0.006], r: 0.0022 }, { kind: "dot", at: [0.007, 1.566, -0.006], r: 0.0022 }] }), inFront),
+    bare(lit("cardio:respiratory-centre", ["neuro:medulla-oblongata", "neuro:pons"], { at: [0, 1.6, -0.01], r: 0.075, az: -90, el: 0 }, { place: "brain" }), inFront),
+    lit("cardio:baroreceptors", ["cardio:aorta", "s:common-carotid-artery", "s:internal-carotid-artery"], V3([0, 1.42, 0], 0.15, -20), { place: "vessels", clear: ["msk:sternum", "msk:clavicle", "msk:true-ribs", "s:costal-cartilages", ...kind("vessels", "vein")], marks: [{ kind: "dot", at: [-0.03, 1.495, 0.005], r: 0.006 }, { kind: "dot", at: [0.03, 1.495, 0.005], r: 0.006 }, { kind: "dot", at: [0.01, 1.375, 0], r: 0.006 }] }),
+    lit("cardio:systemic-circulation", [...kind("vessels", "artery"), ...kind("vessels", "vein")], { ...WHOLE, r: 0.92 }, { place: "vessels", whole: true }),
+    lit("cardio:first-heart-sound", ["cardio:tricuspid-valve", "cardio:mitral-valve"], ofPlace(heart), { place: "heart" }),
+    lit("cardio:second-heart-sound", ["cardio:aortic-valve", "cardio:pulmonary-valve"], ofPlace(heart), { place: "heart" }),
+    lit("neuro:phrenic-nerve", ["cardio:diaphragm"], V3([0, 1.31, 0], 0.27, -12), { clear: kind("body", "muscle").filter((x) => !/diaphragm/.test(x)), marks: [{ kind: "path", pts: [[-0.02, 1.475, -0.02], [-0.036, 1.44, 0], [-0.034, 1.39, 0.02], [-0.045, 1.32, 0.03], [-0.052, 1.25, 0.03], [-0.06, 1.2, 0.02]] }, { kind: "path", pts: [[0.02, 1.475, -0.02], [0.036, 1.44, 0], [0.034, 1.39, 0.02], [0.055, 1.32, 0.04], [0.068, 1.25, 0.04], [0.065, 1.195, 0.02]] }] }),
+    ...([["spinous-process", -90, [0, 1.03, -0.055]], ["transverse-process", 180, [-0.034, 1.05, -0.04]], ["intervertebral-foramen", -90, [-0.015, 1.04, -0.0255]]] as const).map(([id, az, mark]) => lit(`msk:${id}`, ["msk:lumbar-vertebrae"], V3([0, 1.045, -0.035], az === 180 ? 0.09 : 0.075, az, 0), { mark: [...mark], clear: az === 180 ? [] : [...BONES_BESIDE, "msk:femur"] })),
+    balancing(),
+    posed("neuro:ataxia", V3([0, 0.93, 0], 0.92, -16, 4), { shoulderZ: -58, elbow: -30, hipZ: -19, spineZ: 13 }, { whole: true, both: true }),
+    bare(lit("cardio:peripheral-chemoreceptors", ["cardio:aorta", "s:common-carotid-artery", "s:internal-carotid-artery", "s:external-carotid-artery"], V3([0, 1.47, 0], 0.1, -52), { place: "vessels", clear: ["msk:sternum", "msk:clavicle", "msk:true-ribs", "s:costal-cartilages", ...kind("vessels", "vein")], marks: [{ kind: "dot", at: [-0.03, 1.497, 0.003], r: 0.0045 }] }), kind("vessels", "vein")),
+    posed("neuro:myotome", V3([-0.2, 1.36, 0], 0.22, -14, 4), { shoulderZ: -78 }, { pull: ["msk:deltoid", "msk:supraspinatus"], tight: 1 }),
     lit("cardio:calf-muscle-pump", ["msk:gastrocnemius", "msk:soleus"], V3([-0.08, 0.27, 0], 0.24, 160)),
     lit("cardio:inspiration", ["cardio:diaphragm", "cardio:external-intercostals"], V3([0, 1.24, 0], 0.24, -25), { clear: kind("body", "muscle").filter((x) => !/diaphragm|external-inter/.test(x)) }),
   ];
@@ -396,8 +426,10 @@ function inked(list: readonly Mark[]) {
       g.add(o);
       continue;
     }
-    if (m.kind === "trail") {
-      add(new Mesh(new TubeGeometry(new CatmullRomCurve3(m.pts.map((p) => new Vector3(...p)), true), 96, 0.0075, 12, true), ink));
+    if (m.kind === "trail" || m.kind === "path") {
+      // A trail comes back to where it began. A path runs from one end to the other.
+      const round = m.kind === "trail";
+      add(new Mesh(new TubeGeometry(new CatmullRomCurve3(m.pts.map((p) => new Vector3(...p)), round), 96, round ? 0.0075 : 0.0028, 12, round), ink));
       continue;
     }
     if (m.kind === "dot" || m.kind === "patch") {

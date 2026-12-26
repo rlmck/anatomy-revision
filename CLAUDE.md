@@ -46,7 +46,7 @@ Keep this list true.
 - Best times, finished cases (`played`), mix-up history (`mixed`) and opened conditions (`read`) are saved on the device but aren't in the progress file, whose format hasn't changed.
 - Windows open at the same time keep in step. Each one reads the saved progress in again when another saves (`catchUp` in `src/app.ts`), so anything new that's saved must be read back in `take`.
 - A quick second tap in the same place is ignored if a different button is now there, so that a double tap never answers a question unread (`src/motion.ts`). Mark a place where fast taps are wanted `data-quick`. In browser tests, use `tap` from `e2e/helpers.ts`.
-- Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`).
+- Anything new that an answer changes must go in Undo as well (`note` and `takeBack` in `src/app.ts`). Undo is only offered during a session or round, never on the screen that ends one.
 - The page itself never scrolls. `#app` is the only thing that does, so use `box` and `scrollTop` from `src/shell.ts`, not `window`. Nothing should scroll by a few pixels: mark a picture `data-give="N"` and it gives up to N pixels of height if that makes the screen fit.
 - The tabs are the colour of the page (`--paper`), subject and all. Android's strip below them takes its colour from the manifest and can't change with the subject, so there are two manifests (light and dark), picked in `src/theme.ts`. Their `theme_color` must match the plain `--paper` in `src/style.css`.
 - A condition mustn't name or link to the case it's the answer to until that case is in `played`.

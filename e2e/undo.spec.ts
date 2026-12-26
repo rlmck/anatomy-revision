@@ -76,24 +76,32 @@ test("an answer to a quiz question or a case can be taken back before and after 
   await expect.poll(all).toEqual(before);
 });
 
-test("the very last answer of a session can be taken back, and then the session carries on after a restart", async ({ page }) => {
+test("an answer near the end can be taken back and stays so after a restart, but a finished session has no Undo", async ({ page }) => {
   await open(page);
   await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
   await page.keyboard.press("Enter");
   const press = presser(page, "keyboard", false);
   const [, total] = await position(page);
-  await answer(page, press, total);
+  await answer(page, press, total - 1);
   const before = await state(page);
   await press("show");
   await press("knew");
-  await expect(h1(page)).toHaveText("That's today done");
-  await undo(page).click();
   await expect(page.locator(".count")).toHaveText(`${total} of ${total}`);
+  await undo(page).click();
+  await expect(page.locator(".count")).toHaveText(`${total - 1} of ${total}`);
   await expect.poll(() => state(page)).toEqual(before);
   await page.reload();
-  await expect(page.locator(".count")).toHaveText(`${total} of ${total}`);
+  await expect(page.locator(".count")).toHaveText(`${total - 1} of ${total}`);
   // There's nothing left to take back once the app has been closed.
   await expect(undo(page)).toHaveCount(0);
+  for (let i = 0; i < 2; i++) {
+    await press("show");
+    await press("knew");
+  }
+  await expect(h1(page)).toHaveText("That's today done");
+  await expect(undo(page)).toHaveCount(0);
+  await page.keyboard.press("z");
+  await expect(h1(page)).toHaveText("That's today done");
 });
 
 test("a round started straight after taking an answer back begins with its answer covered", async ({ page }) => {

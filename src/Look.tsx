@@ -8,7 +8,7 @@ const CLOSE = 1.9;
 const start = (at: number, size: number) => Math.min(0, Math.max(1 - size, 0.5 - at * size));
 const share = (n: number) => `${n * 100}%`;
 
-/** A word's picture, close up with a dot on the thing itself. The word is beside it, so it needs no words of its own. */
+/** A word's picture, close up, with a dot on the thing itself unless it's already coloured. The word is beside it, so it needs no words of its own. */
 export function Shot({ word }: { word: Word }) {
   const p = pictures[word.pic!]!;
   const { at } = word;
@@ -17,7 +17,7 @@ export function Shot({ word }: { word: Word }) {
   return (
     <span class="shot" data-growable="" data-deck={word.deck}>
       <img class="pic" src={plateUrl(p.f)} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" style={at && { width: share(w), height: share(h), left: share(x), top: share(y) }} />
-      {at && <i style={{ left: share(x + at[0] * w), top: share(y + at[1] * h) }} />}
+      {at && word.dot && <i style={{ left: share(x + at[0] * w), top: share(y + at[1] * h) }} />}
     </span>
   );
 }

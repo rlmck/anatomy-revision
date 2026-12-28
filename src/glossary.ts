@@ -16,7 +16,7 @@ interface Written {
   /** What it looks like in a sentence, as patterns. Left out, it's the word and its plural, or never for a card's word. Empty, it's never picked out, because it has everyday meanings too. */
   in?: string[];
   pic?: string;
-  /** Where it is in that picture, as a share of the width and height. Left out, it's where the picture's own pointer goes. */
+  /** Where it is in that picture, as a share of the width and height. Left out, it's what the picture is of. */
   at?: [x: number, y: number];
   /** Cards that show one. */
   see?: string[];
@@ -33,6 +33,8 @@ export interface Word {
   pic?: string;
   /** What to show close up. A card's picture is shown as it is. */
   at?: [x: number, y: number];
+  /** Whether that needs a dot. It doesn't when the picture already has it in a strong colour. */
+  dot: boolean;
   deck?: string;
   /** The card that explains it. */
   card?: string;
@@ -62,6 +64,7 @@ const read = (x: Written): Word => {
     means: card ? `${card.definition}.` : x.t!,
     pic: pic && pictures[pic] ? pic : undefined,
     at: card ? undefined : (x.at ?? pictures[pic!]?.at),
+    dot: !!x.at || !pictures[pic!]?.from,
     deck: card?.deck ?? cardById.get(x.see?.[0] ?? "")?.deck,
     card: card?.id,
     see: x.see ?? [],

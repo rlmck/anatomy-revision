@@ -358,13 +358,13 @@ for (const j of joints) {
       if (b.move) hasMove(where, b.move);
       if (b.pic && !pictures[b.pic]) fail("joint picture doesn't exist", `${where}: ${b.pic}`);
       if (b.pic && !(b.view && b.alt)) fail("joint picture needs a view and a description", `${where}: ${b.pic}`);
-      if (b.pic && b.hide !== "all") fail("numbers on a joint picture would be named while covered", `${where}: ${b.pic}`);
+      if (b.pic && b.hide !== "all") fail("parts of a joint picture would be named while covered", `${where}: ${b.pic}`);
       for (const x of b.items) {
         says(where, x, x.t);
         // Names of pages are left as published, but these are names of parts.
         for (const [w] of (x.n ?? "").matchAll(AMERICAN)) fail("American spelling", `joints.json: ${w}`);
         if (!x.n?.trim()) fail("joint has an empty sentence", where);
-        if (x.pin && (!b.pic || x.pin.length !== 2 || x.pin.some((v) => !(v > 0.02 && v < 0.98)))) fail("number isn't on its picture", `${where}: ${x.n}`);
+        if (x.pin && (!b.pic || x.pin.length !== 2 || x.pin.some((v) => !(v > 0.02 && v < 0.98)))) fail("part isn't on its picture", `${where}: ${x.n}`);
         // The words round a picture stay up when its answers are covered.
         if (b.hide === "all") for (const s of [b.h, b.view, b.alt, b.prompt]) if (s?.toLowerCase().includes(x.n.toLowerCase())) fail("joint picture's words give away an answer", `${where}: "${x.n}" in "${s}"`);
       }

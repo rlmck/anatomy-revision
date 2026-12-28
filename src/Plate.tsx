@@ -14,6 +14,8 @@ export interface Picture {
   /** A second picture whose shades say which of `ids` is at each point, counting from 1. */
   map?: string;
   ids?: string[];
+  /** For a card on the 3D body, which part of the body it is in words, and where that is on a small figure turned the same way (`figure-` and `az`), as shares of its width and height. */
+  from?: { say: string; az: number; at: [x: number, y: number]; r: number };
   /** Where a pointer can go for each structure in view. */
   targets?: Record<string, [x: number, y: number]>;
 }
@@ -28,4 +30,19 @@ export function Plate({ id, alt, class: name = "", eager, grow, give }: { id: st
   const p = pictures[id];
   if (!p) return null;
   return <img class={`pic ${p.whole ? "whole" : ""} ${name}`} src={plateUrl(p.f)} width={p.w} height={p.h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" data-growable={grow ? "" : undefined} data-give={give} />;
+}
+
+/** The whole body, small, with a ring round what a picture shows. The caption beside it says the same in words. */
+export function Whereabouts({ id }: { id: string }) {
+  const from = pictures[id]?.from;
+  if (!from) return null;
+  const f = pictures[`figure-${from.az}`]!;
+  // A ring round the smallest parts still has to be seen, and one round a whole limb shouldn't swallow the figure.
+  const r = Math.min(0.2, Math.max(0.055, from.r * 0.95));
+  return (
+    <svg class="whereabouts" viewBox={`0 0 ${f.w} ${f.h}`} aria-hidden="true">
+      <image href={plateUrl(f.f)} width={f.w} height={f.h} />
+      <circle cx={from.at[0] * f.w} cy={from.at[1] * f.h} r={r * f.h} />
+    </svg>
+  );
 }

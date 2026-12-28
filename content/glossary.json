@@ -215,10 +215,6 @@
      "t": "A rounded bump on a bone, where a tendon or ligament attaches. Most are small, and usually smaller than a tuberosity.",
      "also": "turbecule turbercle",
      "pic": "msk:greater-tubercle",
-     "at": [
-      0.505,
-      0.545
-     ],
      "see": [
       "msk:greater-tubercle"
      ],
@@ -296,10 +292,6 @@
      "pl": "epicondyles",
      "t": "A bump just above a condyle.",
      "pic": "msk:medial-epicondyle",
-     "at": [
-      0.485,
-      0.5
-     ],
      "see": [
       "msk:medial-epicondyle",
       "msk:lateral-epicondyle"
@@ -336,8 +328,8 @@
      ],
      "pic": "msk:ilium",
      "at": [
-      0.457,
-      0.25
+      0.488,
+      0.345
      ],
      "see": [
       "msk:ilium"
@@ -575,8 +567,8 @@
      "t": "A branch. In a bone, it's an arm that reaches out from the main part, as in the jaw. Some branches of nerves are called rami too.",
      "pic": "msk:mandible",
      "at": [
-      0.34,
-      0.42
+      0.575,
+      0.72
      ],
      "see": [
       "msk:mandible",
@@ -699,10 +691,10 @@
      "w": "Labrum",
      "pl": "labra",
      "t": "A rim of cartilage round the edge of a socket, which makes it deeper. The shoulder and hip each have one.",
-     "pic": "msk:glenoid-fossa",
+     "pic": "joint-hip-inside",
      "at": [
-      0.455,
-      0.5
+      0.433,
+      0.195
      ],
      "see": [
       "msk:glenoid-fossa",
@@ -766,6 +758,10 @@
      "pl": "tendon sheaths",
      "t": "A sleeve round a tendon. Its slippery lining lets the tendon slide smoothly.",
      "pic": "joint-hand-sleeves",
+     "at": [
+      0.49,
+      0.55
+     ],
      "src": [
       "sheath"
      ]
@@ -839,8 +835,8 @@
      "t": "A joint between two bones of the skull. In adults it normally doesn't move. A stitch in the skin is called a suture too.",
      "pic": "msk:parietal-bones",
      "at": [
-      0.73,
-      0.42
+      0.603,
+      0.26
      ],
      "see": [
       "msk:fibrous-joint"

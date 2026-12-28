@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { App } from "../app";
+import { Chart, partColour } from "../Chart";
 import { cardById, topicById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { AtlasIcon, Back, Next, Tick } from "../icons";
-import { type Chapter, jointById, joints, jointSources, type JointText, type ListBlock, type TableBlock, titleOf } from "../jointPages";
+import { type Chapter, COLOURS, jointById, joints, jointSources, type JointText, type ListBlock, type TableBlock, titleOf } from "../jointPages";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
 import { EVERYTHING } from "../practice";
@@ -31,23 +32,15 @@ function List({ b, at: key, cover }: { b: ListBlock; at: string; cover: Cover })
     else if (picked === i) return setPicked(-1);
     setPicked(i);
   };
-  useEffect(() => setPicked(-1), [cover.on]);
-  /** The numbers can sit closer together than a fingertip, so a tap goes to the nearest one, whichever button it landed on. */
-  const nearest = (e: MouseEvent) => {
-    const pins = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(".pin")];
-    const far = (p: HTMLElement) => {
-      const r = p.getBoundingClientRect();
-      return Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY);
-    };
-    // The keyboard presses a button without a place.
-    const hit = e.detail === 0 ? (e.target as HTMLElement).closest<HTMLElement>(".pin") : pins.sort((a, b) => far(a) - far(b)).find((p) => far(p) < 32);
-    if (!hit) return;
-    const i = Number(hit.dataset.i);
+  const onPicture = (i: number) => {
     pick(i);
     list.current?.children[i]?.scrollIntoView({ block: "nearest" });
   };
+  useEffect(() => setPicked(-1), [cover.on]);
   const p = b.pic ? pictures[b.pic] : undefined;
-  const numbered = !!p || b.hide === "all";
+  /** The one picked out, once its name is no longer covered. */
+  const named = picked >= 0 && !hidden(picked) ? b.items[picked] : undefined;
+  const marked = !!p || b.hide === "all";
   return (
     <section class={`knowing ${p || b.move ? "drawn" : ""}`}>
       {b.h && <h3>{b.h}</h3>}
@@ -55,42 +48,33 @@ function List({ b, at: key, cover }: { b: ListBlock; at: string; cover: Cover })
       {b.move && <Mover id={b.move} label={b.label!} />}
       {p && (
         <figure>
-          <div class="chart" onClick={nearest} style={{ aspectRatio: `${p.w} / ${p.h}`, "--shape": p.w / p.h }}>
-            <Plate id={b.pic!} alt={b.alt!} eager />
-            {b.items.map(
-              (x, i) =>
-                x.pin && (
-                  <button
-                    type="button"
-                    key={i}
-                    class="pin"
-                    style={{ left: `${x.pin[0] * 100}%`, top: `${x.pin[1] * 100}%` }}
-                    aria-pressed={picked === i}
-                    aria-label={hidden(i) ? `Number ${i + 1}, show the answer` : `Number ${i + 1}, ${x.n}`}
-                    data-i={i}
-                    data-quick
-                  >
-                    <i>{i + 1}</i>
-                  </button>
-                ),
+          <Chart id={b.pic!} alt={b.alt!} count={b.items.length} picked={picked} onPick={onPicture} />
+          {/* Both are always there, one over the other, so the height stays the same. */}
+          <figcaption>
+            <span class={named ? "off" : undefined}>{b.view}</span>
+            {named && (
+              <b>
+                <i class="swatch" style={{ background: partColour(picked) }} />
+                {named.n}
+              </b>
             )}
-          </div>
-          <figcaption>{b.view}</figcaption>
+          </figcaption>
         </figure>
       )}
       <ol ref={list}>
         {b.items.map((x, i) => {
           const body = (
             <>
-              {numbered && <i>{i + 1}</i>}
+              {p ? <i class="swatch" style={x.pin && { background: partColour(i) }} /> : marked && <i>{i + 1}</i>}
               <span>
+                {p && <span class="sr">{x.pin ? `${COLOURS[i]} on the picture. ` : "Not on the picture. "}</span>}
                 {(!hidden(i) || b.hide === "text") && <b>{x.n}</b>}
                 {hidden(i) ? <span class="veil">{b.hide === "text" ? "Show" : "Show the answer"}</span> : <span>{x.t}</span>}
               </span>
             </>
           );
           return (
-            <li key={i} class={numbered ? undefined : "plain"}>
+            <li key={i} class={marked ? undefined : "plain"}>
               {x.pin || covers ? (
                 <button type="button" data-quick aria-pressed={x.pin ? picked === i : undefined} onClick={() => pick(i)}>
                   {body}
@@ -365,7 +349,7 @@ export function JointLink({ app, topic }: { app: App; topic: string }) {
           <Plate id={j.pic} alt="" grow />
           <span>
             <b>The {lower(titleOf(j))} in full</b>
-            <span>{j.about ?? "Every landmark, muscle and ligament on numbered pictures. Cover the answers to test yourself."}</span>
+            <span>{j.about ?? "Every landmark, muscle and ligament on coloured pictures. Cover the answers to test yourself."}</span>
             {app.read.includes(partKey(j.id, "end")) && (
               <span class="finished">
                 <Tick />

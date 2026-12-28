@@ -92,7 +92,7 @@ const DRAWN: Record<string, readonly Part[]> = {
   "s:glenohumeral-ligaments": made(["Superior glenohumeral ligament", /^Superior/], ["Middle glenohumeral ligament", /^Middle/], ["Inferior glenohumeral ligament", /^Inferior/]),
   "s:iliofemoral-ligament": made(["Transverse part", /^Transverse/], ["Descending part", /^Descending/]),
   /* muscles */
-  "msk:deltoid": made(["Clavicular part", /^Clav/], ["Acromial part", /^Acromial/], ["Spinal part", /^Scapular/]),
+  "msk:deltoid": made(["Anterior part", /^Clav/], ["Middle part", /^Acromial/], ["Posterior part", /^Scapular/]),
   // The model has the names of these two the wrong way round: its "descending part" is the lower one.
   "msk:trapezius": made(["Upper part", /^Asc/], ["Middle part", /^Trans/], ["Lower part", /^Desc/]),
   "msk:rhomboids": made(["Rhomboid minor", /minor/], ["Rhomboid major", /major/]),

@@ -565,6 +565,32 @@ export function Atlas({ app }: { app: App }) {
     if (mode === m) setMove(null);
   };
 
+  /** A muscle's origin, insertion, action and nerve come before its parts, because they're what's being learnt. */
+  const rows = !!card && !!(card.origin || card.action || card.nerve);
+  const itsParts = picked && makeup.length > 0 && (
+    <div class="off">
+      <h2>{into === null ? headed(picked) : `Parts of ${whole[into]!.name}`}</h2>
+      <ul class="makeup">
+        {makeup.map((p, n) => drawnIn(picked, p, need) && (
+          <li key={p.name}>
+            <button type="button" class="chip" aria-pressed={p.opens ? undefined : n === only} onClick={() => (mode !== "place" && mode !== "alone" ? choose("place") : undefined, pressPart(n))}>
+              <i style={{ background: colourOf(makeup, n) ? `var(${colourOf(makeup, n)})` : undefined }} />
+              {p.name}
+            </button>
+          </li>
+        ))}
+        {into !== null && (
+          <li>
+            <button type="button" class="chip back" onClick={() => enter(null)}>
+              <Back />
+              All of them
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+
   return (
     <Page app={app} name={`atlas-page ${place ? "in" : "whole"}`} deck={picked ? card?.deck : undefined}>
       <main>
@@ -733,29 +759,7 @@ export function Atlas({ app }: { app: App }) {
               </h1>
               {card?.full && <p class="full">{card.full}</p>}
               <p class="what">{card ? card.definition : joint ? `${joint.what}.` : ofSkull ? `${ofSkull.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
-              {makeup.length > 0 && (
-                <div class="off">
-                  <h2>{into === null ? headed(picked) : `Parts of ${whole[into]!.name}`}</h2>
-                  <ul class="makeup">
-                    {makeup.map((p, n) => drawnIn(picked, p, need) && (
-                      <li key={p.name}>
-                        <button type="button" class="chip" aria-pressed={p.opens ? undefined : n === only} onClick={() => (mode !== "place" && mode !== "alone" ? choose("place") : undefined, pressPart(n))}>
-                          <i style={{ background: colourOf(makeup, n) ? `var(${colourOf(makeup, n)})` : undefined }} />
-                          {p.name}
-                        </button>
-                      </li>
-                    ))}
-                    {into !== null && (
-                      <li>
-                        <button type="button" class="chip back" onClick={() => enter(null)}>
-                          <Back />
-                          All of them
-                        </button>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-              )}
+              {!rows && itsParts}
               {parent && (
                 <p class="from">
                   {comes(structure!)}{" "}
@@ -814,7 +818,7 @@ export function Atlas({ app }: { app: App }) {
                   </ul>
                 </div>
               )}
-              {card && (card.origin || card.action || card.nerve) && (
+              {rows && (
                 <ul class="rows">
                   {card.origin && (
                     <li>
@@ -850,6 +854,7 @@ export function Atlas({ app }: { app: App }) {
                   )}
                 </ul>
               )}
+              {rows && itsParts}
               {card && !card.origin && <p class="more">{card.explanation}</p>}
               {card && <MemoryAid card={card} />}
               {!card && <p class="more">There's no card on this one. It's here for the full picture.</p>}

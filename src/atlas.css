@@ -32,6 +32,11 @@
 .tag { position: absolute; display: flex; align-items: center; min-height: 34px; max-width: 142px; padding: 3px 10px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--sheet) 90%, transparent); color: var(--ink); font: 500 15.5px/1.12 var(--serif); text-align: left; transform: translateY(-50%); pointer-events: auto; box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }
 .tag::after { content: ""; position: absolute; inset: -5px 0; }
 .tag.right { text-align: right; }
+/* A named part, with the colour it has on the body. */
+.tag i, .makeup i { flex: none; width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18); }
+.tag i { margin-right: 7px; } .tag.tag:has(i) { text-align: left; }
+.tags .part polyline { stroke: color-mix(in srgb, currentColor 72%, var(--ink)); stroke-width: 1.5; } .tags .part circle { fill: currentColor; stroke: var(--sheet); }
+.tag[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tag.still { pointer-events: none; background: var(--ink); color: var(--paper); }
 .tag.pin-1, .ride.pin-1 b { background: var(--origin); color: var(--sheet); }
 .tag.pin-2, .ride.pin-2 b { background: var(--insertion); color: var(--sheet); }
@@ -75,6 +80,8 @@
 .panel .off h2 { font-size: 18px; }
 .panel .off ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
 .panel .off .chip { white-space: nowrap; font-size: 15px; padding: 0 13px; }
+.panel .makeup .chip { gap: 9px; }
+.makeup i:not([style]) { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .parts { display: none; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 

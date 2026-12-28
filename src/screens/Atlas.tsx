@@ -4,9 +4,10 @@ import { ACTIONS, boneOf, branchesOf, filesFor, isNerve, isVessel, NERVES, onBod
 import { type Joint, jointById, JOINTS, pointsOf } from "../atlas/joints";
 import { ENDS_AZ, look, type Mode, NONE } from "../atlas/looks";
 import { type Move, MOVES, type MoveName } from "../atlas/moves";
+import { closeTo, colourOf, drawnIn, headed, OPENED, paintFor, partNamed, partsIn } from "../atlas/parts";
 import { CLOSE, POINTER, MARK_CLEAR, onLost, takeViewer, viewOf, viewOfMark, WHOLE } from "../atlas/stage";
 import { landmarkById, landmarks, type Pack, type Structure, structureById } from "../atlas/structures";
-import type { Viewer } from "../atlas/viewer";
+import type { View, Viewer } from "../atlas/viewer";
 import { cardById, topicById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Alone, Back, Bone, Book, Drop, Glass, JointIcon, Muscle, Nerve, Turn } from "../icons";
@@ -40,14 +41,16 @@ interface Tag {
   tx: number;
   ty: number;
   side: "left" | "right";
+  /** The colour of the part it names. */
+  colour?: string | null;
 }
 
 const SHORT: Record<string, string> = { "neuro:primary-somatosensory-cortex": "Sensory cortex", "neuro:primary-motor-cortex": "Motor cortex" };
 const short = (s: string, id = "") => SHORT[id] ?? s.replace(/ \(.*\)$/, "").replace(/^(Upper|Lower) and .*? (?=\w+$)/, "");
 /** Where a word too long for a label can be split. */
-const split = (s: string) => s.replace(/(carpo|tarso|Temporo)(phalangeal|mandibular)/, "$1\u00ad$2");
+const split = (s: string) => s.replace(/(Sternocleido|Semi)(mastoid|membranosus)/, "$1\u00ad$2").replace(/(carpo|tarso|Temporo)(phalangeal|mandibular)/, "$1\u00ad$2");
 
-interface Label { id: string; name: string; x: number; y: number; side?: "left" | "right" }
+interface Label { id: string; name: string; x: number; y: number; side?: "left" | "right"; colour?: string | null }
 
 /**
  * Shares the labels out down both sides of the picture, as level with what they point at as they can be without covering
@@ -56,9 +59,9 @@ interface Label { id: string; name: string; x: number; y: number; side?: "left" 
 function arrange(list: Label[], width: number, top: number, bottom: number, wide: boolean): Tag[] {
   const inset = wide ? 28 : 12;
   const most = wide ? 210 : 142;
-  const long = (l: Label) => l.name.length * (wide ? 8.8 : 8) + 24;
+  const long = (l: Label) => l.name.length * (wide ? 8.8 : 8) + (l.colour ? 42 : 24);
   const across = (l: Label) => Math.min(most, long(l));
-  const tall = (l: Label) => Math.max(34, 6 + Math.ceil((l.name.length * (wide ? 8.8 : 8)) / (most - 24)) * (wide ? 20 : 18));
+  const tall = (l: Label) => Math.max(34, 6 + Math.ceil((l.name.length * (wide ? 8.8 : 8)) / (most - (l.colour ? 42 : 24))) * (wide ? 20 : 18));
   const apart = (a: Label, b: Label) => (tall(a) + tall(b)) / 2 + (wide ? 4 : 8);
   const fixed = (l: Label) => /^(place|pin)-/.test(l.id) || list.length <= 4;
   const over = (l: Label, side: string, at: number, q: Label) => !l.id.startsWith("place-") && Math.abs(q.y - at) < tall(l) / 2 + 6 && (side === "left" ? q.x < inset + across(l) + 5 : q.x > width - inset - across(l) - 5);
@@ -117,6 +120,8 @@ const COMES: Record<string, [one: string, many: string]> = { B: ["Branch of the"
 const comes = (s: Structure) => COMES[s.how!]![/(arteries|veins|branches)$/i.test(s.name.split(/ of | beside /)[0]!) ? 1 : 0];
 const small = (name: string) => name[0]!.toLowerCase() + name.slice(1);
 
+/** Cards about where several structures meet, which keep a word of their own beside the names of the parts. */
+const JOINED = new Set(["msk:pes-anserinus", "msk:medial-longitudinal-arch"]);
 const away = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
 export function Atlas({ app }: { app: App }) {
@@ -125,6 +130,10 @@ export function Atlas({ app }: { app: App }) {
   const picked = partId && onBody(partId) ? partId : null;
   const parts = picked ? partsOf(picked) : [];
   const mark = picked ? landmarkById.get(picked) : undefined;
+  /** What it's made of, each with a name and a colour. A bump on a bone is one part of its bone. */
+  const [into, setInto] = useState<number | null>(null);
+  const whole = picked ? partsIn(picked) : [];
+  const makeup = picked && into !== null ? partsIn(picked, into) : whole;
 
   const stage = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -138,6 +147,10 @@ export function Atlas({ app }: { app: App }) {
   const [mode, setMode] = useState<Mode>("place");
   const [move, setMove] = useState<MoveName | null>(null);
   const [turned, setTurned] = useState(false);
+  /** The number of the part that's picked out from the rest. */
+  const [only, setOnly] = useState<number | null>(null);
+  /** Where it was looked at from before that, to go back to. */
+  const zoomed = useRef<View | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [seen, setSeen] = useState<string[]>([]);
   const [again, setAgain] = useState(0);
@@ -158,6 +171,8 @@ export function Atlas({ app }: { app: App }) {
   /** What gets named and picked first: only what's switched on, if anything is. */
   const asks: Sorts = region ? shown : placeId === "nerves" || placeId === "vessels" ? new Set([placeId]) : NONE;
   const asked = asks.size > 0;
+  /** Its parts are coloured and named while it's looked at, but not while it moves or shows its ends or nerve. */
+  const naming = makeup.length > 0 && (mode === "place" || mode === "alone");
   const kinds = [...shown].sort().join();
   /** The joints to point out: the main ones, and the small ones too if asked for. */
   const joints = region && !picked && on.has("joints") ? JOINTS.filter((j) => deep || !j.small) : [];
@@ -176,6 +191,9 @@ export function Atlas({ app }: { app: App }) {
     lastPart.current = picked;
     if (mode !== "place") setMode("place");
     if (move) setMove(null);
+    if (only !== null) setOnly(null);
+    if (into !== null) setInto(null);
+    zoomed.current = null;
     if (turned && !stayed) setTurned(false);
   }
 
@@ -242,9 +260,12 @@ export function Atlas({ app }: { app: App }) {
   useEffect(() => {
     if (!viewer) return;
     viewer.halve(place?.id === "brain" && layer === 2 && !parts.length);
-    viewer.setLook(look({ place, layer, on: shown, parts: mark ? [boneOf(picked!)!] : parts, mode, nerveIds, whole: mode === "move" ? parts.filter((p) => !viewer.pulls(p.id)).map((p) => p.id) : [], ...(mark ? { clear: MARK_CLEAR[picked!] ?? [] } : joint && { clear: joint.clear ?? [] }) }), mode === "move");
+    viewer.setLook(look({ place, layer, on: shown, parts: mark ? [boneOf(picked!)!] : parts, mode, nerveIds, focus: naming && (only !== null || into !== null), whole: mode === "move" ? parts.filter((p) => !viewer.pulls(p.id)).map((p) => p.id) : [], ...(mark ? { clear: MARK_CLEAR[picked!] ?? [] } : joint && { clear: joint.clear ?? [] }) }), mode === "move");
+    const bone = mark && boneOf(picked!)!.id;
+    const own = bone ? partNamed(bone, picked!) : -1;
+    viewer.paint(naming ? paintFor(picked!, only, into) : bone && own >= 0 ? paintFor(bone, own) : null);
     viewer.mark(mode === "move" ? [] : joint ? joint.at : pointsOf(joints, place?.at));
-  }, [viewer, placeId, picked, layer, kinds, deep, mode, state]);
+  }, [viewer, placeId, picked, layer, kinds, deep, mode, state, only, into]);
 
   // Where to look from. Turning it round goes to the opposite side.
   const first = useRef(true);
@@ -256,6 +277,7 @@ export function Atlas({ app }: { app: App }) {
     const before = was.current;
     was.current = { placeId, stays, turned, found };
     const seek = !!found && before.found !== found;
+    if (!first.current && before.turned !== turned && (only !== null || into !== null)) return viewer.fly({ ...viewer.where, az: viewer.where.az + 180 }, 950);
     const ids = new Set(parts.map((p) => p.id));
     if (!first.current && before.placeId === placeId && (stays || (before.stays && !picked))) {
       if (seek) viewer.fly(viewer.best(ids, viewer.where), 950);
@@ -267,13 +289,30 @@ export function Atlas({ app }: { app: App }) {
       first.current = false;
       return;
     }
-    const view = (picked && !stays && (mark ? viewOfMark(picked) : viewOf(picked, parts, place))) || (place ? { at: place.at, r: place.r * (innerWidth < 900 && !place.packs.includes("body") && place.r < 0.5 ? 1.22 : 1), ...(place.r > 0.5 && { wide: 0.62 }), az: place.az, el: place.el ?? 0 } : WHOLE);
+    const view = (picked && !stays && (mode === "place" || mode === "alone" ? OPENED[picked]?.view : null)) || (picked && !stays && (mark ? viewOfMark(picked) : viewOf(picked, parts, place))) || (place ? { at: place.at, r: place.r * (innerWidth < 900 && !place.packs.includes("body") && place.r < 0.5 ? 1.22 : 1), ...(place.r > 0.5 && { wide: 0.62 }), az: place.az, el: place.el ?? 0 } : WHOLE);
     const m: Move | null = move ? MOVES[move] : null;
     const to = m ? { ...view, r: Math.max(view.r * 1.5, 0.26), az: m.az ?? 0, el: m.el ?? 0 } : mode === "nerve" ? { ...view, r: Math.max(view.r * 1.25, 0.16) } : mode === "attach" ? { ...view, az: ENDS_AZ[picked ?? ""] ?? view.az } : view;
     viewer.fly({ ...to, az: to.az + (turned ? 180 : 0) }, first.current ? 0 : 950);
     first.current = false;
   }, [viewer, placeId, picked, turned, move, mode === "nerve", mode === "attach" && picked && ENDS_AZ[picked], !!box.w, found]);
 
+  // A part on the far side is turned to, and a small one is looked at more closely.
+  useEffect(() => {
+    if (!viewer || state !== "ready" || !naming) return;
+    const back = into !== null ? whole[into]!.inside!.view : zoomed.current;
+    const was = viewer.where;
+    if (only === null) {
+      // Letting go of it goes back to where it was looked at from.
+      if (back) viewer.fly(back, 950);
+      if (into === null) zoomed.current = null;
+      else zoomed.current ??= was;
+      return;
+    }
+    zoomed.current ??= viewer.where;
+    const m = makeup[only]!.mark;
+    const from = { ...viewer.where, r: (back ?? viewer.where).r };
+    viewer.fly(m ? { ...from, az: (Math.atan2(m.n[0], m.n[2]) * 180) / Math.PI, el: Math.max(-60, Math.min(60, Math.asin(m.n[1]) * (180 / Math.PI))) } : viewer.best(new Set(parts.map((p) => p.id)), closeTo(makeup[only]!, from) ?? from, only), 950);
+  }, [viewer, only, into]);
   useEffect(() => {
     if (!viewer || state !== "ready") return;
     viewer.play(parts.map((p) => p.id), mode === "move" ? move : null, true);
@@ -316,7 +355,7 @@ export function Atlas({ app }: { app: App }) {
           if (a) pins.push({ id: `pin-${role}${i ? `-${i}` : ""}`, name: x.name, ...a });
         });
       }
-    if (picked && !mark && !line && mode === "place" && POINTER[picked]) pins.push({ id: picked, name: short(card?.term ?? structureById.get(picked)?.name ?? "", picked), at: POINTER[picked], rig: 0 });
+    if (picked && !mark && !line && !(naming && !JOINED.has(picked)) && mode === "place" && POINTER[picked]) pins.push({ id: picked, name: short(card?.term ?? structureById.get(picked)?.name ?? "", picked), at: POINTER[picked], rig: 0 });
     else if (joint) pins.push({ id: joint.id, name: short(card?.term ?? joint.name), at: joint.at[0]!.slice(0, 3) as [number, number, number], rig: 0 });
     if (mark && picked) pins.push({ id: picked, name: mark.name, at: mark.at, rig: 0 });
     // The word points to where the nerve comes closest to the muscle, which is only known once the nerves have loaded.
@@ -343,7 +382,7 @@ export function Atlas({ app }: { app: App }) {
           const [x, y] = viewer.project(q.label.at);
           return [{ id: `place-${q.id}`, name: q.name, x, y, side: back ? (q.label.side === "left" ? ("right" as const) : ("left" as const)) : q.label.side }];
         });
-      } else if (pins.length) {
+      } else if (pins.length && !naming) {
         const at = pins.map((q) => {
           const [x, y] = viewer.project(q.at, q.rig);
           return { id: q.id, name: q.name, x, y };
@@ -355,10 +394,29 @@ export function Atlas({ app }: { app: App }) {
         });
       } else {
         // The phone can take the graphics away before it answers.
-        const found = await viewer.spotsSoon(asked || line ? 620 : 260).catch(() => null);
+        const found = await viewer.spotsSoon(asked || line || naming ? 620 : 260).catch(() => null);
         // If it moved off in the meantime, this runs again when it stops.
         if (!found || turn !== turns || !viewer.still) return;
         const { spots, near } = found;
+        if (naming) {
+          const inside = (q: { x: number; y: number }) => q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4;
+          const [az, el] = [(viewer.where.az * Math.PI) / 180, (viewer.where.el * Math.PI) / 180];
+          list = [
+            ...pins.map((q) => ({ id: q.id, name: q.name, p: viewer.project(q.at) })).map(({ p: [x, y], ...q }) => ({ ...q, x, y })),
+            ...makeup.flatMap((p, n) => {
+              if (only !== null && n !== only) return [];
+              const label = { id: `part-${n}`, name: p.name, colour: colourOf(makeup, n) };
+              if (!p.mark) return found.parts.filter((q) => q.part === n && q.size > 0.00012 && inside(q)).map(({ x, y }) => ({ ...label, x, y }));
+              // A bump can be seen from the side, but a hole only from nearly straight in front.
+              const [x, y] = viewer.project(p.mark.at);
+              const [nx, ny, nz] = p.mark.n;
+              const facing = (nx * Math.sin(az) + nz * Math.cos(az)) * Math.cos(el) + ny * Math.sin(el);
+              return inside({ x, y }) && (p.mark.hole ? Math.abs(facing) > 0.7 : facing > -0.1 && near(x, y, parts[0])) ? [{ ...label, x, y }] : [];
+            }),
+          ];
+          setTags(arrange(list, right, top, bottom, wide));
+          return tagsRef.current?.classList.remove("moving");
+        }
         const inView = spots.filter((q) => (asked ? shownBy(structureById.get(q.id)!, asks) || parts.some((x) => x.id === q.id) : true) && q.size > (asked || line ? 0.00016 : 0.0012) && q.x > 10 && q.x < right - 10 && q.y > top - 8 && q.y < bottom - 4);
         // In a region, a nerve at the edge of the picture belongs to the part of the body next door, so it's listed last and not labelled.
         const { at, r } = viewer.where;
@@ -419,7 +477,7 @@ export function Atlas({ app }: { app: App }) {
       turns = -1e9;
       viewer.onRest = viewer.onMove = () => {};
     };
-  }, [viewer, state, placeId, picked, layer, kinds, deep, mode, move, box]);
+  }, [viewer, state, placeId, picked, layer, kinds, deep, mode, move, box, only, into]);
 
   /* ---------- touch and keys ---------- */
 
@@ -429,6 +487,12 @@ export function Atlas({ app }: { app: App }) {
     const to = place && !region && (!first || [...place.packs, "body" as const].some((p) => first.at[p])) ? place : (placeOf(id) ?? place);
     // Something at the edge of this region is still opened here, so the camera doesn't wander off.
     app.go("atlas", { args: [(place && place.packs.includes("body") && (structureById.get(id)?.at.body || landmarkById.has(id) || jointById.has(id) || (here && asked && structureById.has(id) && shownBy(structureById.get(id)!, asks))) ? place : to)?.id ?? "shoulder", id], replace: !!picked });
+  };
+  /** A part with a page of its own is opened. Any other is picked out from the rest, and pressed again to put it back. */
+  const pressPart = (n: number) => (makeup[n]!.opens ? open(makeup[n]!.opens!) : makeup[n]!.inside ? enter(n) : setOnly(n === only ? null : n));
+  const enter = (n: number | null) => {
+    setOnly(null);
+    setInto(n);
   };
   const goPlace = (id: string) => app.go("atlas", { args: [id] });
   useEffect(() => {
@@ -447,13 +511,17 @@ export function Atlas({ app }: { app: App }) {
       }
       const far = (d: { x: number; y: number }) => Math.hypot(d.x - x, d.y - y);
       const dot = joints.length ? dots.current.reduce<(typeof dots.current)[number] | null>((a, d) => (far(d) < (a ? far(a) : 24) ? d : a), null) : null;
+      const own = naming && (!s || parts.some((p) => p.id === s.id)) ? viewer.pickPart(x, y) : null;
       if (dot) open(dot.id);
+      else if (own !== null) pressPart(own);
+      else if (only !== null && (!s || s.id === picked)) setOnly(null);
+      else if (into !== null && !s) setInto(null);
       else if (s && s.id !== picked) open(s.id);
       else if (!s && picked) app.go("atlas", { args: [place.id], replace: true });
     };
-  }, [viewer, state, placeId, picked, layer, kinds, deep, seen]);
+  }, [viewer, state, placeId, picked, layer, kinds, deep, seen, mode, only, into]);
 
-  const up = () => (picked ? app.go("atlas", { args: [place!.id], replace: true }) : place ? app.go("atlas") : app.go("today"));
+  const up = () => (only !== null ? setOnly(null) : into !== null ? setInto(null) : picked ? app.go("atlas", { args: [place!.id], replace: true }) : place ? app.go("atlas") : app.go("today"));
   const spin = (az: number, el = 0) => () => viewer?.turn(az, el);
   const zoom = (by: number) => () => viewer?.zoom(by);
   useKeys({ Escape: up, ArrowLeft: spin(20), ArrowRight: spin(-20), ArrowUp: spin(0, 12), ArrowDown: spin(0, -12), "+": zoom(0.8), "=": zoom(0.8), "-": zoom(1.25), t: () => setTurned((x) => !x) });
@@ -491,6 +559,7 @@ export function Atlas({ app }: { app: App }) {
     const swapped = m === mode && from !== row.current;
     row.current = from;
     if (swapped) return;
+    if (m !== "alone") enter(null);
     setMove(m === "move" ? (actions[0] ?? null) : null);
     setMode(mode === m ? "place" : m);
     if (mode === m) setMove(null);
@@ -504,7 +573,7 @@ export function Atlas({ app }: { app: App }) {
           <div class="tags moving" ref={tagsRef}>
             <svg aria-hidden="true">
               {!moving && tags.map((t) => (
-                <g key={t.id} class={pinClass(t.id)}>
+                <g key={t.id} class={t.colour ? "part" : pinClass(t.id)} style={t.colour ? { color: `var(${t.colour})` } : undefined}>
                   <polyline points={`${t.tx},${t.ty} ${t.x},${t.y}`} />
                   <circle cx={t.x} cy={t.y} r="3.4" />
                 </g>
@@ -517,13 +586,15 @@ export function Atlas({ app }: { app: App }) {
                   </span>
                 ))
               : tags.map((t, i) => {
+                  const part = t.id.startsWith("part-") ? Number(t.id.slice(5)) : null;
                   const style = { top: `${t.ty}px`, [t.side]: `${t.side === "left" ? t.tx : box.w - t.tx}px` };
                   return t.id.startsWith("pin-") || t.id === picked || nerveIds.includes(t.id) ? (
                     <span key={t.id} data-tag={i} class={`tag ${t.side} still ${pinClass(t.id)}`} style={style}>
                       {split(t.name)}
                     </span>
                   ) : (
-                    <button key={t.id} data-tag={i} type="button" class={`tag ${t.side}`} style={style} onClick={() => (t.id.startsWith("place-") ? goPlace(t.id.slice(6)) : open(t.id))}>
+                    <button key={t.id} data-tag={i} type="button" class={`tag ${t.side}`} style={style} aria-pressed={part !== null && !makeup[part]?.opens ? part === only : undefined} onClick={() => (part !== null ? pressPart(part) : t.id.startsWith("place-") ? goPlace(t.id.slice(6)) : open(t.id))}>
+                      {t.colour && <i style={{ background: `var(${t.colour})` }} />}
                       {split(t.name)}
                     </button>
                   );
@@ -662,6 +733,29 @@ export function Atlas({ app }: { app: App }) {
               </h1>
               {card?.full && <p class="full">{card.full}</p>}
               <p class="what">{card ? card.definition : joint ? `${joint.what}.` : ofSkull ? `${ofSkull.what}.` : (KIND_OF[picked] ?? (structure && isNerve(structure) ? "Nerve" : KIND[structure?.kind ?? "bone"]))}</p>
+              {makeup.length > 0 && (
+                <div class="off">
+                  <h2>{into === null ? headed(picked) : `Parts of ${whole[into]!.name}`}</h2>
+                  <ul class="makeup">
+                    {makeup.map((p, n) => drawnIn(picked, p, need) && (
+                      <li key={p.name}>
+                        <button type="button" class="chip" aria-pressed={p.opens ? undefined : n === only} onClick={() => (mode !== "place" && mode !== "alone" ? choose("place") : undefined, pressPart(n))}>
+                          <i style={{ background: colourOf(makeup, n) ? `var(${colourOf(makeup, n)})` : undefined }} />
+                          {p.name}
+                        </button>
+                      </li>
+                    ))}
+                    {into !== null && (
+                      <li>
+                        <button type="button" class="chip back" onClick={() => enter(null)}>
+                          <Back />
+                          All of them
+                        </button>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
               {parent && (
                 <p class="from">
                   {comes(structure!)}{" "}

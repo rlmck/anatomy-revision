@@ -7,7 +7,10 @@ import { look, NONE } from "../src/atlas/looks";
 import hand from "../src/atlas/hand.json";
 import { MOTIONS, poseAt, PRESS } from "../src/atlas/motions";
 import { between, lean, MOVES, type Pose, RIG, rigOfFinger, RIGS, rigs } from "../src/atlas/moves";
-import { landmarks, SKULL, structureById, structures } from "../src/atlas/structures";
+import { colourOf, drawnIn, type Part, partNamed, PARTS, paintFor, partsIn } from "../src/atlas/parts";
+import pieces from "../src/atlas/pieces.json";
+import { landmarkById, landmarks, type Pack, SKULL, structureById, structures } from "../src/atlas/structures";
+import { MOST_PARTS, MOST_SHAPES } from "../src/atlas/viewer";
 import { cardById, cards, topicById } from "../src/content";
 import { find } from "../src/find";
 import { pictures } from "../src/Plate";
@@ -247,4 +250,84 @@ it("fades back whatever isn't picked out", () => {
   expect(see("bones")("msk:deltoid").solid).toBe(0);
   expect(see("joints")("s:acromioclavicular-ligament").solid).toBe(0);
   expect(see("bones", "muscles")("msk:humerus")).toEqual(see("bones", "muscles")("msk:deltoid"));
+});
+
+/** Every list of parts, and the lists inside them. */
+const lists = Object.entries(PARTS).flatMap(([id, parts]) => [[id, parts] as const, ...parts.flatMap((p) => (p.inside ? [[`${id} ${p.name}`, p.inside.parts] as const] : []))]);
+
+it("names the parts of a structure from pieces the model really has, and only opens pages that exist", () => {
+  const packs = Object.keys(pieces) as Pack[];
+  for (const [id, parts] of lists) {
+    expect(new Set(parts.map((p) => p.name)).size, id).toBe(parts.length);
+    expect(parts.length, id).toBeLessThanOrEqual(MOST_PARTS);
+    expect(parts.flatMap((p) => p.shapes ?? []).length, id).toBeLessThanOrEqual(MOST_SHAPES);
+    for (const p of parts) {
+      expect(!!(p.pieces || p.of || p.shapes?.length || p.mark), `${id}: ${p.name}`).toBe(true);
+      expect(drawnIn(id.split(" ")[0]!, p, packs), `${id}: ${p.name}`).toBe(true);
+      if (p.of) expect(structureById.has(p.of), p.of).toBe(true);
+      if (p.opens) expect(structureById.has(p.opens) || landmarkById.has(p.opens), p.opens).toBe(true);
+    }
+  }
+});
+
+it("counts the pieces of each structure as the files do", () => {
+  const packed = (pack: string) => {
+    const file = readdirSync("public/atlas").find((f) => f.startsWith(`${pack}-`))!;
+    const buf = readFileSync(`public/atlas/${file}`);
+    return (JSON.parse(buf.subarray(4, 4 + buf.readUInt32LE(0)).toString()) as { pieces: [number, number, number][] }).pieces.filter(([, role]) => !role).map(([s]) => structures[s]!.id);
+  };
+  for (const [pack, all] of Object.entries(pieces)) {
+    const ids = packed(pack);
+    for (const [id, names] of Object.entries(all as Record<string, string[]>)) expect(ids.filter((x) => x === id).length, `${pack} ${id}`).toBe(names.length);
+  }
+});
+
+it("keeps the parts of a bone where they belong", () => {
+  const middle = (id: string, name: string, into: number | null = null) => {
+    const at = partsIn(id, into).find((p) => p.name === name)!.shapes!.flatMap((s) => [s.a, s.b ?? s.a]);
+    return [0, 1, 2].map((k) => at.reduce((n, p) => n + p[k]!, 0) / at.length) as [number, number, number];
+  };
+  // The right side of the body has a smaller x, so medial is the bigger one.
+  expect(middle("msk:humerus", "Medial epicondyle")[0]).toBeGreaterThan(middle("msk:humerus", "Lateral epicondyle")[0]);
+  expect(middle("msk:humerus", "Trochlea")[0]).toBeGreaterThan(middle("msk:humerus", "Capitulum")[0]);
+  expect(middle("msk:femur", "Medial condyle")[0]).toBeGreaterThan(middle("msk:femur", "Lateral condyle")[0]);
+  expect(middle("msk:tibia", "Medial condyle")[0]).toBeGreaterThan(middle("msk:tibia", "Lateral condyle")[0]);
+  expect(middle("msk:scapula", "Supraspinous fossa")[1]).toBeGreaterThan(middle("msk:scapula", "Infraspinous fossa")[1]);
+  for (const id of ["msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae"])
+    partsIn(id).forEach((v, n) => {
+      if (!v.inside) return;
+      const [body, spine, over, under] = ["Body", "Spinous process", "Superior articular processes", "Inferior articular processes"].map((x) => middle(id, x, n) as number[]) as [number[], number[], number[], number[]];
+      expect(body[2], v.name).toBeGreaterThan(spine[2]!);
+      expect(over[1], v.name).toBeGreaterThan(under[1]!);
+    });
+  // Vertebrae go down the back in order.
+  const down = [...partsIn("msk:cervical-vertebrae").slice(2), ...partsIn("msk:thoracic-vertebrae"), ...partsIn("msk:lumbar-vertebrae")].map((v) => v.inside!.view.at[1]);
+  expect(down).toEqual([...down].sort((a, b) => b - a));
+});
+
+it("puts right the muscles the model has under each other's names", () => {
+  const names = pieces.body as Record<string, string[]>;
+  // Its "opponens" is the thin deep head, and its "deep head" is opponens, all along the bone.
+  expect(names["s:flexor-pollicis-brevis"]).toContain("Opponens pollicis muscle");
+  expect(names["s:semispinalis"]).toContain("Spinalis capitis muscle");
+  // The upper part of trapezius is called the ascending part in the model.
+  const paint = paintFor("msk:trapezius")!;
+  const called = (n: number) => names["msk:trapezius"]!.findIndex((x) => partsIn("msk:trapezius")[n]!.pieces!.test(x));
+  expect(names["msk:trapezius"]![called(0)]).toMatch(/^Ascending/);
+  expect(paint.of("msk:trapezius", called(0), "body")).toBe(0);
+});
+
+it("gives neighbouring parts different colours, and picks one out from the rest", () => {
+  const sternum = partsIn("msk:sternum");
+  expect(sternum.map((p: Part) => p.name)).toEqual(["Manubrium", "Body", "Xiphoid process"]);
+  for (const [id, parts] of lists) {
+    const all = parts.map((_, n) => colourOf(parts, n));
+    all.forEach((c, n) => n && c && expect(c, `${id}: ${parts[n]!.name}`).not.toBe(all[n - 1]));
+  }
+  expect(paintFor("msk:sternum", 1)!.colours.filter(Boolean)).toHaveLength(1);
+  expect(partNamed("msk:humerus", "msk:greater-tubercle")).toBe(1);
+  // A lumbar nerve's branches are its own colour.
+  const paint = paintFor("neuro:lumbar-plexus")!;
+  const branch = structures.find((s) => s.whole && s.from === "neuro:femoral-nerve")!;
+  expect(paint.of(branch.id, 0, "nerves")).toBe(0);
 });

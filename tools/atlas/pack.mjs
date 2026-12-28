@@ -49,7 +49,7 @@ const ENDS = [
   ["msk:rectus-abdominis", /\.or$/, 2],
   ["msk:rectus-abdominis", /\.er$/, 0],
   ["s:extensor-carpi-ulnaris", /\.er$/, 0],
-  ["s:flexor-pollicis-brevis", /\.o1r$/, 0],
+  ["s:opponens-pollicis", /\.o1r$/, 0],
 ];
 /** Muscles that share a card. The others have no card to check their ends against, so they're shown without them. */
 const CARDED = /^(msk:|cardio:)|^s:(flexor-carpi|extensor-carpi|palmaris-longus|abductor-pollicis-brevis|flexor-pollicis-brevis|opponens-pollicis|iliacus|psoas-major|adductor-(longus|brevis|magnus)|pectineus|gracilis|vastus)/;
@@ -95,7 +95,9 @@ for (const pack of PACKS) {
   const read = meta.map((m) => ({ ...m, co: take(Float32Array, m.v * 3), no: take(Float32Array, m.v * 3), ao: take(Float32Array, m.v), te: take(Float32Array, m.v), ix: take(Uint32Array, m.t * 3) }));
   // A muscle that has been given a card since the meshes were built has a new id, and its ends go with it.
   const renamed = new Map(read.filter((p) => !p.role).map((p) => [p.id, owner.get(`${pack}|${p.name}`)]));
-  const pieces = [...read.filter((p) => wanted.has(p.name)).map((p) => ({ ...p, id: (!p.role && owner.get(`${pack}|${p.name}`)) || (index.has(p.id) ? p.id : renamed.get(p.id)) || p.id })), ...(pack === "body" ? heads(read) : [])].map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
+  // An end belongs to whatever muscle its mesh is part of, which isn't always the one the model names it after.
+  const mesh = (p) => owner.get(`${pack}|${p.role ? p.name.replace(/\.[eo]\d*r$/, ".r") : p.name}`);
+  const pieces = [...read.filter((p) => wanted.has(p.name)).map((p) => ({ ...p, id: mesh(p) || (index.has(p.id) ? p.id : renamed.get(p.id)) || p.id })), ...(pack === "body" ? heads(read) : [])].map((p) => ({ ...p, role: endOf(p) })).filter((p) => p.role >= 0);
   // A couple of the model's meshes have one point left far from the rest. Its triangles would be long spikes.
   for (const p of pieces)
     for (let k = 0; k < 3; k++) {

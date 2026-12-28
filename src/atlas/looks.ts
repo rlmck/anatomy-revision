@@ -14,7 +14,7 @@ const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk
 const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "msk:intervertebral-disc", "s:coccyx", "s:ligamenta-flava", "s:supraspinous-ligament", "s:interspinous-ligaments"];
 const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "s:insula", "s:limbic-lobe"];
 const DEEP = ["neuro:basal-ganglia", "neuro:thalamus", "s:hippocampus", "s:amygdala", "neuro:corpus-callosum", "neuro:brain-ventricles", "neuro:optic-nerve", "neuro:olfactory-nerve", "neuro:oculomotor-nerve", "neuro:trochlear-nerve", "neuro:trigeminal-nerve", "neuro:abducens-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"];
-export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
+export const ANGLES: Record<string, { az: number; el?: number; clear?: string[] }> = {
   ...(angles as unknown as Record<string, { az: number; clear?: string[] }>),
   // Better chosen by eye: deep parts that are always partly covered.
   "msk:rectus-abdominis": { az: 0, clear: ["msk:external-oblique", "msk:internal-oblique", "msk:transversus-abdominis"] },
@@ -34,6 +34,14 @@ export const ANGLES: Record<string, { az: number; clear?: string[] }> = {
   "msk:parietal-bones": { az: -90 },
   // Deep inside the skull, so the rest of it turns to glass.
   ...Object.fromEntries(([["msk:sphenoid-bone", -30], ["msk:ethmoid-bone", -45], ["msk:palatine-bones", -45], ["msk:vomer", -60], ["msk:inferior-nasal-conchae", -45]] as const).map(([id, az]) => [id, { az, clear: [...SKULL, "s:nasal-cartilages"] }])),
+  "cardio:pharynx": { az: -125, clear: [...SKULL, ...SPINE, "msk:mandible"] },
+  "neuro:medulla-oblongata": { az: -35, clear: [...CORTEX, ...DEEP, "neuro:cerebellum", "s:pituitary"] },
+  "s:pituitary": { az: -60, clear: [...CORTEX, ...DEEP] },
+  // From above, with what sits on them turned to glass.
+  "msk:medial-meniscus": { az: 25, el: 50, clear: ["msk:femur", "msk:patella"] },
+  "msk:lateral-meniscus": { az: -25, el: 50, clear: ["msk:femur", "msk:patella"] },
+  "msk:atlas": { az: 150, el: 40, clear: [...SKULL, "s:nasal-cartilages"] },
+  "msk:axis": { az: 150, el: 30, clear: [...SKULL, "s:nasal-cartilages", "msk:atlas"] },
   // These run on the inside of the jaw.
   ...Object.fromEntries(["s:mandibular-nerve", "s:buccal-nerve", "s:lingual-nerve", "s:inferior-alveolar-nerve", "s:mental-nerve", "s:nerve-to-mylohyoid"].map((id) => [id, { az: -60, clear: SKULL }])),
   "neuro:spinal-cord": { az: 180, clear: SPINE },
@@ -65,6 +73,8 @@ export interface Show {
   clear?: readonly string[];
   /** Muscles with no strands to draw, which stay whole while the bones move. */
   whole?: readonly string[];
+  /** One named part is picked out, so everything round it turns to glass. */
+  focus?: boolean;
 }
 
 export const NONE: Sorts = new Set();
@@ -128,6 +138,7 @@ export function look(show: Show): (s: Structure, role: Role, pack: Pack) => Look
     }
     if (pack !== "body" || (sole && s.at.body![1] > 0.3)) return HIDDEN;
     if (clear.has(s.id)) return { solid: 0, ghost: s.kind === "bone" ? 0.55 : 0.3 };
+    if (show.focus && !muscles) return s.kind === "ligament" || isMuscle(s) ? HIDDEN : { solid: 0, ghost: 0.22 };
     if (isMuscle(s)) return muscles && mode === "place" && s.layer >= top ? { solid: 1, faint: 0.84 } : HIDDEN;
     if (s.kind === "ligament") return muscles ? (CAPSULE.test(s.id) ? HIDDEN : { solid: 1, faint: 0.4 }) : HIDDEN;
     if (s.kind === "airway") return { solid: 1, faint: 0.6 };

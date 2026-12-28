@@ -176,6 +176,15 @@ The atlas says what each nerve or vessel comes from or drains into. It says noth
 - **Dorsal metacarpal, dorsal metatarsal and posterior intercostal arteries:** the first one or two come from somewhere different from the rest.
 - **Circumflex scapular and thoracodorsal veins:** probably into the subscapular vein, as the arteries match, but no source said so directly.
 
+## Parts of structures in the atlas
+
+Opening a structure in the atlas names its parts. These are left out, or have no name, because the model or the sources leave doubt:
+
+- **The sling behind the anus in the pelvic floor.** The model calls it puboanalis, students know it as puborectalis, and sources differ on whether they're one muscle. It has no name.
+- **The top root of the brachial plexus.** The model draws six, and the highest is probably C4, which only sometimes contributes. They're one piece, so all are coloured.
+- **The front of the model's oropharynx** runs into the mouth, so it has no colour.
+- **What the model doesn't have:** the lateral and medial cords of the brachial plexus, the inferior gluteal nerve, iliocostalis cervicis and the anterior tibiotalar part of the deltoid ligament.
+
 ## Joints in the atlas
 
 The atlas gives each joint's type. It says nothing for these three, because the sources disagree:

@@ -52,13 +52,13 @@ export function viewOf(id: string, parts: readonly Structure[], place: Place | n
   const az = ANGLES[parts[0]!.id]?.az ?? place?.az ?? 0;
   const organ = place && !place.packs.includes("body") && place.r < 0.5;
   // An organ stays put and the part lights up in it. A muscle fills the picture.
-  return { at: [0, 1, 2].map((k) => (lo[k]! + hi[k]!) / 2) as View["at"], r: Math.min(0.92, Math.max(organ ? place.r * 0.85 : 0.055, r * 1.18)), az, el: organ ? (place.el ?? 0) : 0 };
+  return { at: [0, 1, 2].map((k) => (lo[k]! + hi[k]!) / 2) as View["at"], r: Math.min(0.92, Math.max(organ ? place.r * 0.85 : 0.055, r * 1.18)), az, el: ANGLES[parts[0]!.id]?.el ?? (organ ? (place.el ?? 0) : 0) };
 }
 
 /** Bumps that another bone would hide from straight in front, looked at from where the books show them. */
 const MARK_AZ: Record<string, number> = { "msk:medial-epicondyle": 0, "msk:lateral-epicondyle": 0, "msk:pubis": 0, "msk:ischium": 180, "msk:ischial-tuberosity": 180, "msk:ilium": -30, "msk:medial-malleolus": 0, "msk:glenoid-fossa": -75, "msk:acetabulum": -65, "msk:coracoid-process": -10, "msk:asis": -15, "msk:greater-tubercle": -35, "msk:acromion": -150 };
 /** Bones that sit in front of a socket. */
-export const MARK_CLEAR: Record<string, readonly string[]> = { "msk:glenoid-fossa": ["msk:humerus"], "msk:acetabulum": ["msk:femur"], "s:subscapular-fossa": ["msk:true-ribs", "msk:false-ribs", "s:costal-cartilages"] };
+export const MARK_CLEAR: Record<string, readonly string[]> = { "msk:glenoid-fossa": ["msk:humerus"], "msk:acetabulum": ["msk:femur"], "s:head-of-femur": ["msk:hip-bone"], "s:subscapular-fossa": ["msk:true-ribs", "msk:false-ribs", "s:costal-cartilages"] };
 /** Cards about where bones meet are shown close up, not at the size of the bones. */
 export const CLOSE: Record<string, View> = {
   "msk:glenohumeral-joint": { at: [-0.155, 1.375, -0.025], r: 0.075, az: 0, el: 0 },

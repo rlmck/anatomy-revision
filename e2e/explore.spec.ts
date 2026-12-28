@@ -291,8 +291,44 @@ test("the skull comes apart into its bones, with the cartilage of the nose taken
   await expect(page.locator(".panel .what")).toHaveText(cards.find((c) => c.id === "msk:frontal-bone")!.definition);
   await page.locator(".panel .off").getByRole("button", { name: "Sphenoid bone" }).click();
   await expect(h1(page)).toHaveText("Sphenoid bone");
-  await expect(page.locator(".tag.still", { hasText: "Sphenoid bone" })).toBeVisible();
+  await expect(tag("Greater wings")).toBeVisible();
   await page.screenshot({ path: `test-results/screens/atlas-sphenoid-${test.info().project.name}.png` });
+});
+
+test("a bone names its own parts, and picks one out when it's pressed", async ({ page }) => {
+  await page.goto("./#/atlas/chest/msk:sternum");
+  await ready(page);
+  const tag = (name: string) => page.locator(".tag", { hasText: name });
+  for (const part of ["Manubrium", "Body", "Xiphoid process"]) await expect(tag(part)).toBeVisible();
+  await page.screenshot({ path: `test-results/screens/atlas-sternum-${test.info().project.name}.png` });
+  const chip = page.locator(".makeup").getByRole("button", { name: "Manubrium" });
+  await tag("Manubrium").click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(tag("Xiphoid process")).toHaveCount(0);
+  await expect(tag("Manubrium")).toBeVisible();
+  // Back lets go of it first, and stays on the bone.
+  await page.getByRole("button", { name: /^Back to/ }).click();
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+  await expect(tag("Xiphoid process")).toBeVisible();
+  await expect(h1(page)).toHaveText("Sternum");
+});
+
+test("one vertebra opens into its own parts, and a part with a page of its own goes there", async ({ page }) => {
+  await page.goto("./#/atlas/back/msk:lumbar-vertebrae");
+  await ready(page);
+  const list = page.locator(".makeup");
+  const tag = (name: string) => page.locator(".tag", { hasText: name });
+  await expect(tag("L3")).toBeVisible();
+  await list.getByRole("button", { name: "L3" }).click();
+  await expect(page.getByRole("heading", { name: "Parts of L3" })).toBeVisible();
+  await expect(tag("Spinous process")).toBeVisible();
+  await expect(tag("L4")).toHaveCount(0);
+  await page.screenshot({ path: `test-results/screens/atlas-vertebra-${test.info().project.name}.png` });
+  await list.getByRole("button", { name: "All of them" }).click();
+  await expect(tag("L4")).toBeVisible();
+  await page.goto("./#/atlas/shoulder/msk:scapula");
+  await list.getByRole("button", { name: "Acromion" }).click();
+  await expect(h1(page)).toHaveText("Acromion");
 });
 
 for (const [place, name, everyday] of [["knee", "Tibiofemoral joint", "knee joint"], ["hip", "Acetabulofemoral joint", "hip joint"]] as const)

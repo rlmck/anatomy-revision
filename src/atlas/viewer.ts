@@ -65,6 +65,33 @@ const ORDER: Pack[] = ["body", "nerves", "vessels", "heart", "lungs", "brain", "
 /** How the flexor tendons are drawn: rings along each, sides round it, and half its thickness in metres. */
 const ROPE = { rings: 110, sides: 8, thick: 0.0017 };
 const COLOURS = KINDS.length + BRAIN.length;
+/** Most named parts that can be coloured at once, and most shapes to mark them out with. */
+export const MOST_PARTS = 24;
+export const MOST_SHAPES = 32;
+/** In the table of pieces, in place of a part's number: painted by shapes, or not painted. */
+const [BY_SHAPE, UNPAINTED] = [254, 255];
+
+/** A stretch of bone that belongs to a named part: everything within r metres of the line from a to b that no other shape is nearer to, for its size. */
+export interface Shape {
+  part: number;
+  a: readonly [x: number, y: number, z: number];
+  b?: readonly [x: number, y: number, z: number];
+  r: number;
+  /** A small feature that lies on top of the wider areas round it. */
+  over?: boolean;
+  /** Only the side of a thin bone that faces this way. */
+  facing?: readonly [x: number, y: number, z: number];
+}
+/** Named parts to colour in. */
+export interface Paint {
+  /** For each part, the CSS colour it takes. With none it keeps the colour of what it's part of, but can still be found and tapped. */
+  colours: readonly (string | null)[];
+  /** The part that a piece of the model is. "shapes" if the shapes say which, and null for none. */
+  of: (id: string, nth: number, pack: Pack) => number | "shapes" | null;
+  shapes: readonly Shape[];
+  /** Pieces to turn to glass, so that what's left can be seen from all round. */
+  glass?: (id: string, nth: number, pack: Pack) => boolean;
+}
 
 const COMMON = /* glsl */ `
   uniform sampler2D uState;
@@ -117,16 +144,22 @@ const VERTEX = /* glsl */ `
   out vec2 vAt;
   flat out vec4 vState;
   flat out ivec3 vTable;
+  flat out int vPart;
+  out vec3 vRest;
+  out vec3 vRestN;
   out float vJoint;
   void main() {
     int piece = int(aPos.w + 0.5);
     vState = texelFetch(uState, ivec2(piece, 0), 0);
     vec4 row = texelFetch(uTable, ivec2(piece, 0), 0) * 255.0;
     vTable = ivec3(row.xyz + 0.5);
+    vPart = int(row.w + 0.5);
     float seen = uGhosts > 0.5 ? vState.g : vState.r;
     if (seen < 0.004 || (uHalf > 0.5 && (uHalf > 1.5 ? uSide < 0.0 : uSide > 0.0) && float(piece) < uPairs)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     vec3 p = uLo + aPos.xyz / 65535.0 * uSize;
     vec3 n = unfold(aAtt.xy);
+    vRest = p;
+    vRestN = n;
     // How far this is from the nearest joint, where 1 is the edge of its colour. Only bone and cartilage take it.
     vJoint = 9.0;
     if (vTable.x == 0 || vTable.x == 3)
@@ -157,8 +190,53 @@ const VERTEX = /* glsl */ `
     if (vTable.y > 0) gl_Position.z -= 0.0006 * gl_Position.w;
   }
 `;
+/** Which named part a point is in, and how surely, so that the line between two is smooth. */
+const PARTS = /* glsl */ `
+  uniform vec4 uShapes[${MOST_SHAPES * 3}];
+  uniform int uShapeCount;
+  flat in int vPart;
+  in vec3 vRest;
+  in vec3 vRestN;
+  /** The nearest part and the next nearest, or -1. */
+  ivec2 partsHere(out vec2 far) {
+    far = vec2(1.0);
+    if (vPart == ${UNPAINTED}) return ivec2(-1);
+    if (vPart != ${BY_SHAPE}) { far.x = 0.0; return ivec2(vPart, -1); }
+    // Both sides of a bone in the midline are the same.
+    float side = vRest.x > 0.0 ? -1.0 : 1.0;
+    vec3 p = vRest * vec3(side, 1.0, 1.0);
+    vec3 n = normalize(vRestN) * vec3(side, 1.0, 1.0);
+    ivec2 who = ivec2(-1);
+    // Small features first. The wider areas are looked at only for what's beside one, or if there's none here.
+    for (int over = 1; over >= 0; over--) {
+     if (over == 0 && who.x >= 0 && who.y >= 0) break;
+     bool under = who.x >= 0;
+     float near = 1.0;
+     for (int i = 0; i < uShapeCount; i++) {
+      vec4 a = uShapes[i * 3];
+      vec4 b = uShapes[i * 3 + 1];
+      vec4 f = uShapes[i * 3 + 2];
+      vec3 ab = b.xyz - a.xyz;
+      float d = distance(p, a.xyz + ab * clamp(dot(p - a.xyz, ab) / max(dot(ab, ab), 1e-10), 0.0, 1.0)) / a.w + f.w * max(0.0, 0.1 - dot(n, f.xyz)) * 3.0;
+      int part = int(b.w + 0.5);
+      if ((part >= 64 ? 1 : 0) != over) continue;
+      part %= 64;
+      if (under) {
+        if (d < near) { near = d; who.y = part; }
+      } else if (d < far.x) {
+        if (part != who.x) { far.y = far.x; who.y = who.x; }
+        far.x = d;
+        who.x = part;
+      } else if (d < far.y && part != who.x) { far.y = d; who.y = part; }
+     }
+    }
+    return who;
+  }
+`;
 const FRAGMENT = /* glsl */ `
   precision highp float;
+  ${PARTS}
+  uniform vec4 uPaint[${MOST_PARTS}];
   uniform vec3 uKind[${COLOURS}];
   uniform vec3 uShade[${COLOURS}];
   uniform vec3 uPaper;
@@ -189,6 +267,22 @@ const FRAGMENT = /* glsl */ `
       float t = smoothstep(0.32, 0.68, vAt.y);
       base = mix(uKind[1], uKind[2], t);
       dark = mix(uShade[1], uShade[2], t);
+    }
+    if (vPart != ${UNPAINTED}) {
+      vec2 far;
+      ivec2 who = partsHere(far);
+      if (who.x >= 0) {
+        vec4 paint = uPaint[who.x];
+        // Where one part meets the next, or bare bone, the two are blended over the width of a pixel.
+        float gap = far.y - far.x;
+        float edge = clamp(0.5 + gap / max(fwidth(gap), 1e-5), 0.0, 1.0);
+        vec4 next = who.y >= 0 ? uPaint[who.y] : vec4(paint.rgb, 0.0);
+        paint = vec4(mix(next.a > 0.0 ? next.rgb : paint.rgb, paint.rgb, edge), mix(next.a, paint.a, edge));
+        // A muscle's tendons stay pale.
+        float w = paint.a * (k == 1 ? 1.0 - 0.72 * smoothstep(0.32, 0.68, vAt.y) : 1.0);
+        base = mix(base, paint.rgb, w);
+        dark = mix(dark, paint.rgb * 0.4, w);
+      }
     }
     if (uGhosts > 0.5) {
       float rim = pow(1.0 - facing, 2.2);
@@ -229,6 +323,7 @@ const FRAGMENT = /* glsl */ `
 const PICK_VERTEX = VERTEX.replace("void main() {", "flat out float vPiece;\n  void main() {\n    vPiece = aPos.w;");
 const PICK = /* glsl */ `
   precision highp float;
+  ${PARTS}
   flat in vec4 vState;
   flat in float vPiece;
   uniform float uPack;
@@ -237,7 +332,9 @@ const PICK = /* glsl */ `
   void main() {
     if (vState.r < 0.5) discard;
     float p = floor(vPiece + 0.5) + 1.0;
-    color = vec4(mod(p, 256.0) / 255.0, (floor(p / 256.0) + uPack * 8.0) / 255.0, uSide < 0.0 ? 1.0 : 0.0, 1.0);
+    vec2 far;
+    float part = float(partsHere(far).x + 1);
+    color = vec4(mod(p, 256.0) / 255.0, (floor(p / 256.0) + uPack * 8.0) / 255.0, (part * 2.0 + (uSide < 0.0 ? 1.0 : 0.0)) / 255.0, 1.0);
   }
 `;
 
@@ -245,6 +342,8 @@ const PICK = /* glsl */ `
 interface Loaded {
   pack: Pack;
   pieces: [struct: number, role: Role, rig: number][];
+  /** Which of its structure's pieces each one is, counting from 0. */
+  nth: number[];
   pos: Uint16Array;
   lo: Vector3;
   size: number;
@@ -327,6 +426,9 @@ export class Viewer {
       uBoth: { value: 0 },
       uFat: { value: 0 },
       uGlass: { value: 0 },
+      uPaint: { value: Array.from({ length: MOST_PARTS }, () => new Vector4()) },
+      uShapes: { value: Array.from({ length: MOST_SHAPES * 3 }, () => new Vector4()) },
+      uShapeCount: { value: 0 },
     };
     this.theme();
     this.touch();
@@ -345,6 +447,7 @@ export class Viewer {
     this.shared.uInsertion!.value = rgb(css.getPropertyValue("--insertion").trim() || "#2563b0");
     this.shared.uJoint!.value = rgb(css.getPropertyValue("--joint").trim() || "#1c8c7c");
     this.shared.uKind!.value = [...KINDS.map((k) => LIGHT[k][0]), ...BRAIN.map((b) => b[1])].map((c) => rgb(c).multiplyScalar(dark ? 0.94 : 1));
+    this.dye();
     this.shared.uShade!.value = [...KINDS.map((k) => LIGHT[k][1]), ...BRAIN.map((b) => b[2])].map((c) => rgb(c).multiplyScalar(dark ? 0.8 : 1));
     this.wake();
   }
@@ -396,7 +499,14 @@ export class Viewer {
     const starts = new Uint32Array(n + 1).fill(idx.length);
     for (let i = idx.length - 3; i >= 0; i -= 3) starts[pos[idx[i]! * 4 + 3]!] = i;
     for (let i = n - 1; i >= 0; i--) if (starts[i]! > starts[i + 1]!) starts[i] = starts[i + 1]!;
-    this.loaded.set(pack, { pack, pieces: head.pieces, pos, lo, size: head.size, idx, starts, pairs: head.pairs });
+    const count = new Map<number, number>();
+    const nth = head.pieces.map(([s, role]) => {
+      if (role) return 0;
+      const n = count.get(s) ?? 0;
+      count.set(s, n + 1);
+      return n;
+    });
+    this.loaded.set(pack, { pack, pieces: head.pieces, nth, pos, lo, size: head.size, idx, starts, pairs: head.pairs });
 
     const geometry = new BufferGeometry();
     geometry.setAttribute("aPos", new BufferAttribute(pos, 4));
@@ -418,7 +528,58 @@ export class Viewer {
         this.parts.add(mesh);
       }
     this.applyLook(pack, true);
+    this.number(pack);
     this.wake();
+  }
+
+  /* ---------- the parts of a structure ---------- */
+
+  private painted: Paint | null = null;
+  /** How strongly each part is coloured, on its way to 1 or 0. */
+  private strength: number[] = [];
+  /** Colours the named parts of a structure, each in its own colour, or stops. A change of colours alone fades from one to the next. */
+  paint(paint: Paint | null) {
+    const same = paint && this.painted && paint.of === this.painted.of && paint.shapes === this.painted.shapes;
+    const glass = paint?.glass !== this.painted?.glass;
+    this.painted = paint;
+    if (glass) for (const pack of this.loaded.keys()) this.applyLook(pack, this.reduced);
+    if (!same) {
+      this.strength = (paint?.colours ?? []).map(() => 0);
+      const all = this.shared.uShapes!.value as Vector4[];
+      (paint?.shapes ?? []).forEach(({ part, a, b = a, r, over, facing }, i) => {
+        all[i * 3]!.set(...a, r);
+        all[i * 3 + 1]!.set(...b, part + (over ? 64 : 0));
+        if (facing) all[i * 3 + 2]!.set(...facing, 1);
+        else all[i * 3 + 2]!.set(0, 0, 0, 0);
+      });
+      this.shared.uShapeCount!.value = paint?.shapes.length ?? 0;
+      for (const pack of this.loaded.keys()) this.number(pack);
+    }
+    if (this.reduced) this.strength = (paint?.colours ?? []).map((c) => (c ? 1 : 0));
+    this.dye();
+    this.wake();
+  }
+  /** Writes down which part each piece is. */
+  private number(pack: Pack) {
+    const { pieces, nth } = this.loaded.get(pack)!;
+    const { table } = this.state.get(pack)!;
+    const d = table.image.data as Uint8Array;
+    pieces.forEach(([s, role], i) => {
+      const part = role ? null : (this.painted?.of(drawn[s]!.id, nth[i]!, pack) ?? null);
+      d[i * 4 + 3] = part === null ? UNPAINTED : part === "shapes" ? BY_SHAPE : part;
+    });
+    table.needsUpdate = true;
+  }
+  /** Mixes the colours as strong as they are now. A part that's losing its colour keeps the last one it had. */
+  private dye() {
+    const all = this.shared.uPaint!.value as Vector4[];
+    const css = getComputedStyle(document.documentElement);
+    this.painted?.colours.forEach((name, i) => {
+      if (name) {
+        const c = rgb(css.getPropertyValue(name).trim() || "#888888");
+        all[i]!.set(c.r, c.g, c.b, this.strength[i]!);
+      } else all[i]!.w = this.strength[i]!;
+    });
   }
 
   /** For still pictures: whatever is pushed back is see-through rather than mixed with the page. */
@@ -457,13 +618,15 @@ export class Viewer {
   }
 
   private applyLook(pack: Pack, now: boolean) {
-    const { pieces } = this.loaded.get(pack)!;
+    const { pieces, nth } = this.loaded.get(pack)!;
     const st = this.state.get(pack)!;
+    const glass = this.painted?.glass;
     const memo = new Map<number, Look>();
     pieces.forEach(([s, role], i) => {
       const key = s * 3 + role;
       let l = memo.get(key);
       if (!l) memo.set(key, (l = this.look(drawn[s]!, role, pack)));
+      if (l.solid && glass?.(drawn[s]!.id, nth[i]!, pack)) l = { solid: 0, ghost: 0.2 };
       st.to.set([l.solid, l.ghost ?? 0, l.tint ? 1 : Math.min(0.9, l.glow ?? 0), l.faint ?? 0], i * 4);
     });
     if (now) st.now.set(st.to);
@@ -628,7 +791,7 @@ export class Viewer {
    * unless another shows a good deal more, so the body doesn't spin for nothing. If they'd still be out at the edge, or
    * out of the picture, it looks nearer to them.
    */
-  best(ids: ReadonlySet<string>, from: View): View {
+  best(ids: ReadonlySet<string>, from: View, part?: number): View {
     const kept = this.view;
     const eased = [...this.state.values()].map((st) => {
       const now = st.now;
@@ -647,7 +810,7 @@ export class Viewer {
       let [n, sx, sy] = [0, 0, 0];
       for (let i = 0; i < d.length; i += 4) {
         const s = this.who(d, i);
-        if (!s || !ids.has(s.id) || (d[i + 2]! ? 1 : 0) !== left) continue;
+        if (!s || !ids.has(s.id) || (d[i + 2]! & 1) !== left || (part !== undefined && d[i + 2]! >> 1 !== part + 1)) continue;
         const [x, y] = [((i / 4) % w) / scale, this.height - Math.floor(i / 4 / w) / scale];
         if (x < x0 || x > x1 || y < y0 || y > y1) continue;
         n++;
@@ -784,6 +947,16 @@ export class Viewer {
         if (!left) this.gather(pack);
         busy = true;
       }
+    }
+
+    if (this.painted?.colours.some((c, i) => this.strength[i] !== (c ? 1 : 0))) {
+      const step = 1 - Math.exp(-dt * 8);
+      this.painted.colours.forEach((c, i) => {
+        const [to, now] = [c ? 1 : 0, this.strength[i]!];
+        this.strength[i] = Math.abs(to - now) < 0.02 ? to : now + (to - now) * step;
+      });
+      this.dye();
+      busy = true;
     }
 
     if (this.moving) {
@@ -1320,13 +1493,27 @@ export class Viewer {
     return best;
   }
 
+  /** The named part under a finger, by its number, or the nearest one within a few pixels. */
+  pickPart(x: number, y: number, reach = 12): number | null {
+    const w = reach * 2 + 1;
+    const d = this.read(x - reach, y - reach, w, w, 1);
+    let [best, near]: [number | null, number] = [null, Infinity];
+    for (let j = 0; j < w; j++)
+      for (let i = 0; i < w; i++) {
+        const dist = (i - reach) ** 2 + (j - reach) ** 2;
+        const part = (d[(j * w + i) * 4 + 2]! >> 1) - 1;
+        if (part >= 0 && dist < near && dist <= reach * reach) [best, near] = [part, dist];
+      }
+    return best;
+  }
+
   /** Every structure that can be seen, with a point well inside the largest patch of it. Labels point here, so they can't miss. */
   spots(): Spot[] {
     const scale = Math.min(1, 260 / Math.max(this.width, this.height));
-    return this.middles(this.read(0, 0, this.width, this.height, scale), scale);
+    return this.middles(this.read(0, 0, this.width, this.height, scale), scale).spots;
   }
   /** The same without making the page wait for the graphics chip, and a way to ask what's at a point. */
-  async spotsSoon(detail = 260): Promise<{ spots: Spot[]; near: (x: number, y: number, s: Structure | undefined) => boolean }> {
+  async spotsSoon(detail = 260): Promise<{ spots: Spot[]; /** The same for the named parts, by number. */ parts: (Spot & { part: number })[]; near: (x: number, y: number, s: Structure | undefined) => boolean }> {
     const scale = Math.min(1, detail / Math.max(this.width, this.height));
     const out = this.trace(0, 0, this.width, this.height, scale);
     const [w, h] = [this.target.width, this.target.height];
@@ -1336,7 +1523,7 @@ export class Viewer {
       for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) if (i + a >= 0 && i + a < w && j + b >= 0 && j + b < h && this.who(out, ((j + b) * w + i + a) * 4) === s) return true;
       return false;
     };
-    return { spots: this.middles(out, scale), near };
+    return { ...this.middles(out, scale), near };
   }
   /** A picture of what's showing now, for when the 3D is needed somewhere else on the page. */
   picture() {
@@ -1347,17 +1534,21 @@ export class Viewer {
   get still() {
     return !this.frame;
   }
-  private middles(d: Uint8Array, scale: number): Spot[] {
+  private middles(d: Uint8Array, scale: number) {
+    const parts = this.painted ? this.deepest((i) => (d[i + 2]! >> 1 ? String((d[i + 2]! >> 1) - 1) : null), scale).map((p) => ({ ...p, part: Number(p.id) })) : [];
+    return { spots: this.deepest((i) => this.who(d, i)?.id ?? null, scale), parts };
+  }
+  private deepest(who: (i: number) => string | null, scale: number): Spot[] {
     const [w, h] = [Math.max(1, Math.round(this.width * scale)), Math.max(1, Math.round(this.height * scale))];
     const ids = new Int32Array(w * h).fill(-1);
-    const names: Structure[] = [];
+    const names: string[] = [];
     const seen = new Map<string, number>();
     for (let i = 0; i < w * h; i++) {
-      const s = this.who(d, i * 4);
-      if (!s) continue;
-      let n = seen.get(s.id);
+      const s = who(i * 4);
+      if (s === null) continue;
+      let n = seen.get(s);
       if (n === undefined) {
-        seen.set(s.id, (n = names.length));
+        seen.set(s, (n = names.length));
         names.push(s);
       }
       ids[i] = n;
@@ -1382,7 +1573,7 @@ export class Viewer {
       if (deep[i]! > b.d || (deep[i] === b.d && off < b.off)) [b.d, b.i, b.off] = [deep[i]!, i, off];
     }
     // The picture was read from the bottom up.
-    return best.map((b, n) => ({ id: names[n]!.id, x: ((b.i % w) + 0.5) / scale, y: this.height - (Math.floor(b.i / w) + 0.5) / scale, size: b.n / (w * h) }));
+    return best.map((b, n) => ({ id: names[n]!, x: ((b.i % w) + 0.5) / scale, y: this.height - (Math.floor(b.i / w) + 0.5) / scale, size: b.n / (w * h) }));
   }
 
   /* ---------- hands and keys ---------- */

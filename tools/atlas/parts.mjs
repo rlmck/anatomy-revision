@@ -39,7 +39,7 @@ s:flexor-carpi-ulnaris|Flexor carpi ulnaris|Humeral head of flexor carpi ulnaris
 s:palmaris-longus|Palmaris longus|Palmaris longus muscle
 s:extensor-carpi-ulnaris|Extensor carpi ulnaris|Humeral head of extensor carpi ulnaris;Ulnar head of extensor carpi ulnaris
 msk:flexor-digitorum-superficialis|Flexor digitorum superficialis|Humero-ulnar head of flexor digitorum superficialis;Radial head of flexor digitorum superficialis
-s:flexor-pollicis-brevis|Flexor pollicis brevis|Superficial head of flexor pollicis brevis;Deep head of flexor pollicis brevis
+s:flexor-pollicis-brevis|Flexor pollicis brevis|Superficial head of flexor pollicis brevis;Opponens pollicis muscle
 s:adductor-pollicis|Adductor pollicis|Oblique head of adductor pollicis;Transverse head of adductor pollicis
 s:iliacus|Iliacus|Iliacus muscle
 s:psoas-major|Psoas major|Psoas major
@@ -75,11 +75,11 @@ msk:internal-oblique|Internal oblique|Internal abdominal oblique muscle
 msk:transversus-abdominis|Transversus abdominis|Transversus abdominis muscle
 s:iliocostalis|Iliocostalis|Iliocostalis lumborum muscle;Iliocostalis thoracis muscle
 s:longissimus|Longissimus|Longissimus thoracis muscle;Longissimus colli muscle;Longissimus capitis muscle
-s:spinalis|Spinalis|Spinalis thoracis muscle;Spinalis colli muscle;Spinalis capitis muscle
+s:spinalis|Spinalis|Spinalis thoracis muscle;Spinalis colli muscle
 msk:multifidus|Multifidus|Multifidus colli muscle;Multifidus lumborum muscle;Multifidus thoracis muscle
 msk:quadratus-lumborum|Quadratus lumborum|Quadratus lumborum muscle
 msk:pelvic-floor|Pelvic floor|Coccygeus muscle;Iliococcygeus muscle;Pubococcygeus muscle;Pubo-analis muscle
-s:semispinalis|Semispinalis|Semispinalis colli muscle;Semispinalis thoracis muscle
+s:semispinalis|Semispinalis|Spinalis capitis muscle;Semispinalis colli muscle;Semispinalis thoracis muscle
 s:splenius|Splenius|Splenius capitis muscle;Splenius colli muscle
 s:masseter|Masseter|Deep part of masseter;Superficial part of masseter
 s:orbicularis-oculi|Orbicularis oculi|Orbital part of orbicularis oculi;Palpebral part of orbicularis oculi

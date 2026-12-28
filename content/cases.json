@@ -4,7 +4,7 @@
     "deck": "msk",
     "title": "The rugby tackle",
     "who": "Sam, 22, plays rugby at weekends",
-    "story": "You're the physio at Sam's rugby club. Sam fell onto an outstretched arm in yesterday's match and the left shoulder came out forwards. It was put back in at hospital, and the X-ray shows no broken bones. Sam comes to see you in a sling and mentions that the skin over the outer shoulder feels numb.",
+    "story": "You're the physio at Sam's rugby club. Sam fell onto an outstretched arm in yesterday's match and dislocated the left shoulder anteriorly, so the ball came out in front of the socket. It was put back in at hospital, and the X-ray shows no broken bones. Sam comes to see you in a sling and mentions that the skin over the outer shoulder feels numb.",
     "pic": "topic-shoulder",
     "steps": [
       {
@@ -13,10 +13,10 @@
         "options": [
           { "t": "The ball is held by only one ligament", "why": "It has a capsule, thickened in places into several ligaments, and four rotator cuff muscles around it." },
           { "t": "The socket is shallow, so the ball isn't held deeply", "ok": true, "why": "The glenoid fossa is a shallow socket. That gives the shoulder its reach and costs it stability." },
-          { "t": "It's a hinge, so it can't cope with twisting", "why": "The elbow is a hinge. The shoulder is a ball-and-socket joint and moves in every plane." }
+          { "t": "It's a hinge, so it can't cope with rotation", "why": "The elbow is a hinge. The shoulder is a ball-and-socket joint and moves in every plane." }
         ],
         "short": "Glenohumeral joint",
-        "say": "The glenohumeral joint is the most mobile joint in the body, and the most often dislocated. It usually goes forwards, as Sam's did.",
+        "say": "The glenohumeral joint is the most mobile joint in the body, and the most often dislocated. It usually dislocates anteriorly, as Sam's did.",
         "pic": "msk:glenohumeral-joint",
         "card": "msk:glenohumeral-joint",
         "from": ["msk:glenohumeral-joint", "msk:glenoid-fossa", "msk:joint-capsule", "msk:rotator-cuff", "msk:hinge-joint", "msk:ball-and-socket-joint"]
@@ -51,12 +51,12 @@
         "more": "You leave Sam's arm resting at the side. You ask for a very gentle push into your hand, with no movement, and stop if it hurts.",
         "q": "If the nerve is injured, which push is weak?",
         "options": [
-          { "t": "Outwards, away from the body", "ok": true, "why": "Abducting the arm is deltoid's main job." },
-          { "t": "Inwards, against the body", "why": "Pectoralis major and latissimus dorsi pull the arm in, and other nerves supply them." },
-          { "t": "Up, bending the elbow", "why": "Brachialis and biceps bend the elbow. Their nerve is the musculocutaneous." }
+          { "t": "Abduction, away from the side of the body", "ok": true, "why": "That's deltoid's main job." },
+          { "t": "Adduction, in against the side of the body", "why": "Pectoralis major and latissimus dorsi adduct the arm, and other nerves supply them." },
+          { "t": "Elbow flexion, up towards the shoulder", "why": "Brachialis and biceps flex the elbow. Their nerve is the musculocutaneous." }
         ],
         "short": "Weak abduction",
-        "say": "The push outwards is weak, and deltoid tightens less than on the other side. Feel the muscle as well as judging the strength, because pain or a torn rotator cuff can also make this push weak.",
+        "say": "Abduction is weak, and deltoid tightens less than on the other side. Feel the muscle as well as judging the strength, because pain or a torn rotator cuff can weaken it too.",
         "move": "abduction",
         "card": "found:abduction",
         "from": ["msk:deltoid", "msk:pectoralis-major", "msk:latissimus-dorsi", "msk:brachialis", "neuro:musculocutaneous-nerve", "msk:isometric-contraction"],
@@ -64,14 +64,14 @@
       },
       {
         "h": "Why",
-        "q": "Teres minor turns the arm outwards and shares this nerve. Yet Sam can still press gently outwards with the forearm. Why?",
+        "q": "Teres minor laterally rotates the arm and shares this nerve. Yet with the elbow tucked in and bent, Sam can still press gently into lateral rotation. Why?",
         "options": [
-          { "t": "Subscapularis takes over", "why": "Subscapularis turns the arm inwards." },
+          { "t": "Subscapularis takes over", "why": "Subscapularis medially rotates the arm." },
           { "t": "Infraspinatus does it, through a different nerve", "ok": true, "why": "Infraspinatus is the stronger lateral rotator, and the suprascapular nerve supplies it." },
-          { "t": "Teres major does it, through a different nerve", "why": "Teres major turns the arm inwards." }
+          { "t": "Teres major does it, through a different nerve", "why": "Teres major medially rotates the arm." }
         ],
         "short": "Infraspinatus is spared",
-        "say": "Two muscles that do the same job can have different nerves. Turning the arm out may be a little weaker, but it isn't lost, because the stronger of the two still has its nerve.",
+        "say": "Two muscles that do the same job can have different nerves. Lateral rotation may be a little weaker, but it isn't lost, because the stronger of the two still has its nerve.",
         "pic": "msk:infraspinatus",
         "card": "msk:infraspinatus",
         "from": ["msk:infraspinatus", "msk:teres-minor", "msk:subscapularis", "msk:teres-major"],
@@ -79,7 +79,7 @@
       }
     ],
     "end": {
-      "t": "After a dislocated shoulder, check the axillary nerve: feel over the outer shoulder, and try a gentle push outwards for deltoid. Write down what you find. If anything is numb or weak, tell the team treating the shoulder, because a delay can make recovery worse. Check the hand as well: if it's cold or pale, that needs A&E straight away.",
+      "t": "After a dislocated shoulder, check the axillary nerve: feel over the outer shoulder, and test gentle resisted abduction for deltoid. Write down what you find. If anything is numb or weak, tell the team treating the shoulder, because a delay can make recovery worse. Check the hand as well: if it's cold or pale, that needs A&E straight away.",
       "from": ["neuro:axillary-nerve", "msk:deltoid"],
       "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5225835/"]
     }
@@ -121,12 +121,12 @@
         "q": "Which nerve supplies it?",
         "options": [
           { "t": "Superior gluteal nerve", "ok": true, "why": "It supplies gluteus medius, gluteus minimus and tensor fasciae latae." },
-          { "t": "Inferior gluteal nerve", "why": "It supplies gluteus maximus, which pulls the thigh back." },
+          { "t": "Inferior gluteal nerve", "why": "It supplies gluteus maximus, which extends the hip." },
           { "t": "Femoral nerve", "why": "It supplies the quadriceps, at the front of the thigh." },
-          { "t": "Obturator nerve", "why": "It supplies most of the adductors, which pull the thigh in." }
+          { "t": "Obturator nerve", "why": "It supplies most of the adductors, which bring the thigh towards the midline." }
         ],
         "short": "Superior gluteal nerve",
-        "say": "The superior gluteal nerve, L4 to S1, supplies the muscles that take the leg out to the side. Damage to it would give the same dip.",
+        "say": "The superior gluteal nerve, L4 to S1, supplies the muscles that abduct the hip. Damage to it would give the same dip.",
         "card": "msk:gluteus-medius",
         "pic": "msk:gluteus-minimus",
         "from": ["msk:gluteus-medius", "msk:gluteus-minimus", "msk:tensor-fasciae-latae", "msk:gluteus-maximus", "neuro:femoral-nerve", "neuro:obturator-nerve"]
@@ -178,10 +178,10 @@
     "steps": [
       {
         "h": "Which muscle",
-        "q": "Tap the main muscle that should be lifting the foot.",
+        "q": "Tap the main muscle that should be dorsiflexing the foot.",
         "tap": { "scene": "a1", "id": "msk:tibialis-anterior" },
         "short": "Tibialis anterior",
-        "say": "Tibialis anterior is the strongest muscle for lifting the foot. When it can't, the front of the foot drops and slaps down. That's foot drop.",
+        "say": "Tibialis anterior is the strongest dorsiflexor. When it can't lift the foot, the front of the foot drops and slaps down. That's foot drop.",
         "card": "msk:tibialis-anterior",
         "from": ["msk:tibialis-anterior", "found:dorsiflexion"],
         "src": ["https://medlineplus.gov/ency/article/000791.htm"]
@@ -207,10 +207,10 @@
         "options": [
           { "t": "Numb skin on top of the foot", "ok": true, "why": "Another branch of the same nerve carries feeling from most of the top of the foot." },
           { "t": "Numb skin under the sole", "why": "The sole is usually spared. Its nerve is the tibial." },
-          { "t": "A weak push up on to tiptoes", "why": "That's the calf, supplied by the tibial nerve." }
+          { "t": "A weak push up on to tiptoes", "why": "That's plantarflexion, done by the calf, which the tibial nerve supplies." }
         ],
         "short": "Numb top of the foot",
-        "say": "A nerve problem usually shows in both movement and feeling. Turning the sole outwards would be weak too, because the branch that carries feeling from the top of the foot, the superficial fibular nerve, also supplies fibularis longus. A trapped nerve root in the back can cause similar numbness, so this doesn't settle where the problem is.",
+        "say": "A nerve problem usually shows in both movement and feeling. Eversion would be weak too, because the branch that carries feeling from the top of the foot, the superficial fibular nerve, also supplies fibularis longus. A trapped nerve root in the back can cause similar numbness, so this doesn't settle where the problem is.",
         "pic": "neuro:common-fibular-nerve",
         "card": "neuro:common-fibular-nerve",
         "from": ["neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "neuro:tibial-nerve", "msk:fibularis-longus", "msk:gastrocnemius"],
@@ -218,15 +218,15 @@
       },
       {
         "h": "Why",
-        "more": "You support Priya's foot at a right angle to the shin. Priya can still turn the sole inwards strongly against your hand.",
+        "more": "You support Priya's foot at a right angle to the shin. Priya can still invert the foot strongly against your hand.",
         "q": "A trapped L5 nerve root in the back can also cause foot drop. Why does this make it less likely?",
         "options": [
-          { "t": "Tibialis anterior does this, so L5 must be working", "why": "It does help turn the sole in, but it's the muscle that's weak." },
+          { "t": "Tibialis anterior does this, so L5 must be working", "why": "It does help to invert the foot, but it's the muscle that's weak." },
           { "t": "Tibialis posterior does this, and it relies on L5 too", "ok": true, "why": "Its nerve is the tibial, but its supply comes mostly from L5." },
-          { "t": "Fibularis longus does this, and it doesn't need L5", "why": "Fibularis longus does the opposite. It turns the sole outwards." }
+          { "t": "Fibularis longus does this, and it doesn't need L5", "why": "Fibularis longus does the opposite. It everts the foot." }
         ],
         "short": "Inversion is spared",
-        "say": "Tibialis posterior gets L5 through the tibial nerve, so a damaged root would often weaken it as well. A strong turn inwards points away from the back and towards the nerve at the knee, though it doesn't settle it. Hip abduction is another good check, because gluteus medius relies on L5 too.",
+        "say": "Tibialis posterior gets L5 through the tibial nerve, so a damaged root would often weaken it as well. Strong inversion points away from the back and towards the nerve at the knee, though it doesn't settle it. Hip abduction is another good check, because gluteus medius relies on L5 too.",
         "pic": "msk:tibialis-posterior",
         "card": "msk:tibialis-posterior",
         "from": ["msk:tibialis-posterior", "msk:tibialis-anterior", "neuro:tibial-nerve", "neuro:common-fibular-nerve", "found:inversion", "msk:fibularis-longus", "msk:gluteus-medius"],
@@ -234,7 +234,7 @@
       }
     ],
     "end": {
-      "t": "Foot drop with a strong turn inwards points to the common fibular nerve, at the neck of the fibula. New foot drop needs seeing by a GP. If it comes with numbness between the legs, or new trouble peeing or controlling the bladder or bowels, call 999 or go to A&E.",
+      "t": "Foot drop with strong inversion points to the common fibular nerve, at the neck of the fibula. New foot drop needs seeing by a GP. If it comes with numbness between the legs, or new trouble peeing or controlling the bladder or bowels, call 999 or go to A&E.",
       "from": ["neuro:common-fibular-nerve", "msk:tibialis-posterior", "neuro:cauda-equina"],
       "src": ["https://www.nhs.uk/conditions/foot-drop/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740810/", "https://www.nhs.uk/conditions/sciatica/"]
     }
@@ -281,7 +281,7 @@
         "options": [
           { "t": "Muscles that twitch under the skin", "why": "Twitching is a sign of lower motor neuron damage." },
           { "t": "Early wasting of the small hand muscles", "why": "Wasting is a sign of lower motor neuron damage." },
-          { "t": "A big toe that bends up when you stroke the sole", "ok": true, "why": "This is the Babinski sign, and it points to an upper motor neuron." }
+          { "t": "A big toe that extends when you stroke the sole", "ok": true, "why": "This is the Babinski sign, and it points to an upper motor neuron." }
         ],
         "short": "Upper motor neuron signs",
         "say": "The neurons that start in the brain are upper motor neurons. Weakness with a Babinski sign, brisk reflexes and spasticity is their pattern. Not everyone gets spasticity, and it can take days or weeks to appear.",
@@ -292,7 +292,7 @@
       },
       {
         "h": "Which lobe",
-        "more": "With eyes closed, Joan can't tell whether you've bent the right elbow or straightened it.",
+        "more": "With eyes closed, Joan can't tell whether you've flexed the right elbow or extended it.",
         "q": "Which lobe of the brain handles that sense?",
         "options": [
           { "t": "Occipital lobe", "why": "It processes vision, at the back of the brain." },
@@ -512,9 +512,9 @@
         "h": "Which movement",
         "q": "The foot rolled until its sole faced the other foot. What's that movement called?",
         "options": [
-          { "t": "Eversion", "why": "That turns the sole outwards, away from the other foot." },
+          { "t": "Eversion", "why": "That turns the sole to face away from the other foot." },
           { "t": "Dorsiflexion", "why": "That brings the top of the foot up towards the shin." },
-          { "t": "Inversion", "ok": true, "why": "The sole turns inwards. Most ankle sprains happen this way." }
+          { "t": "Inversion", "ok": true, "why": "The sole turns to face the midline. Most ankle sprains happen this way." }
         ],
         "short": "Inversion",
         "say": "Rolling the foot this way pulls hard on whatever holds the outer side of the ankle together.",
@@ -531,7 +531,7 @@
           { "t": "The Achilles tendon", "why": "It's at the back, joining the calf muscles to the heel." }
         ],
         "short": "ATFL",
-        "say": "The ATFL runs from the lateral malleolus to the talus, so it's stretched when the foot rolls in.",
+        "say": "The ATFL runs from the lateral malleolus to the talus, so it's stretched when the foot inverts.",
         "pic": "msk:atfl",
         "card": "msk:atfl",
         "from": ["msk:atfl", "msk:lateral-malleolus", "msk:medial-malleolus", "msk:achilles-tendon"]
@@ -542,7 +542,7 @@
         "options": [
           { "t": "Bruising that has spread down towards the toes", "why": "Bruising is common with a sprain. It doesn't tell you whether a bone is broken." },
           { "t": "Tenderness on the back edge of the lateral malleolus", "ok": true, "why": "Tender bone there is one of the Ottawa ankle rules." },
-          { "t": "Pain when you gently turn the sole inwards again", "why": "That stretches the sore ligament, so a sprain is enough to explain it." }
+          { "t": "Pain when you gently invert the foot again", "why": "That stretches the sore ligament, so a sprain is enough to explain it." }
         ],
         "short": "Tender bone",
         "say": "By the Ottawa ankle rules, a sore ankle needs an X-ray if the bone is tender at the tip of either malleolus, or along the back of the lowest 6 cm of the tibia or fibula. The same goes if the person couldn't walk four steps after the injury and still can't. Press on the foot too: tenderness at the navicular or the base of the fifth metatarsal means an X-ray of the foot.",
@@ -609,9 +609,9 @@
         "h": "What you'd find",
         "q": "You hold Marek's hand still while Marek pushes against you. Which push should bring on the pain?",
         "options": [
-          { "t": "Bending the wrist back", "ok": true, "why": "That works the wrist extensors, the muscles overloaded in tennis elbow." },
-          { "t": "Bending the wrist forwards", "why": "That works the wrist flexors. They'd hurt on the inner side of the elbow." },
-          { "t": "Straightening the elbow", "why": "That's mainly triceps, which attaches to the olecranon." }
+          { "t": "Extending the wrist", "ok": true, "why": "That works the wrist extensors, the muscles overloaded in tennis elbow." },
+          { "t": "Flexing the wrist", "why": "That works the wrist flexors. They'd hurt on the inner side of the elbow." },
+          { "t": "Extending the elbow", "why": "That's mainly triceps, which attaches to the olecranon." }
         ],
         "short": "Resisted wrist extension",
         "say": "Pain on the outer elbow when the wrist extensors work against resistance fits tennis elbow. So does pain on gripping.",
@@ -629,7 +629,7 @@
           { "t": "The radial nerve", "ok": true, "why": "It supplies the muscles that extend the elbow, wrist and fingers." }
         ],
         "short": "Radial nerve",
-        "say": "Marek has no numbness, and nothing suggests that the nerve is the trouble. But check that Marek can lift the wrist and fingers fully, because weakness there would make you think of the nerve.",
+        "say": "Marek has no numbness, and nothing suggests that the nerve is the trouble. But check that Marek can extend the wrist and fingers fully, because weakness there would make you think of the nerve.",
         "pic": "neuro:radial-nerve",
         "card": "neuro:radial-nerve",
         "from": ["neuro:radial-nerve", "neuro:ulnar-nerve", "neuro:median-nerve", "msk:wrist-flexors", "msk:wrist-extensors"]
@@ -639,7 +639,7 @@
         "q": "Marek asks why muscles that move the wrist hurt at the elbow. What's the answer?",
         "options": [
           { "t": "They start there, and run down to the hand", "ok": true, "why": "They share a tendon at the lateral epicondyle and end on the bones of the palm." },
-          { "t": "They're the main muscles that bend the elbow", "why": "Those are brachialis, biceps and brachioradialis." },
+          { "t": "They're the main muscles that flex the elbow", "why": "Those are brachialis, biceps and brachioradialis." },
           { "t": "They press on the elbow joint from the front", "why": "They lie along the back and outer side of the forearm." }
         ],
         "short": "A shared start",
@@ -683,7 +683,7 @@
         "q": "Which ligament does this story point to?",
         "options": [
           { "t": "The PCL", "why": "It's often hurt when a bent knee hits something hard, such as a car dashboard." },
-          { "t": "The LCL", "why": "It resists a force that bows the knee outwards. Nothing pushed Tunde's knee that way." },
+          { "t": "The LCL", "why": "It resists a varus force, which pushes the lower leg medially and opens up the outer side of the knee. Nothing pushed Tunde's leg that way." },
           { "t": "The ACL", "ok": true, "why": "It's often torn by twisting on a planted foot, with nobody else involved." }
         ],
         "short": "ACL",
@@ -714,7 +714,7 @@
         "options": [
           { "t": "Backwards", "why": "The PCL stops that." },
           { "t": "Forwards", "ok": true, "why": "That's exactly what the ACL is there to stop." },
-          { "t": "Outwards", "why": "The MCL resists the lower leg being pushed that way." }
+          { "t": "Sideways, away from the other leg", "why": "The MCL guards against that side. It resists a valgus force, which pushes the lower leg laterally." }
         ],
         "short": "Too far forwards",
         "say": "First check that the foot is warm, has a pulse and normal feeling, and can be lifted. If any of these is wrong, it's A&E now, because the knee may have dislocated and slipped back. A pulse alone doesn't rule that out. The Lachman test then looks for this slide, with the knee slightly bent. Pain and swelling can hide it, so test again a week or two later.",
@@ -767,12 +767,12 @@
         "h": "Which position",
         "q": "Winifred's left foot has flopped so that the toes point out to the side. What's the word for the position the leg is in?",
         "options": [
-          { "t": "Abduction", "why": "That would be the whole leg moved out to the side, not turned." },
+          { "t": "Abduction", "why": "That would be the whole leg moved out to the side, not rotated." },
           { "t": "Medial rotation", "why": "That would turn the toes in, towards the other foot." },
-          { "t": "Lateral rotation", "ok": true, "why": "The whole limb has turned outwards about its long axis." }
+          { "t": "Lateral rotation", "ok": true, "why": "The whole limb has turned about its long axis, so its front faces away from the midline." }
         ],
         "short": "Lateral rotation",
-        "say": "A leg that's shorter and turned out after a fall suggests a broken hip. Some breaks don't move, though, and those can be hard to see even on an X-ray.",
+        "say": "A leg that's shorter and laterally rotated after a fall suggests a broken hip. Some breaks don't move, though, and those can be hard to see even on an X-ray.",
         "pic": "found:lateral-rotation",
         "card": "found:lateral-rotation",
         "from": ["found:lateral-rotation", "found:medial-rotation", "found:abduction", "msk:femur"],
@@ -820,7 +820,7 @@
       }
     ],
     "end": {
-      "t": "Hip pain after a fall, with a leg that's short, turned out or can't take weight, is a broken hip until the hospital has ruled it out. An X-ray can miss one, so a scan may be needed. After the operation, getting up the next day is part of the treatment.",
+      "t": "Hip pain after a fall, with a leg that's short, laterally rotated or can't take weight, is a broken hip until the hospital has ruled it out. An X-ray can miss one, so a scan may be needed. After the operation, getting up the next day is part of the treatment.",
       "from": ["msk:femur", "msk:hip-joint"],
       "src": ["https://www.nhs.uk/conditions/hip-fracture/", "https://www.nice.org.uk/guidance/cg124/chapter/Recommendations"]
     }
@@ -887,7 +887,7 @@
           { "t": "The muscles on the back of the forearm", "why": "The radial nerve supplies those." }
         ],
         "short": "Thenar muscles",
-        "say": "Compare the two hands from the side, then test the thumb by lifting it away from the palm against your finger.",
+        "say": "Compare the two hands from the side, then test thumb abduction, by asking Dana to lift the thumb away from the palm against your finger.",
         "pic": "msk:thenar-muscles",
         "card": "msk:thenar-muscles",
         "from": ["msk:thenar-muscles", "neuro:median-nerve", "neuro:ulnar-nerve", "neuro:radial-nerve"]
@@ -897,7 +897,7 @@
         "more": "The thumb muscles look normal, and the thumb is strong.",
         "q": "What would you suggest first?",
         "options": [
-          { "t": "Pushing the wrist back hard, several times a day", "why": "Bending the wrist can raise the pressure on the nerve. That's the last thing Dana needs." },
+          { "t": "Pushing the wrist hard into extension, several times a day", "why": "Extending or flexing the wrist can raise the pressure on the nerve. That's the last thing Dana needs." },
           { "t": "A splint at night that keeps the wrist straight", "ok": true, "why": "It takes the pressure off the nerve while Dana sleeps." },
           { "t": "Resting the hand completely for six weeks", "why": "Cutting down on hard gripping and bending is enough." }
         ],
@@ -1018,7 +1018,7 @@
         "q": "Which nerve supplies the muscles that aren't working?",
         "options": [
           { "t": "Radial nerve", "ok": true, "why": "It supplies the muscles that extend the elbow, wrist and fingers." },
-          { "t": "Median nerve", "why": "It supplies most of the muscles that bend the wrist and fingers." },
+          { "t": "Median nerve", "why": "It supplies most of the muscles that flex the wrist and fingers." },
           { "t": "Ulnar nerve", "why": "Trouble here can cause a claw hand, with weak small muscles." }
         ],
         "short": "Radial nerve",
@@ -1030,7 +1030,7 @@
       },
       {
         "h": "Which muscle",
-        "more": "One muscle with the same nerve still works well: Kit can straighten the elbow against your hand.",
+        "more": "One muscle with the same nerve still works well: Kit can extend the elbow against your hand.",
         "q": "Tap the muscle that does it.",
         "tap": { "scene": "h2", "id": "msk:triceps-brachii" },
         "short": "Triceps",
@@ -1342,7 +1342,7 @@
         "h": "Which structure",
         "q": "What has most likely been hurt?",
         "options": [
-          { "t": "The tendon that straightens the finger", "why": "That runs along the back of the finger. Robin is sore on the palm side." },
+          { "t": "The tendon that extends the finger", "why": "That runs along the back of the finger. Robin is sore on the palm side." },
           { "t": "The median nerve, in the palm", "why": "A nerve injury would change the feeling, and Robin's is normal." },
           { "t": "A pulley over a tendon", "ok": true, "why": "The A2 pulley, near the base of the finger, is the one climbers hurt most." }
         ],
@@ -1355,7 +1355,7 @@
       },
       {
         "h": "Why it gave way",
-        "more": "Robin shows you the grip. The middle joint of the finger is bent to a right angle, and the end joint is pushed flat.",
+        "more": "Robin shows you the grip. The middle joint of the finger is flexed to a right angle, and the end joint is pushed into extension.",
         "q": "Why is this grip so hard on the pulley?",
         "options": [
           { "t": "The tendon strains to lift off the bone", "ok": true, "why": "The pulley has to hold it in, so the sharper the bend, the bigger the load." },
@@ -1373,7 +1373,7 @@
         "h": "What kind of work",
         "q": "Just before the slip, Robin was hanging still. What were the finger muscles doing?",
         "options": [
-          { "t": "Shortening while they pulled", "why": "That would bend the fingers further. This is a concentric contraction." },
+          { "t": "Shortening while they pulled", "why": "That would flex the fingers further. This is a concentric contraction." },
           { "t": "Pulling hard without changing length", "ok": true, "why": "Nothing moved, so this was an isometric contraction." },
           { "t": "Lengthening while they pulled", "why": "That happens when the grip is slowly forced open. This is an eccentric contraction." }
         ],
@@ -1427,9 +1427,9 @@
         "h": "Which muscles",
         "q": "Which muscles start at the sore spot?",
         "options": [
-          { "t": "The ones that straighten the elbow", "why": "That's triceps, which ends on the olecranon at the back." },
-          { "t": "The ones that bend the wrist forwards", "ok": true, "why": "They share a tendon at the medial epicondyle, on the inner side." },
-          { "t": "The ones that bend the wrist back", "why": "They start on the outer side. That's the sore spot in tennis elbow." }
+          { "t": "The ones that extend the elbow", "why": "That's triceps, which ends on the olecranon at the back." },
+          { "t": "The ones that flex the wrist", "ok": true, "why": "They share a tendon at the medial epicondyle, on the inner side." },
+          { "t": "The ones that extend the wrist", "why": "They start on the outer side. That's the sore spot in tennis elbow." }
         ],
         "short": "Wrist flexors",
         "say": "This looks like golfer's elbow, which climbers get too. The shared tendon has been loaded faster than it could adapt.",
@@ -1440,14 +1440,14 @@
       },
       {
         "h": "What you'd find",
-        "q": "You resist each movement with your own hand. Apart from bending the wrist forwards, which should hurt?",
+        "q": "You resist each movement with your own hand. Apart from wrist flexion, which should hurt?",
         "options": [
-          { "t": "Turning the palm down", "ok": true, "why": "Pronator teres does this, and it starts at the same bony bump." },
-          { "t": "Turning the palm up", "why": "That's supinator and biceps, which don't start on the inner side." },
-          { "t": "Straightening the elbow", "why": "That's mainly triceps, at the back." }
+          { "t": "Pronation, turning the palm down", "ok": true, "why": "Pronator teres does this, and it starts at the same bony bump." },
+          { "t": "Supination, turning the palm up", "why": "That's supinator and biceps, which don't start on the inner side." },
+          { "t": "Elbow extension, straightening the arm", "why": "That's mainly triceps, at the back." }
         ],
         "short": "Resisted pronation",
-        "say": "Pain when you resist this, or when you resist bending the wrist, fits golfer's elbow. It also explains the door handle.",
+        "say": "Pain when you resist this, or when you resist wrist flexion, fits golfer's elbow. It also explains the door handle.",
         "card": "msk:pronator-teres",
         "pic": "msk:pronator-teres",
         "from": ["msk:pronator-teres", "msk:supinator", "msk:biceps-brachii", "msk:triceps-brachii", "msk:wrist-flexors"],
@@ -1458,7 +1458,7 @@
         "more": "Theo mentions that the little finger sometimes tingles after a long session.",
         "q": "Which nerve do you need to check?",
         "options": [
-          { "t": "The radial nerve", "why": "It supplies the muscles that straighten the elbow, wrist and fingers." },
+          { "t": "The radial nerve", "why": "It supplies the muscles that extend the elbow, wrist and fingers." },
           { "t": "The median nerve", "why": "It supplies most of the forearm flexors, but tingling in the little finger points elsewhere." },
           { "t": "The ulnar nerve", "ok": true, "why": "It supplies the little finger side of the hand." }
         ],
@@ -1516,7 +1516,7 @@
         "q": "Seen from behind, tap the muscle whose tendon is most likely to be sore.",
         "tap": { "scene": "l2", "id": "msk:supraspinatus" },
         "short": "Supraspinatus",
-        "say": "It helps to lift the arm out to the side, and its tendon passes under the acromion on the way to the humerus. Pain in the middle of the lift often comes from around this tendon, though no single test can prove it.",
+        "say": "It helps to abduct the arm, and its tendon passes under the acromion on the way to the humerus. Pain in the middle of the lift often comes from around this tendon, though no single test can prove it.",
         "card": "msk:supraspinatus",
         "from": ["msk:supraspinatus", "msk:acromion", "msk:greater-tubercle"],
         "src": ["https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28996/"]
@@ -1526,8 +1526,8 @@
         "q": "It's one of the four rotator cuff muscles. What do they do together as Asha pulls on a hold?",
         "options": [
           { "t": "Keep the ball centred in its socket", "ok": true, "why": "They hold the head of the humerus steady while bigger muscles move the arm." },
-          { "t": "Lift the shoulder blade towards the ear", "why": "That's levator scapulae and the upper part of trapezius." },
-          { "t": "Pull the arm down and back", "why": "That's mainly latissimus dorsi, the big muscle in a pull-up." }
+          { "t": "Elevate the shoulder blade towards the ear", "why": "That's levator scapulae and the upper part of trapezius." },
+          { "t": "Pull the arm down into extension and adduction", "why": "That's mainly latissimus dorsi, the big muscle in a pull-up." }
         ],
         "short": "Steady the ball",
         "say": "The socket is shallow, so the shoulder relies on these muscles. When they tire, the ball isn't held as well.",
@@ -1539,11 +1539,11 @@
       {
         "h": "What to test",
         "more": "Asha's elbow is tucked in at the side and bent, with the forearm pointing forwards.",
-        "q": "You want to test infraspinatus. Which way should Asha push against your hand?",
+        "q": "You want to test infraspinatus. Which movement should you resist?",
         "options": [
-          { "t": "Inwards, towards the belly", "why": "That's medial rotation, which tests subscapularis." },
-          { "t": "Upwards, towards the shoulder", "why": "That bends the elbow, so it tests biceps and brachialis." },
-          { "t": "Outwards, away from the belly", "ok": true, "why": "That's lateral rotation, which infraspinatus does with teres minor." }
+          { "t": "Medial rotation, towards the belly", "why": "That tests subscapularis." },
+          { "t": "Elbow flexion, up towards the shoulder", "why": "That tests biceps and brachialis." },
+          { "t": "Lateral rotation, away from the belly", "ok": true, "why": "Infraspinatus does this, with teres minor." }
         ],
         "short": "Resisted lateral rotation",
         "say": "Compare it with the other side. If it's weak, ask whether pain is stopping the push, because that's common and isn't the same as a torn tendon.",
@@ -1557,12 +1557,12 @@
         "more": "When Asha pushes against a wall, the inner edge of the right shoulder blade lifts off the ribs.",
         "q": "Which muscle would you suspect first?",
         "options": [
-          { "t": "Rhomboids", "why": "They help to anchor that edge, but they pull it back. A push works the muscle that pulls it forwards." },
+          { "t": "Rhomboids", "why": "They help to anchor that edge, but they retract the shoulder blade. A push works the muscle that protracts it." },
           { "t": "Serratus anterior", "ok": true, "why": "It holds the shoulder blade against the ribs." },
           { "t": "Pectoralis major", "why": "It pulls on the arm, and doesn't attach to the shoulder blade." }
         ],
         "short": "Serratus anterior",
-        "say": "It also turns the shoulder blade upwards as the arm goes up. Many people with no pain have an uneven shoulder blade, so this may not be the cause. If the edge sticks out a lot, think of the long thoracic nerve, which supplies this muscle.",
+        "say": "It also rotates the shoulder blade upwards as the arm goes up. Many people with no pain have an uneven shoulder blade, so this may not be the cause. If the edge sticks out a lot, think of the long thoracic nerve, which supplies this muscle.",
         "card": "msk:serratus-anterior",
         "pic": "msk:serratus-anterior",
         "from": ["msk:serratus-anterior", "msk:rhomboids", "msk:pectoralis-major"],
@@ -1639,9 +1639,9 @@
         "more": "The back was only bruised. The heel was broken, and needed an operation. Three months on, Luca is allowed to walk without crutches, but rough ground is hard.",
         "q": "Which movement do you expect to be stiffest?",
         "options": [
-          { "t": "Bending the toes up and down", "why": "Those joints are at the far end of the foot, away from the break." },
-          { "t": "Turning the sole in and out", "ok": true, "why": "That happens mostly at the subtalar joint, just above the bone that broke." },
-          { "t": "Bending and straightening the knee", "why": "The knee wasn't hurt." }
+          { "t": "Flexion and extension of the toes", "why": "Those joints are at the far end of the foot, away from the break." },
+          { "t": "Inversion and eversion of the foot", "ok": true, "why": "These happen mostly at the subtalar joint, just above the bone that broke." },
+          { "t": "Flexion and extension of the knee", "why": "The knee wasn't hurt." }
         ],
         "short": "Inversion and eversion",
         "say": "About three in four broken heels run into the subtalar joint, between the talus and the calcaneus. It lets the foot tilt to suit the ground, so stiffness shows up on a rough path.",
@@ -1674,20 +1674,20 @@
     "steps": [
       {
         "h": "Which muscle",
-        "q": "A heel hook works by bending the knee hard. Tap the outer one of the muscles that do this.",
+        "q": "A heel hook works by flexing the knee hard. Tap the outer one of the muscles that do this.",
         "tap": { "scene": "k2", "id": "msk:biceps-femoris" },
         "short": "Biceps femoris",
-        "say": "The hamstrings bend the knee. Biceps femoris is the one on the outer side, and it ends on the head of the fibula, close to where Mina is sore. Press the bone there. If it's very sore, Mina needs an X-ray, in case a piece has been pulled off.",
+        "say": "The hamstrings flex the knee. Biceps femoris is the one on the outer side, and it ends on the head of the fibula, close to where Mina is sore. Press the bone there. If it's very sore, Mina needs an X-ray, in case a piece has been pulled off.",
         "card": "msk:biceps-femoris",
         "from": ["msk:biceps-femoris", "msk:hamstrings"],
         "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5954325/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-23933/"]
       },
       {
         "h": "Which structure",
-        "more": "With the knee slightly bent, you steady the thigh and gently push the ankle inwards, towards the other leg. That brings back the pain.",
+        "more": "With the knee slightly bent, you steady the thigh and gently push the ankle medially, towards the other leg. That brings back the pain.",
         "q": "Which ligament does this stretch?",
         "options": [
-          { "t": "The medial collateral ligament", "why": "It's on the inner side, and it's stretched by pushing the ankle outwards." },
+          { "t": "The medial collateral ligament", "why": "It's on the inner side, and it's stretched by pushing the ankle laterally." },
           { "t": "The anterior cruciate ligament", "why": "It's inside the knee. You'd test it by drawing the tibia forwards." },
           { "t": "The lateral collateral ligament", "ok": true, "why": "It's on the outer side, and it resists a varus force like this one." }
         ],
@@ -1712,9 +1712,9 @@
         "h": "Which nerve",
         "q": "One nerve winds round the fibula just below the sore area. What would you ask Mina to do, to check it?",
         "options": [
-          { "t": "Point the foot and curl the toes", "why": "The tibial nerve does this, and it runs down the back of the knee." },
-          { "t": "Lift the foot and toes up", "ok": true, "why": "The common fibular nerve does this, and it's just under the skin here." },
-          { "t": "Straighten the knee against your hand", "why": "That's quadriceps, supplied by the femoral nerve at the front of the thigh." }
+          { "t": "Plantarflex the foot and flex the toes", "why": "The tibial nerve does this, and it runs down the back of the knee." },
+          { "t": "Dorsiflex the foot and extend the toes", "ok": true, "why": "The common fibular nerve does this, and it's just under the skin here." },
+          { "t": "Extend the knee against your hand", "why": "That's quadriceps, supplied by the femoral nerve at the front of the thigh." }
         ],
         "short": "Common fibular nerve",
         "say": "A bad injury to the outer side of the knee can stretch this nerve and leave a foot drop. Check the feeling on the top of the foot as well. If Mina can't lift the foot, that needs checking urgently.",
@@ -1752,12 +1752,12 @@
     "steps": [
       {
         "h": "What to check",
-        "more": "With the elbow tucked in at the side and bent, Nadia can only turn the arm outwards a little way.",
+        "more": "With the elbow tucked in at the side and bent, Nadia can only laterally rotate the arm a little way.",
         "q": "Is it the joint or the muscles that's holding the arm back? Which test tells you most?",
         "options": [
-          { "t": "Turn the arm out for Nadia, while it's relaxed", "ok": true, "why": "This is the passive range. It shows how far the joint will go without any help from the muscles." },
-          { "t": "Ask Nadia to push outwards against your hand", "why": "That tests how strong the muscles are, not how far the joint can go." },
-          { "t": "Ask Nadia to turn the arm out again, but faster", "why": "That's still the active range, so you'd learn nothing new." }
+          { "t": "Laterally rotate the arm for Nadia, while it's relaxed", "ok": true, "why": "This is the passive range. It shows how far the joint will go without any help from the muscles." },
+          { "t": "Ask Nadia to push into lateral rotation against your hand", "why": "That tests how strong the muscles are, not how far the joint can go." },
+          { "t": "Ask Nadia to do the same movement again, but faster", "why": "That's still the active range, so you'd learn nothing new." }
         ],
         "short": "The passive range",
         "say": "Active range is how far Nadia can move the joint. Passive range is how far you can move it. Compare the two, then compare both with the other shoulder.",
@@ -1768,10 +1768,10 @@
       },
       {
         "h": "What it means",
-        "more": "You turn the arm out gently, and it stops at the same early point. Nadia's right arm goes much further.",
+        "more": "You laterally rotate the arm gently, and it stops at the same early point. Nadia's right arm goes much further.",
         "q": "Which of these fits best?",
         "options": [
-          { "t": "A rotator cuff tendon has torn", "why": "Nadia might not be able to turn the arm out alone, but you often still could." },
+          { "t": "A rotator cuff tendon has torn", "why": "Nadia might not be able to laterally rotate the arm alone, but you often still could." },
           { "t": "The shoulder joint has stiffened", "ok": true, "why": "The joint stops at the same place whoever moves it." },
           { "t": "The axillary nerve is injured", "why": "That makes muscles weak. It doesn't stop you from moving the arm." }
         ],
@@ -1792,7 +1792,7 @@
           { "t": "The capsule", "ok": true, "why": "It wraps the whole joint, so when it shrinks, every movement gets smaller." }
         ],
         "short": "The joint capsule",
-        "say": "This is frozen shoulder, also called adhesive capsulitis. The front of the capsule tightens most, so turning the arm outwards is hit hardest. An X-ray is often used to rule out arthritis or a joint that's out of place, because either can stop the same movement.",
+        "say": "This is frozen shoulder, also called adhesive capsulitis. The front of the capsule tightens most, so lateral rotation is hit hardest. An X-ray is often used to rule out arthritis or a joint that's out of place, because either can stop the same movement.",
         "card": "msk:joint-capsule",
         "pic": "msk:joint-capsule",
         "from": ["msk:joint-capsule", "msk:glenoid-fossa", "msk:hyaline-cartilage", "found:lateral-rotation"],
@@ -1828,7 +1828,7 @@
         "src": ["https://www.nhs.uk/conditions/frozen-shoulder/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366387/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741880/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125935/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8046676/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9446203/"]
       }
     ],
-    "end": { "t": "When active and passive movement are both lost, and turning the arm outwards is worst, think of the capsule. Frozen shoulder is more common in people with diabetes. In a large UK trial, an operation wasn't clearly better than a steroid injection and physiotherapy. If a sore shoulder comes with a fever or feeling unwell, or began with a fall, that needs an urgent GP appointment or NHS 111.", "from": ["msk:joint-capsule", "found:passive-range-of-motion", "found:lateral-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5366387/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125935/", "https://www.nhs.uk/symptoms/shoulder-pain/"] }
+    "end": { "t": "When active and passive movement are both lost, and lateral rotation is worst, think of the capsule. Frozen shoulder is more common in people with diabetes. In a large UK trial, an operation wasn't clearly better than a steroid injection and physiotherapy. If a sore shoulder comes with a fever or feeling unwell, or began with a fall, that needs an urgent GP appointment or NHS 111.", "from": ["msk:joint-capsule", "found:passive-range-of-motion", "found:lateral-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5366387/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125935/", "https://www.nhs.uk/symptoms/shoulder-pain/"] }
   },
   {
     "id": "case:kitchen-doorway",
@@ -1855,7 +1855,7 @@
       },
       {
         "h": "What you'd find",
-        "more": "Edwin sits and relaxes. You bend and straighten the right elbow, slowly at first and then faster.",
+        "more": "Edwin sits and relaxes. You flex and extend the right elbow, slowly at first and then faster.",
         "q": "Which of these would fit Parkinson's disease?",
         "options": [
           { "t": "Stiff both ways, at any speed", "ok": true, "why": "This is rigidity. The speed makes no difference to it." },
@@ -2044,9 +2044,9 @@
         "h": "What you'd find",
         "q": "Which gentle test puts a stretch on the sore tissue?",
         "options": [
-          { "t": "Curling the toes down towards the sole", "why": "That does the opposite, and takes the pull off." },
-          { "t": "Bending the toes up towards the shin", "ok": true, "why": "The fascia winds round the ball of the foot and pulls tight." },
-          { "t": "Turning the sole in to face the other foot", "why": "That's inversion, which stretches the outer side of the ankle." }
+          { "t": "Flexing the toes, down towards the sole", "why": "That does the opposite, and takes the pull off." },
+          { "t": "Extending the toes, up towards the shin", "ok": true, "why": "The fascia winds round the ball of the foot and pulls tight." },
+          { "t": "Inverting the foot, so the sole faces the other one", "why": "That stretches the outer side of the ankle instead." }
         ],
         "short": "The windlass mechanism",
         "say": "The arch rises as the fascia tightens. If this brings on the heel pain, it fits. If it doesn't, that proves nothing: in one study, two out of three people with this problem felt no pain on the test.",
@@ -2079,7 +2079,7 @@
           { "t": "An operation to release the sore tissue", "why": "Few people need one." }
         ],
         "short": "Stretch, tape, ease the load",
-        "say": "To stretch it, Colm pulls the toes up, the same move as your test. In trials, stretching and taping both eased the first steps in the short term. Strengthening is worth adding: in one trial it eased pain faster than stretching. Cushioned shoes help, and so does not walking barefoot.",
+        "say": "To stretch it, Colm pulls the toes into extension, the same move as your test. In trials, stretching and taping both eased the first steps in the short term. Strengthening is worth adding: in one trial it eased pain faster than stretching. Cushioned shoes help, and so does not walking barefoot.",
         "card": "msk:plantar-fascia",
         "from": ["msk:plantar-fascia", "msk:windlass-mechanism"],
         "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877/", "https://www.nhs.uk/conditions/plantar-fasciitis/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-27289/"]
@@ -2113,7 +2113,7 @@
       {
         "h": "Which muscle",
         "more": "You rest a thumb on the tendon in the crease of the elbow, and tap your thumb. The jerk is smaller on the right than on the left.",
-        "q": "Tap the muscle that this reflex tests. It also turns the palm up.",
+        "q": "Tap the muscle that this reflex tests. It also supinates the forearm.",
         "tap": { "scene": "h1", "id": "msk:biceps-brachii" },
         "short": "Biceps",
         "say": "The biceps reflex tests C5 and C6. A weaker one on the painful side, with tingling in the thumb, points to C6. A normal reflex wouldn't rule it out.",
@@ -2142,10 +2142,10 @@
         "options": [
           { "t": "Tingling in the thumb and index finger", "why": "Either one can cause this." },
           { "t": "Symptoms that wake Carmen at night", "why": "This leans towards the wrist. Carpal tunnel syndrome is often worse at night." },
-          { "t": "Weakness when bending the elbow", "ok": true, "why": "Biceps gets C5 and C6 through another nerve, and nothing at the wrist can weaken it." }
+          { "t": "Weakness when flexing the elbow", "ok": true, "why": "Biceps gets C5 and C6 through another nerve, and nothing at the wrist can weaken it." }
         ],
-        "short": "Weak elbow bending",
-        "say": "The median nerve doesn't supply biceps. A squeeze at the wrist can only weaken muscles beyond it, such as those at the base of the thumb. Pain that starts in the neck, and comes on when the head tips back and to the sore side, also points to a root.",
+        "short": "Weak elbow flexion",
+        "say": "The median nerve doesn't supply biceps. A squeeze at the wrist can only weaken muscles beyond it, such as those at the base of the thumb. Pain that starts in the neck, and comes on with neck extension and lateral flexion towards the sore side, also points to a root.",
         "pic": "neuro:musculocutaneous-nerve",
         "card": "neuro:musculocutaneous-nerve",
         "from": ["neuro:musculocutaneous-nerve", "msk:biceps-brachii", "neuro:median-nerve", "msk:carpal-tunnel", "msk:thenar-muscles"],
@@ -2167,7 +2167,7 @@
         "src": ["https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK35-Cervical-Radiculopathy.pdf", "https://norfolkandwaveneycommunityhealth.nhs.uk/msk/self-help/neck/cervical-radiculopathy/", "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-19244/"]
       }
     ],
-    "end": { "t": "Pain from the neck to the thumb, a weaker biceps reflex and a weak elbow bend point to the C6 root. Refer Carmen urgently if the arm gets weaker or the pain is too much to bear. New trouble with walking, clumsy hands, or a change in the bladder or bowels could mean the spinal cord is squeezed, and that means A&E.", "from": ["neuro:dermatome", "neuro:biceps-reflex", "neuro:spinal-cord"], "src": ["https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653", "https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK35-Cervical-Radiculopathy.pdf", "https://northeast.devonformularyguidance.nhs.uk/referral-guidance/northern-locality/musculoskeletal/cervical-spine"] }
+    "end": { "t": "Pain from the neck to the thumb, a weaker biceps reflex and weak elbow flexion point to the C6 root. Refer Carmen urgently if the arm gets weaker or the pain is too much to bear. New trouble with walking, clumsy hands, or a change in the bladder or bowels could mean the spinal cord is squeezed, and that means A&E.", "from": ["neuro:dermatome", "neuro:biceps-reflex", "neuro:spinal-cord"], "src": ["https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653", "https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK35-Cervical-Radiculopathy.pdf", "https://northeast.devonformularyguidance.nhs.uk/referral-guidance/northern-locality/musculoskeletal/cervical-spine"] }
   },
   {
     "id": "case:three-pillows",
@@ -2370,7 +2370,7 @@
       {
         "h": "Which muscle",
         "more": "With a hand on the wall, Dev does ten heel raises on the right leg but only three on the left.",
-        "q": "Tap the muscle that lifts the heel and also helps to bend the knee.",
+        "q": "Tap the muscle that lifts the heel and also helps to flex the knee.",
         "tap": { "scene": "a2", "id": "msk:gastrocnemius" },
         "short": "Gastrocnemius",
         "say": "Gastrocnemius gets S1 and S2 through the tibial nerve. Standing on one leg makes it lift the whole body, so compare the two sides this way.",
@@ -2573,7 +2573,7 @@
         "options": [
           { "t": "The median nerve", "why": "It supplies the other half, for the index and middle fingers." },
           { "t": "The ulnar nerve", "ok": true, "why": "It supplies the half of the muscle on the little finger side." },
-          { "t": "The radial nerve", "why": "It works the muscles that straighten the wrist and fingers." }
+          { "t": "The radial nerve", "why": "It works the muscles that extend the wrist and fingers." }
         ],
         "short": "Ulnar nerve",
         "say": "Lewis can bend the tip of the little finger, and the feeling in the hand is normal. If the nerve were the trouble, you'd expect the little finger to be weak too. So this is the tendon.",
@@ -2641,7 +2641,7 @@
         "h": "What you'd find",
         "q": "The corticospinal tract is squeezed as well. Which signs would fit in Hilda's legs?",
         "options": [
-          { "t": "Brisk knee jerks, and a big toe that bends up", "ok": true, "why": "These are upper motor neuron signs. The orders are cut off above the leg's own nerves." },
+          { "t": "Brisk knee jerks, and a big toe that extends", "ok": true, "why": "These are upper motor neuron signs. The toe extends when you stroke the sole, because the orders are cut off above the leg's own nerves." },
           { "t": "Weak knee jerks, and thigh muscles that twitch", "why": "These are lower motor neuron signs. The nerves from the cord to the legs are healthy." },
           { "t": "Normal knee jerks, and stiffness at any speed", "why": "This is closer to Parkinson's disease, which affects the basal ganglia and not this tract." }
         ],
@@ -2798,12 +2798,12 @@
         "more": "Pauline lies face up. You bend the right hip and knee to right angles, so the shin is level.",
         "q": "You want to test medial rotation of the hip. Which way do you move the foot?",
         "options": [
-          { "t": "Outwards, away from the other leg", "ok": true, "why": "The thigh points at the ceiling and spins on the spot, and the shin swings round with it like a lever. So as the foot goes out, the front of the thigh turns in." },
-          { "t": "Inwards, across the other leg", "why": "With the knee bent, the foot goes the opposite way to the front of the thigh. Foot in means thigh out, and that's lateral rotation." },
-          { "t": "Upwards, towards the ceiling", "why": "That straightens the knee and doesn't turn the hip." }
+          { "t": "Laterally, away from the other leg", "ok": true, "why": "The thigh points at the ceiling and spins on the spot, and the shin swings round with it like a lever. So as the foot goes laterally, the front of the thigh turns medially." },
+          { "t": "Medially, across the other leg", "why": "With the knee bent, the foot goes the opposite way to the front of the thigh. So moving the foot medially rotates the hip laterally." },
+          { "t": "Up, towards the ceiling", "why": "That extends the knee and doesn't rotate the hip." }
         ],
-        "short": "Foot out, thigh in",
-        "say": "Compare it with the left hip. Pauline's right hip turns in much less, and it brings back the groin pain. Losing this movement makes osteoarthritis of the hip more likely, though no single test proves it.",
+        "short": "Foot lateral, hip medial",
+        "say": "Compare it with the left hip. Pauline's right hip has much less medial rotation, and testing it brings back the groin pain. Losing this movement makes osteoarthritis of the hip more likely, though no single test proves it.",
         "card": "found:medial-rotation",
         "from": ["found:medial-rotation", "found:lateral-rotation", "msk:hip-joint", "msk:femur"],
         "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7583647/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13743882/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590943/"]
@@ -2839,7 +2839,7 @@
       {
         "h": "Which muscle",
         "more": "Stairs matter most to Pauline, so you start with step-ups.",
-        "q": "Seen from behind, tap the main muscle that pushes the hip straight on each step.",
+        "q": "Seen from behind, tap the main muscle that extends the hip on each step.",
         "tap": { "scene": "t2", "id": "msk:gluteus-maximus" },
         "short": "Gluteus maximus",
         "say": "It's the main muscle that extends the hip, with help from the hamstrings. If Pauline is overweight, losing some weight helps as well. If the hip still limits daily life after all this, ask about seeing a surgeon. NICE says that age alone shouldn't rule out a new hip.",
@@ -2848,7 +2848,7 @@
         "src": ["https://www.nice.org.uk/guidance/ng226/resources/visual-summary-on-the-management-of-osteoarthritis-pdf-11251842157"]
       }
     ],
-    "end": { "t": "Groin pain with a hip that won't turn in makes you think of the joint. Pain on the outer side makes you think of the gluteal tendons. Pain with tingling or numbness down the leg makes you think of the back. A hip that's hot and swollen, or painful in someone who's feverish and unwell, needs urgent help from a GP or NHS 111. Severe pain after a fall, or a leg that can't take weight, means 999 or A&E.", "from": ["msk:hip-joint", "msk:gluteus-medius", "neuro:dermatome", "found:medial-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10234389/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998970/", "https://www.nhs.uk/symptoms/hip-pain/"] }
+    "end": { "t": "Groin pain with a hip that has lost medial rotation makes you think of the joint. Pain on the outer side makes you think of the gluteal tendons. Pain with tingling or numbness down the leg makes you think of the back. A hip that's hot and swollen, or painful in someone who's feverish and unwell, needs urgent help from a GP or NHS 111. Severe pain after a fall, or a leg that can't take weight, means 999 or A&E.", "from": ["msk:hip-joint", "msk:gluteus-medius", "neuro:dermatome", "found:medial-rotation"], "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10234389/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998970/", "https://www.nhs.uk/symptoms/hip-pain/"] }
   },
   {
     "id": "case:missed-cup",
@@ -2894,11 +2894,11 @@
         "q": "Which test checks how well the right leg is coordinated?",
         "options": [
           { "t": "Sliding the right heel down the left shin", "ok": true, "why": "Watch for a heel that wobbles or slips off the shin." },
-          { "t": "Pushing the right foot down against your hand", "why": "That tests strength in the calf." },
+          { "t": "Plantarflexing the right foot against your hand", "why": "That tests strength in the calf." },
           { "t": "Tapping just below the right kneecap", "why": "That tests a reflex, the knee jerk." }
         ],
         "short": "Heel to shin",
-        "say": "Do both legs and compare. For the arm, ask Graham to touch your finger, then the nose, and back again. Then ask for quick turns of the hand, palm up and palm down. Slow, uneven turns fit the same problem.",
+        "say": "Do both legs and compare. For the arm, ask Graham to touch your finger, then the nose, and back again. Then ask for quick supination and pronation, palm up and palm down. Slow, uneven turns fit the same problem.",
         "pic": "msk:tibia",
         "card": "neuro:cerebellum",
         "from": ["neuro:cerebellum", "neuro:tibial-nerve", "neuro:knee-jerk", "found:supination"],

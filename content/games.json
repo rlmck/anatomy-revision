@@ -33,10 +33,10 @@
         { "card": "found:abduction", "a": "abduction", "b": "lifting the arm out to the side" },
         { "card": "found:dorsiflexion", "a": "dorsiflexion", "b": "bringing the foot up towards the shin" },
         { "card": "found:plantarflexion", "a": "plantarflexion", "b": "pointing the foot down" },
-        { "card": "found:inversion", "a": "inversion", "b": "turning the sole inwards" },
-        { "card": "found:eversion", "a": "eversion", "b": "turning the sole outwards" },
-        { "card": "found:supination", "a": "supination", "b": "turning the palm up", "also": ["turning the sole inwards"] },
-        { "card": "found:pronation", "a": "pronation", "b": "turning the palm down", "also": ["turning the sole outwards"] },
+        { "card": "found:inversion", "a": "inversion", "b": "turning the sole towards the other foot" },
+        { "card": "found:eversion", "a": "eversion", "b": "turning the sole away from the other foot" },
+        { "card": "found:supination", "a": "supination", "b": "turning the palm up", "also": ["turning the sole towards the other foot"] },
+        { "card": "found:pronation", "a": "pronation", "b": "turning the palm down", "also": ["turning the sole away from the other foot"] },
         { "card": "found:elevation", "a": "elevation", "b": "shrugging the shoulders", "also": ["lifting the arm out to the side", "bringing the foot up towards the shin"] },
         { "card": "found:opposition", "a": "opposition", "b": "touching thumb to fingertip" },
         { "card": "found:lateral-flexion", "a": "lateral flexion", "b": "bending the trunk to the side" }
@@ -89,18 +89,18 @@
       "pics": true,
       "say": "{a} {b}.",
       "pairs": [
-        { "card": "msk:deltoid", "a": "Deltoid", "b": "lifts the arm out to the side", "also": ["turns the arm outwards", "turns the arm inwards"] },
-        { "card": "msk:infraspinatus", "a": "Infraspinatus", "b": "turns the arm outwards", "also": ["lifts the arm out to the side"] },
-        { "card": "msk:subscapularis", "a": "Subscapularis", "b": "turns the arm inwards", "also": ["lifts the arm out to the side"] },
-        { "card": "msk:triceps-brachii", "a": "Triceps brachii", "b": "straightens the elbow" },
-        { "card": "msk:brachialis", "a": "Brachialis", "b": "bends the elbow" },
-        { "card": "msk:serratus-anterior", "a": "Serratus anterior", "b": "pulls the shoulder blade forwards", "also": ["lifts the arm out to the side"] },
-        { "card": "msk:gluteus-maximus", "a": "Gluteus maximus", "b": "pulls the thigh back", "also": ["keeps the pelvis level"] },
-        { "card": "msk:gluteus-medius", "a": "Gluteus medius", "b": "keeps the pelvis level", "also": ["pulls the thigh back"] },
-        { "card": "msk:rectus-femoris", "a": "Rectus femoris", "b": "straightens the knee" },
-        { "card": "msk:soleus", "a": "Soleus", "b": "points the foot down" },
-        { "card": "msk:tibialis-anterior", "a": "Tibialis anterior", "b": "lifts the foot up" },
-        { "card": "msk:fibularis-longus", "a": "Fibularis longus", "b": "turns the sole outwards", "also": ["points the foot down"] }
+        { "card": "msk:deltoid", "a": "Deltoid", "b": "abducts the arm", "also": ["laterally rotates the arm", "medially rotates the arm"] },
+        { "card": "msk:infraspinatus", "a": "Infraspinatus", "b": "laterally rotates the arm", "also": ["abducts the arm"] },
+        { "card": "msk:subscapularis", "a": "Subscapularis", "b": "medially rotates the arm", "also": ["abducts the arm"] },
+        { "card": "msk:triceps-brachii", "a": "Triceps brachii", "b": "extends the elbow" },
+        { "card": "msk:brachialis", "a": "Brachialis", "b": "flexes the elbow" },
+        { "card": "msk:serratus-anterior", "a": "Serratus anterior", "b": "protracts the shoulder blade", "also": ["abducts the arm"] },
+        { "card": "msk:gluteus-maximus", "a": "Gluteus maximus", "b": "extends the hip", "also": ["keeps the pelvis level"] },
+        { "card": "msk:gluteus-medius", "a": "Gluteus medius", "b": "keeps the pelvis level", "also": ["extends the hip"] },
+        { "card": "msk:rectus-femoris", "a": "Rectus femoris", "b": "extends the knee" },
+        { "card": "msk:soleus", "a": "Soleus", "b": "plantarflexes the foot" },
+        { "card": "msk:tibialis-anterior", "a": "Tibialis anterior", "b": "dorsiflexes the foot" },
+        { "card": "msk:fibularis-longus", "a": "Fibularis longus", "b": "everts the foot", "also": ["plantarflexes the foot"] }
       ]
     },
     {
@@ -221,13 +221,13 @@
       "say": "Damage to the {a} nerve can cause {b}.",
       "pairs": [
         { "card": "neuro:radial-nerve", "a": "radial", "b": "a hand that hangs down at the wrist", "also": ["a numb thumb and index finger"] },
-        { "card": "neuro:common-fibular-nerve", "a": "common fibular", "b": "a foot that can't be lifted" },
+        { "card": "neuro:common-fibular-nerve", "a": "common fibular", "b": "weak dorsiflexion of the foot" },
         { "card": "neuro:median-nerve", "a": "median", "b": "a numb thumb and index finger", "also": ["a claw hand"] },
         { "card": "neuro:ulnar-nerve", "a": "ulnar", "b": "a claw hand" },
         { "card": "neuro:facial-nerve", "a": "facial", "b": "a droop on one side of the face" },
         { "card": "neuro:oculomotor-nerve", "a": "oculomotor", "b": "an eye that points down and out", "also": ["a droop on one side of the face"] },
         { "card": "neuro:hypoglossal-nerve", "a": "hypoglossal", "b": "a tongue that points to one side" },
-        { "card": "neuro:femoral-nerve", "a": "femoral", "b": "trouble straightening the knee" },
+        { "card": "neuro:femoral-nerve", "a": "femoral", "b": "weak knee extension" },
         { "card": "neuro:phrenic-nerve", "a": "phrenic", "b": "half a diaphragm that doesn't move" },
         { "card": "neuro:vestibulocochlear-nerve", "a": "vestibulocochlear", "b": "hearing loss or a spinning feeling" }
       ]
@@ -395,7 +395,7 @@
       "name": "What each arm muscle does",
       "ask": "What does it do?",
       "pics": true,
-      "groups": ["Bends the elbow", "Turns the upper arm inwards", "Turns the upper arm outwards"],
+      "groups": ["Flexes the elbow", "Medially rotates the arm", "Laterally rotates the arm"],
       "items": [
         { "card": "msk:brachialis", "t": "Brachialis", "g": 0 },
         { "card": "msk:biceps-brachii", "t": "Biceps brachii", "g": 0 },
@@ -417,8 +417,8 @@
       "items": [
         { "card": "neuro:hyperreflexia", "t": "Brisk reflexes", "g": 0 },
         { "card": "neuro:spasticity", "t": "Stiffness that grows when you move the limb faster", "g": 0 },
-        { "card": "neuro:clonus", "t": "Repeated beats when the foot is bent up quickly", "g": 0 },
-        { "card": "neuro:babinski-sign", "t": "Big toe bends up when the sole is stroked", "g": 0 },
+        { "card": "neuro:clonus", "t": "Repeated beats when the foot is dorsiflexed quickly", "g": 0 },
+        { "card": "neuro:babinski-sign", "t": "Big toe extends when the sole is stroked", "g": 0 },
         { "card": "neuro:lower-motor-neuron", "t": "Floppy weakness", "g": 1 },
         { "card": "neuro:lower-motor-neuron", "t": "Muscle wasting", "g": 1 },
         { "card": "neuro:lower-motor-neuron", "t": "Reduced reflexes", "g": 1 },
@@ -501,11 +501,11 @@
         { "card": "found:extension", "t": "Straightening the knee", "g": 0 },
         { "card": "found:frontal-axis", "t": "Swinging the leg forwards to kick", "g": 0 },
         { "card": "found:abduction", "t": "Lifting the arm out to the side", "g": 1 },
-        { "card": "found:adduction", "t": "Bringing the leg back in from the side", "g": 1 },
-        { "card": "found:lateral-flexion", "t": "Bending the trunk sideways", "g": 1 },
+        { "card": "found:adduction", "t": "Bringing the leg in from the side to the midline", "g": 1 },
+        { "card": "found:lateral-flexion", "t": "Bending the trunk to one side", "g": 1 },
         { "card": "found:vertical-axis", "t": "Turning the head to look over a shoulder", "g": 2 },
-        { "card": "found:medial-rotation", "t": "Turning the thigh inwards", "g": 2 },
-        { "card": "found:lateral-rotation", "t": "Turning the thigh outwards", "g": 2 }
+        { "card": "found:medial-rotation", "t": "Rotating the thigh medially", "g": 2 },
+        { "card": "found:lateral-rotation", "t": "Rotating the thigh laterally", "g": 2 }
       ]
     },
     {
@@ -564,7 +564,7 @@
       "name": "What each leg muscle does",
       "ask": "Which is its main job?",
       "pics": true,
-      "groups": ["Moves the leg out to the side", "Bends the knee", "Points the foot down"],
+      "groups": ["Abducts the hip", "Flexes the knee", "Plantarflexes the foot"],
       "items": [
         { "card": "msk:gluteus-medius", "t": "Gluteus medius", "g": 0 },
         { "card": "msk:gluteus-minimus", "t": "Gluteus minimus", "g": 0 },

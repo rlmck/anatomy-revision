@@ -262,7 +262,7 @@
    "place": "knee",
    "pic": "joint-cover-knee-front",
    "what": {
-    "t": "A hinge that also turns a little. The bones alone make a weak joint, so ligaments and muscles keep it stable.",
+    "t": "A hinge that also rotates a little. The bones alone make a weak joint, so ligaments and muscles keep it stable.",
     "src": ["knee", "kneeOp"]
    },
    "chapters": [
@@ -293,7 +293,7 @@
         },
         {
          "n": "By movement",
-         "t": "A modified hinge. It bends and straightens, and also turns a little.",
+         "t": "A modified hinge. It flexes and extends, and also rotates a little.",
          "src": ["knee", "kneeOp"],
          "card": "msk:hinge-joint"
         },
@@ -531,7 +531,7 @@
         },
         {
          "n": "Medial facet",
-         "t": "Usually the smaller side. A strip on its inner edge meets the femur when the knee is deeply bent.",
+         "t": "Usually the smaller side. A strip on its inner edge meets the femur when the knee is deeply flexed.",
          "src": ["patella"]
         },
         {
@@ -664,7 +664,7 @@
         },
         {
          "n": "Oblique popliteal ligament",
-         "t": "A band from the semimembranosus tendon. It runs up and outwards across the back of the capsule, and helps stop the knee over-straightening.",
+         "t": "A band from the semimembranosus tendon. It runs up and outwards across the back of the capsule, and helps stop the knee over-extending.",
          "src": ["opl", "knee"]
         },
         {
@@ -772,7 +772,7 @@
          "src": ["latMen", "medMen"]
         },
         {
-         "h": "Movement as the knee bends",
+         "h": "Movement as the knee flexes",
          "c": ["Less", "About twice as much, or more"],
          "src": ["menisci"]
         },
@@ -807,7 +807,7 @@
      "h": "Muscles that move it",
      "blocks": [
       {
-       "h": "Straighten the knee",
+       "h": "Extend the knee",
        "prompt": "Name the four main muscles, and one that helps",
        "pic": "joint-knee-extend",
        "view": "Right thigh, from the front",
@@ -816,7 +816,7 @@
        "items": [
         {
          "n": "Rectus femoris",
-         "t": "The only one of the four that starts above the hip, so it bends the hip too. Femoral nerve.",
+         "t": "The only one of the four that starts above the hip, so it flexes the hip too. Femoral nerve.",
          "src": ["quads", "rectus"],
          "pin": [0.48, 0.37],
          "card": "msk:rectus-femoris"
@@ -849,7 +849,7 @@
        ]
       },
       {
-       "h": "Bend the knee",
+       "h": "Flex the knee",
        "prompt": "Name the three main muscles, and five that help",
        "pic": "joint-knee-bend",
        "view": "Right leg, from behind",
@@ -905,14 +905,14 @@
         },
         {
          "n": "Popliteus",
-         "t": "Deep at the back. It starts the bend by unlocking a straight knee. Tibial nerve.",
+         "t": "Deep at the back. It starts flexion by unlocking a straight knee. Tibial nerve.",
          "src": ["popliteus", "knee"],
          "card": "msk:popliteus"
         }
        ]
       },
       {
-       "h": "Turn the shin inwards",
+       "h": "Medially rotate the tibia",
        "prompt": "Name five muscles",
        "pic": "joint-knee-turn",
        "view": "Right knee, from the inner side",
@@ -957,7 +957,7 @@
        ]
       },
       {
-       "h": "Turn the shin outwards",
+       "h": "Laterally rotate the tibia",
        "prompt": "Name the main muscle, and one that helps",
        "hide": "all",
        "items": [
@@ -977,7 +977,7 @@
       }
      ],
      "note": {
-      "t": "Tensor fasciae latae depends on the angle. With the knee nearly straight, the iliotibial band helps to straighten it. Past about 30° of bend, it helps to bend it.",
+      "t": "Tensor fasciae latae depends on the angle. With the knee nearly straight, the iliotibial band helps to extend it. Past about 30° of flexion, it helps to flex it.",
       "src": ["itb", "tfl"]
      }
     },
@@ -987,7 +987,7 @@
      "blocks": [
       {
        "move": "bend-knee",
-       "label": "Bend and straighten",
+       "label": "Flex and extend",
        "hide": "text",
        "items": [
         {
@@ -1003,18 +1003,18 @@
         },
         {
          "n": "Axial rotation",
-         "t": "With the knee bent and the foot off the ground, the shin turns in and out, most freely at a right angle.",
+         "t": "With the knee flexed and the foot off the ground, the tibia rotates medially and laterally, most freely at a right angle.",
          "src": ["grayKnee", "knee", "popliteus"],
          "card": "found:medial-rotation"
         },
         {
          "n": "Locking",
-         "t": "At the very end of straightening, with the foot on the ground, the femur turns inwards on the tibia. The knee can then stay straight with little effort.",
+         "t": "At the very end of extension, with the foot on the ground, the femur medially rotates on the tibia. The knee can then stay straight with little effort.",
          "src": ["popliteus", "grayKnee"]
         },
         {
          "n": "Unlocking",
-         "t": "Popliteus turns the femur back outwards, and the bend can begin.",
+         "t": "Popliteus undoes this by laterally rotating the femur, and flexion can begin.",
          "src": ["popliteus"]
         }
        ]
@@ -1046,13 +1046,13 @@
         },
         {
          "h": "MCL",
-         "c": ["Medial epicondyle of the femur", "Inner side of the upper tibia", "Valgus: the shin pushed outwards"],
+         "c": ["Medial epicondyle of the femur", "Inner side of the upper tibia", "Valgus: the shin angled laterally"],
          "src": ["mcl", "knee"],
          "card": "msk:mcl"
         },
         {
          "h": "LCL",
-         "c": ["Lateral epicondyle of the femur", "Outer side of the head of the fibula", "Varus: the shin pushed inwards"],
+         "c": ["Lateral epicondyle of the femur", "Outer side of the head of the fibula", "Varus: the shin angled medially"],
          "src": ["knee", "lcl"],
          "card": "msk:lcl"
         },
@@ -1120,7 +1120,7 @@
         },
         {
          "n": "By movement",
-         "t": "Multiaxial. It bends, straightens, moves out and in, and turns.",
+         "t": "Multiaxial. It flexes, extends, abducts, adducts and rotates.",
          "src": ["hip", "hipJoint"]
         },
         {
@@ -1259,7 +1259,7 @@
         },
         {
          "n": "Ischial tuberosity",
-         "t": "Sit on your hand. With the hip bent, gluteus maximus slides off it, so the bone is easy to feel.",
+         "t": "Sit on your hand. With the hip flexed, gluteus maximus slides off it, so the bone is easy to feel.",
          "src": ["graySurface"]
         },
         {
@@ -1447,7 +1447,7 @@
         },
         {
          "n": "Increased anteversion",
-         "t": "The neck points further forwards. The hip then tends to turn inwards more easily.",
+         "t": "The neck points further forwards. The hip then tends to medially rotate more easily.",
          "src": ["version", "nuhToe"],
          "pin": [0.83, 0.25]
         }
@@ -1538,7 +1538,7 @@
         },
         {
          "n": "Tight and loose",
-         "t": "Tight when the hip is straight, looser when it's bent.",
+         "t": "Tight when the hip is extended, looser when it's flexed.",
          "src": ["hipJoint", "capsSlack"]
         },
         {
@@ -1682,7 +1682,7 @@
        "items": [
         {
          "n": "As a ligament",
-         "t": "Weak. It only helps near the end of range, when the hip is well bent, brought in and turned out.",
+         "t": "Weak. It only helps near the end of range, when the hip is well flexed, adducted and laterally rotated.",
          "src": ["grayHip", "capsArkel"]
         },
         {
@@ -1699,7 +1699,7 @@
      "h": "Muscles that move it",
      "blocks": [
       {
-       "h": "Bend it",
+       "h": "Flex it",
        "pic": "joint-hip-flex",
        "view": "The front of the right hip and thigh",
        "alt": "The right hip and thigh from the front, with six muscles coloured.",
@@ -1722,28 +1722,28 @@
         },
         {
          "n": "Rectus femoris",
-         "t": "From the AIIS and just above the socket, to the patella, and on to the tibia by the patellar ligament. It straightens the knee too. Femoral nerve.",
+         "t": "From the AIIS and just above the socket, to the patella, and on to the tibia by the patellar ligament. It extends the knee too. Femoral nerve.",
          "src": ["rectus", "antThigh"],
          "pin": [0.45, 0.72],
          "card": "msk:rectus-femoris"
         },
         {
          "n": "Sartorius",
-         "t": "From the ASIS to the inner side of the upper tibia. It bends the hip, takes it out and turns it out. It bends the knee too. Femoral nerve.",
+         "t": "From the ASIS to the inner side of the upper tibia. It flexes, abducts and laterally rotates the hip. It flexes the knee too. Femoral nerve.",
          "src": ["sartorius", "femur"],
          "pin": [0.575, 0.72],
          "card": "msk:sartorius"
         },
         {
          "n": "Pectineus",
-         "t": "From the pubis to the back of the femur below the lesser trochanter. It bends the hip and brings it in. Femoral nerve, and sometimes the obturator nerve too.",
+         "t": "From the pubis to the back of the femur below the lesser trochanter. It flexes and adducts the hip. Femoral nerve, and sometimes the obturator nerve too.",
          "src": ["antThigh", "medThigh"],
          "pin": [0.61, 0.5],
          "card": "msk:pectineus"
         },
         {
          "n": "Tensor fasciae latae",
-         "t": "From the ASIS and the front of the iliac crest, to the iliotibial band. It helps bend the hip, take it out and turn it in. Superior gluteal nerve.",
+         "t": "From the ASIS and the front of the iliac crest, to the iliotibial band. It helps flex, abduct and medially rotate the hip. Superior gluteal nerve.",
          "src": ["tfl", "grayThigh"],
          "pin": [0.405, 0.385],
          "card": "msk:tensor-fasciae-latae"
@@ -1751,7 +1751,7 @@
        ]
       },
       {
-       "h": "Straighten it",
+       "h": "Extend it",
        "pic": "joint-hip-extend",
        "view": "The back of the right hip and thigh",
        "alt": "The right buttock and thigh from behind, with five muscles coloured.",
@@ -1760,28 +1760,28 @@
        "items": [
         {
          "n": "Gluteus maximus",
-         "t": "From the back of the ilium, the sacrum and the sacrotuberous ligament, to the iliotibial band and the gluteal tuberosity. It also turns the hip out. You need it for stairs, running and standing up. Inferior gluteal nerve.",
+         "t": "From the back of the ilium, the sacrum and the sacrotuberous ligament, to the iliotibial band and the gluteal tuberosity. It also laterally rotates the hip. You need it for stairs, running and standing up. Inferior gluteal nerve.",
          "src": ["gmax", "grayThigh"],
          "pin": [0.5, 0.27],
          "card": "msk:gluteus-maximus"
         },
         {
          "n": "Biceps femoris, long head",
-         "t": "The outer hamstring. From the ischial tuberosity to the head of the fibula. It bends the knee too. Tibial part of the sciatic nerve.",
+         "t": "The outer hamstring. From the ischial tuberosity to the head of the fibula. It flexes the knee too. Tibial part of the sciatic nerve.",
          "src": ["hamAnat", "hams"],
          "pin": [0.52, 0.7],
          "card": "msk:biceps-femoris"
         },
         {
          "n": "Semitendinosus",
-         "t": "An inner hamstring. From the ischial tuberosity to the inner side of the upper tibia. It bends the knee too. Tibial part of the sciatic nerve.",
+         "t": "An inner hamstring. From the ischial tuberosity to the inner side of the upper tibia. It flexes the knee too. Tibial part of the sciatic nerve.",
          "src": ["hamAnat", "hams"],
          "pin": [0.43, 0.6],
          "card": "msk:semitendinosus"
         },
         {
          "n": "Semimembranosus",
-         "t": "The deeper inner hamstring. From the ischial tuberosity to the back of the medial condyle of the tibia. It bends the knee too. Tibial part of the sciatic nerve.",
+         "t": "The deeper inner hamstring. From the ischial tuberosity to the back of the medial condyle of the tibia. It flexes the knee too. Tibial part of the sciatic nerve.",
          "src": ["hamAnat", "hams"],
          "pin": [0.388, 0.81],
          "card": "msk:semimembranosus"
@@ -1796,7 +1796,7 @@
        ]
       },
       {
-       "h": "Take it out to the side",
+       "h": "Abduct it",
        "pic": "joint-hip-abduct",
        "view": "The right hip from the side",
        "alt": "The right hip from the outer side, with two muscles coloured.",
@@ -1805,7 +1805,7 @@
        "items": [
         {
          "n": "Gluteus medius",
-         "t": "From the outer ilium to the outer side of the greater trochanter. Its front fibres also turn the hip in. Superior gluteal nerve.",
+         "t": "From the outer ilium to the outer side of the greater trochanter. Its front fibres also medially rotate the hip. Superior gluteal nerve.",
          "src": ["gmed", "grayThigh"],
          "pin": [0.41, 0.33],
          "card": "msk:gluteus-medius"
@@ -1836,7 +1836,7 @@
        ]
       },
       {
-       "h": "Bring it in",
+       "h": "Bring it towards the midline",
        "pic": "joint-hip-adduct",
        "view": "The inner thigh from the front",
        "alt": "The right thigh from the front, with three muscles on its inner side coloured.",
@@ -1882,7 +1882,7 @@
         },
         {
          "n": "Adductor magnus",
-         "t": "The biggest. Its front part runs from the lower edge of the pelvis to the linea aspera, and brings the thigh in. Obturator nerve.",
+         "t": "The biggest. Its front part runs from the lower edge of the pelvis to the linea aspera, and adducts the hip. Obturator nerve.",
          "src": ["addMag", "hip"],
          "pin": [0.545, 0.55],
          "card": "msk:adductor-magnus"
@@ -1890,7 +1890,7 @@
        ]
       },
       {
-       "h": "Turn it out",
+       "h": "Laterally rotate it",
        "pic": "joint-hip-rotators",
        "view": "Under the big buttock muscles, from behind",
        "alt": "The back of the right hip with the big buttock muscles removed, and five short muscles coloured.",
@@ -1989,7 +1989,7 @@
       }
      ],
      "note": {
-      "t": "Bending the hip changes who turns it. As it bends, most of the muscles round it pull more towards medial rotation than they did with the hip straight. So piriformis turns a straight hip out, but takes a bent one out to the side.",
+      "t": "Flexing the hip changes what rotates it. As it flexes, most of the muscles round it pull more towards medial rotation than they did with the hip extended. So piriformis laterally rotates an extended hip, but abducts a flexed one.",
       "src": ["hipTurn", "piri"]
      }
     },
@@ -2147,7 +2147,7 @@
        "items": [
         {
          "n": "Flexion",
-         "t": "The thigh comes up. With the knee bent, the thigh meets the tummy. With the knee straight, tight hamstrings stop it sooner.",
+         "t": "The thigh comes up. With the knee flexed, the thigh meets the tummy. With the knee extended, tight hamstrings stop it sooner.",
          "src": ["grayHip"],
          "card": "found:flexion"
         },
@@ -2187,13 +2187,13 @@
        "items": [
         {
          "n": "Medial rotation",
-         "t": "The femur rolls inwards. When you're sitting, your foot swings outwards.",
+         "t": "The front of the thigh turns towards the midline. When you're sitting, your foot swings laterally, away from the other one.",
          "src": ["hipJoint", "footTurn"],
          "card": "found:medial-rotation"
         },
         {
          "n": "Lateral rotation",
-         "t": "The femur rolls outwards. When you're sitting, your foot swings inwards, as it does when you rest an ankle on the other knee.",
+         "t": "The front of the thigh turns away from the midline. When you're sitting, your foot swings medially, as it does when you rest an ankle on the other knee.",
          "src": ["hipJoint", "footTurn"],
          "card": "found:lateral-rotation"
         }
@@ -2283,7 +2283,7 @@
      "tab": "Ligaments",
      "h": "Ligaments compared",
      "intro": {
-      "t": "Three ligaments are thick parts of the capsule. They wind round the neck, so straightening the hip pulls them tight and holds the head in the socket.",
+      "t": "Three ligaments are thick parts of the capsule. They wind round the neck, so extending the hip pulls them tight and holds the head in the socket.",
       "src": ["hip", "hipJoint", "capsRev"]
      },
      "blocks": [
@@ -2340,12 +2340,12 @@
         },
         {
          "h": "Below and in front",
-         "c": ["Pubofemoral", "The superior pubic ramus", "The lower front of the capsule, blending with the ligament above it", "Abduction and extension, and lateral rotation when the hip is straight"],
+         "c": ["Pubofemoral", "The superior pubic ramus", "The lower front of the capsule, blending with the ligament above it", "Abduction and extension, and lateral rotation when the hip is extended"],
          "src": ["hip", "hipJoint", "grayHip", "capsRev"]
         },
         {
          "h": "Behind",
-         "c": ["Ischiofemoral", "The ischium, below and behind the socket", "Across the back of the neck to the femur", "Medial rotation most of all. Also extension, and adduction when the hip is bent"],
+         "c": ["Ischiofemoral", "The ischium, below and behind the socket", "Across the back of the neck to the femur", "Medial rotation most of all. Also extension, and adduction when the hip is flexed"],
          "src": ["hip", "hipJoint", "capsRev", "capsArkel", "grayHip"]
         },
         {
@@ -2389,7 +2389,7 @@
        "rows": [
         {
          "h": "Broken hip",
-         "c": ["A break of the upper femur, often through the neck", "Usually a fall in an older person with thinner bones", "Pain in the hip, groin or knee. Most people can't stand on it, but some can. The leg may look shorter and turned out"],
+         "c": ["A break of the upper femur, often through the neck", "Usually a fall in an older person with thinner bones", "Pain in the hip, groin or knee. Most people can't stand on it, but some can. The leg may look shorter and laterally rotated"],
          "src": ["hipFr", "nhsBrokenHip", "msdHip"]
         },
         {
@@ -2399,7 +2399,7 @@
         },
         {
          "h": "Dislocation",
-         "c": ["The head leaves the socket, about 9 times in 10 backwards", "Great force, such as a bent knee hitting a dashboard. A replaced hip can come out much more easily", "Severe pain and a leg that won't move. The sciatic nerve is hurt in about 1 in 10"],
+         "c": ["The head leaves the socket, about 9 times in 10 posteriorly", "Great force, such as a bent knee hitting a dashboard. A replaced hip can come out much more easily", "Severe pain and a leg that won't move. The sciatic nerve is hurt in about 1 in 10"],
          "src": ["hipPost", "hipAnt", "hipJoint"]
         },
         {
@@ -2409,7 +2409,7 @@
         },
         {
          "h": "Impingement (FAI)",
-         "c": ["Extra bone on the neck (cam), the rim (pincer) or both, which pinches the labrum", "Comes on slowly, in younger, active people", "Pain in the groin with bending and turning in, such as deep squats or long sitting"],
+         "c": ["Extra bone on the neck (cam), the rim (pincer) or both, which pinches the labrum", "Comes on slowly, in younger, active people", "Pain in the groin with flexion and medial rotation, such as deep squats or long sitting"],
          "src": ["fai"]
         },
         {
@@ -2451,7 +2451,7 @@
        "items": [
         {
          "n": "Heel hooks",
-         "t": "They load the hamstrings hard with the hip deeply bent. In one report, two top climbers badly hurt theirs near the ischial tuberosity this way. One was torn off the bone. After surgery she competed again at 9 months, but not at the same level. The other had no surgery and gave up competing.",
+         "t": "They load the hamstrings hard with the hip deeply flexed. In one report, two top climbers badly hurt theirs near the ischial tuberosity this way. One was torn off the bone. After surgery she competed again at 9 months, but not at the same level. The other had no surgery and gave up competing.",
          "src": ["heelHook", "climbHip"]
         },
         {
@@ -2534,7 +2534,7 @@
         }
        ],
        "move": "hip-lift",
-       "label": "Take the leg out"
+       "label": "Abduct the hip"
       },
       {
        "h": "The back of the hip",
@@ -3344,7 +3344,7 @@
         },
         {
          "h": "Abduction",
-         "c": ["Middle of deltoid, supraspinatus", "Trapezius and serratus anterior, by turning the scapula"],
+         "c": ["Middle of deltoid, supraspinatus", "Trapezius and serratus anterior, by rotating the scapula upwards"],
          "src": ["ghj", "deltoid"],
          "card": "found:abduction"
         },
@@ -3388,20 +3388,20 @@
        "items": [
         {
          "n": "Trapezius, upper part",
-         "t": "From the skull and neck to the clavicle. It lifts the scapula, and helps turn it up.",
+         "t": "From the skull and neck to the clavicle. It elevates the scapula, and helps rotate it upwards.",
          "src": ["traps", "abductors", "scapHum"],
          "pin": [0.36, 0.28],
          "card": "msk:trapezius"
         },
         {
          "n": "Trapezius, middle part",
-         "t": "From C7 to T3, to the acromion and the spine of the scapula. Pulls the scapula back towards the backbone.",
+         "t": "From C7 to T3, to the acromion and the spine of the scapula. It retracts the scapula, back towards the backbone.",
          "src": ["traps", "abductors"],
          "pin": [0.43, 0.425]
         },
         {
          "n": "Trapezius, lower part",
-         "t": "Pulls the scapula down, and helps turn it up. The whole muscle has the accessory nerve, CN XI.",
+         "t": "It depresses the scapula, and helps rotate it upwards. The whole muscle has the accessory nerve, CN XI.",
          "src": ["traps"],
          "pin": [0.4, 0.6],
          "card": "neuro:accessory-nerve"
@@ -3490,7 +3490,7 @@
       {
        "h": "Forwards and back",
        "move": "protraction",
-       "label": "Reach forwards and pull back",
+       "label": "Protract and retract",
        "hide": "text",
        "items": [
         {
@@ -3508,9 +3508,9 @@
        ]
       },
       {
-       "h": "Turning",
+       "h": "Rotation",
        "move": "shoulder-blade-turn",
-       "label": "Turn the shoulder blade",
+       "label": "Rotate the shoulder blade",
        "hide": "text",
        "items": [
         {
@@ -3567,7 +3567,7 @@
         },
         {
          "n": "Scapula on the ribs",
-         "t": "In the same study it turned upwards by about 39°, and tipped backwards by about 21°.",
+         "t": "In the same study it rotated upwards by about 39°, and tipped backwards by about 21°.",
          "src": ["pins"],
          "card": "found:upward-rotation"
         },
@@ -3578,12 +3578,12 @@
         },
         {
          "n": "Scapula on the clavicle",
-         "t": "It turned upwards by about 11°, and tipped backwards by about 19°.",
+         "t": "It rotated upwards by about 11°, and tipped backwards by about 19°.",
          "src": ["pins"]
         },
         {
          "n": "Scapulohumeral rhythm",
-         "t": "Taught as 2 to 1: for every 2° at the glenohumeral joint, the scapula turns 1°. Measured with pins in the bones, it was 2.1 to 2.4 to 1, and it changes along the way.",
+         "t": "Taught as 2 to 1: for every 2° at the glenohumeral joint, the scapula rotates 1°. Measured with pins in the bones, it was 2.1 to 2.4 to 1, and it changes along the way.",
          "src": ["pins", "rhythm"]
         },
         {
@@ -3595,9 +3595,9 @@
        ]
       },
       {
-       "h": "Turning the arm",
+       "h": "Rotating the arm",
        "move": "rotation",
-       "label": "Turn the arm in and out",
+       "label": "Rotate the arm medially and laterally",
        "hide": "text",
        "items": [
         {
@@ -3608,7 +3608,7 @@
         },
         {
          "n": "As the arm lifts",
-         "t": "It also turns outwards, by about 10° to 50°, depending on the direction of the lift. This is thought to keep the greater tubercle clear of the acromion.",
+         "t": "It also laterally rotates, by about 10° to 50°, depending on the direction of the lift. This is thought to keep the greater tubercle clear of the acromion.",
          "src": ["pins", "turnClear"]
         },
         {
@@ -3661,7 +3661,7 @@
         },
         {
          "n": "At the acromioclavicular joint",
-         "t": "Small gliding movements, while the scapula turns on the end of the clavicle.",
+         "t": "Small gliding movements, while the scapula rotates on the end of the clavicle.",
          "src": ["grayAC", "acj"],
          "card": "msk:acromioclavicular-joint"
         }
@@ -3693,7 +3693,7 @@
         },
         {
          "h": "Inferior glenohumeral",
-         "c": ["Lower edge of the glenoid fossa", "Underside of the anatomical neck", "Front part: the ball sliding forwards and down when the arm is lifted sideways and turned out. Back part: the ball sliding backwards when the arm is lifted forwards and turned in"],
+         "c": ["Lower edge of the glenoid fossa", "Underside of the anatomical neck", "Front part: the ball sliding forwards and down when the arm is abducted and laterally rotated. Back part: the ball sliding backwards when the arm is flexed and medially rotated"],
          "src": ["grayShoulder", "ghMech", "ighl"]
         }
        ]
@@ -3851,7 +3851,7 @@
         },
         {
          "h": "Dislocation",
-         "c": ["The ball leaves the socket, nearly always forwards. The labrum and axillary nerve can be damaged too", "A fall, or force on an arm that's lifted sideways and turned out", "Sudden pain, a changed shape, and an arm that won't move. It often happens again, most of all in younger people"],
+         "c": ["The ball leaves the socket, nearly always anteriorly. The labrum and axillary nerve can be damaged too", "A fall, or force on an arm that's abducted and laterally rotated", "Sudden pain, a changed shape, and an arm that won't move. It often happens again, most of all in younger people"],
          "src": ["dislocate", "antDis"],
          "card": "neuro:axillary-nerve"
         },
@@ -3910,8 +3910,8 @@
        "hide": "text",
        "items": [
         {
-         "n": "Strength in turning the arm",
-         "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if being relatively stronger at turning in does harm.",
+         "n": "Strength in rotating the arm",
+         "t": "In one study, climbers' medial rotation was about 1.8 times as strong for their weight as other people's, and their lateral rotation about 1.4 times. More of the climbers were men, which may explain some of it. The study couldn't say if being relatively stronger at medial rotation does harm.",
          "src": ["climbStrength"]
         },
         {
@@ -3938,9 +3938,9 @@
      },
      "blocks": [
       {
-       "h": "Turning the arm out",
+       "h": "Lateral rotation",
        "move": "rotation",
-       "label": "Turn the arm in and out",
+       "label": "Rotate the arm medially and laterally",
        "hide": "text",
        "items": [
         {
@@ -3980,7 +3980,7 @@
       {
        "h": "Lifting overhead",
        "move": "shoulder-blade-turn",
-       "label": "Turn the shoulder blade",
+       "label": "Rotate the shoulder blade",
        "hide": "text",
        "items": [
         {
@@ -4044,7 +4044,7 @@
         },
         {
          "n": "For climbers",
-         "t": "One trial has tested prevention, in 84 male students. Those who added push-ups on rings, pull-ups and slow forearm turning with a weight for a year had 3 shoulder injuries, against 21 in the rest. It was small, and needs repeating.",
+         "t": "One trial has tested prevention, in 84 male students. Those who added push-ups on rings, pull-ups and slow forearm rotation with a weight for a year had 3 shoulder injuries, against 21 in the rest. It was small, and needs repeating.",
          "src": ["climbTrial", "climbRisk"]
         },
         {
@@ -4071,7 +4071,7 @@
    "place": "hand",
    "pic": "joint-cover-wrist-palm",
    "what": {
-    "t": "A rounded row of small bones sits in a shallow hollow at the end of the forearm. It bends and tilts, but it can't twist. Turning the palm over happens in the forearm.",
+    "t": "A rounded row of small bones sits in a shallow hollow at the end of the forearm. It flexes, extends and tilts to each side, but it can't rotate. Pronation and supination happen in the forearm.",
     "src": ["wrist", "radiocarpal"]
    },
    "chapters": [
@@ -4125,7 +4125,7 @@
         },
         {
          "n": "Distal radioulnar joint",
-         "t": "A pivot joint. The end of the radius swings round the head of the ulna as the palm turns over.",
+         "t": "A pivot joint. The end of the radius swings round the head of the ulna in pronation and supination.",
          "src": ["druj", "tfccAnat"],
          "card": "msk:pivot-joint"
         },
@@ -4234,7 +4234,7 @@
         },
         {
          "n": "On the back",
-         "t": "The dorsal tubercle, a small bump near the middle of the back of the radius, easiest to feel with the wrist bent forwards a little. The tendon that lifts the thumb turns round it. Also called Lister's tubercle.",
+         "t": "The dorsal tubercle, a small bump near the middle of the back of the radius, easiest to feel with the wrist flexed a little. The tendon that extends the thumb turns round it. Also called Lister's tubercle.",
          "src": ["grayArmSurface", "wristExt"]
         },
         {
@@ -4359,7 +4359,7 @@
         },
         {
          "n": "Sides",
-         "t": "A collateral ligament on each side limits tilting.",
+         "t": "A collateral ligament on each side limits side-to-side deviation.",
          "src": ["wrist"]
         },
         {
@@ -4417,7 +4417,7 @@
         },
         {
          "n": "Head of the ulna",
-         "t": "The disc rides over it as the forearm turns.",
+         "t": "The disc rides over it as the forearm pronates and supinates.",
          "src": ["tfccAnat", "druj"],
          "pin": [0.42, 0.67]
         },
@@ -4621,13 +4621,13 @@
        "hide": "text",
        "items": [
         {
-         "n": "Why you lift the wrist to grip",
-         "t": "The finger flexors cross the wrist, so on their own they would bend it too. The extensors hold it steady against them.",
+         "n": "Why you extend the wrist to grip",
+         "t": "The finger flexors cross the wrist, so on their own they would flex it too. The extensors hold it steady against them.",
          "src": ["wristExt", "extGrip"]
         },
         {
          "n": "Pure flexion takes a pair",
-         "t": "Flexor carpi radialis tilts the hand one way and flexor carpi ulnaris the other. Together they bend it straight forwards.",
+         "t": "Flexor carpi radialis also abducts the wrist, and flexor carpi ulnaris also adducts it. Together those cancel out, so the wrist flexes without tilting.",
          "src": ["handMuscles"]
         }
        ]
@@ -4805,7 +4805,7 @@
       {
        "h": "Flexion and extension",
        "move": "wrist-bend",
-       "label": "Bend the wrist",
+       "label": "Flex and extend the wrist",
        "hide": "text",
        "items": [
         {
@@ -4823,7 +4823,7 @@
        ]
       },
       {
-       "h": "Tilting to each side",
+       "h": "Radial and ulnar deviation",
        "move": "wrist-tilt",
        "label": "Tilt the hand",
        "hide": "text",
@@ -4843,14 +4843,14 @@
        ]
       },
       {
-       "h": "Turning the palm",
+       "h": "Pronation and supination",
        "move": "pronation",
-       "label": "Turn the palm",
+       "label": "Pronate and supinate",
        "hide": "text",
        "items": [
         {
          "n": "Where it happens",
-         "t": "In the forearm, not at the wrist, which can't twist. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
+         "t": "In the forearm, not at the wrist, which can't rotate. The radius crosses over the ulna, and the palmar and dorsal ligaments make the hand go with it.",
          "src": ["radiocarpal", "wrist"],
          "card": "found:pronation"
         },
@@ -4977,12 +4977,12 @@
         },
         {
          "h": "Thumb side",
-         "c": ["Radial collateral ligament, from the radial styloid to the scaphoid and trapezium", "Limits tilting to the side"],
+         "c": ["Radial collateral ligament, from the radial styloid to the scaphoid and trapezium", "Limits side-to-side deviation"],
          "src": ["wrist"]
         },
         {
          "h": "Little finger side",
-         "c": ["Ulnar collateral ligament, from the ulnar styloid to the triquetrum and pisiform", "Limits tilting to the side"],
+         "c": ["Ulnar collateral ligament, from the ulnar styloid to the triquetrum and pisiform", "Limits side-to-side deviation"],
          "src": ["wrist"]
         },
         {
@@ -5018,13 +5018,13 @@
         },
         {
          "h": "Scapholunate tear",
-         "c": ["The ligament between the scaphoid and lunate", "A fall on a wrist that's bent back", "Pain on the back of the wrist, a weak grip, and sometimes a clunk"],
+         "c": ["The ligament between the scaphoid and lunate", "A fall on a wrist that's extended", "Pain on the back of the wrist, a weak grip, and sometimes a clunk"],
          "src": ["carpalLig"],
          "card": "msk:lunate"
         },
         {
          "h": "TFCC injury",
-         "c": ["The disc or its ligaments", "A fall on the hand, a hard bend towards the little finger, or wear with age", "Pain on the little finger side, worse with twisting or leaning on the hand"],
+         "c": ["The disc or its ligaments", "A fall on the hand, forced ulnar deviation, or wear with age", "Pain on the little finger side, worse with twisting or leaning on the hand"],
          "src": ["tfccInj", "tfccAnat", "druj"],
          "card": "msk:fibrocartilage"
         },
@@ -5149,7 +5149,7 @@
    "place": "hand",
    "pic": "joint-cover-hand-pulleys",
    "what": {
-    "t": "The muscles that bend your fingers are in the forearm. Their tendons run up each finger through a row of pulleys, like the line on a fishing rod.",
+    "t": "The muscles that flex your fingers are in the forearm. Their tendons run up each finger through a row of pulleys, like the line on a fishing rod.",
     "src": ["handMuscles", "flexLac"]
    },
    "chapters": [
@@ -5173,13 +5173,13 @@
         },
         {
          "n": "Proximal interphalangeal joint",
-         "t": "PIP for short. A hinge. The middle joint of a finger, and the one that bends furthest.",
+         "t": "PIP for short. A hinge. The middle joint of a finger, and the one that flexes furthest.",
          "src": ["grayDigits", "fingerDis"],
          "pin": [0.447, 0.262]
         },
         {
          "n": "Metacarpophalangeal joint",
-         "t": "MCP for short, or knuckle. Condyloid, so it bends and also moves side to side.",
+         "t": "MCP for short, or knuckle. Condyloid, so it flexes and extends, and also abducts and adducts.",
          "src": ["mcpJoint"],
          "pin": [0.487, 0.447],
          "card": "msk:condyloid-joint"
@@ -5348,7 +5348,7 @@
        ]
       },
       {
-       "h": "How far a finger bends",
+       "h": "How far a finger flexes",
        "cols": ["Flexion"],
        "rows": [
         {
@@ -5404,7 +5404,7 @@
         },
         {
          "n": "Volar plate of the middle joint",
-         "t": "A thick pad of fibrocartilage in front. It stops the joint bending back too far. Also called the palmar plate.",
+         "t": "A thick pad of fibrocartilage in front. It stops the joint over-extending. Also called the palmar plate.",
          "src": ["fingerDis", "mcpLig"],
          "pin": [0.415, 0.415],
          "card": "msk:fibrocartilage"
@@ -5454,7 +5454,7 @@
         },
         {
          "h": "In front",
-         "c": ["The volar plate, from the neck of the metacarpal to the base of the phalanx", "Extension. It stops the knuckle bending back"],
+         "c": ["The volar plate, from the neck of the metacarpal to the base of the phalanx", "Extension. It stops the knuckle over-extending"],
          "src": ["mcpLig"]
         },
         {
@@ -5476,12 +5476,12 @@
         },
         {
          "n": "What steadies a pinch",
-         "t": "The thumb's ulnar collateral ligament, on the side facing the index finger. It can tear if the thumb is forced outwards.",
+         "t": "The thumb's ulnar collateral ligament, on the side facing the index finger. It can tear if the thumb is forced away from the index finger.",
          "src": ["uclInj"]
         },
         {
          "n": "How hands are splinted",
-         "t": "Knuckles bent 70 to 90° and fingers straight. That keeps the collateral ligaments stretched, so they don't shorten and leave the hand stiff.",
+         "t": "Knuckles flexed 70 to 90° and fingers extended. That keeps the collateral ligaments stretched, so they don't shorten and leave the hand stiff.",
          "src": ["stiff"]
         }
        ]
@@ -5539,12 +5539,12 @@
       {
        "h": "What they do",
        "move": "bowstring",
-       "label": "Bend a finger with pulleys missing",
+       "label": "Flex a finger with pulleys missing",
        "hide": "text",
        "items": [
         {
          "n": "Keep the tendon close",
-         "t": "So a small pull bends the finger a long way. Without A2 and A4, the tendon lifts off the bone like a bowstring.",
+         "t": "So a small pull flexes the finger a long way. Without A2 and A4, the tendon lifts off the bone like a bowstring.",
          "src": ["flexLac"]
         },
         {
@@ -5612,7 +5612,7 @@
        "items": [
         {
          "n": "Flexor digitorum superficialis",
-         "t": "From the medial epicondyle, ulna and radius to the middle phalanges. Bends the middle joints. Median nerve.",
+         "t": "From the medial epicondyle, ulna and radius to the middle phalanges. Flexes the middle joints. Median nerve.",
          "src": ["fdsAnat", "handMuscles"],
          "pin": [0.42, 0.72],
          "card": "msk:flexor-digitorum-superficialis"
@@ -5629,7 +5629,7 @@
        "items": [
         {
          "n": "Flexor digitorum profundus",
-         "t": "From the ulna to the last phalanges. The only muscle that bends the end joints. Median nerve for the index and middle fingers, ulnar for the ring and little.",
+         "t": "From the ulna to the last phalanges. The only muscle that flexes the end joints. Median nerve for the index and middle fingers, ulnar for the ring and little.",
          "src": ["fdpAnat", "handMuscles"],
          "pin": [0.42, 0.7],
          "card": "msk:flexor-digitorum-profundus"
@@ -5653,7 +5653,7 @@
         },
         {
          "n": "Testing them apart",
-         "t": "Hold the middle joint straight and bend the tip: that's profundus. Hold the other fingers straight and bend one at its middle joint: that's superficialis.",
+         "t": "Hold the middle joint straight and flex the tip: that's profundus. Hold the other fingers straight and flex one at its middle joint: that's superficialis.",
          "src": ["flexLac"]
         },
         {
@@ -5698,12 +5698,12 @@
        "items": [
         {
          "n": "Central slip",
-         "t": "The middle part of the tendon. It ends on the middle phalanx and straightens the middle joint.",
+         "t": "The middle part of the tendon. It ends on the middle phalanx and extends the middle joint.",
          "src": ["extLac", "slipInj"]
         },
         {
          "n": "Lateral bands",
-         "t": "One each side. They join again and end on the last phalanx, straightening the end joint. The whole sheet is called the extensor hood.",
+         "t": "One each side. They join again and end on the last phalanx, extending the end joint. The whole sheet is called the extensor hood.",
          "src": ["extLac"]
         },
         {
@@ -5738,14 +5738,14 @@
        "items": [
         {
          "n": "Abductor pollicis brevis and flexor pollicis brevis",
-         "t": "From the scaphoid, trapezium and flexor retinaculum to the thumb's first phalanx. They lift the thumb off the palm and bend its knuckle. Median nerve, with ulnar for the deep part of the flexor.",
+         "t": "From the scaphoid, trapezium and flexor retinaculum to the thumb's first phalanx. They lift the thumb off the palm and flex its knuckle. Median nerve, with ulnar for the deep part of the flexor.",
          "src": ["handMuscles"],
          "pin": [0.69, 0.73],
          "card": "msk:thenar-muscles"
         },
         {
          "n": "Lumbricals",
-         "t": "From the profundus tendons to the extensor hoods. They bend the knuckles and straighten the joints beyond. Median nerve for the first two, ulnar for the others.",
+         "t": "From the profundus tendons to the extensor hoods. They flex the knuckles and extend the joints beyond. Median nerve for the first two, ulnar for the others.",
          "src": ["lumbAnat", "handMuscles"],
          "pin": [0.45, 0.35],
          "card": "msk:lumbricals"
@@ -5804,7 +5804,7 @@
        "items": [
         {
          "n": "Dorsal interossei",
-         "t": "Four, each from two metacarpals. They spread the index and ring fingers away from the middle one, and move the middle one to either side. The first is the pad you can feel between thumb and index. Ulnar nerve.",
+         "t": "Four, each from two metacarpals. They abduct the index and ring fingers, away from the middle one, and move the middle one to either side. The first is the pad you can feel between thumb and index. Ulnar nerve.",
          "src": ["inteross", "handMuscles"],
          "pin": [0.25, 0.46],
          "card": "msk:dorsal-interossei"
@@ -5814,12 +5814,12 @@
       {
        "h": "Worth knowing",
        "move": "table-top",
-       "label": "Bend only the knuckles",
+       "label": "Flex only the knuckles",
        "hide": "text",
        "items": [
         {
          "n": "One job in common",
-         "t": "The interossei and lumbricals both bend the knuckles while straightening the two joints beyond. Try making a flat roof with your hand.",
+         "t": "The interossei and lumbricals both flex the knuckles while extending the two joints beyond. Try making a flat roof with your hand.",
          "src": ["inteross", "lumbAnat"]
         }
        ]
@@ -5949,13 +5949,13 @@
        "items": [
         {
          "n": "All three joints",
-         "t": "Superficialis bends the middle joint and profundus the end one. Both also bend the knuckle, helped by the lumbricals and interossei.",
+         "t": "Superficialis flexes the middle joint and profundus the end one. Both also flex the knuckle, helped by the lumbricals and interossei.",
          "src": ["mcpJoint", "handMuscles", "inteross"],
          "card": "found:flexion"
         },
         {
          "n": "Opening again",
-         "t": "Extensor digitorum straightens the knuckles. The small muscles help it straighten the two joints beyond.",
+         "t": "Extensor digitorum extends the knuckles. The small muscles help it extend the two joints beyond.",
          "src": ["wristExt", "inteross", "lumbAnat"],
          "card": "found:extension"
         }
@@ -5984,7 +5984,7 @@
       {
        "h": "Opposition",
        "move": "opposition",
-       "label": "Bring the thumb across",
+       "label": "Oppose the thumb",
        "hide": "text",
        "items": [
         {
@@ -6002,14 +6002,14 @@
        ]
       },
       {
-       "h": "Bending the thumb",
+       "h": "Flexing the thumb",
        "move": "thumb-bend",
-       "label": "Bend the thumb",
+       "label": "Flex the thumb",
        "hide": "text",
        "items": [
         {
          "n": "Its plane is different",
-         "t": "The thumb is turned side on to the fingers. So it bends across the palm, not towards it.",
+         "t": "The thumb is turned side on to the fingers. So it flexes across the palm, not towards it.",
          "src": ["grayCmc"]
         }
        ]
@@ -6066,22 +6066,22 @@
        "items": [
         {
          "n": "Full crimp",
-         "t": "Middle joints bent to nearly 90°, and end joints pushed back past straight, by about 20°. The wrist bends back by about 30°. Often with the thumb locked over the top.",
+         "t": "Middle joints flexed to nearly 90°, and end joints pushed back past straight, by about 20°. The wrist extends by about 30°. Often with the thumb locked over the top.",
          "src": ["gripAngles", "climbMed"]
         },
         {
          "n": "Half crimp",
-         "t": "Every joint is closer to straight than in a full crimp. The middle joints were bent to about 70°, on average.",
+         "t": "Every joint is closer to straight than in a full crimp. The middle joints were flexed to about 70°, on average.",
          "src": ["gripAngles"]
         },
         {
          "n": "Open hand",
-         "t": "Fingers draped over the hold. The middle joints vary most here. Some climbers have them nearly straight, others well bent.",
+         "t": "Fingers draped over the hold. The middle joints vary most here. Some climbers have them nearly straight, others well flexed.",
          "src": ["gripAngles"]
         },
         {
          "n": "Why crimping is hard on pulleys",
-         "t": "The more a joint is bent, the harder the tendon pulls away from the bone. In a computer model, the force on A2 was about 36 times lower on a slope than in a crimp, and on A4 about 4 times lower.",
+         "t": "The more a joint is flexed, the harder the tendon pulls away from the bone. In a computer model, the force on A2 was about 36 times lower on a slope than in a crimp, and on A4 about 4 times lower.",
          "src": ["gripForce"]
         }
        ]
@@ -6102,7 +6102,7 @@
         },
         {
          "n": "When one goes",
-         "t": "The tendon stands off the bone. It can sometimes be felt when the finger bends against resistance, but not always, so a scan is used to confirm it.",
+         "t": "The tendon stands off the bone. It can sometimes be felt when the finger flexes against resistance, but not always, so a scan is used to confirm it.",
          "src": ["climbMed", "pulleyRev"]
         }
        ]

@@ -26,6 +26,14 @@ const Icon = ({ children }: { children: preact.ComponentChildren }) => (
     {children}
   </svg>
 );
+/** A capital and a small letter, for the glossary. */
+export const Letters = () => (
+  <Icon>
+    <path d="M3 18.5L8 5.5l5 13M4.8 14h6.400" />
+    <circle cx="17.5" cy="15.2" r="3.3" />
+    <path d="M20.8 11.7v6.8" />
+  </Icon>
+);
 /** A bow, for the string tied round a finger to remember something. */
 export const Knot = () => (
   <Icon>

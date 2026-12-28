@@ -3,7 +3,12 @@
  * the bars can't move, nothing stretches and pulling down doesn't reload. The styles that go with it are in style.css.
  */
 export const box = document.getElementById("app")!;
-export const scrollTop = (y = 0) => box.scrollTo(0, y);
+/** To the top of a new screen, or to where it was left. An address can also ask for one thing on it, marked data-land, which is brought to the middle. */
+export function scrollTop(y = 0) {
+  const land = y ? null : box.querySelector("[data-land]");
+  if (land) land.scrollIntoView({ block: "center" });
+  else box.scrollTo(0, y);
+}
 
 /**
  * A picture gives up a little of its height if that's all it takes to fit the screen, so nothing scrolls by a few

@@ -3,6 +3,7 @@ import type { App } from "../app";
 import { onBody, placeOf } from "../atlas/anatomy";
 import type { Card } from "../content";
 import { AtlasIcon, Cross, Next } from "../icons";
+import { Words } from "../Look";
 import { change } from "../motion";
 import { pictures } from "../Plate";
 import { Answer, Art, FlagButton } from "./Session";
@@ -71,7 +72,9 @@ export function CardSheet({ app, card, list, open, close }: { app: App; card: Ca
           <Level app={app} id={card.id} words />
           <h2 tabIndex={-1}>{card.term}</h2>
           {card.full && <p class="full">{card.full}</p>}
-          <p class="q">{card.definition}</p>
+          <p class="q">
+            <Words t={card.definition} />
+          </p>
           <Answer card={card} />
           <div class="links">
             {onBody(card.id) && (

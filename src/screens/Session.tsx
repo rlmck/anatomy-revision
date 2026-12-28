@@ -3,6 +3,7 @@ import { type App, topicName } from "../app";
 import { askOf, type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Knot, Tick, Undo } from "../icons";
+import { Words } from "../Look";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl, shows } from "../Plate";
 import { type Case, setOf } from "../play";
@@ -141,7 +142,9 @@ export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
   const facts = FACTS.filter(([k]) => card[k]);
   return (
     <>
-      <p class={asked ? "q" : "ex"}>{card.explanation}</p>
+      <p class={asked ? "q" : "ex"}>
+        <Words t={card.explanation} />
+      </p>
       {asked && (
         <p class="asked">
           <b>You were asked:</b> {card.definition}
@@ -154,7 +157,9 @@ export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
             {facts.map(([k, name]) => (
               <tr key={k} class={k}>
                 <th scope="row">{name}</th>
-                <td>{card[k]}</td>
+                <td>
+                  <Words t={card[k]!} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -312,7 +317,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
               </h2>
               <p>
                 {card.full && <b>{card.full}. </b>}
-                {card.explanation}
+                <Words t={card.explanation} />
               </p>
               <MemoryAid card={card} />
               {pictures[card.id] && <Plate id={card.id} class="told" alt={shows(card)} eager give={180} />}

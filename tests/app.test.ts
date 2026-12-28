@@ -11,7 +11,7 @@ const go = (_: unknown, __: string, to?: string) => void (to !== undefined && (l
 vi.stubGlobal("location", { hash: "" });
 vi.stubGlobal("history", { state: null, pushState: go, replaceState: go });
 vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {} }));
-vi.stubGlobal("document", { visibilityState: "visible", addEventListener: on, querySelectorAll: () => [], getElementById: () => ({ scrollTop: 0, scrollTo() {} }), documentElement: { dataset: {} } });
+vi.stubGlobal("document", { visibilityState: "visible", addEventListener: on, querySelectorAll: () => [], getElementById: () => ({ scrollTop: 0, scrollTo() {}, querySelector: () => null }), documentElement: { dataset: {} } });
 vi.stubGlobal("addEventListener", on);
 const { App } = await import("../src/app");
 const { Store } = await import("../src/store");

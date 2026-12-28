@@ -25,7 +25,7 @@ async function look(page: Page, name: string, project: string, theme: string) {
       // The cover in Quiz me is a panel, not a button near the edge.
       if (r.width < 2 || el.closest(".sr, .tags, .tiles, [data-showing]") || el.matches(".sr, .labs *, .cover-up")) continue;
       // A small dot can still take a big tap, through its ::after.
-      const tall = Math.max(r.height, el.matches(".number") ? parseFloat(getComputedStyle(el, "::after").height) : 0);
+      const tall = Math.max(r.height, el.matches(".number, .look, .see button") ? parseFloat(getComputedStyle(el, "::after").height) : 0);
       const what = `${el.tagName.toLowerCase()} "${el.textContent!.trim().slice(0, 30)}"`;
       if (r.left < 16 || r.right > innerWidth - 16) out.push(`${what} is too close to the edge`);
       if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth && !el.matches(".number")) out.push(`${what} overflows its box`);
@@ -217,6 +217,15 @@ for (const theme of ["light", "dark"] as const)
           await page.waitForTimeout(150);
           await shot(`42-guide-${id}-${part}`);
         }
+      }
+      await page.goto("./#/guide/lowerbone");
+      await page.locator(".look").first().click();
+      await expect(page.locator(".looked:popover-open")).toBeVisible();
+      await shot("42-word");
+      for (const kind of ["bumps", "joints", "forces", "movement", "trabecula"]) {
+        await page.goto(`./#/glossary/${kind}`);
+        await expect(page.locator(".meanings li").first()).toBeVisible();
+        await shot(`46-glossary-${kind}`);
       }
       await page.goto("./#/guide/shoulder/msk:deltoid");
       await expect(page.getByRole("dialog")).toBeVisible();

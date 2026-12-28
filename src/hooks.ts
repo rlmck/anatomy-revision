@@ -39,6 +39,8 @@ export function useKeys(keys: Record<string, (() => void) | undefined>) {
       const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z";
       // Search and the list of topics cover the page, and their keys are their own.
       if (document.querySelector("dialog.search[open], dialog.picker[open]")) return;
+      // Escape shuts the meaning of a word before it does anything to the page.
+      if (e.key === "Escape" && document.querySelector(".looked:popover-open")) return;
       if (e.repeat || ((e.ctrlKey || e.metaKey) && !undo) || e.altKey || e.defaultPrevented) return;
       // The key may have been pressed on a screen that has just gone, and what had focus there no longer matters.
       const target = (e.target as HTMLElement).isConnected ? (e.target as HTMLElement) : document.body;

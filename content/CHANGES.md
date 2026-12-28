@@ -2858,3 +2858,445 @@ The back of a flashcard now leads with the answer whichever way round it's asked
 
 - Explanation, before: Visceral pleura covers the lungs; parietal pleura lines the chest wall.
 - Explanation, now: The inner layer, on the lungs, is the visceral pleura. The outer layer, on the chest wall, is the parietal pleura.
+
+## Changed on 28 December 2026
+
+The learner said that words such as "outwards" made a movement hard to picture and didn't match the terms the course uses. These 65 cards now name the movement. No facts are new. The cases, guides, joint pages, conditions, mix-ups, games and spoken questions were changed the same way.
+
+### Sagittal axis
+`found:sagittal-axis`
+
+- Explanation, before: Picture a rod through the shoulder from front to back. The arm can only swing out and in around it, which is movement in the frontal plane. Also called the anteroposterior axis.
+- Explanation, now: Picture a rod through the shoulder from front to back. The arm can only lift out to the side and come back down around it, which is movement in the frontal plane. Also called the anteroposterior axis.
+
+### Medial rotation
+`found:medial-rotation`
+
+- Answer, before: Turning a whole limb inwards around its long axis
+- Answer, now: Turning a whole limb around its long axis, so that its front moves towards the midline
+- Explanation, before: Also called internal rotation. Example: turning the arm in to press the hand on the stomach, with the elbow bent. Opposite: lateral rotation.
+- Explanation, now: Also called internal rotation. Example: pressing the hand on the stomach, with the elbow bent. Opposite: lateral rotation.
+
+### Lateral rotation
+`found:lateral-rotation`
+
+- Answer, before: Turning a whole limb outwards around its long axis
+- Answer, now: Turning a whole limb around its long axis, so that its front moves away from the midline
+
+### Inversion
+`found:inversion`
+
+- Answer, before: Turning the sole of the foot inwards
+- Answer, now: Turning the sole of the foot to face the midline
+- Explanation, before: Picture the soles turning to face each other. Most ankle sprains happen when the foot rolls this way.
+- Explanation, now: Most ankle sprains happen when the foot rolls this way. Picture the soles turning to face each other.
+
+### Eversion
+`found:eversion`
+
+- Answer, before: Turning the sole of the foot outwards
+- Answer, now: Turning the sole of the foot to face away from the midline
+
+### Upward rotation
+`found:upward-rotation`
+
+- Answer, before: Turning the shoulder blade so its bottom corner swings out, away from the spine
+- Answer, now: Turning the shoulder blade so its bottom corner swings laterally, away from the spine
+
+### Downward rotation
+`found:downward-rotation`
+
+- Answer, before: Turning the shoulder blade so its bottom corner swings back in, towards the spine
+- Answer, now: Turning the shoulder blade so its bottom corner swings medially, towards the spine
+
+### Windlass mechanism
+`msk:windlass-mechanism`
+
+- Answer, before: Bending the toes up tightens the band under the foot and lifts the arch
+- Answer, now: Extending the toes tightens the band under the foot and raises the arch
+
+### Dupuytren's contracture
+`msk:dupuytrens-contracture`
+
+- Answer, before: Thickened cords in the palm that slowly pull the fingers into a bend
+- Answer, now: Thickened cords in the palm that slowly pull the fingers into flexion
+
+### Agonist
+`msk:agonist`
+
+- Explanation, before: Also called the prime mover. Example: the quadriceps is the agonist when you straighten your knee.
+- Explanation, now: Also called the prime mover. Example: the quadriceps is the agonist in knee extension.
+
+### Antagonist
+`msk:antagonist`
+
+- Explanation, before: It usually relaxes to allow the movement. Example: the hamstrings when the quadriceps straightens the knee.
+- Explanation, now: It usually relaxes to allow the movement. Example: the hamstrings when the quadriceps extends the knee.
+
+### Synergist
+`msk:synergist`
+
+- Explanation, before: Example: biceps brachii helps brachialis to bend the elbow.
+- Explanation, now: Example: biceps brachii helps brachialis to flex the elbow.
+
+### Glenohumeral joint
+`msk:glenohumeral-joint`
+
+- Explanation, before: The head of the humerus sits in the shallow glenoid fossa of the scapula. It's the most mobile joint in the body, and the most often dislocated, usually forwards.
+- Explanation, now: The head of the humerus sits in the shallow glenoid fossa of the scapula. It's the most mobile joint in the body, and the most often dislocated, usually anteriorly.
+
+### Supraspinatus
+`msk:supraspinatus`
+
+- Answer, before: Rotator cuff muscle above the ridge of the scapula that helps lift the arm out to the side
+- Answer, now: Rotator cuff muscle above the ridge of the scapula that helps abduct the arm
+- Explanation, before: Works with deltoid to abduct the arm. It is often taught as starting the movement (the first 15°), but muscle recordings show deltoid switches on at the same time. Its tendon is the rotator cuff tendon most often torn.
+- Explanation, now: It works with deltoid, and is often taught as starting abduction (the first 15°), but muscle recordings show deltoid switches on at the same time. Its tendon is the rotator cuff tendon most often torn.
+
+### Infraspinatus
+`msk:infraspinatus`
+
+- Answer, before: Broad rotator cuff muscle below the ridge of the scapula that rotates the arm outwards
+- Answer, now: Broad rotator cuff muscle below the ridge of the scapula that laterally rotates the arm
+- Explanation, before: A powerful lateral rotator of the shoulder, helped by teres minor. The name means below the spine, the ridge across the back of the scapula.
+- Explanation, now: A powerful muscle, helped by teres minor. The name means below the spine, the ridge across the back of the scapula.
+
+### Teres minor
+`msk:teres-minor`
+
+- Answer, before: Narrow rotator cuff muscle just below infraspinatus that rotates the arm outwards
+- Answer, now: Narrow rotator cuff muscle just below infraspinatus that laterally rotates the arm
+
+### Subscapularis
+`msk:subscapularis`
+
+- Answer, before: Rotator cuff muscle that rotates the arm inwards
+- Answer, now: Rotator cuff muscle that medially rotates the arm
+- Explanation, before: Lies on the front of the scapula; the only rotator cuff muscle that medially rotates. Subscapular nerves.
+- Explanation, now: Lies on the front of the scapula. It's the only one of the four cuff muscles that turns the arm this way. Subscapular nerves.
+
+### Deltoid
+`msk:deltoid`
+
+- Answer, before: Large muscle that gives the shoulder its rounded shape and lifts the arm out to the side
+- Answer, now: Large muscle that gives the shoulder its rounded shape and abducts the arm
+
+### Serratus anterior
+`msk:serratus-anterior`
+
+- Memory aid, before: These are the roots of the long thoracic nerve. Serratus anterior turns the shoulder blade so that the arm can go right up.
+- Memory aid, now: These are the roots of the long thoracic nerve. Serratus anterior rotates the shoulder blade upwards, so that the arm can go right up.
+
+### Rhomboids
+`msk:rhomboids`
+
+- Answer, before: Muscle pair under trapezius that runs from the spine to the scapula and squeezes the shoulder blades together
+- Answer, now: Muscle pair under trapezius that runs from the spine to the scapula and retracts the shoulder blades
+- Explanation, before: Rhomboid major and minor retract the scapula. Dorsal scapular nerve.
+- Explanation, now: The pair are rhomboid major and minor. They also elevate and downwardly rotate the scapula. Dorsal scapular nerve.
+
+### Latissimus dorsi
+`msk:latissimus-dorsi`
+
+- Answer, before: Broad back muscle that pulls the arm down and back
+- Answer, now: Broad back muscle that extends and adducts the arm
+- Explanation, before: Extends, adducts and medially rotates the shoulder, e.g. in pull-ups. Thoracodorsal nerve.
+- Explanation, now: It medially rotates the arm as well. In a pull-up, it brings the raised arm down and back. Thoracodorsal nerve.
+
+### Pectoralis major
+`msk:pectoralis-major`
+
+- Answer, before: Large chest muscle that brings the arm across the body
+- Answer, now: Large chest muscle that adducts and medially rotates the arm
+- Explanation, before: Adducts and medially rotates the shoulder; the clavicular part also flexes it.
+- Explanation, now: It brings the arm across the body. The clavicular part also flexes the shoulder.
+
+### Levator scapulae
+`msk:levator-scapulae`
+
+- Action, before: Lifts the scapula; helps extend and side-bend the neck
+- Action, now: Elevates the scapula; helps extend and laterally flex the neck
+
+### Teres major
+`msk:teres-major`
+
+- Answer, before: Thick muscle from the lower tip of the scapula that turns the arm inwards and pulls it back
+- Answer, now: Thick muscle from the lower tip of the scapula that medially rotates and extends the arm
+
+### Scapulothoracic joint
+`msk:scapulothoracic-joint`
+
+- Explanation, before: It isn't a true joint: muscles hold the shoulder blade against the ribs. When you reach overhead, the shoulder blade turns here while the arm lifts at the glenohumeral joint.
+- Explanation, now: It isn't a true joint: muscles hold the shoulder blade against the ribs. When you reach overhead, the shoulder blade rotates upwards here while the arm lifts at the glenohumeral joint.
+
+### Biceps brachii
+`msk:biceps-brachii`
+
+- Answer, before: Muscle at the front of the upper arm that bends the elbow and turns the palm up
+- Answer, now: Muscle at the front of the upper arm that flexes the elbow and supinates the forearm
+- Explanation, before: The name means two heads: long and short. It is the most powerful supinator when the elbow is bent, but brachialis is the main elbow flexor.
+- Explanation, now: The name means two heads: long and short. It is the most powerful supinator when the elbow is flexed, but brachialis is the main elbow flexor.
+
+### Brachioradialis
+`msk:brachioradialis`
+
+- Answer, before: Forearm muscle that bends the elbow, especially with the thumb pointing up
+- Answer, now: Forearm muscle that flexes the elbow, especially with the thumb pointing up
+- Explanation, before: The odd one out: it sits with the forearm extensors and shares their nerve, the radial, but it flexes the elbow. It does not cross the wrist.
+- Explanation, now: The odd one out: it sits with the forearm extensors and shares their nerve, the radial. It does not cross the wrist.
+
+### Triceps brachii
+`msk:triceps-brachii`
+
+- Answer, before: Main muscle that straightens the elbow
+- Answer, now: Main muscle that extends the elbow
+
+### Supinator
+`msk:supinator`
+
+- Explanation, before: Works with biceps, the stronger partner when the elbow is bent. The deep branch of the radial nerve passes between its two heads and can be compressed there.
+- Explanation, now: Works with biceps, the stronger partner when the elbow is flexed. The deep branch of the radial nerve passes between its two heads and can be compressed there.
+
+### Flexor digitorum superficialis
+`msk:flexor-digitorum-superficialis`
+
+- Action, before: Bends the middle joints of the fingers; helps bend the knuckles and wrist
+- Action, now: Flexes the middle joints of the fingers; helps flex the knuckles and wrist
+
+### Flexor digitorum profundus
+`msk:flexor-digitorum-profundus`
+
+- Action, before: Bends the end joints of the fingers; helps bend their other joints and the wrist
+- Action, now: Flexes the end joints of the fingers; helps flex their other joints and the wrist
+
+### Iliopsoas
+`msk:iliopsoas`
+
+- Answer, before: Strongest muscle for bending the hip
+- Answer, now: Strongest muscle for flexing the hip
+
+### Gluteus medius
+`msk:gluteus-medius`
+
+- Answer, before: Main muscle that moves the leg out to the side and keeps the pelvis level on one leg
+- Answer, now: Main muscle that abducts the hip and keeps the pelvis level on one leg
+- Explanation, before: Its front fibres also turn the thigh inwards. If it is weak, the pelvis drops on the opposite side when standing on that leg (Trendelenburg sign).
+- Explanation, now: Its front fibres also medially rotate the hip. If it is weak, the pelvis drops on the opposite side when standing on that leg (Trendelenburg sign).
+
+### Piriformis
+`msk:piriformis`
+
+- Answer, before: Deep, pear-shaped buttock muscle that rotates the hip outwards
+- Answer, now: Deep, pear-shaped buttock muscle that laterally rotates the hip
+
+### Sartorius
+`msk:sartorius`
+
+- Explanation, before: Named after the Latin for tailor, because tailors sat cross-legged to sew. That position shows its actions: hip bent, out to the side and turned outwards, with the knee bent.
+- Explanation, now: Named after the Latin for tailor, because tailors sat cross-legged to sew. That position shows its actions: hip flexed, abducted and laterally rotated, with the knee flexed.
+
+### Quadriceps
+`msk:quadriceps`
+
+- Answer, before: Four muscles at the front of the thigh that straighten the knee
+- Answer, now: Four muscles at the front of the thigh that extend the knee
+
+### Hamstrings
+`msk:hamstrings`
+
+- Answer, before: Three muscles at the back of the thigh that bend the knee
+- Answer, now: Three muscles at the back of the thigh that flex the knee
+
+### Tibiofemoral joint
+`msk:knee-joint`
+
+- Answer, before: Modified hinge joint that flexes, extends and rotates slightly when bent
+- Answer, now: Modified hinge joint that flexes, extends and rotates slightly when flexed
+
+### Gastrocnemius
+`msk:gastrocnemius`
+
+- Answer, before: Two-headed calf muscle that points the foot and also crosses the knee
+- Answer, now: Two-headed calf muscle that plantarflexes the foot and also crosses the knee
+
+### Soleus
+`msk:soleus`
+
+- Answer, before: Broad, flat calf muscle just under gastrocnemius that points the foot without crossing the knee
+- Answer, now: Broad, flat calf muscle just under gastrocnemius that plantarflexes the foot without crossing the knee
+
+### Tibialis anterior
+`msk:tibialis-anterior`
+
+- Answer, before: Main muscle at the front of the shin that lifts the foot up
+- Answer, now: Main muscle at the front of the shin that dorsiflexes the foot
+- Explanation, before: Dorsiflexes and inverts the foot. If it is paralysed, the front of the foot can't be lifted, which is called foot drop. Deep fibular nerve.
+- Explanation, now: It also inverts the foot. If it is paralysed, the front of the foot can't be lifted, which is called foot drop. Deep fibular nerve.
+
+### Tibialis posterior
+`msk:tibialis-posterior`
+
+- Answer, before: Deepest calf muscle, which turns the sole inwards and supports the medial arch
+- Answer, now: Deepest calf muscle, which inverts the foot and supports the medial arch
+- Explanation, before: It also helps point the foot. If its tendon fails, the arch can collapse and cause a flat foot in adults.
+- Explanation, now: It also helps plantarflex the foot. If its tendon fails, the arch can collapse and cause a flat foot in adults.
+
+### Rectus abdominis
+`msk:rectus-abdominis`
+
+- Answer, before: Vertical muscle at the front of the belly that bends the trunk forwards
+- Answer, now: Vertical muscle at the front of the belly that flexes the trunk
+
+### External oblique
+`msk:external-oblique`
+
+- Explanation, before: It turns the trunk to the opposite side.
+- Explanation, now: It rotates the trunk to the opposite side.
+- Action, before: Side bends the trunk and rotates it to the opposite side
+- Action, now: Laterally flexes the trunk and rotates it to the opposite side
+
+### Internal oblique
+`msk:internal-oblique`
+
+- Explanation, before: Its fibres cross those of external oblique at right angles. It turns the trunk to the same side.
+- Explanation, now: Its fibres cross those of external oblique at right angles. It rotates the trunk to the same side.
+- Action, before: Side bends the trunk and rotates it to the same side
+- Action, now: Laterally flexes the trunk and rotates it to the same side
+
+### Erector spinae
+`msk:erector-spinae`
+
+- Answer, before: Long muscles running up either side of the backbone that straighten the back
+- Answer, now: Long muscles running up either side of the backbone that extend the back
+- Explanation, before: They extend the back and hold posture. Three columns, from the outside in: iliocostalis, longissimus, spinalis.
+- Explanation, now: They hold posture too. Three columns, from the outside in: iliocostalis, longissimus, spinalis.
+- Action, before: Extend the spine; one side alone side bends and rotates it
+- Action, now: Extend the spine; one side alone laterally flexes and rotates it
+
+### Quadratus lumborum
+`msk:quadratus-lumborum`
+
+- Explanation, before: Helps bend the trunk to the side and hitch the hip up, though it supplies only a small share of the side-bending force.
+- Explanation, now: Helps laterally flex the trunk and hitch the hip up, though it supplies only a small share of the force for lateral flexion.
+- Action, before: Helps side bend the trunk and hitch the hip
+- Action, now: Helps laterally flex the trunk and hitch the hip
+
+### Upper motor neuron
+`neuro:upper-motor-neuron`
+
+- Explanation, before: It never leaves the central nervous system. Damage can cause weakness, spasticity, brisk reflexes and a big toe that bends upwards when the sole is stroked (Babinski sign).
+- Explanation, now: It never leaves the central nervous system. Damage can cause weakness, spasticity, brisk reflexes and a big toe that extends when the sole is stroked (Babinski sign).
+
+### Accessory nerve
+`neuro:accessory-nerve`
+
+- Explanation, before: Tested with a shoulder shrug and turning the head against resistance.
+- Explanation, now: Tested with a shoulder shrug and head rotation against resistance.
+
+### Deep fibular nerve
+`neuro:deep-fibular-nerve`
+
+- Answer, before: Nerve that runs down the front of the shin and supplies the muscles that lift the foot
+- Answer, now: Nerve that runs down the front of the shin and supplies the muscles that dorsiflex the foot
+
+### Biceps reflex
+`neuro:biceps-reflex`
+
+- Answer, before: Slight bend of the elbow when the tendon at the front of it is tapped, testing C5 and C6
+- Answer, now: Slight flexion of the elbow when the tendon at the front of it is tapped, testing C5 and C6
+
+### Triceps reflex
+`neuro:triceps-reflex`
+
+- Answer, before: Straightening of the elbow when the tendon behind it is tapped, testing mainly C7
+- Answer, now: Extension of the elbow when the tendon behind it is tapped, testing mainly C7
+
+### Lumbricals
+`msk:lumbricals`
+
+- Answer, before: Slim hand muscles that start on tendons, and bend the knuckles while straightening the joints beyond
+- Answer, now: Slim hand muscles that start on tendons, and flex the knuckles while extending the joints beyond
+- Action, before: Bend the knuckles (MCP joints) and straighten the finger joints beyond them
+- Action, now: Flex the knuckles (MCP joints) and extend the finger joints beyond them
+
+### Palmar interossei
+`msk:palmar-interossei`
+
+- Answer, before: Small hand muscles that draw the fingers together
+- Answer, now: Small hand muscles that adduct the fingers, drawing them together
+- Action, before: Adduct the fingers; help bend the knuckles and straighten the joints beyond them
+- Action, now: Adduct the fingers; help flex the knuckles and extend the joints beyond them
+
+### Dorsal interossei
+`msk:dorsal-interossei`
+
+- Answer, before: Small hand muscles that spread the fingers apart
+- Answer, now: Small hand muscles that abduct the fingers, spreading them apart
+- Action, before: Abduct the fingers; help bend the knuckles and straighten the joints beyond them
+- Action, now: Abduct the fingers; help flex the knuckles and extend the joints beyond them
+
+### Adductor magnus
+`msk:adductor-magnus`
+
+- Explanation, before: Both parts bring the leg in. The hamstring part starts at the ischial tuberosity and also extends the hip. The femoral artery and vein pass through a gap in this muscle to reach the back of the knee.
+- Explanation, now: Both parts adduct the hip. The hamstring part starts at the ischial tuberosity and also extends the hip. The femoral artery and vein pass through a gap in this muscle to reach the back of the knee.
+
+### Adductor longus
+`msk:adductor-longus`
+
+- Explanation, before: It runs from the pubis to the middle of the femur and brings the leg in. Kicking and quick changes of direction can strain it. It forms the inner edge of the femoral triangle, at the top of the thigh.
+- Explanation, now: It runs from the pubis to the middle of the femur and adducts the hip. Kicking and quick changes of direction can strain it. It forms the inner edge of the femoral triangle, at the top of the thigh.
+
+### Pectineus
+`msk:pectineus`
+
+- Answer, before: Flat, four-sided muscle at the top of the inner thigh that brings the leg in and helps bend the hip
+- Answer, now: Flat, four-sided muscle at the top of the inner thigh that adducts the hip and helps flex it
+
+### Gracilis
+`msk:gracilis`
+
+- Explanation, before: It brings the leg in, and helps bend the knee and turn the shin inwards. It ends at the pes anserinus, beside sartorius and semitendinosus. Its tendon can be used to rebuild the anterior cruciate ligament (ACL).
+- Explanation, now: It adducts the hip, and helps flex the knee and medially rotate the tibia. It ends at the pes anserinus, beside sartorius and semitendinosus. Its tendon can be used to rebuild the anterior cruciate ligament (ACL).
+- Action, before: Adducts the hip; helps bend the knee and turn the shin inwards
+- Action, now: Adducts the hip; helps flex the knee and medially rotate the tibia
+
+### Popliteus
+`msk:popliteus`
+
+- Explanation, before: As you straighten your knee in standing, the femur turns inwards a little and the joint locks. Popliteus turns the femur back out so the knee can bend. With the foot off the floor, it turns the tibia inwards instead.
+- Explanation, now: As you extend your knee in standing, the femur medially rotates a little and the joint locks. Popliteus undoes this by laterally rotating the femur, so the knee can flex. With the foot off the floor, it medially rotates the tibia instead.
+- Action, before: Unlocks the knee, by turning the femur outwards or the tibia inwards
+- Action, now: Unlocks the knee, by laterally rotating the femur or medially rotating the tibia
+
+### Superficial fibular nerve
+`neuro:superficial-fibular-nerve`
+
+- Answer, before: Nerve that supplies the muscles on the outer side of the lower leg, which turn the sole outwards
+- Answer, now: Nerve that supplies the muscles on the outer side of the lower leg, which evert the foot
+
+### Sesamoid bone
+`msk:sesamoid-bone`
+
+- Explanation, before: The patella is the largest. It works like a pulley, and gives the quadriceps more leverage to straighten the knee. Smaller ones are found in the hands and feet.
+- Explanation, now: The patella is the largest. It works like a pulley, and gives the quadriceps more leverage to extend the knee. Smaller ones are found in the hands and feet.
+
+### Abducens nerve
+`neuro:abducens-nerve`
+
+- Answer, before: Cranial nerve VI, for turning the eye outwards
+- Answer, now: Cranial nerve VI, for turning the eye laterally, away from the nose
+- Explanation, before: It works one muscle, the lateral rectus. If the nerve is damaged, that eye drifts inwards and the person sees double.
+- Explanation, now: It works one muscle, the lateral rectus. If the nerve is damaged, that eye drifts medially and the person sees double.
+
+### Clonus
+`neuro:clonus`
+
+- Explanation, before: Usually tested at the ankle. Bend the foot up briskly, keep up the pressure, and feel for repeated beats. It's a sign of upper motor neuron damage and often comes with brisk reflexes.
+- Explanation, now: Usually tested at the ankle. Dorsiflex the foot briskly, keep up the pressure, and feel for repeated beats. It's a sign of upper motor neuron damage and often comes with brisk reflexes.
+
+### Babinski sign
+`neuro:babinski-sign`
+
+- Answer, before: Big toe bending upwards when the outer edge of the sole is stroked
+- Answer, now: Big toe extending when the outer edge of the sole is stroked

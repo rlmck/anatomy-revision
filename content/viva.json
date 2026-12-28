@@ -4,7 +4,7 @@
     "deck": "msk",
     "card": "msk:deltoid",
     "q": "What does deltoid do, and which nerve supplies it?",
-    "points": ["Lifts the arm out to the side (abduction)", "The front part flexes the arm and the back part extends it", "Axillary nerve, C5 and C6"],
+    "points": ["Abducts the arm (lifts it out to the side)", "The front part flexes the arm and the back part extends it", "Axillary nerve, C5 and C6"],
     "why": { "q": "Why test it after a dislocated shoulder?", "a": "The axillary nerve wraps round the neck of the humerus, so a dislocation can injure it." },
     "from": ["msk:deltoid", "neuro:axillary-nerve", "found:axillary"]
   },
@@ -31,8 +31,8 @@
     "deck": "msk",
     "card": "msk:quadriceps",
     "q": "Name the quadriceps. What do they do?",
-    "points": ["Rectus femoris and vastus intermedius", "Vastus lateralis and vastus medialis", "They straighten the knee", "Femoral nerve, L2 to L4"],
-    "why": { "q": "Why can one of them also bend the hip?", "a": "Rectus femoris starts on the pelvis, so it's the only one that crosses the hip." },
+    "points": ["Rectus femoris and vastus intermedius", "Vastus lateralis and vastus medialis", "They extend the knee", "Femoral nerve, L2 to L4"],
+    "why": { "q": "Why can one of them also flex the hip?", "a": "Rectus femoris starts on the pelvis, so it's the only one that crosses the hip." },
     "from": ["msk:quadriceps", "msk:rectus-femoris", "neuro:femoral-nerve"]
   },
   {
@@ -40,7 +40,7 @@
     "deck": "msk",
     "card": "msk:hamstrings",
     "q": "Name the hamstrings. Where do they start, and what do they do?",
-    "points": ["Biceps femoris, semitendinosus and semimembranosus", "They start at the ischial tuberosity, except the short head of biceps femoris", "They bend the knee and extend the hip"],
+    "points": ["Biceps femoris, semitendinosus and semimembranosus", "They start at the ischial tuberosity, except the short head of biceps femoris", "They flex the knee and extend the hip"],
     "why": { "q": "Why doesn't the short head of biceps femoris extend the hip?", "a": "It starts on the femur, so it doesn't cross the hip." },
     "from": ["msk:hamstrings", "msk:biceps-femoris", "msk:ischial-tuberosity"]
   },
@@ -58,7 +58,7 @@
     "deck": "msk",
     "card": "msk:gastrocnemius",
     "q": "How do gastrocnemius and soleus differ?",
-    "points": ["Both point the foot, through the Achilles tendon", "Gastrocnemius starts on the femur, so it also helps bend the knee", "Soleus lies underneath and doesn't cross the knee", "Both have the tibial nerve"],
+    "points": ["Both plantarflex the foot, through the Achilles tendon", "Gastrocnemius starts on the femur, so it also helps flex the knee", "Soleus lies underneath and doesn't cross the knee", "Both have the tibial nerve"],
     "why": { "q": "Why is soleus suited to standing for a long time?", "a": "It's mostly slow-twitch fibres, which resist fatigue." },
     "from": ["msk:gastrocnemius", "msk:soleus", "msk:achilles-tendon", "msk:type-i-muscle-fibres", "neuro:tibial-nerve"]
   },
@@ -94,7 +94,7 @@
     "deck": "found",
     "card": "found:dorsiflexion",
     "q": "Show me, or describe, four movements of the foot.",
-    "points": ["Dorsiflexion: the foot comes up towards the shin", "Plantarflexion: the foot points down", "Inversion: the sole turns inwards", "Eversion: the sole turns outwards"],
+    "points": ["Dorsiflexion: the foot comes up towards the shin", "Plantarflexion: the foot points down", "Inversion: the sole turns to face the other foot", "Eversion: the sole turns to face away from the other foot"],
     "why": { "q": "Why does walking on the heels test tibialis anterior?", "a": "It holds the foot up in dorsiflexion, and tibialis anterior is the strongest muscle for that." },
     "from": ["found:dorsiflexion", "found:plantarflexion", "found:inversion", "found:eversion", "msk:tibialis-anterior"]
   },
@@ -157,7 +157,7 @@
     "deck": "neuro",
     "card": "neuro:common-fibular-nerve",
     "q": "What is foot drop, and which nerve is often to blame?",
-    "points": ["The front of the foot can't be lifted", "Tibialis anterior isn't working", "Often the common fibular nerve, at the neck of the fibula"],
+    "points": ["The front of the foot can't be lifted, so dorsiflexion is weak or lost", "Tibialis anterior isn't working", "Often the common fibular nerve, at the neck of the fibula"],
     "why": { "q": "Why is the nerve easy to injure there?", "a": "It wraps round the bone just under the skin, with little to protect it." },
     "from": ["neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "msk:tibialis-anterior"]
   },
@@ -239,7 +239,7 @@
     "card": "found:pronation",
     "q": "Show me supination and pronation. What do the bones do?",
     "points": ["Supination: the palm turns to face forwards or up", "Pronation: the palm turns to face backwards or down", "In pronation, the radius crosses over the ulna"],
-    "why": { "q": "Which muscle turns the palm up most strongly when the elbow is bent?", "a": "Biceps brachii. Supinator helps." },
+    "why": { "q": "Which muscle supinates most strongly when the elbow is flexed?", "a": "Biceps brachii. Supinator helps." },
     "from": ["found:pronation", "found:supination", "msk:biceps-brachii", "msk:supinator", "msk:radius"]
   },
   {
@@ -257,7 +257,7 @@
     "card": "msk:serratus-anterior",
     "q": "One of a patient's shoulder blades sticks out from the ribs. Which muscle would you test first?",
     "points": ["Serratus anterior, which holds the scapula against the chest", "Ask them to push against a wall, and watch the scapula", "The long thoracic nerve supplies it"],
-    "why": { "q": "When do you use this muscle most?", "a": "Reaching or punching forwards, and lifting the arm. It slides the scapula round the ribs and turns it upwards." },
+    "why": { "q": "When do you use this muscle most?", "a": "Reaching or punching forwards, and lifting the arm. It protracts the scapula, sliding it round the ribs, and rotates it upwards." },
     "from": ["msk:serratus-anterior", "found:protraction"],
     "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10382883/"]
   },
@@ -267,7 +267,7 @@
     "card": "msk:trapezius",
     "q": "How would you test trapezius, and which nerve are you testing?",
     "points": ["Ask the patient to shrug while you press down", "Compare the two sides", "The accessory nerve, cranial nerve XI"],
-    "why": { "q": "How can one muscle both lift and lower the shoulder blade?", "a": "Its fibres run in different directions. The upper ones lift it, the middle ones draw it back and the lower ones pull it down." },
+    "why": { "q": "How can one muscle both elevate and depress the shoulder blade?", "a": "Its fibres run in different directions. The upper ones elevate it, the middle ones retract it and the lower ones depress it." },
     "from": ["msk:trapezius", "neuro:accessory-nerve", "found:elevation", "found:depression"]
   },
   {
@@ -276,7 +276,7 @@
     "card": "msk:hip-joint",
     "q": "Compare the acetabulofemoral (hip) joint with the glenohumeral (shoulder) joint.",
     "points": ["Both are ball-and-socket joints", "The hip's socket is deep, so it's stable", "The shoulder's socket is shallow, so it moves more"],
-    "why": { "q": "Which one dislocates more often, and which way does it usually go?", "a": "The shoulder, usually forwards." },
+    "why": { "q": "Which one dislocates more often, and which way does it usually go?", "a": "The shoulder, usually anteriorly." },
     "from": ["msk:hip-joint", "msk:glenohumeral-joint", "msk:glenoid-fossa", "msk:acetabulum", "msk:ball-and-socket-joint"]
   },
   {
@@ -293,7 +293,7 @@
     "deck": "msk",
     "card": "msk:tibialis-anterior",
     "q": "Show me how you'd test tibialis anterior.",
-    "points": ["Ask the patient to pull the foot up and in, against your hand", "Watch and feel the muscle at the front of the shin", "The deep fibular nerve supplies it"],
+    "points": ["Ask the patient to pull the foot up and in (dorsiflexion and inversion), against your hand", "Watch and feel the muscle at the front of the shin", "The deep fibular nerve supplies it"],
     "why": { "q": "What would you see if it were paralysed?", "a": "Foot drop: the front of the foot can't be lifted." },
     "from": ["msk:tibialis-anterior", "neuro:deep-fibular-nerve", "found:dorsiflexion", "found:inversion"]
   },
@@ -302,7 +302,7 @@
     "deck": "msk",
     "card": "msk:tennis-elbow",
     "q": "A patient has pain on the outer side of the elbow. How would you check for tennis elbow?",
-    "points": ["Press on the lateral epicondyle", "Ask them to bend the wrist back against your hand", "Ask them to grip something"],
+    "points": ["Press on the lateral epicondyle", "Ask them to bend the wrist back (extension) against your hand", "Ask them to grip something"],
     "why": { "q": "Which muscles are overloaded, and where do they start?", "a": "The wrist extensors. Most of them start at the lateral epicondyle." },
     "from": ["msk:tennis-elbow", "msk:lateral-epicondyle", "msk:wrist-extensors"],
     "src": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC13153552/"]
@@ -348,7 +348,7 @@
     "deck": "neuro",
     "card": "neuro:dermatome",
     "q": "What's the difference between a dermatome and a myotome? Give me an example of each.",
-    "points": ["Dermatome: the skin supplied by one spinal nerve root", "Myotome: the muscles supplied by one spinal nerve root", "For example, C6 covers the thumb, and L5 lifts the big toe"],
+    "points": ["Dermatome: the skin supplied by one spinal nerve root", "Myotome: the muscles supplied by one spinal nerve root", "For example, C6 covers the thumb, and L5 extends the big toe"],
     "why": { "q": "Why do edges on a dermatome map differ between books?", "a": "Neighbouring areas overlap, so there's no sharp line to draw." },
     "from": ["neuro:dermatome", "neuro:myotome"]
   },
@@ -377,7 +377,7 @@
     "card": "neuro:sciatic-nerve",
     "q": "Trace the sciatic nerve from the spine to the knee.",
     "points": ["It comes from the sacral plexus, with roots L4 to S3", "It crosses the buttock, usually just below piriformis", "It runs down the back of the thigh", "It splits into the tibial and common fibular nerves, usually above the knee"],
-    "why": { "q": "What does each branch do for the foot?", "a": "The tibial nerve points it down. The common fibular nerve's branches lift it and turn it out." },
+    "why": { "q": "What does each branch do for the foot?", "a": "The tibial nerve plantarflexes it. The common fibular nerve's branches dorsiflex it and evert it." },
     "from": ["neuro:sciatic-nerve", "neuro:sacral-plexus", "msk:piriformis", "neuro:tibial-nerve", "neuro:common-fibular-nerve", "neuro:deep-fibular-nerve", "msk:fibularis-longus"]
   },
   {

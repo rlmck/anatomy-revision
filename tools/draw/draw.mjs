@@ -19,7 +19,7 @@ const queue = Object.keys(all).filter((id) => !only || only.test(id));
 const count = queue.length;
 let bytes = 0;
 // Made here, one after another, because each drawing starts the kit afresh.
-const made = Object.fromEntries(queue.map((id) => { start(); const [body, alt] = all[id](); return [id, { svg: finish(body), alt }]; }));
+const made = Object.fromEntries(queue.map((id) => { start(); const [body, alt, own] = all[id](); return [id, { svg: finish(body), alt, layers: own && [...own.parts, own.clear].map((x) => finish(x)) }]; }));
 await Promise.all(
   Array.from({ length: 4 }, async () => {
     const page = await browser.newPage({ viewport: { width: 720, height: 600 }, deviceScaleFactor: 1.5 });
@@ -32,6 +32,18 @@ await Promise.all(
       writeFileSync(`${OUT}/${f}`, image);
       bytes += image.length;
       list[id] = { f, w: 720, h: 600, whole: true, drawn: made[id].alt };
+      if (made[id].layers) {
+        // Which part is at each dot, counting from 1, so that the page can colour them.
+        const inks = [];
+        for (const svg of made[id].layers) {
+          await page.evaluate((x) => void (document.querySelector("div").innerHTML = x), svg);
+          inks.push(await sharp(await page.screenshot({ omitBackground: true })).extractChannel(3).raw().toBuffer());
+        }
+        const clear = inks.pop();
+        const map = await sharp(Buffer.from(clear.map((c, i) => (c > 127 ? 0 : inks.findIndex((x) => x[i] > 127) + 1))), { raw: { width: 1080, height: 900, channels: 1 } }).toColourspace("b-w").png({ compressionLevel: 9, palette: false }).toBuffer();
+        list[id].map = `${createHash("sha256").update(map).digest("hex").slice(0, 10)}.png`;
+        writeFileSync(`${OUT}/${list[id].map}`, map);
+      }
     }
   }),
 );

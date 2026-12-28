@@ -4,21 +4,21 @@ import type { Fact } from "./conditions";
 /** Something to know, and what's covered when its block is. */
 export interface JointItem extends Fact {
   n: string;
-  /** Where its number goes on the picture, as a share of the width and height. */
+  /** A point on it in the picture, as a share of the width and height. What the whole of it covers is worked out from there (tools/atlas/regions.ts). Without one, it isn't in the picture. */
   pin?: [x: number, y: number];
   card?: string;
 }
 export interface ListBlock {
   h?: string;
   pic?: string;
-  /** Which way the picture faces. Always shown, so it can't name anything that's numbered. */
+  /** Which way the picture faces. Always shown, so it can't name anything that's coloured. */
   view?: string;
   alt?: string;
   move?: string;
   label?: string;
   /** What to call to mind while it's covered. */
   prompt?: string;
-  /** "all" leaves only the number when it's covered, and "text" leaves the name as well. "none" is for advice, which always stays on show. */
+  /** "all" leaves only the number or colour when it's covered, and "text" leaves the name as well. "none" is for advice, which always stays on show. */
   hide: "all" | "text" | "none";
   items: JointItem[];
 }
@@ -55,3 +55,5 @@ export const joints = data.list;
 export const jointSources = data.sources;
 export const jointById = new Map(joints.map((j) => [j.id, j]));
 export const titleOf = (j: JointText) => j.title ?? `${j.name} joint`;
+/** What each colour is called, for anyone who can't see it. They're `--part-1` and so on in style.css. */
+export const COLOURS = ["Red", "Blue", "Yellow", "Green", "Purple", "Orange", "Turquoise", "Pink", "Lime", "Indigo", "Brown", "Grey"];

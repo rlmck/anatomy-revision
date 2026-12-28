@@ -3,12 +3,15 @@ import { boneOf, NERVES, onBody, partsOf, type Place, PLACES, placeById, placeOf
 import { look, NONE, skeleton, type Mode, type Show } from "../../src/atlas/looks";
 import { MOTIONS, poseAt, PRESS } from "../../src/atlas/motions";
 import { type Pose, RIG, rigs } from "../../src/atlas/moves";
+import { jointById } from "../../src/atlas/joints";
 import { LABELS } from "../../src/atlas/labels";
 import { MARK_CLEAR, POINTER, viewOf, viewOfMark, WHOLE } from "../../src/atlas/stage";
 import { landmarkById, landmarks, packs, type Pack, SKULL, type Structure, structureById, structures } from "../../src/atlas/structures";
-import { BoxGeometry, ConeGeometry, CylinderGeometry, Quaternion, SphereGeometry, TubeGeometry, CatmullRomCurve3, Vector3, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, type Scene as World } from "three";
+import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, Quaternion, SphereGeometry, TubeGeometry, CatmullRomCurve3, Vector3, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PlaneGeometry, type Scene as World } from "three";
 import { type Look, type Role, type View, Viewer } from "../../src/atlas/viewer";
 import { cards } from "../../src/content";
+import { type JointItem, joints as jointPages } from "../../src/jointPages";
+import { type Region, REGIONS } from "./regions";
 
 type Sheet = "sagittal" | "midsagittal" | "frontal" | "transverse";
 type P3 = [number, number, number];
@@ -51,6 +54,16 @@ export interface Scene {
   quarter?: number;
   /** Also save where a pointer can go for every card in view. */
   label?: boolean;
+  /** Points to colour the bone round, each with how far the colour spreads, for a joint or one place on a bone. */
+  around?: readonly (readonly [x: number, y: number, z: number, r: number])[];
+  /** The only bone that takes that colour. */
+  around1?: string;
+  /** What's picked out takes the colour kept for that. */
+  lit?: boolean;
+  /** Say which part of the body it is, and where that is on a small whole figure. */
+  told?: boolean;
+  /** What a joint's page lists beside it. The picture is then left pale, and a map says where each one is so the page can colour it. */
+  items?: readonly JointItem[];
 }
 const base: Show = { place: null, layer: 1, on: NONE, parts: [], mode: "place", nerveIds: [] };
 const scene = (id: string, view: View, show: Partial<Show>, extra: Partial<Scene> = {}): Scene => ({ id, w: 720, h: 600, view, look: look({ ...base, ...show }), ...extra });
@@ -79,7 +92,7 @@ const placeScene = (id: string, place: string, view: Partial<View> = {}, show: P
   return scene(id, { ...ofPlace(p), ...view }, { place: p, ...show });
 };
 const parted = (id: string, card: string, view: Partial<View> = {}, mode: Mode = "place") => {
-  const s = forCard(card, mode);
+  const s = plainly(card, mode);
   return { ...s, id, view: { ...s.view, ...view }, find: undefined, mark: undefined } as Scene;
 };
 const posed = (id: string, view: View, pose: Pose, extra: Partial<Scene> = {}): Scene => ({ id, w: 720, h: 600, view, look: bones, pose, ...extra });
@@ -114,7 +127,7 @@ const ideas = (): Scene[] => {
   const heart = placeById.get("heart")!;
   const brain = placeById.get("brain")!;
   const inFront = ["neuro:temporal-lobe", "s:limbic-lobe", "s:insula", "s:hippocampus", "s:amygdala", ...structures.filter((x) => x.at.brain && /-nerve$/.test(x.id)).map((x) => x.id)];
-  const of = (id: string, card: string, view: Partial<View> = {}, mark = forCard(card).mark): Scene => ({ ...forCard(card), id, view: { ...forCard(card).view, ...view }, mark });
+  const of = (id: string, card: string, view: Partial<View> = {}, mark = plainly(card).mark): Scene => ({ ...plainly(card), id, view: { ...plainly(card).view, ...view }, mark });
   return [
     posed("found:anatomical-position", V3([0, 0.86, 0], 0.95), {}, { whole: true }),
     posed("found:supine", V3([0, 0.86, 0], 0.54, -90), {}, { ...lying, quarter: 3, marks: couch(-0.15) }),
@@ -144,8 +157,8 @@ const ideas = (): Scene[] => {
     scene("found:axillary", V3([-0.13, 1.3, 0], 0.22, 0), { place: placeById.get("shoulder")! }, { marks: [{ kind: "patch", at: [-0.152, 1.25, 0.06], r: 0.036 }] }),
     of("msk:tendon", "msk:achilles-tendon"),
     of("msk:ligament", "msk:mcl"),
-    { ...forCard("msk:pectoralis-major", "attach"), id: "msk:origin", find: undefined, end: ["msk:pectoralis-major", 1] },
-    { ...forCard("msk:pectoralis-major", "attach"), id: "msk:insertion", find: undefined, end: ["msk:pectoralis-major", 2] },
+    { ...plainly("msk:pectoralis-major", "attach"), id: "msk:origin", find: undefined, end: ["msk:pectoralis-major", 1] },
+    { ...plainly("msk:pectoralis-major", "attach"), id: "msk:insertion", find: undefined, end: ["msk:pectoralis-major", 2] },
     of("msk:fascia", "msk:iliotibial-band"),
     of("msk:aponeurosis", "s:palmar-aponeurosis"),
     of("msk:dupuytrens-contracture", "s:palmar-aponeurosis"),
@@ -261,7 +274,8 @@ function covers(): Scene[] {
   ];
 }
 
-function forCard(id: string, mode: Mode = "place"): Scene {
+/** Something picked out as the 3D view first shows it, in its own colours. */
+function plainly(id: string, mode: Mode = "place"): Scene {
   const mark = landmarkById.get(id);
   const place = placeOf(id)!;
   if (mark) return scene(id, { ...viewOfMark(id)!, r: 0.1 }, { place, layer: 5, parts: [boneOf(id)!], clear: MARK_CLEAR[id] ?? [] }, { mark: mark.at });
@@ -269,15 +283,136 @@ function forCard(id: string, mode: Mode = "place"): Scene {
   const v = viewOf(id, parts, place);
   return scene(id, { ...v, r: v.r * 0.98 }, { place, parts, mode, nerveIds: NERVES[id] ?? [], layer: parts[0]!.layer }, { find: parts.map((p) => p.id), mark: POINTER[id] });
 }
+/** A card's own picture. It has to be plain at a glance what's meant and where in the body it is, so there's more round it, and it takes a colour if its own is pale. */
+function forCard(id: string): Scene {
+  const s = plainly(id);
+  const mark = landmarkById.get(id);
+  const joint = jointById.get(id);
+  const view = { ...s.view, r: Math.max(s.view.r, mark ? 0.15 : 0.09), ...FRAME[id] };
+  // From an angle, the far leg gets tangled up with the near one.
+  const { at: [x, y], az } = view;
+  const one = Math.abs(x) > 0.02 && (y < 0.8 || (y < 1 && Math.abs(Math.sin((az * Math.PI) / 180)) > 0.4));
+  const made = { ...s, view, lit: true, told: true, ...(one && { halve: true, right: true }) };
+  if (mark) return { ...made, around: SPREAD[id] ?? [[...mark.at, 0.018]], around1: boneOf(id)!.id };
+  // At a joint it's the place where the bones meet that's coloured, not the whole of each bone.
+  if (joint) return { ...made, around: SPREAD[id] ?? joint.at };
+  return { ...made, look: (x, role, pack) => { const l = s.look(x, role, pack); return l.glow && (pack === "brain" ? TAN.test(x.id) : PALE.has(x.kind)) ? { ...l, tint: true } : l; } };
+}
+/** Kinds that are nearly the colour of what's round them, so picking one out takes a colour of its own. */
+const PALE = new Set<string>(["bone", "cartilage", "ligament", "tendon", "valve", "airway"]);
+/** Parts of the brain model that are pale as well. Its lobes have strong colours of their own. */
+const TAN = /spinal-cord|thalamus|basal|caudate|putamen|pallidus|lentiform|brainstem|midbrain|pons|medulla|optic|corpus-callosum/;
+/** That colour. */
+const LIT = "#dd8217";
+/** The colour of anything else that's tinted. */
+const TEAL = "#17806f";
+const hex = (c: string) => new Color(...[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255) as P3);
+/** Views that show more of the body round something, or a side it's easier to recognise from, than the 3D view starts with. */
+const BRAIN: Partial<View> = { at: [-0.03, 1.612, 0], r: 0.108 };
+const HEAD: Partial<View> = { at: [0, 1.6, 0.005], r: 0.13 };
+const FRAME: Record<string, Partial<View>> = {
+  ...Object.fromEntries("frontal-lobe parietal-lobe temporal-lobe occipital-lobe primary-motor-cortex primary-somatosensory-cortex cerebellum brainstem medulla-oblongata thalamus basal-ganglia".split(" ").map((x) => [`neuro:${x}`, BRAIN])),
+  ...Object.fromEntries("frontal-bone parietal-bones temporal-bones occipital-bone sphenoid-bone ethmoid-bone nasal-bones lacrimal-bones zygomatic-bones maxilla palatine-bones inferior-nasal-conchae vomer mandible".split(" ").map((x) => [`msk:${x}`, HEAD])),
+  "msk:lacrimal-bones": { at: [0, 1.585, 0.02], r: 0.1 },
+  ...Object.fromEntries("scaphoid lunate triquetrum pisiform trapezium trapezoid capitate hamate".split(" ").map((x) => [`msk:${x}`, { r: 0.072 }])),
+  "msk:clavicle": { at: [-0.1, 1.4, 0], r: 0.14 },
+  "msk:patella": { r: 0.12 },
+  "msk:talus": { at: [-0.08, 0.06, 0.02], az: 90, r: 0.105 },
+  "msk:calcaneus": { at: [-0.08, 0.06, 0.02], az: -100, r: 0.105 },
+  "msk:metatarsals": { at: [-0.09, 0.055, 0.02], r: 0.115 },
+  "msk:supraspinatus": { at: [-0.12, 1.36, -0.05], r: 0.14 },
+  "msk:infraspinatus": { r: 0.14 },
+  "msk:teres-minor": { at: [-0.13, 1.335, -0.06], az: 180, r: 0.14 },
+  "msk:teres-major": { at: [-0.14, 1.32, -0.06], r: 0.14 },
+  "msk:subscapularis": { r: 0.13 },
+  "msk:levator-scapulae": { r: 0.15 },
+  "msk:supinator": { r: 0.14 },
+  "msk:thenar-muscles": { at: [-0.27, 0.82, 0.03], r: 0.12 },
+  "msk:gluteus-medius": { r: 0.17 },
+  "msk:gluteus-minimus": { r: 0.17 },
+  "msk:piriformis": { r: 0.17 },
+  "msk:tensor-fasciae-latae": { r: 0.18 },
+  "msk:pelvic-floor": { at: [0, 0.87, -0.03], r: 0.15 },
+  "msk:soleus": { r: 0.21 },
+  "msk:hip-joint": { r: 0.13 },
+  "msk:acromioclavicular-joint": { r: 0.11 },
+  "msk:knee-joint": { r: 0.115 },
+  "msk:patellofemoral-joint": { r: 0.115 },
+  "msk:talocrural-joint": { r: 0.105 },
+  "msk:subtalar-joint": { at: [-0.08, 0.06, 0.01], r: 0.105 },
+  "neuro:common-fibular-nerve": { r: 0.17 },
+  "neuro:axillary-nerve": { r: 0.14 },
+  "neuro:radial-nerve": { az: -150 },
+  "neuro:femoral-nerve": { r: 0.5 },
+  "cardio:superior-vena-cava": { at: [0, 1.32, 0.02], r: 0.12 },
+  "cardio:inferior-vena-cava": { at: [-0.005, 1.25, 0.02], r: 0.13 },
+};
+/** How far each place on a bone reaches. */
+const SPREAD: Record<string, [number, number, number, number][]> = {
+  "msk:ilium": [[-0.1, 0.95, 0, 0.045], [-0.07, 0.93, -0.045, 0.036], [-0.09, 0.905, 0, 0.024]],
+  "msk:ischium": [[-0.06, 0.818, -0.045, 0.03], [-0.066, 0.848, -0.034, 0.02]],
+  "msk:pubis": [[-0.016, 0.845, 0.042, 0.022], [-0.045, 0.862, 0.034, 0.018], [-0.028, 0.822, 0.024, 0.015]],
+  // These are small beside the bones that meet there, so the colour goes a little further than in the 3D view.
+  "msk:acromioclavicular-joint": [[-0.1514, 1.4152, -0.0361, 0.022]],
+  "msk:sternoclavicular-joint": [[-0.0183, 1.3944, 0.0392, 0.021]],
+  "msk:acetabulum": [[-0.077, 0.873, 0.002, 0.03]],
+};
+
+/* ---------- where in the body a picture is ---------- */
+/** The small figure is ready-made facing eight ways, and a picture uses the nearest. */
+const turned = (az: number) => ((Math.round(az / 45) * 45) % 360 + 360) % 360;
+const figureView = (az: number): View => ({ at: [0, 0.862, 0], r: 0.92, az, el: 0, wide: 0.5 });
+const FIGURE = { w: 200, h: 400 };
+const figures = (): Scene[] => [0, 45, 90, 135, 180, 225, 270, 315].map((az) => ({ ...scene(`figure-${az}`, figureView(az), { layer: 1 }), ...FIGURE, whole: true }));
+/** Regions that their place alone doesn't settle. */
+const REGION: Record<string, string> = {
+  "msk:atlas": "Neck",
+  "msk:pectoralis-major": "Chest",
+  "msk:serratus-anterior": "Chest",
+  "msk:trapezius": "Upper back",
+  "msk:latissimus-dorsi": "Back",
+  "msk:erector-spinae": "Back",
+  "neuro:spinal-cord": "Back",
+  "neuro:dorsal-root": "Backbone",
+  "neuro:ventral-root": "Backbone",
+  "msk:pelvic-floor": "Lower body",
+  "msk:tensor-fasciae-latae": "Right leg",
+  "msk:greater-trochanter": "Right leg",
+  "msk:hip-joint": "Lower body",
+  "neuro:lumbar-plexus": "Belly",
+  "neuro:vagus-nerve": "Neck and chest",
+  "cardio:diaphragm": "Chest and belly",
+  "cardio:aorta": "Chest",
+  "cardio:superior-vena-cava": "Chest",
+  "cardio:inferior-vena-cava": "Chest",
+};
+/** Which part of the body it is and from which side, in everyday words that name nothing in it. A test checks that against every Pulse question. */
+function saying(id: string, { at: [x, y], r, az, el }: View): string {
+  const pack = structureById.get(id)?.at.body ? "body" : (Object.keys(structureById.get(id)?.at ?? { body: 1 })[0] as Pack);
+  const limb = Math.abs(x) > 0.02 && (y < 0.8 || Math.abs(x) > 0.16);
+  const region = REGION[id] ?? (pack === "heart" ? "Heart" : pack === "brain" && y > 1.5 && r < 0.2 ? "Head" : y > 1.53 ? "Head" : y > 1.44 ? "Neck" : limb && y < 0.13 ? "Right foot" : limb && y < 0.82 && Math.abs(x) < 0.2 ? "Right leg" : limb && y < 0.87 ? "Right hand" : limb && y < 1.3 ? "Right arm" : Math.abs(x) > 0.08 && y > 1.28 ? "Right shoulder" : y > 1.2 ? (Math.abs(turned(az) - 180) < 50 ? "Upper back" : "Chest") : y > 0.98 ? (Math.abs(turned(az) - 180) < 50 ? "Lower back" : "Belly") : "Pelvis");
+  const right = region.startsWith("Right");
+  const side = (((az % 360) + 540) % 360) - 180;
+  const turn = Math.abs(side);
+  const from = el > 50 ? "above" : el < -50 ? "below" : turn <= 28 ? "the front" : turn >= 152 ? "behind" : turn > 62 && turn < 118 ? (right ? (side < 0 ? "the outer side" : "the inner side") : "the side") : turn < 90 ? "the front and side" : "behind and the side";
+  // "Front" would point to the frontal bone.
+  return region === "Head" && from === "the front" ? "Face, straight on" : `${region}, from ${from}`;
+}
 
 /* ---------- joints in full ---------- */
-/** One right leg with only the parts named, for the numbered pictures in content/joints.json. The numbers are placed by eye on the finished picture, so look at them again if a view changes. */
-const jointScene = (id: string, view: View, only: RegExp, h = 640, { tint, faint }: { tint?: RegExp; faint?: RegExp } = {}): Scene => ({
+const LISTS = new Map(jointPages.flatMap((j) => j.chapters.flatMap((c) => c.blocks.flatMap((b) => ("items" in b && b.pic ? [[b.pic, b.items] as const] : [])))));
+/** A picture beside a list keeps nothing tinted, because the page colours each thing in the list. */
+const listed = (s: Scene): Scene => {
+  const items = LISTS.get(s.id);
+  return items ? { ...s, items, look: (x, role, pack) => ({ ...s.look(x, role, pack), tint: false }) } : s;
+};
+/** One right leg with only the parts named, for the pictures in content/joints.json. What each thing covers is in regions.ts, so look at that again if a view changes. */
+const jointScene = (id: string, view: View, only: RegExp, h = 640, { tint, faint }: { tint?: RegExp; faint?: RegExp } = {}): Scene => listed({
   id: `joint-${id}`, w: 720, h, view, halve: true, right: true,
   look: (s, role, pack) => (role || (pack !== "body" && !tint?.test(s.id)) || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1, tint: pack === "body" && tint?.test(s.id), faint: faint?.test(s.id) ? 0.35 : 0 }),
 });
 /** The same for the wrist and hand, with fingers up, and with parts from the hand's own file. */
-const handScene = (id: string, view: View, only: RegExp, h = 640, { tint, ...extra }: Partial<Scene> & { tint?: RegExp } = {}): Scene => ({
+const handScene = (id: string, view: View, only: RegExp, h = 640, { tint, ...extra }: Partial<Scene> & { tint?: RegExp } = {}): Scene => listed({
   id: `joint-${id}`, w: 720, h, view, halve: true, right: true, over: true,
   look: (s, role) => (role || !only.test(s.id) || (s.at.body && s.at.body[0] > 0.02) ? { solid: 0 } : { solid: 1, tint: tint?.test(s.id) }),
   ...extra,
@@ -316,6 +451,8 @@ const hands = (): Scene[] => [
   handScene("hand-nerves", { ...V3([-0.268, 0.795, 0.035], 0.103), wide: 0.85 }, and("^neuro:(median|ulnar)-nerve$|branches?-(median|ulnar)$|branch-ulnar"), 800),
   handScene("hand-arteries", { ...V3([-0.268, 0.795, 0.035], 0.103), wide: 0.85 }, and("palmar-arch$|palmar-(digital|metacarpal)-arteries|^cardio:(radial|ulnar)-artery$|(radial|ulnar)-artery"), 800),
 ];
+/** The picture at the top of each joint's page and on its link, in the body's own colours. */
+const fronts = (all: readonly Scene[]): Scene[] => ["knee-front", "shoulder-front", "hip-bones", "wrist-palm", "hand-pulleys"].map((id) => ({ ...all.find((s) => s.id === `joint-${id}`)!, id: `joint-cover-${id}`, items: undefined }));
 const joints = (): Scene[] => [
   ...hands(),
   jointScene("knee-bones", V3([-0.082, 0.432, 0], 0.078, -12), /^msk:(femur|tibia|fibula|patella)$/),
@@ -390,7 +527,7 @@ function motions(): Scene[] {
 }
 
 /** For checking by eye: every muscle with where it starts in red and where it ends in blue. */
-export const attachments = (): Scene[] => cards.filter((c) => c.origin && onBody(c.id)).map((c) => ({ ...forCard(c.id, "attach"), id: `attach-${c.id}`, mark: undefined, find: [] }));
+export const attachments = (): Scene[] => cards.filter((c) => c.origin && onBody(c.id)).map((c) => ({ ...plainly(c.id, "attach"), id: `attach-${c.id}`, mark: undefined, find: [] }));
 
 export function scenes(): Scene[] {
   const out: Scene[] = [];
@@ -404,7 +541,9 @@ export function scenes(): Scene[] {
   for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
   // The way in to Diagnose: a hand with the skin turning to glass over a pulley.
   out.push(handScene("skin", V3([-0.273, 0.795, 0.035], 0.115), /^hand:(skin|nails)$/, 720));
-  out.push(...ideas(), ...covers(), ...motions(), ...joints());
+  out.push(...figures());
+  const inFull = joints();
+  out.push(...ideas(), ...covers(), ...motions(), ...inFull, ...fronts(inFull));
   for (const [id, l] of Object.entries(LABELS)) out.push(scene(id, l.view, {}, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
 }
@@ -474,6 +613,64 @@ function inked(list: readonly Mark[]) {
   return g;
 }
 
+/* ---------- where each thing in a joint's list is ---------- */
+/** How many dots of the map there are to a unit of the picture. A phone shows about as many. */
+const FINE = 1.5;
+/** A closed curve through the points, or straight lines between them. */
+function outline(ctx: CanvasRenderingContext2D, pts: readonly (readonly [number, number])[], smooth: boolean, w: number, h: number) {
+  const at = (i: number) => pts[(i + pts.length) % pts.length]!.map((v, k) => (v / 100) * (k ? h : w)) as [number, number];
+  ctx.beginPath();
+  ctx.moveTo(...at(0));
+  for (let i = 0; i < pts.length; i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    if (smooth) ctx.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, ...c);
+    else ctx.lineTo(...c);
+  }
+  ctx.fill();
+}
+/** Which thing in the list is at each dot, counting from 1. `who` says which structure is there, and `solid` whether anything is. */
+function chart(id: string, items: readonly JointItem[], w: number, h: number, who: (x: number, y: number) => string | undefined, solid: (x: number, y: number) => boolean) {
+  const under = Array.from({ length: w * h }, (_, i) => who(i % w, Math.floor(i / w)));
+  const c = document.createElement("canvas");
+  [c.width, c.height] = [w, h];
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  const found = items.flatMap((x, n) => {
+    if (!x.pin) return [];
+    const r: Region = REGIONS[id]?.[x.n] ?? {};
+    const pin = Math.floor(x.pin[1] * h) * w + Math.floor(x.pin[0] * w);
+    const drawn = r.blobs || r.cuts || r.dabs;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of r.blobs ?? []) outline(ctx, p, true, w, h);
+    for (const p of r.cuts ?? []) outline(ctx, p, false, w, h);
+    for (const [px, py, far] of r.dabs ?? []) {
+      ctx.beginPath();
+      ctx.arc((px / 100) * w, (py / 100) * h, (far / 100) * w, 0, 7);
+      ctx.fill();
+    }
+    const ink = ctx.getImageData(0, 0, w, h).data;
+    const on = (s: string) => (r.on ? r.on.test(s) : s === under[pin]);
+    const dots: number[] = [];
+    for (let i = 0; i < under.length; i++) {
+      const s = under[i];
+      if ((s && r.ids?.test(s)) || (drawn ? ink[i * 4 + 3]! > 127 && (s ? on(s) : r.gap) : !r.ids && s && on(s))) dots.push(i);
+    }
+    if (dots.length < w * h * 0.0004) console.error(`${id}: ${x.n} has almost nothing to colour`);
+    return [{ n: n + 1, dots }];
+  });
+  // Something small in front of something big is still seen.
+  const map = new Uint8Array(w * h);
+  for (const f of found.sort((a, b) => b.dots.length - a.dots.length)) for (const i of f.dots) map[i] = f.n;
+  // The soft edge of the figure belongs to whatever it's the edge of.
+  for (let turn = 0; turn < 2; turn++) {
+    const was = map.slice();
+    for (let i = w; i < map.length - w; i++) if (!was[i] && !under[i] && solid(i % w, Math.floor(i / w))) map[i] = was[i - 1] || was[i + 1] || was[i - w] || was[i + w] || 0;
+  }
+  const img = new ImageData(w, h);
+  map.forEach((n, i) => img.data.set([n, n, n, 255], i * 4));
+  ctx.putImageData(img, 0, 0);
+  return url(c);
+}
+
 const canvas = document.querySelector("canvas")!;
 let viewer: Viewer | null = null;
 const SCALE = 2;
@@ -492,11 +689,27 @@ function inside(is: (x: number, y: number) => boolean, [x, y]: [number, number])
   return [best[0], best[1]];
 }
 
+type Aimed = Viewer & { aim(v: View): void };
+/** What to say about where a picture is, and where to mark it on the small figure, as shares of that. */
+function told(viewer: Viewer, id: string, view: View) {
+  const v = viewer as unknown as Aimed;
+  const az = turned(view.az);
+  const [w, h] = [FIGURE.w, FIGURE.h];
+  v.resize(w, h, { top: 0, right: 0, bottom: 0, left: 0 });
+  v.setPose({});
+  v.aim(figureView(az));
+  const [x, y] = v.project(view.at);
+  const [, edge] = v.project([view.at[0], view.at[1] + view.r, view.at[2]]);
+  return { say: saying(id, view), az, at: [+(x / w).toFixed(3), +(y / h).toFixed(3)], r: +((y - edge) / h).toFixed(3) };
+}
 export async function shoot(ids: string[]) {
   viewer ??= new Viewer(canvas, WHOLE, true);
-  const v = viewer as unknown as Viewer & { draw(t: number): void; view: View; goal: View; read(x: number, y: number, w: number, h: number, s: number): Uint8Array; who(d: Uint8Array, i: number): Structure | null; setPose(p: Pose): void; scene: World; makeStrands(id: string, most: number): unknown[]; drawStrands(list: unknown[], tight: number): void };
+  const v = viewer as unknown as Viewer & { draw(t: number): void; view: View; goal: View; read(x: number, y: number, w: number, h: number, s: number): Uint8Array; who(d: Uint8Array, i: number): Structure | null; setPose(p: Pose): void; scene: World; shared: Record<string, { value: unknown }>; makeStrands(id: string, most: number): unknown[]; drawStrands(list: unknown[], tight: number): void };
   v.glass();
   await Promise.all(packs.map((p) => v.load(p)));
+  const kinds = [v.shared.uKind!.value, v.shared.uShade!.value] as Color[][];
+  // Pale, so that a colour laid over it comes out true, with just enough left to tell muscle from bone.
+  const pale = [hex("#f3eee4"), hex("#b8aea2")].map((to, i) => kinds[i]!.map((c) => c.clone().lerp(to, 0.84)));
   const list = [...scenes(), ...attachments()];
   const out = [];
   for (const id of ids) {
@@ -514,12 +727,32 @@ export async function shoot(ids: string[]) {
     v.ledge(s.hold ? PRESS : null);
     v.setPose(s.pose ?? {});
     v.setLook(s.look, true);
+    [v.shared.uKind!.value, v.shared.uShade!.value] = s.items ? pale : kinds;
+    v.shared.uJoint!.value = hex(s.lit ? LIT : TEAL);
+    v.mark(s.around1 ? [] : (s.around ?? []));
     const extra = (s.sheets || s.marks) && new Group().add(sheets(s.sheets ?? []), inked(s.marks ?? []));
     v.both(!!s.both);
     if (extra) v.scene.add(extra);
     if (s.pull?.length) v.drawStrands(s.pull.flatMap((m) => v.makeStrands(m, s.pull!.length > 1 ? 6 : 9)), s.tight!);
     v.draw(performance.now());
-    const png = url(canvas);
+    let png = url(canvas);
+    if (s.around1) {
+      // The colour spreads through the air to whatever is near, so only the bone it's about is taken from the coloured picture.
+      const c = document.createElement("canvas");
+      [c.width, c.height] = [canvas.width, canvas.height];
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(canvas, 0, 0);
+      const plain = ctx.getImageData(0, 0, c.width, c.height);
+      v.mark(s.around!);
+      v.draw(performance.now());
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(canvas, 0, 0);
+      const lit = ctx.getImageData(0, 0, c.width, c.height).data;
+      const d = v.read(0, 0, s.w, s.h, SCALE);
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (v.who(d, ((c.height - 1 - y) * c.width + x) * 4)?.id === s.around1) for (let k = 0, i = (y * c.width + x) * 4; k < 4; k++) plain.data[i + k] = lit[i + k]!;
+      ctx.putImageData(plain, 0, 0);
+      png = url(c);
+    }
     if (extra) v.scene.remove(extra);
     const spots = v.spots();
     // A nerve's pointer goes on the nerve itself, not on its biggest branch.
@@ -564,7 +797,18 @@ export async function shoot(ids: string[]) {
       c.getContext("2d")!.putImageData(img, 0, 0);
       map = { png: url(c), ids: names };
     }
-    out.push({ metre: Math.hypot(up[0]! - here[0]!, up[1]! - here[1]!) * 100, view: s.view, whole: !!s.whole, id, w: s.w, h: s.h, png, map, quarter: s.quarter ?? 0, targets: s.label ? targets : null, at: at && [+(at[0]! / s.w).toFixed(4), +(at[1]! / s.h).toFixed(4)], seen: mine?.size ?? null });
+    if (s.items) {
+      const [w, h] = [s.w * FINE, s.h * FINE];
+      const d = v.read(0, 0, s.w, s.h, FINE);
+      const c = document.createElement("canvas");
+      [c.width, c.height] = [w, h];
+      const ctx = c.getContext("2d", { willReadFrequently: true })!;
+      ctx.drawImage(canvas, 0, 0, w, h);
+      const seen = ctx.getImageData(0, 0, w, h).data;
+      map = { png: chart(id, s.items, w, h, (x, y) => v.who(d, ((h - 1 - y) * w + x) * 4)?.id, (x, y) => seen[(y * w + x) * 4 + 3]! > 8) };
+    }
+    out.push({ from: s.told ? told(v, id, s.view) : null, metre: Math.hypot(up[0]! - here[0]!, up[1]! - here[1]!) * 100, view: s.view, whole: !!s.whole, id, w: s.w, h: s.h, png, map, quarter: s.quarter ?? 0, targets: s.label ? targets : null, at: at && [+(at[0]! / s.w).toFixed(4), +(at[1]! / s.h).toFixed(4)], seen: mine?.size ?? null });
   }
+  [v.shared.uKind!.value, v.shared.uShade!.value] = kinds;
   return out;
 }

@@ -12,7 +12,7 @@ import { dayKey, daysBetween } from "./dates";
 export type Ask = "bone" | "spot" | "joint" | "muscle" | "nerve" | "knee" | "part";
 export const ASKS: Record<Ask, string> = {
   bone: "Which bone is lit up?",
-  spot: "What's in the ring?",
+  spot: "Which part of the bone is lit up?",
   joint: "Which joint is lit up?",
   muscle: "Which muscle is lit up?",
   nerve: "Which nerve is lit up?",

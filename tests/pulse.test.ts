@@ -54,6 +54,20 @@ it("has a card and a picture for every question, and brings none of the first 25
   expect(new Set(first).size).toBe(first.length);
 });
 
+it("says where in the body each picture is, in words that give nothing away", () => {
+  const all = plates as unknown as Record<string, { f: string; from?: { say: string; az: number; at: number[]; r: number } }>;
+  const words = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !["the", "and", "from"].includes(w));
+  for (const { items } of editions as Edition[])
+    for (const [, id, ...wrong] of items) {
+      const from = all[id!]!.from!;
+      expect(from?.say, id).toMatch(/^[A-Z].+, (from|straight) \w+/);
+      expect(all[`figure-${from.az}`]?.f, id).toBeTruthy();
+      for (const v of from.at) expect(v > 0 && v < 1, id).toBe(true);
+      // Not even part of a word: "front" would point to the frontal bone.
+      for (const said of words(from.say)) for (const x of [id!, ...wrong]) for (const w of words(cardById.get(x)!.term)) expect(w.startsWith(said) || said.startsWith(w), `${id}: "${from.say}" and ${x}`).toBe(false);
+    }
+});
+
 it("sends a score that reads back the same and says nothing about the questions", () => {
   const mine = go([[0, true], [21, true], [40, false], [600, true]]);
   const code = encode(mine, "me1");

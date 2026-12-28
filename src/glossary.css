@@ -5,7 +5,7 @@
 .look { display: inline; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted 1.5px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; -webkit-user-select: text; user-select: text; }
 /* The line is too low for a fingertip, so the tap reaches a little above and below it. */
 .look, .meanings .see button { position: relative; }
-.look::after { content: ""; position: absolute; inset: -11px 0; }
+.look::after { content: ""; position: absolute; inset: -12px 0; }
 .meanings .see button::after { content: ""; position: absolute; inset: -8px 0; }
 .look:hover { text-decoration-color: currentColor; }
 /* Without anchors, an older browser shows it along the bottom instead. */
@@ -42,10 +42,8 @@
 .meanings .shot img, .looked .shot img { position: absolute; max-width: none; }
 .shot > i { position: absolute; width: 11px; height: 11px; margin: -5.5px; border: 2px solid var(--sheet); border-radius: 50%; background: var(--ink); }
 .meanings .shot { width: 92px; height: 92px; border-radius: 14px; }
-/* The word that was asked for. Its box is drawn behind, so the words stay in line with the rest. */
-.meanings .on { position: relative; border-color: transparent; }
-.meanings .on::before { content: ""; position: absolute; z-index: -1; inset: 0 -14px; border-radius: 18px; background: var(--sheet); }
-.meanings { position: relative; z-index: 0; }
+/* The word that was asked for. Its box is widened by a shadow on each side, so the words stay in line with the rest. */
+.meanings .on { border-color: transparent; border-radius: 18px; background: var(--sheet); box-shadow: -14px 0 var(--sheet), 14px 0 var(--sheet); }
 
 @media (min-width: 900px) {
   .guides .named { justify-content: flex-start; gap: 28px; }

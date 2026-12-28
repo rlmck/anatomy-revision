@@ -1,4 +1,4 @@
-import { useId } from "preact/hooks";
+import { useId, useState } from "preact/hooks";
 import { pickOut, type Word } from "./glossary";
 import { pictures, plateUrl } from "./Plate";
 import { box } from "./shell";
@@ -27,14 +27,16 @@ const asking = () => /^#\/(session|round)/.test(location.hash);
 
 function Look({ word, as }: { word: Word; as: string }) {
   const id = useId();
+  // Its picture is only fetched once it's asked for.
+  const [open, setOpen] = useState(false);
   return (
     <>
       {/* The tap belongs to the word, not to whatever the sentence sits in. */}
       <button type="button" class="look" popovertarget={id} onClick={(e) => e.stopPropagation()}>
         {as}
       </button>
-      <span id={id} popover="auto" class="looked" onClick={(e) => e.stopPropagation()}>
-        {word.pic && <Shot word={word} />}
+      <span id={id} popover="auto" class="looked" onBeforeToggle={(e) => setOpen(e.newState === "open")} onClick={(e) => e.stopPropagation()}>
+        {open && word.pic && <Shot word={word} />}
         <span class="says">
           <b>{word.name}</b>
           {word.plural && <i>plural {word.plural}</i>}

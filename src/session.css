@@ -3,7 +3,12 @@
 .card h1 { font-size: var(--h-phone, 46px); }
 .card h1.def { font-size: 30px; line-height: 1.2; text-wrap: pretty; }
 .card { padding: 0 12px 12px; }
-.face { flex: 1; display: flex; flex-direction: column; border-radius: 26px; background: var(--sheet); overflow: hidden; }
+.face { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: 26px; background: var(--sheet); overflow: hidden; }
+/* Turns the card back to its question. As quiet as it can be, because tapping anywhere on the card does the same.
+   A pale disc, smaller than what can be tapped, keeps it readable on a phone, where it sits on the picture. */
+.turn-back { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 5px solid transparent; border-radius: 50%; background: color-mix(in srgb, var(--sheet) 72%, transparent) padding-box; color: var(--soft); }
+.turn-back .ico { width: 21px; height: 21px; }
+.turn-back:hover { color: var(--ink); }
 /* The question is on the back of the card, in the full colour of the subject. The answer is on its white side. */
 .ask .face { --face: var(--btn); --on-face: var(--on-btn); background: var(--face); color: var(--on-face); cursor: pointer; }
 :root[data-theme="dark"] .ask .face { --face: var(--tint); --on-face: var(--ink); }
@@ -75,6 +80,7 @@
   .card .name { font-size: 19px; }
   .answer .face { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(600px, 100vh - 190px); }
   .answer .art { height: 100%; }
+  .turn-back { top: 14px; right: 14px; }
   .answer article { align-self: center; padding: 30px 48px; }
   .answer h1 { font-size: min(calc(var(--h-laptop) * 0.86), 58px); margin: 4px 0 10px; }
   .answer h1.def { margin: 8px 0 6px; font-size: 34px; }

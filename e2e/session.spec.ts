@@ -1,5 +1,5 @@
-import { expect } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, tap, test, nameOnBack } from "./helpers";
+import { expect, type Locator } from "@playwright/test";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, stored, tap, test, nameOnBack } from "./helpers";
 
 test("one tap from opening the app to the first question", async ({ page, hasTouch }) => {
   await open(page);
@@ -49,6 +49,57 @@ test("the back of a flashcard doesn't just repeat the front", async ({ page }) =
     await expect(page.locator(".card.ask")).toBeVisible();
   }
   expect(seen.size).toBe(2);
+});
+for (const how of ["touch", "keyboard"] as const)
+  test(`a card turns back over by ${how}, as often as wanted, and nothing is saved until it's rated`, async ({ page, hasTouch }) => {
+    await open(page);
+    await page.keyboard.press("Enter");
+    const h1 = page.getByRole("heading", { level: 1 });
+    const front = (await h1.textContent())!;
+    const press = presser(page, how, !!hasTouch);
+    const back = page.getByRole("button", { name: "Turn the card back over" });
+    await expect(back).toHaveCount(0);
+    for (let i = 0; i < 2; i++) {
+      await press("show");
+      await expect(page.locator(".card.answer")).toBeVisible();
+      await expect(back).toBeInViewport({ ratio: 1 });
+      await (how === "keyboard" ? page.keyboard.press("Space") : tap(back, hasTouch));
+      await expect(page.locator(".card.ask")).toBeVisible();
+      await expect(h1).toHaveText(front);
+      await expect(h1).toBeFocused();
+      await expect(page.locator(".rate")).toHaveCount(0);
+      expect(await position(page)).toEqual([1, expect.any(Number)]);
+    }
+    expect((await stored(page)).cards).toEqual([]);
+    await press("show");
+    await press("knew");
+    await expect(page.locator(".count")).toHaveText(/^2 of/);
+  });
+
+test("tapping the card turns it over and back, but not twice at once, nor from something on it", async ({ page, hasTouch }) => {
+  await open(page);
+  await page.keyboard.press("Enter");
+  const hit = async (l: Locator) => {
+    const b = (await l.boundingBox())!;
+    const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+    await (hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  };
+  const face = page.locator(".face");
+  await face.waitFor();
+  await page.waitForTimeout(500);
+  // A double tap only turns it once.
+  await hit(face);
+  await hit(face);
+  await page.waitForTimeout(500);
+  await expect(page.locator(".card.answer")).toBeVisible();
+  const flag = page.getByRole("button", { name: "Flag this card" });
+  await flag.scrollIntoViewIfNeeded();
+  await hit(flag);
+  await expect(page.getByRole("button", { name: "Flagged" })).toBeVisible();
+  await expect(page.locator(".card.answer")).toBeVisible();
+  await page.waitForTimeout(500);
+  await hit(page.locator(".answer .art"));
+  await expect(page.locator(".card.ask")).toBeVisible();
 });
 
 test("an interrupted session carries on from the same card", async ({ page, context }) => {

@@ -2,7 +2,7 @@ import { useRef, useState } from "preact/hooks";
 import { type App, topicName } from "../app";
 import { askOf, type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
-import { Cross, Flag, Knot, Tick, Undo } from "../icons";
+import { Cross, Flag, Knot, Tick, Turn, Undo } from "../icons";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl, shows } from "../Plate";
 import { type Case, setOf } from "../play";
@@ -194,24 +194,33 @@ export function Art({ card }: { card: Card }) {
 function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   // After a slip, the answer is already up, so putting it right takes one tap.
   const [shown, setShown] = useState(app.cameBack);
+  // True once it's been turned at all, so that the question doesn't arrive like a new card when it's turned back to.
+  const [turned, setTurned] = useState(false);
   const face = useRef<HTMLElement>(null);
   const turning = useRef(false);
   const heading = useFocus<HTMLHeadingElement>(shown);
-  const show = () => {
+  const turn = () => {
     if (turning.current) return;
     turning.current = true;
     // Fetched ahead of the turn, so the picture is there when the other side comes round.
-    if (pictures[card.id]) new Image().src = plateUrl(pictures[card.id]!.f);
+    if (!shown && pictures[card.id]) new Image().src = plateUrl(pictures[card.id]!.f);
     flip(face.current, () => {
-      setShown(true);
+      turning.current = false;
+      setShown(!shown);
+      setTurned(true);
       scrollTop();
     });
+  };
+  /** A tap anywhere on the card that isn't meant for something on it, or the end of marking some words. */
+  const tapped = (e: MouseEvent) => {
+    if ((e.target as Element).closest("a, button") || getSelection()?.type === "Range") return;
+    turn();
   };
   const rate = (knew: boolean) => () => {
     deal(face.current, knew ? 1 : -1);
     app.rate(knew);
   };
-  useKeys(shown ? { "1": rate(false), "2": rate(true) } : { " ": show, Enter: show });
+  useKeys(shown ? { "1": rate(false), "2": rate(true), " ": turn } : { " ": turn, Enter: turn });
 
   const byTerm = step.side === "term";
   // The topic is held back when the word is what's being asked for: "Knee" above a question about the knee joint gives it away.
@@ -219,9 +228,9 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   const where = step.kind === "new" ? (topic ? `New card, ${lower(topic)}` : "New card") : topic;
   const art = !!pictures[card.id];
   return (
-    <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""} ${app.cameBack ? "came-back" : ""}`}>
-      {/* Tapping anywhere on the card turns it over. The button below does the same for keyboards and screen readers. */}
-      <section class="face" ref={face} onClick={shown ? undefined : show}>
+    <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""} ${app.cameBack ? "came-back" : ""} ${turned ? "turned" : ""}`}>
+      {/* Tapping anywhere on the card turns it over, and back again. A button on each side does the same for keyboards and screen readers. */}
+      <section class="face" ref={face} onClick={tapped}>
         {shown && art && <Art card={card} />}
         <article>
           {/* The biggest words on the back are always the answer. What was on the front comes back only as a small reminder. */}
@@ -262,6 +271,11 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
             </>
           )}
         </article>
+        {shown && (
+          <button type="button" class="turn-back" onClick={turn} aria-label="Turn the card back over" title="Turn back over (Space)">
+            <Turn />
+          </button>
+        )}
       </section>
       <footer>
         {shown ? (
@@ -276,7 +290,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
             </button>
           </div>
         ) : (
-          <button type="button" class="btn" onClick={show}>
+          <button type="button" class="btn" onClick={turn}>
             Show answer<kbd>Space</kbd>
           </button>
         )}

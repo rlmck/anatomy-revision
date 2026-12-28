@@ -2,19 +2,19 @@
 .guides .named { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .named .chip { flex: none; margin-top: 4px; border-color: transparent; text-decoration: none; }
 
-.look { display: inline; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted 1.5px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; -webkit-user-select: text; user-select: text; }
+.word-look { display: inline; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted 1.5px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; -webkit-user-select: text; user-select: text; }
 /* The line is too low for a fingertip, so the tap reaches a little above and below it. */
-.look, .meanings .see button { position: relative; }
-.look::after { content: ""; position: absolute; inset: -12px 0; }
+.word-look, .meanings .see button { position: relative; }
+.word-look::after { content: ""; position: absolute; inset: -12px 0; }
 .meanings .see button::after { content: ""; position: absolute; inset: -8px 0; }
-.look:hover { text-decoration-color: currentColor; }
+.word-look:hover { text-decoration-color: currentColor; }
 /* Without anchors, an older browser shows it along the bottom instead. */
 .looked { position: fixed; inset: auto 16px calc(12px + env(safe-area-inset-bottom)); width: auto; max-width: 360px; margin: 0 auto; padding: 14px 18px 15px; border: 0; border-radius: 18px; background: var(--ink); color: var(--paper); font: 400 16.5px/1.42 var(--sans); letter-spacing: normal; text-align: left; box-shadow: var(--float); }
 .looked:popover-open { animation: appear 0.14s; }
 .looked b { font: 600 21px/1.2 var(--serif); }
 .looked .shot { float: right; width: 76px; height: 76px; margin: 2px 0 6px 14px; border-radius: 12px; }
-.looked .says > i { margin-left: 9px; font-style: normal; font-size: 15px; opacity: 0.75; }
-.looked .says > span { display: block; margin-top: 4px; }
+.looked .meant > i { margin-left: 9px; font-style: normal; font-size: 15px; opacity: 0.75; }
+.looked .meant > span { display: block; margin-top: 4px; }
 .looked a { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; font-weight: 600; }
 @supports (position-area: block-end) {
   .looked { inset: auto; width: min(360px, 100vw - 32px); margin: 8px 16px; position-area: block-end span-all; justify-self: anchor-center; position-try-fallbacks: flip-block; }

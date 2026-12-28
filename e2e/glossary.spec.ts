@@ -67,16 +67,16 @@ test("no word can be looked up before the question is answered", async ({ page, 
   await page.getByRole("button", { name: /^Flashcards/ }).click();
   for (let n = 0, seen = 0; n < 30 && !seen; n++) {
     await expect(page.getByRole("button", { name: "Show answer" })).toBeVisible();
-    await expect(page.locator(".look")).toHaveCount(0);
+    await expect(page.locator(".word-look")).toHaveCount(0);
     await tap(page.getByRole("button", { name: "Show answer" }), hasTouch);
     await expect(page.locator(".rate")).toBeVisible();
-    seen = await page.locator(".look").count();
+    seen = await page.locator(".word-look").count();
     if (seen) {
-      await tap(page.locator(".look").first(), hasTouch);
+      await tap(page.locator(".word-look").first(), hasTouch);
       await expect(page.locator(".looked:popover-open")).toBeVisible();
       await expect(page.locator(".looked:popover-open a")).toHaveCount(0);
       // Tapping the meaning leaves it up. Tapping the card shuts it, and neither turns the card over.
-      await tap(page.locator(".looked:popover-open .says"), hasTouch);
+      await tap(page.locator(".looked:popover-open .meant"), hasTouch);
       await page.waitForTimeout(450);
       await expect(page.locator(".looked:popover-open")).toBeVisible();
       const corner = (await page.locator(".face").boundingBox())!;
@@ -85,7 +85,7 @@ test("no word can be looked up before the question is answered", async ({ page, 
       await expect(page.locator(".looked:popover-open")).toHaveCount(0);
       await page.waitForTimeout(450);
       await expect(page.locator(".rate")).toBeVisible();
-      await tap(page.locator(".look").first(), hasTouch);
+      await tap(page.locator(".word-look").first(), hasTouch);
       await expect(page.locator(".looked:popover-open")).toBeVisible();
       await page.keyboard.press("Escape");
       // Still on the same card.

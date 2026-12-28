@@ -32,12 +32,12 @@ function Look({ word, as }: { word: Word; as: string }) {
   return (
     <>
       {/* The tap belongs to the word, not to whatever the sentence sits in. */}
-      <button type="button" class="look" popovertarget={id} onClick={(e) => e.stopPropagation()}>
+      <button type="button" class="word-look" popovertarget={id} onClick={(e) => e.stopPropagation()}>
         {as}
       </button>
       <span id={id} popover="auto" class="looked" onBeforeToggle={(e) => setOpen(e.newState === "open")} onClick={(e) => e.stopPropagation()}>
         {open && word.pic && <Shot word={word} />}
-        <span class="says">
+        <span class="meant">
           <b>{word.name}</b>
           {word.plural && <i>plural {word.plural}</i>}
           <span>{word.means}</span>

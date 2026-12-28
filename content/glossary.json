@@ -1,0 +1,1466 @@
+{
+ "sources": {
+  "markings": {
+   "n": "Anatomy, Bone Markings. StatPearls",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK513259/"
+  },
+  "joints": {
+   "n": "Anatomy, Joints. StatPearls",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507893/"
+  },
+  "osteology": {
+   "n": "Gray's Anatomy (1918), Osteology",
+   "u": "https://theodora.com/anatomy/osteology_introduction.html"
+  },
+  "terms": {
+   "n": "Anatomical terms of bone. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Anatomical_terms_of_bone"
+  },
+  "malleolus": {
+   "n": "Malleolus. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Malleolus"
+  },
+  "styloid": {
+   "n": "Styloid process. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Styloid_process"
+  },
+  "ramus": {
+   "n": "Ramus. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Ramus"
+  },
+  "trochlea": {
+   "n": "Trochlea. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Trochlea"
+  },
+  "trabecula": {
+   "n": "Trabecula. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Trabecula"
+  },
+  "sulcus": {
+   "n": "Sulcus (morphology). Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Sulcus_(morphology)"
+  },
+  "joint": {
+   "n": "Joint. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Joint"
+  },
+  "labrum": {
+   "n": "Anatomy, Shoulder and Upper Limb, Glenohumeral Joint. StatPearls",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537018/"
+  },
+  "meniscus": {
+   "n": "Meniscus. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Meniscus_(anatomy)"
+  },
+  "synovium": {
+   "n": "Synovial membrane. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Synovial_membrane"
+  },
+  "sheath": {
+   "n": "Tendon sheath. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Tendon_sheath"
+  },
+  "symphysis": {
+   "n": "Symphysis. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Symphysis"
+  },
+  "cruciate": {
+   "n": "Cruciate ligament. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Cruciate_ligament"
+  },
+  "stress": {
+   "n": "Valgus and varus stress tests. Cleveland Clinic",
+   "u": "https://my.clevelandclinic.org/health/diagnostics/25145-valgus-and-varus-stress-tests"
+  },
+  "loads": {
+   "n": "Mechanical loads. Whitworth University",
+   "u": "https://academic.whitworth.edu/hs320/MECHLOAD.HTM"
+  },
+  "mobilise": {
+   "n": "Principles of joint mobilization. Physiopedia",
+   "u": "https://www.physio-pedia.com/images/c/c0/Principles_of_Joint_Mobilization.pdf"
+  },
+  "surfaces": {
+   "n": "Arthrokinematics. Physiopedia",
+   "u": "https://www.physio-pedia.com/Arthrokinematics?lang=en"
+  },
+  "close": {
+   "n": "Close-packed position. University of Oklahoma",
+   "u": "https://ouhsc.edu/bserdac/dthompso/web/namics/cpp.htm"
+  },
+  "endfeel": {
+   "n": "End-feel. Physiopedia",
+   "u": "https://www.physio-pedia.com/End-Feel"
+  },
+  "endfeel2": {
+   "n": "A study of simulated end-feel (2020)",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7113425"
+  },
+  "gait": {
+   "n": "Gait. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Gait"
+  },
+  "palpation": {
+   "n": "Palpation. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Palpation"
+  },
+  "sprains": {
+   "n": "Sprains and strains. NHS",
+   "u": "https://www.nhs.uk/conditions/sprains-and-strains/"
+  },
+  "dislocations": {
+   "n": "Managing dislocations and subluxations. University College London Hospitals",
+   "u": "https://uclh.nhs.uk/patients-and-visitors/patient-information-pages/managing-dislocations-and-subluxations"
+  },
+  "avulsion": {
+   "n": "Avulsion fracture. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Avulsion_fracture"
+  },
+  "effusion": {
+   "n": "Joint effusion. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Joint_effusion"
+  },
+  "oedema": {
+   "n": "Edema. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Edema"
+  },
+  "crepitus": {
+   "n": "Crepitus. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Crepitus"
+  },
+  "osteophyte": {
+   "n": "Osteophyte. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Osteophyte"
+  },
+  "atrophy": {
+   "n": "Muscle atrophy. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Muscle_atrophy"
+  },
+  "referred": {
+   "n": "Referred pain. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Referred_pain"
+  },
+  "acute": {
+   "n": "Acute. MedlinePlus",
+   "u": "https://medlineplus.gov/ency/article/002215.htm"
+  },
+  "chronic": {
+   "n": "Acute and chronic conditions. MedlinePlus",
+   "u": "https://medlineplus.gov/ency/imagepages/18126.htm"
+  },
+  "longpain": {
+   "n": "What is chronic pain? NHS inform",
+   "u": "https://nhsinform.scot/illnesses-and-conditions/brain-nerves-and-spinal-cord/chronic-pain/what-is-chronic-pain"
+  },
+  "valgus": {
+   "n": "Valgus and varus. University of Oklahoma",
+   "u": "https://ouhsc.edu/bserdac/dthompso/web/namics/valgus.htm"
+  },
+  "mcl": {
+   "n": "Tear of the medial collateral ligament. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Mcl_tear"
+  },
+  "congruent": {
+   "n": "Quantifying skeletal joint shape and congruence (2014)",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307776"
+  },
+  "shoulder": {
+   "n": "Posterior Shoulder Instability. StatPearls",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK557648/"
+  },
+  "slide": {
+   "n": "Preventing pressure ulcers. Royal National Orthopaedic Hospital",
+   "u": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/pressure-ulcer-prevention"
+  },
+  "spurs": {
+   "n": "Osteophyte (bone spur). NHS",
+   "u": "https://www.nhs.uk/conditions/osteophyte/"
+  },
+  "ulna": {
+   "n": "Anatomy, Shoulder and Upper Limb, Forearm Bones. StatPearls",
+   "u": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-32392/"
+  },
+  "plexus": {
+   "n": "Plexus. Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Plexus"
+  }
+ },
+ "groups": [
+  {
+   "id": "bumps",
+   "name": "Bumps",
+   "h": "Bumps and ridges on a bone",
+   "words": [
+    {
+     "id": "process",
+     "w": "Process",
+     "pl": "processes",
+     "t": "A part of a bone that sticks out clearly from the rest.",
+     "in": [
+      "(?:spinous|transverse|articular|coracoid|coronoid|xiphoid) process(?:es)?"
+     ],
+     "pic": "msk:coracoid-process",
+     "see": [
+      "msk:coracoid-process",
+      "msk:spinous-process"
+     ],
+     "src": [
+      "terms"
+     ]
+    },
+    {
+     "id": "tubercle",
+     "w": "Tubercle",
+     "pl": "tubercles",
+     "t": "A rounded bump on a bone, where a tendon or ligament attaches. Most are small, and usually smaller than a tuberosity.",
+     "also": "turbecule turbercle",
+     "pic": "msk:greater-tubercle",
+     "see": [
+      "msk:greater-tubercle"
+     ],
+     "src": [
+      "markings",
+      "osteology",
+      "terms"
+     ]
+    },
+    {
+     "id": "tuberosity",
+     "w": "Tuberosity",
+     "pl": "tuberosities",
+     "t": "A broad, rough, raised area on a bone, where muscles and ligaments attach.",
+     "pic": "msk:tibial-tuberosity",
+     "see": [
+      "msk:tibial-tuberosity",
+      "msk:ischial-tuberosity"
+     ],
+     "src": [
+      "markings",
+      "osteology",
+      "terms"
+     ]
+    },
+    {
+     "id": "trochanter",
+     "w": "Trochanter",
+     "pl": "trochanters",
+     "t": "One of the big bumps at the top of the femur, where muscles attach.",
+     "pic": "msk:greater-trochanter",
+     "see": [
+      "msk:greater-trochanter"
+     ],
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "malleolus",
+     "w": "Malleolus",
+     "pl": "malleoli",
+     "t": "The bony bump on each side of the ankle. The inner one is part of the lower end of the tibia, and the outer one is the lower end of the fibula. It's Latin for “little hammer”.",
+     "pic": "msk:lateral-malleolus",
+     "see": [
+      "msk:medial-malleolus",
+      "msk:lateral-malleolus"
+     ],
+     "src": [
+      "malleolus"
+     ]
+    },
+    {
+     "id": "condyle",
+     "w": "Condyle",
+     "pl": "condyles",
+     "t": "A rounded knob at the end of a bone, usually part of a joint. The femur has two at the knee.",
+     "pic": "joint-knee-femur",
+     "at": [
+      0.365,
+      0.75
+     ],
+     "see": [
+      "msk:pcl"
+     ],
+     "src": [
+      "terms",
+      "markings"
+     ]
+    },
+    {
+     "id": "epicondyle",
+     "w": "Epicondyle",
+     "pl": "epicondyles",
+     "t": "A bump just above a condyle.",
+     "pic": "msk:medial-epicondyle",
+     "see": [
+      "msk:medial-epicondyle",
+      "msk:lateral-epicondyle"
+     ],
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "spine",
+     "w": "Spine",
+     "pl": "spines",
+     "t": "A sharp, slender point of bone. The spine of the scapula is different: it's a long ridge. The whole backbone is called the spine too.",
+     "in": [
+      "(?:iliac|ischial) spines?"
+     ],
+     "pic": "msk:asis",
+     "see": [
+      "msk:asis",
+      "msk:infraspinatus"
+     ],
+     "src": [
+      "osteology"
+     ]
+    },
+    {
+     "id": "crest",
+     "w": "Crest",
+     "pl": "crests",
+     "t": "A long, narrow, raised edge on a bone.",
+     "in": [
+      "(?:iliac|pubic|supinator|intertrochanteric) crests?"
+     ],
+     "pic": "msk:ilium",
+     "at": [
+      0.488,
+      0.345
+     ],
+     "see": [
+      "msk:ilium"
+     ],
+     "src": [
+      "osteology",
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "styloid-process",
+     "w": "Styloid process",
+     "pl": "styloid processes",
+     "t": "A slender, pointed part of a bone, such as the ones at the wrist ends of the radius and ulna.",
+     "in": [
+      "styloid process(?:es)?",
+      "radial styloid",
+      "ulnar styloid"
+     ],
+     "src": [
+      "styloid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollows",
+   "name": "Hollows",
+   "h": "Hollows and holes in a bone",
+   "words": [
+    {
+     "id": "fossa",
+     "w": "Fossa",
+     "pl": "fossae",
+     "t": "A shallow hollow, usually in a bone. Some are the socket for another bone.",
+     "pic": "msk:glenoid-fossa",
+     "see": [
+      "msk:glenoid-fossa"
+     ],
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "groove",
+     "w": "Groove",
+     "pl": "grooves",
+     "t": "A furrow along a bone, often for a nerve or blood vessel. Also called a sulcus, a word used for the grooves of the brain too.",
+     "or": "Sulcus",
+     "also": "sulcus sulci",
+     "in": [
+      "(?:intertubercular|bicipital|radial|costal) groove"
+     ],
+     "pic": "joint-shoulder-head",
+     "at": [
+      0.51,
+      0.33
+     ],
+     "see": [
+      "msk:humerus",
+      "neuro:central-sulcus"
+     ],
+     "src": [
+      "markings",
+      "sulcus"
+     ]
+    },
+    {
+     "id": "notch",
+     "w": "Notch",
+     "pl": "notches",
+     "t": "A dip in a bone. In some, such as the trochlear notch of the ulna, the bone next to it fits.",
+     "in": [
+      "(?:trochlear|radial|ulnar|clavicular|sciatic|scapular|suprasternal|acetabular) notch"
+     ],
+     "see": [
+      "msk:ulna"
+     ],
+     "src": [
+      "markings",
+      "ulna"
+     ]
+    },
+    {
+     "id": "foramen",
+     "w": "Foramen",
+     "pl": "foramina",
+     "t": "A hole, usually one in a bone that nerves or blood vessels pass through.",
+     "pic": "msk:intervertebral-foramen",
+     "see": [
+      "msk:intervertebral-foramen"
+     ],
+     "src": [
+      "markings",
+      "osteology",
+      "terms"
+     ]
+    },
+    {
+     "id": "canal",
+     "w": "Canal",
+     "pl": "canals",
+     "t": "A long passage, like a tunnel, often for nerves or blood vessels.",
+     "in": [],
+     "src": [
+      "osteology",
+      "terms"
+     ]
+    },
+    {
+     "id": "fissure",
+     "w": "Fissure",
+     "pl": "fissures",
+     "t": "A narrow slit. In a bone, nerves and blood vessels usually pass through it.",
+     "in": [],
+     "see": [
+      "cardio:right-lung"
+     ],
+     "src": [
+      "markings"
+     ]
+    },
+    {
+     "id": "meatus",
+     "w": "Meatus",
+     "pl": "meatuses",
+     "t": "A short, tube-like passage in a bone, such as the one that leads into the ear.",
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "sinus",
+     "w": "Sinus",
+     "pl": "sinuses",
+     "t": "A hollow space. The ones in the bones of the skull are filled with air.",
+     "in": [
+      "(?:paranasal|frontal) sinus(?:es)?"
+     ],
+     "pic": "msk:pneumatised-bone",
+     "see": [
+      "msk:pneumatised-bone"
+     ],
+     "src": [
+      "markings",
+      "terms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bone",
+   "name": "Parts of a bone",
+   "h": "Parts of a bone",
+   "words": [
+    {
+     "id": "head",
+     "w": "Head",
+     "pl": "heads",
+     "t": "The rounded end of a bone that forms part of a joint.",
+     "in": [],
+     "pic": "joint-hip-ball",
+     "at": [
+      0.6,
+      0.32
+     ],
+     "see": [
+      "msk:femur",
+      "msk:humerus"
+     ],
+     "src": [
+      "markings"
+     ]
+    },
+    {
+     "id": "neck",
+     "w": "Neck",
+     "pl": "necks",
+     "t": "The part between the head of a bone and its shaft.",
+     "in": [],
+     "pic": "joint-hip-ball",
+     "at": [
+      0.47,
+      0.5
+     ],
+     "see": [
+      "msk:femur"
+     ],
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "shaft",
+     "w": "Shaft",
+     "pl": "shafts",
+     "t": "The long middle part of a long bone. Also called the diaphysis.",
+     "or": "Diaphysis",
+     "in": [],
+     "pic": "msk:diaphysis",
+     "see": [
+      "msk:diaphysis"
+     ],
+     "src": [
+      "terms",
+      "markings"
+     ]
+    },
+    {
+     "id": "base",
+     "w": "Base",
+     "pl": "bases",
+     "t": "The end of a long bone opposite its head.",
+     "in": [],
+     "src": [
+      "terms"
+     ]
+    },
+    {
+     "id": "metaphysis",
+     "card": "msk:metaphysis"
+    },
+    {
+     "id": "epiphysis",
+     "card": "msk:epiphysis"
+    },
+    {
+     "id": "ramus",
+     "w": "Ramus",
+     "pl": "rami",
+     "t": "A branch. In a bone, it's an arm that reaches out from the main part, as in the jaw. Some branches of nerves are called rami too.",
+     "pic": "msk:mandible",
+     "at": [
+      0.575,
+      0.72
+     ],
+     "see": [
+      "msk:mandible",
+      "msk:pubis"
+     ],
+     "src": [
+      "ramus",
+      "terms"
+     ]
+    },
+    {
+     "id": "facet",
+     "w": "Facet",
+     "pl": "facets",
+     "t": "A small, smooth, flat surface where one bone meets another.",
+     "src": [
+      "markings",
+      "terms"
+     ]
+    },
+    {
+     "id": "trochlea",
+     "w": "Trochlea",
+     "pl": "trochleae",
+     "t": "A grooved surface shaped like the wheel of a pulley. The humerus has one at the elbow, and the femur has one for the kneecap. It's Latin for “pulley”.",
+     "pic": "joint-knee-femur",
+     "at": [
+      0.495,
+      0.5
+     ],
+     "see": [
+      "msk:humerus",
+      "msk:patellofemoral-joint"
+     ],
+     "src": [
+      "trochlea"
+     ]
+    },
+    {
+     "id": "trabecula",
+     "w": "Trabecula",
+     "pl": "trabeculae",
+     "t": "One of the tiny struts that make up spongy bone. It's Latin for “little beam”.",
+     "also": "trabecular turbecule",
+     "in": [
+      "trabecula[er]?"
+     ],
+     "pic": "msk:spongy-bone",
+     "see": [
+      "msk:spongy-bone"
+     ],
+     "src": [
+      "trabecula"
+     ]
+    },
+    {
+     "id": "compact-bone",
+     "card": "msk:compact-bone"
+    },
+    {
+     "id": "spongy-bone",
+     "card": "msk:spongy-bone"
+    },
+    {
+     "id": "periosteum",
+     "card": "msk:periosteum"
+    }
+   ]
+  },
+  {
+   "id": "joints",
+   "name": "Joints",
+   "h": "Joints and what holds them",
+   "words": [
+    {
+     "id": "articulation",
+     "w": "Articulation",
+     "pl": "articulations",
+     "t": "Another word for a joint. Bones that meet at a joint are said to articulate.",
+     "also": "articulate articulates",
+     "in": [
+      "articulat(?:ions?|es?)"
+     ],
+     "see": [
+      "msk:synovial-joint"
+     ],
+     "src": [
+      "joint",
+      "joints"
+     ]
+    },
+    {
+     "id": "articular-surface",
+     "w": "Articular surface",
+     "pl": "articular surfaces",
+     "t": "The part of a bone that meets another bone at a joint. In a synovial joint it's covered in smooth cartilage.",
+     "see": [
+      "msk:hyaline-cartilage"
+     ],
+     "src": [
+      "joints"
+     ]
+    },
+    {
+     "id": "congruent",
+     "w": "Congruent",
+     "t": "Matching closely in shape, so that the surfaces of a joint fit together. The shoulder is the least congruent joint in the body.",
+     "also": "congruence congruity",
+     "in": [
+      "congruent",
+      "congruence"
+     ],
+     "src": [
+      "congruent",
+      "shoulder"
+     ]
+    },
+    {
+     "id": "labrum",
+     "w": "Labrum",
+     "pl": "labra",
+     "t": "A rim of cartilage round the edge of a socket, which makes it deeper. The shoulder and hip each have one.",
+     "pic": "joint-hip-inside",
+     "at": [
+      0.433,
+      0.195
+     ],
+     "see": [
+      "msk:glenoid-fossa",
+      "msk:hip-joint"
+     ],
+     "src": [
+      "labrum"
+     ]
+    },
+    {
+     "id": "meniscus",
+     "w": "Meniscus",
+     "pl": "menisci",
+     "t": "A crescent of tough cartilage that partly divides the inside of a joint. The knee has two.",
+     "pic": "msk:medial-meniscus",
+     "see": [
+      "msk:medial-meniscus",
+      "msk:lateral-meniscus"
+     ],
+     "src": [
+      "meniscus"
+     ]
+    },
+    {
+     "id": "joint-capsule",
+     "card": "msk:joint-capsule"
+    },
+    {
+     "id": "synovial-membrane",
+     "w": "Synovial membrane",
+     "pl": "synovial membranes",
+     "t": "The lining inside a joint capsule. It makes the fluid that lubricates the joint.",
+     "or": "Synovium",
+     "also": "synovium",
+     "in": [
+      "synovial membrane",
+      "synovium"
+     ],
+     "see": [
+      "msk:synovial-joint"
+     ],
+     "src": [
+      "synovium",
+      "joints"
+     ]
+    },
+    {
+     "id": "synovial-fluid",
+     "card": "msk:synovial-fluid"
+    },
+    {
+     "id": "bursa",
+     "card": "msk:bursa",
+     "in": [
+      "bursa[es]?"
+     ]
+    },
+    {
+     "id": "tendon-sheath",
+     "w": "Tendon sheath",
+     "pl": "tendon sheaths",
+     "t": "A sleeve round a tendon. Its slippery lining lets the tendon slide smoothly.",
+     "pic": "joint-hand-sleeves",
+     "at": [
+      0.49,
+      0.55
+     ],
+     "src": [
+      "sheath"
+     ]
+    },
+    {
+     "id": "tendon",
+     "card": "msk:tendon"
+    },
+    {
+     "id": "ligament",
+     "card": "msk:ligament"
+    },
+    {
+     "id": "collateral-ligament",
+     "w": "Collateral ligament",
+     "pl": "collateral ligaments",
+     "t": "A ligament that runs down the side of a joint.",
+     "pic": "msk:mcl",
+     "see": [
+      "msk:mcl",
+      "msk:lcl"
+     ],
+     "src": [
+      "stress"
+     ]
+    },
+    {
+     "id": "cruciate-ligament",
+     "w": "Cruciate ligament",
+     "pl": "cruciate ligaments",
+     "t": "One of a pair of ligaments that cross each other like an X. “Cruciate” means cross-shaped.",
+     "pic": "msk:acl",
+     "see": [
+      "msk:acl",
+      "msk:pcl"
+     ],
+     "src": [
+      "cruciate"
+     ]
+    },
+    {
+     "id": "fascia",
+     "card": "msk:fascia"
+    },
+    {
+     "id": "aponeurosis",
+     "card": "msk:aponeurosis",
+     "in": [
+      "aponeuros[ei]s"
+     ]
+    },
+    {
+     "id": "retinaculum",
+     "card": "msk:retinaculum",
+     "in": [
+      "retinacul(?:um|a)"
+     ]
+    },
+    {
+     "id": "hyaline-cartilage",
+     "card": "msk:hyaline-cartilage"
+    },
+    {
+     "id": "fibrocartilage",
+     "card": "msk:fibrocartilage"
+    },
+    {
+     "id": "suture",
+     "w": "Suture",
+     "pl": "sutures",
+     "t": "A joint between two bones of the skull. In adults it normally doesn't move. A stitch in the skin is called a suture too.",
+     "pic": "msk:parietal-bones",
+     "at": [
+      0.603,
+      0.26
+     ],
+     "see": [
+      "msk:fibrous-joint"
+     ],
+     "src": [
+      "joints"
+     ]
+    },
+    {
+     "id": "symphysis",
+     "w": "Symphysis",
+     "pl": "symphyses",
+     "t": "A joint where fibrocartilage holds two bones together and lets them move only slightly, as at the front of the pelvis.",
+     "see": [
+      "msk:cartilaginous-joint",
+      "msk:pubis"
+     ],
+     "src": [
+      "symphysis",
+      "joints"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forces",
+   "name": "Forces",
+   "h": "Forces and alignment",
+   "words": [
+    {
+     "id": "valgus-force",
+     "w": "Valgus force",
+     "pl": "valgus forces",
+     "t": "A force that angles the far part of a limb away from the midline. At the knee, it can be a push on the lateral (outer) side, towards the midline, so that the shin angles laterally. The medial collateral ligament (MCL) resists it.",
+     "also": "stress",
+     "in": [
+      "valgus (?:force|stress|load)s?"
+     ],
+     "pic": "found:valgus",
+     "see": [
+      "msk:mcl"
+     ],
+     "src": [
+      "stress",
+      "valgus",
+      "mcl"
+     ]
+    },
+    {
+     "id": "varus-force",
+     "w": "Varus force",
+     "pl": "varus forces",
+     "t": "A force that angles the far part of a limb towards the midline. At the knee, it can be a push on the medial (inner) side, away from the midline, so that the shin angles medially. The lateral collateral ligament (LCL) resists it.",
+     "also": "stress",
+     "in": [
+      "varus (?:force|stress|load)s?"
+     ],
+     "pic": "found:varus",
+     "see": [
+      "msk:lcl"
+     ],
+     "src": [
+      "stress",
+      "valgus"
+     ]
+    },
+    {
+     "id": "valgus",
+     "card": "found:valgus",
+     "in": [
+      "valgus"
+     ]
+    },
+    {
+     "id": "varus",
+     "card": "found:varus",
+     "in": [
+      "varus"
+     ]
+    },
+    {
+     "id": "compression",
+     "w": "Compression",
+     "t": "A force that squeezes something or presses it together.",
+     "in": [],
+     "src": [
+      "loads"
+     ]
+    },
+    {
+     "id": "tension",
+     "w": "Tension",
+     "t": "A pulling force that stretches something apart. The opposite of compression.",
+     "in": [],
+     "src": [
+      "loads"
+     ]
+    },
+    {
+     "id": "shear",
+     "w": "Shear",
+     "t": "Two forces side by side, pushing in opposite directions, so that one layer is made to slide past the next.",
+     "in": [
+      "shear(?:ing)? (?:force|stress)s?"
+     ],
+     "src": [
+      "loads",
+      "slide"
+     ]
+    },
+    {
+     "id": "torsion",
+     "w": "Torsion",
+     "t": "A twist around the long axis of something, such as a bone.",
+     "src": [
+      "loads"
+     ]
+    },
+    {
+     "id": "traction",
+     "w": "Traction",
+     "t": "A pull that draws the two surfaces of a joint apart.",
+     "src": [
+      "mobilise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "movement",
+   "name": "Movement",
+   "h": "How the body moves",
+   "words": [
+    {
+     "id": "flexion",
+     "card": "found:flexion"
+    },
+    {
+     "id": "extension",
+     "card": "found:extension"
+    },
+    {
+     "id": "abduction",
+     "card": "found:abduction"
+    },
+    {
+     "id": "adduction",
+     "card": "found:adduction"
+    },
+    {
+     "id": "medial-rotation",
+     "card": "found:medial-rotation"
+    },
+    {
+     "id": "lateral-rotation",
+     "card": "found:lateral-rotation"
+    },
+    {
+     "id": "circumduction",
+     "card": "found:circumduction"
+    },
+    {
+     "id": "supination",
+     "card": "found:supination"
+    },
+    {
+     "id": "pronation",
+     "card": "found:pronation"
+    },
+    {
+     "id": "dorsiflexion",
+     "card": "found:dorsiflexion"
+    },
+    {
+     "id": "plantarflexion",
+     "card": "found:plantarflexion"
+    },
+    {
+     "id": "inversion",
+     "card": "found:inversion"
+    },
+    {
+     "id": "eversion",
+     "card": "found:eversion"
+    },
+    {
+     "id": "elevation",
+     "card": "found:elevation"
+    },
+    {
+     "id": "depression",
+     "card": "found:depression"
+    },
+    {
+     "id": "protraction",
+     "card": "found:protraction"
+    },
+    {
+     "id": "retraction",
+     "card": "found:retraction"
+    },
+    {
+     "id": "lateral-flexion",
+     "card": "found:lateral-flexion"
+    },
+    {
+     "id": "opposition",
+     "card": "found:opposition"
+    },
+    {
+     "id": "upward-rotation",
+     "card": "found:upward-rotation"
+    },
+    {
+     "id": "downward-rotation",
+     "card": "found:downward-rotation"
+    },
+    {
+     "id": "radial-deviation",
+     "card": "found:radial-deviation"
+    },
+    {
+     "id": "ulnar-deviation",
+     "card": "found:ulnar-deviation"
+    },
+    {
+     "id": "glide",
+     "w": "Glide",
+     "pl": "glides",
+     "t": "One joint surface sliding over the other. Also called a slide.",
+     "in": [],
+     "src": [
+      "surfaces",
+      "mobilise"
+     ]
+    },
+    {
+     "id": "close-packed",
+     "w": "Close-packed position",
+     "t": "The position in which a joint's surfaces fit together best, and its capsule and ligaments are tightest.",
+     "also": "closed packed loose",
+     "in": [
+      "close-packed(?: position)?"
+     ],
+     "src": [
+      "close",
+      "mobilise"
+     ]
+    },
+    {
+     "id": "end-feel",
+     "w": "End feel",
+     "t": "What an examiner feels when they move a joint for someone and reach the end of its range. A normal one is soft, firm or hard.",
+     "in": [
+      "end[- ]feel"
+     ],
+     "see": [
+      "found:passive-range-of-motion"
+     ],
+     "src": [
+      "endfeel",
+      "endfeel2"
+     ]
+    },
+    {
+     "id": "active-range-of-motion",
+     "card": "found:active-range-of-motion"
+    },
+    {
+     "id": "passive-range-of-motion",
+     "card": "found:passive-range-of-motion"
+    },
+    {
+     "id": "origin",
+     "card": "msk:origin"
+    },
+    {
+     "id": "insertion",
+     "card": "msk:insertion"
+    },
+    {
+     "id": "agonist",
+     "card": "msk:agonist"
+    },
+    {
+     "id": "antagonist",
+     "card": "msk:antagonist"
+    },
+    {
+     "id": "synergist",
+     "card": "msk:synergist"
+    },
+    {
+     "id": "concentric-contraction",
+     "card": "msk:concentric-contraction"
+    },
+    {
+     "id": "eccentric-contraction",
+     "card": "msk:eccentric-contraction"
+    },
+    {
+     "id": "isometric-contraction",
+     "card": "msk:isometric-contraction"
+    },
+    {
+     "id": "gait",
+     "w": "Gait",
+     "t": "The way someone walks or runs.",
+     "src": [
+      "gait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "name": "Directions",
+   "h": "Directions, planes and axes",
+   "words": [
+    {
+     "id": "medial",
+     "card": "found:medial"
+    },
+    {
+     "id": "lateral",
+     "card": "found:lateral"
+    },
+    {
+     "id": "proximal",
+     "card": "found:proximal"
+    },
+    {
+     "id": "distal",
+     "card": "found:distal"
+    },
+    {
+     "id": "superficial",
+     "card": "found:superficial"
+    },
+    {
+     "id": "deep",
+     "card": "found:deep"
+    },
+    {
+     "id": "anterior",
+     "card": "found:anterior"
+    },
+    {
+     "id": "posterior",
+     "card": "found:posterior"
+    },
+    {
+     "id": "superior",
+     "card": "found:superior"
+    },
+    {
+     "id": "inferior",
+     "card": "found:inferior"
+    },
+    {
+     "id": "ipsilateral",
+     "card": "found:ipsilateral",
+     "in": [
+      "ipsilateral"
+     ]
+    },
+    {
+     "id": "contralateral",
+     "card": "found:contralateral",
+     "in": [
+      "contralateral"
+     ]
+    },
+    {
+     "id": "palmar",
+     "card": "found:palmar"
+    },
+    {
+     "id": "plantar",
+     "card": "found:plantar"
+    },
+    {
+     "id": "sagittal-plane",
+     "card": "found:sagittal-plane"
+    },
+    {
+     "id": "frontal-plane",
+     "card": "found:frontal-plane"
+    },
+    {
+     "id": "transverse-plane",
+     "card": "found:transverse-plane"
+    },
+    {
+     "id": "frontal-axis",
+     "card": "found:frontal-axis"
+    },
+    {
+     "id": "sagittal-axis",
+     "card": "found:sagittal-axis"
+    },
+    {
+     "id": "vertical-axis",
+     "card": "found:vertical-axis"
+    },
+    {
+     "id": "anatomical-position",
+     "card": "found:anatomical-position"
+    },
+    {
+     "id": "supine",
+     "card": "found:supine"
+    },
+    {
+     "id": "prone",
+     "card": "found:prone"
+    }
+   ]
+  },
+  {
+   "id": "nerves",
+   "name": "Nerves",
+   "h": "Nerves and the brain",
+   "words": [
+    {
+     "id": "plexus",
+     "w": "Plexus",
+     "pl": "plexuses",
+     "t": "A branching network of nerves or blood vessels.",
+     "pic": "neuro:brachial-plexus",
+     "see": [
+      "neuro:brachial-plexus",
+      "neuro:lumbar-plexus"
+     ],
+     "src": [
+      "plexus"
+     ]
+    },
+    {
+     "id": "ganglion",
+     "card": "neuro:ganglion"
+    },
+    {
+     "id": "tract",
+     "card": "neuro:tract"
+    },
+    {
+     "id": "afferent",
+     "card": "neuro:afferent"
+    },
+    {
+     "id": "efferent",
+     "card": "neuro:efferent"
+    },
+    {
+     "id": "dermatome",
+     "card": "neuro:dermatome"
+    },
+    {
+     "id": "myotome",
+     "card": "neuro:myotome"
+    },
+    {
+     "id": "grey-matter",
+     "card": "neuro:grey-matter"
+    },
+    {
+     "id": "white-matter",
+     "card": "neuro:white-matter"
+    }
+   ]
+  },
+  {
+   "id": "signs",
+   "name": "Injuries",
+   "h": "Injuries and signs",
+   "words": [
+    {
+     "id": "palpation",
+     "w": "Palpation",
+     "t": "Examining the body by feeling it with your hands.",
+     "also": "palpate palpable",
+     "in": [
+      "palpat(?:e|es|ion)",
+      "palpable"
+     ],
+     "src": [
+      "palpation"
+     ]
+    },
+    {
+     "id": "acute",
+     "w": "Acute",
+     "t": "Sudden. Acute symptoms start or get worse quickly. The opposite of chronic.",
+     "src": [
+      "acute"
+     ]
+    },
+    {
+     "id": "chronic",
+     "w": "Chronic",
+     "t": "Developing or lasting over a long time.",
+     "src": [
+      "chronic",
+      "longpain"
+     ]
+    },
+    {
+     "id": "sprain",
+     "w": "Sprain",
+     "pl": "sprains",
+     "t": "A twisted or torn ligament.",
+     "see": [
+      "msk:ligament"
+     ],
+     "src": [
+      "sprains"
+     ]
+    },
+    {
+     "id": "strain",
+     "w": "Strain",
+     "pl": "strains",
+     "t": "An overstretched or torn muscle. Also called a pulled muscle.",
+     "in": [],
+     "src": [
+      "sprains"
+     ]
+    },
+    {
+     "id": "dislocation",
+     "w": "Dislocation",
+     "pl": "dislocations",
+     "t": "A bone moved out of its normal position in a joint.",
+     "src": [
+      "dislocations"
+     ]
+    },
+    {
+     "id": "subluxation",
+     "w": "Subluxation",
+     "pl": "subluxations",
+     "t": "A partial dislocation.",
+     "src": [
+      "dislocations"
+     ]
+    },
+    {
+     "id": "avulsion-fracture",
+     "w": "Avulsion fracture",
+     "pl": "avulsion fractures",
+     "t": "A fracture in which a tendon or ligament pulls a piece of bone away from the rest.",
+     "src": [
+      "avulsion"
+     ]
+    },
+    {
+     "id": "effusion",
+     "w": "Effusion",
+     "pl": "effusions",
+     "t": "Extra fluid inside a joint or another space in the body.",
+     "in": [
+      "joint effusions?"
+     ],
+     "see": [
+      "cardio:pleural-effusion"
+     ],
+     "src": [
+      "effusion"
+     ]
+    },
+    {
+     "id": "oedema",
+     "w": "Oedema",
+     "t": "Swelling from a build-up of fluid in the tissues. American books spell it without the first “o”.",
+     "also": "swelling",
+     "src": [
+      "oedema"
+     ]
+    },
+    {
+     "id": "crepitus",
+     "w": "Crepitus",
+     "t": "A grating sound or feeling, as when bone rubs on cartilage.",
+     "src": [
+      "crepitus"
+     ]
+    },
+    {
+     "id": "osteophyte",
+     "w": "Osteophyte",
+     "pl": "osteophytes",
+     "t": "A bony outgrowth along the edge of a joint. Also called a bone spur.",
+     "also": "bone spur",
+     "src": [
+      "osteophyte",
+      "spurs"
+     ]
+    },
+    {
+     "id": "atrophy",
+     "w": "Atrophy",
+     "t": "Wasting. Muscle atrophy is a loss of muscle, for example after a limb has been kept still.",
+     "src": [
+      "atrophy"
+     ]
+    },
+    {
+     "id": "contracture",
+     "card": "found:contracture"
+    },
+    {
+     "id": "hypermobility",
+     "card": "found:hypermobility"
+    },
+    {
+     "id": "referred-pain",
+     "w": "Referred pain",
+     "t": "Pain felt somewhere other than the place that's causing it.",
+     "src": [
+      "referred"
+     ]
+    }
+   ]
+  }
+ ]
+}

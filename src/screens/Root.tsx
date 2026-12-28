@@ -16,6 +16,7 @@ import { Done, Results } from "./Done";
 import { setOf } from "../play";
 import { Cases, Games, QuizMe } from "./Choose";
 import { ConditionPage, Conditions } from "./Conditions";
+import { Glossary } from "./Glossary";
 import { Guide, Guides } from "./Guides";
 import { JointPage } from "./Joint";
 import { Practice } from "./Practice";
@@ -45,6 +46,7 @@ const TITLES: Record<Screen, string> = {
   viva: "Quiz me",
   pulse: "Pulse",
   diagnose: "Diagnose",
+  glossary: "Glossary",
 };
 const asking = (s: Screen) => s === "session" || s === "round";
 
@@ -122,6 +124,7 @@ export function Root({ app }: { app: App }) {
       {app.screen === "viva" && <QuizMe app={app} />}
       {app.screen === "pulse" && <Pulse app={app} />}
       {app.screen === "diagnose" && <Diagnose app={app} />}
+      {app.screen === "glossary" && <Glossary app={app} />}
       {app.searching && <Search app={app} />}
     </>
   );
@@ -146,7 +149,7 @@ function UpdateReady({ app }: { app: App }) {
 const TABS: [Screen, string, () => ComponentChildren, Screen[]][] = [
   ["today", "Today", TodayIcon, ["done"]],
   ["atlas", "Atlas", AtlasIcon, []],
-  ["guides", "Guides", Book, ["guide", "joint", "diagnose"]],
+  ["guides", "Guides", Book, ["guide", "joint", "diagnose", "glossary"]],
   ["practice", "Practice", PracticeIcon, ["results", "cases", "conditions", "condition", "games", "viva", "pulse"]],
   ["progress", "Progress", ProgressIcon, []],
 ];

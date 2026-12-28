@@ -4,12 +4,13 @@ import { onBody, placeOf } from "../atlas/anatomy";
 import { conditionById } from "../conditions";
 import { cardById } from "../content";
 import { find, type Found } from "../find";
+import { wordById } from "../glossary";
 import { jointById } from "../jointPages";
-import { AtlasIcon, Book, Cross, Search as SearchIcon } from "../icons";
+import { AtlasIcon, Book, Cross, Letters, Search as SearchIcon } from "../icons";
 import { pictures, Plate } from "../Plate";
 
 /** A condition borrows the picture of the part it affects. */
-const picOf = (f: Found) => conditionById.get(f.id)?.pic ?? jointById.get(f.id)?.pic ?? f.id;
+const picOf = (f: Found) => conditionById.get(f.id)?.pic ?? jointById.get(f.id)?.pic ?? wordById.get(f.id)?.pic ?? f.id;
 
 const START = ["deltoid", "carpal tunnel", "heart", "hamstrings", "reflex", "C5"];
 
@@ -34,7 +35,7 @@ export function Search({ app }: { app: App }) {
 
   const guide = (f: Found) => app.go("guide", { args: f.kind === "topic" ? [f.id] : [cardById.get(f.id)!.topic, f.id] });
   const atlas = (f: Found) => app.go("atlas", { args: [placeOf(f.id)?.id ?? "shoulder", f.id] });
-  const open = (f: Found) => (f.kind === "condition" || f.kind === "joint" || f.kind === "diagnose" ? app.go(f.kind, { args: f.id ? [f.id] : [] }) : f.kind !== "topic" && onBody(f.id) ? atlas(f) : guide(f));
+  const open = (f: Found) => (f.kind === "word" ? app.go("glossary", { args: [f.id] }) : f.kind === "condition" || f.kind === "joint" || f.kind === "diagnose" ? app.go(f.kind, { args: f.id ? [f.id] : [] }) : f.kind !== "topic" && onBody(f.id) ? atlas(f) : guide(f));
 
   return (
     <dialog class="search" ref={box} aria-label="Search" onCancel={close} onClose={closed} onClick={(e) => e.target === e.currentTarget && close()}>
@@ -89,12 +90,12 @@ export function Search({ app }: { app: App }) {
         <ul id="found" role="listbox" aria-label="Results">
           {found.map((f, i) => (
             <li key={`${f.kind}${f.id}`} id={`found-${i}`} role="option" aria-selected={i === at} data-deck={f.deck} onClick={() => open(f)} onPointerMove={() => setAt(i)}>
-              <span class="thumb">{pictures[picOf(f)] ? <Plate id={picOf(f)} alt="" /> : f.kind === "topic" ? pictures[`topic-${f.id}`] ? <Plate id={`topic-${f.id}`} alt="" /> : <Book /> : f.kind === "part" ? <AtlasIcon /> : <Book />}</span>
+              <span class="thumb">{pictures[picOf(f)] ? <Plate id={picOf(f)} alt="" /> : f.kind === "topic" ? pictures[`topic-${f.id}`] ? <Plate id={`topic-${f.id}`} alt="" /> : <Book /> : f.kind === "part" ? <AtlasIcon /> : f.kind === "word" ? <Letters /> : <Book />}</span>
               <span class="words">
                 <b>{f.name}</b>
                 <span>{f.about}</span>
               </span>
-              <em>{f.kind === "condition" ? "Condition" : f.kind === "joint" ? "Joint" : f.kind === "diagnose" ? "Diagnose" : f.kind !== "topic" && onBody(f.id) ? "Atlas" : "Guide"}</em>
+              <em>{f.kind === "condition" ? "Condition" : f.kind === "joint" ? "Joint" : f.kind === "diagnose" ? "Diagnose" : f.kind === "word" ? "Glossary" : f.kind !== "topic" && onBody(f.id) ? "Atlas" : "Guide"}</em>
             </li>
           ))}
         </ul>

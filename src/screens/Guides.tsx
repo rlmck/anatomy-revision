@@ -5,8 +5,9 @@ import { type Card, cardById, cards, decks, type Topic, topics } from "../conten
 import { Figure } from "../figures";
 import { type GuideText, guides } from "../guides";
 import { useFocus, useKeys } from "../hooks";
-import { AtlasIcon, Back } from "../icons";
+import { AtlasIcon, Back, Letters } from "../icons";
 import { canLabel } from "../label";
+import { Words } from "../Look";
 import { change } from "../motion";
 import { Mover } from "../Mover";
 import { pictures, Plate } from "../Plate";
@@ -45,9 +46,22 @@ export function Guides({ app }: { app: App }) {
   return (
     <Page app={app} name="guides">
       <main>
-        <h1 ref={heading} tabIndex={-1}>
-          Guides
-        </h1>
+        <div class="named">
+          <h1 ref={heading} tabIndex={-1}>
+            Guides
+          </h1>
+          <a
+            href="#/glossary"
+            class="chip"
+            onClick={(e) => {
+              e.preventDefault();
+              app.go("glossary");
+            }}
+          >
+            <Letters />
+            Glossary
+          </a>
+        </div>
         <p class="lede">One page for each topic: the big picture, the parts, and how they work together.</p>
         <SoreDoor app={app} />
         {Object.entries(decks).map(([deck, name]) => (
@@ -177,7 +191,9 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
         <section class="big">
           <h2>The big picture</h2>
           {g.big.slice(1).map((p) => (
-            <p key={p.t}>{p.t}</p>
+            <p key={p.t}>
+              <Words t={p.t} />
+            </p>
           ))}
           {place && pictures[`topic-${topic.id}`] && (
             <button type="button" class="chip" onClick={() => app.go("atlas", { args: [place.id] })}>
@@ -199,7 +215,9 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
           {g.groups.map((x) => (
             <div class="group" key={x.name}>
               <h3>{x.name}</h3>
-              <p>{x.t}</p>
+              <p>
+                <Words t={x.t} />
+              </p>
               <ul class="tiles">
                 {x.cards.map((id) => (
                   <li key={id} data-card={id}>
@@ -240,7 +258,9 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
             {g.physio.map((p) => (
               <div key={p.h}>
                 <dt>{p.h}</dt>
-                <dd>{p.t}</dd>
+                <dd>
+                  <Words t={p.t} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -265,7 +285,9 @@ export function Guide({ app, topic }: { app: App; topic: Topic }) {
                   );
                 })}
               </div>
-              <figcaption>{m.t}</figcaption>
+              <figcaption>
+                <Words t={m.t} />
+              </figcaption>
             </figure>
           ))}
         </section>

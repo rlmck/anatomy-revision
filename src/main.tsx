@@ -15,6 +15,7 @@ import "./session.css";
 import "./play.css";
 import "./pulse.css";
 import "./practice.css";
+import "./glossary.css";
 import "./motion.css";
 import { startShell } from "./shell";
 import { keepUpdated, openNewest } from "./update";

@@ -1,0 +1,67 @@
+/* The glossary, and the small note that opens from a word in a sentence. */
+.guides .named { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.named .chip { flex: none; margin-top: 4px; border-color: transparent; text-decoration: none; }
+
+.word-look { display: inline; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted 1.5px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; -webkit-user-select: text; user-select: text; }
+/* The line is too low for a fingertip, so the tap reaches a little above and below it. */
+.word-look, .meanings .see button { position: relative; }
+.word-look::after { content: ""; position: absolute; inset: -12px 0; }
+.meanings .see button::after { content: ""; position: absolute; inset: -8px 0; }
+.word-look:hover { text-decoration-color: currentColor; }
+/* Without anchors, an older browser shows it along the bottom instead. */
+.looked { position: fixed; inset: auto 16px calc(12px + env(safe-area-inset-bottom)); width: auto; max-width: 360px; margin: 0 auto; padding: 14px 18px 15px; border: 0; border-radius: 18px; background: var(--ink); color: var(--paper); font: 400 16.5px/1.42 var(--sans); letter-spacing: normal; text-align: left; box-shadow: var(--float); }
+.looked:popover-open { animation: appear 0.14s; }
+.looked b { font: 600 21px/1.2 var(--serif); }
+.looked .shot { float: right; width: 76px; height: 76px; margin: 2px 0 6px 14px; border-radius: 12px; }
+.looked .meant > i { margin-left: 9px; font-style: normal; font-size: 15px; opacity: 0.75; }
+.looked .meant > span { display: block; margin-top: 4px; }
+.looked a { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; font-weight: 600; }
+@supports (position-area: block-end) {
+  .looked { inset: auto; width: min(360px, 100vw - 32px); margin: 8px 16px; position-area: block-end span-all; justify-self: anchor-center; position-try-fallbacks: flip-block; }
+}
+
+.glossary main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
+.glossary h1 { margin-top: 2px; font-size: 38px; }
+.glossary .field { margin: 12px 0 0; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.kinds label { position: relative; }
+.kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kinds span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; font-size: 16px; background: color-mix(in srgb, var(--sheet) 60%, transparent); }
+.kinds :checked + span { background: var(--ink); color: var(--paper); }
+.kinds :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.glossary h2 { margin-top: 28px; font-size: 26px; }
+.meanings { margin: 6px 0 0; padding: 0; list-style: none; }
+.meanings li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.meanings li:last-child { border-bottom: 0; }
+.meanings h3 { font: 600 21px/1.2 var(--serif); }
+.meanings h3 button { min-height: 44px; margin: -10px 0; padding: 0; border: 0; background: none; font: inherit; text-align: left; text-decoration: underline 1px; text-decoration-color: var(--edge); text-underline-offset: 4px; }
+.meanings h3 span { margin-left: 9px; color: var(--soft); font: 400 15px/1.2 var(--sans); white-space: nowrap; }
+.meanings p { margin-top: 4px; line-height: 1.42; text-wrap: pretty; }
+.meanings .see { margin-top: 2px; color: var(--soft); font-size: 15.5px; }
+.meanings .see button { padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.meanings .shot img, .looked .shot img { position: absolute; max-width: none; }
+.shot > i { position: absolute; width: 11px; height: 11px; margin: -5.5px; border: 2px solid var(--sheet); border-radius: 50%; background: var(--ink); }
+.meanings .shot { width: 92px; height: 92px; border-radius: 14px; }
+/* The word that was asked for. Its box is widened by a shadow on each side, so the words stay in line with the rest. */
+.meanings .on { border-color: transparent; border-radius: 18px; background: var(--sheet); box-shadow: -14px 0 var(--sheet), 14px 0 var(--sheet); }
+
+@media (min-width: 900px) {
+  .guides .named { justify-content: flex-start; gap: 28px; }
+  .named .chip { margin-top: 14px; }
+  .glossary main { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 64px; align-items: start; max-width: 1320px; margin: 0 auto; padding: 20px 48px 60px; }
+  .glossary main > header { position: sticky; top: 84px; }
+  .glossary h1 { font-size: 46px; }
+  .glossary .field { margin-top: 18px; }
+  .kinds { flex-direction: column; gap: 2px; align-items: flex-start; margin-top: 18px; margin-left: -4px; }
+  .kinds span { background: none; font-size: 17px; }
+  .kinds label:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .glossary h2 { margin-top: 8px; font-size: 32px; }
+  .meanings { max-width: 800px; margin-top: 10px; }
+  .meanings li { gap: 32px; padding: 20px 0; }
+  .meanings h3 { font-size: 24px; }
+  .meanings p { font-size: 18px; }
+  .meanings .see { font-size: 16px; }
+  .meanings .shot { width: 116px; height: 116px; }
+}
+/* A short laptop window can't hold every kind beside the list, so they scroll away with it. */
+@media (min-width: 900px) and (max-height: 640px) { .glossary main > header { position: static; } }

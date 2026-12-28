@@ -10,11 +10,12 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 4. **How long the first save for offline takes on the learner's phone.** The files used to be fetched one at a time, which took about 75 seconds. They're now fetched six at a time (`fill` in `vite.config.ts`). Not yet timed on a phone.
 5. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
 6. **More joints in full.** The knee, shoulder, wrist, hand and fingers, and hip are done (`content/joints.json`). All but the knee also have two extra chapters, on injuries or climbing, and strengthening. Do the rest the same way: ankle, elbow and spine. When the course's own material on the hand arrives, check these pages against it and correct them.
-7. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
-8. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
-9. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.
-10. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
-11. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
+7. **Glossary words on the joints' pages.** They can be tapped on the backs of cards and in guides, but not on a joint's page, in cases or in conditions. On a joint's page they mustn't work while its answers are covered.
+8. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
+9. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
+10. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.
+11. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
+12. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
 
 ## Gaps in core topics
 

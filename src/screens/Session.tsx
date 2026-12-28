@@ -3,6 +3,7 @@ import { type App, topicName } from "../app";
 import { askOf, type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Flag, Knot, Tick, Turn, Undo } from "../icons";
+import { Words } from "../Look";
 import { deal, flip } from "../motion";
 import { pictures, Plate, plateUrl, shows } from "../Plate";
 import { type Case, setOf } from "../play";
@@ -141,7 +142,9 @@ export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
   const facts = FACTS.filter(([k]) => card[k]);
   return (
     <>
-      <p class={asked ? "q" : "ex"}>{card.explanation}</p>
+      <p class={asked ? "q" : "ex"}>
+        <Words t={card.explanation} />
+      </p>
       {asked && (
         <p class="asked">
           <b>You were asked:</b> {card.definition}
@@ -154,7 +157,9 @@ export function Answer({ card, asked }: { card: Card; asked?: boolean }) {
             {facts.map(([k, name]) => (
               <tr key={k} class={k}>
                 <th scope="row">{name}</th>
-                <td>{card[k]}</td>
+                <td>
+                  <Words t={card[k]!} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -211,9 +216,11 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
       scrollTop();
     });
   };
+  // Whether the meaning of a word was up when the tap began. The tap shuts it, and that's all it should do.
+  const looking = useRef(false);
   /** A tap anywhere on the card that isn't meant for something on it, or the end of marking some words. */
   const tapped = (e: MouseEvent) => {
-    if ((e.target as Element).closest("a, button") || getSelection()?.type === "Range") return;
+    if (looking.current || (e.target as Element).closest("a, button") || getSelection()?.type === "Range") return;
     turn();
   };
   const rate = (knew: boolean) => () => {
@@ -230,7 +237,7 @@ function Flashcard({ app, card, step }: { app: App; card: Card; step: Step }) {
   return (
     <main class={`card ${shown ? "answer" : "ask"} ${shown && !art ? "plain" : ""} ${app.cameBack ? "came-back" : ""} ${turned ? "turned" : ""}`}>
       {/* Tapping anywhere on the card turns it over, and back again. A button on each side does the same for keyboards and screen readers. */}
-      <section class="face" ref={face} onClick={tapped}>
+      <section class="face" ref={face} onPointerDown={() => (looking.current = !!document.querySelector(".looked:popover-open"))} onClick={tapped}>
         {shown && art && <Art card={card} />}
         <article>
           {/* The biggest words on the back are always the answer. What was on the front comes back only as a small reminder. */}
@@ -326,7 +333,7 @@ function Quiz({ app, card, step }: { app: App; card: Card; step: Step }) {
               </h2>
               <p>
                 {card.full && <b>{card.full}. </b>}
-                {card.explanation}
+                <Words t={card.explanation} />
               </p>
               <MemoryAid card={card} />
               {pictures[card.id] && <Plate id={card.id} class="told" alt={shows(card)} eager give={180} />}

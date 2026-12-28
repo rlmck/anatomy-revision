@@ -93,7 +93,7 @@ for (const id of live) if (!ever.has(id)) fail("new card isn't in ids.json. Run:
 
 // The commonest American spellings. "Meter" and "center" are left to a reader, because names use them.
 const AMERICAN = /\b(hemo\w+|esophag\w+|fibers?|color\w*|gray|celiac|edema|anemia|ischemi\w+|hematoma|orthopedic\w*|pediatric\w*|tumors?|labor|(?:pneumat|stabil|mobil|general|organ|recogn|local|minim|maxim)iz\w+|analyz\w+|paralyz\w+)\b/gi;
-for (const f of ["cards", "asks", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "pain", "topics"])
+for (const f of ["cards", "asks", "cases", "games", "guides", "viva", "mixups", "conditions", "joints", "pain", "glossary", "topics"])
   read(`${f}.json`, (k, v) => {
     // Addresses, and the names of papers and pages, are left as they were published.
     if (typeof v === "string" && k !== "n" && !v.startsWith("https:")) for (const [w] of v.matchAll(AMERICAN)) fail("American spelling", `${f}.json: ${w}`);
@@ -126,6 +126,34 @@ for (const [topic, g] of Object.entries(guides)) {
   for (const s of g.together.steps) if (!s.pic && !s.move && !s.fig) fail("guide step has nothing to look at", `${topic}: ${s.h}`);
   for (const s of g.together.steps) if (s.pic && !pictures[s.pic]) fail("guide picture doesn't exist", `${topic}: ${s.pic}`);
   if (g.big.length < 2 || g.physio.length < 2 || !g.mix.length || g.together.steps.length < 2) fail("guide is missing a part", topic);
+}
+
+/* ---------- the glossary ---------- */
+
+const { sources: wordRefs, groups: kinds } = read("glossary.json");
+const wordIds = new Set();
+for (const g of kinds) {
+  for (const x of [g, ...g.words]) {
+    if (wordIds.has(x.id)) fail("glossary id used twice, and each one is an address", x.id);
+    wordIds.add(x.id);
+  }
+  for (const x of g.words) {
+    if (x.card) {
+      if (!live.has(x.card)) fail("glossary word comes from a card that isn't live", x.id);
+      if (x.t || x.src) fail("glossary word has a card, so the meaning comes from there", x.id);
+    } else {
+      if (!x.w?.trim() || !x.t?.trim()) fail("glossary word has no meaning", x.id);
+      if (!x.src?.length) fail("glossary meaning names no page", x.id);
+      if (cards.some((c) => c.term.toLowerCase() === x.w?.toLowerCase())) fail("glossary word already has a card, so use that", x.id);
+    }
+    for (const k of x.src ?? []) if (!wordRefs[k]) fail("glossary page isn't in sources", `${x.id}: ${k}`);
+    for (const id of x.see ?? []) if (!live.has(id)) fail("glossary points to a card that isn't live", `${x.id}: ${id}`);
+    if (x.pic && !pictures[x.pic]) fail("glossary picture doesn't exist", `${x.id}: ${x.pic}`);
+  }
+}
+for (const [k, r] of Object.entries(wordRefs)) {
+  if (!/^https:\/\/\S+$/.test(r.u) || /openstax/i.test(r.u)) fail("glossary page isn't one that can be used", k);
+  if (!kinds.some((g) => g.words.some((x) => x.src?.includes(k)))) fail("glossary page isn't used by any word", k);
 }
 
 /* ---------- cases, games and spoken questions ---------- */

@@ -28,7 +28,7 @@ addEventListener(
 
 // A double tap where one button gives way to another would press both: show an answer and rate it, or move on and answer
 // the next question unread. The second tap only counts if it's on the same button, as in a quick game of Blitz, or in the
-// same data-quick, where one choice slides up as another is taken. The browser's own count of taps isn't used, because
+// same data-quick, where one choice slides up as another is taken. On a flashcard it would turn it straight back over. The browser's own count of taps isn't used, because
 // Chrome on Android may not keep one.
 const DOUBLE_MS = 400;
 const DOUBLE_PX = 40;
@@ -41,7 +41,7 @@ addEventListener(
     // A key, a screen reader or the app itself gives no count of taps, and never presses twice by accident.
     if (!on || !e.detail) return;
     const twice = e.timeStamp - pressed.at < DOUBLE_MS && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < DOUBLE_PX;
-    if (twice && on !== pressed.on) {
+    if (twice && (on !== pressed.on || on.matches(".face"))) {
       e.preventDefault();
       e.stopImmediatePropagation();
     } else pressed = { on, at: e.timeStamp, x: e.clientX, y: e.clientY };

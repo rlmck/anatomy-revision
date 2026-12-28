@@ -75,6 +75,18 @@ test("no word can be looked up before the question is answered", async ({ page, 
       await tap(page.locator(".look").first(), hasTouch);
       await expect(page.locator(".looked:popover-open")).toBeVisible();
       await expect(page.locator(".looked:popover-open a")).toHaveCount(0);
+      // Tapping the meaning leaves it up. Tapping the card shuts it, and neither turns the card over.
+      await tap(page.locator(".looked:popover-open .says"), hasTouch);
+      await page.waitForTimeout(450);
+      await expect(page.locator(".looked:popover-open")).toBeVisible();
+      const corner = (await page.locator(".face").boundingBox())!;
+      const spot = [corner.x + 6, corner.y + corner.height / 2] as const;
+      await (hasTouch ? page.touchscreen.tap(...spot) : page.mouse.click(...spot));
+      await expect(page.locator(".looked:popover-open")).toHaveCount(0);
+      await page.waitForTimeout(450);
+      await expect(page.locator(".rate")).toBeVisible();
+      await tap(page.locator(".look").first(), hasTouch);
+      await expect(page.locator(".looked:popover-open")).toBeVisible();
       await page.keyboard.press("Escape");
       // Still on the same card.
       await expect(page.locator(".rate")).toBeVisible();

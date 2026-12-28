@@ -173,6 +173,9 @@ for (const theme of ["light", "dark"] as const)
       await page.keyboard.press("c");
       await shot("26-round-flashcard");
       await page.keyboard.press("Space");
+      await shot("26-round-flashcard-answer");
+      await page.keyboard.press("Space");
+      await page.keyboard.press("Space");
       await page.keyboard.press("1");
       await answer(page, presser(page, "keyboard", false));
       await shot("27-round-results");

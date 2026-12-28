@@ -45,7 +45,7 @@ nav { view-transition-name: tabs; }
 @keyframes tick { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
 .btn, .chip, .round, .opts button, .rate button { transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s; }
 .btn:active, .chip:active, .round:active, .opts button:not(:disabled):active, .rate button:active { transform: scale(0.97); }
-.card.ask .face article { animation: deal 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card.ask:not(.turned) .face article { animation: deal 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes deal { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
 .card.came-back .face { animation: come-back 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes come-back { from { opacity: 0.4; transform: translateX(26%) rotate(3deg); } }

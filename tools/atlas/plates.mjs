@@ -10,7 +10,9 @@ const only = process.argv[2] ? new RegExp(process.argv[2]) : null;
 const OUT = "public/plates";
 const LIST = "src/plates.json";
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
+// CHROMIUM can name a browser for a machine without a graphics chip.
+const soft = process.env.CHROMIUM;
+const browser = await chromium.launch(soft ? { executablePath: soft, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } : { args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const open = async () => {
   const p = await browser.newPage({ viewport: { width: 800, height: 800 } });
   p.on("pageerror", (e) => console.error(e.message));
@@ -18,7 +20,7 @@ const open = async () => {
   await p.waitForFunction(() => document.title === "ready");
   return p;
 };
-const pages = await Promise.all(Array.from({ length: 6 }, open));
+const pages = await Promise.all(Array.from({ length: soft ? 3 : 6 }, open));
 const all = await pages[0].evaluate(() => window.scenes().map((s) => s.id));
 const queue = all.filter((id) => !only || only.test(id));
 const list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : {};
@@ -42,12 +44,14 @@ await Promise.all(
         const entry = { f, w: s.quarter ? s.h : s.w, h: s.quarter ? s.w : s.h };
         if (s.at) entry.at = s.at;
         if (s.whole) entry.whole = true;
+        if (s.from) entry.from = s.from;
         if (s.targets) entry.targets = s.targets;
         if (s.map) {
           const map = await sharp(bin(s.map.png)).toColourspace("b-w").png({ compressionLevel: 9, palette: false }).toBuffer();
           const [m, k] = save(map, "png");
           bytes += k;
-          Object.assign(entry, { map: m, ids: s.map.ids });
+          entry.map = m;
+          if (s.map.ids) entry.ids = s.map.ids;
         }
         if (s.seen !== null && s.seen < 0.004) console.log("hardly visible:", s.id, s.seen.toFixed(5));
         list[s.id] = entry;

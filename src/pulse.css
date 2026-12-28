@@ -51,9 +51,10 @@
 .lit .pic { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pulse-run .lit .pic { -webkit-mask: linear-gradient(transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .again .lit { border-radius: 14px; overflow: hidden; }
-.lit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lit circle { fill: none; stroke: var(--paper); stroke-width: 11; }
-.lit circle + circle { stroke: var(--ink); stroke-width: 5; }
+/* Where in the body it is, for anyone thrown by a close-up: a small figure turned the same way, and the same in words. */
+.whereabouts { display: block; overflow: visible; }
+.whereabouts image { filter: grayscale(1) brightness(1.25) contrast(0.7); opacity: 0.75; }
+.whereabouts circle { fill: color-mix(in srgb, var(--muscle) 22%, transparent); stroke: var(--muscle); stroke-width: 12; }
 
 /* The minute itself: nothing but the picture, the names and the trace. */
 .pulse-run { display: flex; flex-direction: column; height: 100dvh; max-width: 900px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) var(--side) calc(14px + env(safe-area-inset-bottom)); }
@@ -66,6 +67,10 @@
 .pulse-run h1 { grid-column: 2; grid-row: 2; font-size: 23px; text-align: center; }
 .pulse-run .look { position: relative; flex: 1; min-height: 0; margin: 6px calc(var(--side) * -1) 10px; }
 .pulse-run .lit { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; }
+.pulse-run .lit { display: flex; flex-direction: column; justify-content: center; gap: 10px; aspect-ratio: auto; }
+.pulse-run .lit .pic { flex: 0 1 auto; align-self: center; width: auto; height: auto; min-height: 0; max-width: 100%; aspect-ratio: 6 / 5; }
+.pulse-run figcaption { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 var(--side); font: 500 20px/1.25 var(--serif); }
+.pulse-run .whereabouts { flex: none; width: auto; height: min(130px, 15vh); }
 .count-in { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font: 500 150px/1 var(--serif); animation: count-in 1s ease-out; }
 @keyframes count-in { from { transform: scale(1.25); opacity: 0; } 18% { transform: none; opacity: 1; } }
 .names { grid-template-columns: 1fr 1fr; }
@@ -85,13 +90,22 @@
   .again { margin-top: 28px; }
   .again li { grid-template-columns: 150px 1fr; }
   .names button { min-height: 64px; }
+  /* Beside the picture, with as much space kept clear on the other side so that it stays in the middle. */
+  .pulse-run .lit { display: block; padding: 0 170px; }
+  .pulse-run .lit .pic { height: 100%; margin: 0 auto; }
+  .pulse-run figcaption { position: absolute; left: var(--side); bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; width: 160px; padding: 0; }
+  .pulse-run .whereabouts { height: min(210px, 26vh); }
 }
 /* A phone on its side: the names go beside the picture. */
 @media (max-height: 560px) {
   .pulse-run { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 20px; }
   .pulse-top { grid-column: 1 / -1; }
   .pulse-top .strip { height: 46px; }
-    .pulse-run .look { grid-column: 1; grid-row: 2; margin: 6px 0 0; }
+  .pulse-run .look { grid-column: 1; grid-row: 2; margin: 6px 0 0; }
+  .pulse-run .lit { display: flex; padding: 0; }
+  .pulse-run .lit .pic { height: auto; }
+  .pulse-run figcaption { position: static; flex-direction: row; width: auto; font-size: 17px; }
+  .pulse-run .whereabouts { height: 54px; }
   .pulse-run .names { grid-column: 2; align-content: start; }
   .names button { min-height: 60px; }
 }

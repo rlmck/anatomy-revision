@@ -22,7 +22,7 @@ test("every chapter of a joint says all it should, with its sources, and fits", 
       }
       for (const f of [c.intro, c.note]) if (f) expect.soft(text).toContain(f.t);
       expect.soft(await page.locator(".source a").count(), c.tab).toBeGreaterThan(0);
-      expect.soft(await page.locator(".pin").count(), c.tab).toBe(c.blocks.flatMap((b) => b.items ?? []).filter((x) => x.pin).length);
+      expect.soft(await page.locator(".knowing li .swatch[style]").count(), c.tab).toBe(c.blocks.flatMap((b) => b.items ?? []).filter((x) => x.pin).length);
       expect.soft(await page.evaluate(() => [...document.querySelectorAll("#app *")].filter((e) => !e.closest(".sr, .top") && e.getBoundingClientRect().right > innerWidth + 1).length), `${c.tab} runs off the side`).toBe(0);
       expect.soft(await page.locator(".chart img").evaluateAll((all) => all.every((x) => (x as HTMLImageElement).naturalWidth > 0))).toBe(true);
     }
@@ -57,9 +57,17 @@ test("covering a chapter takes every answer off the page, and a tap brings one b
   await page.goto(`./#/joint/${j.id}/${at + 1}`);
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(j.chapters[at]!.h);
   await tap(veil(page), hasTouch);
-  await tap(page.locator(".pin").first(), hasTouch);
+  // A tap on the picture itself, on the part the first row is about.
+  const chart = page.locator(".chart").first();
+  await expect(chart.locator("canvas")).toHaveAttribute("data-ready", "-1");
+  await chart.scrollIntoViewIfNeeded();
+  const box = (await chart.boundingBox())!;
+  const [px, py] = [box.x + x.pin![0]! * box.width, box.y + x.pin![1]! * box.height];
+  await (hasTouch ? page.touchscreen.tap(px, py) : page.mouse.click(px, py));
   await expect(page.locator("main")).toContainText(x.t);
-  await expect(page.locator(".pin").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".knowing li button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(chart.locator("canvas")).toHaveAttribute("data-ready", "0");
+  await expect(page.locator(".knowing figcaption b").first()).toHaveText(x.n);
   await expect(page.getByText("1 of", { exact: false }).last()).toBeVisible();
   await page.getByRole("button", { name: "Uncover all" }).click();
   await expect(page.getByText(/^Say each one/)).toHaveCount(0);

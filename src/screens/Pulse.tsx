@@ -4,7 +4,7 @@ import type { App } from "../app";
 import { cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Back, Cross, Tick } from "../icons";
-import { pictures, Plate, plateUrl } from "../Plate";
+import { pictures, Plate, plateUrl, Whereabouts } from "../Plate";
 import { ASKS, type Beat, beats, dateOf, deal, decode, encode, type Go, type Hit, MINUTE, message, MOST, nextAt, scoreOf, showing, sumOf, tally, trace, TRACE } from "../pulse";
 import { holdUpdates } from "../update";
 import { lower } from "../words";
@@ -161,17 +161,17 @@ function Minute({ app, day, go }: { app: App; day: string; go: Go }) {
 
 function Look({ beat, hidden, drawn }: { beat: Beat; hidden: boolean; drawn?: boolean }) {
   const p = pictures[beat.id]!;
-  const alt = beat.ask === "spot" ? "A ring marks one place on a bone" : "One part is lit up";
+  const alt = beat.ask === "spot" ? "One place on a bone is lit up" : "One part is lit up";
   return (
-    <div class="lit" hidden={hidden}>
+    <figure class="lit" hidden={hidden}>
       {drawn ? <Drawn id={beat.id} alt={alt} /> : <Plate id={beat.id} alt={alt} eager />}
-      {beat.ask === "spot" && (
-        <svg viewBox={`0 0 ${p.w} ${p.h}`} aria-hidden="true">
-          <circle cx={p.at![0] * p.w} cy={p.at![1] * p.h} r="27" />
-          <circle cx={p.at![0] * p.w} cy={p.at![1] * p.h} r="27" />
-        </svg>
+      {drawn && p.from && (
+        <figcaption>
+          <Whereabouts id={beat.id} />
+          <span>{p.from.say}</span>
+        </figcaption>
       )}
-    </div>
+    </figure>
   );
 }
 
@@ -200,9 +200,10 @@ function usePictures(list: readonly Beat[] | null) {
     if (!list) return;
     let here = true;
     set("loading");
-    const all = list.map((b) => {
+    const files = list.flatMap(({ id }) => [id, `figure-${pictures[id]!.from?.az}`]).flatMap((id) => pictures[id]?.f ?? []);
+    const all = [...new Set(files)].map((f) => {
       const img = new Image();
-      img.src = plateUrl(pictures[b.id]!.f);
+      img.src = plateUrl(f);
       return img.decode();
     });
     Promise.all(all).then(() => here && set("ready"), () => here && set("failed"));

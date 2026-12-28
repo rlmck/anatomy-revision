@@ -23,8 +23,8 @@
   --lung: #dd9196;
   --accent: #ab3a26; --btn: #b23c28; --on-btn: #ffffff;
   --focus: #1f5fae; --mid: #a87400; --good: #17633f; --good-fill: #d6efdf; --bad: #a13120; --bad-fill: #fbe0d9;
-  /* The parts of a structure, told apart. Shared by the atlas and the joint pages. */
-  --part-1: #d1432b; --part-2: #2b78c5; --part-3: #e0a100; --part-4: #2f9a62; --part-5: #8a4fc0; --part-6: #e9722c; --part-7: #1ba3ad; --part-8: #d14a8b; --part-9: #7c8f1f; --part-10: #4656c8; --part-11: #8c5a34; --part-12: #5f6b76;
+  /* One for each part of a picture, in the order of its list. They're laid over pale bone, which darkens them, so they're the same in dark. src/jointPages.ts has their names. */
+  --part-1: #f4553a; --part-2: #3f97ea; --part-3: #f7bd1c; --part-4: #3dbd78; --part-5: #a56ce6; --part-6: #ff8f33; --part-7: #22c2cc; --part-8: #f068ab; --part-9: #a2ba2f; --part-10: #6079f0; --part-11: #b87f52; --part-12: #8b9ba7;
   --serif: "STIX Two Text", Georgia, serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));

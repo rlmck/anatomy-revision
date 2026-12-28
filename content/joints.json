@@ -260,7 +260,7 @@
    "name": "Knee",
    "topic": "knee",
    "place": "knee",
-   "pic": "joint-knee-front",
+   "pic": "joint-cover-knee-front",
    "what": {
     "t": "A hinge that also turns a little. The bones alone make a weak joint, so ligaments and muscles keep it stable.",
     "src": ["knee", "kneeOp"]
@@ -318,7 +318,7 @@
       {
        "pic": "joint-knee-bones",
        "view": "Right knee, from the front",
-       "alt": "The bones of a right knee from the front, with numbers on 12 landmarks",
+       "alt": "The bones of a right knee from the front, with 12 landmarks coloured",
        "hide": "all",
        "items": [
         {
@@ -428,7 +428,7 @@
        "h": "End of the femur",
        "pic": "joint-knee-femur",
        "view": "Right femur, from the front and below",
-       "alt": "The lower end of a right femur seen from the front and below, with three numbers",
+       "alt": "The lower end of a right femur seen from the front and below, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -456,7 +456,7 @@
        "h": "Top of the tibia",
        "pic": "joint-knee-tibia",
        "view": "Right tibia, from the front and above",
-       "alt": "The top of a right tibia seen from the front and above, with three numbers",
+       "alt": "The top of a right tibia seen from the front and above, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -555,7 +555,7 @@
        "h": "From the front",
        "pic": "joint-knee-front",
        "view": "Right knee, from the front",
-       "alt": "A right knee from the front with its tendons and ligaments, with eight numbers",
+       "alt": "A right knee from the front with its tendons and ligaments, with eight parts coloured",
        "hide": "all",
        "items": [
         {
@@ -617,7 +617,7 @@
        "h": "From the back",
        "pic": "joint-knee-back",
        "view": "Right knee, from behind",
-       "alt": "A right knee from behind with its muscles, with four numbers",
+       "alt": "A right knee from behind with its muscles, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -652,7 +652,7 @@
        "h": "Deeper at the back",
        "pic": "joint-knee-deep",
        "view": "Right knee, from behind",
-       "alt": "A right knee from behind with the calf and thigh muscles taken away, with one number",
+       "alt": "A right knee from behind with the calf and thigh muscles taken away, with one part coloured",
        "hide": "all",
        "items": [
         {
@@ -684,7 +684,7 @@
       {
        "pic": "joint-knee-inside",
        "view": "Right tibia, from the front and above",
-       "alt": "The top of a right tibia with the structures inside the knee, with five numbers",
+       "alt": "The top of a right tibia with the structures inside the knee, with five parts coloured",
        "hide": "all",
        "items": [
         {
@@ -811,7 +811,7 @@
        "prompt": "Name the four main muscles, and one that helps",
        "pic": "joint-knee-extend",
        "view": "Right thigh, from the front",
-       "alt": "A right thigh from the front, with four numbers",
+       "alt": "A right thigh from the front, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -853,7 +853,7 @@
        "prompt": "Name the three main muscles, and five that help",
        "pic": "joint-knee-bend",
        "view": "Right leg, from behind",
-       "alt": "A right thigh and calf from behind, with six numbers",
+       "alt": "A right thigh and calf from behind, with six parts coloured",
        "hide": "all",
        "items": [
         {
@@ -916,7 +916,7 @@
        "prompt": "Name five muscles",
        "pic": "joint-knee-turn",
        "view": "Right knee, from the inner side",
-       "alt": "A right knee from the inner side, with five numbers",
+       "alt": "A right knee from the inner side, with five parts coloured",
        "hide": "all",
        "items": [
         {
@@ -1088,7 +1088,7 @@
    "name": "Hip",
    "topic": "hip",
    "place": "hip",
-   "pic": "joint-hip-bones",
+   "pic": "joint-cover-hip-bones",
    "what": {
     "t": "A deep ball and socket. It moves in the same directions as the shoulder but is much more secure, because it carries your weight.",
     "src": ["hip", "hipJoint", "grayHip"]
@@ -1140,7 +1140,7 @@
       {
        "pic": "joint-hip-bones",
        "view": "The right hip from the front",
-       "alt": "The right hip bone, the sacrum and the top of the femur from the front, with numbers on their landmarks.",
+       "alt": "The right hip bone, the sacrum and the top of the femur from the front, with their landmarks coloured.",
        "hide": "all",
        "items": [
         {
@@ -1213,7 +1213,7 @@
       {
        "pic": "joint-hip-behind",
        "view": "From behind",
-       "alt": "The same bones from behind, with numbers on their landmarks.",
+       "alt": "The same bones from behind, with their landmarks coloured.",
        "hide": "all",
        "items": [
         {
@@ -1279,7 +1279,7 @@
       {
        "pic": "joint-hip-socket",
        "view": "Into the socket, from the side",
-       "alt": "The outer side of the right hip bone, looking into the cup, with numbers on its parts.",
+       "alt": "The outer side of the right hip bone, looking into the cup, with its parts coloured.",
        "hide": "all",
        "items": [
         {
@@ -1305,7 +1305,7 @@
       {
        "pic": "joint-hip-ball",
        "view": "The top of the right femur, from the front",
-       "alt": "The upper end of the right femur from the front, with numbers on its parts.",
+       "alt": "The upper end of the right femur from the front, with its parts coloured.",
        "hide": "all",
        "items": [
         {
@@ -1487,7 +1487,7 @@
        "h": "Where it's fixed",
        "pic": "joint-hip-capsule",
        "view": "The right hip from the front",
-       "alt": "The right hip from the front with its pale capsule round the joint, and numbers where its edges are fixed.",
+       "alt": "The right hip from the front with its pale capsule round the joint, and colour where its edges are fixed.",
        "prompt": "Name the places it's fixed to: four in the picture, one at the notch and one behind",
        "hide": "all",
        "items": [
@@ -1619,7 +1619,7 @@
       {
        "pic": "joint-hip-inside",
        "view": "Into the socket, with the femur taken away",
-       "alt": "The right socket from the side with the femur removed, and numbers on three of the parts inside it.",
+       "alt": "The right socket from the side with the femur removed, and three of the parts inside it coloured.",
        "prompt": "Name the three in the picture, then a soft filling and a lining that aren't marked on it",
        "hide": "all",
        "items": [
@@ -1702,7 +1702,7 @@
        "h": "Bend it",
        "pic": "joint-hip-flex",
        "view": "The front of the right hip and thigh",
-       "alt": "The right hip and thigh from the front, with numbers on six muscles.",
+       "alt": "The right hip and thigh from the front, with six muscles coloured.",
        "prompt": "Name the main pair, and four that help",
        "hide": "all",
        "items": [
@@ -1715,7 +1715,7 @@
         },
         {
          "n": "Iliacus",
-         "t": "From the hollow inside the ilium. It joins number 1 to end on the lesser trochanter, and the pair are called iliopsoas. Femoral nerve.",
+         "t": "From the hollow inside the ilium. It joins the muscle beside it to end on the lesser trochanter, and the pair are called iliopsoas. Femoral nerve.",
          "src": ["iliopsoas"],
          "pin": [0.5, 0.27],
          "card": "msk:iliopsoas"
@@ -1754,7 +1754,7 @@
        "h": "Straighten it",
        "pic": "joint-hip-extend",
        "view": "The back of the right hip and thigh",
-       "alt": "The right buttock and thigh from behind, with numbers on five muscles.",
+       "alt": "The right buttock and thigh from behind, with five muscles coloured.",
        "prompt": "Name the biggest, then four that share a starting point",
        "hide": "all",
        "items": [
@@ -1799,7 +1799,7 @@
        "h": "Take it out to the side",
        "pic": "joint-hip-abduct",
        "view": "The right hip from the side",
-       "alt": "The right hip from the outer side, with numbers on two muscles.",
+       "alt": "The right hip from the outer side, with two muscles coloured.",
        "prompt": "Name the main one and a helper",
        "hide": "all",
        "items": [
@@ -1822,7 +1822,7 @@
       {
        "pic": "joint-hip-abduct-deep",
        "view": "The same view, one layer down",
-       "alt": "The right hip from the outer side with the top layer removed, and a number on one muscle.",
+       "alt": "The right hip from the outer side with the top layer removed, and one muscle coloured.",
        "prompt": "Name the one underneath",
        "hide": "all",
        "items": [
@@ -1839,7 +1839,7 @@
        "h": "Bring it in",
        "pic": "joint-hip-adduct",
        "view": "The inner thigh from the front",
-       "alt": "The right thigh from the front, with numbers on three muscles on its inner side.",
+       "alt": "The right thigh from the front, with three muscles on its inner side coloured.",
        "prompt": "Name three",
        "hide": "all",
        "items": [
@@ -1869,7 +1869,7 @@
       {
        "pic": "joint-hip-adduct-deep",
        "view": "The same view, one layer down",
-       "alt": "The right thigh from the front with the top layer removed, and numbers on two muscles.",
+       "alt": "The right thigh from the front with the top layer removed, and two muscles coloured.",
        "prompt": "Name the two underneath",
        "hide": "all",
        "items": [
@@ -1893,7 +1893,7 @@
        "h": "Turn it out",
        "pic": "joint-hip-rotators",
        "view": "Under the big buttock muscles, from behind",
-       "alt": "The back of the right hip with the big buttock muscles removed, and numbers on five short muscles.",
+       "alt": "The back of the right hip with the big buttock muscles removed, and five short muscles coloured.",
        "prompt": "From the top down, name five",
        "hide": "all",
        "items": [
@@ -1906,7 +1906,7 @@
         },
         {
          "n": "Superior gemellus",
-         "t": "From the ischial spine to the inner side of the greater trochanter. It shares its nerve with number 3.",
+         "t": "From the ischial spine to the inner side of the greater trochanter. It shares its nerve with the muscle just below it.",
          "src": ["gemelli"],
          "pin": [0.42, 0.435]
         },
@@ -1918,7 +1918,7 @@
         },
         {
          "n": "Inferior gemellus",
-         "t": "From the ischial tuberosity to the inner side of the greater trochanter. It shares its nerve with number 5.",
+         "t": "From the ischial tuberosity to the inner side of the greater trochanter. It shares its nerve with the muscle just below it.",
          "src": ["gemelli"],
          "pin": [0.47, 0.585]
         },
@@ -1933,7 +1933,7 @@
       {
        "pic": "joint-hip-obturator",
        "view": "One more, from the front",
-       "alt": "The right hip from the front, with a number on one short muscle.",
+       "alt": "The right hip from the front, with one short muscle coloured.",
        "prompt": "Name the sixth",
        "hide": "all",
        "items": [
@@ -2000,7 +2000,7 @@
       {
        "pic": "joint-hip-blood",
        "view": "The arteries from the front",
-       "alt": "The right hip bone and femur from the front with four red arteries, each numbered.",
+       "alt": "The right hip bone and femur from the front with four arteries, each coloured.",
        "hide": "all",
        "items": [
         {
@@ -2032,7 +2032,7 @@
       {
        "pic": "joint-hip-blood-back",
        "view": "The one that matters most, from behind",
-       "alt": "The back of the right hip with a thin red artery running up the back of the neck, numbered.",
+       "alt": "The back of the right hip with a thin artery running up the back of the neck, coloured.",
        "prompt": "Name it",
        "hide": "all",
        "items": [
@@ -2068,7 +2068,7 @@
       {
        "pic": "joint-hip-nerves",
        "view": "The nerves in front",
-       "alt": "The right hip and pelvis from the front with two yellow nerves, each numbered.",
+       "alt": "The right hip and pelvis from the front with two nerves, each coloured.",
        "hide": "all",
        "items": [
         {
@@ -2090,7 +2090,7 @@
       {
        "pic": "joint-hip-nerves-back",
        "view": "The nerves behind",
-       "alt": "The right hip and pelvis from behind with three yellow nerves, each numbered.",
+       "alt": "The right hip and pelvis from behind with three nerves, each coloured.",
        "prompt": "Name the three in the picture, and one that isn't marked on it",
        "hide": "all",
        "items": [
@@ -2290,7 +2290,7 @@
       {
        "pic": "joint-hip-ligs-front",
        "view": "From the front",
-       "alt": "The right hip from the front with green bands across the joint, each numbered.",
+       "alt": "The right hip from the front with bands across the joint, each coloured.",
        "prompt": "One is shaped like an upside-down Y. Name its two branches, and the other one",
        "hide": "all",
        "items": [
@@ -2317,7 +2317,7 @@
       {
        "pic": "joint-hip-ligs-back",
        "view": "From behind",
-       "alt": "The right hip from behind with green bands across the joint, one of them numbered.",
+       "alt": "The right hip from behind with bands across the joint, one of them coloured.",
        "prompt": "Name the main one at the back",
        "hide": "all",
        "items": [
@@ -2629,7 +2629,7 @@
    "name": "Shoulder",
    "topic": "shoulder",
    "place": "shoulder",
-   "pic": "joint-shoulder-front",
+   "pic": "joint-cover-shoulder-front",
    "what": {
     "t": "A ball on a shallow dish. No joint in the body moves further, and it gives up stability to do it.",
     "src": ["ghj", "shoulder"]
@@ -2716,7 +2716,7 @@
        "h": "From the front",
        "pic": "joint-shoulder-bones",
        "view": "Right shoulder, from the front",
-       "alt": "The bones of a right shoulder from the front, with eight numbers",
+       "alt": "The bones of a right shoulder from the front, with eight parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2778,7 +2778,7 @@
        "h": "From behind",
        "pic": "joint-shoulder-behind",
        "view": "Right shoulder, from behind",
-       "alt": "The bones of a right shoulder from behind, with eight numbers",
+       "alt": "The bones of a right shoulder from behind, with eight parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2842,7 +2842,7 @@
        "h": "The socket",
        "pic": "joint-shoulder-socket",
        "view": "Right scapula, from the outer side",
-       "alt": "A right scapula from the outer side, with three numbers",
+       "alt": "A right scapula from the outer side, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2870,7 +2870,7 @@
        "h": "The ball",
        "pic": "joint-shoulder-head",
        "view": "Right humerus, from the front",
-       "alt": "The top of a right humerus from the front, with two numbers",
+       "alt": "The top of a right humerus from the front, with two parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2918,7 +2918,7 @@
        "h": "Where the arm meets the trunk",
        "pic": "joint-shoulder-sc-ends",
        "view": "Right side, beside the breastbone, from the front",
-       "alt": "Where the right arm meets the trunk, beside the breastbone, from the front, with four numbers",
+       "alt": "Where the right arm meets the trunk, beside the breastbone, from the front, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2953,7 +2953,7 @@
        "h": "The top of the shoulder",
        "pic": "joint-shoulder-ac-ends",
        "view": "Right shoulder, from above",
-       "alt": "A right scapula and clavicle from above, with three numbers",
+       "alt": "A right scapula and clavicle from above, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -2994,7 +2994,7 @@
        "h": "Muscles that strengthen the front and top",
        "pic": "joint-shoulder-cuff-front",
        "view": "Right shoulder, from the front",
-       "alt": "A right shoulder from the front with its deep muscles, with three numbers",
+       "alt": "A right shoulder from the front with its deep muscles, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -3024,7 +3024,7 @@
        "h": "Muscles that strengthen the back and below",
        "pic": "joint-shoulder-cuff-back",
        "view": "Right shoulder, from behind",
-       "alt": "A right shoulder from behind with its deep muscles, with four numbers",
+       "alt": "A right shoulder from behind with its deep muscles, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -3131,7 +3131,7 @@
       {
        "pic": "joint-shoulder-inside",
        "view": "Right scapula, from the outer side, with the humerus taken away",
-       "alt": "A right shoulder socket from the outer side with the arm bone taken away, with five numbers",
+       "alt": "A right shoulder socket from the outer side with the arm bone taken away, with five parts coloured",
        "hide": "all",
        "items": [
         {
@@ -3241,7 +3241,7 @@
        "h": "At the front",
        "pic": "joint-shoulder-lift",
        "view": "Right shoulder, from the front",
-       "alt": "A right shoulder and chest from the front, with two numbers",
+       "alt": "A right shoulder and chest from the front, with two parts coloured",
        "prompt": "Name both, where they start and end, and their nerves",
        "hide": "all",
        "items": [
@@ -3265,7 +3265,7 @@
        "h": "At the front, deeper",
        "pic": "joint-shoulder-lift-deep",
        "view": "Right shoulder, from the front",
-       "alt": "A right shoulder from the front with the surface muscles taken away, with two numbers",
+       "alt": "A right shoulder from the front with the surface muscles taken away, with two parts coloured",
        "prompt": "Name both, where they start and end, and their nerves",
        "hide": "all",
        "items": [
@@ -3288,7 +3288,7 @@
        "h": "At the back",
        "pic": "joint-shoulder-pull",
        "view": "Right shoulder and back, from behind",
-       "alt": "The right side of the back from behind, with three numbers",
+       "alt": "The right side of the back from behind, with three parts coloured",
        "prompt": "Name each one, where it starts and ends, and its nerve",
        "hide": "all",
        "items": [
@@ -3382,7 +3382,7 @@
        "h": "On the surface",
        "pic": "joint-shoulder-blade",
        "view": "Right side of the back, from behind",
-       "alt": "The right side of the neck and back from behind, with three numbers on one large muscle",
+       "alt": "The right side of the neck and back from behind, with three parts of one large muscle coloured",
        "prompt": "Name the muscle, and what each part does",
        "hide": "all",
        "items": [
@@ -3412,7 +3412,7 @@
        "h": "Underneath",
        "pic": "joint-shoulder-blade-deep",
        "view": "Right side of the back, from behind",
-       "alt": "The right side of the back from behind with the surface muscles taken away, with three numbers",
+       "alt": "The right side of the back from behind with the surface muscles taken away, with three parts coloured",
        "prompt": "Name all three, and their nerve",
        "hide": "all",
        "items": [
@@ -3442,7 +3442,7 @@
        "h": "Round the side",
        "pic": "joint-shoulder-side",
        "view": "Right side of the chest, from the front and side",
-       "alt": "The right side of the ribs from the front and side with the arm taken away, with three numbers",
+       "alt": "The right side of the ribs from the front and side with the arm taken away, with three parts coloured",
        "prompt": "Name all three, and their nerves",
        "hide": "all",
        "items": [
@@ -3702,7 +3702,7 @@
        "h": "From the front",
        "pic": "joint-shoulder-front",
        "view": "Right shoulder, from the front",
-       "alt": "A right shoulder from the front with its ligaments, with six numbers",
+       "alt": "A right shoulder from the front with its ligaments, with six parts coloured",
        "hide": "all",
        "items": [
         {
@@ -3748,7 +3748,7 @@
        "h": "At the breastbone",
        "pic": "joint-shoulder-sc",
        "view": "Inner end of the right clavicle, from the front",
-       "alt": "The inner end of a right clavicle beside the breastbone with its ligaments, with three numbers",
+       "alt": "The inner end of a right clavicle beside the breastbone with its ligaments, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4066,10 +4066,10 @@
   {
    "id": "joint:wrist",
    "name": "Wrist",
-   "about": "Bones, ligaments, and the tunnels its tendons run through, on numbered pictures.",
+   "about": "Bones, ligaments, and the tunnels its tendons run through, on coloured pictures.",
    "topic": "arm",
    "place": "hand",
-   "pic": "joint-wrist-palm",
+   "pic": "joint-cover-wrist-palm",
    "what": {
     "t": "A rounded row of small bones sits in a shallow hollow at the end of the forearm. It bends and tilts, but it can't twist. Turning the palm over happens in the forearm.",
     "src": ["wrist", "radiocarpal"]
@@ -4147,7 +4147,7 @@
        "h": "From the palm",
        "pic": "joint-wrist-palm",
        "view": "Right wrist, palm side, fingers up",
-       "alt": "The bones of a right wrist from the palm side, with ten numbers",
+       "alt": "The bones of a right wrist from the palm side, with ten parts coloured",
        "prompt": "Start with the near row from the thumb side, then the far row",
        "hide": "all",
        "items": [
@@ -4271,7 +4271,7 @@
        "h": "The end of the forearm",
        "pic": "joint-wrist-ends",
        "view": "Right forearm bones, looking at the ends that face the hand",
-       "alt": "The ends of the two bones of a right forearm, with four numbers",
+       "alt": "The ends of the two bones of a right forearm, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4399,7 +4399,7 @@
        "h": "The gap on the little finger side",
        "pic": "joint-wrist-disc",
        "view": "Right forearm, looking at the ends that face the hand, from the palm side",
-       "alt": "The ends of the two bones of a right forearm with what joins them, with four numbers",
+       "alt": "The ends of the two bones of a right forearm with what joins them, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4434,7 +4434,7 @@
        "h": "The near row from behind",
        "pic": "joint-wrist-inside",
        "view": "Right wrist, back of the hand, fingers up, with the far bones taken away",
-       "alt": "The near row of bones in a right wrist from behind, with five numbers",
+       "alt": "The near row of bones in a right wrist from behind, with five parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4530,7 +4530,7 @@
        "h": "Flexion",
        "pic": "joint-wrist-bend",
        "view": "Right forearm, palm side, fingers up",
-       "alt": "The palm side of a right forearm, with three numbers",
+       "alt": "The palm side of a right forearm, with three parts coloured",
        "prompt": "Name three, where they start and end, and their nerves",
        "hide": "all",
        "items": [
@@ -4560,7 +4560,7 @@
        "h": "Extension",
        "pic": "joint-wrist-lift",
        "view": "Right forearm, back of the hand, fingers up",
-       "alt": "The back of a right forearm, with three numbers",
+       "alt": "The back of a right forearm, with three parts coloured",
        "prompt": "Name three, where they start and end, and their nerves",
        "hide": "all",
        "items": [
@@ -4642,7 +4642,7 @@
        "h": "Through the front",
        "pic": "joint-wrist-tunnel",
        "view": "Right wrist, palm side, fingers up",
-       "alt": "The palm side of a right wrist with its tendons and nerves, with four numbers",
+       "alt": "The palm side of a right wrist with its tendons and nerves, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4702,7 +4702,7 @@
        "h": "Six tunnels across the back",
        "pic": "joint-wrist-tunnels-back",
        "view": "Right wrist, back of the hand, fingers up",
-       "alt": "The back of a right wrist with its tendons, with six numbers",
+       "alt": "The back of a right wrist with its tendons, with six parts coloured",
        "prompt": "Name what's in each one, from the thumb side",
        "hide": "all",
        "items": [
@@ -4887,7 +4887,7 @@
        "h": "From the palm",
        "pic": "joint-wrist-ligs-palm",
        "view": "Right wrist, palm side, fingers up",
-       "alt": "A right wrist from the palm side with its ligaments, with seven numbers",
+       "alt": "A right wrist from the palm side with its ligaments, with seven parts coloured",
        "hide": "all",
        "items": [
         {
@@ -4938,7 +4938,7 @@
        "h": "From behind",
        "pic": "joint-wrist-ligs-back",
        "view": "Right wrist, back of the hand, fingers up",
-       "alt": "A right wrist from behind with its ligaments, with three numbers",
+       "alt": "A right wrist from behind with its ligaments, with three parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5144,10 +5144,10 @@
    "id": "joint:hand",
    "name": "Hand and fingers",
    "title": "Hand and fingers",
-   "about": "Joints, pulleys, tendons and small muscles, on numbered pictures.",
+   "about": "Joints, pulleys, tendons and small muscles, on coloured pictures.",
    "topic": "arm",
    "place": "hand",
-   "pic": "joint-hand-pulleys",
+   "pic": "joint-cover-hand-pulleys",
    "what": {
     "t": "The muscles that bend your fingers are in the forearm. Their tendons run up each finger through a row of pulleys, like the line on a fishing rod.",
     "src": ["handMuscles", "flexLac"]
@@ -5160,7 +5160,7 @@
       {
        "pic": "joint-hand-joints",
        "view": "Right hand, back of the hand, fingers up",
-       "alt": "The bones of a right hand from the back, with a number at seven of its joints",
+       "alt": "The bones of a right hand from the back, with seven kinds of joint coloured",
        "prompt": "Name each joint, and say what type it is",
        "hide": "all",
        "items": [
@@ -5233,7 +5233,7 @@
       {
        "pic": "joint-hand-bones",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The bones of a right hand from the palm side, with eight numbers",
+       "alt": "The bones of a right hand from the palm side, with eight parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5387,7 +5387,7 @@
        "h": "A finger from the side",
        "pic": "joint-hand-side",
        "view": "Right index finger from the thumb side, bent, with the back of the hand on the right",
-       "alt": "A bent right index finger from the side with its ligaments, with four numbers",
+       "alt": "A bent right index finger from the side with its ligaments, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5421,7 +5421,7 @@
        "h": "Between the knuckles",
        "pic": "joint-hand-knuckle",
        "view": "Right hand, palm side, fingers up, close to the knuckles",
-       "alt": "The knuckles of a right hand from the palm side with their ligaments, with two numbers",
+       "alt": "The knuckles of a right hand from the palm side with their ligaments, with two parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5500,7 +5500,7 @@
        "h": "The ring pulleys, on the ring finger",
        "pic": "joint-hand-pulleys",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The fingers of a right hand from the palm side with bands across their tendons, with five numbers on the ring finger",
+       "alt": "The fingers of a right hand from the palm side with bands across their tendons, with five kinds of band coloured",
        "prompt": "Name all five, and say what each lies over",
        "hide": "all",
        "items": [
@@ -5563,7 +5563,7 @@
        "h": "The sheaths",
        "pic": "joint-hand-sleeves",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The palm side of a right hand with the sheaths round its tendons, with two numbers",
+       "alt": "The palm side of a right hand with the sheaths round its tendons, with two parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5606,7 +5606,7 @@
        "h": "Bending, near the surface",
        "pic": "joint-hand-long-palm",
        "view": "Right forearm and hand, palm side, fingers up",
-       "alt": "The palm side of a right forearm and hand, with one number",
+       "alt": "The palm side of a right forearm and hand, with one part coloured",
        "prompt": "Name it, where it starts and ends, and its nerve",
        "hide": "all",
        "items": [
@@ -5623,7 +5623,7 @@
        "h": "Bending, deeper",
        "pic": "joint-hand-long-deep",
        "view": "Right forearm and hand, palm side, fingers up",
-       "alt": "The deep palm side of a right forearm and hand, with two numbers",
+       "alt": "The deep palm side of a right forearm and hand, with two parts coloured",
        "prompt": "Name both, where they start and end, and their nerves",
        "hide": "all",
        "items": [
@@ -5667,7 +5667,7 @@
        "h": "Straightening",
        "pic": "joint-hand-long-back",
        "view": "Right forearm and hand from the back, fingers up",
-       "alt": "The back of a right forearm and hand, with three numbers",
+       "alt": "The back of a right forearm and hand, with three parts coloured",
        "prompt": "Name them, where they end, and their nerve",
        "hide": "all",
        "items": [
@@ -5732,7 +5732,7 @@
        "h": "Palm, near the surface",
        "pic": "joint-hand-small-palm",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The small muscles of a right palm, with three numbers",
+       "alt": "The small muscles of a right palm, with three parts coloured",
        "prompt": "Name each group, what it does, and its nerve",
        "hide": "all",
        "items": [
@@ -5762,7 +5762,7 @@
        "h": "Palm, deeper",
        "pic": "joint-hand-small-deep",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The deep small muscles of a right palm, with four numbers",
+       "alt": "The deep small muscles of a right palm, with four parts coloured",
        "prompt": "Name each one, what it does, and its nerve",
        "hide": "all",
        "items": [
@@ -5798,7 +5798,7 @@
        "h": "Between the metacarpals",
        "pic": "joint-hand-between",
        "view": "Right hand, back of the hand, fingers up",
-       "alt": "The back of a right hand with the muscles between its long bones, with one number",
+       "alt": "The back of a right hand with the muscles between its long bones, with one part coloured",
        "prompt": "Name them, what they do, and their nerve",
        "hide": "all",
        "items": [
@@ -5834,7 +5834,7 @@
        "h": "Nerves",
        "pic": "joint-hand-nerves",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The palm side of a right hand with its nerves, with four numbers",
+       "alt": "The palm side of a right hand with its nerves, with four parts coloured",
        "hide": "all",
        "items": [
         {
@@ -5888,7 +5888,7 @@
        "h": "Arteries",
        "pic": "joint-hand-arteries",
        "view": "Right hand, palm side, fingers up",
-       "alt": "The palm side of a right hand with its arteries, with five numbers",
+       "alt": "The palm side of a right hand with its arteries, with five parts coloured",
        "hide": "all",
        "items": [
         {

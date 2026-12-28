@@ -65,7 +65,7 @@
     "found:inversion"
    ],
    "what": {
-    "t": "The foot rolls in and overstretches or tears the ligaments on the outside of the ankle. The ATFL is the weakest, so it's the one most often hurt.",
+    "t": "The foot inverts too far, which overstretches or tears the ligaments on the outside of the ankle. The ATFL is the weakest, so it's the one most often hurt.",
     "src": [
      "ankle"
     ]
@@ -100,14 +100,14 @@
     },
     {
      "h": "Anterior drawer",
-     "t": "Foot pointed down about 20°. Hold the shin still and draw the heel forwards. More movement than on the other side, or a soft end, suggests a torn ATFL.",
+     "t": "Foot plantarflexed about 20°. Hold the shin still and draw the heel forwards. More movement than on the other side, or a soft end, suggests a torn ATFL.",
      "src": [
       "ankle"
      ]
     },
     {
      "h": "Talar tilt",
-     "t": "Tilt the heel inwards. Clearly more tilt than on the other side suggests the CFL is hurt too.",
+     "t": "Tilt the heel into inversion. Clearly more tilt than on the other side suggests the CFL is hurt too.",
      "src": [
       "ankle"
      ]
@@ -236,7 +236,7 @@
      },
      "ex": [
       {
-       "x": "Turning the foot out against a band",
+       "x": "Eversion against a band",
        "src": [
         "ankle"
        ]
@@ -323,21 +323,21 @@
    "tests": [
     {
      "h": "Lachman",
-     "t": "Knee bent about 30°. Hold the thigh still and pull the tibia forwards. More slide than on the other side, with no firm stop, suggests a tear. This is the most sensitive of the hands-on tests.",
+     "t": "Knee flexed about 30°. Hold the thigh still and pull the tibia forwards. More slide than on the other side, with no firm stop, suggests a tear. This is the most sensitive of the hands-on tests.",
      "src": [
       "acl"
      ]
     },
     {
      "h": "Anterior drawer",
-     "t": "Knee bent to 90° with the foot planted. Pull the tibia forwards. It's less reliable in a new injury.",
+     "t": "Knee flexed to 90° with the foot planted. Pull the tibia forwards. It's less reliable in a new injury.",
      "src": [
       "acl"
      ]
     },
     {
      "h": "Pivot shift",
-     "t": "The tibia clunks back into place as the knee bends. A clunk makes a tear very likely, but the test misses most tears, partly because people guard.",
+     "t": "The tibia clunks back into place as the knee flexes. A clunk makes a tear very likely, but the test misses most tears, partly because people guard.",
      "src": [
       "acl"
      ]
@@ -446,13 +446,13 @@
        ]
       },
       {
-       "x": "Lying face down with the shin over the edge, to straighten the knee",
+       "x": "Lying face down with the shin over the edge, to extend the knee",
        "src": [
         "aclGuide"
        ]
       },
       {
-       "x": "Heel slides, to bend it",
+       "x": "Heel slides, to flex it",
        "src": [
         "aclGuide"
        ]
@@ -469,7 +469,7 @@
      },
      "ex": [
       {
-       "x": "Quads strength, with the foot planted and with it free. After surgery, one guideline starts free-foot work from week four, between 90° and 45° of bend",
+       "x": "Quads strength, with the foot planted and with it free. After surgery, one guideline starts free-foot work from week four, between 90° and 45° of flexion",
        "src": [
         "aclGuide",
         "aspetar"
@@ -506,7 +506,7 @@
       }
      ],
      "note": {
-      "t": "Before running after surgery, one guideline suggests: fully straight, 95% of the bend, almost no swelling, quads over 80% as strong as the other leg, and hopping without pain. That's expert opinion, and its full list is longer.",
+      "t": "Before running after surgery, one guideline suggests: full extension, 95% of full flexion, almost no swelling, quads over 80% as strong as the other leg, and hopping without pain. That's expert opinion, and its full list is longer.",
       "src": [
        "aspetar"
       ]
@@ -562,28 +562,28 @@
    "tests": [
     {
      "h": "Painful arc",
-     "t": "They lift the arm out to the side. Pain between about 70° and 120°, easing above that, counts.",
+     "t": "They abduct the arm. Pain between about 70° and 120°, easing above that, counts.",
      "src": [
       "impinge"
      ]
     },
     {
      "h": "Hawkins-Kennedy",
-     "t": "Lift the arm forwards to 90°, with the elbow bent to 90°. You turn the arm inwards. Pain counts.",
+     "t": "Flex their shoulder to 90°, with the elbow flexed to 90°, then medially rotate the arm. Pain counts.",
      "src": [
       "impinge"
      ]
     },
     {
-     "h": "Resisted turning out",
-     "t": "Elbow at the side. They turn the forearm out while you resist. Pain or weakness points to infraspinatus or teres minor.",
+     "h": "Resisted lateral rotation",
+     "t": "Elbow flexed and tucked in at the side. They laterally rotate the arm, moving the forearm away from the belly, while you resist. Pain or weakness points to infraspinatus or teres minor.",
      "src": [
       "cuff"
      ]
     },
     {
      "h": "Drop arm",
-     "t": "Lift their arm out to the side to 90°, then ask them to lower it slowly. If it drops, or they can't control it, that suggests a tear.",
+     "t": "Abduct their arm to 90°, then ask them to lower it slowly. If it drops, or they can't control it, that suggests a tear.",
      "src": [
       "cuffSyn"
      ]
@@ -748,7 +748,7 @@
        ]
       },
       {
-       "x": "Or: turning out, lifting forwards and lifting sideways against a band",
+       "x": "Or: lateral rotation, flexion and abduction against a band",
        "d": "5 days a week",
        "src": [
         "grasp"
@@ -812,14 +812,14 @@
     },
     {
      "h": "Resisted wrist extension",
-     "t": "Elbow straight, palm down. They lift the hand while you resist. Pain at the outer elbow counts.",
+     "t": "Elbow straight, palm down. They extend the wrist while you resist. Pain at the outer elbow counts.",
      "src": [
       "elbow"
      ]
     },
     {
      "h": "Resisted middle finger",
-     "t": "Elbow straight. They lift the middle finger while you resist. This loads the tendon even more.",
+     "t": "Elbow straight. They extend the middle finger while you resist. This loads the tendon even more.",
      "src": [
       "elbow"
      ]
@@ -985,7 +985,7 @@
      ]
     },
     {
-     "t": "They walk stiffly, to avoid bending the hip and knee.",
+     "t": "They walk stiffly, to avoid flexing the hip and knee.",
      "src": [
       "ham"
      ]
@@ -1006,7 +1006,7 @@
      ]
     },
     {
-     "h": "Resisted knee bend",
+     "h": "Resisted knee flexion",
      "t": "Lying face down. Test at 15° and at 90°, and compare sides. Pain or weakness counts.",
      "src": [
       "ham"
@@ -1014,7 +1014,7 @@
     },
     {
      "h": "Active knee extension",
-     "t": "On their back with the hip at 90°, they straighten the knee. Measure how far short of the other side it stops.",
+     "t": "On their back with the hip at 90°, they extend the knee. Measure how far short of the other side it stops.",
      "src": [
       "hamRehab"
      ]
@@ -1330,7 +1330,7 @@
      },
      "ex": [
       {
-       "x": "Lower the heels with the knees straight, then again with them slightly bent, which works soleus more",
+       "x": "Lower the heels with the knees straight, then again with them slightly flexed, which works soleus more",
        "d": "In one trial: 3 sets of 15 of each, twice a day, every day. Most trials of this kind lasted 12 weeks in all",
        "src": [
         "achDose",
@@ -1535,14 +1535,14 @@
     {
      "h": "Early",
      "aim": {
-      "t": "Get the quads working without bending the knee much.",
+      "t": "Get the quads working without flexing the knee much.",
       "src": [
        "oaIso"
       ]
      },
      "ex": [
       {
-       "x": "With a rolled towel under the knee, tighten the thigh to straighten it, and hold for 5 seconds",
+       "x": "With a rolled towel under the knee, tighten the front of the thigh to extend the knee, and hold for 5 seconds",
        "d": "10 at a time, twice a day, 5 days a week. Build from 1 set to 3 over 5 weeks",
        "src": [
         "oaIso"
@@ -1568,14 +1568,14 @@
      },
      "ex": [
       {
-       "x": "Straighten the knee against a weight, slowly",
+       "x": "Extend the knee against a weight, slowly",
        "d": "2 sets of 10, moving to 3. It should feel hard: 5 to 8 out of 10",
        "src": [
         "oaStrong"
        ]
       },
       {
-       "x": "Lift the leg sideways, lying on the other side",
+       "x": "Abduct the hip, lying on the other side",
        "d": "4 sets of 10, morning and evening, 3 days a week, for 10 weeks",
        "src": [
         "oaHip"

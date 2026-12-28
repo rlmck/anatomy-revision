@@ -82,7 +82,7 @@ export const MOVES = {
   evert: { name: "Eversion", from: { subtalar: 5 }, to: { subtalar: -18 }, az: 5 },
   flexTrunk: { name: "Trunk flexion", to: { spineX: 55, shoulderX: -50 }, az: -80 },
   extendTrunk: { name: "Trunk extension", from: { spineX: 50, shoulderX: -46 }, to: { spineX: -14, shoulderX: 10 }, az: -100 },
-  bendTrunk: { name: "Side bending", to: { spineZ: 26 } },
+  bendTrunk: { name: "Lateral flexion", to: { spineZ: 26 } },
   turnTrunkAway: { name: "Rotation to the opposite side", to: { spineY: 34 } },
   turnTrunkSame: { name: "Rotation to the same side", to: { spineY: -34 } },
 } satisfies Record<string, Move>;

@@ -173,18 +173,12 @@ test("200 waiting reviews show the daily cap and not a word about it", async ({ 
   await quiet();
 });
 
-for (const [date, expected] of [
-  ["2026-12-31", /11 days to 11 January/],
-  ["2027-01-10", /1 day to 11 January/],
-  ["2027-01-11", null],
-  ["2027-03-01", null],
-] as const)
-  test(`the pace on ${date}`, async ({ page }) => {
+for (const date of ["2026-12-31", "2027-01-10", "2027-01-11", "2027-03-01"])
+  test(`the same pace and no countdown on ${date}`, async ({ page }) => {
     await open(page, new Date(`${date}T19:00:00Z`).getTime());
-    if (expected) await expect(page.locator(".course")).toHaveText(expected);
-    else await expect(page.locator(".course")).not.toContainText(/January|\d+ days?/);
+    await expect(page.locator(".course")).not.toContainText(/January|\d+ days?|on course/);
     await expect(page.getByRole("button", { name: "Start today's session" })).toBeVisible();
-    await expect(page.locator(".list")).toContainText("new card");
+    await expect(page.locator(".list")).toContainText("16 new cards");
   });
 
 test("a card can be flagged from its answer and is listed on Progress", async ({ page }) => {

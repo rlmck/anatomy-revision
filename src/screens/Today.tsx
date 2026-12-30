@@ -70,7 +70,7 @@ export function Today({ app }: { app: App }) {
   const going = app.inProgress;
   const finished = app.finishedToday;
   const next = going ?? app.plan();
-  const words = course(standing(cards, app.records, app.today, (id) => app.learnt(id)), app.today);
+  const words = course(standing(cards, app.records, (id) => app.learnt(id)));
 
   const [title, lede, button] = going
     ? ["Carry on where you stopped", `You're on ${going.pos + 1} of ${going.steps.length}. Your answers so far are saved.`, "Carry on"]

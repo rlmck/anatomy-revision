@@ -19,9 +19,9 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 
 ## Gaps in core topics
 
-None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. There's no target for the number of cards: the 313 core ones are enough before the course, and the drafts in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
+None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. There's no target for the number of cards: the drafts in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
 
-The new cards are all `extra`. Making the tracts, reflexes, finger muscles and basal ganglia core was tried in simulation: everything was still met by 9 January, but about 10 fewer cards were learnt. More core cards mean more new ones each day before 9 January, and the cap is 25 (20 when this was tried). Run `node tools/days.mjs` before making them `core`, and use `extra` if they don't fit.
+The new cards are all `extra`. They no longer have to fit before a date. The plan is 16 new core cards a day, in order of `rank`, however many there are, so making more of them `core` only means it takes more days to meet them all.
 
 Not counted as gaps: the waiting topics on blood and memory aids. Neither is a live topic. From the course's list on the brain and nerves, these were left out on purpose: working out voltages by equation, how each neurotransmitter is broken down, nerve fibre classes, the layers of the cortex, memory, the reticular formation, the smaller motor tracts and bladder control.
 
@@ -37,7 +37,7 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 - **The 19 cases added on 24 December** had a fact read and a clinical read. Their UK web pages were read through a tool that sometimes paraphrases, so exact wording there is less certain than in the papers.
 - **Android's strip below the tabs can't follow the subject, and can be days behind.** Chrome colours it from the installed app's manifest, so it's one colour for light and one for dark, and every screen fades into it. A phone that goes dark by itself in the evening can keep the daytime strip. Chrome only checks for a change about once a day, then waits for a good moment. One phone still had the old colour two days later. There's a manifest for light and one for dark, so a phone that switches by itself may show the old colour until the next check. Removing the app and installing it again fixes it at once, but export progress first.
 - **Fascia lata and the thoracolumbar fascia** aren't in the 3D model, so their cards have a drawing. There are no mix-up clues or games on fascia yet.
-- **One session a day isn't enough for everything to stick.** In simulation it meets all 313 core cards by 9 January, but only about 122 are learnt by the 11th. "Another 10 minutes" most days gives about 225. The pace was kept on purpose.
+- **Learning lags behind meeting.** In simulation, with one session a day and 313 core cards, all of them are met in about 20 days, when about 119 are learnt. By day 30 about 259 are. While there are 16 new cards a day, reviews wait, about 160 of them by day 19 and 42 by day 30, and nothing on screen says so. The owner chose this pace on 30 December.
 - **A tired reader takes 17 to 19 minutes**, not 15. That's also from the simulation.
 - **Safari changes screens with no movement.** The flowing change crashed Playwright's WebKit, so it's off for Apple browsers (`canChange` in `src/motion.ts`). Try it in Safari itself.
 - **Safari can clear a website's saved data** after about a week without a visit. On a Mac, use Chrome or add the site to the Dock, and export progress now and then.
@@ -55,4 +55,4 @@ Not counted as gaps: the waiting topics on blood and memory aids. Neither is a l
 
 - **Keeping the phone and laptop in step automatically.** The owner would like it one day. It needs a database and some kind of sign-in, so it's a decision for them.
 - **Putting best times, finished cases, mix-ups and read conditions in the progress file.** Left out because the file format wasn't to change. Until then, the whole-app figure on Progress can differ between the phone and the laptop.
-- **Teaching fewer cards more thoroughly before the course.** Tried in simulation: more were learnt (145 to 170), but only 227 to 267 were met.
+- **Fewer new cards a day, so more of them stick.** Tried in simulation: more were learnt in the same time, but fewer were met. The owner chose to keep 16.

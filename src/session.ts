@@ -1,6 +1,6 @@
 import type { Card } from "./content";
 import { dayKey } from "./dates";
-import { MAX_NEW, newPerDay } from "./pace";
+import { isShort, MAX_NEW, newPerDay, type Standing } from "./pace";
 import type { Filter } from "./practice";
 import { question } from "./quiz";
 import { canLabel, labelSteps } from "./label";
@@ -135,6 +135,8 @@ export interface Counts {
   /** Core cards that hadn't been started when today began. */
   coreAtDayStart: number;
   startedToday: number;
+  /** The core cards among them. */
+  coreToday: number;
   fresh: Card[];
 }
 
@@ -144,13 +146,25 @@ export function counts(cards: readonly Card[], recs: Records, today: string): Co
   return {
     fresh,
     startedToday: started.length,
+    coreToday: started.filter((c) => c.tier === "core").length,
     coreAtDayStart: [...fresh, ...started].filter((c) => c.tier === "core").length,
+  };
+}
+
+/** Where things stand with the core cards, for the line that says so. */
+export function standing(cards: readonly Card[], recs: Records, today: string, learnt: (id: string) => boolean): Standing {
+  const core = cards.filter((c) => c.tier === "core");
+  return {
+    total: core.length,
+    met: core.filter((c) => recs.has(c.id)).length,
+    learnt: core.filter((c) => learnt(c.id)).length,
+    metToday: counts(cards, recs, today).coreToday,
   };
 }
 
 export function buildSession(cards: readonly Card[], recs: Records, now: number, more: boolean, random: Random = Math.random, mode: Mode = "mixed"): Session {
   const today = dayKey(now);
-  const { fresh, startedToday, coreAtDayStart } = counts(cards, recs, today);
+  const { fresh, startedToday, coreToday, coreAtDayStart } = counts(cards, recs, today);
   const met = cards.filter((c) => recs.has(c.id));
   let slots = mode === "mixed" ? QUIZ : 0;
   const labels = mode === "mixed" ? labelSlots(met) : 0;
@@ -160,10 +174,12 @@ export function buildSession(cards: readonly Card[], recs: Records, now: number,
   const notToday = met.filter((c) => dayKey(lastSeen(recs.get(c.id)!)) !== today);
   const due = notToday.filter((c) => isDue(recs.get(c.id)!, today));
   const extras = coreAtDayStart === 0;
-  const quota = extras ? newPerDay(fresh.length + startedToday, "9999-12-31") : newPerDay(coreAtDayStart, today);
+  // An extra card met in Practice doesn't take the place of a core one.
+  const quota = extras ? newPerDay(fresh.length + startedToday, "9999-12-31") - startedToday : newPerDay(coreAtDayStart, today) - coreToday;
+  const another = isShort(coreAtDayStart, today) ? 8 : Math.min(8, MAX_NEW - startedToday);
   // Once every core card has been met, the rest only fill what the reviews leave.
   const spare = extras ? Math.floor((left - due.length * SECONDS.review) / eachNew) : Infinity;
-  const newCount = Math.max(0, Math.min(spare, more ? Math.min(8, MAX_NEW - startedToday) : quota - startedToday));
+  const newCount = Math.max(0, Math.min(spare, more ? another : quota));
   const news = fresh.slice(0, newCount);
   left -= news.length * eachNew;
 
@@ -271,7 +287,10 @@ export const labelSlots = (met: readonly Card[]) => {
   return n >= 3 ? Math.min(LABELS, n) : 0;
 };
 
-/** Rounded up to the next five, because a precise figure would only be wrong. */
-export const minutes = (s: Session) => Math.min(15, Math.ceil(s.steps.reduce((n, x) => n + seconds(x), 0) / 300) * 5);
+/** Rounded up to the next five, because a precise figure would only be wrong. A few seconds over 15 minutes is still 15, but a day with extra new cards says 20. */
+export const minutes = (s: Session) => {
+  const all = s.steps.reduce((n, x) => n + seconds(x), 0);
+  return all > FIFTEEN_MINUTES + 60 ? 20 : Math.min(15, Math.ceil(all / 300) * 5);
+};
 
 export const remaining = (s: Session, kind: Step["kind"]) => s.steps.slice(s.pos).filter((x) => x.kind === kind).length;

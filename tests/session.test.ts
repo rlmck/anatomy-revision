@@ -53,6 +53,26 @@ it("doesn't hand out the day's new cards twice", () => {
   expect(kinds(buildSession(cards, recs, T + 1000, true, random())).new).toBe(3); // up to the daily 20
 });
 
+it("gives more new cards after missed days, and says it takes longer", () => {
+  const s = buildSession(make(300), started(make(300).slice(0, 60), 9), T + 8 * DAY, false, random()); // 240 left in 10 days
+  expect(kinds(s).new).toBe(24);
+  expect(minutes(s)).toBe(20);
+});
+
+it("doesn't let extra cards met in Practice take the place of core ones", () => {
+  const cards = make(300).map((c, i): Card => (i < 290 ? c : { ...c, tier: "extra" }));
+  const recs = new Map(cards.slice(290).map((c) => [c.id, review(undefined, c.id, true, T)]));
+  expect(kinds(buildSession(cards, recs, T + 1000, false, random())).new).toBe(17);
+});
+
+it("brings new cards in extra time when the days left aren't enough", () => {
+  const cards = make(300);
+  const now = T + 14 * DAY; // 6 January
+  const recs = new Map(cards.slice(0, 25).map((c) => [c.id, review(undefined, c.id, true, now)]));
+  expect(kinds(buildSession(cards, recs, now + 1000, false, random())).new).toBe(0);
+  expect(kinds(buildSession(cards, recs, now + 1000, true, random())).new).toBe(8);
+});
+
 it("goes back to a full mixed session after a change of mind", () => {
   const cards = make(100);
   const s = buildSession(cards, started(cards.slice(0, 30), 9), T, false, random());

@@ -2,7 +2,7 @@
 
 Each of the first 341 live cards was checked against its source by one reader and then again by a second. 223 were reworded or corrected and 118 kept their original wording. Card ids haven't changed. Another 12, on fascia, were written new and read twice, so they have no earlier wording to compare.
 
-Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. That makes 511 live cards: 313 core and 198 extras.
+Another 33 were added on 24 December, listed near the end. Another 16 were added later that day, then 19 on bone, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. On 30 December came 138 more, listed at the end. That makes 649 live cards: 576 core and 73 extras.
 
 53 muscle cards also gained a table of origin, insertion, action and nerve, which is new content from the same sources.
 
@@ -3300,3 +3300,56 @@ The learner said that words such as "outwards" made a movement hard to picture a
 
 - Answer, before: Big toe bending upwards when the outer edge of the sole is stroked
 - Answer, now: Big toe extending when the outer edge of the sole is stroked
+
+## The course's missing topics, 30 December 2026
+
+138 new cards, written to match topics in fuller summaries of the course's own material. Each was written from open sources and then read again by a second reader, who also looked at every picture. That led to corrections on 35 cards, 11 lines in the guides and 9 pictures. Six topics are new: How medical words are built, Head and neck, How the brain forms, Inside a nerve, Chest wall, Pressures and chest movement.
+
+All 138 are core, and so are the 125 cards added on 24 December to match the course's material, which had been extras. They're mixed in evenly from the 154th core card on, so nothing before that moved. Cards new or newly core are marked by `tier` and `rank`, and no id changed.
+
+- **Planes and axes:** Parasagittal plane, Oblique plane.
+- **Directional terms:** Unilateral, Bilateral.
+- **How medical words are built:** Word root, Prefix, Suffix, Combining vowel, -itis, Hyper-, Hypo-, Inter-, Intra-.
+- **Shoulder:** Pectoralis minor.
+- **Heart structure:** Mediastinum, Fibrous pericardium, Serous pericardium, Interventricular septum, Apex of the heart, Chordae tendineae, Papillary muscles, Right coronary artery, Left anterior descending artery, Circumflex artery, Coronary sinus, Atrioventricular valves, Semilunar valves.
+- **Elbow, forearm and hand:** Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis.
+- **Upper limb bones:** Bicipital groove.
+- **Knee:** Vastus lateralis, Vastus medialis, Vastus intermedius, Coronary ligaments.
+- **Ankle and foot:** Fibularis brevis, Extensor hallucis longus, Extensor digitorum longus, Flexor digitorum longus, Flexor hallucis longus, Tarsal tunnel.
+- **Bone structure and cells:** Haversian canal, Lacunae, Canaliculi, Lamellae.
+- **Lungs and breathing mechanics:** Visceral pleura, Parietal pleura, Type I pneumocytes, Type II pneumocytes, Respiratory membrane, Pores of Kohn.
+- **Airways:** Nasal cavity, Upper respiratory tract, Lower respiratory tract, Conducting zone, Respiratory zone, Terminal bronchioles, Respiratory bronchioles, Thyroid cartilage, Cricoid cartilage, Arytenoid cartilages, Vocal cords, Goblet cells, Mucociliary escalator.
+- **Lung volumes and spirometry:** Inspiratory capacity.
+- **Gas exchange and control of breathing:** External respiration, Internal respiration, Partial pressure, Haemoglobin, Carbaminohaemoglobin, Bicarbonate, Dorsal respiratory group, Ventral respiratory group, Pneumotaxic centre, Apneustic centre.
+- **Cardiac cycle and blood pressure:** End-diastolic volume, End-systolic volume, Contractility.
+- **Conduction and ECG:** Bundle branches.
+- **Circulation and blood vessels:** Tunica intima, Tunica media, Tunica externa, Venous valves, Respiratory pump, Bronchial arteries, Portal triad.
+- **Chest wall:** Costovertebral joint, Costotransverse joint, Sternocostal joints, Costal groove, Innermost intercostals, Transversus thoracis, Serratus posterior superior, Serratus posterior inferior.
+- **Pressures and chest movement:** Boyle's law, Intrapulmonary pressure, Intrapleural pressure, Transpulmonary pressure, Elastic recoil, Bucket-handle movement, Pump-handle movement.
+- **Spine, ribs and axial skeleton:** Manubrium, Xiphoid process.
+- **Head and neck:** Sternocleidomastoid, Scalenes, Anterior triangle of the neck, Posterior triangle of the neck, Muscles of mastication, Muscles of facial expression.
+- **Nervous system divisions:** Nucleus (brain).
+- **Neurons and signalling:** Microglia, Ependymal cell, Refractory period, EPSP, IPSP, Glutamate, GABA.
+- **Brain:** Reticular activating system, Ventral posterior nucleus, Lateral geniculate nucleus, Medial geniculate nucleus, Betz cells.
+- **Spinal cord and tracts:** Lateral horn, Decussation.
+- **Signs of nerve damage:** Wrist drop, Foot drop.
+- **Inside a nerve:** Endoneurium, Perineurium, Epineurium, A fibres, B fibres, C fibres.
+- **How the brain forms:** Neural tube, Telencephalon, Diencephalon, Mesencephalon, Metencephalon, Myelencephalon.
+
+### Aorta
+`cardio:aorta`
+
+- Explanation, before: It arches over the heart, then runs down in front of the spine.
+- Explanation, now: It arches over the heart, then runs down in front of the spine. At about L4 it splits into the two common iliac arteries.
+
+### Pharynx
+`cardio:pharynx`
+
+- Explanation, before: It runs from behind the nose down to the larynx and oesophagus.
+- Explanation, now: It runs from behind the nose down to the larynx and oesophagus. From the top, its three parts are the nasopharynx, oropharynx and laryngopharynx.
+
+### Larynx
+`cardio:larynx`
+
+- Explanation, before: It contains the vocal cords.
+- Explanation, now: It contains the vocal cords, inside a frame of nine cartilages.

@@ -39,7 +39,7 @@ s:flexor-carpi-ulnaris|Flexor carpi ulnaris|Humeral head of flexor carpi ulnaris
 s:palmaris-longus|Palmaris longus|Palmaris longus muscle
 s:extensor-carpi-ulnaris|Extensor carpi ulnaris|Humeral head of extensor carpi ulnaris;Ulnar head of extensor carpi ulnaris
 msk:flexor-digitorum-superficialis|Flexor digitorum superficialis|Humero-ulnar head of flexor digitorum superficialis;Radial head of flexor digitorum superficialis
-s:flexor-pollicis-brevis|Flexor pollicis brevis|Superficial head of flexor pollicis brevis;Opponens pollicis muscle
+msk:flexor-pollicis-brevis|Flexor pollicis brevis|Superficial head of flexor pollicis brevis;Opponens pollicis muscle
 s:adductor-pollicis|Adductor pollicis|Oblique head of adductor pollicis;Transverse head of adductor pollicis
 s:iliacus|Iliacus|Iliacus muscle
 s:psoas-major|Psoas major|Psoas major
@@ -52,9 +52,9 @@ msk:piriformis|Piriformis|Piriformis muscle
 msk:adductor-magnus|Adductor magnus|Adductor magnus;(Adductor minimus)
 msk:sartorius|Sartorius|Sartorius muscle
 msk:rectus-femoris|Rectus femoris|Rectus femoris muscle
-s:vastus-lateralis|Vastus lateralis|Vastus lateralis muscle
-s:vastus-medialis|Vastus medialis|Vastus medialis muscle
-s:vastus-intermedius|Vastus intermedius|Vastus intermedius muscle
+msk:vastus-lateralis|Vastus lateralis|Vastus lateralis muscle
+msk:vastus-medialis|Vastus medialis|Vastus medialis muscle
+msk:vastus-intermedius|Vastus intermedius|Vastus intermedius muscle
 msk:biceps-femoris|Biceps femoris|Long head of biceps femoris;Short head of biceps femoris
 msk:semitendinosus|Semitendinosus|Semitendinosus muscle
 msk:semimembranosus|Semimembranosus|Semimembranosus muscle
@@ -64,8 +64,8 @@ msk:achilles-tendon|Achilles tendon|Calcaneal tendon
 msk:tibialis-anterior|Tibialis anterior|Tibialis anterior muscle
 msk:tibialis-posterior|Tibialis posterior|Tibialis posterior muscle
 msk:fibularis-longus|Fibularis longus|Fibularis longus muscle
-s:fibularis-brevis|Fibularis brevis|Fibularis brevis muscle
-s:extensor-digitorum-longus|Extensor digitorum longus|Extensor digitorum longus;Tendon of extensor digitorum longus
+msk:fibularis-brevis|Fibularis brevis|Fibularis brevis muscle
+msk:extensor-digitorum-longus|Extensor digitorum longus|Extensor digitorum longus;Tendon of extensor digitorum longus
 s:flexor-hallucis-brevis|Flexor hallucis brevis|Lateral head of flexor hallucis brevis;Medial head of flexor hallucis brevis
 s:adductor-hallucis|Adductor hallucis|Oblique head of adductor hallucis;Transverse head of adductor hallucis
 msk:plantar-fascia|Plantar fascia|Plantar aponeurosis
@@ -85,8 +85,8 @@ s:masseter|Masseter|Deep part of masseter;Superficial part of masseter
 s:orbicularis-oculi|Orbicularis oculi|Orbital part of orbicularis oculi;Palpebral part of orbicularis oculi
 s:digastric|Digastric|Anterior belly of digastric muscle;Posterior belly of digastric muscle;Intermediate tendon of digastric muscle
 s:pterygoids|Pterygoids|Inferior head of lateral pterygoid muscle;Superior head of lateral pterygoid muscle;Medial pterygoid muscle
-s:sternocleidomastoid|Sternocleidomastoid|Sternocleidomastoid muscle
-s:scalenes|Scalenes|Scalenus anterior muscle;Scalenus medius muscle;Scalenus posterior muscle
+msk:sternocleidomastoid|Sternocleidomastoid|Sternocleidomastoid muscle
+msk:scalenes|Scalenes|Scalenus anterior muscle;Scalenus medius muscle;Scalenus posterior muscle
 cardio:diaphragm|Diaphragm|Diaphragm
 cardio:external-intercostals|External intercostals|External intercostal muscles
 cardio:internal-intercostals|Internal intercostals|Internal intercostal muscles
@@ -200,7 +200,7 @@ cardio:tricuspid-valve|Tricuspid valve|Inferior leaflet of right atrioventricula
 cardio:mitral-valve|Mitral valve|~leaflet of left atrioventricular valve
 cardio:pulmonary-valve|Pulmonary valve|~leaflet of pulmonary valve
 cardio:aortic-valve|Aortic valve|Left coronary leaflet;Right coronary leaflet;Non-coronary leaflet
-s:papillary-muscles|Papillary muscles|~papillary muscle
+cardio:papillary-muscles|Papillary muscles|~papillary muscle
 cardio:coronary-arteries|Coronary arteries|Left coronary artery;Right coronary artery;Anterior interventricular artery;Circumflex artery of heart;Right inferolateral branch of right coronary artery;Septal branches of anterior interventricular artery
 s:cardiac-veins|Cardiac veins|Great cardiac vein;Middle cardiac vein;Coronary sinus;~^Inferior vein of left ventricle
 cardio:aorta|Aorta|Ascending aorta;Aortic arch;Thoracic aorta
@@ -353,7 +353,7 @@ for (const b of BRANCHES) for (const id of [b.id, b.from]) if (id && !known.has(
 const patches = {};
 const muscleOf = new Map();
 for (const s of structs.values()) if (s.pack === "body") for (const n of s.objects) muscleOf.set(base(n), s.id);
-const ALSO = { "Biceps brachii muscle": "msk:biceps-brachii", "Biceps femoris muscle": "msk:biceps-femoris", "Triceps brachii muscle": "msk:triceps-brachii", "Deltoid muscle": "msk:deltoid", "Pectoralis major muscle": "msk:pectoralis-major", "Trapezius muscle": "msk:trapezius", "Iliopsoas muscle": ["s:iliacus", "s:psoas-major"], "Quadriceps femoris muscle": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Patellar ligament": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"], "Pronator teres": "msk:pronator-teres", "Flexor carpi ulnaris": "s:flexor-carpi-ulnaris", "Extensor carpi ulnaris": "s:extensor-carpi-ulnaris", "Triceps surae muscle": ["msk:gastrocnemius", "msk:soleus"], "Common extensor tendon": ["s:extensor-carpi-radialis-brevis", "s:extensor-digitorum", "s:extensor-digiti-minimi", "s:extensor-carpi-ulnaris"], "Common flexor tendon": ["s:flexor-carpi-radialis", "s:palmaris-longus", "s:flexor-carpi-ulnaris", "msk:flexor-digitorum-superficialis", "msk:pronator-teres"], "Rhomboid muscles": "msk:rhomboids", "Erector spinae": ["s:iliocostalis", "s:longissimus", "s:spinalis"], "Flexor digitorum superficialis": "msk:flexor-digitorum-superficialis", "Adductor pollicis": "s:adductor-pollicis", "Levator ani": "msk:pelvic-floor", "Masseter": "s:masseter", "Calcaneal tendon": ["msk:gastrocnemius", "msk:soleus"], "Hamstrings": "msk:biceps-femoris" };
+const ALSO = { "Biceps brachii muscle": "msk:biceps-brachii", "Biceps femoris muscle": "msk:biceps-femoris", "Triceps brachii muscle": "msk:triceps-brachii", "Deltoid muscle": "msk:deltoid", "Pectoralis major muscle": "msk:pectoralis-major", "Trapezius muscle": "msk:trapezius", "Iliopsoas muscle": ["s:iliacus", "s:psoas-major"], "Quadriceps femoris muscle": ["msk:rectus-femoris", "msk:vastus-lateralis", "msk:vastus-medialis", "msk:vastus-intermedius"], "Patellar ligament": ["msk:rectus-femoris", "msk:vastus-lateralis", "msk:vastus-medialis", "msk:vastus-intermedius"], "Pronator teres": "msk:pronator-teres", "Flexor carpi ulnaris": "s:flexor-carpi-ulnaris", "Extensor carpi ulnaris": "s:extensor-carpi-ulnaris", "Triceps surae muscle": ["msk:gastrocnemius", "msk:soleus"], "Common extensor tendon": ["s:extensor-carpi-radialis-brevis", "s:extensor-digitorum", "s:extensor-digiti-minimi", "s:extensor-carpi-ulnaris"], "Common flexor tendon": ["s:flexor-carpi-radialis", "s:palmaris-longus", "s:flexor-carpi-ulnaris", "msk:flexor-digitorum-superficialis", "msk:pronator-teres"], "Rhomboid muscles": "msk:rhomboids", "Erector spinae": ["s:iliocostalis", "s:longissimus", "s:spinalis"], "Flexor digitorum superficialis": "msk:flexor-digitorum-superficialis", "Adductor pollicis": "s:adductor-pollicis", "Levator ani": "msk:pelvic-floor", "Masseter": "s:masseter", "Calcaneal tendon": ["msk:gastrocnemius", "msk:soleus"], "Hamstrings": "msk:biceps-femoris" };
 const loose = [];
 for (const o of real) {
   const m = /^(.*)\.([oe])\d*r$/.exec(o[0]);
@@ -379,7 +379,7 @@ s:infraspinous-fossa|Infraspinous fossa|Infraspinous fossa
 s:subscapular-fossa|Subscapular fossa|Subscapular fossa
 s:head-of-humerus|Head of the humerus|Head of humerus
 s:surgical-neck|Surgical neck of the humerus|Surgical neck of humerus
-s:intertubercular-groove|Intertubercular groove|Intertubercular sulcus
+msk:bicipital-groove|Intertubercular groove|Intertubercular sulcus
 s:deltoid-tuberosity|Deltoid tuberosity|Deltoid tuberosity
 s:radial-groove|Radial groove|Radial groove
 msk:olecranon|Olecranon|Olecranon

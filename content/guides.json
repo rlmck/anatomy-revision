@@ -32,7 +32,7 @@
     {"t":"Each plane has a partner: an axis, the line a movement turns around, like the hinge pins of a door. The axis always runs straight through its plane.","from":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"]}
   ],
   "groups": [
-    {"name":"The planes","t":"Sagittal gives left and right, frontal gives front and back, transverse gives top and bottom. Midsagittal is the one sagittal plane that's exactly central.","from":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane"],"cards":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane"]},
+    {"name":"The planes","t":"Sagittal gives left and right, frontal gives front and back, transverse gives top and bottom. Midsagittal is exactly central and parasagittal is off to one side. Oblique is any slanting cut.","from":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane","found:parasagittal-plane","found:oblique-plane"],"cards":["found:sagittal-plane","found:midsagittal-plane","found:frontal-plane","found:transverse-plane","found:parasagittal-plane","found:oblique-plane"]},
     {"name":"The axes","t":"Named for the way they run: side to side, front to back, or top to bottom.","from":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"],"cards":["found:frontal-axis","found:sagittal-axis","found:vertical-axis"]}
   ],
   "together": { "name": "A plane, an axis and a movement", "steps": [
@@ -61,7 +61,8 @@
     {"name":"Front, back, up and down","t":"Four directions measured from anatomical position.","from":["found:anterior","found:posterior","found:superior","found:inferior"],"cards":["found:anterior","found:posterior","found:superior","found:inferior"]},
     {"name":"Depth","t":"How far in from the skin something lies.","from":["found:superficial","found:deep"],"cards":["found:superficial","found:deep"]},
     {"name":"Which side","t":"Same side or opposite side, compared with something else.","from":["found:ipsilateral","found:contralateral"],"cards":["found:ipsilateral","found:contralateral"]},
-    {"name":"Palm and sole","t":"Hands and feet get words of their own. The other surface of each is called dorsal.","from":["found:palmar","found:plantar"],"cards":["found:palmar","found:plantar"]}
+    {"name":"Palm and sole","t":"Hands and feet get words of their own. The other surface of each is called dorsal.","from":["found:palmar","found:plantar"],"cards":["found:palmar","found:plantar"]},
+    {"name":"One side or both","t":"How much of the body is affected.","from":["found:unilateral","found:bilateral"],"cards":["found:unilateral","found:bilateral"]}
   ],
   "together": { "name": "Describing one arm", "steps": [
     {"h":"How far along?","t":"The elbow is proximal to the wrist, and the fingers are distal to it.","from":["found:proximal","found:distal"],"pic":"found:distal"},
@@ -143,6 +144,32 @@
     {"a":"found:brachial","b":"found:axillary","t":"Axillary is the armpit. Brachial is the upper arm below it."},
     {"a":"found:lumbar","b":"found:sacral","t":"Lumbar is the lower back. Sacral is below it, between the hip bones."},
     {"a":"found:femoral","b":"found:popliteal","t":"Femoral is the thigh. Popliteal is behind the knee."}
+  ]
+},
+"wordpart": {
+  "big": [
+    {"t":"Long medical words are short ones joined together. Learn the pieces and you can work out words you've never met.","from":["found:word-root","found:prefix","found:suffix"]},
+    {"t":"Start at the end: the last part often says what's wrong or what's done. The core says where, and the front adds how much or how fast.","from":["found:suffix","found:word-root","found:prefix"]}
+  ],
+  "groups": [
+    {"name":"The pieces","t":"One core, with something added in front or behind and a letter to join them.","from":["found:word-root","found:prefix","found:suffix","found:combining-vowel"],"cards":["found:word-root","found:prefix","found:suffix","found:combining-vowel"]},
+    {"name":"Five to know","t":"Too much, too little, between, within and inflamed.","from":["found:hyper","found:hypo","found:inter","found:intra","found:itis"],"cards":["found:hyper","found:hypo","found:inter","found:intra","found:itis"]}
+  ],
+  "together": { "name": "Taking a word apart", "steps": [
+    {"h":"Find the core","t":"In arthritis it's arthr, which means joint.","from":["found:word-root"],"pic":"found:word-root"},
+    {"h":"Read the end","t":"-itis is inflammation, so arthritis is an inflamed joint.","from":["found:suffix","found:itis"],"pic":"found:itis"},
+    {"h":"Add another core","t":"Osteoarthritis has oste for bone as well, and an o to join the two.","from":["found:combining-vowel","found:word-root"],"pic":"found:combining-vowel"},
+    {"h":"Look at the front","t":"Hypertension and hypotension look alike, but they mean opposite things.","from":["found:prefix","found:hyper","found:hypo"],"pic":"found:hyper"}
+  ] },
+  "physio": [
+    {"h":"Reading notes","t":"Hyper- and hypo- look alike in handwriting but mean the opposite, so check them.","from":["found:hyper","found:hypo"]},
+    {"h":"Naming where it hurts","t":"Intercostal means between the ribs, so intercostal pain is between them too.","from":["found:inter"]},
+    {"h":"Fast and slow","t":"Tachy- is fast and brady- is slow, as in tachycardia and bradycardia.","from":["found:prefix"]}
+  ],
+  "mix": [
+    {"a":"found:hyper","b":"found:hypo","t":"Hyper- is too much. Hypo- is too little."},
+    {"a":"found:inter","b":"found:intra","t":"Inter- is between two things. Intra- is inside one."},
+    {"a":"found:prefix","b":"found:suffix","t":"A prefix goes in front. A suffix goes at the end."}
   ]
 },
 "alignment": {
@@ -300,12 +327,12 @@
     {"name":"Plates and odd shapes","t":"A thin plate protects or gives muscles a wide hold. Anything that fits nowhere else is irregular.","from":["msk:flat-bone","msk:irregular-bone"],"cards":["msk:flat-bone","msk:irregular-bone"]},
     {"name":"Named for something else","t":"One sits inside a tendon. The other has air inside it.","from":["msk:sesamoid-bone","msk:pneumatised-bone"],"cards":["msk:sesamoid-bone","msk:pneumatised-bone"]}
   ],
-  "together": {"name": "Shape and job", "steps": [
+  "together": { "name": "Shape and job", "steps": [
     {"h":"Strong, but moves little","t":"The carpals of the wrist are roughly cubes.","from":["msk:short-bone"],"pic":"msk:short-bone"},
     {"h":"Shield and anchor","t":"The scapula is a wide plate for muscles to hold.","from":["msk:flat-bone"],"pic":"msk:flat-bone"},
     {"h":"Pulley","t":"The patella sits in a tendon and gives the quadriceps more leverage.","from":["msk:sesamoid-bone"],"pic":"msk:sesamoid-bone"},
     {"h":"Lighter head","t":"Air spaces in some skull bones make the head lighter.","from":["msk:pneumatised-bone"],"pic":"msk:pneumatised-bone"}
-  ]},
+  ] },
   "physio": [
     {"h":"Why the kneecap matters","t":"It gives the quadriceps more leverage to extend the knee.","from":["msk:sesamoid-bone"]},
     {"h":"Finger bones are long bones","t":"They're small, but they have a shaft and two ends.","from":["msk:long-bone"]},
@@ -327,14 +354,15 @@
     {"name":"Parts of a long bone","t":"From the middle outwards: the shaft, the part that widens, and the rounded end. A child also has a layer of cartilage for growing.","from":["msk:diaphysis","msk:metaphysis","msk:epiphysis","msk:growth-plate"],"cards":["msk:diaphysis","msk:metaphysis","msk:epiphysis","msk:growth-plate"]},
     {"name":"What it's made of","t":"A tough skin, a hard shell built from tiny cylinders, and a lattice inside.","from":["msk:periosteum","msk:compact-bone","msk:osteon","msk:spongy-bone"],"cards":["msk:periosteum","msk:compact-bone","msk:osteon","msk:spongy-bone"]},
     {"name":"The three cells","t":"One builds, one clears and one senses load.","from":["msk:osteoblast","msk:osteoclast","msk:osteocyte"],"cards":["msk:osteoblast","msk:osteoclast","msk:osteocyte"]},
-    {"name":"In the spaces","t":"Red makes blood cells. Yellow is mostly fat.","from":["msk:red-bone-marrow","msk:yellow-bone-marrow"],"cards":["msk:red-bone-marrow","msk:yellow-bone-marrow"]}
+    {"name":"In the spaces","t":"Red makes blood cells. Yellow is mostly fat.","from":["msk:red-bone-marrow","msk:yellow-bone-marrow"],"cards":["msk:red-bone-marrow","msk:yellow-bone-marrow"]},
+    {"name":"Inside an osteon","t":"Rings of bone round a central channel, with cells in tiny spaces and finer channels to feed them.","from":["msk:haversian-canal","msk:lamellae","msk:lacunae","msk:canaliculi"],"cards":["msk:haversian-canal","msk:lamellae","msk:lacunae","msk:canaliculi"]}
   ],
-  "together": {"name": "How bone is renewed", "steps": [
+  "together": { "name": "How bone is renewed", "steps": [
     {"h":"Load is sensed","t":"Osteocytes, walled in by bone, sense the load around them.","from":["msk:osteocyte","msk:osteoblast"],"fig":"renew:0"},
     {"h":"Old bone is cleared","t":"Osteoclasts break down old or damaged bone and leave a gap.","from":["msk:osteoclast"],"fig":"renew:1"},
     {"h":"The gap is filled","t":"Osteoblasts make new bone in it.","from":["msk:osteoclast","msk:osteoblast"],"fig":"renew:2"},
     {"h":"Some stay behind","t":"Osteoblasts that get walled in become osteocytes.","from":["msk:osteoblast"],"fig":"renew:3"}
-  ]},
+  ] },
   "physio": [
     {"h":"Children's injuries","t":"The growth plate is weaker than the ligaments nearby, so it can break before a ligament tears.","from":["msk:growth-plate"]},
     {"h":"Why a broken bone hurts","t":"The membrane around it has many nerves that sense pain.","from":["msk:periosteum"]},
@@ -358,7 +386,7 @@
     {"name":"The spine, top to bottom","t":"Seven, twelve, five, then five fused into one.","from":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"],"cards":["msk:cervical-vertebrae","msk:thoracic-vertebrae","msk:lumbar-vertebrae","msk:sacrum"]},
     {"name":"The two that turn the head","t":"C1 carries the skull. C2 has the peg it turns on.","from":["msk:atlas","msk:axis"],"cards":["msk:atlas","msk:axis"]},
     {"name":"Between and around the bones","t":"A pad to cushion, a gap for the nerve, and bony points at the back and sides.","from":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"],"cards":["msk:intervertebral-disc","msk:intervertebral-foramen","msk:spinous-process","msk:transverse-process"]},
-    {"name":"The ribcage","t":"Ribs are sorted by how, or whether, they join the sternum.","from":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs"],"cards":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs","msk:sternal-angle"]},
+    {"name":"The ribcage","t":"Ribs are sorted by how, or whether, they join the sternum. The sternum has a broad top and a small tip.","from":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs","msk:manubrium","msk:xiphoid-process"],"cards":["msk:sternum","msk:true-ribs","msk:false-ribs","msk:floating-ribs","msk:sternal-angle","msk:manubrium","msk:xiphoid-process"]},
     {"name":"Curves","t":"Two are normal from the side. A sideways curve isn't.","from":["msk:lordosis","msk:kyphosis","msk:scoliosis"],"cards":["msk:lordosis","msk:kyphosis","msk:scoliosis"]}
   ],
   "together": { "name": "Nod, shake and carry", "steps": [
@@ -410,6 +438,33 @@
     {"a":"msk:sphenoid-bone","b":"msk:ethmoid-bone","t":"The sphenoid is the butterfly in the skull base. The ethmoid sits further forward, between the eye sockets."}
   ]
 },
+"neck": {
+  "big": [
+    {"t":"One strap-like muscle on each side splits the neck into a front and a back triangle.","from":["msk:sternocleidomastoid","msk:anterior-triangle","msk:posterior-triangle"]},
+    {"t":"The nerves and main artery for the arm pass between the deeper muscles, and two groups of muscles work the jaw and the face.","from":["msk:scalenes","msk:muscles-of-mastication","msk:muscles-of-facial-expression"]}
+  ],
+  "groups": [
+    {"name":"Muscles at the front and side","t":"One turns the head. The others run from the neck to the first two ribs.","from":["msk:sternocleidomastoid","msk:scalenes"],"cards":["msk:sternocleidomastoid","msk:scalenes"]},
+    {"name":"The two triangles","t":"Named for which side of sternocleidomastoid they're on.","from":["msk:anterior-triangle","msk:posterior-triangle"],"cards":["msk:anterior-triangle","msk:posterior-triangle"]},
+    {"name":"Muscles of the head","t":"One group chews and the other shows feelings. Each has a cranial nerve of its own.","from":["msk:muscles-of-mastication","msk:muscles-of-facial-expression"],"cards":["msk:muscles-of-mastication","msk:muscles-of-facial-expression"]}
+  ],
+  "together": { "name": "Finding your way round the neck", "steps": [
+    {"h":"Start with the strap","t":"Turn your head to the left and the right sternocleidomastoid stands out.","from":["msk:sternocleidomastoid"],"pic":"msk:sternocleidomastoid"},
+    {"h":"In front of it","t":"The anterior triangle reaches to the midline and up to the jaw.","from":["msk:anterior-triangle"],"pic":"msk:anterior-triangle"},
+    {"h":"Behind it","t":"The posterior triangle reaches back to trapezius and down to the clavicle.","from":["msk:posterior-triangle"],"pic":"msk:posterior-triangle"},
+    {"h":"Go deeper","t":"In its floor, the scalenes run down to the first two ribs, with the nerves to the arm between two of them.","from":["msk:scalenes"],"pic":"msk:scalenes"}
+  ] },
+  "physio": [
+    {"h":"Hard breathing","t":"Watch the neck. Sternocleidomastoid and the scalenes can lift the chest when breathing is hard work.","from":["msk:sternocleidomastoid","msk:scalenes"]},
+    {"h":"Tingling in the arm","t":"The brachial plexus can be squeezed where it passes between two of the scalenes.","from":["msk:scalenes"]},
+    {"h":"After neck surgery","t":"If trapezius is weak, think of the accessory nerve, which crosses the posterior triangle.","from":["msk:posterior-triangle"]}
+  ],
+  "mix": [
+    {"a":"msk:anterior-triangle","b":"msk:posterior-triangle","t":"The anterior one is in front of sternocleidomastoid and reaches the midline. The posterior one is behind it and reaches trapezius."},
+    {"a":"msk:muscles-of-mastication","b":"msk:muscles-of-facial-expression","t":"Chewing is the trigeminal nerve. Expression is the facial nerve."},
+    {"a":"msk:sternocleidomastoid","b":"msk:scalenes","t":"Sternocleidomastoid runs up to the skull. The scalenes run from the neck bones to the ribs."}
+  ]
+},
 "upperbone": {
   "big": [
     {"t":"The collarbone is the strut that links the arm's bones to the trunk.","from":["msk:clavicle"]},
@@ -417,7 +472,7 @@
   ],
   "groups": [
     {"name":"The shoulder girdle","t":"Two bones, and the parts of the scapula you'll be asked to find.","from":["msk:clavicle","msk:scapula","msk:acromion","msk:coracoid-process","msk:glenoid-fossa"],"cards":["msk:clavicle","msk:scapula","msk:acromion","msk:coracoid-process","msk:glenoid-fossa"]},
-    {"name":"The upper arm","t":"One long bone, with a big bump at the top for three of the cuff muscles.","from":["msk:humerus","msk:greater-tubercle"],"cards":["msk:humerus","msk:greater-tubercle"]},
+    {"name":"The upper arm","t":"One long bone, with a big bump at the top for three of the cuff muscles and a channel beside it for a tendon of biceps.","from":["msk:humerus","msk:greater-tubercle","msk:bicipital-groove"],"cards":["msk:humerus","msk:greater-tubercle","msk:bicipital-groove"]},
     {"name":"The elbow","t":"Three bumps you can feel: one at the back and one on each side.","from":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"],"cards":["msk:olecranon","msk:medial-epicondyle","msk:lateral-epicondyle"]},
     {"name":"The forearm","t":"Radius on the thumb side, ulna on the little finger side.","from":["msk:radius","msk:ulna"],"cards":["msk:radius","msk:ulna"]},
     {"name":"The wrist and hand","t":"Eight carpal bones in two rows of four, and the five long bones of the palm. From the thumb side, the row nearer the forearm is scaphoid, lunate, triquetrum and pisiform. The row nearer the fingers is trapezium, trapezoid, capitate and hamate.","from":["msk:scaphoid","msk:lunate","msk:triquetrum","msk:pisiform","msk:trapezium","msk:trapezoid","msk:capitate","msk:hamate","msk:metacarpals"],"cards":["msk:scaphoid","msk:lunate","msk:triquetrum","msk:pisiform","msk:trapezium","msk:trapezoid","msk:capitate","msk:hamate","msk:metacarpals"]}
@@ -486,7 +541,7 @@
     {"name":"The joints","t":"One gives the shoulder most of its reach. Two sit at the ends of the collarbone. The fourth is the shoulder blade sliding on the ribs, which isn't a true joint.","from":["msk:glenohumeral-joint","msk:acromioclavicular-joint","msk:sternoclavicular-joint","msk:scapulothoracic-joint"],"cards":["msk:glenohumeral-joint","msk:acromioclavicular-joint","msk:sternoclavicular-joint","msk:scapulothoracic-joint"]},
     {"name":"The rotator cuff","t":"Three on the back of the shoulder blade and one on the front. Remember them as SITS.","from":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"],"cards":["msk:rotator-cuff","msk:supraspinatus","msk:infraspinatus","msk:teres-minor","msk:subscapularis"]},
     {"name":"Muscles that swing the arm","t":"These all pull on the humerus. Deltoid abducts it, and the other three can adduct it and medially rotate it.","from":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"],"cards":["msk:deltoid","msk:pectoralis-major","msk:latissimus-dorsi","msk:teres-major"]},
-    {"name":"Muscles that move the shoulder blade","t":"They hold and steer the scapula, the base the arm works from.","from":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"],"cards":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae"]}
+    {"name":"Muscles that move the shoulder blade","t":"They hold and steer the scapula, the base the arm works from.","from":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae","msk:pectoralis-minor"],"cards":["msk:trapezius","msk:serratus-anterior","msk:rhomboids","msk:levator-scapulae","msk:pectoralis-minor"]}
   ],
   "together": { "name": "Abducting your arm", "steps": [
     {"h":"Deltoid abducts","t":"Its middle part does it, helped by supraspinatus. Both switch on together from the start.","from":["msk:deltoid","msk:supraspinatus"],"move":"raise-1"},
@@ -518,7 +573,8 @@
     {"name":"Moving the wrist","t":"Two groups, named by what they do, starting on opposite sides of the elbow.","from":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"],"cards":["msk:wrist-flexors","msk:wrist-extensors","msk:tennis-elbow"]},
     {"name":"Flexing the fingers","t":"Two muscles, one in front of the other. The front one flexes the middle joints, and the deep one flexes the tips.","from":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"],"cards":["msk:flexor-digitorum-superficialis","msk:flexor-digitorum-profundus"]},
     {"name":"The wrist and thumb","t":"A channel for the median nerve, and the thumb muscles, most of which it supplies.","from":["msk:carpal-tunnel","msk:thenar-muscles"],"cards":["msk:carpal-tunnel","msk:thenar-muscles"]},
-    {"name":"Small muscles of the hand","t":"One set flexes the knuckles with the fingers straight. The other two adduct the fingers and abduct them. The ulnar nerve supplies all but two of these small muscles.","from":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"],"cards":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"]}
+    {"name":"Small muscles of the hand","t":"One set flexes the knuckles with the fingers straight. The other two adduct the fingers and abduct them. The ulnar nerve supplies all but two of these small muscles.","from":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"],"cards":["msk:lumbricals","msk:palmar-interossei","msk:dorsal-interossei"]},
+    {"name":"The three thenar muscles","t":"One swings the thumb across to the fingers, one lifts it away from the palm and one bends its knuckle.","from":["msk:opponens-pollicis","msk:abductor-pollicis-brevis","msk:flexor-pollicis-brevis"],"cards":["msk:opponens-pollicis","msk:abductor-pollicis-brevis","msk:flexor-pollicis-brevis"]}
   ],
   "together": { "name": "Flex, supinate, extend", "steps": [
     {"h":"Flex","t":"Brachialis is the main flexor, whichever way the palm faces. Biceps helps.","from":["msk:brachialis","msk:biceps-brachii","msk:synergist"],"move":"curl"},
@@ -582,10 +638,11 @@
   ],
   "groups": [
     {"name":"The joints","t":"The main one is where the thigh bone meets the shin bone. The other is behind the kneecap.","from":["msk:knee-joint","msk:patellofemoral-joint"],"cards":["msk:knee-joint","msk:patellofemoral-joint"]},
-    {"name":"The pads","t":"One on each side. The inner one is tied to the MCL, so it moves less and tears more.","from":["msk:medial-meniscus","msk:lateral-meniscus"],"cards":["msk:medial-meniscus","msk:lateral-meniscus"]},
+    {"name":"The pads","t":"One on each side, tied down to the tibia round the edge. The inner one is tied to the MCL as well, so it moves less and tears more.","from":["msk:medial-meniscus","msk:lateral-meniscus","msk:coronary-ligaments"],"cards":["msk:medial-meniscus","msk:lateral-meniscus","msk:coronary-ligaments"]},
     {"name":"The ligaments","t":"Two stop the shin sliding, forwards or back. Two resist it being pushed sideways, into valgus or varus.","from":["msk:acl","msk:pcl","msk:mcl","msk:lcl","found:valgus","found:varus"],"cards":["msk:acl","msk:pcl","msk:mcl","msk:lcl"]},
     {"name":"The hamstrings","t":"One on the outer side and two on the inner, one on top of the other.","from":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"],"cards":["msk:biceps-femoris","msk:semitendinosus","msk:semimembranosus"]},
-    {"name":"Inside and behind","t":"Three tendons meet on the inner side of the shin bone. Behind the joint, a small muscle unlocks it.","from":["msk:pes-anserinus","msk:popliteus"],"cards":["msk:pes-anserinus","msk:popliteus"]}
+    {"name":"Inside and behind","t":"Three tendons meet on the inner side of the shin bone. Behind the joint, a small muscle unlocks it.","from":["msk:pes-anserinus","msk:popliteus"],"cards":["msk:pes-anserinus","msk:popliteus"]},
+    {"name":"The three vasti","t":"With rectus femoris they make up the quadriceps: one on each side and one hidden in the middle.","from":["msk:vastus-lateralis","msk:vastus-medialis","msk:vastus-intermedius"],"cards":["msk:vastus-lateralis","msk:vastus-medialis","msk:vastus-intermedius"]}
   ],
   "together": { "name": "Extension, flexion and staying put", "steps": [
     {"h":"Extend","t":"Quadriceps does it, with the patella improving its leverage.","from":["msk:quadriceps","msk:patella"],"move":"straighten"},
@@ -615,8 +672,10 @@
   "groups": [
     {"name":"The joints and a ligament","t":"The ligament is the one most often sprained.","from":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"],"cards":["msk:talocrural-joint","msk:subtalar-joint","msk:atfl"]},
     {"name":"The calf","t":"Two big muscles, one tendon, and a deep one that holds up the arch.","from":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"],"cards":["msk:gastrocnemius","msk:soleus","msk:achilles-tendon","msk:tibialis-posterior"]},
-    {"name":"The front and outer side","t":"One dorsiflexes and inverts. The other everts.","from":["msk:tibialis-anterior","msk:fibularis-longus"],"cards":["msk:tibialis-anterior","msk:fibularis-longus"]},
-    {"name":"Under the foot","t":"The inner arch, and two things that help hold it up: a thick band along the sole and a short ligament under the talus.","from":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"],"cards":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"]}
+    {"name":"The front and outer side","t":"One dorsiflexes and inverts. The other two evert.","from":["msk:tibialis-anterior","msk:fibularis-longus","msk:fibularis-brevis"],"cards":["msk:tibialis-anterior","msk:fibularis-longus","msk:fibularis-brevis"]},
+    {"name":"Under the foot","t":"The inner arch, and two things that help hold it up: a thick band along the sole and a short ligament under the talus.","from":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"],"cards":["msk:medial-longitudinal-arch","msk:plantar-fascia","msk:spring-ligament"]},
+    {"name":"Long muscles of the toes","t":"The front pair lift the toes and the back pair curl them. In each pair, one is for the big toe and one for the other four.","from":["msk:extensor-hallucis-longus","msk:extensor-digitorum-longus","msk:flexor-hallucis-longus","msk:flexor-digitorum-longus"],"cards":["msk:extensor-hallucis-longus","msk:extensor-digitorum-longus","msk:flexor-hallucis-longus","msk:flexor-digitorum-longus"]},
+    {"name":"A passage at the inner ankle","t":"The deep tendons, an artery, a vein and a nerve all pass through it to the sole.","from":["msk:tarsal-tunnel"],"cards":["msk:tarsal-tunnel"]}
   ],
   "together": { "name": "Four movements of the foot", "steps": [
     {"h":"Dorsiflex","t":"Tibialis anterior brings the top of the foot up towards the shin.","from":["msk:tibialis-anterior","msk:talocrural-joint"],"move":"lift-foot"},
@@ -679,7 +738,7 @@
     {"name":"Two settings for the automatic part","t":"One speeds the heart up, the other slows it down.","from":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"],"cards":["neuro:sympathetic-nervous-system","neuro:parasympathetic-nervous-system"]},
     {"name":"Which way the signal goes","t":"Named from the point of view of the brain and cord.","from":["neuro:afferent","neuro:efferent"],"cards":["neuro:afferent","neuro:efferent"]},
     {"name":"What it looks like inside","t":"Cell bodies look grey. Myelin makes axons look white.","from":["neuro:grey-matter","neuro:white-matter"],"cards":["neuro:grey-matter","neuro:white-matter"]},
-    {"name":"Words for clusters and bundles","t":"The name changes with where you are. Outside the brain and cord, cell bodies cluster in a ganglion and axons bundle into a nerve. Inside, those are a nucleus and a tract.","from":["neuro:ganglion","neuro:tract"],"cards":["neuro:ganglion","neuro:tract"]}
+    {"name":"Words for clusters and bundles","t":"The name changes with where you are. Outside the brain and cord, cell bodies cluster in a ganglion and axons bundle into a nerve. Inside, those are a nucleus and a tract.","from":["neuro:ganglion","neuro:tract","neuro:nucleus"],"cards":["neuro:ganglion","neuro:tract","neuro:nucleus"]}
   ],
   "together": { "name": "A signal in, a signal out", "steps": [
     {"h":"In","t":"Afferent nerves carry sensation towards the centre.","from":["neuro:afferent"],"pic":"neuro:afferent"},
@@ -708,9 +767,10 @@
   ],
   "groups": [
     {"name":"The parts","t":"Branches to receive, a cell body, and a fibre to send, often with a fatty coat. New signals start at the hillock and are handed on at the terminal.","from":["neuro:neuron","neuro:dendrite","neuro:axon","neuro:myelin","neuro:cell-body","neuro:axon-hillock","neuro:axon-terminal"],"cards":["neuro:neuron","neuro:dendrite","neuro:cell-body","neuro:axon-hillock","neuro:axon","neuro:axon-terminal","neuro:myelin","neuro:node-of-ranvier"]},
-    {"name":"The support cells","t":"Two make myelin: one in the peripheral nerves, one in the brain and cord. The other two support nerve cells in other ways.","from":["neuro:glial-cell","neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte","neuro:satellite-cell"],"cards":["neuro:glial-cell","neuro:astrocyte","neuro:oligodendrocyte","neuro:schwann-cell","neuro:satellite-cell"]},
-    {"name":"The signal","t":"Brief and all or nothing. The cell starts out negative inside, sodium rushes in, then potassium flows out. It dips a little too low before it settles.","from":["neuro:action-potential","neuro:resting-membrane-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation"],"cards":["neuro:resting-membrane-potential","neuro:action-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation","neuro:saltatory-conduction"]},
-    {"name":"Handing it on","t":"A synapse passes the signal to the next cell, usually across a tiny gap. When that cell is a muscle fibre, the synapse has its own name and always uses the same chemical.","from":["neuro:synapse","neuro:neuromuscular-junction","neuro:synaptic-cleft","neuro:acetylcholine"],"cards":["neuro:synapse","neuro:synaptic-cleft","neuro:neurotransmitter","neuro:neuromuscular-junction","neuro:acetylcholine"]}
+    {"name":"The support cells","t":"Two make myelin: one in the peripheral nerves, one in the brain and cord. One is part of the immune system and one lines the ventricles. The others support nerve cells in other ways.","from":["neuro:glial-cell","neuro:schwann-cell","neuro:oligodendrocyte","neuro:astrocyte","neuro:satellite-cell","neuro:microglia","neuro:ependymal-cell"],"cards":["neuro:glial-cell","neuro:astrocyte","neuro:oligodendrocyte","neuro:schwann-cell","neuro:satellite-cell","neuro:microglia","neuro:ependymal-cell"]},
+    {"name":"The signal","t":"Brief and all or nothing. The cell starts out negative inside, sodium rushes in, then potassium flows out. It dips a little too low before it settles. While it's firing, it can't fire again.","from":["neuro:action-potential","neuro:resting-membrane-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation","neuro:refractory-period"],"cards":["neuro:resting-membrane-potential","neuro:action-potential","neuro:depolarisation","neuro:repolarisation","neuro:hyperpolarisation","neuro:saltatory-conduction","neuro:refractory-period"]},
+    {"name":"Handing it on","t":"A synapse passes the signal to the next cell, usually across a tiny gap. When that cell is a muscle fibre, the synapse has its own name and always uses the same chemical.","from":["neuro:synapse","neuro:neuromuscular-junction","neuro:synaptic-cleft","neuro:acetylcholine"],"cards":["neuro:synapse","neuro:synaptic-cleft","neuro:neurotransmitter","neuro:neuromuscular-junction","neuro:acetylcholine"]},
+    {"name":"Go or stop","t":"Some signals push the next cell towards firing and others hold it back. In the brain, one chemical does most of each.","from":["neuro:excitatory-postsynaptic-potential","neuro:inhibitory-postsynaptic-potential","neuro:glutamate","neuro:gaba"],"cards":["neuro:excitatory-postsynaptic-potential","neuro:inhibitory-postsynaptic-potential","neuro:glutamate","neuro:gaba"]}
   ],
   "together": { "name": "Following one signal", "steps": [
     {"h":"It comes in","t":"Dendrites receive signals and pass them to the cell body.","from":["neuro:dendrite","neuro:neuron"],"fig":"neuron:0"},
@@ -747,7 +807,9 @@
     {"name":"Two areas for language","t":"Usually both on the left. One helps to produce speech, the other makes sense of words.","from":["neuro:broca-s-area","neuro:wernicke-s-area"],"cards":["neuro:broca-s-area","neuro:wernicke-s-area"]},
     {"name":"Deep inside","t":"A relay for the senses, a small area that controls temperature, hunger and hormones, and groups of cells that help movement start.","from":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"],"cards":["neuro:thalamus","neuro:hypothalamus","neuro:basal-ganglia"]},
     {"name":"Underneath","t":"A coordinator, and the stalk that joins the brain to the spinal cord. From the top, the stalk goes midbrain, pons, medulla.","from":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"],"cards":["neuro:cerebellum","neuro:brainstem","neuro:midbrain","neuro:pons","neuro:medulla-oblongata"]},
-    {"name":"What protects it","t":"Three membranes, and a cushion of fluid with the spaces that make it.","from":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"]}
+    {"name":"What protects it","t":"Three membranes, and a cushion of fluid with the spaces that make it.","from":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"],"cards":["neuro:meninges","neuro:cerebrospinal-fluid","neuro:brain-ventricles"]},
+    {"name":"Relays in the thalamus","t":"One for touch, one for sight and one for hearing. Each sends its signals to its own part of the cortex.","from":["neuro:ventral-posterior-nucleus","neuro:lateral-geniculate-nucleus","neuro:medial-geniculate-nucleus"],"cards":["neuro:ventral-posterior-nucleus","neuro:lateral-geniculate-nucleus","neuro:medial-geniculate-nucleus"]},
+    {"name":"Staying awake, and the biggest cells","t":"A network in the brainstem keeps the cortex alert. Giant cells in the motor cortex send its orders down.","from":["neuro:reticular-activating-system","neuro:betz-cells"],"cards":["neuro:reticular-activating-system","neuro:betz-cells"]}
   ],
   "together": { "name": "Moving your right hand", "steps": [
     {"h":"Plan","t":"The frontal lobe handles planning and decisions.","from":["neuro:frontal-lobe"],"pic":"neuro:frontal-lobe"},
@@ -771,6 +833,32 @@
     {"a":"neuro:basal-ganglia","b":"neuro:cerebellum","t":"The basal ganglia help start movement. The cerebellum coordinates it and keeps you balanced."},
     {"a":"neuro:broca-s-area","b":"neuro:wernicke-s-area","t":"Broca's is in the frontal lobe and helps you produce speech. Wernicke's is in the temporal lobe and helps you understand it."},
     {"a":"neuro:thalamus","b":"neuro:hypothalamus","t":"The thalamus passes on signals from the senses. The hypothalamus controls temperature, hunger and hormones."}
+  ]
+},
+"braindev": {
+  "big": [
+    {"t":"The whole central nervous system starts as one hollow tube.","from":["neuro:neural-tube"]},
+    {"t":"Its front end swells into three parts, then five. Each becomes a part of the brain you already know.","from":["neuro:telencephalon","neuro:diencephalon","neuro:mesencephalon","neuro:metencephalon","neuro:myelencephalon"]}
+  ],
+  "groups": [
+    {"name":"The start","t":"A folded sheet that closes into a tube.","from":["neuro:neural-tube"],"cards":["neuro:neural-tube"]},
+    {"name":"The forebrain","t":"It splits in two: the cerebrum, and the parts deep inside it.","from":["neuro:telencephalon","neuro:diencephalon"],"cards":["neuro:telencephalon","neuro:diencephalon"]},
+    {"name":"The midbrain and hindbrain","t":"The middle part stays whole. The hindbrain splits in two.","from":["neuro:mesencephalon","neuro:metencephalon","neuro:myelencephalon"],"cards":["neuro:mesencephalon","neuro:metencephalon","neuro:myelencephalon"]}
+  ],
+  "together": { "name": "One tube to five parts", "steps": [
+    {"h":"A tube","t":"A sheet of cells folds and closes.","from":["neuro:neural-tube"],"pic":"neuro:neural-tube"},
+    {"h":"The front grows over","t":"The telencephalon becomes the cerebrum, which grows over the diencephalon.","from":["neuro:telencephalon","neuro:diencephalon"],"pic":"neuro:telencephalon"},
+    {"h":"Deep in the middle","t":"The diencephalon becomes the thalamus and hypothalamus.","from":["neuro:diencephalon"],"pic":"neuro:diencephalon"},
+    {"h":"Down to the cord","t":"Then midbrain, pons with cerebellum, and medulla.","from":["neuro:mesencephalon","neuro:metencephalon","neuro:myelencephalon"],"pic":"neuro:metencephalon"}
+  ] },
+  "physio": [
+    {"h":"Spina bifida","t":"It comes from the lower end of the neural tube not closing.","from":["neuro:neural-tube"]},
+    {"h":"The names live on","t":"Diencephalon is still used for the thalamus and hypothalamus together.","from":["neuro:diencephalon"]}
+  ],
+  "mix": [
+    {"a":"neuro:telencephalon","b":"neuro:diencephalon","t":"The telencephalon becomes the cerebrum. The diencephalon becomes the thalamus and hypothalamus."},
+    {"a":"neuro:metencephalon","b":"neuro:myelencephalon","t":"The metencephalon becomes the pons and cerebellum. The myelencephalon becomes the medulla."},
+    {"a":"neuro:mesencephalon","b":"neuro:metencephalon","t":"Mes- is the midbrain. Met- is just below it, the pons and cerebellum."}
   ]
 },
 "braincover": {
@@ -810,9 +898,10 @@
   "groups": [
     {"name":"The cord and what hangs below it","t":"In adults the cord ends at about L1 to L2. Nerve roots carry on down.","from":["neuro:spinal-cord","neuro:cauda-equina"],"cards":["neuro:spinal-cord","neuro:cauda-equina"]},
     {"name":"The roots and the nerve","t":"Remember DAVE: dorsal afferent, ventral efferent.","from":["neuro:ventral-root","neuro:dorsal-root","neuro:spinal-nerve"],"cards":["neuro:dorsal-root","neuro:dorsal-root-ganglion","neuro:ventral-root","neuro:spinal-nerve"]},
-    {"name":"Inside the grey matter","t":"Sensory signals arrive at the back. Some nerve cells just pass signals on to others.","from":["neuro:posterior-horn","neuro:interneuron"],"cards":["neuro:posterior-horn","neuro:interneuron"]},
+    {"name":"Inside the grey matter","t":"Sensory signals arrive at the back. The side holds sympathetic nerve cells, but only in the thoracic cord and just below. Some nerve cells just pass signals on to others.","from":["neuro:posterior-horn","neuro:interneuron","neuro:lateral-horn"],"cards":["neuro:posterior-horn","neuro:interneuron","neuro:lateral-horn"]},
     {"name":"The two motor neurons","t":"An upper one that stays inside the central nervous system, and a lower one that reaches the muscle. In the cord, the lower one starts in the anterior horn.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"],"cards":["neuro:upper-motor-neuron","neuro:lower-motor-neuron","neuro:anterior-horn"]},
-    {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]}
+    {"name":"The long pathways","t":"One carries orders down from the brain. The other two carry feeling up to it.","from":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"],"cards":["neuro:corticospinal-tract","neuro:dorsal-columns","neuro:spinothalamic-tract"]},
+    {"name":"Changing sides","t":"Most of the orders from one side of the brain cross over on the way down.","from":["neuro:decussation"],"cards":["neuro:decussation"]}
   ],
   "together": { "name": "Through the cord, seen from above", "steps": [
     {"h":"In at the back","t":"The dorsal root brings sensation. Its swelling holds the sensory cell bodies.","from":["neuro:dorsal-root"],"fig":"cord:0"},
@@ -900,6 +989,30 @@
     {"a":"neuro:deep-fibular-nerve","b":"neuro:superficial-fibular-nerve","t":"The deep one dorsiflexes the foot. The superficial one everts it."}
   ]
 },
+"nervefibre": {
+  "big": [
+    {"t":"A nerve is a cable: many axons, bundled and wrapped three times over.","from":["neuro:endoneurium","neuro:perineurium","neuro:epineurium"]},
+    {"t":"The axons aren't all alike. Thick ones with myelin are fast. Thin bare ones are slow.","from":["neuro:a-fibres","neuro:b-fibres","neuro:c-fibres"]}
+  ],
+  "groups": [
+    {"name":"Three wrappings","t":"Round one axon, round a bundle, round the whole nerve.","from":["neuro:endoneurium","neuro:perineurium","neuro:epineurium"],"cards":["neuro:endoneurium","neuro:perineurium","neuro:epineurium"]},
+    {"name":"Three sizes of fibre","t":"From fastest to slowest.","from":["neuro:a-fibres","neuro:b-fibres","neuro:c-fibres"],"cards":["neuro:a-fibres","neuro:b-fibres","neuro:c-fibres"]}
+  ],
+  "together": { "name": "From the inside out", "steps": [
+    {"h":"One axon","t":"Each has a thin sleeve of its own, the endoneurium.","from":["neuro:endoneurium"],"pic":"neuro:endoneurium"},
+    {"h":"One bundle","t":"Many make a fascicle, wrapped in perineurium.","from":["neuro:perineurium"],"pic":"neuro:perineurium"},
+    {"h":"The whole nerve","t":"The bundles and their blood vessels are held together by epineurium.","from":["neuro:epineurium"],"pic":"neuro:epineurium"}
+  ] },
+  "physio": [
+    {"h":"Two pains from one knock","t":"The sharp one comes along A-delta fibres. The dull ache comes later, along C fibres.","from":["neuro:a-fibres","neuro:c-fibres"]},
+    {"h":"Touch travels faster than an ache","t":"A fibres carry touch far faster than C fibres carry an ache.","from":["neuro:a-fibres","neuro:c-fibres"]}
+  ],
+  "mix": [
+    {"a":"neuro:perineurium","b":"neuro:epineurium","t":"Perineurium wraps one bundle. Epineurium wraps them all."},
+    {"a":"neuro:endoneurium","b":"neuro:perineurium","t":"Endoneurium wraps one axon. Perineurium wraps a bundle of them."},
+    {"a":"neuro:a-fibres","b":"neuro:c-fibres","t":"A fibres are thick, with myelin, and fast. C fibres are thin, bare and slow."}
+  ]
+},
 "reflex": {
   "big": [
     {"t":"A reflex is the body's shortcut: the muscle answers before the brain gets involved.","from":["neuro:reflex-arc"]},
@@ -941,7 +1054,8 @@
     {"name":"Stiff and brisk","t":"Four signs that point to the upper motor neuron, in the brain or spinal cord.","from":["neuro:spasticity","neuro:hyperreflexia","neuro:clonus","neuro:babinski-sign"],"cards":["neuro:spasticity","neuro:hyperreflexia","neuro:clonus","neuro:babinski-sign"]},
     {"name":"Floppy or flickering","t":"Two that can point to the lower motor neuron, especially with weakness and wasting.","from":["neuro:hypotonia","neuro:fasciculation"],"cards":["neuro:hypotonia","neuro:fasciculation"]},
     {"name":"Clumsy and unsteady","t":"Most often this comes from the cerebellum.","from":["neuro:ataxia"],"cards":["neuro:ataxia"]},
-    {"name":"After a spinal cord injury","t":"One is a stage that passes. The other is the pattern when half the cord is damaged.","from":["neuro:spinal-shock","neuro:brown-sequard-syndrome"],"cards":["neuro:spinal-shock","neuro:brown-sequard-syndrome"]}
+    {"name":"After a spinal cord injury","t":"One is a stage that passes. The other is the pattern when half the cord is damaged.","from":["neuro:spinal-shock","neuro:brown-sequard-syndrome"],"cards":["neuro:spinal-shock","neuro:brown-sequard-syndrome"]},
+    {"name":"A hand or foot that hangs","t":"Each comes from weak muscles, often because a nerve is damaged.","from":["neuro:wrist-drop","neuro:foot-drop"],"cards":["neuro:wrist-drop","neuro:foot-drop"]}
   ],
   "together": { "name": "Where is the damage?", "steps": [
     {"h":"Two nerve cells in a row","t":"The upper one runs from the brain down the cord. The lower one runs from the cord to the muscle.","from":["neuro:upper-motor-neuron","neuro:lower-motor-neuron"],"fig":"lesion:0"},
@@ -969,7 +1083,12 @@
   "groups": [
     {"name":"The walls","t":"A slippery sac outside, thick muscle within, and arteries of its own.","from":["cardio:pericardium","cardio:myocardium","cardio:coronary-arteries"],"cards":["cardio:pericardium","cardio:myocardium","cardio:coronary-arteries"]},
     {"name":"The right side","t":"Blood low in oxygen, on its way to the lungs.","from":["cardio:right-atrium","cardio:right-ventricle"],"cards":["cardio:right-atrium","cardio:tricuspid-valve","cardio:right-ventricle","cardio:pulmonary-valve"]},
-    {"name":"The left side","t":"Blood rich in oxygen, on its way to the body.","from":["cardio:left-atrium","cardio:left-ventricle"],"cards":["cardio:left-atrium","cardio:mitral-valve","cardio:left-ventricle","cardio:aortic-valve"]}
+    {"name":"The left side","t":"Blood rich in oxygen, on its way to the body.","from":["cardio:left-atrium","cardio:left-ventricle"],"cards":["cardio:left-atrium","cardio:mitral-valve","cardio:left-ventricle","cardio:aortic-valve"]},
+    {"name":"Where it sits","t":"In the middle of the chest, with its tip down and to the left.","from":["cardio:mediastinum","cardio:apex-of-the-heart"],"cards":["cardio:mediastinum","cardio:apex-of-the-heart"]},
+    {"name":"The sac's two layers","t":"A tough one outside to hold the heart in place, and a smooth one inside to let it slide.","from":["cardio:fibrous-pericardium","cardio:serous-pericardium"],"cards":["cardio:fibrous-pericardium","cardio:serous-pericardium"]},
+    {"name":"Inside the pumping chambers","t":"A wall between them, and small muscles with cords that hold the valves shut.","from":["cardio:interventricular-septum","cardio:papillary-muscles","cardio:chordae-tendineae"],"cards":["cardio:interventricular-septum","cardio:papillary-muscles","cardio:chordae-tendineae"]},
+    {"name":"The four valves, in pairs","t":"One pair lets blood into the ventricles and has cords. The other lets it out and has none.","from":["cardio:atrioventricular-valves","cardio:semilunar-valves"],"cards":["cardio:atrioventricular-valves","cardio:semilunar-valves"]},
+    {"name":"The heart's own blood supply","t":"Three arteries bring blood to the muscle. One large vein takes most of it back.","from":["cardio:right-coronary-artery","cardio:left-anterior-descending-artery","cardio:circumflex-artery","cardio:coronary-sinus"],"cards":["cardio:right-coronary-artery","cardio:left-anterior-descending-artery","cardio:circumflex-artery","cardio:coronary-sinus"]}
   ],
   "together": { "name": "One trip through the heart", "steps": [
     {"h":"In on the right","t":"Blood from the body arrives in the right atrium.","from":["cardio:right-atrium"],"pic":"cardio:right-atrium"},
@@ -995,7 +1114,7 @@
     {"t":"The signal spreads, pauses, then races down into the ventricles so they squeeze from the bottom up. An ECG is the trace it leaves on the skin.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres","cardio:electrocardiogram"]}
   ],
   "groups": [
-    {"name":"The pathway, in order","t":"Start, pause, down the middle, then out through the walls.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"],"cards":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres"]},
+    {"name":"The pathway, in order","t":"Start, pause, down the middle, split left and right, then out through the walls.","from":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres","cardio:bundle-branches"],"cards":["cardio:sinoatrial-node","cardio:atrioventricular-node","cardio:bundle-of-his","cardio:purkinje-fibres","cardio:bundle-branches"]},
     {"name":"Reading it","t":"Sticky pads on the skin pick up the signal behind each beat.","from":["cardio:electrocardiogram"],"cards":["cardio:electrocardiogram"]},
     {"name":"When the rhythm changes","t":"Irregular, fast and slow.","from":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"],"cards":["cardio:atrial-fibrillation","cardio:tachycardia","cardio:bradycardia"]},
     {"name":"Three parts of the trace","t":"Atria, then ventricles, then recovery.","from":["cardio:p-wave","cardio:qrs-complex","cardio:t-wave"],"cards":["cardio:p-wave","cardio:qrs-complex","cardio:t-wave"]}
@@ -1032,7 +1151,8 @@
     {"name":"How hard it pushes","t":"Measured with a cuff on the arm.","from":["cardio:blood-pressure"],"cards":["cardio:blood-pressure"]},
     {"name":"Keeping pressure steady","t":"Sensors in artery walls notice a drop and help to correct it. A big drop on standing up can make you dizzy.","from":["cardio:baroreceptors","cardio:postural-hypotension"],"cards":["cardio:baroreceptors","cardio:postural-hypotension"]},
     {"name":"Before and after","t":"One is how full the ventricles are before the squeeze. The other is what they push against.","from":["cardio:preload","cardio:afterload"],"cards":["cardio:preload","cardio:afterload"]},
-    {"name":"Lub-dub","t":"Two pairs of valves shutting, one after the other.","from":["cardio:first-heart-sound","cardio:second-heart-sound"],"cards":["cardio:first-heart-sound","cardio:second-heart-sound"]}
+    {"name":"Lub-dub","t":"Two pairs of valves shutting, one after the other.","from":["cardio:first-heart-sound","cardio:second-heart-sound"],"cards":["cardio:first-heart-sound","cardio:second-heart-sound"]},
+    {"name":"Full, empty and how hard","t":"What's in the ventricle before a beat and after it. The harder it squeezes, the bigger the difference.","from":["cardio:end-diastolic-volume","cardio:end-systolic-volume","cardio:contractility"],"cards":["cardio:end-diastolic-volume","cardio:end-systolic-volume","cardio:contractility"]}
   ],
   "together": { "name": "One beat, as a pressure", "steps": [
     {"h":"Squeeze","t":"The ventricles contract. Pressure climbs to its highest: the systolic number.","from":["cardio:systole"],"fig":"pressure:0"},
@@ -1063,7 +1183,10 @@
     {"name":"Three kinds of vessel","t":"Strong walls out, the thinnest walls for swapping, thin walls and valves back.","from":["cardio:artery","cardio:capillary","cardio:vein"],"cards":["cardio:artery","cardio:capillary","cardio:vein"]},
     {"name":"The great vessels","t":"The biggest pipes in and out of the heart.","from":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"],"cards":["cardio:aorta","cardio:superior-vena-cava","cardio:inferior-vena-cava","cardio:pulmonary-artery","cardio:pulmonary-vein"]},
     {"name":"One you can feel","t":"On the thumb side of the inner wrist.","from":["cardio:radial-pulse"],"cards":["cardio:radial-pulse"]},
-    {"name":"Steering the blood","t":"The smallest arteries narrow or widen to send blood where it's needed. In the legs, muscles help to send it back.","from":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"],"cards":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"]}
+    {"name":"Steering the blood","t":"The smallest arteries narrow or widen to send blood where it's needed. In the legs, muscles help to send it back.","from":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"],"cards":["cardio:arteriole","cardio:vasoconstriction","cardio:vasodilation","cardio:calf-muscle-pump"]},
+    {"name":"The three coats","t":"A smooth lining, a layer of muscle and a tough outside.","from":["cardio:tunica-intima","cardio:tunica-media","cardio:tunica-externa"],"cards":["cardio:tunica-intima","cardio:tunica-media","cardio:tunica-externa"]},
+    {"name":"Getting blood back","t":"Flaps stop it falling back, and each breath in helps to draw it up.","from":["cardio:venous-valves","cardio:respiratory-pump"],"cards":["cardio:venous-valves","cardio:respiratory-pump"]},
+    {"name":"Two supplies side by side","t":"The lungs and the liver each get blood from two places.","from":["cardio:bronchial-arteries","cardio:portal-triad"],"cards":["cardio:bronchial-arteries","cardio:portal-triad"]}
   ],
   "together": { "name": "Twice round", "steps": [
     {"h":"Out to the body","t":"The left ventricle pumps into the aorta, and arteries carry the blood on.","from":["cardio:systemic-circulation","cardio:aorta","cardio:artery"],"fig":"circuit:0"},
@@ -1095,7 +1218,10 @@
     {"name":"The tubes","t":"One wide tube held open by cartilage, then smaller and smaller branches. The smallest have no cartilage.","from":["cardio:trachea","cardio:bronchi","cardio:bronchioles"],"cards":["cardio:trachea","cardio:bronchi","cardio:bronchioles"]},
     {"name":"The end of the line","t":"Where oxygen and carbon dioxide are swapped.","from":["cardio:alveoli"],"cards":["cardio:alveoli"]},
     {"name":"Where the windpipe divides","t":"A ridge marks the split. The right side is the wider and steeper one.","from":["cardio:carina","cardio:right-main-bronchus"],"cards":["cardio:carina","cardio:right-main-bronchus"]},
-    {"name":"Keeping the tubes clean","t":"Tiny hairs carry mucus up towards the throat.","from":["cardio:cilia"],"cards":["cardio:cilia"]}
+    {"name":"Keeping the tubes clean","t":"Some cells make mucus, and tiny hairs carry it up towards the throat.","from":["cardio:cilia","cardio:goblet-cells","cardio:mucociliary-escalator"],"cards":["cardio:cilia","cardio:goblet-cells","cardio:mucociliary-escalator"]},
+    {"name":"Upper and lower","t":"The larynx is where one ends, and the trachea is where the other starts.","from":["cardio:nasal-cavity","cardio:upper-respiratory-tract","cardio:lower-respiratory-tract"],"cards":["cardio:nasal-cavity","cardio:upper-respiratory-tract","cardio:lower-respiratory-tract"]},
+    {"name":"Carrying or swapping","t":"Most of the airways only carry air. Gases are swapped from the first alveoli onwards.","from":["cardio:conducting-zone","cardio:terminal-bronchioles","cardio:respiratory-bronchioles","cardio:respiratory-zone"],"cards":["cardio:conducting-zone","cardio:terminal-bronchioles","cardio:respiratory-bronchioles","cardio:respiratory-zone"]},
+    {"name":"The voice box","t":"A shield in front, a full ring below and two small pyramids that move the cords.","from":["cardio:thyroid-cartilage","cardio:cricoid-cartilage","cardio:arytenoid-cartilages","cardio:vocal-cords"],"cards":["cardio:thyroid-cartilage","cardio:cricoid-cartilage","cardio:arytenoid-cartilages","cardio:vocal-cords"]}
   ],
   "together": { "name": "The way down", "steps": [
     {"h":"Throat","t":"The pharynx runs from behind the nose to the larynx.","from":["cardio:pharynx"],"pic":"cardio:pharynx"},
@@ -1117,6 +1243,33 @@
     {"a":"cardio:carina","b":"cardio:right-main-bronchus","t":"The carina is the ridge where the trachea splits. The right main bronchus is the tube on one side of it."}
   ]
 },
+"chestwall": {
+  "big": [
+    {"t":"The chest wall moves with every breath, because the ribs have joints at the back and front, and muscles that lift them.","from":["cardio:sternocostal-joints","cardio:costovertebral-joint","cardio:costotransverse-joint","cardio:external-intercostals"]},
+    {"t":"Each rib is hinged at the back, joined by cartilage at the front, and pulled up or down by muscles between them and behind them.","from":["cardio:costovertebral-joint","cardio:costotransverse-joint","cardio:sternocostal-joints","cardio:external-intercostals","cardio:internal-intercostals","cardio:serratus-posterior-superior","cardio:serratus-posterior-inferior"]}
+  ],
+  "groups": [
+    {"name":"The joints of a rib","t":"Two at the back, with the spine. One at the front, with the sternum.","from":["cardio:costovertebral-joint","cardio:costotransverse-joint","cardio:sternocostal-joints"],"cards":["cardio:costovertebral-joint","cardio:costotransverse-joint","cardio:sternocostal-joints"]},
+    {"name":"Under each rib","t":"A hollow where a vein, an artery and a nerve are sheltered.","from":["cardio:costal-groove"],"cards":["cardio:costal-groove"]},
+    {"name":"The deepest muscles","t":"Both help to blow out hard.","from":["cardio:innermost-intercostals","cardio:transversus-thoracis"],"cards":["cardio:innermost-intercostals","cardio:transversus-thoracis"]},
+    {"name":"Two pairs on the back","t":"The upper pair lifts ribs. The lower pair pulls them down.","from":["cardio:serratus-posterior-superior","cardio:serratus-posterior-inferior"],"cards":["cardio:serratus-posterior-superior","cardio:serratus-posterior-inferior"]}
+  ],
+  "together": { "name": "Following one rib", "steps": [
+    {"h":"At the spine","t":"The head of the rib meets the bodies of the vertebrae.","from":["cardio:costovertebral-joint"],"pic":"cardio:costovertebral-joint"},
+    {"h":"A little further out","t":"Its tubercle meets a transverse process.","from":["cardio:costotransverse-joint"],"pic":"cardio:costotransverse-joint"},
+    {"h":"Round the side","t":"A vein, an artery and a nerve run in a groove under its lower edge.","from":["cardio:costal-groove"],"pic":"cardio:costal-groove"},
+    {"h":"At the front","t":"The first seven reach the sternum through their own cartilage.","from":["cardio:sternocostal-joints"],"pic":"cardio:sternocostal-joints"}
+  ] },
+  "physio": [
+    {"h":"Blowing out hard","t":"Breathing out at rest needs no effort. A hard breath out brings in the internal intercostals, the innermost layer and transversus thoracis.","from":["cardio:expiration","cardio:internal-intercostals","cardio:innermost-intercostals","cardio:transversus-thoracis"]},
+    {"h":"Chest drains","t":"They go in just above a rib, to miss the vessels and nerve under the one before.","from":["cardio:costal-groove"]}
+  ],
+  "mix": [
+    {"a":"cardio:costovertebral-joint","b":"cardio:costotransverse-joint","t":"Costovertebral is the head of the rib on the vertebral body. Costotransverse is the tubercle on the transverse process."},
+    {"a":"cardio:serratus-posterior-superior","b":"cardio:serratus-posterior-inferior","t":"The superior one lifts ribs 2 to 5. The inferior one pulls ribs 9 to 12 down."},
+    {"a":"cardio:internal-intercostals","b":"cardio:innermost-intercostals","t":"The nerve and vessels run between the two. Innermost is the deeper layer."}
+  ]
+},
 "lung": {
   "big": [
     {"t":"The lungs don't pull air in themselves. The muscles around them make the chest bigger, and air follows.","from":["cardio:inspiration","cardio:diaphragm","cardio:external-intercostals"]},
@@ -1128,7 +1281,9 @@
     {"name":"Muscles for blowing out","t":"Only needed when you force it.","from":["cardio:internal-intercostals"],"cards":["cardio:internal-intercostals"]},
     {"name":"The two halves of a breath","t":"Breathing in is active. Breathing out is passive at rest.","from":["cardio:inspiration","cardio:expiration"],"cards":["cardio:inspiration","cardio:expiration"]},
     {"name":"The gap around the lung","t":"A thin space with a little fluid in it. Air or too much fluid there presses on the lung or lets it collapse.","from":["cardio:pleural-cavity","cardio:pneumothorax","cardio:pleural-effusion"],"cards":["cardio:pleural-cavity","cardio:pneumothorax","cardio:pleural-effusion"]},
-    {"name":"Keeping the lungs open","t":"How easily they stretch, what stops the air sacs collapsing, and what it's called when part of a lung does.","from":["cardio:compliance","cardio:surfactant","cardio:atelectasis"],"cards":["cardio:compliance","cardio:surfactant","cardio:atelectasis"]}
+    {"name":"Keeping the lungs open","t":"How easily they stretch, what stops the air sacs collapsing, and what it's called when part of a lung does.","from":["cardio:compliance","cardio:surfactant","cardio:atelectasis"],"cards":["cardio:compliance","cardio:surfactant","cardio:atelectasis"]},
+    {"name":"Two layers of pleura","t":"One on the lung and one on the chest wall.","from":["cardio:visceral-pleura","cardio:parietal-pleura"],"cards":["cardio:visceral-pleura","cardio:parietal-pleura"]},
+    {"name":"The wall of an air sac","t":"Flat cells for swapping gases, cube-shaped ones for making surfactant, tiny holes between neighbours and a very thin barrier to the blood.","from":["cardio:type-i-pneumocytes","cardio:type-ii-pneumocytes","cardio:respiratory-membrane","cardio:pores-of-kohn"],"cards":["cardio:type-i-pneumocytes","cardio:type-ii-pneumocytes","cardio:respiratory-membrane","cardio:pores-of-kohn"]}
   ],
   "together": { "name": "One breath", "steps": [
     {"h":"The diaphragm flattens","t":"It contracts and draws air in.","from":["cardio:diaphragm"],"pic":"cardio:diaphragm"},
@@ -1151,6 +1306,33 @@
     {"a":"cardio:pneumothorax","b":"cardio:pleural-effusion","t":"Both are in the space round the lung. Pneumothorax is air. Pleural effusion is fluid."}
   ]
 },
+"pressure": {
+  "big": [
+    {"t":"Air only moves when there's a difference in pressure. Muscles make it by changing the size of the chest.","from":["cardio:boyles-law","cardio:intrapulmonary-pressure","cardio:bucket-handle-movement"]},
+    {"t":"The lungs always want to shrink. The low pressure round them keeps them open.","from":["cardio:elastic-recoil","cardio:intrapleural-pressure","cardio:transpulmonary-pressure"]}
+  ],
+  "groups": [
+    {"name":"The rule","t":"More room, less pressure.","from":["cardio:boyles-law"],"cards":["cardio:boyles-law"]},
+    {"name":"Three pressures","t":"One inside the alveoli, one round the lungs, and the difference between them.","from":["cardio:intrapulmonary-pressure","cardio:intrapleural-pressure","cardio:transpulmonary-pressure"],"cards":["cardio:intrapulmonary-pressure","cardio:intrapleural-pressure","cardio:transpulmonary-pressure"]},
+    {"name":"What moves","t":"The ribs swing two ways to make room, and the lungs spring back.","from":["cardio:bucket-handle-movement","cardio:pump-handle-movement","cardio:elastic-recoil"],"cards":["cardio:bucket-handle-movement","cardio:pump-handle-movement","cardio:elastic-recoil"]}
+  ],
+  "together": { "name": "One breath, step by step", "steps": [
+    {"h":"The chest gets bigger","t":"The lower ribs swing out and the sternum lifts.","from":["cardio:bucket-handle-movement","cardio:pump-handle-movement"],"pic":"cardio:bucket-handle-movement"},
+    {"h":"Pressure drops","t":"With more room, the pressure round the lungs falls, and then the pressure inside them.","from":["cardio:intrapleural-pressure","cardio:intrapulmonary-pressure","cardio:boyles-law"],"pic":"cardio:intrapleural-pressure"},
+    {"h":"Air flows in","t":"It moves until the pressure in the alveoli matches the air outside.","from":["cardio:intrapulmonary-pressure"],"pic":"cardio:intrapulmonary-pressure"},
+    {"h":"The lungs spring back","t":"The muscles relax, the lungs shrink, and air flows out.","from":["cardio:elastic-recoil"],"pic":"cardio:elastic-recoil"}
+  ] },
+  "physio": [
+    {"h":"Hands on the chest","t":"Put your hands on the sides of the lower ribs to feel them swing out, and on the sternum to feel it rise.","from":["cardio:bucket-handle-movement","cardio:pump-handle-movement"]},
+    {"h":"A collapsed lung","t":"If air gets in round the lung, the difference in pressure falls and the lung shrinks.","from":["cardio:transpulmonary-pressure","cardio:pneumothorax"]},
+    {"h":"Emphysema","t":"With less recoil, the lungs don't empty well.","from":["cardio:elastic-recoil"]}
+  ],
+  "mix": [
+    {"a":"cardio:intrapulmonary-pressure","b":"cardio:intrapleural-pressure","t":"Intrapulmonary is inside the alveoli. Intrapleural is in the thin space round the lungs."},
+    {"a":"cardio:bucket-handle-movement","b":"cardio:pump-handle-movement","t":"Bucket handle makes the chest wider. Pump handle makes it deeper from front to back."},
+    {"a":"cardio:elastic-recoil","b":"cardio:compliance","t":"Recoil is how well the lungs spring back. Compliance is how easily they stretch."}
+  ]
+},
 "volume": {
   "big": [
     {"t":"A normal breath uses only a small part of what your lungs can hold.","from":["cardio:tidal-volume","cardio:total-lung-capacity"]},
@@ -1159,7 +1341,7 @@
   "figure": "volumes",
   "groups": [
     {"name":"The four pieces","t":"A normal breath, the extra each way, and what stays behind.","from":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"],"cards":["cardio:tidal-volume","cardio:inspiratory-reserve-volume","cardio:expiratory-reserve-volume","cardio:residual-volume"]},
-    {"name":"Added together","t":"Vital capacity is everything you can move. Total adds what you can't.","from":["cardio:vital-capacity","cardio:total-lung-capacity"],"cards":["cardio:vital-capacity","cardio:total-lung-capacity"]},
+    {"name":"Added together","t":"Vital capacity is everything you can move. Total adds what you can't. Inspiratory capacity is everything you can add to a relaxed breath out.","from":["cardio:vital-capacity","cardio:total-lung-capacity","cardio:inspiratory-capacity"],"cards":["cardio:vital-capacity","cardio:total-lung-capacity","cardio:inspiratory-capacity"]},
     {"name":"How often","t":"Counted in breaths a minute.","from":["cardio:respiratory-rate"],"cards":["cardio:respiratory-rate"]},
     {"name":"Two more to know","t":"What's left after a normal breath out, and the part of each breath that never reaches the air sacs.","from":["cardio:functional-residual-capacity","cardio:dead-space"],"cards":["cardio:functional-residual-capacity","cardio:dead-space"]}
   ],
@@ -1193,7 +1375,10 @@
     {"name":"When it goes wrong","t":"One measures how full the haemoglobin is. The others are too little oxygen and too much carbon dioxide.","from":["cardio:oxygen-saturation","cardio:hypoxia","cardio:hypercapnia"],"cards":["cardio:oxygen-saturation","cardio:hypoxia","cardio:hypercapnia"]},
     {"name":"What keeps you breathing","t":"A sensor, and a centre that sets the rhythm.","from":["cardio:central-chemoreceptors","cardio:respiratory-centre"],"cards":["cardio:central-chemoreceptors","cardio:respiratory-centre"]},
     {"name":"Getting oxygen on board","t":"Air and blood have to reach the same places. The curve shows how full the blood gets.","from":["cardio:ventilation-perfusion-matching","cardio:oxyhaemoglobin-dissociation-curve"],"cards":["cardio:ventilation-perfusion-matching","cardio:oxyhaemoglobin-dissociation-curve"]},
-    {"name":"A second set of sensors","t":"In the neck and chest, keeping watch on oxygen in the blood.","from":["cardio:peripheral-chemoreceptors"],"cards":["cardio:peripheral-chemoreceptors"]}
+    {"name":"A second set of sensors","t":"In the neck and chest, keeping watch on oxygen in the blood.","from":["cardio:peripheral-chemoreceptors"],"cards":["cardio:peripheral-chemoreceptors"]},
+    {"name":"Two swaps, not one","t":"One in the lungs and one in the tissues. In both, each gas moves from higher to lower partial pressure.","from":["cardio:external-respiration","cardio:internal-respiration","cardio:partial-pressure"],"cards":["cardio:external-respiration","cardio:internal-respiration","cardio:partial-pressure"]},
+    {"name":"How blood carries the gases","t":"Oxygen rides on haemoglobin. Most carbon dioxide goes as bicarbonate, and a little rides on haemoglobin.","from":["cardio:haemoglobin","cardio:bicarbonate","cardio:carbaminohaemoglobin"],"cards":["cardio:haemoglobin","cardio:bicarbonate","cardio:carbaminohaemoglobin"]},
+    {"name":"The parts of the breathing centre","t":"Two groups in the medulla, for in and out. Two in the pons, which shorten or lengthen each breath in.","from":["cardio:dorsal-respiratory-group","cardio:ventral-respiratory-group","cardio:pneumotaxic-centre","cardio:apneustic-centre"],"cards":["cardio:dorsal-respiratory-group","cardio:ventral-respiratory-group","cardio:pneumotaxic-centre","cardio:apneustic-centre"]}
   ],
   "together": { "name": "Keeping carbon dioxide in check", "steps": [
     {"h":"Oxygen crosses in","t":"From the air in the alveolus, where there's more of it, to the blood.","from":["cardio:gas-exchange","cardio:diffusion"],"fig":"gas:0"},

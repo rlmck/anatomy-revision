@@ -62,6 +62,8 @@ const small = (x, y, turn) => at(x, y, ball(0, 0, 38, C.sheath, { ry: 17 }) + ba
 const bigBody = (x, y, r) => ball(x, y, r, C.nerve) + ball(x - 4, y, r * 0.36, C.purple) + `<circle cx="${x - 8}" cy="${y - 4}" r="${r * 0.11}" fill="${tone(C.purple, -0.4)}"/>`;
 const wrapped = (y) => pipe(`M-20 ${y} H740`, 16, C.nerve) + [150, 390, 630].map((x) => pipe(`M${x - 66} ${y} H${x + 66}`, 50, C.sheath)).join("");
 
+export { AXON, junction, nerveCell, spark, star, trace, VOLTS };
+
 export default {
   "neuro:neuron": () => [nerveCell("all"), "A whole nerve cell: branches at one end, a round body, and one long fibre that splits at its tip."],
   "neuro:dendrite": () => [nerveCell(["dendrite"]) + arrow("M40 66 C84 80 100 96 122 134") + arrow("M24 206 C60 190 80 190 106 188"), "A nerve cell with its branches picked out, and arrows running in along them to the cell's body."],

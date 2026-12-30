@@ -68,6 +68,8 @@ const muscleFibre = (y, c, h = 54) => pipe(`M300 ${y} H760`, h, c) + range(11).m
 const BACK = "M360 0 C330 0 322 30 322 60 C300 76 220 84 190 116 C166 142 160 190 152 240 L118 420 H168 L214 250 C218 330 246 380 244 430 C238 490 214 530 214 620 H506 C506 530 482 490 476 430 C474 380 502 330 506 250 L552 420 H602 L568 240 C560 190 554 142 530 116 C500 84 420 76 398 60 C398 30 390 0 360 0 Z";
 const back = (o = 1) => group(o, line(BACK, tone(C.skin, -0.35), 6), round(`<path d="${BACK}" fill="${C.skin}"/>`, 14));
 
+export { cyte, rings, slab };
+
 export default {
   "found:active-range-of-motion": () => [range2(72), "A leg bending at the knee by itself, part of the way through the joint's full range."],
   "found:passive-range-of-motion": () => [range2(104, { helper: true }), "Someone else's hand bending the same leg further than it went by itself."],

@@ -39,6 +39,8 @@ const volumes = (on, wide) => {
   return Object.entries(VOL).map(([k, [a, b]]) => `<rect x="30" y="${a}" width="480" height="${b - a}" fill="${HUE[k]}" opacity="${on.includes(k) ? 0.4 : 0.09}"/>` + `<rect x="534" y="${a + 3}" width="96" height="${b - a - 6}" rx="12" fill="${HUE[k]}" opacity="${on.includes(k) ? 1 : 0.2}"/>`).join("") + line(wave, "#fff", 15, 'opacity="0.75"') + line(wave, C.blood, 8) + (wide ? line(`M656 ${wide[0] + 6} h22 V${wide[1] - 6} h-22`, C.mark, 8) : "") + line(`M30 ${FLOOR} H510`, C.mist, 5);
 };
 
+export { ABOVE, bunch, CHEST, chest, CO2, DOME, LEFT, O2, RIGHT, sac, scatter, TREE, volumes };
+
 export default {
   "cardio:bronchioles": () => [pipe("M360 -30 V110", 78, C.air) + pipe("M360 110 C350 180 250 190 200 270 M360 110 C370 180 470 190 520 270", 42, C.lung) + pipe("M200 270 C190 310 150 330 130 372 M200 270 C220 310 250 330 262 372 M520 270 C510 310 470 330 458 372 M520 270 C540 310 574 330 590 372", 25, C.lung) + [130, 262, 458, 590].map((x) => bunch(x, 470, 0.5)).join("") + line("M322 24 h76 M322 64 h76", tone(C.gristle, -0.1), 13), "An airway splitting into smaller and smaller branches, each ending in a bunch of air sacs."],
   "cardio:alveoli": () => [

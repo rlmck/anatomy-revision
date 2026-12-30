@@ -13,7 +13,7 @@ import { cards } from "../../src/content";
 import { type JointItem, joints as jointPages } from "../../src/jointPages";
 import { type Region, REGIONS } from "./regions";
 
-type Sheet = "sagittal" | "midsagittal" | "frontal" | "transverse";
+type Sheet = "sagittal" | "midsagittal" | "parasagittal" | "frontal" | "transverse" | "oblique";
 type P3 = [number, number, number];
 type Mark = { kind: "arrow" | "rod"; from: P3; to: P3 } | { kind: "trail" | "path"; pts: P3[] } | { kind: "dot" | "patch"; at: P3; r?: number } | { kind: "couch"; at: P3; size: P3 };
 export interface Scene {
@@ -135,7 +135,7 @@ const ideas = (): Scene[] => {
     posed("found:side-lying", V3([0.04, 0.86, 0], 0.54, -14), { hipX: -42, knee: 62, shoulderX: -70, shoulderY: 62, elbow: -80 }, { ...lying, quarter: 1, marks: [{ kind: "couch", at: [0.238, 0.86, 0.1], size: [0.03, 1.9, 0.5] }] }),
     posed("found:long-sitting", V3([0, 1.2, 0.36], 0.72, -78, 4), SIT, { both: true, whole: true, marks: [{ kind: "couch", at: [0, 0.755, 0.4], size: [0.7, 0.035, 1.4] }] }),
     posed("found:crook-lying", V3([0, 0.98, 0.12], 0.5, -90), CROOK, { ...lying, quarter: 3, marks: couch(-0.15) }),
-    ...(["sagittal", "midsagittal", "frontal", "transverse"] as const).map((k) => scene(`found:${k}-plane`, torso, {}, { sheets: [k] })),
+    ...(["sagittal", "midsagittal", "parasagittal", "frontal", "transverse", "oblique"] as const).map((k) => scene(`found:${k}-plane`, torso, {}, { sheets: [k] })),
     posed("found:frontal-axis", V3([0, 0.9, 0.1], 0.5, -48, 8), { hipX: -62, knee: 30 }, { marks: [{ kind: "rod", from: [-0.34, 0.86, 0], to: [0.3, 0.86, 0] }] }),
     posed("found:sagittal-axis", V3([-0.12, 1.27, 0], 0.48, -30, 10), { shoulderZ: -72 }, { marks: [{ kind: "rod", from: [-0.17, 1.383, -0.32], to: [-0.17, 1.383, 0.32] }] }),
     posed("found:vertical-axis", V3([0, 1.3, 0], 0.52, -20, 14), { spineY: 38 }, { marks: [{ kind: "rod", from: [0, 0.8, -0.03], to: [0, 1.8, -0.03] }] }),
@@ -148,7 +148,7 @@ const ideas = (): Scene[] => {
     scene("found:anterior", V3([0, 1.27, 0], 0.46, -90), {}, { marks: [{ kind: "arrow", from: [-0.3, 1.24, 0], to: [-0.3, 1.24, 0.34] }] }),
     scene("found:posterior", V3([0, 1.27, 0], 0.46, -90), {}, { marks: [{ kind: "arrow", from: [-0.3, 1.24, 0], to: [-0.3, 1.24, -0.34] }] }),
     lit("found:superficial", ["msk:pectoralis-major"], V3([-0.03, 1.3, 0], 0.23, -10), { place: "shoulder" }),
-    lit("found:deep", ["s:pectoralis-minor"], V3([-0.03, 1.3, 0], 0.23, -10), { place: "shoulder", clear: ["msk:pectoralis-major"] }),
+    lit("found:deep", ["msk:pectoralis-minor"], V3([-0.03, 1.3, 0], 0.23, -10), { place: "shoulder", clear: ["msk:pectoralis-major"] }),
     scene("found:ipsilateral", V3([0, 0.86, 0], 0.95), {}, { whole: true, marks: [{ kind: "rod", from: [-0.262, 0.82, 0.2], to: [-0.1, 0.08, 0.2] }, { kind: "dot", at: [-0.262, 0.82, 0.2], r: 0.035 }, { kind: "dot", at: [-0.1, 0.08, 0.2], r: 0.035 }] }),
     scene("found:contralateral", V3([0, 0.86, 0], 0.95), {}, { whole: true, marks: [{ kind: "rod", from: [-0.262, 0.82, 0.2], to: [0.1, 0.08, 0.2] }, { kind: "dot", at: [-0.262, 0.82, 0.2], r: 0.035 }, { kind: "dot", at: [0.1, 0.08, 0.2], r: 0.035 }] }),
     placeScene("found:palmar", "hand", { at: [-0.268, 0.8, 0.02], r: 0.11, az: 0 }),
@@ -171,7 +171,7 @@ const ideas = (): Scene[] => {
     of("msk:antagonist", "msk:hamstrings"),
     of("msk:synergist", "msk:biceps-brachii"),
     posed("msk:concentric-contraction", MOTIONS.curl!.view, { elbow: -118 }, { pull: ["msk:biceps-brachii"], tight: 1 }),
-    posed("msk:eccentric-contraction", V3([0, 0.72, 0.05], 0.62, -72, 4), { hipX: -72, knee: 84, ankle: -14 }, { both: true, pull: ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis"], tight: 0.6 }),
+    posed("msk:eccentric-contraction", V3([0, 0.72, 0.05], 0.62, -72, 4), { hipX: -72, knee: 84, ankle: -14 }, { both: true, pull: ["msk:rectus-femoris", "msk:vastus-lateralis", "msk:vastus-medialis"], tight: 0.6 }),
     posed("msk:isometric-contraction", MOTIONS.curl!.view, { elbow: -80 }, { pull: ["msk:biceps-brachii"], tight: 0.8 }),
     of("msk:type-i-muscle-fibres", "msk:soleus"),
     lit("msk:fibrous-joint", ["msk:tibia", "msk:fibula"], V3([-0.08, 0.11, -0.03], 0.075, -20)),
@@ -209,6 +209,20 @@ const ideas = (): Scene[] => {
     of("cardio:carina", "cardio:bronchi", {}, [0.002, 1.363, -0.03]),
     of("cardio:right-main-bronchus", "cardio:bronchi", {}, [-0.028, 1.341, -0.03]),
     of("msk:sternal-angle", "msk:sternum", {}, [0, 1.362, 0.05]),
+    ...([["manubrium", [[-0.016, 1.387, 0.05, 0.022], [0.016, 1.387, 0.05, 0.022], [0, 1.381, 0.06, 0.018], [-0.013, 1.37, 0.066, 0.016], [0.013, 1.37, 0.066, 0.016], [0, 1.367, 0.071, 0.0135]]], ["xiphoid-process", [[0, 1.222, 0.1, 0.019]]]] as [string, [number, number, number, number][]][]).map(([id, around]) => ({ ...plainly("msk:sternum"), id: `msk:${id}`, find: undefined, mark: undefined, lit: true, around, around1: "msk:sternum", look: bones })),
+    lit("msk:anterior-triangle", ["msk:sternocleidomastoid"], V3([-0.02, 1.48, 0.01], 0.13, -40), { marks: [{ kind: "patch", at: [-0.02, 1.468, 0.052], r: 0.015 }] }),
+    lit("msk:posterior-triangle", ["msk:sternocleidomastoid", "msk:trapezius"], V3([-0.03, 1.46, 0], 0.13, -80), { marks: [{ kind: "patch", at: [-0.07, 1.45, -0.02], r: 0.02 }] }),
+    ...(["unilateral", "bilateral"] as const).map((k) => scene(`found:${k}`, V3([0, 0.5, 0], 0.5), {}, { both: true, marks: [{ kind: "patch", at: [-0.085, 0.455, 0.06], r: 0.05 }, ...(k === "bilateral" ? [{ kind: "patch", at: [0.085, 0.455, 0.06], r: 0.05 } as Mark] : [])] })),
+    posed("neuro:wrist-drop", V3([-0.22, 1.1, 0.16], 0.2, -70, 6), { elbow: -88, forearm: 150, wrist: -70 }, { look: (x, role, pack) => (x.at.body && x.at.body[0] > -0.15 ? NONE : bones(x, role, pack)), halve: true, right: true }),
+    posed("neuro:foot-drop", V3([-0.08, 0.33, 0.2], 0.34, -80, 2), { hipX: -48, knee: 62, ankle: 38 }, { look: (x, role, pack) => (x.at.body && (x.at.body[0] < -0.17 || x.at.body[1] > 0.9) ? NONE : bones(x, role, pack)), halve: true, right: true }),
+    bare(lit("neuro:nucleus", ["neuro:basal-ganglia", "neuro:thalamus"], { ...ofPlace(brain), az: -60, el: 8 }, { place: "brain", clear: ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "neuro:corpus-callosum", "neuro:brain-ventricles"] }), inFront),
+    bare(lit("neuro:reticular-activating-system", ["neuro:midbrain", "neuro:pons", "neuro:medulla-oblongata"], { at: [0, 1.625, 0], r: 0.1, az: -90, el: 0 }, { place: "brain", clear: ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "neuro:cerebellum", "neuro:corpus-callosum", "neuro:basal-ganglia"], marks: [{ kind: "arrow", from: [-0.03, 1.565, -0.012], to: [-0.03, 1.612, -0.008] }, { kind: "arrow", from: [-0.03, 1.625, -0.004], to: [-0.03, 1.665, 0.03] }, { kind: "arrow", from: [-0.03, 1.625, -0.014], to: [-0.03, 1.668, -0.045] }] }), inFront),
+    bare({ ...plainly("msk:thoracic-vertebrae"), id: "cardio:costovertebral-joint", view: V3([0, 1.285, -0.03], 0.07, 0, 0), find: undefined, mark: undefined, lit: true, around: jointById.get("cardio:costovertebral-joint")!.at, look: bones }, ["msk:sternum", "s:costal-cartilages", "msk:clavicle"]),
+    lit("cardio:transversus-thoracis", ["cardio:transversus-thoracis"], V3([0, 1.3, 0], 0.15, -14), { clear: ["msk:sternum", "s:costal-cartilages", "msk:clavicle", ...kind("body", "muscle").filter((x) => x !== "cardio:transversus-thoracis")] }),
+    ((s: Scene): Scene => ({ ...s, look: (x, role, pack) => ({ ...s.look(x, role, pack), ...(x.id === "s:flexor-retinaculum-of-ankle" && { tint: true }) }) }))(lit("msk:tarsal-tunnel", ["s:flexor-retinaculum-of-ankle", "msk:tibialis-posterior", "msk:flexor-digitorum-longus", "msk:flexor-hallucis-longus"], V3([-0.072, 0.1, -0.02], 0.1, 112), { halve: true, right: true })),
+    lit("cardio:apex-of-the-heart", ["cardio:left-ventricle", "cardio:right-ventricle"], ofPlace(heart), { place: "heart", marks: [{ kind: "patch", at: [0.064, 1.252, 0.07], r: 0.011 }] }),
+    lit("cardio:bucket-handle-movement", ["msk:true-ribs", "msk:false-ribs"], V3([0, 1.24, 0], 0.27, 0), { marks: [{ kind: "arrow", from: [-0.13, 1.17, 0.05], to: [-0.2, 1.24, 0.05] }, { kind: "arrow", from: [0.13, 1.17, 0.05], to: [0.2, 1.24, 0.05] }] }),
+    lit("cardio:pump-handle-movement", ["msk:sternum", "msk:true-ribs"], V3([0, 1.27, 0.02], 0.27, -90), { marks: [{ kind: "arrow", from: [0, 1.27, 0.11], to: [0, 1.34, 0.18] }] }),
     // Areas of the brain that the model doesn't have as parts of their own: the lobe is lit, and a patch says where in it.
     ...([["broca-s-area", "frontal-lobe", 90, 1.63, 0.034, 0.011], ["wernicke-s-area", "temporal-lobe", 90, 1.634, -0.045, 0.0115], ["prefrontal-cortex", "frontal-lobe", 90, 1.645, 0.053, 0.018], ["premotor-cortex", "frontal-lobe", 90, 1.664, 0.022, 0.0115], ["primary-auditory-cortex", "temporal-lobe", 90, 1.632, -0.013, 0.0085]] as const).map(([id, lobe, az, y, z, r]) =>
       lit(`neuro:${id}`, [`neuro:${lobe}`], { ...ofPlace(brain), az, el: 0 }, { place: "brain", marks: [{ kind: "patch", at: [az > 0 ? 0.06 : -0.06, y, z], r }] })),
@@ -270,9 +284,18 @@ function covers(): Scene[] {
     placeScene("topic-airway", "lungs", { at: [0, 1.3, 0], r: 0.13 }, { layer: 3 }),
     placeScene("topic-lung", "lungs", { az: -22, el: 4 }),
     placeScene("topic-volume", "lungs", { az: 28, el: -4 }),
+    scene("topic-wordpart", V3([-0.262, 0.79, 0.02], 0.13, -10), {}, { look: bones }),
+    parted("topic-neck", "msk:sternocleidomastoid", { at: [0, 1.5, 0], r: 0.16, az: -48 }),
+    placeScene("topic-braindev", "brain", { az: -140, el: 24 }),
+    parted("topic-nervefibre", "neuro:median-nerve", { at: [-0.23, 1.05, 0], r: 0.2, az: -8 }),
+    parted("topic-chestwall", "cardio:external-intercostals", { at: [0, 1.28, 0], r: 0.24, az: -48 }),
+    parted("topic-pressure", "cardio:diaphragm", { at: [0, 1.24, 0], r: 0.21, az: 24 }),
     placeScene("topic-gas", "lungs", { at: [-0.07, 1.3, 0.02], r: 0.075, az: -12 }, { layer: 3 }),
   ];
 }
+
+/** On the body, but easier to see in a drawing: the flaps of these valves are lost among their cords. */
+const HAND_DRAWN = new Set(["cardio:atrioventricular-valves"]);
 
 /** Something picked out as the 3D view first shows it, in its own colours. */
 function plainly(id: string, mode: Mode = "place"): Scene {
@@ -316,6 +339,7 @@ const FRAME: Record<string, Partial<View>> = {
   "msk:lacrimal-bones": { at: [0, 1.585, 0.02], r: 0.1 },
   ...Object.fromEntries("scaphoid lunate triquetrum pisiform trapezium trapezoid capitate hamate".split(" ").map((x) => [`msk:${x}`, { r: 0.072 }])),
   "msk:clavicle": { at: [-0.1, 1.4, 0], r: 0.14 },
+  "msk:tarsal-tunnel": { at: [-0.072, 0.09, -0.02], r: 0.085, az: 112 },
   "msk:patella": { r: 0.12 },
   "msk:talus": { at: [-0.08, 0.06, 0.02], az: 90, r: 0.105 },
   "msk:calcaneus": { at: [-0.08, 0.06, 0.02], az: -100, r: 0.105 },
@@ -355,6 +379,7 @@ const SPREAD: Record<string, [number, number, number, number][]> = {
   // These are small beside the bones that meet there, so the colour goes a little further than in the 3D view.
   "msk:acromioclavicular-joint": [[-0.1514, 1.4152, -0.0361, 0.022]],
   "msk:sternoclavicular-joint": [[-0.0183, 1.3944, 0.0392, 0.021]],
+  "msk:bicipital-groove": [1.394, 1.389, 1.384, 1.379, 1.374, 1.369, 1.364].map((y) => [-0.1815, y, -0.011, 0.0055]),
   "msk:acetabulum": [[-0.077, 0.873, 0.002, 0.03]],
 };
 
@@ -538,18 +563,19 @@ export function scenes(): Scene[] {
   const spine = (s: Structure, role: Role, pack: Pack): Look => ({ solid: !role && pack === "body" && SPINE.includes(s.id) ? 1 : 0 });
   out.push(scene("whole-spine", { at: [0, 1.2, -0.042], r: 0.372, az: -90, el: 0, wide: 0.2 }, {}, { w: 160, h: 800, look: spine, whole: true }));
   for (const p of PLACES) if (!p.label) out.push(scene(`place-${p.id}`, p.r > 0.5 ? { ...WHOLE, wide: 1, at: [0, 1.2, 0], r: 0.33, az: p.az } : { ...ofPlace(p), r: p.r * 1.02 }, { place: p }, { w: 360, h: 360 }));
-  for (const c of cards) if (onBody(c.id)) out.push(forCard(c.id));
+  const special = ideas();
+  for (const c of cards) if (onBody(c.id) && !HAND_DRAWN.has(c.id) && !special.some((s) => s.id === c.id)) out.push(forCard(c.id));
   // The way in to Diagnose: a hand with the skin turning to glass over a pulley.
   out.push(handScene("skin", V3([-0.273, 0.795, 0.035], 0.115), /^hand:(skin|nails)$/, 720));
   out.push(...figures());
   const inFull = joints();
-  out.push(...ideas(), ...covers(), ...motions(), ...inFull, ...fronts(inFull));
+  out.push(...special, ...covers(), ...motions(), ...inFull, ...fronts(inFull));
   for (const [id, l] of Object.entries(LABELS)) out.push(scene(id, l.view, {}, { w: 640, h: 640, map: true, label: true, look: l.look, halve: l.halve }));
   return out;
 }
 
 
-const SHEETS = { sagittal: ["#d5452c", 0.62, 1.05], midsagittal: ["#d5452c", 0.62, 1.05], frontal: ["#2f78c4", 0.72, 1.05], transverse: ["#1f8a6d", 0.72, 0.62] } as const;
+const SHEETS = { sagittal: ["#d5452c", 0.62, 1.05], midsagittal: ["#d5452c", 0.62, 1.05], frontal: ["#2f78c4", 0.72, 1.05], transverse: ["#1f8a6d", 0.72, 0.62], parasagittal: ["#8a4fb0", 0.62, 1.05], oblique: ["#b8740f", 0.8, 0.8] } as const;
 /** Sheets of clear colour. They're drawn after the body and hidden behind whatever is in front of them. */
 function sheets(which: readonly Sheet[]) {
   const g = new Group();
@@ -559,9 +585,10 @@ function sheets(which: readonly Sheet[]) {
     const m = new Mesh(shape, new MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.34, side: DoubleSide, depthWrite: false }));
     const e = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: colour, transparent: true, opacity: 0.9 }));
     for (const o of [m, e]) {
-      if (k === "sagittal" || k === "midsagittal") o.rotation.y = Math.PI / 2;
+      if (k === "sagittal" || k === "midsagittal" || k === "parasagittal") o.rotation.y = Math.PI / 2;
+      if (k === "oblique") o.rotation.set(Math.PI / 2 - 0.3, 0.8, 0);
       if (k === "transverse") o.rotation.x = Math.PI / 2;
-      o.position.set(k === "sagittal" && which.length === 1 ? -0.11 : 0, k === "transverse" ? 1.12 : 1.27, 0);
+      o.position.set(k === "parasagittal" ? -0.07 : k === "sagittal" && which.length === 1 ? -0.11 : 0, k === "transverse" ? 1.12 : 1.27, 0);
       o.renderOrder = 50;
       g.add(o);
     }

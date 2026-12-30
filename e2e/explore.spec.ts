@@ -166,7 +166,7 @@ for (const how of ["touch", "keyboard"] as const)
 test("tapping the named part on the picture is right, and tapping another says what it was", async ({ page, hasTouch }) => {
   test.slow(); // a dozen 3D pictures, drawn without a graphics chip
   const GROUPS: Record<string, string[]> = {
-    "msk:quadriceps": ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis", "s:vastus-intermedius"],
+    "msk:quadriceps": ["msk:rectus-femoris", "msk:vastus-lateralis", "msk:vastus-medialis", "msk:vastus-intermedius"],
     "msk:hamstrings": ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"],
     "msk:hip-adductors": ["msk:adductor-longus", "msk:adductor-brevis", "msk:adductor-magnus", "msk:pectineus", "msk:gracilis"],
     "msk:iliopsoas": ["s:iliacus", "s:psoas-major"],

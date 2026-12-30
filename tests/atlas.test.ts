@@ -308,7 +308,7 @@ it("keeps the parts of a bone where they belong", () => {
 it("puts right the muscles the model has under each other's names", () => {
   const names = pieces.body as Record<string, string[]>;
   // Its "opponens" is the thin deep head, and its "deep head" is opponens, all along the bone.
-  expect(names["s:flexor-pollicis-brevis"]).toContain("Opponens pollicis muscle");
+  expect(names["msk:flexor-pollicis-brevis"]).toContain("Opponens pollicis muscle");
   expect(names["s:semispinalis"]).toContain("Spinalis capitis muscle");
   // The upper part of trapezius is called the ascending part in the model.
   const paint = paintFor("msk:trapezius")!;

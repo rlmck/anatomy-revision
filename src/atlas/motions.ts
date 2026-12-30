@@ -122,7 +122,7 @@ export const MOTIONS: Record<string, Motion> = {
   circumduction: { view: V([-0.3, 1.14, 0.12], 0.55, -10, 8), from: { shoulderZ: -38, shoulderX: -14 }, to: { shoulderZ: 28, shoulderX: 30 }, ends: ["Start of the circle", "Back round"], loop: true, cards: [null, "found:circumduction"] },
   curl: { view: V([-0.19, 1.2, 0.07], 0.29, -62), from: { elbow: -15 }, to: { elbow: -118 }, ends: ["Biceps long", "Biceps short"], pull: ["msk:biceps-brachii"] },
   "knee-line": { view: V([-0.075, 0.46, -0.02], 0.36), from: { kneeZ: 12 }, to: { kneeZ: -12 }, ends: ["Varus", "Valgus"], cards: ["found:varus", "found:valgus"] },
-  straighten: { view: V([-0.08, 0.6, 0.16], 0.36, -78), from: { hipX: -72, knee: 90 }, to: { hipX: -72, knee: 2 }, ends: ["Knee flexed", "Knee extended"], pull: ["msk:rectus-femoris", "s:vastus-lateralis", "s:vastus-medialis"] },
+  straighten: { view: V([-0.08, 0.6, 0.16], 0.36, -78), from: { hipX: -72, knee: 90 }, to: { hipX: -72, knee: 2 }, ends: ["Knee flexed", "Knee extended"], pull: ["msk:rectus-femoris", "msk:vastus-lateralis", "msk:vastus-medialis"] },
   "bend-knee": { view: V([-0.08, 0.6, -0.08], 0.42, -90), from: {}, to: { knee: 95 }, ends: ["Knee extended", "Knee flexed"], pull: ["msk:biceps-femoris", "msk:semitendinosus", "msk:semimembranosus"] },
   "hip-swing": { view: V([-0.09, 0.72, 0.12], 0.46, -80), from: { hipX: 16, knee: 10, shoulderX: 38 }, to: { hipX: -112, knee: 100, shoulderX: 38 }, ends: ["Extension", "Flexion"], pull: ["s:iliacus", "s:psoas-major"] },
   "hip-turn": { view: V([-0.1, 0.72, 0.2], 0.36, -12), from: { hipX: -85, knee: 85, hipY: -34 }, to: { hipX: -85, knee: 85, hipY: 30 }, ends: ["Lateral rotation", "Medial rotation"], note: "Watch the thigh, not the foot." },

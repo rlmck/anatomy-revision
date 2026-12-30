@@ -5,7 +5,7 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 ## Unfinished
 
 1. **The rest of real use on the learner's phone and laptop.** Three rounds of feedback came back on 23 December, and all have been dealt with. Still to check: the colour of Android's own strip below the tabs, in light and dark (see Known problems), that a pinch and a pull down do nothing, installing, aeroplane mode, the status bar in dark mode, Safari, how long a session really takes, and how smoothly Label it turns in 3D on the phone. Fix what comes back first.
-2. **Progress that doesn't show on the body map.** 125 of the 313 core cards, and 14 of the first 20, are in topics with no place on the map, such as movement words, tissues and the nervous system. They count in Guides and Progress, but the map doesn't change. The owner was asked and chose only to show cards met. Raise it again if the learner still finds progress stuck.
+2. **Progress that doesn't show on the body map.** Many core cards, and 14 of the first 20, are in topics with no place on the map, such as movement words, tissues and the nervous system. They count in Guides and Progress, but the map doesn't change. The owner was asked and chose only to show cards met. Raise it again if the learner still finds progress stuck.
 3. **Pulse on real devices.** Sending a score from the phone's own share sheet, whether the link opens the installed app rather than the browser, and Safari were never tried. Its 181 pictures leave out ribs, fascia and tendons, which are too faint to name at speed or have two right names.
 4. **How long the first save for offline takes on the learner's phone.** The files used to be fetched one at a time, which took about 75 seconds. They're now fetched six at a time (`fill` in `vite.config.ts`). Not yet timed on a phone.
 5. **More conditions.** There are 8, all muscle and joint. Next could be plantar heel pain, frozen shoulder, neck pain with arm pain, and hip osteoarthritis, then stroke and COPD. Each needs a source for every sentence, a second read and a clinical read.
@@ -14,16 +14,17 @@ In priority order. Delete an item once it's done. Written on 23 December 2026.
 8. **Label it for the skull and the trunk.** They're the main regions still missing. The skull's 14 kinds of bone have checked cards now, so start there. The model lacks some parts of the trunk, so check that each target exists first.
 9. **Two Label it pointers have no matching plate:** supinator (`h4`) and pelvic floor (`p5`). They were judged from where the muscles attach.
 10. **More game sets:** Sort it has 18 of 25, In order has 11 of 15.
-11. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
-12. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
+11. **Games, cases and mix-ups for the topics added on 30 December.** Their guides have confusable pairs, but no game set or case uses the new cards yet.
+12. **Questions for a lecturer** in `content/QUESTIONS.md`. Change the cards and cases once they're answered.
+13. **Final review:** a fresh subagent compares the app with "Done means" in `SPEC.md`, then gaps are fixed.
 
 ## Gaps in core topics
 
-None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. There's no target for the number of cards: the 313 core ones are enough before the course, and the drafts in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
+None left that are known. The 19 found on 23 December were filled on the 24th. Sixteen more, on the hand, inner thigh, knee and foot, were added the same day to match topics in the course's own material, then 19 on types of bone and bone structure, 28 on the heart, lungs and circulation, and 62 on the brain and nerves. On 30 December, 138 more filled what fuller summaries of the course's material showed was missing. There's no target for the number of cards, and the drafts in `content/unchecked.json` stay there unless they fill a new gap, meaning something basic to a core topic that no live card explains.
 
-The new cards are all `extra`. Making the tracts, reflexes, finger muscles and basal ganglia core was tried in simulation: everything was still met by 9 January, but about 10 fewer cards were learnt. More core cards mean more new ones each day before 9 January, and the cap is 25 (20 when this was tried). Run `node tools/days.mjs` before making them `core`, and use `extra` if they don't fit.
+All of these are `core`, because the owner wants everything the course teaches in the daily sessions.
 
-Not counted as gaps: the waiting topics on blood and memory aids. Neither is a live topic. From the course's list on the brain and nerves, these were left out on purpose: working out voltages by equation, how each neurotransmitter is broken down, nerve fibre classes, the layers of the cortex, memory, the reticular formation, the smaller motor tracts and bladder control.
+Not counted as gaps: the waiting topics on blood and memory aids. Neither is a live topic. From the course's list on the brain and nerves, these were left out on purpose: working out voltages by equation, how each neurotransmitter is broken down, the layers of the cortex, memory, the smaller motor tracts and bladder control.
 
 ## Known problems
 

@@ -124,7 +124,7 @@
 "t-mcp/*": {"n":["the thumb's knuckle","its two side ligaments"],"show":["hand:mcp-side-1"],"src":["ucl"]},
 "t-base/*": {"n":["the saddle joint at the base of the thumb","the trapezium"],"show":["msk:trapezium"],"src":["carpalBones"]},
 "palm-mid/palm": {"n":["the sheet under the skin of the palm","the bending tendons","the lumbricals"],"show":["msk:lumbricals","s:palmar-aponeurosis"],"src":["dupuy","lumb"]},
-"palm-thumb/palm": {"n":["the small muscles of the thumb"],"show":["s:abductor-pollicis-brevis","s:flexor-pollicis-brevis","s:opponens-pollicis"],"src":["cts"]},
+"palm-thumb/palm": {"n":["the small muscles of the thumb"],"show":["msk:abductor-pollicis-brevis","msk:flexor-pollicis-brevis","msk:opponens-pollicis"],"src":["cts"]},
 "palm-little/palm": {"n":["the small muscles of the little finger","the hook of the hamate","the ulnar nerve"],"show":["msk:hamate","s:abductor-digiti-minimi-hand"],"src":["guyon"]},
 "hand/*": {"n":["the straightening tendons","the metacarpals"],"show":["s:extensor-digitorum","msk:metacarpals"],"src":["extLac","boxer"]},
 "wrist-thumb/palm": {"n":["the scaphoid","the radial artery"],"show":["msk:scaphoid","s:flexor-carpi-radialis"],"src":["scaphoid"]},

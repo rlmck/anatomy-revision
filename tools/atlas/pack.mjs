@@ -49,7 +49,7 @@ const ENDS = [
   ["msk:rectus-abdominis", /\.or$/, 2],
   ["msk:rectus-abdominis", /\.er$/, 0],
   ["s:extensor-carpi-ulnaris", /\.er$/, 0],
-  ["s:opponens-pollicis", /\.o1r$/, 0],
+  ["msk:opponens-pollicis", /\.o1r$/, 0],
 ];
 /** Muscles that share a card. The others have no card to check their ends against, so they're shown without them. */
 const CARDED = /^(msk:|cardio:)|^s:(flexor-carpi|extensor-carpi|palmaris-longus|abductor-pollicis-brevis|flexor-pollicis-brevis|opponens-pollicis|iliacus|psoas-major|adductor-(longus|brevis|magnus)|pectineus|gracilis|vastus)/;

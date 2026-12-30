@@ -67,7 +67,7 @@ export function choosePairs(recs: Records, mixed: MixedMap, now: number, random:
     const m = mixed[key];
     // One seen in the last few days waits, unless it has gone wrong again since.
     const fresh = m?.seen && now - m.seen < 3.5 * DAY && m.last < m.seen ? 5 : 0;
-    const early = ((a.rank ?? 400) + (b.rank ?? 400)) / 800;
+    const early = ((a.rank ?? 700) + (b.rank ?? 700)) / 1400;
     return (m?.n ? 3 + Math.min(m.n, 5) * 0.3 : 0) + met.length * 0.8 + met.reduce((n, r) => n + 1 - recallNow(r, now), 0) - early * 0.8 - fresh + random() * 0.5;
   };
   const used = new Set<string>();

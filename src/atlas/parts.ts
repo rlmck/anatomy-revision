@@ -104,7 +104,7 @@ const DRAWN: Record<string, readonly Part[]> = {
   "s:extensor-carpi-ulnaris": made(["Humeral head", /^Hum/], ["Ulnar head", /^Uln/]),
   "msk:flexor-digitorum-superficialis": made(["Humero-ulnar head", /^Hum/], ["Radial head", /^Rad/]),
   // The model calls these two pieces "deep head" and "opponens pollicis" the wrong way round, which tools/atlas/parts.mjs puts right.
-  "s:flexor-pollicis-brevis": made(["Superficial head", /^Super/], ["Deep head", /^Opponens/]),
+  "msk:flexor-pollicis-brevis": made(["Superficial head", /^Super/], ["Deep head", /^Opponens/]),
   "s:adductor-pollicis": made(["Oblique head", /^Obl/], ["Transverse head", /^Trans/]),
   "msk:biceps-femoris": made(["Long head", /^Long/], ["Short head", /^Short/]),
   "msk:gastrocnemius": made(["Medial head", /^Med/], ["Lateral head", /^Lat/]),
@@ -122,7 +122,7 @@ const DRAWN: Record<string, readonly Part[]> = {
   "s:orbicularis-oculi": made(["Orbital part", /^Orb/], ["Palpebral part", /^Palp/]),
   "s:digastric": made(["Anterior belly", /^Ant/], ["Intermediate tendon", /^Inter/], ["Posterior belly", /^Post/]),
   "s:pterygoids": made(["Lateral pterygoid", /lateral/], ["Medial pterygoid", /^Medial/]),
-  "s:scalenes": made(["Anterior scalene", /anterior/], ["Middle scalene", /medius/], ["Posterior scalene", /posterior/]),
+  "msk:scalenes": made(["Anterior scalene", /anterior/], ["Middle scalene", /medius/], ["Posterior scalene", /posterior/]),
   /* heart, vessels and lungs */
   "cardio:aorta": made(["Ascending aorta", /^Asc/], ["Arch of the aorta", /arch/], ["Descending thoracic aorta", /^Thoracic/], ["Abdominal aorta", /^Abd/]),
   "s:arch-branches": made(["Brachiocephalic trunk", /^Brach/], ["Left common carotid artery", /carotid/], ["Left subclavian artery", /subclavian/]),
@@ -180,7 +180,7 @@ const REGIONS: Record<string, readonly Part[]> = {
     page("s:head-of-humerus", "Head", ball([-158, 1386, -29], 23.5)),
     page("msk:greater-tubercle", "Greater tubercle", ball([-190, 1394, -28], 16)),
     page("s:lesser-tubercle", "Lesser tubercle", ball([-170, 1383, -4], 8.5)),
-    page("s:intertubercular-groove", "Intertubercular groove", rod(3.5, [-181, 1394, -11], [-182, 1383, -10], [-182, 1364, -12])),
+    page("msk:bicipital-groove", "Intertubercular groove", rod(3.5, [-181, 1394, -11], [-182, 1383, -10], [-182, 1364, -12])),
     page("s:surgical-neck", "Surgical neck", ball([-180, 1355, -27], 19)),
     page("s:deltoid-tuberosity", "Deltoid tuberosity", rod(8, [-206, 1303, -30], [-210, 1270, -33])),
     page("s:radial-groove", "Radial groove", rod(5.5, [-191, 1300, -41], [-203, 1268, -44], [-213, 1238, -40])),

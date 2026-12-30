@@ -89,6 +89,8 @@ const gut = (x, y, k = 1) => at(x, y, pipe("M-46 -20 C-20 -40 40 -36 46 -16 C48 
 const eye = (x, y, big) => ball(x, y, 46, "#f7f7f2", { ry: 30 }) + `<circle cx="${x}" cy="${y}" r="24" fill="${C.dark}"/><circle cx="${x}" cy="${y}" r="${big ? 17 : 7}" fill="${C.ink}"/>`;
 const pipes = (x, y, wide) => at(x, y, pipe(`M0 -44 V-8 M0 -8 C-6 14 -26 20 -34 40 M0 -8 C6 14 26 20 34 40`, wide ? 25 : 13, C.lung));
 
+export { CEREB, climb, eye, outer, SIDE, slice, STEM };
+
 export default {
   "neuro:grey-matter": () => [slice({ white: 0.4 }) + backFront, "The spinal cord cut across, with the H-shaped centre picked out."],
   "neuro:white-matter": () => [slice({ grey: 0.4 }) + backFront, "The spinal cord cut across, with the pale outer part picked out."],

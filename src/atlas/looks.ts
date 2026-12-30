@@ -10,7 +10,7 @@ import type { Look, Role } from "./viewer";
 export type Mode = "place" | "alone" | "attach" | "move" | "nerve";
 
 /** Where each structure is best seen from, and what has to turn to glass for it to be seen at all. Measured by tools/atlas/angles.mjs. */
-const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:sternum", "s:costal-cartilages", "cardio:internal-intercostals", "s:innermost-intercostal", "s:transversus-thoracis", "msk:transversus-abdominis"];
+const CHEST_WALL = ["msk:true-ribs", "msk:false-ribs", "msk:floating-ribs", "msk:sternum", "s:costal-cartilages", "cardio:internal-intercostals", "cardio:innermost-intercostals", "cardio:transversus-thoracis", "msk:transversus-abdominis"];
 const SPINE = ["msk:atlas", "msk:axis", "msk:cervical-vertebrae", "msk:thoracic-vertebrae", "msk:lumbar-vertebrae", "msk:sacrum", "msk:intervertebral-disc", "s:coccyx", "s:ligamenta-flava", "s:supraspinous-ligament", "s:interspinous-ligaments"];
 const CORTEX = ["neuro:frontal-lobe", "neuro:parietal-lobe", "neuro:temporal-lobe", "neuro:occipital-lobe", "neuro:primary-motor-cortex", "neuro:primary-somatosensory-cortex", "s:insula", "s:limbic-lobe"];
 const DEEP = ["neuro:basal-ganglia", "neuro:thalamus", "s:hippocampus", "s:amygdala", "neuro:corpus-callosum", "neuro:brain-ventricles", "neuro:optic-nerve", "neuro:olfactory-nerve", "neuro:oculomotor-nerve", "neuro:trochlear-nerve", "neuro:trigeminal-nerve", "neuro:abducens-nerve", "neuro:facial-nerve", "neuro:vestibulocochlear-nerve", "s:ophthalmic-nerve", "s:maxillary-nerve"];

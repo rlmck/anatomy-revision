@@ -82,6 +82,8 @@ const drop = (x, y, k = 1) => at(x, y, solid("M0 -46 C22 -14 34 4 34 24 C34 44 1
 const personLying = () => figure([{ p: [[118, 420], [228, 424]], w: 66 }, { p: [[228, 432], [330, 440]], w: 40 }, { p: [[128, 440], [220, 446]], w: 24 }], [62, 412, 30]);
 const personUp = () => figure([{ p: [[540, 180], [540, 310]], w: 74 }, { p: [[524, 310], [520, 520], [546, 526]], w: 34 }, { p: [[558, 310], [562, 520], [588, 526]], w: 34 }, { p: [[514, 168], [492, 250], [500, 320]], w: 26 }, { p: [[566, 168], [600, 210], [566, 130]], w: 26 }], [540, 92, 38]);
 
+export { chambers, cut, flap, WALL, WAY_OUT, wires };
+
 export default {
   "cardio:atrioventricular-node": () => [wires("av") + ring(356, 306, 44), "The heart cut open, with a ring round the relay point low in the wall between the two upper chambers."],
   "cardio:bundle-of-his": () => [wires("his") + ring(367, 332, 40, C.mark, 46), "The heart cut open, with a ring round the short pathway from the relay point into the wall between the lower chambers."],

@@ -2,7 +2,7 @@ import type { App } from "../app";
 import { cardById, cards } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { course } from "../pace";
-import { counts, isQuiz, type Session } from "../session";
+import { isQuiz, type Session, standing } from "../session";
 import { BodyMap } from "./Map";
 import { Page } from "./Root";
 import { Checklist } from "./Today";
@@ -87,9 +87,7 @@ export function Done({ app }: { app: App }) {
   const home = () => app.go("today");
   useKeys({ Escape: home, m: again });
 
-  const { coreAtDayStart } = counts(cards, app.records, app.today);
-  const core = cards.filter((c) => c.tier === "core");
-  const words = course(core.length, core.filter((c) => app.learnt(c.id)).length, coreAtDayStart, app.today);
+  const words = course(standing(cards, app.records, app.today, (id) => app.learnt(id)), app.today);
   const facts = [met && `met ${met} new ${met === 1 ? "card" : "cards"}`, reviewed && `went over ${reviewed} you'd seen before`].filter(Boolean);
   return (
     <Page app={app} name="finish">

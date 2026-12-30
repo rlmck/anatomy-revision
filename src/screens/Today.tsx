@@ -3,7 +3,7 @@ import { cards } from "../content";
 import { useKeys } from "../hooks";
 import { Next, Tick } from "../icons";
 import { course } from "../pace";
-import { counts, minutes, type Mode, remaining, type Session, type Step } from "../session";
+import { minutes, type Mode, remaining, standing, type Session, type Step } from "../session";
 import { BodyMap } from "./Map";
 import { Page } from "./Root";
 
@@ -70,9 +70,7 @@ export function Today({ app }: { app: App }) {
   const going = app.inProgress;
   const finished = app.finishedToday;
   const next = going ?? app.plan();
-  const { coreAtDayStart } = counts(cards, app.records, app.today);
-  const core = cards.filter((c) => c.tier === "core");
-  const words = course(core.length, core.filter((c) => app.learnt(c.id)).length, coreAtDayStart, app.today);
+  const words = course(standing(cards, app.records, app.today, (id) => app.learnt(id)), app.today);
 
   const [title, lede, button] = going
     ? ["Carry on where you stopped", `You're on ${going.pos + 1} of ${going.steps.length}. Your answers so far are saved.`, "Carry on"]

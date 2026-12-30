@@ -396,6 +396,8 @@ test("a part to be named sits in the middle, and can be turned round and put bac
   await page.mouse.up();
   // Turning isn't answering, and the part stays in the middle.
   await expect(back).toBeVisible();
+  // The line above it no longer says it's seen from where it was.
+  await expect(page.locator(".ask-label .view")).toHaveText(/^Now from/);
   await expect(page.locator(".verdict h2")).toHaveCount(0);
   expect(await off()).toBeLessThan(0.05);
   await page.screenshot({ path: `test-results/screens/label-turned-${test.info().project.name}.png` });

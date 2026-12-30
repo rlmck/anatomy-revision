@@ -149,9 +149,9 @@
 .ask-label h1 { margin-top: 2px; font-size: 34px; font-weight: 400; line-height: 1.06; }
 .ask-label h1 b { font-weight: 600; }
 .ask-label .view { margin-top: 3px; color: var(--soft); font-size: 16px; }
-.label-it .canvas { position: relative; width: min(100% + var(--side) * 2, 54vh); margin: 6px auto 0; touch-action: manipulation; }
-.by-name .canvas { width: min(100% + var(--side) * 2, 46vh); }
-@media (max-width: 899px) { .label-it .canvas { margin-left: calc(50% - min(50% + var(--side), 27vh)); } .label-it.by-name .canvas { margin-left: calc(50% - min(50% + var(--side), 23vh)); } }
+.label-it .canvas { position: relative; width: calc(min(100% + var(--side) * 2, 54vh) - var(--give, 0px)); margin: 6px auto 0; touch-action: manipulation; }
+.label-it.by-name .canvas { width: calc(min(100% + var(--side) * 2, 46vh) - var(--give, 0px)); }
+@media (max-width: 899px) { .label-it .canvas { margin-left: calc(50% - min(50% + var(--side), 27vh) + var(--give, 0px) / 2); } .label-it.by-name .canvas { margin-left: calc(50% - min(50% + var(--side), 23vh) + var(--give, 0px) / 2); } }
 .by-tap:not(.answered) .canvas { cursor: pointer; }
 .painted { display: block; width: 100%; height: auto; }
 .canvas .frame, .canvas .flat { position: relative; width: 100%; height: 100%; }
@@ -187,7 +187,7 @@
 .label-it .verdict p .ico { display: inline-block; width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; } .verdict .no .ico { color: var(--bad); }
 .label-it .verdict h2 { margin-top: 12px; }
 @media (max-width: 899px) {
-  .label-it.answered { padding-bottom: 126px; }
+  .label-it.answered .choices { padding-bottom: 0; }
   .label-it.answered .is-other { display: none; }
   .label-it.answered .opts { grid-template-columns: 1fr; }
   /* The right answer beside the wrong one that was chosen. */
@@ -261,7 +261,7 @@
   .shut { right: 18px; top: 18px; }
 
   .label-it { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 420px); grid-template-rows: auto auto 1fr; gap: 0 64px; padding: 0 48px 30px; }
-  .label-it .canvas, .by-name .canvas { grid-column: 1; grid-row: 1 / 4; width: min(100%, calc(100vh - 152px)); margin: 0 auto 52px; align-self: center; }
+  .label-it .canvas, .label-it.by-name .canvas { grid-column: 1; grid-row: 1 / 4; width: min(100%, calc(100vh - 152px)); margin: 0 auto 52px; align-self: center; }
   .ask-label { grid-column: 2; padding-top: 9vh; }
   .ask-label h1 { font-size: 50px; }
   .ask-label .view { margin-top: 10px; font-size: 18px; }

@@ -49,6 +49,25 @@ export const SCENES: Record<string, { region: string; view: string }> = {
   p7: { region: "pelvis", view: "From the side, close to the bone" },
 };
 
+const LIMB = new Set(["knee", "ankle", "arm"]);
+/**
+ * Which side a picture is seen from once it's been turned, in degrees round the body and up or down. With one right
+ * limb the sides are its outer and inner ones, and otherwise they're the body's right and left.
+ */
+export function seenFrom(scene: string, az: number, el: number): string {
+  if (Math.abs(el) >= 45) return el > 0 ? "Now from above" : "Now from underneath";
+  const a = ((((az + 180) % 360) + 360) % 360) - 180;
+  const side = LIMB.has(SCENES[scene]!.region) ? (a < 0 ? "outer" : "inner") : a < 0 ? "right" : "left";
+  const off = Math.abs(a);
+  if (off <= 22.5) return "Now from the front";
+  if (off >= 157.5) return "Now from behind";
+  if (off > 67.5 && off < 112.5) return `Now from the ${side} side`;
+  return `Now from ${off < 90 ? "the front" : "behind"}, turned to the ${side} side`;
+}
+
+/** What could look like a fault in the picture, once it's answered. The fact and its source are in content/joints.json. */
+export const NOTES: Record<string, string> = { "msk:mcl": "The strip behind it is its deep part, tied to the medial meniscus." };
+
 /** Muscles with no card of their own that a card covers as a group. */
 const GROUPED = new Map(["msk:hip-adductors", "msk:iliopsoas", "msk:quadriceps", "msk:wrist-flexors", "msk:wrist-extensors", "msk:thenar-muscles"].flatMap((id) => GROUPS[id]!.map((part) => [part, id] as const)));
 const cardFor = (part: string) => (cardById.has(part) ? part : GROUPED.get(part));
@@ -104,12 +123,15 @@ export function choices(id: string, scene: string, random: () => number): string
 /** Too thin to tap fairly with a finger. */
 export const THIN = new Set(["msk:mcl", "msk:lcl", "msk:atfl", "msk:scaphoid"]);
 
+/** Pictures that show a part edge on, so they don't ask for it. */
+const EDGE_ON: Record<string, string> = { "msk:mcl": "k4" };
+
 /** Turns cards, most wanted first, into questions. It keeps to a few pictures so each can be looked at properly. */
 export function labelSteps(ids: readonly string[], most: number, random: () => number): Step[] {
   const wanted = ids.filter(canLabel).slice(0, most);
   const uses = new Map<string, number>();
   const steps = wanted.map((id): Step => {
-    const all = byCard.get(id)!;
+    const all = byCard.get(id)!.filter((t) => EDGE_ON[id] !== t.scene);
     const best = all.map((t) => ({ t, n: (uses.get(t.scene) ?? 0) + random() * 0.9 + all.length * 0.01 })).sort((a, b) => b.n - a.n)[0]!.t;
     uses.set(best.scene, (uses.get(best.scene) ?? 0) + 1);
     const options = choices(id, best.scene, random);

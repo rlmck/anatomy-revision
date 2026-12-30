@@ -4,7 +4,7 @@ import { landmarkById, structureById } from "../atlas/structures";
 import type { View, Viewer } from "../atlas/viewer";
 import { useKeys } from "../hooks";
 import { Cross, Turn, Undo } from "../icons";
-import { names, SCENES, targetOf, targetsIn, THIN } from "../label";
+import { names, SCENES, seenFrom, targetOf, targetsIn, THIN } from "../label";
 import { claim } from "../live";
 import { hasAsked, keepAtlas, stored } from "../offline";
 import { Painted, type PaintedApi, type Shade } from "../Painted";
@@ -36,6 +36,8 @@ export const NumbersButton = ({ spots: { numbers, setNumbers } }: { spots: Spots
 
 /** Places on a bone that take up a large share of it, and how far each reaches on a still picture, as a share of its width. */
 const WIDE: Record<string, number> = { "msk:ilium": 0.13, "msk:ischium": 0.1, "msk:pubis": 0.1, "msk:acetabulum": 0.09 };
+/** Whether a part is only a few centimetres across, or is a small place on a bone. */
+const isSmall = (id: string) => (landmarkById.has(id) ? !WIDE[id] : (structureById.get(id)?.at.body?.[3] ?? 1) < 0.02);
 /** How much nearer a part to be named is shown, so it's in the middle and easy to make out. */
 const NEARER = 1.45;
 /** The middle of the piece of the still picture to show: as close to the part as it can be without running off the edge. */
@@ -61,7 +63,7 @@ interface Live {
  * be turned and zoomed. A part to be named is brought to the middle. One to be found isn't, because that would show where
  * it is. Once answered, the part is shaded green, a wrong one that was chosen is shaded red, and the rest fades back.
  */
-export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void }) {
+export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void; onFacing?: (words: string | null) => void }) {
   const paint = useRef<PaintedApi>(null);
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -77,9 +79,10 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   const side = x < 0.5 ? "left" : "right";
   const bone = landmarkById.has(id) ? boneOf(id)?.id : undefined;
   const wrong = picked && !right ? picked : undefined;
-  /** A wrong name that belongs to something in the picture. Both are then shown, so it's seen from further back. */
+  /** Where a wrong name points, if it belongs to something in the picture. */
   const missedAt = !tap && wrong ? (targetOf(wrong, scene)?.at ?? null) : null;
-  const both = !!missedAt || (!tap && !!wrong && [...bodies(wrong)].some((b) => pic.ids!.includes(b)));
+  /** A part to be named is seen close to. Once it has been, the picture is seen from further back, to show where on the body it is. The smallest would be lost under their own pointer, so after a right answer those stay close. */
+  const back = !tap && !!picked && (!!wrong || !isSmall(id));
   const isIt = (part: string) => names(id, part) || part === bone;
   const { numbers, touched, setTouched, number } = spots;
   const press = (e: MouseEvent) => {
@@ -137,6 +140,9 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
     // The same direction can be 180 or -180.
     const now = Math.abs(((((a.az - b.az) % 360) + 540) % 360) - 180) + Math.abs(a.el - b.el) > 2 || Math.abs(a.r / b.r - 1) > 0.03 || a.at.some((v, k) => Math.abs(v - b.at[k]!) > b.r * 0.05);
     setMoved(now);
+    const [from, el] = [l.all.az, l.all.el];
+    const turned = Math.abs(((((a.az - from) % 360) + 540) % 360) - 180) > 22.5 || Math.abs(a.el - el) > 30;
+    latest.current.onFacing?.(turned ? seenFrom(scene, a.az, a.el) : null);
     if (now) setEverMoved(true);
     const marked = [...host.current.querySelectorAll<HTMLElement>(".number")];
     if (!marked.length && !ink.current) return;
@@ -145,8 +151,8 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
     ink.current?.classList.toggle("behind", !sees(id, l.target));
     marked.forEach((e, i) => e.classList.toggle("behind", !sees(spots.spots[i]!.id, l.numbers[i])));
   };
-  const latest = useRef({ follow, settle, pick, picked, tap, setTouched });
-  latest.current = { follow, settle, pick, picked, tap, setTouched };
+  const latest = useRef({ follow, settle, pick, picked, tap, setTouched, onFacing });
+  latest.current = { follow, settle, pick, picked, tap, setTouched, onFacing };
 
   const stop = useRef(() => {
     const l = live.current;
@@ -250,17 +256,25 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
         return { solid: 1, faint: isIt(s.id) || (wrong && bodies(wrong).has(s.id)) ? 0 : 0.86 };
       });
       l.v.paint(picked ? shadeAnswer(id, wrong) : null);
-      if (both) {
+      if (back && wrong) {
         const w = host.current.clientWidth;
         // Worked out in the picture as it was taken, which is where the pointers were chosen.
         l.home = l.all;
         l.v.fly(l.all, 700);
-        if (missedAt) l.missed = l.v.under3(bodies(wrong!), missedAt[0] * w, missedAt[1] * w) ?? landmarkById.get(wrong!)?.at ?? null;
+        if (missedAt) l.missed = l.v.under3(bodies(wrong), missedAt[0] * w, missedAt[1] * w) ?? landmarkById.get(wrong)?.at ?? null;
       } else if (!picked) {
         // An answer taken back.
         l.missed = null;
         if (l.home !== l.near) l.v.fly((l.home = l.near), 700);
-      } else void looking(l).then((sees) => here && live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
+      } else {
+        if (back) l.home = l.all;
+        void looking(l).then((sees) => {
+          if (!here || live.current !== l) return;
+          // Whichever way it had been turned, it stays that way if the part can be seen.
+          if (!sees(id, l.target)) l.v.fly(l.home, 700);
+          else if (back) l.v.fly({ ...l.v.where, at: l.all.at, r: l.all.r }, 700);
+        });
+      }
     });
     follow();
     return () => void (here = false);
@@ -291,9 +305,9 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   );
   const [cx, cy] = crop(at);
   return (
-    <div class={`canvas ${solid ? "solid" : ""}`} ref={box} onClick={press} style={{ aspectRatio: `${pic.w} / ${pic.h}` }}>
+    <div class={`canvas ${solid ? "solid" : ""}`} ref={box} data-give={back ? 140 : 90} onClick={press} style={{ aspectRatio: `${pic.w} / ${pic.h}` }}>
       <div class="frame">
-        <div class="flat" style={tap || both ? {} : { transform: `scale(${NEARER}) translate(${(0.5 - cx) * 100}%, ${(0.5 - cy) * 100}%)` }}>
+        <div class="flat" style={tap || back ? {} : { transform: `scale(${NEARER}) translate(${(0.5 - cx) * 100}%, ${(0.5 - cy) * 100}%)` }}>
           <Painted
             id={scene}
             api={paint}

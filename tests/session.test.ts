@@ -18,7 +18,7 @@ const kinds = (s: Session) => ({ review: 0, new: 0, quiz: 0, ...Object.fromEntri
 
 it("opens with new cards in rank order and a quiz round on the first day", () => {
   const s = buildSession(make(300), new Map(), T, false, random());
-  expect(kinds(s)).toEqual({ review: 0, new: 17, quiz: 4, game: 1, case: 1 });
+  expect(kinds(s)).toEqual({ review: 0, new: 16, quiz: 4, game: 1, case: 1 });
   expect(s.steps.slice(0, 3).map((x) => x.id)).toEqual(["c:0", "c:1", "c:2"]);
 });
 
@@ -48,29 +48,24 @@ it("puts reviews first, then new cards, then the quiz", () => {
 
 it("doesn't hand out the day's new cards twice", () => {
   const cards = make(300);
-  const recs = new Map(cards.slice(0, 17).map((c) => [c.id, review(undefined, c.id, true, T)]));
+  const recs = new Map(cards.slice(0, 16).map((c) => [c.id, review(undefined, c.id, true, T)]));
   expect(kinds(buildSession(cards, recs, T + 1000, false, random())).new).toBe(0);
-  expect(kinds(buildSession(cards, recs, T + 1000, true, random())).new).toBe(3); // up to the daily 20
+  expect(kinds(buildSession(cards, recs, T + 1000, true, random())).new).toBe(4); // up to 20 in a day
 });
 
-it("gives more new cards after missed days, and says it takes longer", () => {
-  const s = buildSession(make(300), started(make(300).slice(0, 60), 9), T + 8 * DAY, false, random()); // 240 left in 10 days
-  expect(kinds(s).new).toBe(24);
-  expect(minutes(s)).toBe(20);
+it("gives the same number of new cards every day, whatever the date or the days missed", () => {
+  for (const cards of [make(300), make(900)])
+    for (const days of [0, 8, 19, 60]) {
+      const s = buildSession(cards, started(cards.slice(0, 60), 9), T + days * DAY, false, random());
+      expect(kinds(s).new).toBe(16);
+      expect(minutes(s)).toBe(15);
+    }
 });
 
 it("doesn't let extra cards met in Practice take the place of core ones", () => {
   const cards = make(300).map((c, i): Card => (i < 290 ? c : { ...c, tier: "extra" }));
   const recs = new Map(cards.slice(290).map((c) => [c.id, review(undefined, c.id, true, T)]));
-  expect(kinds(buildSession(cards, recs, T + 1000, false, random())).new).toBe(17);
-});
-
-it("brings new cards in extra time when the days left aren't enough", () => {
-  const cards = make(300);
-  const now = T + 14 * DAY; // 6 January
-  const recs = new Map(cards.slice(0, 25).map((c) => [c.id, review(undefined, c.id, true, now)]));
-  expect(kinds(buildSession(cards, recs, now + 1000, false, random())).new).toBe(0);
-  expect(kinds(buildSession(cards, recs, now + 1000, true, random())).new).toBe(8);
+  expect(kinds(buildSession(cards, recs, T + 1000, false, random())).new).toBe(16);
 });
 
 it("goes back to a full mixed session after a change of mind", () => {
@@ -116,7 +111,8 @@ it("brings missed cards straight back in the quiz", () => {
   const quiz = chooseQuiz(answered, cards, recs, T, random()).steps.filter((x) => x.kind === "quiz");
   const missed = answered.steps.filter((x) => x.right === false).map((x) => x.id);
   expect(quiz.length).toBe(Math.min(4, recs.size));
-  for (const id of missed.slice(0, 4)) expect(quiz.map((q) => q.id)).toContain(id);
+  // Missed cards fill the round first. If there are more than it holds, it's all missed cards.
+  expect(quiz.filter((q) => missed.includes(q.id)).length).toBe(Math.min(quiz.length, missed.length));
   for (const q of quiz) expect(new Set(q.options).size).toBe(4);
 });
 
@@ -128,7 +124,7 @@ it("asks everything the way that was chosen", () => {
   const quiz = buildSession(cards, recs, T, false, random(), "quiz");
   expect(quiz.steps.every((x) => isQuiz(x) && x.options!.length === 4)).toBe(true);
   for (const s of [flash, quiz]) {
-    expect(kinds(s).new).toBe(15); // the day's new cards don't depend on how they're asked
+    expect(kinds(s).new).toBe(16); // the day's new cards don't depend on how they're asked
     expect(minutes(s)).toBe(15);
   }
   // Everything answered already still gives another round.
@@ -156,7 +152,7 @@ it("can leave the quiz round for flashcards halfway through it", () => {
   const q = chooseQuiz({ ...s, pos: start }, cards, met, T, random());
   const part = { ...q, pos: start + 2, steps: q.steps.map((x, i) => (i >= start && i <= start + 2 ? { ...x, picked: x.id, right: true } : x)) };
   const flash = changeMode(part, "cards", cards, random());
-  expect(flash.steps).toHaveLength(s.steps.length);
+  expect(flash.steps).toHaveLength(s.steps.length - 2); // without the game and the case
   expect(flash.steps[start + 2]).toEqual(part.steps[start + 2]); // answered, and still on screen
   expect(flash.steps.slice(start + 3).some(isQuiz)).toBe(false);
 });

@@ -8,7 +8,7 @@ export const cards = JSON.parse(readFileSync("content/cards.json", "utf8")) as {
 export const cases = JSON.parse(readFileSync("content/cases.json", "utf8")) as { id: string; title: string; steps: { q: string; short: string; say: string; card: string }[] }[];
 export const core = cards.filter((c) => c.tier === "core");
 export const DAY = 86_400_000;
-/** 7 pm on a study evening before the course starts. */
+/** 7 pm on a study evening. */
 export const EVENING = new Date("2026-12-23T19:00:00Z").getTime();
 
 /** Every test fails if the page logs an error, whatever else it was checking. */

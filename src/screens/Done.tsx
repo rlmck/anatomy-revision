@@ -87,7 +87,7 @@ export function Done({ app }: { app: App }) {
   const home = () => app.go("today");
   useKeys({ Escape: home, m: again });
 
-  const words = course(standing(cards, app.records, app.today, (id) => app.learnt(id)), app.today);
+  const words = course(standing(cards, app.records, (id) => app.learnt(id)));
   const facts = [met && `met ${met} new ${met === 1 ? "card" : "cards"}`, reviewed && `went over ${reviewed} you'd seen before`].filter(Boolean);
   return (
     <Page app={app} name="finish">

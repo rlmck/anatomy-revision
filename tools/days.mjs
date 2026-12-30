@@ -1,12 +1,13 @@
-// Plays the app through every evening from a start date to the course, with made-up learners and the real app code.
+// Plays the app through a month of evenings, with made-up learners and the real app code.
 //   node tools/days.mjs            a table for each learner
 //   node tools/days.mjs --days     every day of every learner
+//   node tools/days.mjs --for=60   another number of evenings
 // How long a session takes is worked out from its words: see WORDS_A_MINUTE and the seconds below.
 import { createServer } from "vite";
 
 const START = new Date(2026, 11, 23, 19).getTime();
 const DAY = 86_400_000;
-const DAYS = 19; // 23 December to 10 January
+const DAYS = Number(process.argv.find((a) => a.startsWith("--for="))?.slice(6) ?? 30);
 const every = process.argv.includes("--days");
 
 // The app expects a page. It gets just enough of one.
@@ -121,7 +122,7 @@ async function live(l) {
     run(false);
     for (let i = 0; i < (l.more?.(d, random) ?? 0); i++) run(true);
   }
-  now = START + DAYS * DAY - 11 * 3_600_000; // the morning of 11 January
+  now = START + DAYS * DAY - 11 * 3_600_000; // the morning after the last one
   const core = cards.filter((c) => c.tier === "core");
   const recs = [...app.records.values()];
   const top = core.filter((c) => c.rank <= 180);

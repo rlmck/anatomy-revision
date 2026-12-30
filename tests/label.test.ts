@@ -2,6 +2,9 @@ import { expect, it } from "vitest";
 import { cards } from "../src/content";
 import { DAY } from "../src/dates";
 import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn, THIN } from "../src/label";
+import { boneOf, partsOf } from "../src/atlas/anatomy";
+import { shadeAnswer } from "../src/atlas/shades";
+import { MOST_SHAPES } from "../src/atlas/viewer";
 import { LABELS } from "../src/atlas/labels";
 import { landmarkById } from "../src/atlas/structures";
 import { pictures } from "../src/Plate";
@@ -99,4 +102,27 @@ it("makes a practice round of only what can be pointed to", () => {
 
 it("can show every picture in 3D", () => {
   expect(Object.keys(LABELS).sort()).toEqual(Object.keys(SCENES).sort());
+});
+
+it("shades the right part and the wrong one chosen, whatever the two are", () => {
+  for (const scene of Object.keys(SCENES))
+    for (const t of targetsIn(scene)) {
+      expect(shadeAnswer(t.id).shapes.some((s) => s.part === 1)).toBe(false);
+      for (const wrong of choices(t.id, scene, random()).filter((x) => x !== t.id)) {
+        const { of, shapes } = shadeAnswer(t.id, wrong);
+        expect(shapes.length).toBeLessThanOrEqual(MOST_SHAPES);
+        [t.id, wrong].forEach((id, part) => {
+          const why = `${id} in ${scene}, with ${wrong}`;
+          if (!landmarkById.has(id)) return expect(partsOf(id).every((p) => of(p.id, 0, "body") === part), why).toBe(true);
+          // A place on a bone is only its own stretch, and the shapes that mark it out are the ones that bone looks at.
+          const by = of(boneOf(id)!.id, 0, "body");
+          expect(["shapes", "others"], why).toContain(by);
+          expect(shapes.some((s) => s.part === part && !!s.other === (by === "others")), why).toBe(true);
+        });
+      }
+    }
+});
+
+it("leaves the sacrum clear to tap, with no ligament over it", () => {
+  for (const scene of ["p1", "p2", "p4", "p5", "p7", "t3", "t4", "t6", "t7"]) expect(pictures[scene]!.ids!.filter((id) => /sacro-iliac/.test(id)), scene).toEqual([]);
 });

@@ -43,8 +43,6 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
             <>
               Tap the <b>{lower(card.term)}</b>
             </>
-          ) : picked ? (
-            card.term
           ) : (
             "Name the part"
           )}
@@ -83,6 +81,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
               <p>
                 {tap ? (
                   <>
+                    {!step.right && <Tick />}
                     <b>{card.term}:</b> {lower(card.definition)}.
                   </>
                 ) : (

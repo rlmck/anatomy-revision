@@ -148,6 +148,8 @@ for (const how of ["touch", "keyboard"] as const)
         await press("option");
         // A wrong name is always put right, by name and beside it.
         await expect(page.locator(".opts .is-right")).toBeVisible();
+        // The question still reads as a question.
+        await expect(h1(page)).toHaveText("Name the part");
         if (await page.locator(".opts .is-wrong").count()) {
           const answer = (await page.locator(".opts .is-right > span").evaluate((e) => e.firstChild!.textContent))!;
           await expect(page.locator(".verdict h2")).toHaveText(new RegExp(`^Not quite\\. The answer is ${answer}\\.$`, "i"));
@@ -206,6 +208,15 @@ test("tapping the named part on the picture is right, and tapping another says w
       const [px, py] = [box.x + x * box.width, box.y + y * box.height];
       await (hasTouch ? page.touchscreen.tap(px, py) : page.mouse.click(px, py));
       await expect(page.locator(".verdict h2"), `${step.scene} ${step.id}, tapped ${miss ? other : here}`).toHaveText(miss ? /^(That's the|Correct)/ : "Correct");
+      // What was tapped turns red and what was asked for turns green. After a right answer there's only green.
+      const shades = () => page.locator(".label-it .painted").evaluate((c) => {
+        const d = (c as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data;
+        let green = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3]! > 200 && d[i + 1]! > d[i]! * 1.2) green++;
+        return green;
+      });
+      await expect.poll(shades).toBeGreaterThan(100);
+      await expect(page.locator(".missed-tap")).toHaveCount(miss && (await page.locator(".verdict .no").count()) ? 1 : 0);
       miss ? wrong++ : right++;
     } else await page.keyboard.press("1");
     await page.keyboard.press("Enter");

@@ -68,8 +68,8 @@ const COLOURS = KINDS.length + BRAIN.length;
 /** Most named parts that can be coloured at once, and most shapes to mark them out with. */
 export const MOST_PARTS = 24;
 export const MOST_SHAPES = 32;
-/** In the table of pieces, in place of a part's number: painted by shapes, or not painted. */
-const [BY_SHAPE, UNPAINTED] = [254, 255];
+/** In the table of pieces, in place of a part's number: painted by the shapes marked `other`, by the rest of the shapes, or not painted. */
+const [BY_OTHER, BY_SHAPE, UNPAINTED] = [253, 254, 255];
 
 /** A stretch of bone that belongs to a named part: everything within r metres of the line from a to b that no other shape is nearer to, for its size. */
 export interface Shape {
@@ -79,6 +79,8 @@ export interface Shape {
   r: number;
   /** A small feature that lies on top of the wider areas round it. */
   over?: boolean;
+  /** For a second bone, when parts of two are coloured at once, so that neither runs on into the other. */
+  other?: boolean;
   /** Only the side of a thin bone that faces this way. */
   facing?: readonly [x: number, y: number, z: number];
 }
@@ -86,8 +88,8 @@ export interface Shape {
 export interface Paint {
   /** For each part, the CSS colour it takes. With none it keeps the colour of what it's part of, but can still be found and tapped. */
   colours: readonly (string | null)[];
-  /** The part that a piece of the model is. "shapes" if the shapes say which, and null for none. */
-  of: (id: string, nth: number, pack: Pack) => number | "shapes" | null;
+  /** The part that a piece of the model is. "shapes" if the shapes say which, "others" if those marked `other` do, and null for none. */
+  of: (id: string, nth: number, pack: Pack) => number | "shapes" | "others" | null;
   shapes: readonly Shape[];
   /** Pieces to turn to glass, so that what's left can be seen from all round. */
   glass?: (id: string, nth: number, pack: Pack) => boolean;
@@ -201,7 +203,7 @@ const PARTS = /* glsl */ `
   ivec2 partsHere(out vec2 far) {
     far = vec2(1.0);
     if (vPart == ${UNPAINTED}) return ivec2(-1);
-    if (vPart != ${BY_SHAPE}) { far.x = 0.0; return ivec2(vPart, -1); }
+    if (vPart != ${BY_SHAPE} && vPart != ${BY_OTHER}) { far.x = 0.0; return ivec2(vPart, -1); }
     // Both sides of a bone in the midline are the same.
     float side = vRest.x > 0.0 ? -1.0 : 1.0;
     vec3 p = vRest * vec3(side, 1.0, 1.0);
@@ -219,6 +221,8 @@ const PARTS = /* glsl */ `
       vec3 ab = b.xyz - a.xyz;
       float d = distance(p, a.xyz + ab * clamp(dot(p - a.xyz, ab) / max(dot(ab, ab), 1e-10), 0.0, 1.0)) / a.w + f.w * max(0.0, 0.1 - dot(n, f.xyz)) * 3.0;
       int part = int(b.w + 0.5);
+      if ((part >= 128) != (vPart == ${BY_OTHER})) continue;
+      part %= 128;
       if ((part >= 64 ? 1 : 0) != over) continue;
       part %= 64;
       if (under) {
@@ -546,9 +550,9 @@ export class Viewer {
     if (!same) {
       this.strength = (paint?.colours ?? []).map(() => 0);
       const all = this.shared.uShapes!.value as Vector4[];
-      (paint?.shapes ?? []).forEach(({ part, a, b = a, r, over, facing }, i) => {
+      (paint?.shapes ?? []).forEach(({ part, a, b = a, r, over, other, facing }, i) => {
         all[i * 3]!.set(...a, r);
-        all[i * 3 + 1]!.set(...b, part + (over ? 64 : 0));
+        all[i * 3 + 1]!.set(...b, part + (over ? 64 : 0) + (other ? 128 : 0));
         if (facing) all[i * 3 + 2]!.set(...facing, 1);
         else all[i * 3 + 2]!.set(0, 0, 0, 0);
       });
@@ -566,7 +570,7 @@ export class Viewer {
     const d = table.image.data as Uint8Array;
     pieces.forEach(([s, role], i) => {
       const part = role ? null : (this.painted?.of(drawn[s]!.id, nth[i]!, pack) ?? null);
-      d[i * 4 + 3] = part === null ? UNPAINTED : part === "shapes" ? BY_SHAPE : part;
+      d[i * 4 + 3] = part === null ? UNPAINTED : part === "shapes" ? BY_SHAPE : part === "others" ? BY_OTHER : part;
     });
     table.needsUpdate = true;
   }

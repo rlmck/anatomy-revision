@@ -7,7 +7,7 @@ import { Cross, Turn, Undo } from "../icons";
 import { names, SCENES, targetOf, targetsIn, THIN } from "../label";
 import { claim } from "../live";
 import { hasAsked, keepAtlas, stored } from "../offline";
-import { Painted, type PaintedApi } from "../Painted";
+import { Painted, type PaintedApi, type Shade } from "../Painted";
 import { pictures } from "../Plate";
 
 /** The keys for choosing a spot by its number, shared between the picture and the screen it's on. */
@@ -34,12 +34,16 @@ export const NumbersButton = ({ spots: { numbers, setNumbers } }: { spots: Spots
   </button>
 );
 
+/** Places on a bone that take up a large share of it, and how far each reaches on a still picture, as a share of its width. */
+const WIDE: Record<string, number> = { "msk:ilium": 0.13, "msk:ischium": 0.1, "msk:pubis": 0.1, "msk:acetabulum": 0.09 };
 /** How much nearer a part to be named is shown, so it's in the middle and easy to make out. */
 const NEARER = 1.45;
 /** The middle of the piece of the still picture to show: as close to the part as it can be without running off the edge. */
 const crop = ([x, y]: readonly [number, number]) => [x, y].map((v) => Math.max(0.5 / NEARER, Math.min(1 - 0.5 / NEARER, v))) as [number, number];
 
 type P3 = [number, number, number];
+/** What's drawn for a part: itself, everything in its group, or the bone it's on. */
+const bodies = (part: string) => new Set(landmarkById.has(part) ? [boneOf(part)!.id] : [part, ...partsOf(part).map((p) => p.id)]);
 interface Live {
   v: Viewer;
   /** Where the question starts from, which the button goes back to. */
@@ -47,12 +51,15 @@ interface Live {
   target: P3 | null;
   numbers: (P3 | null)[];
   missed: P3 | null;
+  /** The whole picture, further back than a part to be named is shown. */
+  all: View;
+  near: View;
 }
 
 /**
  * A picture with one part to name or to find. It starts as a still, and becomes the 3D body in the same place, which can
  * be turned and zoomed. A part to be named is brought to the middle. One to be found isn't, because that would show where
- * it is. Once answered, the part keeps its colour and the rest fades back.
+ * it is. Once answered, the part is shaded green, a wrong one that was chosen is shaded red, and the rest fades back.
  */
 export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void }) {
   const paint = useRef<PaintedApi>(null);
@@ -69,6 +76,10 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   // The line leaves the picture on the emptier side, away from the middle of the body.
   const side = x < 0.5 ? "left" : "right";
   const bone = landmarkById.has(id) ? boneOf(id)?.id : undefined;
+  const wrong = picked && !right ? picked : undefined;
+  /** A wrong name that belongs to something in the picture. Both are then shown, so it's seen from further back. */
+  const missedAt = !tap && wrong ? (targetOf(wrong, scene)?.at ?? null) : null;
+  const both = !!missedAt || (!tap && !!wrong && [...bodies(wrong)].some((b) => pic.ids!.includes(b)));
   const isIt = (part: string) => names(id, part) || part === bone;
   const { numbers, touched, setTouched, number } = spots;
   const press = (e: MouseEvent) => {
@@ -108,7 +119,6 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
     // Chosen by its number, or before the 3D was ready.
     put(host.current.querySelector<HTMLElement>(".missed-tap"), l.missed ?? l.numbers[spots.spots.findIndex((s) => s.id === picked)]);
   };
-  const bodies = (part: string) => new Set(landmarkById.has(part) ? [boneOf(part)!.id] : [part, ...partsOf(part).map((p) => p.id)]);
   /** Whether what's drawn where a part's pointer is really is that part. One drawing answers for all of them, because each one takes a slow phone a while. */
   const looking = async (l: Live) => {
     const { near } = await l.v.spotsSoon(320);
@@ -145,6 +155,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
     l.v.onRest = l.v.onMove = () => {};
     l.v.onTap = () => {};
     l.v.halve(false);
+    l.v.paint(null);
     l.v.canvas.remove();
     onGone.current();
   }).current;
@@ -175,6 +186,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
       v.play([], null);
       v.both(false);
       v.mark([]);
+      v.paint(null);
       v.halve(halve, true);
       v.setLook(look, true);
       fit();
@@ -182,12 +194,12 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
       const w = host.current.clientWidth;
       const find = (part: string, [px, py]: readonly [number, number]): P3 | null => v.under3(bodies(part), px * w, py * w) ?? landmarkById.get(part)?.at ?? null;
       const target = find(id, at);
-      const l: Live = { v, home: view, target, numbers: spots.spots.map((s) => find(s.id, s.at)), missed: null };
+      const l: Live = { v, home: view, target, numbers: spots.spots.map((s) => find(s.id, s.at)), missed: null, all: view, near: view };
       if (!tap && target) {
         const [cx, cy] = crop(at);
         const from = v.under(cx * w, cy * w);
         v.fly({ ...view, r: view.r / NEARER, at: [from.x, from.y, from.z] }, 0);
-        l.home = { ...view, r: view.r / NEARER, at: target };
+        l.home = l.near = { ...view, r: view.r / NEARER, at: target };
         v.fly(l.home, 650);
       }
       live.current = l;
@@ -223,19 +235,30 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
     };
   }, []);
 
-  // Once answered, the part keeps its colour. If it has been turned out of sight, the body turns back to show it.
+  // Once answered, the parts take their colours. If it has been turned out of sight, the body turns back to show it.
   useEffect(() => {
     const l = live.current;
     if (!l || !solid) return;
-    void import("../atlas/labels").then(({ LABELS }) => {
+    void Promise.all([import("../atlas/labels"), import("../atlas/shades")]).then(([{ LABELS }, { shadeAnswer }]) => {
       if (live.current !== l) return;
       const plain = LABELS[scene]!.look;
       l.v.setLook((s, role, pack) => {
         const as = plain(s, role, pack);
         if (!picked || !as.solid) return as;
-        return isIt(s.id) ? { solid: 1, glow: 0.25 } : { solid: 1, faint: picked === s.id || (!tap && names(picked, s.id)) ? 0.4 : 0.86 };
+        return { solid: 1, faint: isIt(s.id) || (wrong && bodies(wrong).has(s.id)) ? 0 : 0.86 };
       });
-      if (picked) void looking(l).then((sees) => live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
+      l.v.paint(picked ? shadeAnswer(id, wrong) : null);
+      if (both) {
+        const w = host.current!.clientWidth;
+        // Worked out in the picture as it was taken, which is where the pointers were chosen.
+        l.home = l.all;
+        l.v.fly(l.all, 700);
+        if (missedAt) l.missed = l.v.under3(bodies(wrong!), missedAt[0] * w, missedAt[1] * w) ?? landmarkById.get(wrong!)?.at ?? null;
+      } else if (!picked) {
+        // An answer taken back.
+        l.missed = null;
+        if (l.home !== l.near) l.v.fly((l.home = l.near), 700);
+      } else void looking(l).then((sees) => live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
     });
     follow();
   }, [picked, solid, scene, id]);
@@ -246,10 +269,13 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   const turn = (az: number, el = 0) => () => live.current?.v.turn(az, el);
   useKeys({ ArrowLeft: turn(20), ArrowRight: turn(-20), ArrowUp: turn(0, 12), ArrowDown: turn(0, -12) });
 
+  /** The same shades on the still picture. A place on a bone is a round patch there, because the still doesn't know its outline. */
+  const shadeOf = (part: string, as: "right" | "wrong"): Shade => ({ as, on: [...bodies(part)], ...(landmarkById.has(part) && { round: targetOf(part, scene)?.at ?? null, r: WIDE[part] ?? 0.06 }) });
+  const wrongAt = tap ? wrong && touched : missedAt;
   const dots = (
     <>
-      {tap && picked && !right && touched && (
-        <span class="missed-tap" style={{ left: `${touched[0] * 100}%`, top: `${touched[1] * 100}%` }}>
+      {wrongAt && (
+        <span class="missed-tap" style={{ left: `${wrongAt[0] * 100}%`, top: `${wrongAt[1] * 100}%` }}>
           <Cross />
         </span>
       )}
@@ -264,12 +290,13 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   return (
     <div class={`canvas ${solid ? "solid" : ""}`} ref={box} onClick={press} style={{ aspectRatio: `${pic.w} / ${pic.h}` }}>
       <div class="frame">
-        <div class="flat" style={tap ? {} : { transform: `scale(${NEARER}) translate(${(0.5 - cx) * 100}%, ${(0.5 - cy) * 100}%)` }}>
+        <div class="flat" style={tap || both ? {} : { transform: `scale(${NEARER}) translate(${(0.5 - cx) * 100}%, ${(0.5 - cy) * 100}%)` }}>
           <Painted
             id={scene}
             api={paint}
             label={`${SCENES[scene]!.view}.${tap ? "" : " A pointer marks one part."}`}
-            weight={(part) => (!picked ? 1 : isIt(part) ? 1 : picked === part || (!tap && names(picked, part)) ? 0.55 : 0)}
+            weight={(part) => (!picked || isIt(part) || (wrong && bodies(wrong).has(part)) ? 1 : 0)}
+            shades={picked ? [shadeOf(id, "right"), ...(wrong ? [shadeOf(wrong, "wrong")] : [])] : []}
             slow={420}
           />
           {!solid && (!tap || picked) && (

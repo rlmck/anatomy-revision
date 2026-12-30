@@ -56,15 +56,28 @@ export interface PaintedApi {
   at(x: number, y: number): string | null;
 }
 
+/** Structures to colour over once a question is answered. */
+export interface Shade {
+  as: "right" | "wrong";
+  on: readonly string[];
+  /** Only this near a point on them, in shares of the width and height, for a place on a bone. With no point it isn't in the picture. */
+  round?: readonly [x: number, y: number] | null;
+  r?: number;
+}
+/** How much of a structure's own colour the shade covers. */
+const COVER = 0.85;
+
 /**
  * A picture in which each structure can be in full colour or pushed back. `weight` says how much colour each one has,
  * from 0 to 1. A change spreads out from the middle of the structure, like ink into paper.
  */
-export function Painted({ id, weight, from, label, class: name = "", api, slow = 700, delay = 0 }: { id: string; weight: (part: string) => number; from?: (part: string) => number; label: string; class?: string; api?: Ref<PaintedApi>; slow?: number; delay?: number }) {
+export function Painted({ id, weight, from, label, class: name = "", api, slow = 700, delay = 0, shades = [] }: { id: string; weight: (part: string) => number; from?: (part: string) => number; label: string; class?: string; api?: Ref<PaintedApi>; slow?: number; delay?: number; shades?: readonly Shade[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const p = pictures[id]!;
   const ids = p.ids!;
   const got = useRef<Layers | null>(null);
+  const shaded = useRef("");
+  const shadeKey = JSON.stringify(shades);
   const shown = useRef<Float32Array | null>(null);
   const want = Float32Array.from([0, ...ids.map(weight)]);
   const start = from && Float32Array.from([0, ...ids.map(from)]);
@@ -100,7 +113,27 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
       const ctx = c.getContext("2d")!;
       const out = new ImageData(l.w, l.h);
       const old = shown.current ?? start ?? want;
-      const changing = want.some((v, i) => Math.abs(v - old[i]!) > 0.01);
+      const css = getComputedStyle(c);
+      const inks = shades.filter((s) => s.round !== null).map((s) => ({ rgb: parseInt(css.getPropertyValue(`--shade-${s.as}`).trim().slice(1), 16), on: new Set(s.on.map((x) => ids.indexOf(x) + 1).filter(Boolean)), round: s.round, r: (s.r ?? 0) * l.w }));
+      /** Lays the shades over what's been painted, keeping its light and dark. */
+      const lay = (strength: number) => {
+        const { rgba, part, w } = l;
+        const d = out.data;
+        for (const { rgb, on, round, r } of inks) {
+          const ink = [rgb >> 16, (rgb >> 8) & 255, rgb & 255];
+          for (let i = 0, k = 0; i < part.length; i++, k += 4) {
+            if (!on.has(part[i]!)) continue;
+            // The edge of a patch is soft over a few dots.
+            const a = COVER * strength * (round ? Math.max(0, Math.min(1, (r - Math.hypot((i % w) - round[0] * w, Math.floor(i / w) - round[1] * l.h)) / 5)) : 1);
+            if (!a) continue;
+            const light = 0.5 + (rgba[k]! * 0.3 + rgba[k + 1]! * 0.55 + rgba[k + 2]! * 0.15) / 460;
+            for (let j = 0; j < 3; j++) d[k + j] = d[k + j]! * (1 - a) + ink[j]! * light * a;
+          }
+        }
+      };
+      const fresh = shaded.current !== shadeKey;
+      shaded.current = shadeKey;
+      const changing = (fresh && inks.length > 0) || want.some((v, i) => Math.abs(v - old[i]!) > 0.01);
 
       // Where each changing structure's colour starts from, and how far it has to go.
       const mid = ids.concat("").map(() => [0, 0, 0, 1]);
@@ -146,6 +179,7 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
           d[k + 2] = rgba[k + 2]! * own + grey;
           d[k + 3] = a * (1 - 0.66 * back);
         }
+        lay(fresh ? t : 1);
         ctx.putImageData(out, 0, 0);
       };
       const finish = () => {
@@ -171,7 +205,7 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
       // If it was cut short, the next change starts from where this one was going.
       shown.current &&= want;
     };
-  }, [id, want.join()]);
+  }, [id, want.join(), shadeKey]);
 
   return <canvas ref={canvas} class={`painted ${name}`} width={p.w} height={p.h} role="img" aria-label={label} />;
 }

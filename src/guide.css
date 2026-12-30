@@ -156,6 +156,7 @@
 .painted { display: block; width: 100%; height: auto; }
 .canvas .frame, .canvas .flat { position: relative; width: 100%; height: 100%; }
 .canvas .painted { transition: opacity 0.2s; }
+.canvas .flat { transition: transform 0.5s; }
 .canvas .frame, .canvas .body3d { overflow: hidden; }
 /* The buttons sit under the picture, so they never cover a part or a number. Their space is kept while the picture is a still. */
 .label-it .canvas { margin-bottom: 52px; }
@@ -182,7 +183,8 @@
 .label-it .opts { grid-template-columns: 1fr 1fr; }
 .label-it .opts button { min-height: 62px; }
 .label-it .choices > .text { align-self: center; display: flex; align-items: center; gap: 8px; }
-.verdict .yes .ico { color: var(--good); } .verdict .no .ico { color: var(--bad); }
+.verdict .yes .ico, .label-it .verdict p .ico { color: var(--good); }
+.label-it .verdict p .ico { display: inline-block; width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; } .verdict .no .ico { color: var(--bad); }
 .label-it .verdict h2 { margin-top: 12px; }
 @media (max-width: 899px) {
   .label-it.answered { padding-bottom: 126px; }

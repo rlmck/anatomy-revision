@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { cards } from "../src/content";
 import { DAY } from "../src/dates";
-import { canLabel, choices, labelSteps, names, overlap, SCENES, targetOf, targetsIn, THIN } from "../src/label";
+import { canLabel, choices, labelSteps, names, overlap, SCENES, seenFrom, targetOf, targetsIn, THIN } from "../src/label";
 import { boneOf, partsOf } from "../src/atlas/anatomy";
 import { shadeAnswer } from "../src/atlas/shades";
 import { MOST_SHAPES } from "../src/atlas/viewer";
@@ -125,4 +125,17 @@ it("shades the right part and the wrong one chosen, whatever the two are", () =>
 
 it("leaves the sacrum clear to tap, with no ligament over it", () => {
   for (const scene of ["p1", "p2", "p4", "p5", "p7", "t3", "t4", "t6", "t7"]) expect(pictures[scene]!.ids!.filter((id) => /sacro-iliac/.test(id)), scene).toEqual([]);
+});
+
+it("says which way a turned picture faces, by the limb's own sides or the body's", () => {
+  expect(seenFrom("k4", 90, 0)).toBe("Now from the inner side");
+  expect(seenFrom("k4", 270, 0)).toBe("Now from the outer side");
+  expect(seenFrom("k3", 180, 0)).toBe("Now from behind");
+  expect(seenFrom("p1", -90, 10)).toBe("Now from the right side");
+  expect(seenFrom("p1", 495, 0)).toBe("Now from behind, turned to the left side");
+  expect(seenFrom("a1", 0, -80)).toBe("Now from underneath");
+});
+
+it("asks for the MCL from the front, where it can be seen", () => {
+  for (let seed = 1; seed < 30; seed++) expect(labelSteps(["msk:mcl"], 1, random(seed))[0]!.scene).toBe("k3");
 });

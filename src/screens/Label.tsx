@@ -1,10 +1,10 @@
-import { useEffect } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { App } from "../app";
 import { structureById } from "../atlas/structures";
 import { type Card, cardById } from "../content";
 import { useFocus, useKeys } from "../hooks";
 import { Cross, Tick } from "../icons";
-import { SCENES } from "../label";
+import { NOTES, SCENES } from "../label";
 import type { Step } from "../session";
 import { lower } from "../words";
 import { FlagButton } from "./Session";
@@ -32,6 +32,8 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
     if (picked) document.querySelector(".label-it .verdict")?.scrollIntoView({ block: "nearest" });
   }, [picked]);
 
+  /** Which way it faces now, if it has been turned. */
+  const [facing, setFacing] = useState<string | null>(null);
   const wrongName = picked && !step.right ? nameOf(picked) : "";
 
   return (
@@ -47,9 +49,9 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
             "Name the part"
           )}
         </h1>
-        <p class="view">{SCENES[scene]!.view}</p>
+        <p class="view">{facing ?? SCENES[scene]!.view}</p>
       </section>
-      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} />
+      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} onFacing={setFacing} />
       <section class="choices">
         {!tap && (
           <div class="opts" role="group" aria-label="Answers">
@@ -87,6 +89,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
                 ) : (
                   `${card.definition}.`
                 )}
+                {NOTES[step.id] && ` ${NOTES[step.id]}`}
               </p>
             </>
           )}

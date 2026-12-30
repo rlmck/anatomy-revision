@@ -239,8 +239,10 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
   useEffect(() => {
     const l = live.current;
     if (!l || !solid) return;
+    // Next can come before the files do, and then this picture is no longer on screen.
+    let here = true;
     void Promise.all([import("../atlas/labels"), import("../atlas/shades")]).then(([{ LABELS }, { shadeAnswer }]) => {
-      if (live.current !== l) return;
+      if (!here || live.current !== l || !host.current) return;
       const plain = LABELS[scene]!.look;
       l.v.setLook((s, role, pack) => {
         const as = plain(s, role, pack);
@@ -249,7 +251,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
       });
       l.v.paint(picked ? shadeAnswer(id, wrong) : null);
       if (both) {
-        const w = host.current!.clientWidth;
+        const w = host.current.clientWidth;
         // Worked out in the picture as it was taken, which is where the pointers were chosen.
         l.home = l.all;
         l.v.fly(l.all, 700);
@@ -258,9 +260,10 @@ export function Spot({ scene, id, tap, picked, right, spots, pick }: { scene: st
         // An answer taken back.
         l.missed = null;
         if (l.home !== l.near) l.v.fly((l.home = l.near), 700);
-      } else void looking(l).then((sees) => live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
+      } else void looking(l).then((sees) => here && live.current === l && !sees(id, l.target) && l.v.fly(l.home, 700));
     });
     follow();
+    return () => void (here = false);
   }, [picked, solid, scene, id]);
   useLayoutEffect(() => {
     if (live.current) void settle();

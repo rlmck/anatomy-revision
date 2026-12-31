@@ -142,7 +142,7 @@ for (const theme of ["light", "dark"] as const)
         await page.keyboard.press("2");
       }
       await page.keyboard.press("Escape");
-      await expect(page.locator(".map")).toContainText("3 of");
+      await expect(page.getByLabel(/^Front view of the body\. \d+ body cards learnt and \d+ met/)).toBeVisible();
       await shot("12-body-map-filling");
     });
 

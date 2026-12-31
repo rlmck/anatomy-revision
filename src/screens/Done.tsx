@@ -1,11 +1,11 @@
 import type { App } from "../app";
 import { cardById, cards } from "../content";
 import { useFocus, useKeys } from "../hooks";
+import { Tick } from "../icons";
 import { course } from "../pace";
-import { isQuiz, type Session, standing } from "../session";
+import { isQuiz, type Session, standing, type Step } from "../session";
 import { BodyMap } from "./Map";
 import { Page } from "./Root";
-import { Checklist } from "./Today";
 
 /** Cards got wrong anywhere, a game or a case included. One that hasn't been met yet will be taught first, so it isn't listed. */
 const missedIn = (app: App, s: Session) =>
@@ -74,6 +74,40 @@ export function Results({ app }: { app: App }) {
   );
 }
 
+/** What was in it: how many of each kind, all ticked off. */
+function Checklist({ session: { steps, more } }: { session: Session }) {
+  const rows = (
+    [
+      ["review", "review", "reviews", ""],
+      ["new", "new", "new", " cards"],
+      ["label", "to label", "to label", ""],
+      ["quiz", "quiz", "quiz", " questions"],
+      ["game", "game", "games", ""],
+      ["case", "case", "cases", ""],
+      ["mix", "mix-up", "mix-ups", ""],
+    ] as [Step["kind"], string, string, string][]
+  ).flatMap(([kind, one, many, rest]) => {
+    const n = steps.filter((s) => s.kind === kind).length;
+    return n ? [{ kind, n, name: n === 1 ? one : many, rest }] : [];
+  });
+  return (
+    <ol class="list" aria-label={more ? "In this session" : "In today's lesson"}>
+      {rows.map(({ kind, n, name, rest }) => (
+        <li key={kind} class="done">
+          <b>
+            {n}
+            <Tick />
+          </b>{" "}
+          <span>
+            {name}
+            <span class="sr">{rest} (done)</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Done({ app }: { app: App }) {
   const s = app.finishedToday!;
   const answered = s.steps.filter((x) => x.kind === "review" || x.kind === "new");
@@ -97,7 +131,7 @@ export function Done({ app }: { app: App }) {
             {s.more ? "That's another round done" : "That's today done"}
           </h1>
           <p class="lede">{gained ? `${gained} ${gained === 1 ? "card has" : "cards have"} more colour on the map. ` : ""}{facts.length ? `You ${facts.join(" and ")}.` : "A bit of extra practice always helps."}</p>
-          <Checklist session={{ ...s, pos: s.steps.length }} />
+          <Checklist session={s} />
           <p class="course">
             <b>{words.lead}</b> {words.rest}
             {allQuiz && " Recalling a card as a flashcard is what counts it as known."}

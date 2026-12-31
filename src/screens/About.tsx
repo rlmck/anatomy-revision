@@ -7,6 +7,7 @@ import { useOffline, useUpdate, useUpdateCheck } from "../hooks";
 import { Next } from "../icons";
 import { cases } from "../play";
 import { Plate } from "../Plate";
+import type { Mode } from "../session";
 import { chooseTheme, theme as current } from "../theme";
 import { lookForUpdate, type Check } from "../update";
 import { Page } from "./Root";
@@ -29,6 +30,12 @@ const THEMES = [
   ["light", "Light"],
   ["dark", "Dark"],
 ] as const;
+
+const LESSONS: [Mode, string][] = [
+  ["mixed", "Mixed"],
+  ["cards", "Flashcards"],
+  ["quiz", "Quiz"],
+];
 
 const CHECKED: Record<Check, string> = {
   none: "",
@@ -140,6 +147,19 @@ function Device({ app }: { app: App }) {
             <p role="status">{update === "none" ? CHECKED[check] : "A newer version is ready. Tap the message at the top to switch to it."}</p>
           </>
         )}
+      </div>
+      <div>
+        <h3>Your daily lesson</h3>
+        <p>What it's made of. A change also counts for one you've started.</p>
+        <fieldset class="modes even">
+          <legend class="sr">What the daily lesson is made of</legend>
+          {LESSONS.map(([mode, name]) => (
+            <label key={mode}>
+              <input type="radio" name="mode" checked={app.mode === mode} onChange={() => app.setMode(mode)} />
+              <span>{name}</span>
+            </label>
+          ))}
+        </fieldset>
       </div>
       <div>
         <h3>With no signal</h3>

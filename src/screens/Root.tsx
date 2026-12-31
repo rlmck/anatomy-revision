@@ -28,8 +28,8 @@ import { Today } from "./Today";
 
 const TITLES: Record<Screen, string> = {
   today: "Today",
-  session: "Today's session",
-  done: "Session finished",
+  session: "Daily lesson",
+  done: "Lesson finished",
   practice: "Practice",
   round: "Practice round",
   results: "Round finished",

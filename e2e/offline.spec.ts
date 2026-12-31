@@ -7,7 +7,7 @@ test("works with the network off after one visit", async ({ page, context, hasTo
   await expect(page.getByText("Ready to use with no signal.")).toBeVisible({ timeout: BODY_WAIT });
   await context.setOffline(true);
   await page.goto("./");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your daily lesson");
   expect(await page.evaluate(async () => (await document.fonts.ready).check('20px "STIX Two Text"'))).toBe(true);
   // A muscle card, so the artwork is needed too.
   const muscles = ["msk:deltoid", "msk:hamstrings", "msk:gluteus-maximus"].filter((id) => cards.some((c) => c.id === id));
@@ -123,7 +123,7 @@ test("old progress comes in, and an app update keeps it", async ({ page, baseURL
 test("an update never interrupts a session, here or in another window", async ({ page, context, baseURL }) => {
   await installed(page);
   await page.goto("./#/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your daily lesson");
   const press = presser(page, "keyboard", false);
   await page.keyboard.press("Enter");
   await answer(page, press, 3);
@@ -149,7 +149,7 @@ test("an update never interrupts a session, here or in another window", async ({
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: UPDATE }).click();
   await expect.poll(() => marked(page)).toBe(false);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Carry on where you stopped");
+  await expect(page.getByRole("button", { name: "Carry on your lesson" })).toBeVisible();
   expect(await stored(page)).toEqual(before);
   await page.keyboard.press("Enter");
   expect(await position(page)).toEqual(at);

@@ -6,7 +6,7 @@ import { answer, BODY_WAIT, DAY, EVENING, open, play, presser, stored, test } fr
 test("a double tap doesn't also press the button that takes its place", async ({ page, hasTouch }) => {
   test.skip(!hasTouch, "two clicks with a mouse are the same thing");
   await open(page);
-  const start = (await page.getByRole("button", { name: "Start today's session" }).boundingBox())!;
+  const start = (await page.getByRole("button", { name: "Start your daily lesson" }).boundingBox())!;
   for (let i = 0; i < 2; i++) await page.touchscreen.tap(start.x + start.width / 2, start.y + start.height / 2);
   await expect(page.locator(".count")).toHaveText(/^1 of/);
   await page.waitForTimeout(500);
@@ -86,7 +86,7 @@ test("a finish screen left open overnight gives way to a new day", async ({ page
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
   await page.clock.setSystemTime(EVENING + DAY);
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your daily lesson");
 });
 
 test("the groups in Sort it never cover the result", async ({ page, hasTouch }) => {

@@ -30,7 +30,8 @@
 .device .version [role="status"]:not(:empty) { margin-top: 10px; }
 .device .text { display: flex; align-items: center; gap: 2px; margin-bottom: -10px; }
 .device .modes { grid-template-columns: max-content 1fr 1fr; margin-top: 10px; }
-.device .modes label:first-child span { padding: 0 14px; }
+.device .modes.even { grid-template-columns: repeat(3, 1fr); }
+.device .modes:not(.even) label:first-child span { padding: 0 14px; }
 
 .learning, .facts-from, .credits { margin-top: 52px; }
 .learning dl { margin: 12px 0 0; }

@@ -40,12 +40,15 @@
 .list b { display: flex; align-items: center; gap: 4px; font: 500 34px/1 var(--serif); font-variant-numeric: lining-nums; }
 .list li > span { display: block; margin-top: 2px; color: var(--soft); font-size: 14.5px; line-height: 1.2; }
 .list .done b, .list .done b + span { color: var(--good); }
-.home .body-map { order: 3; margin-top: 14px; }
-/* On a phone Today fits on one screen. Brain, heart and lungs are on Progress. */
+/* Today: the body, and one big button. */
+.home .body-map { display: flex; flex: 1; align-items: center; }
+.home .bodies { width: calc(246px - var(--give, 0px) * 0.42); }
+/* On a phone, brain, heart and lungs are on Progress. */
 @media (max-width: 899px) { .home .organs { display: none; } }
-.home .course { order: 4; }
-.home .go .btn { border-radius: 30px; min-height: 60px; }
-.home .go .btn .ico { width: 18px; }
+.home .go .btn { justify-content: space-between; gap: 14px; min-height: 92px; padding: 14px 22px 16px 26px; border-radius: 30px; text-align: left; }
+.home .what { flex: 1; }
+.home .what b { display: block; text-wrap: balance; font: 500 min(27px, 6.5vw)/1.15 var(--serif); letter-spacing: -0.01em; }
+.home .what > span { display: block; margin-top: 4px; font-size: 16px; font-weight: 400; }
 .finish .body-map { margin-top: 26px; }
 .modes { border: 0; border-radius: 25px; padding: 3px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .modes label { min-height: 44px; }
@@ -60,6 +63,10 @@
   .lab { font-size: 16px; }
   .lab b { font-size: 21px; min-width: 84px; }
   .home .body-map { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 0 12px; align-items: center; margin: 0; }
+  .home .bodies { width: 74%; }
+  .home .go .btn { min-height: 148px; padding: 26px 26px 28px 32px; }
+  .home .what b { font-size: 37px; }
+  .home .what > span { margin-top: 8px; font-size: 18px; }
   .home .organs { grid-template-columns: 1fr; gap: 20px; margin: 0; }
   .list { margin-top: 26px; justify-content: flex-start; gap: 28px; }
   .list li { flex: none; }

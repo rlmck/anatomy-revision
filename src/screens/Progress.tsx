@@ -92,9 +92,9 @@ export function Progress({ app }: { app: App }) {
               </>
             ) : (
               <>
-                <p class="lede">Do a session and your topics are listed here, weakest first.</p>
+                <p class="lede">Do a lesson and your topics are listed here, weakest first.</p>
                 <button type="button" class="btn" onClick={() => app.begin()}>
-                  Start today's session
+                  Start your daily lesson
                 </button>
               </>
             )}

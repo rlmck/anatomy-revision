@@ -67,7 +67,7 @@ export async function importOld(page: Page, text: string) {
 export interface Saved {
   cards: { id: string; last: number; right: number; wrong: number; recallDays: number }[];
   flags?: string[];
-  session?: { pos: number; steps: unknown[] };
+  session?: { pos: number; steps: { kind: string }[] };
 }
 
 /** Everything the app has stored on this device. */
@@ -88,6 +88,23 @@ export const stored = (page: Page) =>
         };
       }),
   );
+
+/** How many of each kind are in the lesson that has just been started. The front page doesn't say. */
+export async function inLesson(page: Page) {
+  await expect(page.locator(".count")).toHaveText(/^1 of/);
+  await expect.poll(async () => (await stored(page)).session?.steps.length ?? 0).toBeGreaterThan(0);
+  const n: Record<string, number> = {};
+  for (const { kind } of (await stored(page)).session!.steps) n[kind] = (n[kind] ?? 0) + 1;
+  return n;
+}
+
+/** Changes what the daily lesson is made of, in About. */
+export async function lessonOf(page: Page, name: "Mixed" | "Flashcards" | "Quiz") {
+  await page.getByRole("link", { name: "About" }).click();
+  await page.getByRole("radio", { name, exact: true }).check({ force: true });
+  await page.goto("./#/");
+  await expect(page.locator(".start")).toBeVisible();
+}
 
 /** What the first release really stored after six evenings of use, the last one stopped halfway. See e2e/fixtures. */
 export const stage1 = JSON.parse(readFileSync("e2e/fixtures/stage-1-saved.json", "utf8")) as Saved & { version: number };

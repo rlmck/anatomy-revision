@@ -257,7 +257,6 @@
 .mix-up.answered footer { position: sticky; border: 0; background: linear-gradient(transparent, var(--paper) 22%); }
 
 /* ---------- choosing ---------- */
-.home .list.many { gap: 4px; }
 .page.choose main { padding: 0 var(--side) calc(76px + env(safe-area-inset-bottom)); }
 .page.choose h1 { margin-top: 2px; font-size: 38px; }
 .page.choose .lede { margin-top: 4px; max-width: 52ch; }

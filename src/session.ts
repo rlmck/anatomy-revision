@@ -287,5 +287,3 @@ export const labelSlots = (met: readonly Card[]) => {
 
 /** Rounded up to the next five, because a precise figure would only be wrong. */
 export const minutes = (s: Session) => Math.min(15, Math.ceil(s.steps.reduce((n, x) => n + seconds(x), 0) / 300) * 5);
-
-export const remaining = (s: Session, kind: Step["kind"]) => s.steps.slice(s.pos).filter((x) => x.kind === kind).length;

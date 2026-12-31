@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { answer, cards, DAY, decide, EVENING, importOld, open, position, presser, progressFile, stored, tap, test } from "./helpers";
+import { answer, cards, DAY, decide, EVENING, importOld, open, position, presser, progressFile, stored, tap, test, lessonOf } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const byId = (list: { id: string }[]) => [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -17,7 +17,7 @@ for (const how of ["touch", "keyboard"] as const)
     const back = () => (how === "keyboard" ? page.keyboard.press("z") : tap(undo(page), hasTouch));
     await importOld(page, progressFile(cards.filter((c) => c.topic === "knee").slice(0, 2), EVENING - 80 * DAY));
     await page.getByRole("link", { name: "Today" }).click();
-    await page.getByRole("button", { name: /^Start today/ }).click();
+    await page.getByRole("button", { name: /^Start your daily lesson/ }).click();
     await expect(undo(page)).toHaveCount(0);
     for (const n of [1, 3]) {
       while ((await position(page))[0] < n) {
@@ -78,7 +78,7 @@ test("an answer to a quiz question or a case can be taken back before and after 
 
 test("an answer near the end can be taken back and stays so after a restart, but a finished session has no Undo", async ({ page }) => {
   await open(page);
-  await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
+  await lessonOf(page, "Flashcards");
   await page.keyboard.press("Enter");
   const press = presser(page, "keyboard", false);
   const [, total] = await position(page);

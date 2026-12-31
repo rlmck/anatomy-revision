@@ -1,9 +1,9 @@
 import { expect, type Locator } from "@playwright/test";
-import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, stored, tap, test, nameOnBack } from "./helpers";
+import { answer, cards, DAY, EVENING, importOld, oldProgress, open, position, presser, stored, tap, test, nameOnBack, inLesson } from "./helpers";
 
 test("one tap from opening the app to the first question", async ({ page, hasTouch }) => {
   await open(page);
-  const start = page.getByRole("button", { name: "Start today's session" });
+  const start = page.getByRole("button", { name: "Start your daily lesson" });
   await tap(start, hasTouch);
   await expect(page.getByRole("button", { name: "Show answer" })).toBeInViewport();
   expect(await position(page)).toEqual([1, expect.any(Number)]);
@@ -14,14 +14,14 @@ for (const how of ["touch", "keyboard"] as const)
     await open(page);
     const press = presser(page, how, !!hasTouch);
     const go = async (name: string, key: string) => (how === "keyboard" ? page.keyboard.press(key) : page.getByRole("button", { name }).click());
-    await go("Start today's session", "Enter");
+    await go("Start your daily lesson", "Enter");
     await answer(page, press);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
     await expect(page.getByRole("heading", { name: "Worth another look" })).toBeVisible();
     await expect(page.locator(".list li:not(.done)")).toHaveCount(0);
 
     await go("Finish for today", "Escape");
-    await expect(page.getByText("Come back tomorrow, or keep going if you like.")).toBeVisible();
+    await expect(page.getByText("If you'd like to keep going")).toBeVisible();
     await go("Another 10 minutes", "Enter");
     expect((await position(page))[0]).toBe(1);
     await answer(page, press);
@@ -111,7 +111,7 @@ test("an interrupted session carries on from the same card", async ({ page, cont
 
   const again = await context.newPage();
   await open(again, EVENING + 3_600_000);
-  await expect(again.getByRole("heading", { level: 1 })).toHaveText("Carry on where you stopped");
+  await expect(again.getByRole("button", { name: "Carry on your lesson" })).toBeVisible();
   await expect(again.getByText(/You're on 5 of \d+/)).toBeVisible();
   await again.getByRole("button", { name: "Carry on" }).click();
   await expect(again.getByRole("heading", { level: 1 })).toHaveText(question!);
@@ -151,8 +151,9 @@ test("a session left overnight gives way to a fresh one", async ({ page }) => {
   await page.keyboard.press("Escape");
   await page.clock.setSystemTime(EVENING + DAY);
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
-  await expect(page.locator(".list")).toContainText("review");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your daily lesson");
+  await page.keyboard.press("Enter");
+  expect((await inLesson(page)).review).toBeGreaterThan(0);
 });
 
 test("200 waiting reviews show the daily cap and not a word about it", async ({ page }) => {
@@ -160,14 +161,17 @@ test("200 waiting reviews show the daily cap and not a word about it", async ({ 
   await importOld(page, oldProgress(cards.slice(0, 200).map((c) => c.id), EVENING - 30 * DAY));
   await expect(page.getByText("Brought in 200 cards.")).toBeVisible();
   await page.getByRole("link", { name: "Today" }).click();
-  await expect(page.locator(".list")).toContainText(/\b(1[5-9]|[23]\d|40) reviews/);
-  await expect(page.locator(".list")).toContainText("1 game");
-  await expect(page.locator(".list")).toContainText("1 case");
   // The cards missed are listed at the end in their own words, such as "the area behind the knee", so they're left out.
   const said = () => page.evaluate(() => document.querySelector<HTMLElement>(".missed")?.innerText ?? "");
   const quiet = async () => expect((await page.locator("body").innerText()).replace(await said(), "")).not.toMatch(/overdue|behind|backlog|catch up|waiting|\bdue\b|late\b|streak|200 rev/i);
   await quiet();
+  // Nor does it count anything else: just the one thing to do.
+  await expect(page.locator(".home main")).not.toContainText(/\bmet\b|learnt|reviews|\bnew\b/);
   await page.keyboard.press("Enter");
+  const n = await inLesson(page);
+  expect(n.review).toBeGreaterThanOrEqual(15);
+  expect(n.review).toBeLessThanOrEqual(40);
+  expect([n.game, n.case]).toEqual([1, 1]);
   expect((await position(page))[1]).toBeLessThanOrEqual(68);
   await answer(page, presser(page, "keyboard", false));
   await quiet();
@@ -176,9 +180,9 @@ test("200 waiting reviews show the daily cap and not a word about it", async ({ 
 for (const date of ["2026-12-31", "2027-01-10", "2027-01-11", "2027-03-01"])
   test(`the same pace and no countdown on ${date}`, async ({ page }) => {
     await open(page, new Date(`${date}T19:00:00Z`).getTime());
-    await expect(page.locator(".course")).not.toContainText(/January|\d+ days?|on course/);
-    await expect(page.getByRole("button", { name: "Start today's session" })).toBeVisible();
-    await expect(page.locator(".list")).toContainText("16 new cards");
+    await expect(page.locator("main")).not.toContainText(/January|\d+ days?|on course/);
+    await page.getByRole("button", { name: "Start your daily lesson" }).click();
+    expect((await inLesson(page)).new).toBe(16);
   });
 
 test("a card can be flagged from its answer and is listed on Progress", async ({ page }) => {

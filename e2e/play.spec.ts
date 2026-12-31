@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, startGame, stored, tap, test } from "./helpers";
+import { answer, cards, cases, DAY, decide, EVENING, importOld, open, play, position, presser, progressFile, startGame, stored, tap, test, inLesson } from "./helpers";
 
 const vivas = JSON.parse(readFileSync("content/viva.json", "utf8")) as { q: string; points: string[]; why: { q: string; a: string }; card: string }[];
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -269,8 +269,9 @@ test("the day's session ends with a game and a case, and tomorrow's are differen
     await page.clock.setSystemTime(EVENING + day * DAY);
     await page.goto("./#/today");
     await page.reload();
-    await expect(page.locator(".list")).toContainText("1 game");
+    await expect(page.locator(".start")).toBeVisible();
     await page.keyboard.press("Enter");
+    expect((await inLesson(page)).game).toBe(1);
     const press = presser(page, "keyboard", false);
     const [, total] = await position(page);
     await answer(page, press, total - 1);

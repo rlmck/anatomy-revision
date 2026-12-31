@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { BODY_WAIT, cards, EVENING, importOld, open, position, presser, progressFile, stored, test } from "./helpers";
+import { BODY_WAIT, cards, EVENING, importOld, open, position, presser, progressFile, stored, test, inLesson, lessonOf } from "./helpers";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const topics = JSON.parse(readFileSync("content/topics.json", "utf8")).topics as { id: string; name: string }[];
@@ -230,9 +230,12 @@ test("Label it joins the daily session once some of its parts have been met", as
   const met = cards.filter((c) => c.topic === "shoulder").slice(0, 8);
   await importOld(page, progressFile(met, EVENING - 86_400_000));
   await page.getByRole("link", { name: "Today" }).click();
-  await expect(page.locator(".list")).toContainText("3 to label");
-  await page.getByRole("radio", { name: "Flashcards" }).check({ force: true });
-  await expect(page.locator(".list")).not.toContainText("to label");
+  await page.keyboard.press("Enter");
+  expect((await inLesson(page)).label).toBe(3);
+  await page.keyboard.press("Escape");
+  await lessonOf(page, "Flashcards");
+  await page.keyboard.press("Enter");
+  expect((await inLesson(page)).label).toBeUndefined();
 });
 
 test("every label in the atlas shows the dot it points with", async ({ page }) => {

@@ -10,8 +10,8 @@ test("progress saved by the first release survives, and its half-done session ca
   await seedStage1(page);
   await open(page, STAGE_1_LATER);
   expect(byId(await stored(page))).toEqual(byId(stage1));
-  await expect(h1(page)).toHaveText("Carry on where you stopped");
-  await expect(page.getByText(`You're on ${stage1.session!.pos + 1} of ${stage1.session!.steps.length}.`)).toBeVisible();
+  await expect(h1(page)).toHaveText("Your daily lesson");
+  await expect(page.getByText(`You're on ${stage1.session!.pos + 1} of ${stage1.session!.steps.length}`)).toBeVisible();
 
   await go(page, "Progress");
   await expect(page.locator(".whole h2")).toHaveText(`${stage1.cards.filter((c) => c.recallDays >= 2).length} of ${core.length} core cards learnt`);
@@ -90,22 +90,22 @@ test("a file from a newer version is refused with a reason", async ({ page }) =>
 for (const how of ["touch", "keyboard"] as const)
   test(`choosing flashcards or a quiz for today, by ${how}`, async ({ page, hasTouch }) => {
     await open(page);
+    // The choice is in About, out of the way of the one thing on the front page.
     const choose = async (name: string, key: string, times = 1) => {
-      const radio = page.getByRole("radio", { name });
+      await page.getByRole("link", { name: "About" }).click();
+      const group = page.getByRole("group", { name: "What the daily lesson is made of" });
+      const radio = group.getByRole("radio", { name });
       if (how === "touch") return hasTouch ? radio.tap({ force: true }) : radio.click({ force: true });
-      await page.getByRole("radio", { checked: true }).focus();
+      await group.getByRole("radio", { checked: true }).focus();
       for (let i = 0; i < times; i++) await page.keyboard.press(key);
     };
     await choose("Quiz", "ArrowRight", 2);
-    await expect(page.locator(".lede")).toContainText("all multiple choice");
-    await expect(page.locator(".list")).not.toContainText("Quiz round");
     await page.reload();
     await expect(page.getByRole("radio", { name: "Quiz" })).toBeChecked();
-    if (how === "touch") await page.getByRole("button", { name: "Start today's session" }).click();
-    else {
-      await page.getByRole("radio", { name: "Quiz" }).focus();
-      await page.keyboard.press("Enter");
-    }
+    await go(page, "Today");
+    await expect(page.locator(".start")).toContainText("all multiple choice");
+    if (how === "touch") await page.getByRole("button", { name: "Start your daily lesson" }).click();
+    else await page.keyboard.press("Enter");
     await expect(page.locator(".quiz")).toBeVisible();
     const press = presser(page, how, !!hasTouch);
     await answer(page, press, 4);
@@ -116,6 +116,7 @@ for (const how of ["touch", "keyboard"] as const)
     // Changing your mind halfway keeps the place.
     await (how === "touch" ? page.getByRole("button", { name: "Stop for now" }).click() : page.keyboard.press("Escape"));
     await choose("Flashcards", "ArrowLeft");
+    await go(page, "Today");
     await expect(page.getByText("You're on 4 of")).toBeVisible();
     await (how === "touch" ? page.getByRole("button", { name: "Carry on" }).click() : page.keyboard.press("Enter"));
     await expect(page.getByRole("button", { name: "Show answer" })).toBeVisible();

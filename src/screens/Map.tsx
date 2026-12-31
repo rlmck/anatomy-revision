@@ -20,6 +20,8 @@ interface Props {
   app: App;
   /** What each card's level was before, to show the colour arriving. */
   before?: (id: string) => Level;
+  /** Only the names, without how many cards have been met. */
+  plain?: boolean;
   children?: preact.ComponentChildren;
 }
 
@@ -89,7 +91,7 @@ const Count = ({ all, met, learnt }: { all: number; met: number; learnt: number 
 );
 
 /** The whole figure, with brain, heart and lungs, pale until its cards are learnt. Every part leads to its guide. */
-export function BodyMap({ app, before, children }: Props) {
+export function BodyMap({ app, before, plain, children }: Props) {
   const [view, setView] = useState<View>("front");
   const body = useRef<HTMLDivElement>(null);
   return (
@@ -104,7 +106,7 @@ export function BodyMap({ app, before, children }: Props) {
           return (
             <button type="button" class={`lab ${r.side}`} key={r.name} data-region={r.name} style={{ top: `${r[figureFor(r, view)][1] * 100}%` }} onClick={() => open(app, r)}>
               <b>{r.name}</b>
-              <Count {...n} />
+              {plain ? <span class="sr">. Open the guide.</span> : <Count {...n} />}
             </button>
           );
         })}
@@ -121,10 +123,10 @@ export function BodyMap({ app, before, children }: Props) {
               <span class="organ" data-growable="" style={{ "--full": 0.28 + 0.72 * organShare(r.topics, app.level), "--was": 0.28 + 0.72 * organShare(r.topics, before ?? app.level) }}>
                 <Plate id={`place-${r.art}`} alt="" eager />
               </span>
-              <Ring {...n} />
+              {!plain && <Ring {...n} />}
               <span class="say">
                 <b>{r.name}</b>
-                <Count {...n} />
+                {plain ? <span class="sr">. Open the guide.</span> : <Count {...n} />}
               </span>
             </button>
           );

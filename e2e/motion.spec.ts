@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { answer, cards, EVENING, importOld, open, presser, progressFile, test } from "./helpers";
+import { answer, cards, EVENING, importOld, open, presser, progressFile, test, inLesson } from "./helpers";
 
 // Everything else runs with motion off. These run with it on, as most people will have it.
 test.use({ contextOptions: { reducedMotion: "no-preference" } });
@@ -10,9 +10,9 @@ for (const how of ["touch", "keyboard"] as const)
     await open(page);
     await importOld(page, progressFile(cards.filter((c) => c.topic === "shoulder").slice(0, 6), EVENING - 86_400_000));
     await page.getByRole("link", { name: "Today" }).click();
-    await expect(page.locator(".list")).toContainText("to label");
-    if (how === "touch") await page.getByRole("button", { name: "Start today's session" }).click();
+    if (how === "touch") await page.getByRole("button", { name: "Start your daily lesson" }).click();
     else await page.keyboard.press("Enter");
+    expect((await inLesson(page)).label).toBeGreaterThan(0);
     await answer(page, presser(page, how, !!hasTouch));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("That's today done");
   });
@@ -55,7 +55,7 @@ test("screens grow out of what was tapped, and nothing moves with reduced motion
   const n = (await grew()).length;
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByRole("link", { name: "Today", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Today's session");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your daily lesson");
   expect((await grew()).length).toBe(n);
 });
 

@@ -173,6 +173,10 @@
 .canvas .turns { position: absolute; top: calc(100% + 5px); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 10px; animation: appear 0.3s; cursor: auto; }
 .canvas .turns .hint { margin: 0; color: var(--soft); font-size: 16px; }
 .canvas .turns .round { width: 44px; height: 44px; }
+/* The hint keeps to one corner, whatever comes and goes beside it. */
+.canvas .bulb { position: absolute; top: calc(100% + 5px); left: 16px; z-index: 1; width: 44px; height: 44px; }
+.bulb .glow { transition: fill 0.2s; }
+.bulb.lit .glow { fill: var(--shade-hint); }
 .body3d .pointer polyline { stroke-width: 2.2; }
 .body3d .pointer circle { stroke-width: 2; }
 .body3d .pointer .ring { stroke-width: 2.2; }

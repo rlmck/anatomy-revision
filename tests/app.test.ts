@@ -155,6 +155,21 @@ it("puts a card back exactly as it was when an answer is taken back", async () =
   expect((await open({ name: "undo" })).session).toEqual(was.session);
 });
 
+it("doesn't put a card off for a right tap that a hint gave away", async () => {
+  const app = await open();
+  const ids = () => app.run!.steps.map((x) => x.id);
+  app.practiseFrom({ ...app.filter, topics: ["shoulder"] }, "label");
+  answer(app);
+  const id = ids()[0]!;
+  const before = app.records.get(id)!;
+  expect(before.right).toBe(1);
+  app.practiseFrom({ ...app.filter, topics: ["shoulder"] }, "label");
+  while (app.current!.id !== id) answer(app);
+  app.pick(id, true);
+  expect(app.current!.right).toBe(true);
+  expect(app.records.get(id)).toEqual(before);
+});
+
 it("gives one go a day at Pulse, which only touches cards already met and survives being walked away from", async () => {
   const { deal, encode, decode } = await import("../src/pulse");
   const T4 = new Date(2026, 11, 24, 19).getTime();

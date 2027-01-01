@@ -24,7 +24,8 @@ test("every chapter of a joint says all it should, with its sources, and fits", 
       expect.soft(await page.locator(".source a").count(), c.tab).toBeGreaterThan(0);
       expect.soft(await page.locator(".knowing li .swatch[style]").count(), c.tab).toBe(c.blocks.flatMap((b) => b.items ?? []).filter((x) => x.pin).length);
       expect.soft(await page.evaluate(() => [...document.querySelectorAll("#app *")].filter((e) => !e.closest(".sr, .top") && e.getBoundingClientRect().right > innerWidth + 1).length), `${c.tab} runs off the side`).toBe(0);
-      expect.soft(await page.locator(".chart img").evaluateAll((all) => all.every((x) => (x as HTMLImageElement).naturalWidth > 0))).toBe(true);
+      // A picture can still be on its way on a slow machine. One that's broken never gets a width.
+      await expect.poll(() => page.locator(".chart img").evaluateAll((all) => all.every((x) => (x as HTMLImageElement).naturalWidth > 0)), `${c.tab} has its pictures`).toBe(true);
     }
 });
 

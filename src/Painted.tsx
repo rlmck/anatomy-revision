@@ -51,14 +51,21 @@ function layers(id: string): Promise<Layers> {
   return going;
 }
 
+interface Ink {
+  rgb: number;
+  on: Set<number>;
+  round?: readonly [x: number, y: number] | null;
+  r: number;
+}
+
 export interface PaintedApi {
   /** The structure at a point given as a share of the width and height, or the nearest one a finger's width away. */
   at(x: number, y: number): string | null;
 }
 
-/** Structures to colour over once a question is answered. */
+/** Structures to colour over, once a question is answered or for a hint. */
 export interface Shade {
-  as: "right" | "wrong";
+  as: "right" | "wrong" | "hint";
   on: readonly string[];
   /** Only this near a point on them, in shares of the width and height, for a place on a bone. With no point it isn't in the picture. */
   round?: readonly [x: number, y: number] | null;
@@ -77,6 +84,7 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
   const ids = p.ids!;
   const got = useRef<Layers | null>(null);
   const shaded = useRef("");
+  const laid = useRef<Ink[]>([]);
   const shadeKey = JSON.stringify(shades);
   const shown = useRef<Float32Array | null>(null);
   const want = Float32Array.from([0, ...ids.map(weight)]);
@@ -114,12 +122,17 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
       const out = new ImageData(l.w, l.h);
       const old = shown.current ?? start ?? want;
       const css = getComputedStyle(c);
-      const inks = shades.filter((s) => s.round !== null).map((s) => ({ rgb: parseInt(css.getPropertyValue(`--shade-${s.as}`).trim().slice(1), 16), on: new Set(s.on.map((x) => ids.indexOf(x) + 1).filter(Boolean)), round: s.round, r: (s.r ?? 0) * l.w }));
+      const inks: Ink[] = shades.filter((s) => s.round !== null).map((s) => ({ rgb: parseInt(css.getPropertyValue(`--shade-${s.as}`).trim().slice(1), 16), on: new Set(s.on.map((x) => ids.indexOf(x) + 1).filter(Boolean)), round: s.round, r: (s.r ?? 0) * l.w }));
+      const fresh = shaded.current !== shadeKey;
+      shaded.current = shadeKey;
+      /** Shades that have been taken off with none in their place, as when a hint ends. They fade away. */
+      const leaving = fresh && !inks.length ? laid.current : [];
+      laid.current = inks;
       /** Lays the shades over what's been painted, keeping its light and dark. */
       const lay = (strength: number) => {
         const { rgba, part, w } = l;
         const d = out.data;
-        for (const { rgb, on, round, r } of inks) {
+        for (const { rgb, on, round, r } of leaving.length ? leaving : inks) {
           const ink = [rgb >> 16, (rgb >> 8) & 255, rgb & 255];
           for (let i = 0, k = 0; i < part.length; i++, k += 4) {
             if (!on.has(part[i]!)) continue;
@@ -131,9 +144,7 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
           }
         }
       };
-      const fresh = shaded.current !== shadeKey;
-      shaded.current = shadeKey;
-      const changing = (fresh && inks.length > 0) || want.some((v, i) => Math.abs(v - old[i]!) > 0.01);
+      const changing = (fresh && inks.length + leaving.length > 0) || want.some((v, i) => Math.abs(v - old[i]!) > 0.01);
 
       // Where each changing structure's colour starts from, and how far it has to go.
       const mid = ids.concat("").map(() => [0, 0, 0, 1]);
@@ -179,7 +190,7 @@ export function Painted({ id, weight, from, label, class: name = "", api, slow =
           d[k + 2] = rgba[k + 2]! * own + grey;
           d[k + 3] = a * (1 - 0.66 * back);
         }
-        lay(fresh ? t : 1);
+        lay(leaving.length ? 1 - t : fresh ? t : 1);
         ctx.putImageData(out, 0, 0);
       };
       const finish = () => {

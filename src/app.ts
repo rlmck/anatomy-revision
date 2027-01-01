@@ -423,14 +423,15 @@ export class App {
     this.afterMove();
   }
 
-  pick(id: string) {
+  /** `shown` is for an answer a hint had just given away. Getting it right then doesn't put off when the card comes back. */
+  pick(id: string, shown = false) {
     const step = this.current;
     if (!step || !(isQuiz(step) || step.kind === "label") || step.picked) return;
     this.note(step.id);
     const old = this.records.get(step.id);
     const was = this.level(step.id);
     const right = step.kind === "label" ? names(step.id, id) : id === step.id;
-    const rec = !right ? review(old, step.id, false, this.now()) : old ? quizRight(old, this.now()) : quizFirst(step.id, this.now());
+    const rec = !right ? review(old, step.id, false, this.now()) : !old ? quizFirst(step.id, this.now()) : shown ? old : quizRight(old, this.now());
     this.records.set(rec.id, rec);
     this.save({ records: [rec], ...(!right && this.confused([[step.id, id]])), ...this.put(this.answered({ picked: id, right, was })) });
     this.changed();

@@ -52,6 +52,16 @@ test("the journey opens from Guides, plays, and leads back", async ({ page }, in
   await run(page, 30);
   expect(await page.evaluate(() => window.lesson.here.i)).toBeGreaterThan(at);
 
+  // Anyone who'd like more time can have it wait after every line.
+  await page.getByRole("button", { name: /See all the chapters/ }).click();
+  await page.getByRole("button", { name: "Wait for me after each line" }).click();
+  await page.getByRole("button", { name: "Close" }).first().click();
+  const line = await page.evaluate(() => window.lesson.here.i);
+  await run(page, 60);
+  expect(await page.evaluate(() => window.lesson.here.i)).toBe(line);
+  await page.getByRole("button", { name: "Carry on" }).click();
+  expect(await page.evaluate(() => window.lesson.here.i)).toBe(line + 1);
+
   // There's no narrator, only sound effects, and turning those off is remembered.
   await page.getByRole("button", { name: "Turn sound off" }).click();
   await page.getByRole("button", { name: /See all the chapters/ }).click();

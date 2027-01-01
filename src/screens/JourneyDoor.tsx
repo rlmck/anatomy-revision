@@ -6,7 +6,7 @@ export const JourneyDoor = () => (
     <img src={picture} width={640} height={480} alt="" />
     <span>
       <b>Inside the nervous system</b>
-      <span>A 35-minute journey through the brain and nerves</span>
+      <span>A 45-minute journey through the brain and nerves</span>
     </span>
   </a>
 );

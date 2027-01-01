@@ -28,7 +28,7 @@ export const CELL = motor.pts[0];
 export const cellView = (o = {}) => shot([CELL[0] - 0.0004, CELL[1] - 0.0002, CELL[2]], o.d ?? 0.0145, o.az ?? 150, o.el ?? 12, { fog: 22, close: 0.004, fov: 50, tall: 1.35, ...o });
 export const bigCell = (ch = 0, spent = 0) => { warm(w.first, ch, spent); w.mineWant = 1; crowd(0.75, now.shot?.d * 0.95 || 0); thread("left", 0.7); w.mine.material.uniforms.uAt.value = -9; };
 /** A signal setting off down the cell's own fibre. */
-export const setOff = (age) => { if (age === undefined || age < 0 || age > 4) return; const s = age * 0.014; w.mine.material.uniforms.uAt.value = s; const q = along(motor, s); lights.spark(q, 0.0011, DYE.down, (x) => along(motor, Math.max(0, s - x))); lights.lamp(q, DYE.down, 0.004, 0.9); w.dots.add(...CELL, 0.003 + age * 0.008, DYE.down, Math.exp(-age * 2.2) * 0.9); };
+export const setOff = (age) => { if (age === undefined || age < 0 || age > 4) return; const s = age * 0.014; w.mine.material.uniforms.uAt.value = s; const q = along(motor, s); const on = ease(age / 0.2); lights.spark(q, 0.0011 * on, DYE.down, (x) => along(motor, Math.max(0, s - x))); lights.lamp(q, DYE.down, 0.004, 0.9); w.dots.add(...CELL, 0.003 + age * 0.008, DYE.down, on * Math.exp(-age * 2.2) * 0.9); };
 
 /* ---------- the tools on some pages ---------- */
 export const LEVELS = [
@@ -84,7 +84,7 @@ export function reflex(st) {
 export function junction(k, o = {}) {
   const [x, y, z] = JOIN, B = w.bench; put("sender", { g: 1, glow: 0.55 * Math.exp(-(((k - 0.75) / 0.5) ** 2)), dye: C.down }); put("catcher locks", { s: 1 });
   const land = ease((k - 3) / 0.35) * (1 - ease((k - 4.1) / 0.5)); put("locks", { glow: land, dye: "#ffd27a" }); put("catcher", { glow: land * 0.4, dye: "#ff9a4c" });
-  if (k < 1) { const p = [x, y + 0.016 - 0.011 * ease(k / 0.9), z]; lights.spark(p, 0.002, DYE.down, (d) => [x, Math.min(y + 0.017, p[1] + d), z]); }
+  if (k < 1.3) { const p = [x, y + 0.016 - 0.011 * ease(k / 0.9), z]; lights.spark(p, 0.002 * ease(k / 0.06) * (1 - ease((k - 1) / 0.3)), DYE.down, (d) => [x, Math.min(y + 0.017, p[1] + d), z]); }
   const D = w.dots, c = now.clock;
   if (!o.ions && k > 1 && k < 2.4) for (let i = 0; i < 34; i++) { const a = i * 2.4, h = (i * 0.618) % 1, q = clampK((k - 1 - h * 0.3) / 0.7), far = 0.0095 - 0.0055 * ease(q); D.add(x + Math.cos(a) * far, y + 0.0022 + h * 0.0035, z + Math.sin(a) * far, 0.0007, DYE.touch, 0.9 * Math.min(1, q * 5) * (1 - ease((k - 2) / 0.4))); }
   B.sacs.forEach((s, i) => { const go = i % 3 === 0, d = go ? ease((k - 1.75 - (i % 5) * 0.06) / 0.4) : 0, back = ease((k - 4.2) / 0.7), open = go ? ease((k - 2.15 - (i % 5) * 0.06) / 0.25) * (1 - back) : 0, wob = Math.sin(c * 1.4 + i) * 0.00012; const Y = s[1] + (y + 0.0015 - s[1]) * d * (1 - back); D.add(s[0] + wob, Y + wob, s[2] + wob, 0.0011 * (1 - 0.6 * open), DYE.gold, 0.85 * (1 - open)); });
@@ -114,6 +114,6 @@ export const told = (st, word) => {
 /** A value that goes evenly from one word to the next. f is said or told, and each row is [a word, or seconds since the line began, the value]. */
 export const keyed = (f, st, rows) => { const at = rows.map(([x]) => (typeof x === "number" ? x : st.age - f(st, x))); if (f(st, rows.find((x) => typeof x[0] === "string")[0]) === -9) return rows[0][1]; let i = 0; while (i < rows.length - 2 && st.age > at[i + 1]) i++; return rows[i][1] + (rows[i + 1][1] - rows[i][1]) * clampK((st.age - at[i]) / Math.max(0.05, at[i + 1] - at[i])); };
 /** Comes to this picture through the dark, where flying there would only pass through a tangle. Say it in `see`. */
-export const unseen = () => { if (!now.fresh || !now.from) return; now.from.at.y += 99; for (const p of Object.values(w.parts)) for (const k in p.now) p.now[k] = 0; for (const m of Object.values(w.line)) m.material.uniforms.uShow.value = 0; };
+export const unseen = () => { if (!now.fresh || !now.from) return; now.cut = 1; for (const p of Object.values(w.parts)) for (const k in p.now) p.now[k] = 0; for (const m of Object.values(w.line)) m.material.uniforms.uShow.value = 0; };
 /** Makes a part fatter or thinner, or cuts it off beyond a place along x, for as long as it's asked to each frame. It keeps its shape while it fades away. */
 export const mould = (names, o) => { for (const n of names.split(" ")) { const p = w.parts[n]; if (!p.mould) for (const m of [p.solid, p.glass]) m.onBeforeRender = () => { const u = m.material.uniforms, on = p.mould.clock === now.clock || !(p.want.s || p.want.g); u.uSwell.value = on ? p.mould.swell ?? 0 : 0; if (on && p.mould.till !== undefined) u.uClip.value.set(1, 0, 0, p.mould.till); else if (on && p.mould.from !== undefined) u.uClip.value.set(-1, 0, 0, -p.mould.from); }; p.mould = { ...o, clock: now.clock }; } };

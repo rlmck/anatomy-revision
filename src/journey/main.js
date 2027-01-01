@@ -1,10 +1,10 @@
 // Runs the journey: one line after another, moving on by itself, waiting at a question, and going wherever you ask.
 import { CHAPTERS } from "./chapters.js";
-import { fact, line, long, NO, YES } from "./text.js";
+import { acting, fact, line, NO, reading, YES } from "./text.js";
 import { keepJourney } from "./keep";
 import { make } from "./toys.js";
 import * as sound from "./sound.js";
-import { calm, clamp, depart, fit, now, onScreen, onTap, onTouch, open as load, paint, pick, put, render, shot, size, tall, w } from "./stage.js";
+import { calm, calmly, cam, clamp, depart, fit, fresh, gl, now, onScreen, onTap, onTouch, open as load, paint, pick, put, ready, render, shot, size, tall, w } from "./stage.js";
 
 /** A blank, silent film. While it plays, a phone leaves its screen on. */
 const WAKE = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQRChYECGFOAZwEAAAAAAA3PEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggGETbuMU6uEHFO7a1Osgg257AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAxV0GNTGF2ZjYwLjE2LjEwMUSJiECvUAAAAAAAFlSua0CmrgEAAAAAAAA414EBc8WIWw08zIdYj9icgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4ImwgRC6gRCagQKuAQAAAAAAAFzXgQJzxYgwn6F4z5kgFJyBACK1nIN1bmSIgQCGhkFfT1BVU1aqg2MuoFa7hATEtACDgQLhkZ+BAbWIQNdwAAAAAABiZIEQY6KTT3B1c0hlYWQBATgBwF0AAAAAABJUw2dA1nNzoGPAgGfImkWjh0VOQ09ERVJEh41MYXZmNjAuMTYuMTAxc3PWY8CLY8WIWw08zIdYj9hnyKFFo4dFTkNPREVSRIeUTGF2YzYwLjMxLjEwMiBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjA0LjAwMDAwMDAwMABzc9djwItjxYgwn6F4z5kgFGfIokWjh0VOQ09ERVJEh5VMYXZjNjAuMzEuMTAyIGxpYm9wdXNnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjA0LjAwODAwMDAwMAAfQ7Z1S1PngQCji4IAAIAIC+Y7I6tgo6OBAACAEAIAnQEqEAAQAABHCIWFiIWEiAICAAwNYAD+/6tQgKOKggAVgAgIrLMOxqOKggApgAgIrLMOxqOKggA9gAgIrLMOxqOKggBRgAgIrLMOxqOKggBlgAgIrLMOxqOKggB5gAgIrLMOxqOKggCNgAgIrLMOxqOKggChgAgIrLMOxqOKggC1gAgIrLMOxqOKggDJgAgIrLMOxqOVgQDIALEBAAEQEAAYABhYL/QACAAAo4qCAN2ACAissw7Go4qCAPGACAissw7Go4qCAQWACAissw7Go4qCARmACAissw7Go4qCAS2ACAissw7Go4qCAUGACAissw7Go4qCAVWACAissw7Go4qCAWmACAissw7Go4qCAX2ACAissw7Go4qCAZGACAissw7Go5WBAZAAsQEAARAQABgAGFgv9AAIAACjioIBpYAICKyzDsajioIBuYAICKyzDsajioIBzYAICKyzDsajioIB4YAICKyzDsajioIB9YAICKyzDsajioICCYAICKyzDsajioICHYAICKyzDsajioICMYAICKyzDsajioICRYAICKyzDsajioICWYAICKyzDsajlYECWACxAQABEBAAGAAYWC/0AAgAAKOKggJtgAgIrLMOxqOKggKBgAgIrLMOxqOKggKVgAgIrLMOxqOKggKpgAgIrLMOxqOKggK9gAgIrLMOxqOKggLRgAgIrLMOxqOKggLlgAgIrLMOxqOKggL5gAgIrLMOxqOKggMNgAgIrLMOxqOKggMhgAgIrLMOxqOVgQMgALEBAAEQEAAYABhYL/QACAAAo4qCAzWACAissw7Go4qCA0mACAissw7Go4qCA12ACAissw7Go4qCA3GACAissw7Go4qCA4WACAissw7Go4qCA5mACAissw7Go4qCA62ACAissw7Go4qCA8GACAissw7Go4qCA9WACAissw7Go4qCA+mACAissw7Go5WBA+gAsQEAARAQABgAGFgv9AAIAACjioID/YAICKyzDsajioIEEYAICKyzDsajioIEJYAICKyzDsajioIEOYAICKyzDsajioIETYAICKyzDsajioIEYYAICKyzDsajioIEdYAICKyzDsajioIEiYAICKyzDsajioIEnYAICKyzDsajioIEsYAICKyzDsajlYEEsACxAQABEBAAGAAYWC/0AAgAAKOKggTFgAgIrLMOxqOKggTZgAgIrLMOxqOKggTtgAgIrLMOxqOKggUBgAgIrLMOxqOKggUVgAgIrLMOxqOKggUpgAgIrLMOxqOKggU9gAgIrLMOxqOKggVRgAgIrLMOxqOKggVlgAgIrLMOxqOKggV5gAgIrLMOxqOVgQV4ALEBAAEQEBRgAGFgv9AAIAAAo4qCBY2ACAissw7Go4qCBaGACAissw7Go4qCBbWACAissw7Go4qCBcmACAissw7Go4qCBd2ACAissw7Go4qCBfGACAissw7Go4qCBgWACAissw7Go4qCBhmACAissw7Go4qCBi2ACAissw7Go4qCBkGACAissw7Go5WBBkAAsQEAARAQABgAGFgv9AAIAACjioIGVYAICKyzDsajioIGaYAICKyzDsajioIGfYAICKyzDsajioIGkYAICKyzDsajioIGpYAICKyzDsajioIGuYAICKyzDsajioIGzYAICKyzDsajioIG4YAICKyzDsajioIG9YAICKyzDsajioIHCYAICKyzDsajlYEHCACxAQABEBAAGAAYWC/0AAgAAKOKggcdgAgIrLMOxqOKggcxgAgIrLMOxqOKggdFgAgIrLMOxqOKggdZgAgIrLMOxqOKggdtgAgIrLMOxqOKggeBgAgIrLMOxqOKggeVgAgIrLMOxqOKggepgAgIrLMOxqOKgge9gAgIrLMOxqOKggfRgAgIrLMOxqOVgQfQALEBAAEQEAAYABhYL/QACAAAo4qCB+WACAissw7Go4qCB/mACAissw7Go4qCCA2ACAissw7Go4qCCCGACAissw7Go4qCCDWACAissw7Go4qCCEmACAissw7Go4qCCF2ACAissw7Go4qCCHGACAissw7Go4qCCIWACAissw7Go4qCCJmACAissw7Go5WBCJgAsQEAARAQABgAGFgv9AAIAACjioIIrYAICKyzDsajioIIwYAICKyzDsajioII1YAICKyzDsajioII6YAICKyzDsajioII/YAICKyzDsajioIJEYAICKyzDsajioIJJYAICKyzDsajioIJOYAICKyzDsajioIJTYAICKyzDsajioIJYYAICKyzDsajlYEJYACxAQABEBAAGAAYWC/0AAgAAKOKggl1gAgIrLMOxqOKggmJgAgIrLMOxqOKggmdgAgIrLMOxqOKggmxgAgIrLMOxqOKggnFgAgIrLMOxqOKggnZgAgIrLMOxqOKggntgAgIrLMOxqOKggoBgAgIrLMOxqOKggoVgAgIrLMOxqOKggopgAgIrLMOxqOVgQooALEBAAEQEAAYABhYL/QACAAAo4qCCj2ACAissw7Go4qCClGACAissw7Go4qCCmWACAissw7Go4qCCnmACAissw7Go4qCCo2ACAissw7Go4qCCqGACAissw7Go4qCCrWACAissw7Go4qCCsmACAissw7Go4qCCt2ACAissw7Go4qCCvGACAissw7Go5WBCvAAsQEAARAQABgAGFgv9AAIAACjioILBYAICKyzDsajioILGYAICKyzDsajioILLYAICKyzDsajioILQYAICKyzDsajioILVYAICKyzDsajioILaYAICKyzDsajioILfYAICKyzDsajioILkYAICKyzDsajioILpYAICKyzDsajioILuYAICKyzDsajlYELuACxAQABEBAAGAAYWC/0AAgAAKOKggvNgAgIrLMOxqOKggvhgAgIrLMOxqOKggv1gAgIrLMOxqOKggwJgAgIrLMOxqOKggwdgAgIrLMOxqOKggwxgAgIrLMOxqOKggxFgAgIrLMOxqOKggxZgAgIrLMOxqOKggxtgAgIrLMOxqOKggyBgAgIrLMOxqOVgQyAALEBAAEQEAAYABhYL/QACAAAo4qCDJWACAissw7Go4qCDKmACAissw7Go4qCDL2ACAissw7Go4qCDNGACAissw7Go4qCDOWACAissw7Go4qCDPmACAissw7Go4qCDQ2ACAissw7Go4qCDSGACAissw7Go4qCDTWACAissw7Go4qCDUmACAissw7Go5WBDUgAsQEAARAQABgAGFgv9AAIAACjioINXYAICKyzDsajioINcYAICKyzDsajioINhYAICKyzDsajioINmYAICKyzDsajioINrYAICKyzDsajioINwYAICKyzDsajioIN1YAICKyzDsajioIN6YAICKyzDsajioIN/YAICKyzDsajioIOEYAICKyzDsajlYEOEACxAQABEBAUYABhYL/QACAAAKOKgg4lgAgIrLMOxqOKgg45gAgIrLMOxqOKgg5NgAgIrLMOxqOKgg5hgAgIrLMOxqOKgg51gAgIrLMOxqOKgg6JgAgIrLMOxqOKgg6dgAgIrLMOxqOKgg6xgAgIrLMOxqOKgg7FgAgIrLMOxqOKgg7ZgAgIrLMOxqOVgQ7YALEBAAEQEAAYABhYL/QACAAAo4qCDu2ACAissw7Go4qCDwGACAissw7Go4qCDxWACAissw7Go4qCDymACAissw7Go4qCDz2ACAissw7Go4qCD1GACAissw7Go4qCD2WACAissw7Go4qCD3mACAissw7Go4qCD42ACAissw7GoJOhioIPoQAICKyzDsZ1ooQAzf5gHFO7a5G7j7OBALeK94EB8YICYPCBEA==";
@@ -15,7 +15,7 @@ CHAPTERS.forEach((c, ci) => { c.all = ALL.filter((x) => x.ci === ci); c.from = A
 const PARTS = { frontal: "frontal-lobe", parietal: "parietal-lobe", temporal: "temporal-lobe", occipital: "occipital-lobe", motor: "primary-motor-cortex", sensory: "primary-somatosensory-cortex", callosum: "corpus-callosum", ganglia: "basal-ganglia", thalamus: "thalamus", hypothalamus: "hypothalamus", ventricles: "brain-ventricles", cerebellum: "cerebellum", midbrain: "midbrain", pons: "pons", medulla: "medulla-oblongata", cord: "spinal-cord", roots: "spinal-nerve", tibialis: "tibialis-anterior", white: "white-matter", greyCut: "grey-matter", grey: "grey-matter", trDown: "corticospinal-tract", trTouch: "dorsal-columns", trPain: "spinothalamic-tract", hornFront: "anterior-horn", hornBack: "posterior-horn", rootBack: "dorsal-root", rootFront: "ventral-root", drg: "dorsal-root-ganglion", nerveOut: "spinal-nerve", sender: "axon-terminal", locks: "synapse", catcher: "synapse", wrapFast: "myelin", schwann: "schwann-cell", oligo: "oligodendrocyte", wrapBrain: "myelin", axonFast: "axon", axonSlow: "axon", axonBrain: "axon", cn1: "olfactory-nerve", cn2: "optic-nerve", cn3: "oculomotor-nerve", cn4: "trochlear-nerve", cn5: "trigeminal-nerve", cn6: "abducens-nerve", cn7: "facial-nerve", cn8: "vestibulocochlear-nerve", cn9: "glossopharyngeal-nerve", cn10: "vagus-nerve", cn11: "accessory-nerve", cn12: "hypoglossal-nerve", deltoid: "deltoid", chain: "sympathetic-nervous-system" };
 
 /* ---------- what's saved ---------- */
-const KEY = "inside-nervous-system-2", mine = { done: {}, right: {}, at: null, mute: false };
+const KEY = "inside-nervous-system-2", mine = { done: {}, right: {}, at: null, mute: false, wait: false };
 try { Object.assign(mine, JSON.parse(localStorage.getItem(KEY)) ?? {}); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {} };
 
@@ -32,6 +32,7 @@ function enter(i, { jump = false } = {}) {
   if (c.ride && (jump || fresh || !was || b.from !== undefined)) { here.t = b.from ?? (next.bi ? s.beats[next.bi - 1].t : s.t0 ?? 0); here.rate = 0; if (!fresh) depart(0.01); }
   const view = b.see ?? (c.ride ? (b.near ? "near" : c) : null), old = was && (was.b.see ?? (was.c.ride ? (was.b.near ? "near" : was.c) : null));
   if (was ? view !== old || jump : true) depart(b.move ?? (fresh ? 3.2 : 2)); else if (jump) depart(1.2);
+  if (was && !(c.ride && !b.near && !was.b.near && was.c === c)) now.soft = 0.5;
   b.start?.(here.st); card(fresh && !next.n ? c.name : ""); layout(was); draw(); bar(); lift();
 }
 let cardOff;
@@ -60,7 +61,7 @@ function draw() {
     if (here.st !== st) return; st.begun = true; st.age = 0;
     if (b.ask) { question(b.ask); return; }
     if (b.find) { finder(b.find); return; }
-    caption(line(b.say, showFact)); st.T = long(b.say) + 0.45 + (b.hold ?? 0); if (b.toy) here.wait = "toy"; bar();
+    caption(line(b.say, showFact)); st.T = acting(b.say) + 0.45 + (b.hold ?? 0); st.read = reading(b.say); if (b.toy) { here.wait = "toy"; st.read = 0; } bar();
   };
   if (st.lead) { $("cap").replaceChildren(); st.begin = begin; } else begin();
 }
@@ -70,10 +71,10 @@ function question(a) {
 }
 function answer(k) {
   const { b, id } = at(), a = b.ask, st = here.st, ok = k === a.right; if (st.answered) return;
-  st.answered = true; st.ok = ok; st.since = 0; mine.right[id] = ok ? 1 : 0; save(); sound.play(ok ? "right" : "wrong"); now.plain = false;
+  st.answered = true; st.ok = ok; st.since = 0; st.read = 99; mine.right[id] = ok ? 1 : 0; save(); sound.play(ok ? "right" : "wrong"); now.plain = false;
   [...$("picks").children].forEach((c, j) => { c.disabled = true; c.className = j === a.right ? "right" : j === k ? "wrong" : "dim"; });
   const n = Object.keys(mine.right).length, lead = ok ? a.lead ?? YES[n % YES.length] : NO[n % NO.length];
-  here.later = setTimeout(() => { if (here.st !== st) return; $("picks").classList.remove("in"); const em = make("em", ok ? "" : "no", lead); caption([em, " ", ...line(a.why, showFact)]); st.age = 0; st.T = 1.5 + long(a.why); here.wait = null; st.then = { at: 0.9 }; bar(); lift(); }, ok ? 1000 : 1700);
+  here.later = setTimeout(() => { if (here.st !== st) return; $("picks").classList.remove("in"); const em = make("em", ok ? "" : "no", lead); caption([em, " ", ...line(a.why, showFact)]); st.age = 0; st.T = 1.5 + acting(a.why); st.read = reading(a.why) + 0.6; here.wait = null; st.then = { at: 0.9 }; bar(); lift(); }, ok ? 1000 : 1700);
   bar();
 }
 /** Asks you to tap one part after another. */
@@ -90,7 +91,7 @@ function finder(list) {
     else { st.tries++; st.miss = n; sound.play("wrong"); const nm = name(n); if (st.tries > 1) { busy = true; st.miss = null; st.show = want; caption([make("em", "no", "It’s here."), ` This is the ${name(want)}.`]); later(3, next); } else caption([make("em", "no", nm ? `That’s the ${nm}.` : "Not there."), " Have another go."]); }
     return true;
   };
-  later(long(at().b.say) + 0.4, next);
+  later(reading(at().b.say) + 0.8, next);
 }
 const name = (n) => { const f = fact(PARTS[n] ?? ""); return f ? f[0][0].toLowerCase() + f[0].slice(1) : n === "deep" ? "cortex" : null; };
 
@@ -101,7 +102,7 @@ function onward() {
 }
 function hold(on) { if (here.held === on) return; here.held = on; if (!on) wake(); bar(); }
 $("next").onclick = () => { if (here.held) hold(false); here.wait = null; if (here.i < ALL.length - 1) onward(); };
-$("back").onclick = () => { const back = here.i && (here.st.age < 3 || at().b.ask) ? here.i - 1 : here.i; if (here.held) hold(false); enter(back, { jump: true }); };
+$("back").onclick = () => { const back = here.i && ((here.st.been ?? 0) < 3 || at().b.ask) ? here.i - 1 : here.i; if (here.held) hold(false); enter(back, { jump: true }); };
 $("play").onclick = () => { if (here.wait === "go") { here.wait = null; onward(); } else hold(!here.held); };
 function bar() {
   const { c, n } = at(), p = $("play"), busy = here.wait === "ask" || here.wait === "find" || here.wait === "toy"; $("where").textContent = c.name; $("menu").setAttribute("aria-label", `${c.name}. See all the chapters`);
@@ -139,6 +140,7 @@ function contents(on, open = at().ci) {
   const opts = make("div", "opts"), add = (text, f) => { const b = make("button", "", text); b.onclick = () => f(b); opts.append(b); };
   if (document.documentElement.requestFullscreen) add(document.fullscreenElement ? "Leave full screen" : "Full screen", (b) => { full(!document.fullscreenElement); b.textContent = document.fullscreenElement ? "Full screen" : "Leave full screen"; });
   add("Back to the app", leave);
+  add(mine.wait ? "Move on by itself" : "Wait for me after each line", (b) => { mine.wait = !mine.wait; save(); if (!mine.wait && here.wait === "go" && !at().b.toy) here.wait = null; b.textContent = mine.wait ? "Move on by itself" : "Wait for me after each line"; });
   const y = box.hidden ? 0 : box.scrollTop; box.replaceChildren(top, list, opts, make("p", "credit", "The body is from Z-Anatomy (CC BY-SA 4.0). The big cells, the fibres, the wrappings of the brain and the slice of cord were drawn for this journey, and nerve cells are shown far bigger than life. About lists everyone whose work is in the app."));
   if (box.hidden) { box.hidden = false; shut.focus({ preventScroll: true }); box.querySelector(".here")?.scrollIntoView({ block: "center" }); } else box.scrollTop = y; for (const id of ["foot", "bar", "title"]) $(id).inert = true;
 }
@@ -164,13 +166,15 @@ onTap((x, y) => { if (!here.on) return; const st = here.st; if (st.tapAt?.(x, y)
 onTouch(() => { hands = 2.5; });
 
 /* ---------- names over the picture ---------- */
-const pool = [];
+const pool = []; let footH = 0;
+/** How much of the screen the words and controls take, measured only when it changes. */
+new ResizeObserver(() => { footH = $("foot").hidden ? 0 : $("foot").offsetHeight; }).observe($("foot"));
 function float(dt) {
   const { c, b } = at(), st = here.st; let list = [];
   if (here.on && st.begun && (!b.ask || (st.answered && !$("picks").classList.contains("in")))) { if (c.marks && !b.near) list = c.marks.filter((m) => here.t >= m[0] && here.t < m[1]).map((m) => m.slice(2)); if (b.tags && (!b.tagsAfter || st.answered)) list = b.tags; }
-  const floor = size.H - ($("foot").hidden ? 0 : $("foot").offsetHeight);
+  const floor = size.H - footH;
   list.forEach(([p, words, flip, when, out], k) => {
-    const el = (pool[k] ??= (() => { const e = make("span"); e.style.opacity = 0; $("tags").append(e); return e; })()); if (el.textContent !== words) { el.replaceChildren(make("b", "", words)); el.a = 0; } el.className = (flip ? "flip" : "") + (out ? " far" : ""); el.wide = el.offsetWidth;
+    const el = (pool[k] ??= (() => { const e = make("span"); e.style.opacity = 0; $("tags").append(e); return e; })()); const cls = (flip ? "flip" : "") + (out ? " far" : ""); if (el.words !== words || el.cls !== cls) { el.replaceChildren(make("b", "", words)); el.a = 0; el.words = words; el.className = el.cls = cls; el.wide = el.offsetWidth; }
     const to = onScreen(typeof p === "function" ? p() : p), q = out ? onScreen(typeof out === "function" ? out() : out) : to, x = flip ? q.x - el.wide : q.x, left = clamp(x, 14, size.W - el.wide - 14), want = q.z > 1 || now.u < 0.75 || (when && !when(st)) ? 0 : clamp((q.y - 60) / 30) * clamp((floor - q.y) / 30) * clamp(1 - (Math.abs(left - x) - 80) / 60);
     el.a = (el.a ?? 0) + (want - (el.a ?? 0)) * (1 - Math.exp(-dt * (when ? 11 : 5))); el.style.transform = `translate(${left.toFixed(1)}px, ${(q.y - 14).toFixed(1)}px)`; el.style.opacity = el.a.toFixed(2);
     // A name can sit out in the dark (a fifth item says where), with a line from it to its place.
@@ -183,13 +187,13 @@ function float(dt) {
 }
 
 /* ---------- running it ---------- */
-let before = 0, slow = 0, count = 0, beat = 0;
+let beat = 0;
 const titleScene = () => { put("skeleton", { g: 0.5 }); put("skull", { g: 0.3 }); put("spine", { g: 0.6 }); put("cortex", { s: 1, busy: 0.95 }); put("cerebellum stem cord", { s: 1 }); put("cranial roots pns", { g: 1, glow: 0.35, dye: "#ffcf6a" }); return shot([0, tall() ? 1.5 : 1.49, -0.01], tall() ? 0.6 : 0.66, 146 + 2 * now.clock * (calm ? 0 : 1), 5, { fog: 0.12 }); };
 /** How fast a ride goes: so as to get there as the line ends, without ever stopping dead. */
 function ride(dt) {
   const { b, c } = at(), st = here.st, n = ALL[here.i + 1], far = b.t - here.t; if (here.quick) { const q = here.quick; here.t += dt * (here.t > q.slow[0] && here.t < q.slow[1] ? 38 : 1); if (here.t > q.end + 0.6) { here.quick = null; here.t = b.t; } return true; }
   if (b.ask && !st.answered) { here.t = Math.min(b.t, here.t + dt * 0.25); return here.t < b.t; }
-  const left = Math.max(0.25, (st.T ?? 3) - st.age), flows = n && n.c === c && !n.b.ask && !n.b.near && !b.near && n.b.t > b.t + 0.5 && n.b.from === undefined; let r = far > 0.001 ? clamp(far / left, 0.35, far > 16 ? 5 : 1.5) : 0; if (!flows) r = Math.min(r, far * 1.6 + 0.03);
+  const left = Math.max(0.25, (st.T ?? 3) - st.age + Math.max(0, st.read ?? 0)), flows = n && n.c === c && !n.b.ask && !n.b.near && !b.near && n.b.t > b.t + 0.5 && n.b.from === undefined; let r = far > 0.001 ? clamp(far / left, 0.35, far > 16 ? 5 : 1.5) : 0; if (!flows) r = Math.min(r, far * 1.6 + 0.03);
   here.rate += (r - here.rate) * (1 - Math.exp(-dt * 2.2)); const was = here.t; here.t = Math.min(Math.max(b.t, here.t), here.t + here.rate * dt); return here.t > was + 1e-5;
 }
 function step(dt) {
@@ -198,22 +202,44 @@ function step(dt) {
     hands = Math.max(0, hands - dt);
     if (!st.begun) { st.age += dt; if (st.age >= st.lead) st.begin(); }
     else {
-      st.age += dt; st.sc.age += dt; if (st.answered) st.since += dt; st.k = st.T ? Math.min(1, st.age / st.T) : 0; live = c.ride && ride(dt);
+      // Words first. Until there's been time to read them the picture only drifts, and then it acts them out.
+      st.sc.age += dt; st.been = (st.been ?? 0) + dt; if (st.read > 0) st.read -= dt; else { st.age += dt; if (st.answered) st.since += dt; } st.k = st.T ? Math.min(1, st.age / st.T) : 0; live = c.ride && ride(dt);
       if (st.then && st.age >= st.then.at) st.then = null;
-      if (!here.wait && st.T && st.age >= st.T && hands <= 0 && (!c.ride || b.t - here.t < 0.06 || (ALL[here.i + 1]?.c === c && !ALL[here.i + 1].b.ask && b.t - here.t < 0.4))) { onward(); return step(0); }
+      if (!here.wait && st.T && !(st.read > 0) && st.age >= st.T && hands <= 0 && (!c.ride || b.t - here.t < 0.06 || (ALL[here.i + 1]?.c === c && !ALL[here.i + 1].b.ask && b.t - here.t < 0.4))) { if (mine.wait && ALL[here.i + 1]) { here.wait = "go"; bar(); } else { onward(); return step(0); } }
     }
     beat -= dt; if (beat < 0) { beat = c.ride ? 1.05 : 6; if (live) sound.play("beat"); }
   }
   now.flash = 0;
   const X = at(), S = here.st; paint(dt, (d) => (!here.on ? titleScene() : X.b.see ? X.b.see(d, S) : X.c.scene(here.t, d, live, S)), X.c.ride && here.on ? 0.3 : 0.4);
   if (here.on) tool?.frame?.(dt, S, X.b.run);
-  $("flash").style.opacity = calm ? 0 : now.flash * 0.8; sound.rush(go && live ? now.rush : 0);
+  const fl = calm ? 0 : now.flash * 0.3; if (fl !== here.flash) $("flash").style.opacity = here.flash = fl; sound.rush(go && live ? now.rush : 0);
 }
+let before = 0, pace = 16.7, owed = 0, slow = 16.7, count = 0, first = null;
 function frame(ms) {
-  requestAnimationFrame(frame); const real = ms - before, dt = Math.min(0.05, real / 1000 || 0.016); before = ms; if (document.hidden || window.lesson?.held) return;
-  // If the phone can't keep up, draw fewer dots rather than drop frames.
-  if (real < 200) { slow += (real - slow) * 0.05; if (++count > 90 && slow > 24 && size.sharp > 0.9) { size.sharp = Math.max(0.85, size.sharp * 0.8); count = 0; slow = 16; fit(); lift(); } }
-  step(dt); float(dt); render(dt);
+  requestAnimationFrame(frame); const real = ms - before; if (real < 10) return; // A screen that refreshes 120 times a second gets every other one, which is steadier than now and then missing one.
+  before = ms; if (document.hidden || window.lesson?.held) { owed = 0; return; }
+  // Frames never come quite evenly. The journey moves on by the usual gap between them, and makes up any difference a little at a time.
+  if (real > 120) { owed = 0; } else { pace += (real - pace) * 0.1; owed = clamp(owed + real - pace, -60, 60); }
+  const more = owed * 0.06; owed -= more; const dt = Math.min(0.05, (pace + more) / 1000);
+  // If the phone can't keep up, it draws fewer dots rather than fewer frames.
+  if (real < 1000) slow += (Math.min(real, 200) - slow) * 0.06;
+  if (++count > (slow > 60 ? 12 : here.on ? 75 : 30) && !calmly() && first !== "left") {
+    if (slow > 20 && size.sharp > 0.8) { first ??= { sharp: size.sharp, slow }; size.sharp = Math.max(0.8, size.sharp * 0.86); count = 0; fit(); }
+    // Some phones only draw 30 a second to save power. Fewer dots don't help there, so it goes back to as sharp as it was.
+    else if (slow > 20 && slow < 60 && first && slow > first.slow * 0.9) { size.sharp = first.sharp; first = "left"; fit(); }
+  }
+  step(dt); float(dt); render();
+}
+/** Goes through every picture once before the start, so that whatever each of them has to build is built by then. */
+async function warm(tell) {
+  let since = performance.now();
+  for (const [i, { b, c, s }] of ALL.entries()) {
+    if (!b.see && !c.scene) continue; s.warm ??= { age: 0 };
+    const st = { age: 0, k: 0, since: 0, sc: s.warm, b, lead: 0, begun: true, T: 6, answered: false }, go = () => { try { paint(1 / 60, (d) => (b.see ? b.see(d, st) : c.scene(b.t, d, false, st))); } catch (e) { console.warn(e); } };
+    try { b.start?.(st); } catch {} go(); for (const k of [0.5, 1, 1.6]) { st.age = st.sc.age = 6 * k; st.k = Math.min(1, k); go(); } if (b.ask) { st.answered = true; st.then = { at: 0.9 }; st.since = 1; go(); st.then = null; for (st.age = 4; st.age < 20; st.age *= 2) { st.since = st.age; go(); } }
+    if (performance.now() - since > 14) { tell(i / ALL.length); await new Promise((f) => setTimeout(f)); since = performance.now(); }
+  }
+  for (const s of CHAPTERS.flatMap((c) => c.scenes)) delete s.warm; fresh();
 }
 function begin(i) { const first = !here.on; if (first) { sound.begin(); wake(); } here.held = false; enter(i, { jump: !first }); if (first) { here.on = true; document.body.classList.add("on"); $("title").classList.add("gone"); $("title").inert = true; $("bar").hidden = $("foot").hidden = false; enter(i); } }
 /** Keeps the screen from going dark while you watch. */
@@ -236,8 +262,8 @@ addEventListener("hashchange", () => { const k = find(location.hash.slice(1)); i
 document.addEventListener("visibilitychange", () => { if (!here.on) return; if (document.hidden) { here.away = !here.held; hold(true); } else if (here.away && $("contents").hidden && $("fact").hidden) hold(false); sound.hold(document.hidden); });
 
 try {
-  await load((k) => $("go").style.setProperty("--got", k)); lift(); now.lift = now.liftTo; now.slide = now.slideTo; $("go").disabled = false;
+  const got = (k) => $("go").style.setProperty("--got", k); await load((k) => got(k * 0.5)); await warm((k) => got(0.5 + k * 0.3)); await ready((k) => got(0.8 + k * 0.2)); lift(); now.lift = now.liftTo; now.slide = now.slideTo; $("go").disabled = false;
   const k = find(location.hash.slice(1)); if (k > 0) mine.at = ALL[k].id; const back = find(mine.at), on = back > 0 && back < ALL.length - 2; $("wait").textContent = on ? "Carry on" : "Start"; if (on) $("lead").textContent = `You’re in chapter ${ALL[back].ci + 1}: ${ALL[back].c.name.replace(/^(The|One|A|Inside|When) /, (x) => x.toLowerCase())}.`;
-  window.lesson = { here, ALL, CHAPTERS, enter, begin, step, float, render, now, pick, w, held: false, contents, onward, hold, answer, at, showFact };
+  window.lesson = { gl, cam, size, fit, here, ALL, CHAPTERS, enter, begin, step, float, render, now, pick, w, held: false, contents, onward, hold, answer, at, showFact };
   requestAnimationFrame(frame); void keepJourney(true);
 } catch (e) { console.warn(e); $("wait").textContent = navigator.onLine ? "This didn’t load" : "No signal"; $("lead").textContent = navigator.onLine ? "Close it and open it again." : "It needs a connection the first time. After that, it works without one."; }

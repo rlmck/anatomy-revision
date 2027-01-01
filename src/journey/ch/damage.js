@@ -67,13 +67,13 @@ const TOY = { brain: "brain", half: "half", whole: "low", fibula: "fibula" };
 /** Goes in to a place, cuts it, and stays close. a: seconds since it set off. out: 0 to 1 as it comes back to `then`, to see what that does. */
 const operate = (name, a, view, out, then = view, left = 1) => {
   const P = PLACE[name], cut = (P.list ??= P.cut()), age = a - SNIP; ghost(1 - 0.35 * ramp(a, 0.2, 0.9) * (1 - out)); sixWires({ cut, age, lost: out, base: 1 + 0.25 * out, show: then !== view && name === "fibula" ? RIGHT : left < 1 ? Object.fromEntries([..."downR downL touchR touchL painR painL btouchR btouchL bpainR bpainL".split(" ")].map((n) => [n, left])) : {} }); if (age > 0) for (const [n, q] of Object.entries(cut)) burst(onWire(n.slice(0, -1), q, n.endsWith("R")), age, 0.55);
-  const near = shot(P.at, P.d * (1 + 0.1 * ramp(a, 1, 9)), drift(184, 5, 22), 5, { fog: 0.12 }); return out > 0 ? between(near, then, out) : between(view, near, ramp(a, 0, 1));
+  const near = shot(P.at, P.d * (1 + 0.1 * ramp(a, 1, 9)), drift(184, 5, 22), 5, { fog: 0.12 }); return out > 0 ? between(near, then, out) : between(view, near, ramp(a, 0, SNIP));
 };
 /** The places that can be cut, with a slow beat to show that they can be tapped. */
 const spots = (k) => { for (const [n, p] of Object.entries(HOT)) { const b = (now.clock * 0.55 + p[1] * 0.4) % 1; w.over.add(...p, 0.03, DYE.white, 0.8 * k); w.over.add(...p, 0.03 + 0.055 * b, DYE.white, 0.45 * k * (1 - b)); } };
 const see = (dt, st) => {
   const view = body({ fit: tall() ? 1.95 : 1.78, az: 182, low: 1 }); if (!st.pick) { ghost(); sixWires(); spots(1); return view; } const a = st.age - st.cutAt;
-  if (st.was && a < 0.45) { ghost(); const P = PLACE[TOY[st.was]], N = PLACE[TOY[st.pick]]; sixWires({ cut: P.list, age: 9, back: ramp(a, 0, 0.4) }); return between(view, shot(N.at, N.d, drift(184, 5, 22), 5, { fog: 0.12 }), ramp(a, 0, 1)); }
+  if (st.was && a < 0.45) { ghost(); const P = PLACE[TOY[st.was]], N = PLACE[TOY[st.pick]]; sixWires({ cut: P.list, age: 9, back: ramp(a, 0, 0.4) }); return between(view, shot(N.at, N.d, drift(184, 5, 22), 5, { fog: 0.12 }), ramp(a, 0, SNIP)); }
   spots(0.8 * ramp(a, SHOWN + 0.6, SHOWN + 1.6)); return operate(TOY[st.pick], a, view, ramp(a, SHOWN - 0.9, SHOWN + 0.9));
 };
 

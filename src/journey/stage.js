@@ -1,8 +1,6 @@
 // The picture: drawing it, moving through it, turning it by hand, and finding out what was tapped.
 import * as T from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { build, C, ease } from "./world.js";
 import { hex, load, uFoot, uHip, uKnee, uView, V, world } from "./gfx.js";
@@ -13,35 +11,68 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 
 export const canvas = document.getElementById("view");
-const gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", stencil: false });
+export const gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", stencil: false });
 gl.outputColorSpace = T.LinearSRGBColorSpace;
 gl.setClearColor(0x04040a, 1);
 export const cam = new T.PerspectiveCamera(50, 1, 0.0002, 9);
-const comp = new EffectComposer(gl, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }));
-const bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.5, 0.72, 1.05);
-const last = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: world.uTime, uRush: { value: 0 }, uDim: { value: 0 } },
-  vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uTime; uniform float uRush; uniform float uDim;
-    void main() {
-      vec2 d = vUv - 0.5; float r = dot(d, d); vec2 o = d * r * 0.035 * uRush;
-      vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
-      // Bright things are brought into range by their strongest colour, so a red light stays red. Only the very brightest pale a little.
-      float m = max(max(c.r, c.g), max(c.b, 1e-4)), t = 1.0 - exp(-m * 1.45);
-      c = mix(c / m, vec3(1.0), 0.38 * smoothstep(1.2, 5.0, m)) * t;
-      c = mix(c, c * c * (3.0 - 2.0 * c), 0.3);
-      c *= 1.0 - 0.45 * smoothstep(0.16, 0.62, r);
-      // A trace of noise, so that the dark has no steps in it.
-      float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
-      gl_FragColor = vec4((c + (g - 0.5) * 0.010) * (1.0 - uDim), 1.0);
-    }`,
-});
-export const size = { W: 0, H: 0, sharp: Math.min(2, devicePixelRatio || 1) };
+
+/* ---------- what happens to a picture once it's drawn ---------- */
+/** The picture as it's drawn, brighter than a screen can show. Its edges are smoothed once, here, and not again at every step. */
+const raw = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 });
+/** The glow round bright things. The one that comes with three adds itself to the picture, which on a phone means smoothing the whole of it again. This one stops before that, and `last` adds the two together. */
+class Glow extends UnrealBloomPass {
+  make(from) {
+    const quad = this._fsQuad, draw = (m, to) => { quad.material = m; gl.setRenderTarget(to); gl.clear(); quad.render(gl); };
+    this.highPassUniforms.tDiffuse.value = from; this.highPassUniforms.luminosityThreshold.value = this.threshold; draw(this.materialHighPassFilter, this.renderTargetBright);
+    let was = this.renderTargetBright;
+    for (let i = 0; i < this.nMips; i++) {
+      const m = this.separableBlurMaterials[i], u = m.uniforms, [a, b] = [this.renderTargetsHorizontal[i], this.renderTargetsVertical[i]];
+      u.colorTexture.value = was.texture; u.direction.value = UnrealBloomPass.BlurDirectionX; draw(m, a);
+      u.colorTexture.value = a.texture; u.direction.value = UnrealBloomPass.BlurDirectionY; draw(m, b); was = b;
+    }
+    const u = this.compositeMaterial.uniforms; u.bloomStrength.value = this.strength; u.bloomRadius.value = this.radius; u.bloomTintColors.value = this.bloomTintColors; draw(this.compositeMaterial, this.renderTargetsHorizontal[0]);
+    return this.renderTargetsHorizontal[0].texture;
+  }
+}
+const glow = new Glow(new T.Vector2(4, 4), 0.5, 0.72, 1.05);
+/** The picture as it was, kept while it melts into the next one. Two, as one can be part of the way through when the next begins. */
+const kept = [0, 1].map(() => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
+const shared = { tPic: { value: raw.texture }, tGlow: { value: null }, tKept: { value: kept[0].texture }, uKept: { value: 0 }, uRush: { value: 0 }, uTime: world.uTime };
+const FLAT_V = "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+const TONED = /* glsl */ `
+  varying vec2 vUv; uniform sampler2D tPic; uniform sampler2D tGlow; uniform sampler2D tKept; uniform float uKept; uniform float uRush; uniform float uTime;
+  vec3 toned() {
+    vec2 d = vUv - 0.5, o = d * dot(d, d) * 0.035 * uRush;
+    vec3 c = texture2D(tPic, vUv).rgb; if (uRush > 0.02) c = vec3(texture2D(tPic, vUv + o).r, c.g, texture2D(tPic, vUv - o).b);
+    c += texture2D(tGlow, vUv).rgb;
+    // Bright things are brought into range by their strongest colour, so a red light stays red. Only the very brightest pale a little.
+    float m = max(max(c.r, c.g), max(c.b, 1e-4)), t = 1.0 - exp(-m * 1.45);
+    c = mix(c / m, vec3(1.0), 0.38 * smoothstep(1.2, 5.0, m)) * t;
+    c = mix(c, c * c * (3.0 - 2.0 * c), 0.3);
+    return uKept > 0.0 ? mix(c, texture2D(tKept, vUv).rgb, uKept) : c;
+  }`;
+const flat = (main) => new T.ShaderMaterial({ uniforms: shared, vertexShader: FLAT_V, fragmentShader: `${TONED} void main() { ${main} }`, depthTest: false, depthWrite: false });
+/** Whether one picture is still melting into another. */
+export const calmly = () => melt.for > 0;
+const quad = new FullScreenQuad(), keepIt = flat("gl_FragColor = vec4(toned(), 1.0);");
+const last = flat(`vec3 c = toned(); vec2 d = vUv - 0.5; c *= 1.0 - 0.45 * smoothstep(0.16, 0.62, dot(d, d));
+  // A trace of noise, so that the dark has no steps in it.
+  float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
+  gl_FragColor = vec4(c + (g - 0.5) * 0.010, 1.0);`);
+/** `sharp`: how many pixels are drawn for each one of the page's. The canvas itself never changes size for it, so nothing blinks. */
+export const size = { W: 0, H: 0, full: Math.min(2, devicePixelRatio || 1), sharp: Math.min(matchMedia("(pointer: coarse)").matches ? 1.6 : 2, devicePixelRatio || 1) };
 export function fit() {
   size.W = innerWidth; size.H = innerHeight;
-  const { W, H, sharp } = size;
-  gl.setPixelRatio(sharp); gl.setSize(W, H, false); comp.setPixelRatio(sharp); comp.setSize(W, H); bloom.setSize((W * sharp) / 2, (H * sharp) / 2);
-  uView.value.set(W * sharp, H * sharp); cam.aspect = W / H;
+  const { W, H, sharp } = size, [x, y] = [Math.round(W * sharp), Math.round(H * sharp)];
+  if (gl.domElement.width !== Math.floor(W * size.full) || gl.domElement.height !== Math.floor(H * size.full)) { gl.setPixelRatio(size.full); gl.setSize(W, H, false); }
+  raw.setSize(x, y); glow.setSize(x / 2, y / 2); for (const k of kept) { k.setSize(x, y); gl.initRenderTarget(k); } shared.uKept.value = 0; shared.tGlow.value = null; melt.for = 0;
+  uView.value.set(x, y); cam.aspect = W / H;
+}
+/** One picture melts into the next, over so many seconds. */
+const melt = { at: 0, for: 0 };
+function keep(secs) {
+  if (!shared.tGlow.value) return;
+  quad.material = keepIt; gl.setRenderTarget(kept[1]); quad.render(gl); kept.reverse(); shared.tKept.value = kept[0].texture; shared.uKept.value = 1; melt.at = 0; melt.for = secs;
 }
 export const tall = () => size.W < size.H;
 
@@ -49,12 +80,15 @@ export let w;
 export async function open(tell) {
   const geo = await load(tell);
   w = build(geo);
-  comp.addPass(new RenderPass(w.scene, cam)); comp.addPass(bloom); comp.addPass(last);
   fit();
-  // Everything is got ready before the start, so that nothing catches on the way.
-  const seen = []; w.scene.traverse((o) => { if (o.isMesh || o.isLine) { seen.push([o, o.visible]); o.visible = true; } });
-  gl.compile(w.scene, cam);
-  for (const [o, v] of seen) o.visible = v;
+}
+/** Draws everything there is once, a few things at a time and out of sight, so that nothing has to be built or sent to the graphics chip on the way. */
+export async function ready(tell) {
+  const all = [], were = []; w.scene.traverse((o) => { were.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; if (o.isMesh || o.isLine || o.isPoints) all.push([o]); });
+  await gl.compileAsync(w.scene, cam).catch(() => {}); for (const [o] of all) o.visible = false;
+  const { sharp } = size, hook = w.scene.onBeforeRender; size.sharp = 0.1; fit(); w.scene.onBeforeRender = () => {}; // What it does before each picture would hide them again.
+  for (let i = 0; i < all.length; i += 6) { const few = all.slice(i, i + 6); for (const [o] of few) o.visible = true; render(0); for (const [o] of few) o.visible = false; tell(Math.min(1, (i + 6) / all.length)); await new Promise((f) => setTimeout(f)); }
+  keep(0.1); render(0.2); for (const [o, v, f] of were) { o.visible = v; o.frustumCulled = f; } w.scene.onBeforeRender = hook; size.sharp = sharp; fit();
 }
 
 /* ---------- what's on show ---------- */
@@ -109,7 +143,7 @@ function settle(dt, tau) {
 }
 
 /* ---------- the camera ---------- */
-export const now = { clock: 0, rush: 0, jolt: 0, hip: 0, foot: 0, knee: 0, flash: 0, dark: 0, lift: 0, liftTo: 0, back: 1, backTo: 1, slide: 0, slideTo: 0, turn: 0, tilt: 0, zoom: 1, turnTo: 0, tiltTo: 0, zoomTo: 1, u: 1, from: null, shot: null, dust: 0 };
+export const now = { dt: 0, clock: 0, rush: 0, hip: 0, foot: 0, knee: 0, flash: 0, cut: 0, soft: 0, lift: 0, liftTo: 0, back: 1, backTo: 1, slide: 0, slideTo: 0, turn: 0, tilt: 0, zoom: 1, turnTo: 0, tiltTo: 0, zoomTo: 1, u: 1, from: null, shot: null, dust: 0 };
 const Y = new T.Vector3(0, 1, 0);
 /** A view of a place from a distance. az 0 is from the front of the body, 90 from its left, 180 from behind. */
 export function shot(at, d, az = 0, el = 0, o = {}) {
@@ -121,9 +155,29 @@ export function shot(at, d, az = 0, el = 0, o = {}) {
   const room = size.W - (size.W >= 900 && now.slideTo ? 480 : 30), across = o.wide ? (o.wide / 2 / Math.tan(((o.fov ?? 44) * Math.PI) / 360)) * (size.H / room) : 0;
   return { at: V(at), d: Math.max(D, across), q: new T.Quaternion().setFromRotationMatrix(m), fov: o.fov ?? 44, fog: o.fog ?? 0.22 / d, close: o.close ?? Math.min(0.02, d * 0.3), near: o.near ?? d * 0.02 };
 }
-/** Sets off for somewhere new from wherever it is now. */
-export function depart(secs = 1.7) { now.from = now.shot && { ...now.shot, at: now.shot.at.clone(), q: now.shot.q.clone() }; now.u = now.from && !calm ? 0 : 1; now.secs = secs; now.fresh = now.u < 1; if (calm) dim(); now.turnTo = Math.round(now.turnTo / (Math.PI * 2)) * Math.PI * 2; now.tiltTo = 0; now.zoomTo = 1; }
-let dimmed = 0; const dim = () => { dimmed = 1; };
+/** Sets off for somewhere new from wherever it is now. The way it was already going dies away as it does, so it never stops dead first. */
+export function depart(secs = 1.7) { now.from = now.shot && { ...now.shot, at: now.shot.at.clone(), q: now.shot.q.clone() }; now.u = now.from && !calm ? 0 : 1; now.secs = secs; now.fresh = !!now.from; if (calm) now.cut = 1; drift.copy(way); drift.t = 0; now.turnTo = Math.round(now.turnTo / (Math.PI * 2)) * Math.PI * 2; now.tiltTo = 0; now.zoomTo = 1; }
+/** Which way the view is moving, and how fast: along, in or out, and round. */
+class Way { at = new T.Vector3(); z = 0; r = new T.Vector3(); t = 9; copy(o) { this.at.copy(o.at); this.z = o.z; this.r.copy(o.r); return this; } none() { this.at.set(0, 0, 0); this.z = 0; this.r.set(0, 0, 0); return this; } }
+const way = new Way(), drift = new Way(), FADE = 0.9;
+const spin = (q, v) => { if (q.w < 0) { q.x *= -1; q.y *= -1; q.z *= -1; q.w *= -1; } const s = Math.hypot(q.x, q.y, q.z), a = 2 * Math.atan2(s, q.w); return v.set(q.x, q.y, q.z).multiplyScalar(s > 1e-9 ? a / s : 2); };
+const gapQ = new T.Quaternion(), axis = new T.Vector3();
+/** How far apart two views are, as the eye would see it. */
+const apart = (a, b) => ({ far: a.at.distanceTo(b.at) / Math.max(a.d, b.d), turn: 2 * Math.acos(Math.min(1, Math.abs(a.q.dot(b.q)))), grow: Math.abs(Math.log(b.d / a.d)) });
+let lit = 0;
+/** Says how to get to the next view. Somewhere that isn't in the same place at all melts into view. A view that jumps without saying so is flown to. Returns whether this is a new picture. */
+function plan(dt, want) {
+  let cut = now.cut || !now.shot; now.cut = 0;
+  const g = now.shot && apart(now.shot, want);
+  if (now.fresh && now.from && !cut) { now.fresh = false; if (g.far > 4.5) cut = 1; else now.secs = Math.min(3.8, Math.max(now.secs, (g.turn * 57.3) / 38, g.grow / 1.5, g.far / 1.6)); }
+  else if (now.wanted && !cut) {
+    const j = apart(now.wanted, want), pace = (j.far + j.turn + j.grow) / Math.max(dt, 1 / 60);
+    if (pace > 0.4 + 3 * (now.pace ?? 0)) { if (j.far > 1.6 || j.turn > 1.3 || j.grow > 1.6) cut = 1; else { const was = now.turnTo, t = now.tiltTo, z = now.zoomTo; depart(Math.min(2.6, 1 + 2 * (j.far + j.turn + j.grow))); now.fresh = false; now.turnTo = was; now.tiltTo = t; now.zoomTo = z; } now.pace = 0; } else now.pace = pace;
+  }
+  now.wanted = { at: want.at.clone(), d: want.d, q: want.q.clone() };
+  if (cut) { now.cuts = (now.cuts ?? 0) + 1; now.u = 1; now.fresh = false; now.pace = 0; drift.t = 9; if (now.shot) keep(calm ? 0.35 : 0.95); } else if (now.soft && melt.for === 0) keep(now.soft);
+  now.soft = 0; return !!cut;
+}
 const mixShot = (a, b, u) => {
   const e = u * u * u * (u * (6 * u - 15) + 10), far = a.at.distanceTo(b.at), big = Math.max(a.d, b.d);
   const hop = clamp((far / big - 0.6) / 3) * Math.min(1.1, Math.log(1 + far / big) * 0.55);
@@ -133,14 +187,11 @@ const mixShot = (a, b, u) => {
   return { at: a.at.clone().lerp(b.at, way), d, q: a.q.clone().slerp(b.q, e), fov: lerp(a.fov, b.fov, e), fog: Math.exp(lerp(Math.log(a.fog), Math.log(b.fog), e)), close: Math.exp(lerp(Math.log(a.close), Math.log(b.close), e)), near: Math.exp(lerp(Math.log(a.near), Math.log(b.near), e)) };
 };
 const eyeWas = new T.Vector3(), Q = new T.Quaternion();
-function aim(dt, want) {
-  if (now.fresh && now.from) {
-    // A long turn takes longer. Somewhere that isn't in the same place at all is cut to, through the dark.
-    now.fresh = false; const a = now.from, turn = (2 * Math.acos(Math.min(1, Math.abs(a.q.dot(want.q)))) * 180) / Math.PI;
-    if (a.at.distanceTo(want.at) / Math.max(a.d, want.d) > 4.5) { now.u = 1; dim(); } else now.secs = Math.min(3.4, Math.max(now.secs, turn / 38));
-  }
+function aim(dt, want, cut) {
   if (now.u < 1) now.u = Math.min(1, now.u + dt / now.secs);
-  const s = now.u < 1 && now.from ? mixShot(now.from, want, now.u) : want;
+  const s = now.u < 1 && now.from ? mixShot(now.from, want, now.u) : { ...want, at: want.at.clone(), q: want.q.clone() };
+  if (drift.t < FADE) { drift.t += dt; const g = drift.t * Math.max(0, 1 - drift.t / FADE) ** 3; s.at.addScaledVector(drift.at, g); s.d *= Math.exp(drift.z * g); const a = drift.r.length() * g; if (a > 1e-7) s.q.premultiply(gapQ.setFromAxisAngle(axis.copy(drift.r).normalize(), a)); }
+  if (cut || !now.shot || dt <= 0) way.none(); else { way.at.copy(s.at).sub(now.shot.at).divideScalar(dt); way.z = Math.log(s.d / now.shot.d) / dt; spin(gapQ.copy(now.shot.q).invert().premultiply(s.q), way.r).divideScalar(dt); const m = way.at.length() / s.d; if (m > 3) way.at.multiplyScalar(3 / m); }
   now.shot = s;
   const k = 1 - Math.exp(-dt * 9);
   for (const q of ["turn", "tilt", "zoom"]) now[q] += (now[q + "To"] - now[q]) * k;
@@ -149,8 +200,6 @@ function aim(dt, want) {
   cam.quaternion.copy(s.q).multiply(Q.setFromAxisAngle(Y, now.turn)).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), now.tilt));
   const d = s.d * now.zoom;
   cam.position.set(0, 0, d).applyQuaternion(cam.quaternion).add(s.at);
-  now.jolt *= Math.exp(-dt * 5);
-  if (now.jolt > 0.002 && !calm) { const q = d * 0.05 * now.jolt, c = now.clock; cam.position.x += Math.sin(c * 71) * q; cam.position.y += Math.sin(c * 83 + 1) * q; cam.position.z += Math.sin(c * 67 + 2) * q; }
   cam.fov = s.fov; cam.near = Math.max(0.00012, Math.min(0.02, s.near)); cam.far = 9;
   const { W, H } = size;
   if (Math.abs(now.lift) + Math.abs(now.slide) > 0.5) cam.setViewOffset(W, H, -now.slide, now.lift, W, H); else cam.clearViewOffset();
@@ -162,21 +211,27 @@ function aim(dt, want) {
   now.rush += (fast - now.rush) * (1 - Math.exp(-dt * 5));
   const u = w.specks.material.uniforms;
   u.uBox.value = Math.max(0.004, d * 6); u.uGo.value.copy(v.divideScalar(Math.max(dt, 1e-3))).multiplyScalar(calm ? 0 : 0.035); u.uShow.value = now.dust * (0.18 + 0.75 * now.rush);
-  last.uniforms.uRush.value = calm ? 0 : now.rush; bloom.strength = 0.85 + 0.25 * now.rush;
-  dimmed = Math.max(now.dark, dimmed * Math.exp(-dt * 4)); last.uniforms.uDim.value = dimmed;
+  shared.uRush.value = calm ? 0 : now.rush; glow.strength = 0.85 + 0.25 * now.rush;
+  if (melt.for) { melt.at += dt; const e = clamp(melt.at / melt.for); shared.uKept.value = 1 - e * e * (3 - 2 * e); if (e === 1) melt.for = 0; }
 }
 
 /* ---------- each frame ---------- */
 /** scene(dt) says what to show and returns the view. quick: how soon things should follow. */
 export function paint(dt, scene, quick = 0.35) {
   now.clock += dt; world.uTime.value = now.clock;
-  clear(); w.dots.begin(); w.over.begin(); world.uShine.value = 0; now.dust = 0; now.dark = 0;
-  const want = scene(dt);
-  settle(dt, quick); aim(dt, want);
+  clear(); w.dots.begin(); w.over.begin(); world.uShine.value = 0; now.dust = 0; world.uTick.value = (world.uTick.value + 0.61803) % 1;
+  now.dt = dt;
+  const want = scene(dt), cut = plan(dt, want);
+  // A lamp comes on and goes off quickly, but not within one picture.
+  lit += (world.uShine.value - lit) * (1 - Math.exp(-dt * 12)); world.uShine.value = lit;
+  settle(dt, cut ? 0 : quick); aim(dt, want, cut);
   w.dots.end(); w.over.end();
   uFoot.value += (now.foot - uFoot.value) * (1 - Math.exp(-dt * 14)); uKnee.value += (now.knee - uKnee.value) * (1 - Math.exp(-dt * 18)); uHip.value = now.hip;
 }
-export const render = (dt) => comp.render(dt);
+export const render = () => { gl.setRenderTarget(raw); gl.clear(); gl.render(w.scene, cam); shared.tGlow.value = glow.make(raw.texture); quad.material = last; gl.setRenderTarget(null); quad.render(gl); };
+
+/** Forgets everything that's been shown. */
+export function fresh() { clear(); settle(0, 0); Object.assign(now, { shot: null, wanted: null, from: null, u: 1, clock: 0, flash: 0, cut: 0, soft: 0, rush: 0, fresh: false }); way.none(); drift.t = 9; melt.for = 0; shared.uKept.value = 0; }
 
 /* ---------- hands on it ---------- */
 const fingers = new Map(); let gap = 0, moved = 0, tapped = null;

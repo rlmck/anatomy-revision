@@ -26,14 +26,17 @@ export const world = {
   uClose: { value: 0.1 },
   /** Where the light comes from: over your left shoulder. */
   uKey: { value: new T.Vector3(0, 1, 0) },
+  uNoise: { value: (() => { const r = dice(7), t = new T.Data3DTexture(Uint8Array.from({ length: 32768 }, () => r() * 256), 32, 32, 32); t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t; })() },
+  /** Different in every frame, from 0 to 1. */
+  uTick: { value: 0 },
 };
 const COMMON = /* glsl */ `
   precision highp float;
   uniform float uTime; uniform float uFog; uniform vec2 uView; uniform vec2 uMid; uniform vec3 uSpark; uniform vec3 uSparkCol; uniform float uReach; uniform float uShine; uniform float uClose; uniform vec3 uKey;
+  precision highp sampler3D; uniform sampler3D uNoise; uniform float uTick;
   float hash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
-  float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
-               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  // Soft random patches, ready made: working them out for every pixel was the slowest part of the picture on a phone.
+  float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture(uNoise, (i + f + 0.5) / 32.0).r; }
 `;
 /** For what colours pixels, not what places points. */
 const PAINT = /* glsl */ `
@@ -44,8 +47,8 @@ const PAINT = /* glsl */ `
     float r = dot(q, q);
     return vec3(0.0075, 0.0085, 0.0200) + vec3(0.0075, 0.0070, 0.0160) * (0.5 + q.y) + vec3(0.043, 0.037, 0.090) * exp(-r * 8.0) + vec3(0.016, 0.014, 0.040) * exp(-r * 2.2);
   }
-  /** Two nearby shades for each pixel in turn, so that soft fades have no steps in them. */
-  float weave() { return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); }
+  /** Two nearby shades for each pixel in turn, so that soft fades have no steps in them. It's a new pattern every frame, which the eye takes for a smooth fade. */
+  float weave() { return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))) + uTick); }
 `;
 /** The feet turn about the ankle, and whatever crosses it bends. */
 const FOOT = /* glsl */ `
@@ -248,7 +251,7 @@ const TISSUE_F = /* glsl */ `
       #endif
       // Comes and goes as a smooth fade, by covering part of each pixel.
       float cover = uShow * smoothstep(1.0, EASY, far / cut) * (off > 0.5 ? 1.0 - uAway.w : 1.0) * (uAway.w < 0.0 ? 1.0 + uAway.w : 1.0);
-      cover = cover > 0.995 ? 1.0 : clamp(cover + (weave() - 0.5) * 0.25, 0.0, 1.0);
+      cover = cover > 0.995 ? 1.0 : clamp(cover + (weave() - 0.5) * min(0.25, 2.0 * cover), 0.0, 1.0);
       if (cover < 0.06) discard;
       color = vec4(c, cover);
     #endif
@@ -468,7 +471,7 @@ const WIRE_F = /* glsl */ `
     // Darker as it passes under you, so that it leads the eye forward.
     c *= mix(0.3, 1.0, smoothstep(0.25, 1.05, vFar / uClose));
     c = mix(backdrop(), c, exp(-vFar * uFog));
-    float cover = uShow > 0.995 ? 1.0 : clamp(uShow + (weave() - 0.5) * 0.25, 0.0, 1.0);
+    float cover = uShow > 0.995 ? 1.0 : clamp(uShow + (weave() - 0.5) * min(0.25, 2.0 * uShow), 0.0, 1.0);
     if (cover < 0.06) discard;
     color = vec4(c, cover);
   }

@@ -111,7 +111,7 @@ const CABLE_F = /* glsl */ `
     float q = (abs(off) - uBreak) / (uBreak * 1.7);
     c += (vec3(1.0, 0.62, 0.25) * exp(-q * 1.5) * 0.9 + vec3(1.0, 0.9, 0.7) * exp(-q * 6.0) * 1.3) * uHot * (off < 0.0 ? 1.0 : 0.45);
     c = mix(backdrop(), c, exp(-length(vE) * uFog));
-    float cover = uShow > 0.995 ? 1.0 : clamp(uShow + (weave() - 0.5) * 0.25, 0.0, 1.0);
+    float cover = uShow > 0.995 ? 1.0 : clamp(uShow + (weave() - 0.5) * min(0.25, 2.0 * uShow), 0.0, 1.0);
     if (cover < 0.06) discard;
     color = vec4(c, cover);
   }`;

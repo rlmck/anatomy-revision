@@ -43,13 +43,13 @@ const spark = (p, size, dye, tail) => {
 const lamp = (p, dye, reach, shine) => { world.uSpark.value.set(...p); world.uSparkCol.value.copy(dye); world.uReach.value = reach; world.uShine.value = shine; };
 export const lights = { spark, lamp };
 /** The neighbours of a cell, going off by themselves. */
-const crowd = (k, clear = 0) => { if (k < 0.02) return; thread("crowd", k); for (const b of w.bodies) { const f = (now.clock * (0.22 + b.seed * 0.3) + b.seed * 9) % 1, up = Math.exp(-f * 6); let far = 1; if (clear) { const d = Math.hypot(cam.position.x - b.p[0], cam.position.y - b.p[1], cam.position.z - b.p[2]); far = ease((d - clear) / clear); if (far < 0.01) continue; } w.dots.add(...b.p, b.r * (1.25 + 1.3 * up), b.col, (0.3 + 0.9 * up) * k * far); } };
+const crowd = (k, clear = 0) => { if (k < 0.02) return; thread("crowd", k); for (const b of w.bodies) { const f = (now.clock * (0.22 + b.seed * 0.3) + b.seed * 9) % 1, up = Math.exp(-f * 6) * ease(f / 0.1) * 1.3; let far = 1; if (clear) { const d = Math.hypot(cam.position.x - b.p[0], cam.position.y - b.p[1], cam.position.z - b.p[2]); far = ease((d - clear) / clear); if (far < 0.01) continue; } w.dots.add(...b.p, b.r * (1.25 + 1.3 * up), b.col, (0.3 + 0.9 * up) * k * far); } };
 export { crowd };
 /** Warms a cell as the pushes add up, 0 to 1, and lets it cool after it goes off. */
-export const warm = (x, ch, spent, on = 1) => { x.want = on; const u = x.push.material.uniforms; u.uShow.value = on * (0.35 + 1.1 * ch); u.uFire.value = 0.3 + 0.7 * ch; u.uSpeed.value = 0.004; x.mat.uniforms.uGlow.value = 0.22 + ch * 0.6 + spent; x.mat.uniforms.uNear.value = 0.0012; };
+export const warm = (x, ch, spent, on = 1) => { x.want = on; const u = x.push.material.uniforms; u.uShow.value = on * (0.35 + 1.1 * ch); u.uFire.value = 0.3 + 0.7 * ch; u.uSpeed.value = 0.004; const gl = x.mat.uniforms.uGlow; gl.value += (0.22 + ch * 0.6 + spent - gl.value) * (1 - Math.exp(-now.dt * 14)); /* lights up fast, but never all at once */ x.mat.uniforms.uNear.value = 0.0012; };
 const drift = (from, to, age, wide, many, r0, col, long = 1.7) => { for (let k = 0; k < many; k++) { const h = (k * 0.618034) % 1, a = k * 2.399963, q = (age - h * 1.1) / (long * (0.6 + 0.5 * h)); if (q < 0 || q > 1.15) continue; const y = Math.sqrt((k + 0.5) / many) * wide * (0.5 + 0.8 * q), m = mix(from, to, Math.min(1, q * 1.02)); w.dots.add(m[0] + Math.cos(a) * y, m[1] + Math.sin(a) * y * 0.8 + Math.sin(now.clock * 3 + k) * wide * 0.05, m[2] + Math.sin(a * 1.7) * y * 0.6, r0 * (0.7 + 0.6 * h), col, 0.9 * Math.min(1, q * 8) * (1 - ease((q - 0.85) / 0.3))); } };
-/** Sounds and jolts at moments, each played once as time runs forward past it. */
-const cues = (list) => { let was = 0; list.sort((a, b) => a[0] - b[0]); return (t, live) => { if (live && t > was && t - was < 0.5) for (const [at, name, ...x] of list) if (at > was && at <= t) { sound.play(name, ...x); if (name === "fire" || name === "thump") now.jolt = 1; } was = t; }; };
+/** Sounds at moments, each played once as time runs forward past it. */
+const cues = (list) => { let was = 0; list.sort((a, b) => a[0] - b[0]); return (t, live) => { if (live && t > was && t - was < 0.5) for (const [at, name, ...x] of list) if (at > was && at <= t) { sound.play(name, ...x); } was = t; }; };
 let hopped = 0;
 /** The signal leaps from one gap in the wrapping to the next, though not so sharply that it jars. */
 const leap = (a, d, live) => { if (a <= 0) return a; const i = Math.floor(a / d), f = a / d - i, e = f ** 3 * (f * (6 * f - 15) + 10); if (live && i !== hopped) sound.play("hop", i, 0.8); hopped = i; return (i + f * 0.45 + e * 0.55) * d; };
@@ -278,7 +278,7 @@ export function rise(t, live, st = {}) {
   const gang = during(t, 21.6, 30, 1); if (gang > 0) { ganglion(); const by = Math.exp(-(((s - TM.ganglion) / 0.007) ** 2)); put("drgShell drgRest", { s: gang }); put("drgB drgG", { s: gang, glow: 0.35 + 0.9 * by }); }
 
   /* the cord, cut across where they come in */
-  const cut = during(t, 29.2, 39.4, 1.3), over2 = asked ? 0 : ease((t - 32.05) / 0.01), inside = ease((t - 32.5) / 1.9), up = ease((t - 35.3) / 1.5);
+  const cut = during(t, 28, 39.4, 1.2), over2 = asked ? 0 : ease((t - 32.05) / 0.01), inside = ease((t - 32.5) / 1.9), up = ease((t - 35.3) / 1.5);
   if (cut > 0) { face(cut); put("rootBack", { glow: 0.3, only: -1 }); if (over2) { put("trPain", { s: cut, glow: 0.7 * swell, only: 1, dye: C.pain }); put("trTouch", { s: cut, glow: 0.8 * swell * ease((inside - 0.8) / 0.2), only: -1, dye: C.touch }); } }
   put("cord", { g: Math.max(during(t, 18, 29.8, 2) * 0.7, during(t, 38.5, 56, 1.6)) });
 
@@ -299,8 +299,8 @@ export function rise(t, live, st = {}) {
   const across = new T.Vector3(-1, 0, 0).applyQuaternion(view.q).toArray(), more = Math.max(0, D * (t > 40 ? 0.015 : 0.0095) - apart(s) * Math.abs(across[0])) * Math.max(1 - ease((t - 29) / 2.5), during(t, 55, 68, 2));
   let A = add([p[0] + apart(s), p[1], p[2]], across, more), B = add([q[0] - apart(s), q[1], q[2]], across, -more); height = p[1];
   // Beside the cut cord they come in along its back root, and go on over the cut face.
-  const near = t > 29.6 && up < 1, seen = near ? Math.max(ease((t - 30) / 0.4), 0) : 1 - during(t, 28.9, 29.7, 0.5);
-  if (near) { const u = ease((t - 30) / 1.9), a = mix(rootIn(u), faceWay(TOUCH_IN, inside), ease(inside * 5)), b = over2 ? onFace(...PAIN_OVER.at(-1)) : rootIn(u - 0.3); A = mix(a, A, up); B = mix(b, B, up); }
+  const near = t > 29.5 && up < 1, seen = near ? Math.max(ease((t - 29.5) / 0.4), 0) : 1 - during(t, 29.1, 29.7, 0.4);
+  if (near) { const u = ease((t - 29.5) / 2.4), a = mix(rootIn(u), faceWay(TOUCH_IN, inside), ease(inside * 5)), b = over2 ? onFace(...PAIN_OVER.at(-1)) : rootIn(u - 0.3); A = mix(a, A, up); B = mix(b, B, up); }
   lamp(A, DYE.touch, Math.min(0.05, D * 0.16), going * (0.8 - 0.5 * leg));
   if (near) { if (seen > 0.02) { spark(A, size * seen, DYE.touch, () => null); spark(B, size * seen, DYE.pain, () => null); } }
   else if (going > 0.05 && t > K.HIT && seen > 0.02) { spark(A, size * seen, DYE.touch, (x) => (s - x < 0 ? null : add(add(along(touch, s - x), [apart(s - x), 0, 0]), across, more * (1 - x / (size * 7))))); spark(B, size * seen, DYE.pain, (x) => (level(s) - x < 0 ? null : add(add(along(pain, level(s) - x), [-apart(s - x), 0, 0]), across, -more * (1 - x / (size * 7))))); }
@@ -330,7 +330,7 @@ const WIDE = (o = {}) => shot(tall() ? o.at ?? [-0.085, 0.8, 0.29] : [-0.085, 0.
 export function tapped(dt, st) {
   const { b } = st; if (b.self && st.tap === undefined && st.k > b.self) st.tap = st.age; const a = st.tap === undefined ? -1 : st.age - st.tap, hit = a - 0.2, up = swing(hit - 0.16);
   const tug = ramp(hit, 0, 0.05) * (1 - ramp(hit, 0.1, 0.3)), fire = ramp(hit, 0.13, 0.2) * (1 - ramp(hit, 0.4, 0.9)); const sit = ramp((st.sc.up = (st.sc.up ?? 0) + dt), 0.3, 2.3); leg(st, { kick: up, tug, fire, sit }); strike(a, ramp(sit, 0.8, 1));
-  if (hit > 0 && st.hit !== st.tap) { st.hit = st.tap; now.jolt = 0.18; sound.play("knock"); setTimeout(() => sound.play("thump"), 170); }
+  if (hit > 0 && st.hit !== st.tap) { st.hit = st.tap; sound.play("knock"); setTimeout(() => sound.play("thump"), 170); }
   const flash = (path, k, dye) => { if (k > 0 && k < 1) for (let j = 0; j < 14; j++) { const s = k * 1.25 - j * 0.03; if (s > 0 && s < 1) w.over.add(...posed(along(path, s * path.length)), 0.017 * (1 - j / 18), dye, 0.8 * (1 - j / 15)); } };
   flash(stretch, hit / 0.11, DYE.touch); flash(kick, (hit - 0.1) / 0.11, DYE.out);
   return WIDE();

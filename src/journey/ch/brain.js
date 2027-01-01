@@ -21,10 +21,9 @@ const on = (a, b = 9) => (st) => st.k >= a && st.k < b;
 const reveal = (ask, tell, secs = 2.6) => (dt, st) => { if (st.answered && !st.went) { st.went = 1; depart(secs); } return (st.answered ? tell : ask)(dt, st); };
 /** On a wide screen the height is what runs out: how many metres of it have to fit. */
 const low = (m) => (tall() ? undefined : m);
-/** Through the dark: the last picture goes out, and the new one is there when the light comes back. */
-const dip = (dt, st, old, next) => {
-  if (st.age < 0.3 && old) { now.dark = ease(st.age / 0.28); return old(dt, st); }
-  const view = next(dt, st); if (st.age < 0.75) { now.u = 1; now.dark = 1 - ease((st.age - 0.5) / 0.25); } if (st.age < 0.5) for (const p of Object.values(w.parts)) for (const k of ["s", "g", "map", "glow"]) p.now[k] = p.want[k]; return view;
+/** The last picture melts into the new one, where flying there would go through too much. */
+const dip = (dt, st, next) => {
+  if (!st.met) { st.met = 1; now.cut = 1; } return next(dt, st);
 };
 /** Lights moving along a path, from one end to the other. f: how strong each is, if they aren't all alike. */
 const stream = (list, n, dye, much, o = {}) => { if (much > 0.01) for (let i = 0; i < n; i++) { const f = (now.clock * (o.pace ?? 0.3) + i / n) % 1, a = i * 2.4, r = o.loose ?? 0.0008, p = part(list, f); (o.top ? w.over : w.dots).add(p[0] + r * Math.cos(a), p[1] + r * Math.sin(a), p[2] + r * Math.sin(a * 1.7), o.size ?? 0.0045, dye, much * Math.min(1, f * 7, (1 - f) * 7)); } };
@@ -226,7 +225,7 @@ const vessels = (dt, st) => {
   const y = n === 2 ? since(st, 0.2, 1.2) : 0; if (y) put("frontal motor sensory deep", { glow: 0.5 * y, dye: "#ffd23a", only: 1, spot: [0, 1.665, 0.02, 0.06] }); if (n === 3) put("occipital", { glow: 0.55 * since(st, 0, 0.6) * wave(2), dye: "#4a86ff", only: 1 });
   return shot(MIX(BRAIN, MIDDLE, k), 0.335, sc.az, 12 - 2 * k, { ...WHOLE(), fit: low(0.225) });
 };
-const firstBlood = (dt, st) => dip(dt, st, st.slice ??= (w.parts.cutBone?.now.s ?? 0) > 0.5 && between, vessels);
+const firstBlood = (dt, st) => dip(dt, st, vessels);
 const ABOVE = () => shot(BRAIN, 0.335, 194 + sway(4), 40, WHOLE());
 /** The leg's place on the strip, then the artery that feeds it, then the leg it moves. */
 const legs = (dt, st) => {

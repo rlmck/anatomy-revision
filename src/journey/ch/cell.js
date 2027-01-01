@@ -42,11 +42,11 @@ const quiet = (ch = 0.1, spent = 0) => bigCell(ch + 0.03 * Math.sin(now.clock * 
 /** What it looks like as it goes off, so long after. */
 const bang = (st, age) => {
   if (age === undefined || age < 0 || age > 4) return 1;
-  setOff(age); now.flash = 0.2 * Math.exp(-age * 7); if (st.sc.banged !== st.sc.bang) { st.sc.banged = st.sc.bang; now.jolt = 0.8; }
-  w.dots.add(...CELL, 0.0016 + 0.006 * (1 - Math.exp(-age * 5)), DYE.gold, 1.1 * Math.exp(-age * 4.5));
+  setOff(age); now.flash = 0.2 * Math.exp(-age * 7); if (st.sc.banged !== st.sc.bang) { st.sc.banged = st.sc.bang; }
+  w.dots.add(...CELL, 0.0016 + 0.006 * (1 - Math.exp(-age * 5)), DYE.gold, 1.3 * ease(age / 0.15) * Math.exp(-age * 4.5));
   // It spreads back up the branches too, as it does in life.
   const u = 1 - age / 0.55; if (u > 0) for (let i = 0; i < ways().length; i += 2) nudge(i, u, DYE.down, 0.00022);
-  return 1 - 0.07 * Math.exp(-age * 3) * Math.min(1, age * 14);
+  return 1 - 0.035 * Math.exp(-age * 2) * ease(age / 0.5);
 };
 
 const meet = (dt, st) => { const t = clock(st, dt); quiet(0.12); rain(0.35, 0.8); return cellView({ d: 0.0165 + 0.006 * Math.exp(-t * 0.3), az: 142 + 1.2 * t, el: 9 }); };
@@ -66,7 +66,7 @@ const summit = (dt, st) => {
   const a = st.answered ? glide((st.since - 0.3) / 2.6) : 0, sum = after(st, "the total", 1.6), age = told(st, "fires"), gone = age > 0 ? Math.exp(-age * 1.6) : 0, p = along(motor, 0.0016);
   bigCell(0.16 + 0.03 * Math.sin(now.clock * 1.3) + 0.75 * sum * (age > 0 ? gone : 1), 1.1 * gone * (age > 0 ? 1 : 0)); rain(0.6 + 0.4 * sum, 1 + 0.2 * sum, 0, 0.62 + 0.3 * sum);
   if (a) { const k = a * wave(5) * (1 + 0.5 * sum * (age > 0 ? gone : 1)); w.over.add(...p, 0.00038, DYE.gold, k); w.dots.add(...p, 0.0012 + 0.0005 * sum, DYE.gold, 0.75 * k); lights.lamp(p, DYE.gold, 0.0013, 1.1 * a); }
-  if (age > 0 && age < 4) { st.sc.bang = "sum"; const s = 0.0016 + age * 0.0042; if (st.sc.banged !== "sum") { st.sc.banged = "sum"; now.jolt = 0.6; sound.play("fire"); } now.flash = 0.14 * Math.exp(-age * 7); w.mine.material.uniforms.uAt.value = s; lights.spark(along(motor, s), 0.0009, DYE.down, (x) => (s - x < 0.0016 ? null : along(motor, s - x))); lights.lamp(along(motor, s), DYE.down, 0.003, 1); }
+  if (age > 0 && age < 4) { st.sc.bang = "sum"; const s = 0.0016 + age * 0.0042; if (st.sc.banged !== "sum") { st.sc.banged = "sum"; sound.play("fire"); } now.flash = 0.14 * Math.exp(-age * 7); w.mine.material.uniforms.uAt.value = s; lights.spark(along(motor, s), 0.0009 * ease(age / 0.2), DYE.down, (x) => (s - x < 0.0016 ? null : along(motor, s - x))); lights.lamp(along(motor, s), DYE.down, 0.003, 1); }
   const t = Math.max(0, st.since ?? 0), low = glide((age + 0.2) / 3.4);
   return between(between(cellView({ d: 0.0135, az: 152 + sway(4), el: 8 }), shot(at3(CELL, -0.0001, -0.0012, 0), 0.0062, 152 + sway(4), 4, { fog: 22, close: 0.003, fov: 50, tall: 1.35 }), a), shot(at3(CELL, -0.0003, -0.0026, 0), 0.0094, 158, 2, { fog: 22, close: 0.003, fov: 50, tall: 1.35 }), low);
 };
@@ -168,7 +168,7 @@ const synapse = (dt, st) => {
   else if (st.b.ca) k = keyed(said, st, [[0, 1], ["cue", 1.72], ["gap", 2.6], [st.T ?? 9, 2.9]]);
   const ca = ask || st.b.ca; on = ask ? clampK((told(st, "Calcium") + 0.1) / 3) : st.b.ca ? clampK((said(st, "Calcium") + 0.2) / 2.8) : ks[0] < 1 ? 0 : 1;
   junction(k, { ions: 1 }); doors({ s: 1, glow: ca ? 0.85 * ease(on * 5) * (1 - ease((k - 2) / 0.5)) : 0, dye: "#8ccaff" });
-  const shown = ask && !st.answered ? 0 : ask ? ease(st.since / 1.2) : ks[1] ? st.b.ca ? 1 : k < 1 ? 0.8 * glide((k - 0.35) / 0.6) : 0 : 0; if (shown || ca) calcium(0.62 * shown, on, ease((k - 2.2) / 0.6));
+  const shown = ask && !st.answered ? 0 : ask ? ease(st.since / 1.2) : ks[1] ? st.b.ca ? 1 : 0.8 * glide((k - 0.35) / 0.6) * (1 - ease((k - 1) / 0.3)) : 0; if (shown || ca) calcium(0.62 * shown, on, ease((k - 2.2) / 0.6));
   if (st.b.lands) { const hot = from(st, "Glutamate", 0.6), cold = from(st, "GABA", 0.7); put("catcher", { glow: 0.75 * hot * (1 - cold) + 0.5 * cold, dye: cold > 0.05 ? "#5b70ff" : "#ff8a3c" }); put("locks", { glow: 0.9, dye: cold > 0.05 ? "#b9b4ff" : "#ffd27a" }); }
   if (ask) put("catcher locks", { glow: 0 });
   const A = shot([JX, JY + 0.006, JZ], 0.034, 0, 2, { fog: 3, close: 0.004, tall: 1.34 }), B = shot([JX, JY + 0.0022, JZ], 0.027, 10, 8, { fog: 3, close: 0.004, tall: 1.34 }), C = shot([JX, JY + 0.0002, JZ], 0.0205, 24, 13, { fog: 3, close: 0.004, tall: 1.34 }), N = shot([JX + 0.0002, JY + 0.0016, JZ], 0.0215, 16, 5, { fog: 3, close: 0.004, tall: 1.34 });
@@ -194,7 +194,7 @@ const regrow = (at, grow, long) => {
   if (grow > 1.7) { put("newWrap", { s: 1 }); } mould("newWrap", { swell: -0.00075, till: coat });
   // Squeezed from both sides, and a flash.
   if (at < 0.3) for (const m of [1, -1]) { const y = TOP + m * (0.0016 + 0.0065 * (1 - ease((at + 0.45) / 0.7))); for (let i = -2; i < 3; i++) w.over.add(CRUSH + i * 0.0003, y + m * Math.abs(i) * 0.0005, 0.001, 0.0011, DYE.out, 0.75 * ease((at + 0.5) / 0.3)); }
-  if (at > 0.15) { const a = at - 0.15, f = Math.exp(-a * 2.4); w.over.add(CRUSH, TOP, 0.002, 0.003 + 0.006 * (1 - f), DYE.out, 1.1 * f); w.dots.add(CRUSH, TOP, 0.002, 0.006, DYE.out, 0.8 * f + (grow > 0 ? 0 : 0.28 * wave(4))); lights.lamp([CRUSH, TOP, 0.003], DYE.out, 0.007, 1.2 * f); if (a < 0.4) now.jolt = Math.max(now.jolt, 0.35 * (a < 0.05)); }
+  if (at > 0.15) { const a = at - 0.15, f = Math.exp(-a * 2.4); w.over.add(CRUSH, TOP, 0.002, 0.003 + 0.006 * (1 - f), DYE.out, 1.1 * f); w.dots.add(CRUSH, TOP, 0.002, 0.006, DYE.out, 0.8 * f + (grow > 0 ? 0 : 0.28 * wave(4))); lights.lamp([CRUSH, TOP, 0.003], DYE.out, 0.007, 1.2 * f); }
   if (grow > 0 && tip < X0 + LONG) { w.over.add(tip, TOP, 0, 0.0011, DYE.gold, 0.95); w.dots.add(tip, TOP, 0, 0.0042, DYE.gold, 0.7 * wave(6)); lights.lamp([tip, TOP + 0.001, 0.003], DYE.gold, 0.006, 1); for (let i = 0; i < 5; i++) { const a = i * 1.3 + c * 0.7; w.dots.add(tip + 0.0008 + 0.0005 * Math.sin(c * 3 + i), TOP + Math.cos(a) * 0.0007, Math.sin(a) * 0.0007, 0.0007, DYE.gold, 0.8); } }
 };
 /** The layers of the wrapping, from none to full. */

@@ -50,7 +50,7 @@ const stump = () => put("cord", { cut: CUT - 0.0095 });
 /** It comes down the spine, a blade goes through, the top lifts away, and it looks down on what's there. */
 const cut = (dt, st) => {
   const a = st.sc.age, BLADE = 2.5, go = ramp(a, BLADE - 0.1, BLADE + 2.3), gone = a > BLADE; K = a;
-  if (gone && !st.sc.cut) { st.sc.cut = 1; if (a < BLADE + 0.3) { sound.play("cut"); now.jolt = 0.25; } }
+  if (gone && !st.sc.cut) { st.sc.cut = 1; if (a < BLADE + 0.3) { sound.play("cut"); } }
   put("spine", { g: 0.6 * (1 - ramp(a, BLADE - 0.3, BLADE + 0.9)) }); put("roots", { s: gone ? 0 : 1 });
   if (gone) { bed(); stump(); if (a < BLADE + 0.4) for (const n of ["white", "greyCut", "nerveOut", "rootBack", "rootFront", "drg"]) w.parts[n].now.s = 1; cordTop(); place("cordTop", new T.Matrix4().makeTranslation(0, 0.07 * ramp(a, BLADE + 0.05, BLADE + 1.3), 0)); put("cordTop", { s: 1 - ramp(a, BLADE + 0.35, BLADE + 1.05) }); } else put("cord", { s: 1 });
   const x = (a - BLADE + 0.22) / 0.44; if (x > 0 && x < 1.6) for (let k = 0; k < 150; k++) { const u = k / 149, q = Math.exp(-(((u - x) / 0.13) ** 2)) + (u < x ? 0.5 * Math.exp(-(x - u) * 3) : 0); w.dots.add(0.05 - 0.1 * u, CUT, MID[2], 0.0034, DYE.white, 0.5 * q * (1 - ramp(x, 1, 1.6))); }
@@ -60,6 +60,8 @@ const cut = (dt, st) => {
 /** The slice, with one thing lit. */
 const slice = (lit, dye, more) => (dt, st) => { K = st.k; ST = st; bed(); stump(); if (lit) put(lit, { s: 1, glow: 0.78 * wave(), dye }); more?.(st); return above(); };
 const Y = CUT + 0.0008, on = (a, b, y = Y) => inCord(y, a, b);
+/** From 0 to 1 and back as something is turned on and off, over about a third of a second. */
+const eased = (st, name, on) => { const all = (st.sc.eased ??= {}); return (all[name] = (all[name] ?? 0) + (on - (all[name] ?? 0)) * (1 - Math.exp(-now.dt * 8))); };
 /** Something travelling along a line of points, with a tail. */
 const run = (path, u, size, dye, k = 1) => { if (u <= 0 || u >= 1) return; const n = path.length - 1, at = (x) => { const q = Math.max(0, x) * n, i = Math.min(n - 1, Math.floor(q)); return mix3(path[i], path[i + 1], q - i); }, e = Math.min(1, u * 8, (1 - u) * 8) * k; w.over.add(...at(u), size, dye, 0.85 * e); for (let j = 1; j < 12; j++) if (u - j * 0.012 > 0) w.dots.add(...at(u - j * 0.012), size * 1.1 * (1 - j / 14), dye, 0.6 * e * (1 - j / 12)); };
 /** The roots on each side: in from the nerve to the back horn, and out from the front horn to the nerve. m: -1 is the right. */
@@ -80,8 +82,8 @@ const roots = (dt, st) => {
   if (lit) put(lit[0], { glow: 0.75 * wave(), dye: lit[1] }); if (both < 1) put("rootFront", { glow: 0.75 * (1 - both), dye: C.out });
   // What presses on them, once it's answered: on the front root, and then where both have joined.
   const squash = st.answered ? ramp(st.since, 0.3, 1) : 0, wide = st.answered ? ramp(heard(st, "both roots"), -0.3, 0.6) : 0;
-  const inOn = show !== "front" && !(show === "dave" && st.k > 0.72), outOn = show !== "back" && !(show === "dave" && st.k > 0.42 && st.k < 0.72);
-  for (const side of sides()) for (let k = 0; k < 3; k++) { const u = (c * 0.3 + k / 3) % 1, hurt = side === sides()[0]; if (inOn) run(hurt && wide > 0.5 ? side.in.slice(0, 29) : side.in, u, 0.0013, DYE.touch); if (outOn) run(squash && hurt ? out.slice(0, 17) : side.out, u, 0.0013, DYE.out); }
+  const inK = eased(st, "in", show !== "front" && !(show === "dave" && st.k > 0.72)), outK = eased(st, "out", show !== "back" && !(show === "dave" && st.k > 0.42 && st.k < 0.72));
+  for (const side of sides()) for (let k = 0; k < 3; k++) { const u = (c * 0.3 + k / 3) % 1, hurt = side === sides()[0]; if (inK > 0.02) run(hurt && wide > 0.5 ? side.in.slice(0, 29) : side.in, u, 0.0013, DYE.touch, inK); if (outK > 0.02) run(squash && hurt ? out.slice(0, 17) : side.out, u, 0.0013, DYE.out, outK); }
   if (squash) { const p = mix3(out[19], out[36], wide), dark = { glow: 0.5 * squash, dye: "#8a2b1c" }; put("rootFront", dark); if (wide) put("rootBack drg", { glow: 0.5 * wide, dye: "#1d3350" }); w.over.add(...p, 0.0042 + 0.002 * wide + 0.0006 * Math.sin(c * 5), hexOf(RED), 0.95 * squash); PRESS = p; }
   const off = show === "back" ? ramp(said(st, "The back"), -1.2, 2.2) : 1, turn = ((tall() ? 56 : 14) * Math.PI) / 180 * off, el = (lerp(62, 60, off) * Math.PI) / 180, x = -W * (tall() ? 2.15 : 1.72) * off, up = [-Math.sin(turn), Math.cos(turn) * Math.cos(el), Math.cos(turn) * Math.sin(el)];
   return shot([x, CUT - 0.003, MID[2] - 0.0005], lerp(0.0345, tall() ? 0.0365 : 0.05, off), rot(180, 2.5, 22), lerp(62, 60, off), { fog: 3, close: 0.004, tall: 1.5, up });
@@ -95,7 +97,7 @@ const WHERE = { trDown: [[0.74, 0.24], C.down, -1], trTouch: [[0.17, 0.66], C.to
 const stream = (name, k = 1) => { const [[a, b], dye, way] = WHERE[name], D = hexOf(dye); for (const m of [-1, 1]) { for (let i = 0; i < 7; i++) { const u = (now.clock * 0.4 + i / 7) % 1, h = way > 0 ? u : 1 - u, p = on(m * (a + 0.05 * Math.sin(i * 2.4)), b + 0.07 * Math.cos(i * 2.4)), e = k * Math.min(1, h * 9, (1 - h) * 2.4); for (let j = 0; j < 9; j++) { const y = 0.0115 * h - way * j * 0.00036; if (y > 0) w.dots.add(p[0], Y + y, p[2], 0.0011 * (1 - j / 11), D, (j ? 0.5 * (1 - j / 9) : 1) * e); } } for (let j = 0; j < 8; j++) { const p = on(m * a, b); haze([p[0], Y + 0.0016 * j, p[2]], 0.0021, D, 0.3 * k * (1 - j / 8)); } } };
 const tract = (only) => (dt, st) => {
   K = st.k; ST = st; bed(); stump(); const pick = only ?? (st.answered ? st.b.ask && (heard(st, "For the spino") > -0.2 ? "trPain" : "trTouch") : null), turn = pick ? null : ["trDown", "trTouch", "trPain"][Math.floor(Math.min(0.999, st.k) * 3)];
-  for (const n of Object.keys(WHERE)) { const lit = pick === n || (!st.b.ask && turn === n); put(n, { s: 1, dye: WHERE[n][1], glow: lit ? 0.85 * wave() : pick ? 0 : 0.3 }); if (lit) stream(n); }
+  for (const n of Object.keys(WHERE)) { const lit = pick === n || (!st.b.ask && turn === n); put(n, { s: 1, dye: WHERE[n][1], glow: lit ? 0.85 * wave() : pick ? 0 : 0.3 }); const k = eased(st, n, lit); if (k > 0.02) stream(n, k); }
   sleeve(); put("sleeve", { g: 0.3 }); return above({ el: 50, d: 0.0365 });
 };
 

@@ -81,7 +81,7 @@ export const AFTER = {
 /** Where they are on the body, for tapping. */
 export const HOT = { brain: [0.022, 1.648, -0.02], half: [-0.008, 1.3, -0.06], whole: [0, 1.185, -0.055], fibula: [-0.112, 0.4, -0.045] };
 /** How long after a tap the cut is made, and when what it does is shown. */
-export const SNIP = 1, SHOWN = 4;
+export const SNIP = 1.6, SHOWN = 4.7;
 export function cutting(el, st, api) {
   const row = make("div", "places"), legs = make("div", "legs away"), sides = ["Left leg", "Right leg"].map((name) => { const d = make("div"), box = make("div"); d.append(make("h3", "", name), box); legs.append(d); return box; });
   // Only what has changed is listed. A leg where nothing has is just normal.

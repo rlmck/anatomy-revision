@@ -25,15 +25,15 @@ let far = 1;
 /* ---------- leaving the ride, and coming back ---------- */
 /** ride(t, live, st) is the ride. A question with `act` has a shot of its own once it's answered: act(st, dt, view) shows things and returns the camera's view. `early`: how many seconds before the explanation ends it starts back, when the next line begins with something that mustn't be missed. `back(k)` is called as it comes back, with k from 1 to 0. */
 export const staged = (ride, scenes) => {
-  const all = scenes.flatMap((s) => s.beats); let k = 0, on = null, last = null, seen = null, gone = 0;
+  const all = scenes.flatMap((s) => s.beats); let k = 0, on = null, last = null, seen = null;
   return (t, dt, live, st) => {
     if (st !== last) { const i = all.indexOf(st.b); if (!on || (all[i - 1] !== on && st.b !== on)) { k = 0; on = null; } last = st; }
     st.away = k; const view = ride(t, live, st), b = st.b, go = b.act && st.answered && st.since > 0.5 && (!b.when || b.when(st)) && !(st.home = !!b.early && st.then === null && st.T - st.age < b.early); if (go) on = b;
     const step = dt / (go ? b.out ?? 2.3 : on?.home ?? 2); k = calm ? +go : clamp(k + (go ? step : -step));
-    far = ease(((seen && k > 0 ? between(view, seen, ease(k)).d : view.d) - 0.45) / 0.3); gone = go ? gone + dt : 0;
-    // `dip`: through the dark instead of flying, where the way out would go through too much.
-    if (go && b.dip && !calm) { if (gone < 0.28) { k = 0; now.dark = ease(gone / 0.28); return view; } k = 1; far = 1; }
-    if (go) { const keep = now.dust; clear(); w.dots.begin(); w.over.begin(); world.uShine.value = 0; now.dust = keep * 0.6; seen = b.act(st, dt, view); if (b.dip && !calm && gone < 0.75) { now.u = 1; now.dark = 1 - ease((gone - 0.5) / 0.25); if (gone < 0.5) for (const p of Object.values(w.parts)) for (const n of ["s", "g", "glow"]) p.now[n] = p.want[n]; } } else if (k > 0 && on) on.back?.(ease(k)); else if (k <= 0) on = null;
+    far = ease(((seen && k > 0 ? between(view, seen, ease(k)).d : view.d) - 0.45) / 0.3);
+    // `dip`: one picture melts into the other, where flying there and back would go through too much.
+    if (on?.dip) { if (go ? k < 1 : k > 0) now.cut = 1; k = +go; far = go ? 1 : far; }
+    if (go) { const keep = now.dust; clear(); w.dots.begin(); w.over.begin(); world.uShine.value = 0; now.dust = keep * 0.6; seen = b.act(st, dt, view); } else if (k > 0 && on) on.back?.(ease(k)); else if (k <= 0) on = null;
     return k > 0 && seen ? between(view, seen, ease(k)) : view;
   };
 };

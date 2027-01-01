@@ -94,6 +94,14 @@ export default defineConfig(({ command }) => ({
       },
       manifest: manifest("#ffffff"),
     }),
+    {
+      // The journey is its own page. It mustn't name a manifest, or the phone could swap the dark one for the light one.
+      name: "journey-page",
+      apply: "build",
+      enforce: "post",
+      transformIndexHtml: { order: "post", handler: (html, { path }) => (path.endsWith("journey.html") ? html.replace(/<link rel="manifest"[^>]*>/, "") : html) },
+    },
   ],
+  build: { rolldownOptions: { input: ["index.html", "journey.html"] } },
   test: { include: ["tests/**/*.test.ts"] },
 }));

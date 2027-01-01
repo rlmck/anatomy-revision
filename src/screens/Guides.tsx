@@ -16,6 +16,7 @@ import { strengths } from "../progress";
 import { CardSheet, Level } from "./CardSheet";
 import { ConditionLinks } from "./Conditions";
 import { JointLink } from "./Joint";
+import { JourneyDoor } from "./JourneyDoor";
 import { Page } from "./Root";
 import { SoreDoor } from "./SoreDoor";
 import { lower } from "../words";
@@ -63,6 +64,7 @@ export function Guides({ app }: { app: App }) {
           </a>
         </div>
         <p class="lede">One page for each topic: the big picture, the parts, and how they work together.</p>
+        <JourneyDoor />
         <SoreDoor app={app} />
         {Object.entries(decks).map(([deck, name]) => (
           <section key={deck} data-deck={deck}>

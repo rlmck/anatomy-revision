@@ -1,0 +1,6 @@
+// draws slices of the model as SVG: cortex, skull, at a height, and per x
+import {G} from "./geo.mjs"; import fs from "node:fs";
+export const cut=(n,ax,at)=>{const g=G[n],o=[];for(let i=0;i<g.idx.length;i+=3){const t=[0,1,2].map(k=>{const j=g.idx[i+k]*3;return[g.pos[j],g.pos[j+1],g.pos[j+2]]});const q=[];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3];if((a[ax]-at)*(b[ax]-at)<0){const f=(at-a[ax])/(b[ax]-a[ax]);q.push(a.map((v,c)=>v+(b[c]-v)*f))}}if(q.length===2)o.push(q)}return o};
+if(process.argv[1].endsWith("slice.mjs")&&process.argv[2]){const [,,ax,at,out]=process.argv;const A=+ax,[u,v]=A===1?[0,2]:A===0?[2,1]:[0,1];const S=8000;let s="";const C={skull:"#888",frontal:"#e80",parietal:"#08f",temporal:"#0a0",occipital:"#a0f",motor:"#f00",sensory:"#00f",deep:"#aa0",cerebellum:"#a55",midbrain:"#555",pons:"#333",medulla:"#777",callosum:"#0aa",ventricles:"#0cf",ganglia:"#90c",thalamus:"#c06",cord:"#642"};
+for(const[n,c]of Object.entries(C)){for(const[a,b]of cut(n,A,+at))s+=`<path d="M${(a[u]*S).toFixed(1)} ${(-a[v]*S).toFixed(1)}L${(b[u]*S).toFixed(1)} ${(-b[v]*S).toFixed(1)}" stroke="${c}" stroke-width="2"/>`}
+const cx=0,cy=A===1?0:-1.62*S;fs.writeFileSync(out,`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1700" viewBox="${cx-700} ${cy-850} 1400 1700" style="background:#fff">${s}</svg>`)}

@@ -1,0 +1,41 @@
+{
+"about": "The journey (journey.html) gets its words from the live cards, and a tapped word shows its card. These are the facts in it that no card has, by line, with the open pages that give them.",
+"sources": {
+  "capsule": {"t": "Internal capsule, Wikipedia", "url": "https://en.wikipedia.org/wiki/Internal_capsule"},
+  "stanford": {"t": "Internal capsule strokes, Stanford Medicine 25", "url": "https://stanfordmedicine25.stanford.edu/the25/ics.html"},
+  "corticospinal": {"t": "Corticospinal tract, Wikipedia", "url": "https://en.wikipedia.org/wiki/Corticospinal_tract"},
+  "group-a": {"t": "Group A nerve fibre, Wikipedia", "url": "https://en.wikipedia.org/wiki/Group_A_nerve_fiber"},
+  "hippocampus": {"t": "Hippocampus, Wikipedia", "url": "https://en.wikipedia.org/wiki/Hippocampus"},
+  "hemianopia": {"t": "Homonymous hemianopsia, Wikipedia", "url": "https://en.wikipedia.org/wiki/Homonymous_hemianopsia"},
+  "central-seven": {"t": "Central seven, Wikipedia", "url": "https://en.wikipedia.org/wiki/Central_seven"},
+  "nhs-bells": {"t": "Bell's palsy, NHS", "url": "https://www.nhs.uk/conditions/bells-palsy/"},
+  "oregon": {"t": "Action potentials, University of Oregon", "url": "https://opentext.uoregon.edu/neurobiology/chapter/action-potentials/"},
+  "merck-lp": {"t": "Lumbar puncture, Merck Manual", "url": "https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-tests-and-procedures/lumbar-puncture"},
+  "medline-fibular": {"t": "Common peroneal nerve dysfunction, MedlinePlus", "url": "https://medlineplus.gov/ency/article/000791.htm"},
+  "pmc3662609": {"t": "PMC3662609, on telling an L5 root problem from a fibular nerve one", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662609"},
+  "dermatomic": {"t": "Dermatomic area, Wikipedia", "url": "https://en.wikipedia.org/wiki/Dermatomic_area"},
+  "patellar": {"t": "Patellar reflex, Wikipedia", "url": "https://en.wikipedia.org/wiki/Patellar_reflex"},
+  "back": {"t": "StatPearls: low back pain", "url": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18089/"},
+  "cauda": {"t": "StatPearls: cauda equina syndrome", "url": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-19025/"}
+},
+"facts": [
+  {"at": ["cord-length-3", "cord-length-4"], "fact": "Pressure on the cauda equina is an emergency. The signs are numbness round the saddle area, new bladder or bowel trouble, or pain or weakness in both legs.", "src": ["back", "cauda"]},
+  {"at": ["down-capsule-1", "down-capsule-2"], "fact": "The motor fibres pass through the internal capsule, and a small stroke there can weaken the opposite side of the body.", "src": ["capsule", "stanford"]},
+  {"at": ["down-stem-1", "down-stem-2"], "fact": "The motor fibres run through the base of the midbrain, then the pons, and form the two pyramids in the medulla.", "src": ["corticospinal"]},
+  {"at": ["down-lift-4"], "fact": "Some fibres from the brain connect directly with the motor neurons in the cord, so the shortest route to a muscle is two cells.", "src": ["corticospinal"]},
+  {"at": ["up-leg-1"], "fact": "Touch fibres carry signals faster than pain fibres, so touch arrives first.", "src": ["group-a"]},
+  {"at": ["cell-race-5"], "fact": "Sharp pain travels in A-delta fibres at about 3 to 30 metres a second, and touch in A-beta fibres at about 33 to 75.", "src": ["group-a"]},
+  {"at": ["up-felt-2"], "fact": "A reflex starts before the brain gets involved, so the leg has begun to pull away before the pain is felt.", "from": ["neuro:reflex-arc"]},
+  {"at": ["brain-inside-6"], "fact": "The hippocampus is in the temporal lobe and helps to form memories.", "src": ["hippocampus"]},
+  {"at": ["brain-lobes-5"], "fact": "Damage to the right occipital lobe can take away the left half of the view in both eyes.", "src": ["hemianopia"]},
+  {"at": ["brain-cranial-9"], "fact": "When a stroke weakens the face, the forehead and the upper part of the muscle that closes the eye are often spared.", "src": ["central-seven"]},
+  {"at": ["brain-cranial-9"], "fact": "A face that droops on one side can be a sign of a stroke and needs a 999 call.", "src": ["nhs-bells"]},
+  {"at": ["cell-spike-1"], "fact": "An action potential lasts a few thousandths of a second. The source gives about one thousandth for each phase, not a total.", "src": ["oregon"]},
+  {"at": ["cell-fire-3"], "fact": "In a given nerve cell, every action potential is the same height.", "src": ["oregon"]},
+  {"at": ["cord-length-5"], "fact": "A lumbar puncture needle goes in between L3 and L4, or between L4 and L5.", "src": ["merck-lp"]},
+  {"at": ["damage-sam-1", "damage-sam-2", "down-sciatic-4"], "fact": "A tight plaster cast on the lower leg can damage the common fibular nerve, causing foot drop, a slapping walk and a numb top of the foot.", "src": ["medline-fibular"]},
+  {"at": ["damage-sam-3"], "fact": "An L5 root problem can look like damage to the common fibular nerve, but may also weaken inversion of the foot.", "src": ["pmc3662609"]},
+  {"at": ["damage-aisha-1"], "fact": "The skin at the level of the nipples is supplied by T4.", "src": ["dermatomic"]},
+  {"at": ["jerk-kick-2"], "fact": "A small or absent knee jerk can mean lower motor neuron damage, and a brisk one can mean upper motor neuron damage.", "src": ["patellar"]}
+]
+}

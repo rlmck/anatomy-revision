@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Inside the nervous system</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05050c">
+<link rel="stylesheet" href="/src/journey/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="A 3D body. Drag to turn it, pinch to zoom."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="flash"></div>
+<div id="shade"></div>
+<h2 id="card" aria-live="polite"></h2>
+<header id="bar" hidden>
+  <button id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4.500 8h15M4.500 15.500h10"/></svg><span id="where"></span></button>
+  <button id="mute" aria-label="Turn sound off" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+</header>
+<aside id="map" hidden aria-hidden="true"><div class="figure"><i id="dot"></i><i id="dot2"></i></div><p><span>L</span><span>R</span></p></aside>
+<button id="tip" hidden></button>
+<div id="foot" hidden>
+  <div id="toy"></div>
+  <div id="cap" aria-live="polite"></div>
+  <div id="picks"></div>
+  <div id="line" role="slider" tabindex="0" aria-label="Where you are in this chapter" aria-valuemin="1"></div>
+  <nav id="ctl" aria-label="Journey">
+    <button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></svg></button>
+    <button id="play" aria-label="Pause"><svg class="pause" viewBox="0 0 24 24"><path d="M9 6.500v11M15 6.500v11"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M9 6.300v11.400L18 12Z"/></svg><span>Carry on</span></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg></button>
+  </nav>
+</div>
+<section id="fact" role="dialog" aria-modal="true" hidden></section>
+<section id="contents" role="dialog" aria-modal="true" aria-label="Chapters" hidden></section>
+<section id="end" inert>
+  <h2>That’s the whole journey</h2>
+  <p id="score"></p>
+  <button id="again" class="solid">See the chapters</button>
+  <a class="out" href="/#/guides">Back to the app</a>
+</section>
+<main id="title">
+  <a class="out" href="/#/guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg>Back to the app</a>
+  <h1>Inside the nervous system</h1>
+  <p id="lead">A journey through the brain and nerves, about 35 minutes long.</p>
+  <button id="go" disabled><span id="wait">Loading</span></button>
+</main>
+<script>addEventListener("error", (e) => { const g = document.getElementById("go"); if (e.error && g.disabled) document.getElementById("wait").textContent = "This needs a browser that can show 3D"; });</script>
+<script type="module" src="/src/journey/main.js"></script>
+</body>
+</html>

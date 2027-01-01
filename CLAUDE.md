@@ -18,6 +18,8 @@ Keep this list true.
 - `node tools/draw/draw.mjs [regex]`: redraws the pictures of what the 3D model lacks, such as nerve cells, heart traces and tests. `CHROMIUM` can name the browser to use.
 - `node tools/atlas/plates.mjs [regex]`: retakes the still pictures from the 3D model. Needs `npm run dev` running and takes about a minute for all of them, or several without a graphics chip, where `CHROMIUM` names the browser to use. Do this after changing `tools/atlas/scenes.ts` or anything in `src/atlas/` that changes how the body looks.
 
+- `CHROMIUM=… node tools/journey/play.mjs <w> <h> [chapter]`: plays the nervous system journey to the end, answering as it goes, and reports words that don't fit, names that overlap, errors and how long it takes. Needs a build (`npx vite build`) first. About 2 minutes a chapter. `tools/journey/shot.mjs` takes a picture at any line. Run both after changing `src/journey/`.
+
 # How the owner likes to work
 - Any change to app code or content must pass both `npm run check` and `npm run e2e` before it's called done. Changes to documentation only need `npm run check`.
 - When a change is finished and its checks pass, commit it, push it and make it live without asking. The owner tests on their phone straight away.
@@ -61,6 +63,10 @@ Keep this list true.
 - A new version waits for a tap on "Update ready, tap to refresh", or switches itself on when the app is opened or returned to on a main screen. The app asks `version.json`, which is never stored, for the newest version on opening, on return, every hour and in About. The message never shows during a session, and one window can't refresh another that's in the middle of one (`src/update.ts`).
 - The 3D body and every picture of it come from Z-Anatomy, under CC BY-SA 4.0. Anything made from it carries that licence, and About must credit it.
 
+- "Inside the nervous system" is a page of its own (`journey.html`, `src/journey/`, plain JavaScript), opened from a dark banner in Guides. You press Start and it takes you: one line at a time, 8 chapters, 38 questions, about 35 minutes. The owner wants that, not buttons to choose between on the first screen, and words and controls that stay in the same place.
+- The journey has no narrator. It had a recorded one, and the owner had it taken out completely on 1 January 2027. The sound effects are made in the browser (`src/journey/sound.js`), with a mute button that's remembered. How long a line stays up is `long` in `src/journey/text.js`, and pictures are timed to words in the line (`said`, `told`, `heard`), so a reworded line can break its picture: play the chapter.
+- The journey isn't counted on Progress. Its place and answers are saved on the device under `inside-nervous-system-2`, and aren't in the progress file.
+
 - Pulse, the daily game (`src/pulse.ts`), has no server. Each device works out the day's questions from the date and `content/pulse.json` alone, so two scores can be compared. A list there that has started must never change, not even its order, and nor may the dealing in `deal`. To add pictures, add a whole new list dated at least two weeks ahead, so every device has updated by then. `tests/pulse.test.ts` holds each list's fingerprint.
 - Pulse says where in the body each picture is, with a ring on a small figure turned the same way and a few words such as "Right leg, from behind", because the learner couldn't tell what they were looking at. Both come from the view (`told`, `saying` and `REGION` in `tools/atlas/scenes.ts`) and are saved with the picture as `from`. The words mustn't share even part of a word with an answer, and `tests/pulse.test.ts` checks. Retaking a picture or changing its words doesn't change anyone's questions.
 - A card's own picture (`forCard` in `tools/atlas/scenes.ts`) shows enough round the part to place it, one limb and not two tangled together, and the whole part in a strong colour. Pale parts, such as bones and ligaments, are lit in amber. Views that needed changing by hand are in `FRAME`, and how far a place on a bone reaches is in `SPREAD`.
@@ -99,6 +105,9 @@ Keep this list true.
 - NCBI and StatPearls pages block scripts. Use the local text, and Europe PMC's API for papers. Don't work around a CAPTCHA. Wikimedia refuses quick downloads, so fetch one at a time.
 - The live site takes a while to save itself for offline on a first visit. Wait for "Ready to use with no signal" in About before testing offline.
 
+- The journey's 3D world (`public/atlas/journey-*.bin`, 2 MB) is made from the atlas's files by `tools/journey/world.mjs`, which also names it in `src/journey/file.json`. `more.mjs`, `roads.mjs` and `wrappings.mjs` make its smaller files. After packing the body again, run them, and look at the journey again. It's fetched the first time the journey is opened and then kept (`src/journey/keep.ts`).
+- The journey's page must not name a manifest (`journey-page` in `vite.config.ts`), or a phone in dark mode could get the light strip.
+
 # Content rules
 - In `content/pulse.json` each line is what to ask, the card, then at least three names that are wrong for its picture. Look at the picture first: a name mustn't be partly right, such as a part of what's lit up or the whole it belongs to.
 - Every live card needs a picture, and the content check fails without one. Take it from the 3D body where that shows the idea (`ideas` in `tools/atlas/scenes.ts`), or else draw it in `tools/draw/`, with a sentence that says what it shows. A picture has no words that name its card, because quizzes show it. Look at it in light and dark.
@@ -124,5 +133,6 @@ Keep this list true.
 - The glossary (`#/glossary`, `content/glossary.json`, `src/glossary.ts`) has general words such as fossa and valgus force. A word that has a card is only that card's id, so the two can't disagree. Any other names its pages by key in `src` and needs a second read. Ids are addresses, so keep them. `at` is where the dot goes on the picture.
 - `Words` in `src/Look.tsx` lets a glossary word in a sentence be tapped for its meaning. Use it only once a question is answered, never in the question, its options, or anything that can be covered. `in` in `glossary.json` says what to look for, because words such as head, process and spine have everyday meanings too: an empty list means never.
 - `content/mixups.json` has pairs of live cards that are easily confused. Each side needs two clues that are true of it and not of the other, and that don't repeat its name. Leave `t` out when a guide's `mix` already gives the difference. A second reader checks every clue.
+- In the journey, a word between `**` opens its live card, so the two can't disagree. A fact no card has is in `content/journey.json` by line, with the open page that gives it, and needs a second reader. `tests/journey.test.ts` checks both.
 - If sources disagree or you aren't sure, leave the fact out and add it to `content/QUESTIONS.md`.
 - Don't weaken `scripts/check-content.mjs` to make it pass. Fix the card.

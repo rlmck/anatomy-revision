@@ -22,6 +22,12 @@ function outline(id: string, part: number): Omit<Shape, "other">[] {
   return [{ part, a: landmarkById.get(id)!.at, r: REACH[id] ?? 0.018, over: true }];
 }
 
+/** A hint: the part asked about in amber, or the same with no colour, which fades it out again. */
+export function shadeHint(id: string): { lit: Paint; out: Paint } {
+  const paint = shadeAnswer(id);
+  return { lit: { ...paint, colours: ["--shade-hint", null, null] }, out: { ...paint, colours: [null, null, null] } };
+}
+
 /** Once a question about the body is answered: the right part in green and, after a wrong answer, the one chosen in red. */
 export function shadeAnswer(right: string, wrong?: string): Paint {
   const whole = [right, wrong].map((id) => new Set(id ? structuresOf(id) : []));

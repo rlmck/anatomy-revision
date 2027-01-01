@@ -27,6 +27,8 @@
   --part-1: #f4553a; --part-2: #3f97ea; --part-3: #f7bd1c; --part-4: #3dbd78; --part-5: #a56ce6; --part-6: #ff8f33; --part-7: #22c2cc; --part-8: #f068ab; --part-9: #a2ba2f; --part-10: #6079f0; --part-11: #b87f52; --part-12: #8b9ba7;
   /* Laid over the 3D body once a question is answered: the right part, and the wrong one that was chosen. */
   --shade-right: #8fdca9; --shade-wrong: #f79a92;
+  /* The hint in Label it, before there's a right or wrong. */
+  --shade-hint: #ffc21a;
   --serif: "STIX Two Text", Georgia, serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));

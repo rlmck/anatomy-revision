@@ -225,6 +225,41 @@ test("tapping the named part on the picture is right, and tapping another says w
   expect(wrong).toBe(1);
 });
 
+test("the lightbulb in Label it lights the part up for a moment, and answers nothing", async ({ page }) => {
+  await page.goto("./#/guide/shoulder");
+  await expect(h1(page)).toHaveText("Shoulder");
+  await page.keyboard.press("l");
+  const amber = () => page.locator(".label-it .painted").evaluate((c) => {
+    const d = (c as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3]! > 200 && d[i]! > 120 && d[i + 1]! > d[i]! * 0.65 && d[i + 2]! < d[i]! * 0.3) n++;
+    return n;
+  });
+  const kinds = new Set<string>();
+  const [, total] = await position(page);
+  for (let n = 1; n <= total && kinds.size < 2; n++) {
+    await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
+    const kind = (await page.locator(".by-tap").count()) ? "tap" : "name";
+    const bulb = page.getByRole("button", { name: /^Hint/ });
+    if (!kinds.has(kind)) {
+      await expect(page.locator(".label-it .painted[data-painted]")).toBeVisible();
+      expect(await amber()).toBeLessThan(20);
+      await (kind === "tap" ? bulb.click() : page.keyboard.press("h"));
+      await expect.poll(amber).toBeGreaterThan(50);
+      await expect(page.locator(".bulb.lit")).toHaveCount(0);
+      await expect.poll(amber).toBeLessThan(20);
+      await expect(page.locator(".verdict h2")).toHaveCount(0);
+    }
+    kinds.add(kind);
+    if (kind === "tap") await page.keyboard.press("n");
+    await page.keyboard.press("1");
+    await expect(page.locator(".verdict h2")).toBeVisible();
+    await expect(bulb).toHaveCount(0);
+    await page.keyboard.press("Enter");
+  }
+  expect(kinds).toEqual(new Set(["tap", "name"]));
+});
+
 test("Label it joins the daily session once some of its parts have been met", async ({ page }) => {
   await open(page);
   const met = cards.filter((c) => c.topic === "shoulder").slice(0, 8);

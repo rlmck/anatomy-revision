@@ -3,7 +3,7 @@ import { boneOf, partsOf } from "../atlas/anatomy";
 import { landmarkById, structureById } from "../atlas/structures";
 import type { View, Viewer } from "../atlas/viewer";
 import { useKeys } from "../hooks";
-import { Cross, Turn, Undo } from "../icons";
+import { Bulb, Cross, Turn, Undo } from "../icons";
 import { names, SCENES, seenFrom, targetOf, targetsIn, THIN } from "../label";
 import { claim } from "../live";
 import { hasAsked, keepAtlas, stored } from "../offline";
@@ -63,7 +63,7 @@ interface Live {
  * be turned and zoomed. A part to be named is brought to the middle. One to be found isn't, because that would show where
  * it is. Once answered, the part is shaded green, a wrong one that was chosen is shaded red, and the rest fades back.
  */
-export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void; onFacing?: (words: string | null) => void }) {
+export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing, hint }: { scene: string; id: string; tap: boolean; picked: string | undefined; right: boolean; spots: Spots; pick: (id: string) => void; onFacing?: (words: string | null) => void; hint?: { on: boolean; give: () => void } }) {
   const paint = useRef<PaintedApi>(null);
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -279,6 +279,25 @@ export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: {
     follow();
     return () => void (here = false);
   }, [picked, solid, scene, id]);
+  // A hint lights the part up and lets it fade. If it has been turned out of sight, the body turns back to show it.
+  const lit = !!hint?.on && !picked;
+  useEffect(() => {
+    const l = live.current;
+    if (!l || !solid || !lit) return;
+    let here = true;
+    let out: (() => void) | undefined;
+    void Promise.all([import("../atlas/shades"), import("../atlas/labels")]).then(([{ shadeHint }]) => {
+      if (!here || live.current !== l) return;
+      const paints = shadeHint(id);
+      l.v.paint(paints.lit);
+      out = () => live.current === l && !latest.current.picked && l.v.paint(paints.out);
+      void looking(l).then((sees) => here && live.current === l && !sees(id, l.target) && l.v.fly(l.home, 500));
+    });
+    return () => {
+      here = false;
+      out?.();
+    };
+  }, [lit, solid, scene, id]);
   useLayoutEffect(() => {
     if (live.current) void settle();
   }, [numbers, picked, solid]);
@@ -287,7 +306,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: {
   useKeys({ ArrowLeft: turn(20), ArrowRight: turn(-20), ArrowUp: turn(0, 12), ArrowDown: turn(0, -12) });
 
   /** The same shades on the still picture. A place on a bone is a round patch there, because the still doesn't know its outline. */
-  const shadeOf = (part: string, as: "right" | "wrong"): Shade => ({ as, on: [...bodies(part)], ...(landmarkById.has(part) && { round: targetOf(part, scene)?.at ?? null, r: WIDE[part] ?? 0.06 }) });
+  const shadeOf = (part: string, as: Shade["as"]): Shade => ({ as, on: [...bodies(part)], ...(landmarkById.has(part) && { round: targetOf(part, scene)?.at ?? null, r: WIDE[part] ?? 0.06 }) });
   const wrongAt = tap ? wrong && touched : missedAt;
   const dots = (
     <>
@@ -313,7 +332,7 @@ export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: {
             api={paint}
             label={`${SCENES[scene]!.view}.${tap ? "" : " A pointer marks one part."}`}
             weight={(part) => (!picked || isIt(part) || (wrong && bodies(wrong).has(part)) ? 1 : 0)}
-            shades={picked ? [shadeOf(id, "right"), ...(wrong ? [shadeOf(wrong, "wrong")] : [])] : []}
+            shades={picked ? [shadeOf(id, "right"), ...(wrong ? [shadeOf(wrong, "wrong")] : [])] : lit ? [shadeOf(id, "hint")] : []}
             slow={420}
           />
           {!solid && (!tap || picked) && (
@@ -336,6 +355,11 @@ export function Spot({ scene, id, tap, picked, right, spots, pick, onFacing }: {
         )}
         {solid && dots}
       </div>
+      {hint && !picked && (
+        <button type="button" class={`round bulb ${lit ? "lit" : ""}`} onClick={hint.give} aria-label="Hint: light up the part for two seconds" title="Hint (H)">
+          <Bulb />
+        </button>
+      )}
       {solid && (
         <div class="turns">
           {!everMoved && !picked && <span class="hint">Drag to turn</span>}

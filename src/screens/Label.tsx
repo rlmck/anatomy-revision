@@ -12,6 +12,9 @@ import { NumbersButton, Spot, useSpots } from "./Spot";
 
 export const nameOf = (id: string) => cardById.get(id)?.term ?? structureById.get(id)?.name ?? "";
 
+/** How long a hint stays lit, with the time it takes to come up. */
+const HINT = 2400;
+
 /** Name what the pointer shows, or tap what's named. The picture is the question, so nothing around it says what it is. */
 export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step }) {
   const scene = step.scene!;
@@ -20,13 +23,28 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
   const heading = useFocus<HTMLHeadingElement>("label");
   const next = () => app.next();
 
-  const pick = (id: string) => !picked && app.pick(id);
+  /** How many hints have been asked for, and which one is lit. A second press while one is lit starts its time again. */
+  const [hints, setHints] = useState(0);
+  const [lit, setLit] = useState(0);
+  const hint = () => {
+    setHints(hints + 1);
+    setLit(hints + 1);
+  };
+  useEffect(() => {
+    if (!lit) return;
+    const timer = setTimeout(() => setLit(0), HINT);
+    return () => clearTimeout(timer);
+  }, [lit]);
+
+  // To be shown the part and then tap it shows nothing was known. To name it still does.
+  const pick = (id: string) => !picked && app.pick(id, tap && hints > 0);
   const spots = useSpots(scene, pick);
   const keys: Record<string, (() => void) | undefined> = picked
     ? { Enter: next, " ": next }
     : tap
       ? spots.keys
       : Object.fromEntries(step.options!.map((o, i) => [String(i + 1), () => pick(o)]));
+  if (!picked) keys.h = hint;
   useKeys(keys);
   useEffect(() => {
     if (picked) document.querySelector(".label-it .verdict")?.scrollIntoView({ block: "nearest" });
@@ -51,7 +69,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
         </h1>
         <p class="view">{facing ?? SCENES[scene]!.view}</p>
       </section>
-      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} onFacing={setFacing} />
+      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} onFacing={setFacing} hint={{ on: lit > 0, give: hint }} />
       <section class="choices">
         {!tap && (
           <div class="opts" role="group" aria-label="Answers">

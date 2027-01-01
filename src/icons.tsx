@@ -40,6 +40,12 @@ export const Knot = () => (
     <path d="M12 10.500C9.500 5.500 4 4.500 4 8.500s5 4.500 8 2c3 2.500 8 2 8-2s-5.500-3-8 2M11.500 11.500L7 19.500M12.500 11.500L17 19.500" />
   </Icon>
 );
+export const Bulb = () => (
+  <Icon>
+    <path class="glow" d="M9 17.500c0-2.500-3-3.800-3-7.500a6 6 0 0 1 12 0c0 3.700-3 5-3 7.500z" />
+    <path d="M10 21h4" />
+  </Icon>
+);
 export const Undo = () => (
   <Icon>
     <path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3" />

@@ -244,8 +244,20 @@ test("the lightbulb in Label it lights the part up for a moment, and answers not
     if (!kinds.has(kind)) {
       await expect(page.locator(".label-it .painted[data-painted]")).toBeVisible();
       expect(await amber()).toBeLessThan(20);
+      // Watched from inside the page, because on a slow machine it can be over before the page answers a question about it.
+      await page.locator(".label-it .painted").evaluate((c: HTMLCanvasElement) => {
+        const seen = window as unknown as { most: number };
+        seen.most = 0;
+        const look = setInterval(() => {
+          if (!c.isConnected) return clearInterval(look);
+          const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+          let n = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 3]! > 200 && d[i]! > 120 && d[i + 1]! > d[i]! * 0.65 && d[i + 2]! < d[i]! * 0.3) n++;
+          seen.most = Math.max(seen.most, n);
+        }, 100);
+      });
       await (kind === "tap" ? bulb.click() : page.keyboard.press("h"));
-      await expect.poll(amber).toBeGreaterThan(50);
+      await expect.poll(() => page.evaluate(() => (window as unknown as { most: number }).most)).toBeGreaterThan(50);
       await expect(page.locator(".bulb.lit")).toHaveCount(0);
       await expect.poll(amber).toBeLessThan(20);
       await expect(page.locator(".verdict h2")).toHaveCount(0);

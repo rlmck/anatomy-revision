@@ -32,8 +32,13 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
   };
   useEffect(() => {
     if (!lit) return;
-    const timer = setTimeout(() => setLit(0), HINT);
-    return () => clearTimeout(timer);
+    // Counted from when it has been drawn, or a slow phone could use up the time before showing it.
+    let timer = 0;
+    let frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => (timer = window.setTimeout(() => setLit(0), HINT)))));
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
   }, [lit]);
 
   // To be shown the part and then tap it shows nothing was known. To name it still does.

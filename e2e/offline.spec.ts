@@ -78,7 +78,7 @@ test("the 3D body works offline once it has been opened", async ({ page, context
   await installed(page);
   await page.goto("./#/atlas");
   await expect(page.locator(".stage.ready")).toBeVisible({ timeout: BODY_WAIT });
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open("atlas")).keys()).length), { timeout: BODY_WAIT }).toBeGreaterThanOrEqual(6);
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open("atlas")).keys()).length), { timeout: BODY_WAIT }).toBeGreaterThanOrEqual(7);
   await context.setOffline(true);
   await page.goto("./#/today");
   await page.reload();

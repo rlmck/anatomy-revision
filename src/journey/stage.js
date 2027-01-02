@@ -159,17 +159,17 @@ export function shot(at, d, az = 0, el = 0, o = {}) {
 export function depart(secs = 1.7) { now.from = now.shot && { ...now.shot, at: now.shot.at.clone(), q: now.shot.q.clone() }; now.u = now.from && !calm ? 0 : 1; now.secs = secs; now.fresh = !!now.from; if (calm) now.cut = 1; drift.copy(way); drift.t = 0; now.turnTo = Math.round(now.turnTo / (Math.PI * 2)) * Math.PI * 2; now.tiltTo = 0; now.zoomTo = 1; }
 /** Which way the view is moving, and how fast: along, in or out, and round. */
 class Way { at = new T.Vector3(); z = 0; r = new T.Vector3(); t = 9; copy(o) { this.at.copy(o.at); this.z = o.z; this.r.copy(o.r); return this; } none() { this.at.set(0, 0, 0); this.z = 0; this.r.set(0, 0, 0); return this; } }
-const way = new Way(), drift = new Way(), FADE = 0.9;
+const way = new Way(), drift = new Way(), COAST = 0.42;
 const spin = (q, v) => { if (q.w < 0) { q.x *= -1; q.y *= -1; q.z *= -1; q.w *= -1; } const s = Math.hypot(q.x, q.y, q.z), a = 2 * Math.atan2(s, q.w); return v.set(q.x, q.y, q.z).multiplyScalar(s > 1e-9 ? a / s : 2); };
 const gapQ = new T.Quaternion(), axis = new T.Vector3();
 /** How far apart two views are, as the eye would see it. */
 const apart = (a, b) => ({ far: a.at.distanceTo(b.at) / Math.max(a.d, b.d), turn: 2 * Math.acos(Math.min(1, Math.abs(a.q.dot(b.q)))), grow: Math.abs(Math.log(b.d / a.d)) });
 let lit = 0;
-/** Says how to get to the next view. Somewhere that isn't in the same place at all melts into view. A view that jumps without saying so is flown to. Returns whether this is a new picture. */
+/** Says how to get to the next view. Somewhere that isn't in the same place at all, or is round the far side of something else, melts into view, because flying there would show nothing on the way. So does most of going back (now.leap), because the way there was made to be seen going forwards. A view that jumps without saying so is flown to. Returns whether this is a new picture. */
 function plan(dt, want) {
-  let cut = now.cut || !now.shot; now.cut = 0;
+  let cut = now.cut || !now.shot; now.cut = 0; const leap = now.leap; now.leap = 0;
   const g = now.shot && apart(now.shot, want);
-  if (now.fresh && now.from && !cut) { now.fresh = false; if (g.far > 4.5) cut = 1; else now.secs = Math.min(3.8, Math.max(now.secs, (g.turn * 57.3) / 38, g.grow / 1.5, g.far / 1.6)); }
+  if (now.fresh && now.from && !cut) { now.fresh = false; if (g.far > 4.5 || (g.far > 1 && g.turn > 1.5) || (leap && (g.far > 1 || g.turn > 1.4 || g.grow > 1.2))) cut = 1; else now.secs = Math.min(3.8, Math.max(now.secs, (g.turn * 57.3) / 38, g.grow / 1.5, g.far / 1.6)); }
   else if (now.wanted && !cut) {
     const j = apart(now.wanted, want), pace = (j.far + j.turn + j.grow) / Math.max(dt, 1 / 60);
     if (pace > 0.4 + 3 * (now.pace ?? 0)) { if (j.far > 1.6 || j.turn > 1.3 || j.grow > 1.6) cut = 1; else { const was = now.turnTo, t = now.tiltTo, z = now.zoomTo; depart(Math.min(2.6, 1 + 2 * (j.far + j.turn + j.grow))); now.fresh = false; now.turnTo = was; now.tiltTo = t; now.zoomTo = z; } now.pace = 0; } else now.pace = pace;
@@ -183,14 +183,18 @@ const mixShot = (a, b, u) => {
   const hop = clamp((far / big - 0.6) / 3) * Math.min(1.1, Math.log(1 + far / big) * 0.55);
   const d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), e) + hop * Math.sin(Math.PI * e));
   // Closing in on something small, it moves along at the pace the picture is growing, so it seems to fly straight there.
-  const r = Math.log(b.d / a.d), way = Math.abs(r) > 0.25 && hop < 0.05 ? (Math.exp(r * e) - 1) / (Math.exp(r) - 1) : e;
+  const r = Math.log(b.d / a.d), way = Math.abs(r) > 0.02 ? lerp((Math.exp(r * e) - 1) / (Math.exp(r) - 1), e, clamp(hop / 0.25)) : e;
   return { at: a.at.clone().lerp(b.at, way), d, q: a.q.clone().slerp(b.q, e), fov: lerp(a.fov, b.fov, e), fog: Math.exp(lerp(Math.log(a.fog), Math.log(b.fog), e)), close: Math.exp(lerp(Math.log(a.close), Math.log(b.close), e)), near: Math.exp(lerp(Math.log(a.near), Math.log(b.near), e)) };
+};
+/** Where the view would have got to by now, slowing down, if nothing had sent it elsewhere. Setting off from there, instead of from where it was, means a move that's interrupted never brakes. */
+const coast = (from, dt) => {
+  drift.t += dt; const g = COAST * (1 - Math.exp(-drift.t / COAST)), a = drift.r.length() * g, q = from.q.clone(); if (a > 1e-7) q.premultiply(gapQ.setFromAxisAngle(axis.copy(drift.r).normalize(), a));
+  return { ...from, at: from.at.clone().addScaledVector(drift.at, g * Math.exp(drift.z * g)), d: from.d * Math.exp(drift.z * g), q };
 };
 const eyeWas = new T.Vector3(), Q = new T.Quaternion();
 function aim(dt, want, cut) {
   if (now.u < 1) now.u = Math.min(1, now.u + dt / now.secs);
-  const s = now.u < 1 && now.from ? mixShot(now.from, want, now.u) : { ...want, at: want.at.clone(), q: want.q.clone() };
-  if (drift.t < FADE) { drift.t += dt; const g = drift.t * Math.max(0, 1 - drift.t / FADE) ** 3; s.at.addScaledVector(drift.at, g); s.d *= Math.exp(drift.z * g); const a = drift.r.length() * g; if (a > 1e-7) s.q.premultiply(gapQ.setFromAxisAngle(axis.copy(drift.r).normalize(), a)); }
+  const s = now.u < 1 && now.from ? mixShot(coast(now.from, dt), want, now.u) : { ...want, at: want.at.clone(), q: want.q.clone() };
   if (cut || !now.shot || dt <= 0) way.none(); else { way.at.copy(s.at).sub(now.shot.at).divideScalar(dt); way.z = Math.log(s.d / now.shot.d) / dt; spin(gapQ.copy(now.shot.q).invert().premultiply(s.q), way.r).divideScalar(dt); const m = way.at.length() / s.d; if (m > 3) way.at.multiplyScalar(3 / m); }
   now.shot = s;
   const k = 1 - Math.exp(-dt * 9);
@@ -237,7 +241,8 @@ export function fresh() { clear(); settle(0, 0); Object.assign(now, { shot: null
 const fingers = new Map(); let gap = 0, moved = 0, tapped = null;
 export const onTap = (f) => { tapped = f; };
 export let touched = () => {}; export const onTouch = (f) => { touched = f; };
-canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 1) moved = 0; gap = 0; });
+// Pulling a phone's own panel down from the top edge starts on the picture, and mustn't turn it.
+canvas.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" && e.clientY < 24) return; canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 1) moved = 0; gap = 0; });
 canvas.addEventListener("pointermove", (e) => {
   const was = fingers.get(e.pointerId); if (!was) return;
   const [dx, dy] = [e.clientX - was[0], e.clientY - was[1]]; fingers.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);

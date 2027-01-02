@@ -75,7 +75,7 @@ test("the journey opens from Guides, plays, and leads back", async ({ page }, in
   await arrive(page);
   await expect(page.locator("#go")).toHaveText("Carry on");
   await expect(page.locator("#mute")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#title .out").click();
+  await page.locator("#title .leave").click();
   await expect(page.getByRole("heading", { level: 1, name: "Guides" })).toBeVisible();
 });
 
@@ -106,6 +106,25 @@ test("a question waits for an answer, then explains it, and a word opens its car
   await look(page, "94-journey-card", info.project.name);
   await page.getByRole("button", { name: "Carry on" }).click();
   await expect(page.locator("#fact")).toBeHidden();
+});
+
+// The line that's leaving once took on the look of the link back to the app, and shrank and broke into columns as it went.
+test("the words hold still as they leave, going on and going back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./journey.html");
+  await arrive(page);
+  await page.evaluate(() => window.lesson.begin(window.lesson.ALL.findIndex((x) => x.id === "brain-folds-2")));
+  for (const way of ["Next", "Back"]) {
+    await expect(page.locator("#cap p")).toHaveCount(1);
+    await expect(page.locator("#cap p:not(.out, .pre) .term")).toBeVisible();
+    const [before, after, leaving] = await page.evaluate((name) => {
+      const p = document.querySelector("#cap p")!, looks = () => { const r = document.createRange(), s = getComputedStyle(p); r.selectNodeContents(p); return JSON.stringify([s.display, s.fontSize, s.fontWeight, s.color, ...[...r.getClientRects()].map((q) => [q.left, q.top, q.width].map(Math.round))]); };
+      const was = looks(); document.querySelector<HTMLElement>(`#ctl [aria-label="${name}"]`)!.click(); return [was, looks(), p.classList.contains("out")];
+    }, way);
+    expect(leaving).toBe(true);
+    expect(after).toBe(before);
+    if (way === "Next") { await expect(page.locator("#cap")).toContainText("gyrus"); await page.evaluate(() => window.lesson.begin(window.lesson.ALL.findIndex((x) => x.id === "brain-folds-2"))); await expect(page.locator("#cap")).toContainText("cortex"); }
+  }
 });
 
 test.describe(() => {

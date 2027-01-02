@@ -90,6 +90,8 @@ const roots = (dt, st) => {
 };
 let PRESS = [0, -40, 0];
 const AT = { back: () => sides()[0].in[74], drg: () => sides()[0].G, front: () => sides()[0].out[22], nerve: () => sides()[0].out[50] };
+/** In the dark above the front root, clear of the ganglion. */
+const OVER = () => { const [x, y, z] = AT.front(); return tall() ? [x - 0.005, y + 0.0017, z + 0.0029] : [x - 0.0012, y + 0.0026, z + 0.0045]; };
 
 /* ---------- the tracts ---------- */
 const WHERE = { trDown: [[0.74, 0.24], C.down, -1], trTouch: [[0.17, 0.66], C.touch, 1], trPain: [[0.69, -0.49], C.pain, 1] };
@@ -163,9 +165,9 @@ export default {
     ] },
     { id: "roots", name: "In at the back, out at the front", beats: [
       { say: "At each level, two roots join the cord on each side. The **back root|dorsal-root** carries feeling in.", lit: "back", see: roots, tags: [timed(AT.back, "Back root", 0, 0.45)] },
-      { say: "The **front root|ventral-root** carries orders out to the muscles.", lit: "front", see: roots, tags: [[AT.front, "Front root"]] },
+      { say: "The **front root|ventral-root** carries orders out to the muscles.", lit: "front", see: roots, tags: [[AT.front, "Front root", 1, 0, OVER]] },
       { say: "They meet to make one **spinal nerve**, which carries both.", lit: "nerve", see: roots, tags: [[AT.nerve, "Spinal nerve", 1]] },
-      { say: "To remember it, think of DAVE: dorsal afferent, ventral efferent.", lit: "dave", see: roots, tags: [timed(AT.back, "Dorsal: afferent, in", 0, 0.5), timed(AT.front, "Ventral: efferent, out", 0, 0.74)] },
+      { say: "To remember it, think of DAVE: dorsal afferent, ventral efferent.", lit: "dave", see: roots, tags: [timed(AT.back, "Dorsal: afferent, in", 0, 0.5), [AT.front, "Ventral: efferent, out", 1, (st) => st.k >= 0.74, OVER]] },
       { ask: { q: "A disc presses on just the front root. What would you expect?", a: ["Numb skin, with normal strength", "Weak muscles, with normal feeling"], right: 1, why: "The front root is only orders going out. In real life a disc usually catches both roots, or the nerve, so you’d often find both." }, lit: "ask", see: roots, tags: [[() => PRESS, "Pressed here", 0, (st) => heard(st, "both roots") < -0.4], [() => PRESS, "Pressed here", 1, (st) => heard(st, "both roots") > 0.3]] },
     ] },
     { id: "tracts", name: "Three tracts to know", beats: [

@@ -23,7 +23,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
   const heading = useFocus<HTMLHeadingElement>("label");
   const next = () => app.next();
 
-  /** How many hints have been asked for, and which one is lit. A second press while one is lit starts its time again. */
+  /** Only for a part to be named. Lighting up one to be tapped would give the answer. How many hints have been asked for, and which one is lit. A second press while one is lit starts its time again. */
   const [hints, setHints] = useState(0);
   const [lit, setLit] = useState(0);
   const hint = () => {
@@ -41,15 +41,14 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
     };
   }, [lit]);
 
-  // To be shown the part and then tap it shows nothing was known. To name it still does.
-  const pick = (id: string) => !picked && app.pick(id, tap && hints > 0);
+  const pick = (id: string) => !picked && app.pick(id);
   const spots = useSpots(scene, pick);
   const keys: Record<string, (() => void) | undefined> = picked
     ? { Enter: next, " ": next }
     : tap
       ? spots.keys
       : Object.fromEntries(step.options!.map((o, i) => [String(i + 1), () => pick(o)]));
-  if (!picked) keys.h = hint;
+  if (!picked && !tap) keys.h = hint;
   useKeys(keys);
   useEffect(() => {
     if (picked) document.querySelector(".label-it .verdict")?.scrollIntoView({ block: "nearest" });
@@ -74,7 +73,7 @@ export function LabelIt({ app, card, step }: { app: App; card: Card; step: Step 
         </h1>
         <p class="view">{facing ?? SCENES[scene]!.view}</p>
       </section>
-      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} onFacing={setFacing} hint={{ on: lit > 0, give: hint }} />
+      <Spot scene={scene} id={step.id} tap={tap} picked={picked} right={!!step.right} spots={spots} pick={pick} onFacing={setFacing} {...(!tap && { hint: { on: lit > 0, give: hint } })} />
       <section class="choices">
         {!tap && (
           <div class="opts" role="group" aria-label="Answers">

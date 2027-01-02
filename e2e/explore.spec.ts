@@ -225,7 +225,7 @@ test("tapping the named part on the picture is right, and tapping another says w
   expect(wrong).toBe(1);
 });
 
-test("the lightbulb in Label it lights the part up for a moment, and answers nothing", async ({ page }) => {
+test("the lightbulb lights up a part to be named for a moment, and isn't there for one to be tapped", async ({ page }) => {
   await page.goto("./#/guide/shoulder");
   await expect(h1(page)).toHaveText("Shoulder");
   await page.keyboard.press("l");
@@ -241,7 +241,14 @@ test("the lightbulb in Label it lights the part up for a moment, and answers not
     await expect(page.locator(".count")).toHaveText(`${n} of ${total}`);
     const kind = (await page.locator(".by-tap").count()) ? "tap" : "name";
     const bulb = page.getByRole("button", { name: /^Hint/ });
-    if (!kinds.has(kind)) {
+    if (kind === "tap") {
+      // Lighting it up would be the answer.
+      await expect(page.locator(".label-it .painted[data-painted]")).toBeVisible();
+      await expect(bulb).toHaveCount(0);
+      await page.keyboard.press("h");
+      await page.waitForTimeout(600);
+      expect(await amber()).toBeLessThan(20);
+    } else if (!kinds.has(kind)) {
       await expect(page.locator(".label-it .painted[data-painted]")).toBeVisible();
       expect(await amber()).toBeLessThan(20);
       // Watched from inside the page, because on a slow machine it can be over before the page answers a question about it.
@@ -256,7 +263,7 @@ test("the lightbulb in Label it lights the part up for a moment, and answers not
           seen.most = Math.max(seen.most, n);
         }, 100);
       });
-      await (kind === "tap" ? bulb.click() : page.keyboard.press("h"));
+      await bulb.click();
       await expect.poll(() => page.evaluate(() => (window as unknown as { most: number }).most)).toBeGreaterThan(50);
       await expect(page.locator(".bulb.lit")).toHaveCount(0);
       await expect.poll(amber).toBeLessThan(20);

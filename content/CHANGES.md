@@ -3353,3 +3353,26 @@ All 138 are core, and so are the 125 cards added on 24 December to match the cou
 
 - Explanation, before: It contains the vocal cords.
 - Explanation, now: It contains the vocal cords, inside a frame of nine cartilages.
+
+## The balance of subjects, 2 January 2027
+
+The learner found there was a lot of neuro. From the 154th core card on, neuro made up 31% of new cards, after 12% before that, and details such as the node of Ranvier came long before the neuron itself. No card's words changed, and nothing before the 154th moved. Only `tier` and `rank` did.
+
+Now extra, because they come only from a general textbook, a video or an AI-written summary, and aren't in the text of the course's own lectures:
+
+- **Neurons and signalling:** Microglia, Ependymal cell, Refractory period, EPSP, IPSP, Glutamate, GABA.
+- **Brain:** Reticular activating system, Ventral posterior nucleus, Lateral geniculate nucleus, Medial geniculate nucleus, Betz cells.
+- **How the brain forms:** Neural tube, Telencephalon, Diencephalon, Mesencephalon, Metencephalon, Myelencephalon.
+- **Inside a nerve:** Endoneurium, Perineurium, Epineurium, A fibres, B fibres, C fibres.
+
+Now core, because the course's material names them or they're needed to follow what it teaches:
+
+- **Upper limb bones:** Lunate, Pisiform, Hamate, Trapezium.
+- **Neurons and signalling:** Dendrite, Action potential.
+- **Brain:** Basal ganglia.
+- **Spinal cord and tracts:** Corticospinal tract, Dorsal columns, Spinothalamic tract.
+- **Conduction and ECG:** Bundle of His, Purkinje fibres.
+- **Lung volumes and spirometry:** Inspiratory reserve volume, Expiratory reserve volume, Residual volume, Vital capacity, Total lung capacity.
+- **Gas exchange and control of breathing:** Central chemoreceptors.
+
+Muscles, bones and movement now start at 46% of the new cards and neuro at 21%, drifting to about a third each by the end. Within neuro, the basics and the nerves of the limbs come first.
